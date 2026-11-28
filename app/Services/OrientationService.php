@@ -210,7 +210,8 @@ class OrientationService
             $cards[] = ['icon' => '🧪', 'name' => 'Practice Lab', 'what' => 'Short hands-on challenges you solve right in the browser, checked instantly, with a daily challenge and a weekly leaderboard.', 'gives' => 'Hours of practice, the only way skills stick.'];
         }
         if (DetectiveCase::where('track_id', $track->id)->exists()) {
-            $cards[] = ['icon' => '🕵️', 'name' => 'Data Detective', 'what' => 'A new mystery in the company data every week. Investigate with SQL or Python and crack the case.', 'gives' => 'Practice the way analysts actually work: from a question to an answer.'];
+            $d = \App\Support\TrackExperience::for($track)->detective();
+            $cards[] = ['icon' => '🕵️', 'name' => $d['name'], 'what' => $d['what'], 'gives' => $d['gives']];
         }
 
         return $cards;

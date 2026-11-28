@@ -72,6 +72,8 @@ class EvidenceCollector
                     'failed' => array_values(array_map(fn ($r) => $r['name'] . ': ' . $r['message'], array_filter($evidence['contract']['results'], fn ($r) => !$r['ok']))),
                 ] : null,
                 'show_tell_video' => !empty($evidence['video']['url']) ? ['url' => $evidence['video']['url'], 'title' => $evidence['video']['title'] ?? null] : null,
+                // Browser labs: which lab questions the server confirmed (never the answers) and the terminal commands typed.
+                'lab' => $this->lab($activity, $evidence['lab'] ?? null),
             ],
             'github' => [],
             'links' => [],
@@ -83,6 +85,23 @@ class EvidenceCollector
         $this->collectFiles($package, (array) ($evidence['evidence_files'] ?? []));
 
         return $package;
+    }
+
+    protected function lab(\App\Models\TrackCurriculumActivity $activity, mixed $lab): ?array
+    {
+        if (!$activity->hasLabChecks() && empty($lab['terminal_history'])) {
+            return null;
+        }
+        $s = app(\App\Services\LabCheckService::class)->summary($activity, is_array($lab) ? $lab : null);
+
+        return [
+            'questions_found' => $s['found'],
+            'questions_total' => $s['total'],
+            'required_before_submit' => (bool) $activity->lab_required,
+            'questions' => array_map(fn ($r) => ['question' => $r['label'], 'found' => $r['found'], 'tries' => $r['attempts'], 'found_at' => $r['found_at']], $s['rows']),
+            'terminal_history' => array_slice($s['terminal_history'], -300),
+            'note' => 'Lab answers were checked automatically by IKS against hidden answers; "found" means the fellow typed the right value.',
+        ];
     }
 
     /**

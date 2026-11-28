@@ -71,11 +71,14 @@
   }
 
   // ---------------------------------------------------------------- SQL
-  let sqlDbPromise = null;
+  // One database per set of tables (a page may show the course tables or a named lab dataset).
+  // `columnTypes` ({table: {column: 'INTEGER'|'REAL'|'TEXT'}}) comes from a dataset manifest; otherwise types are guessed.
+  const sqlDbs = new Map();
 
-  async function sqlDb(tables, onStatus) {
-    if (sqlDbPromise) return sqlDbPromise;
-    sqlDbPromise = (async () => {
+  async function sqlDb(tables, onStatus, columnTypes) {
+    const cacheKey = JSON.stringify(tables || {});
+    if (sqlDbs.has(cacheKey)) return sqlDbs.get(cacheKey);
+    const sqlDbPromise = (async () => {
       onStatus && onStatus('Loading the SQL engine (about 1 MB, once)...');
       await loadScript(SQLJS_BASE + 'sql-wasm.js');
       const SQL = await window.initSqlJs({ locateFile: f => SQLJS_BASE + f });
@@ -85,7 +88,8 @@
         const res = await fetch(url);
         if (!res.ok) throw new Error(`Could not load the ${name} table.`);
         const [header, ...data] = parseCsv(await res.text());
-        const types = header.map((_, i) => columnType(data.map(r => r[i] ?? '')));
+        const known = (columnTypes && columnTypes[name]) || {};
+        const types = header.map((h, i) => (['INTEGER', 'REAL', 'TEXT'].includes(known[h]) ? known[h] : columnType(data.map(r => r[i] ?? ''))));
         const cols = header.map((h, i) => `"${h.replace(/"/g, '')}" ${types[i]}`).join(', ');
         db.run(`CREATE TABLE "${name}" (${cols})`);
         const stmt = db.prepare(`INSERT INTO "${name}" VALUES (${header.map(() => '?').join(',')})`);
@@ -94,8 +98,8 @@
           stmt.run(header.map((_, i) => {
             const v = r[i] ?? '';
             if (v === '') return null;
-            if (types[i] === 'INTEGER') return parseInt(v, 10);
-            if (types[i] === 'REAL') return parseFloat(v);
+            if (types[i] === 'INTEGER') { const n = parseInt(v, 10); return isNaN(n) ? v : n; }
+            if (types[i] === 'REAL') { const n = parseFloat(v); return isNaN(n) ? v : n; }
             return v;
           }));
         }
@@ -105,20 +109,21 @@
       onStatus && onStatus('');
       return db;
     })();
-    sqlDbPromise.catch(() => { sqlDbPromise = null; });
+    sqlDbs.set(cacheKey, sqlDbPromise);
+    sqlDbPromise.catch(() => { sqlDbs.delete(cacheKey); });
     return sqlDbPromise;
   }
 
-  async function runSql(query, { tables, ordered, onStatus }) {
-    const db = await sqlDb(tables, onStatus);
+  async function runSql(query, { tables, ordered, onStatus, types }) {
+    const db = await sqlDb(tables, onStatus, types);
     const results = db.exec(query);
     const last = results[results.length - 1];
     if (!last) return { columns: [], rows: [], canonical: '[]' };
     return { columns: last.columns, rows: last.values, canonical: canonicalSqlRows(last.values, ordered) };
   }
 
-  async function sqlSchema(tables, onStatus) {
-    const db = await sqlDb(tables, onStatus);
+  async function sqlSchema(tables, onStatus, types) {
+    const db = await sqlDb(tables, onStatus, types);
     const out = [];
     for (const name of Object.keys(tables || {})) {
       const info = db.exec(`PRAGMA table_info("${name}")`)[0];

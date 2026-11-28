@@ -43,6 +43,7 @@ class DetectiveController extends Controller
             'others' => $this->detective->cases($case->track)->reject(fn ($c) => $c->id === $case->id)
                 ->map(fn ($c) => ['case' => $c, 'solved' => $this->detective->isSolved($fellow, $c), 'weekly' => $weekly?->id === $c->id]),
             'practiceConfig' => $case->track->experience['practice'] ?? [],
+            'workspace' => \App\Support\LabWorkspace::resolve((string) $case->track->slug, $case->workspace),
             'xpNow' => $weekly?->id === $case->id ? $case->xp : (int) round($case->xp / 2),
         ]);
     }
@@ -50,7 +51,7 @@ class DetectiveController extends Controller
     public function answer(Request $request, DetectiveCase $case)
     {
         $this->authorizeCase($request, $case);
-        $data = $request->validate(['key' => ['required', 'string', 'max:40'], 'value' => ['required', 'max:60']]);
+        $data = $request->validate(['key' => ['required', 'string', 'max:40'], 'value' => ['required', 'max:' . \App\Services\LabCheckService::MAX_ANSWER]]);
         $result = $this->detective->answer($request->user(), $case, $data['key'], $data['value']);
         $result['solution_html'] = $result['solution'] ? (string) LessonMarkdown::render($result['solution']) : null;
         unset($result['solution']);

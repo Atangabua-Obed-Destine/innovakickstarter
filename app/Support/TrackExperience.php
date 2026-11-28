@@ -82,6 +82,25 @@ class TrackExperience
         return $this->config['levels'][$tier->value] ?? $tier->label();
     }
 
+    /**
+     * The weekly case game's name and wording for this track: "Data Detective" on company data,
+     * "Incident Detective" on lab logs (Cybersecurity). Override with experience.detective {name, blurb, what}.
+     */
+    public function detective(): array
+    {
+        $cyber = str_contains((string) $this->track->slug, 'cyber');
+        $d = is_array($this->config['detective'] ?? null) ? $this->config['detective'] : [];
+
+        return [
+            'name' => $d['name'] ?? ($cyber ? 'Incident Detective' : 'Data Detective'),
+            'blurb' => $d['blurb'] ?? ($cyber ? 'An incident hidden in the lab logs. Investigate, answer, earn XP.' : 'A mystery on the real sales data. Investigate, answer, earn XP.'),
+            'what' => $d['what'] ?? ($cyber
+                ? 'A new security incident every week: logs, alerts and packets to investigate with SQL or the lab terminal. Find who, what, when and how.'
+                : 'A new mystery in the company data every week. Investigate with SQL or Python and crack the case.'),
+            'gives' => $d['gives'] ?? ($cyber ? 'Practice the way SOC analysts work: from an alert to the evidence.' : 'Practice the way analysts actually work: from a question to an answer.'),
+        ];
+    }
+
     /** @return array<int, array{key: string, label: string, description: string}> */
     public function skills(): array
     {

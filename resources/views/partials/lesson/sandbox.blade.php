@@ -2,7 +2,9 @@
     "Try it here": a small notebook-like sandbox in the lesson. Python runs in a Web Worker
     (the page never freezes), SQL runs on the track's practice tables, and the lesson's
     starter notebook cells can be loaded with one click.
-    @param array $sandbox  ['notebook' => ?path, 'sqlTables' => [...], 'pythonData' => ?url, 'startWith' => 'python'|'sql']
+    Browser labs add a simulated Linux terminal (public/js/iks-terminal.js) and named datasets of logs for the SQL tab.
+    @param array $sandbox  ['notebook' => ?path, 'sqlTables' => [...], 'pythonData' => ?url, 'startWith' => 'python'|'sql'|'web'|'terminal',
+                            'terminal' => ?['url', 'name', 'storageKey'], 'dataset' => ?LabWorkspace::dataset(), 'sqlTypes' => [...]]
     @param string|null $colabUrl
 --}}
 @php
@@ -11,12 +13,21 @@
         ? "import pandas as pd\n\nsales = pd.read_csv(\"" . url($sandbox['pythonData']) . "\")\nsales.head()"
         : "print(\"Hello from Python!\")";
     $sqlStart = $sandbox['sqlTables'] ? 'SELECT * FROM ' . array_key_first($sandbox['sqlTables']) . ' LIMIT 5;' : '';
+    $terminal = $sandbox['terminal'] ?? null;
+    $dataset = $sandbox['dataset'] ?? null;
+    $start = $sandbox['startWith'] ?? null;
+    $tab = $terminal && $start === 'terminal' ? 'terminal'
+        : ($sandbox['sqlTables'] && $start === 'sql' ? 'sql'
+        : (in_array('web', $langs, true) && $start !== 'python' ? 'web'
+        : (in_array('python', $langs, true) ? 'python' : ($sandbox['sqlTables'] ? 'sql' : ($terminal ? 'terminal' : 'python')))));
     $cfg = [
         'workerUrl' => asset('course-files/practice/python-worker.js'),
         'notebook' => $sandbox['notebook'] ? url($sandbox['notebook']) : null,
         'tables' => collect($sandbox['sqlTables'])->map(fn ($u) => url($u))->all(),
         'langs' => $langs,
-        'tab' => $sandbox['sqlTables'] && $sandbox['startWith'] === 'sql' ? 'sql' : (in_array('web', $langs, true) && $sandbox['startWith'] !== 'python' ? 'web' : 'python'),
+        'tab' => $tab,
+        'types' => $sandbox['sqlTypes'] ?? [],
+        'terminal' => $terminal ? ['scenarioUrl' => url($terminal['url']), 'storageKey' => $terminal['storageKey']] : null,
         'web' => ['html' => "<h1>Nkwen Traders</h1>\n<p id=\"msg\">Loading products...</p>", 'css' => "body { font-family: system-ui, sans-serif; padding: 12px; }\nh1 { color: #0f766e; }",
             'js' => "const res = await fetch('" . url('/api/course/nkwen/products?category=Grains') . "');\nconst data = await res.json();\nconsole.log(data.count, 'products');\ndocument.getElementById('msg').textContent = data.products.map(p => p.name).join(', ');"],
         'py' => $pyStart, 'sql' => $sqlStart,
@@ -47,14 +58,23 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h3 class="text-white font-semibold text-lg flex items-center gap-2"><span>🧪</span> Try it here</h3>
-            <p class="text-dark-400 text-sm">Run code right in the lesson, on the course data. Nothing to install; your work isn't graded here.</p>
+            <p class="text-dark-400 text-sm">{{ $terminal || $dataset ? 'Investigate right in the lesson: the lab machine and its logs run in your browser. Nothing to install, nothing touches a real server.' : "Run code right in the lesson, on the course data. Nothing to install; your work isn't graded here." }}</p>
         </div>
-        <div class="sb-tabs flex gap-1">
+        <div class="sb-tabs flex flex-wrap gap-1">
+            @if($terminal)<button type="button" :class="tab === 'terminal' && 'on'" @click="tab = 'terminal'">⌨️ Terminal</button>@endif
             @if(in_array('web', $langs, true))<button type="button" :class="tab === 'web' && 'on'" @click="tab = 'web'">🌐 Web (HTML · CSS · JS)</button>@endif
             @if(in_array('python', $langs, true))<button type="button" :class="tab === 'python' && 'on'" @click="tab = 'python'">🐍 Python</button>@endif
             @if($sandbox['sqlTables'])<button type="button" :class="tab === 'sql' && 'on'" @click="tab = 'sql'">🗄️ SQL</button>@endif
         </div>
     </div>
+
+    {{-- TERMINAL: a simulated Linux machine (scenario JSON), entirely in the browser --}}
+    @if($terminal)
+    <div x-show="tab === 'terminal'" @if($tab !== 'terminal') x-cloak @endif class="mt-4 space-y-2">
+        <div x-ref="term"><div x-ignore></div></div>
+        <p class="text-dark-500 text-xs">This lab machine is simulated in your browser: no command reaches a real server. Your files and commands stay in this browser until you press Reset lab.</p>
+    </div>
+    @endif
 
     {{-- WEB: HTML/CSS/JS with live preview (sandboxed iframe) and console --}}
     @if(in_array('web', $langs, true))
@@ -124,7 +144,24 @@
     {{-- SQL --}}
     @if($sandbox['sqlTables'])
     <div x-show="tab === 'sql'" x-cloak class="mt-4 space-y-3">
-        <p class="text-dark-400 text-sm">Tables: @foreach(array_keys($sandbox['sqlTables']) as $t)<code class="text-primary-300">{{ $t }}</code>{{ !$loop->last ? ', ' : '' }}@endforeach. Try <code>PRAGMA table_info(sales);</code> to see the columns.</p>
+        @if($dataset)
+            <div class="rounded-xl border border-dark-700 p-3 space-y-2">
+                <p class="text-white text-sm font-medium">🗂️ {{ $dataset['title'] }}</p>
+                @if($dataset['description'])<p class="text-dark-400 text-sm">{{ $dataset['description'] }}</p>@endif
+                <div class="space-y-1">
+                    @foreach($dataset['info'] as $t)
+                        <details class="text-sm">
+                            <summary class="cursor-pointer"><code class="text-primary-300">{{ $t['name'] }}</code> <span class="text-dark-400">{{ $t['description'] }}@if($t['rows']) ({{ number_format($t['rows']) }} rows)@endif</span></summary>
+                            <ul class="mt-1 mb-2 space-y-1 text-xs text-dark-300" style="padding-left: 1rem;">
+                                @foreach($t['columns'] as $c)<li><code class="text-white">{{ $c['name'] }}</code> <span class="text-dark-500">{{ $c['type'] }}</span>@if($c['description']) · {{ $c['description'] }}@endif</li>@endforeach
+                            </ul>
+                        </details>
+                    @endforeach
+                </div>
+            </div>
+        @else
+        <p class="text-dark-400 text-sm">Tables: @foreach(array_keys($sandbox['sqlTables']) as $t)<code class="text-primary-300">{{ $t }}</code>{{ !$loop->last ? ', ' : '' }}@endforeach. Try <code>PRAGMA table_info({{ array_key_first($sandbox['sqlTables']) }});</code> to see the columns.</p>
+        @endif
         <textarea class="sb-editor" x-model="sql" spellcheck="false" aria-label="SQL query" @keydown.tab.prevent="indent($event)" @keydown.ctrl.enter.prevent="runSql()" @keydown.meta.enter.prevent="runSql()"></textarea>
         <div class="flex items-center gap-2">
             <button type="button" class="btn-primary text-sm px-4 py-2" @click="runSql()" :disabled="running">▶ Run query</button>
@@ -149,6 +186,7 @@
 @once
 @push('scripts')
 <script src="{{ asset('course-files/practice/practice-lab.js') }}"></script>
+<script src="{{ asset('js/iks-terminal.js') }}?v=1"></script>
 <script>
 function lessonSandbox(cfg) {
     let worker = null, seq = 0;
@@ -157,7 +195,16 @@ function lessonSandbox(cfg) {
     return {
         tab: cfg.tab, py: cfg.py, sql: cfg.sql, running: false, status: '', out: null, sqlOut: null,
         web: cfg.web, webPane: 'js', ranWeb: false, logs: [],
+        term: null,
+        mountTerm() {
+            if (!this.term && cfg.terminal && this.$refs.term && window.IksTerminal) this.term = window.IksTerminal.mount(this.$refs.term.firstElementChild, cfg.terminal);
+            return this.term;
+        },
         init() {
+            if (cfg.terminal) {
+                if (this.tab === 'terminal') this.$nextTick(() => this.mountTerm());
+                this.$watch('tab', (t) => { if (t === 'terminal') this.$nextTick(() => { const term = this.mountTerm(); if (term) term.focus(); }); });
+            }
             window.addEventListener('message', (e) => {
                 if (!frameWin || e.source !== frameWin || !e.data || !e.data.__sb) return;
                 if (this.logs.length < 200) this.logs.push({ kind: e.data.kind, text: String(e.data.text).slice(0, 2000) });
@@ -211,7 +258,7 @@ function lessonSandbox(cfg) {
             if (this.running || !this.sql.trim()) return;
             this.running = true; this.status = '';
             try {
-                const r = await window.PracticeLab.runSql(this.sql, { tables: cfg.tables, ordered: true, onStatus: s => this.status = s });
+                const r = await window.PracticeLab.runSql(this.sql, { tables: cfg.tables, types: cfg.types, ordered: true, onStatus: s => this.status = s });
                 this.sqlOut = { columns: r.columns, rows: r.rows.slice(0, 200), total: r.rows.length, error: '' };
                 this.status = '';
             } catch (e) { this.sqlOut = { columns: [], rows: [], total: 0, error: String(e.message || e) }; }
@@ -238,7 +285,8 @@ function lessonSandbox(cfg) {
         loadCell(i) { this.py = this.cells[i].code; this.tab = 'python'; this.status = 'Cell ' + (i + 1) + ' loaded. Press Run.'; },
         load(d) {
             if (!d || !d.code) return;
-            if (d.lang === 'sql' && cfg.tables && Object.keys(cfg.tables).length) { this.tab = 'sql'; this.sql = d.code; }
+            if (d.lang === 'bash' && cfg.terminal) { this.tab = 'terminal'; this.$nextTick(() => { const term = this.mountTerm(); if (term) term.type(d.code.trim().replace(/^\$\s+/, '')); }); }
+            else if (d.lang === 'sql' && cfg.tables && Object.keys(cfg.tables).length) { this.tab = 'sql'; this.sql = d.code; }
             else if (['js', 'html', 'css'].includes(d.lang) && cfg.langs.includes('web')) { this.tab = 'web'; this.webPane = d.lang; this.web[d.lang] = d.code; }
             else { this.tab = 'python'; this.py = d.code; }
             this.$el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -261,10 +309,12 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.lesson-md pre > code').forEach((code) => {
         const cls = code.className;
         const langs = (document.querySelector('#try-it [data-langs]')?.dataset.langs || 'python').split(',');
-        const lang = /language-sql/.test(cls) ? 'sql'
+        const lang = /language-(bash|sh|shell|console)\b/.test(cls) ? 'bash' : /language-sql/.test(cls) ? 'sql'
             : /language-(js|javascript)\b/.test(cls) ? 'js' : /language-html\b/.test(cls) ? 'html' : /language-css\b/.test(cls) ? 'css'
             : (/language-(python|py)\b/.test(cls) || !cls) ? 'python' : null;
         if (!lang || (['js', 'html', 'css'].includes(lang) && !langs.includes('web')) || (lang === 'python' && !langs.includes('python'))) return;
+        // Shell examples are typed into the lab terminal's prompt (not run), one-line commands only.
+        if (lang === 'bash' && (!langs.includes('terminal') || code.textContent.trim().includes('\n'))) return;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = '▶ Try it';

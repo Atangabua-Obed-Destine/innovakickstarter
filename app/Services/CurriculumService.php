@@ -515,6 +515,24 @@ class CurriculumService
             throw new \Exception('This project needs your Show & Tell video: publish it on YouTube as Public and paste the link.');
         }
 
+        // Browser labs: keep what the fellow found while working (evidence.lab), and hold back the
+        // submission while required lab questions are still unanswered.
+        $labs = app(LabCheckService::class);
+        $foundSoFar = (array) ($progress->evidence['lab'] ?? []);
+        if ($activity->lab_required && $activity->hasLabChecks() && !$labs->allFound($progress)) {
+            $s = $labs->summary($activity, $foundSoFar);
+            throw new \Exception("Answer every lab question first: {$s['found']} of {$s['total']} found so far.");
+        }
+        if ($foundSoFar || !empty($data['terminal_history'])) {
+            unset($foundSoFar['terminal_history'], $foundSoFar['terminal_attached_at']);
+            if (!empty($data['terminal_history'])) {
+                $foundSoFar['terminal_history'] = array_values($data['terminal_history']);
+                $foundSoFar['terminal_attached_at'] = now()->toIso8601String();
+            }
+            $data['lab'] = $foundSoFar;
+        }
+        unset($data['terminal_history']);
+
         return DB::transaction(function () use ($progress, $data, $activity, $fellow) {
             $notes = $data['reflection'] ?? $data['submission_notes'] ?? null;
             unset($data['reflection'], $data['submission_notes']);

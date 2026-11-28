@@ -11,6 +11,8 @@ use App\Models\TrackMilestone;
 use App\Models\User;
 use App\Services\CareerCapitalCalculator;
 use App\Services\CurriculumService;
+use App\Services\LabCheckService;
+use App\Support\LabWorkspace;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -25,6 +27,13 @@ use Illuminate\Support\Str;
  * Existing records use their id as "key"; new ones use "new-<slug>". Every
  * existing milestone and activity of the track must be in the draft, so
  * nothing with fellow progress is dropped by accident.
+ *
+ * Browser labs (optional, per activity):
+ *   "lab": {"type": "terminal"|"sql", "scenario": "<public labs/*.json>", "dataset": "<public data/<name>/>"}
+ *   "lab_checks": [{"key", "label"?, "prompt", "answer": "plain"|["accepted", ...], "normalize": "exact|case_insensitive|ip|number|hash_lower", "points"?}]
+ *   "lab_required": true   (every lab check must be found before submitting)
+ * Plain answers exist only in the PRIVATE draft: they are hashed (HMAC with the app key and a
+ * per-activity salt) on import and never stored or sent to the browser.
  */
 class ImportCurriculumDraft extends Command
 {
@@ -147,6 +156,9 @@ class ImportCurriculumDraft extends Command
                         'interview_config' => $a['interview_config'] ?? null,
                         'pathways' => array_key_exists('pathways', $a) ? ($a['pathways'] ?: null) : $activity->pathways,
                         'api_contract' => array_key_exists('api_contract', $a) ? ($a['api_contract'] ?: null) : $activity->api_contract,
+                        'lab' => array_key_exists('lab', $a) ? ($a['lab'] ? array_intersect_key((array) $a['lab'], array_flip(['type', 'scenario', 'dataset'])) : null) : $activity->lab,
+                        'lab_checks' => array_key_exists('lab_checks', $a) ? LabCheckService::build((array) ($a['lab_checks'] ?: []), $activity->lab_checks) : $activity->lab_checks,
+                        'lab_required' => array_key_exists('lab_required', $a) ? (bool) $a['lab_required'] : (bool) $activity->lab_required,
                         'prerequisites' => array_values(array_map(fn ($k) => $activityIds[$k], $a['prerequisites'] ?? [])),
                         'chain_parent_id' => null,
                     ])->save();
@@ -251,6 +263,19 @@ class ImportCurriculumDraft extends Command
                 }
                 if (!str_starts_with($a['key'], 'new-') && !in_array($a['key'], $existingActivities, true)) {
                     $errors[] = "{$label}: activity {$a['key']} is not in this track.";
+                }
+                if (!empty($a['lab'])) {
+                    array_push($errors, ...LabWorkspace::errors($track->slug, $a['lab'], $label));
+                }
+                if (!empty($a['lab_checks'])) {
+                    array_push($errors, ...LabCheckService::errors($a['lab_checks'], $label));
+                }
+                if (!empty($a['lab_required'])) {
+                    $hasChecks = array_key_exists('lab_checks', $a) ? !empty($a['lab_checks'])
+                        : (!str_starts_with($a['key'], 'new-') && !empty(TrackCurriculumActivity::find($a['key'])?->lab_checks['checks']));
+                    if (!$hasChecks) {
+                        $errors[] = "{$label}: lab_required is set but the activity has no lab_checks.";
+                    }
                 }
                 foreach (['title', 'description', 'type', 'difficulty_level', 'career_capital_category'] as $field) {
                     if (blank($a[$field] ?? null)) {

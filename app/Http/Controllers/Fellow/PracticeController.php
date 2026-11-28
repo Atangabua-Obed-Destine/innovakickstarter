@@ -48,6 +48,7 @@ class PracticeController extends Controller
             'explanation' => $solved ? $challenge->explanation : null,
             'isDaily' => $this->practice->dailyChallenge($challenge->track)?->id === $challenge->id,
             'practiceConfig' => $challenge->track->experience['practice'] ?? [],
+            'workspace' => \App\Support\LabWorkspace::resolve((string) $challenge->track->slug, $challenge->workspace),
             'next' => $this->practice->challenges($challenge->track)
                 ->first(fn ($c) => $c->id !== $challenge->id && !$this->practice->hasSolved($request->user(), $c)),
         ]);
@@ -59,6 +60,7 @@ class PracticeController extends Controller
         $data = $request->validate([
             'canonical' => ['nullable', 'string', 'max:200000'],
             'option' => ['nullable', 'integer', 'min:0', 'max:20'],
+            'answer' => ['nullable', 'string', 'max:' . \App\Services\LabCheckService::MAX_ANSWER],
         ]);
 
         $result = $this->practice->check($request->user(), $challenge, $data);

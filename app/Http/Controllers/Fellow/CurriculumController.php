@@ -239,6 +239,23 @@ class CurriculumController extends Controller
                     : (in_array('python', $languages, true) && !in_array('web', $languages, true) ? 'python' : 'web')]
             : null;
 
+        // Browser labs: a simulated terminal scenario and/or a dataset of logs, opened on the lab's own tab.
+        $lab = $isOpen ? \App\Support\LabWorkspace::resolve((string) $activity->track?->slug, $activity->lab) : null;
+        if ($lab) {
+            $labLangs = array_values(array_filter([$lab['terminal'] ? 'terminal' : null, $lab['dataset'] ? 'sql' : null]));
+            $sandbox = [
+                'notebook' => $sandbox['notebook'] ?? null,
+                'sqlTables' => $lab['dataset']['tables'] ?? ($sandbox['sqlTables'] ?? []),
+                'sqlTypes' => $lab['dataset']['types'] ?? [],
+                'dataset' => $lab['dataset'],
+                'terminal' => $lab['terminal'] ? $lab['terminal'] + ['storageKey' => \App\Support\LabWorkspace::storageKey($fellow->id . ':' . $activity->id, $lab['terminal']['name'])] : null,
+                'pythonData' => $sandbox['pythonData'] ?? null,
+                'languages' => array_values(array_unique(array_merge($labLangs, $sandbox ? array_diff($sandbox['languages'], ['sql']) : []))),
+                'startWith' => $lab['type'],
+            ];
+        }
+        $labQuestions = $isOpen && $activity->hasLabChecks() ? app(\App\Services\LabCheckService::class)->state($progress, $activity) : [];
+
         // Job market: why employers care about this lesson, and work tickets for projects/case studies.
         $why = app(\App\Services\JobMarketService::class)->whyItMatters($activity->track, $activity);
         $stakeholder = in_array($activity->type?->value, ['project', 'case_study'], true) && $isOpen
@@ -252,7 +269,7 @@ class CurriculumController extends Controller
         // Key words: plain-English meanings of the technical words this lesson uses.
         $glossary = $isOpen ? app(\App\Services\GlossaryService::class)->forActivity($activity) : [];
 
-        return view('fellow.curriculum.activity-show', compact('activity', 'progress', 'linkedInterviews', 'interviewStanding', 'reviewPartner', 'lessonSections', 'quickChecks', 'orientationRequired', 'colabUrl', 'sandbox', 'isOpen', 'why', 'stakeholder', 'foundationNeeds', 'glossary', 'squadChapter', 'squad', 'squadWaiting'));
+        return view('fellow.curriculum.activity-show', compact('activity', 'progress', 'linkedInterviews', 'interviewStanding', 'reviewPartner', 'lessonSections', 'quickChecks', 'orientationRequired', 'colabUrl', 'sandbox', 'isOpen', 'why', 'stakeholder', 'foundationNeeds', 'glossary', 'squadChapter', 'squad', 'squadWaiting', 'labQuestions'));
     }
 
     /** All key words of the fellow's track, grouped by the chapter that introduces them. */
@@ -347,8 +364,26 @@ class CurriculumController extends Controller
 
         $progress->load(['curriculumActivity.milestone', 'curriculumActivity.track']);
         $evidenceTypes = $progress->curriculumActivity->evidence_requirements ?? [];
+        $lab = $this->labForSubmit($progress);
 
-        return view('fellow.curriculum.submit', compact('progress', 'evidenceTypes'));
+        return view('fellow.curriculum.submit', compact('progress', 'evidenceTypes', 'lab'));
+    }
+
+    /** Lab results and the terminal session key for the submit page (null when the activity has no lab). */
+    protected function labForSubmit(FellowCurriculumProgress $progress): ?array
+    {
+        $activity = $progress->curriculumActivity;
+        $workspace = \App\Support\LabWorkspace::resolve((string) $activity->track?->slug, $activity->lab);
+        if (!$workspace && !$activity->hasLabChecks()) {
+            return null;
+        }
+
+        return [
+            'summary' => $activity->hasLabChecks() ? app(\App\Services\LabCheckService::class)->summary($activity, $progress->evidence['lab'] ?? null) : null,
+            'required' => (bool) $activity->lab_required,
+            'terminalKey' => $workspace['terminal'] ?? null
+                ? \App\Support\LabWorkspace::storageKey($progress->fellow_id . ':' . $activity->id, $workspace['terminal']['name']) : null,
+        ];
     }
 
     /**
@@ -371,6 +406,8 @@ class CurriculumController extends Controller
             'reflection' => 'nullable|string|max:2000',
             'ai_used' => 'required|in:yes,no',
             'ai_used_how' => 'required_if:ai_used,yes|nullable|string|max:1000',
+            'attach_terminal' => 'nullable|boolean',
+            'terminal_history' => 'nullable|string|max:600000',
         ], [
             'ai_used.required' => 'Tell us whether you used AI tools for this submission.',
             'ai_used_how.required_if' => 'Briefly describe how you used AI tools.',
@@ -438,6 +475,10 @@ class CurriculumController extends Controller
         }
         if ($contractResult) {
             $data['contract'] = ['ok' => true, 'pending' => true, 'base' => $contractResult['base']];
+        }
+        // Browser labs: the commands typed in the lab terminal, only if the fellow chose to attach them.
+        if (!empty($validated['attach_terminal']) && ($this->labForSubmit($progress)['terminalKey'] ?? null)) {
+            $data['terminal_history'] = \App\Services\LabCheckService::cleanHistory($validated['terminal_history'] ?? '[]');
         }
 
         try {

@@ -6,7 +6,7 @@
 @include('partials.track.styles')
 @php
     $skillLabels = collect($experience?->skills() ?? [])->pluck('label', 'key');
-    $kindIcon = ['sql' => '🗄️', 'python' => '🐍', 'javascript' => '🟨', 'quiz' => '❓'];
+    $kindIcon = ['sql' => '🗄️', 'python' => '🐍', 'javascript' => '🟨', 'quiz' => '❓', 'flag' => '🚩'];
 @endphp
 <style>
     .pl-stat { border-radius: 14px; padding: 16px; background: rgba(15, 20, 29, 0.6); border: 1px solid rgba(148, 163, 184, 0.15); }
@@ -33,9 +33,10 @@
     <div class="grid md:grid-cols-2 gap-3">
         @if($weeklyCase)
             <a href="{{ route('detective.show', $weeklyCase) }}" class="pl-daily block">
-                <span class="tx-chip">🕵️ Data Detective · this week</span>
+                @php $detective = \App\Support\TrackExperience::for($track)->detective(); @endphp
+                <span class="tx-chip">🕵️ {{ $detective['name'] }} · this week</span>
                 <p class="text-white font-semibold text-lg mt-2">{{ $weeklyCase->title }}</p>
-                <p class="text-dark-300 text-sm">A mystery on the real sales data. Investigate, answer, earn {{ $weeklyCase->xp }} XP.</p>
+                <p class="text-dark-300 text-sm">{{ $detective['blurb'] }} {{ $weeklyCase->xp }} XP.</p>
             </a>
         @endif
         <a href="{{ route('flash-review.index') }}" class="pl-daily block">

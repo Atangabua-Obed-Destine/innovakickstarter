@@ -49,7 +49,11 @@ class DetectiveService
         abort_unless($question, 404);
         $expected = $case->answer_key[$key] ?? null;
 
-        if (($question['kind'] ?? '') === 'number') {
+        if (($question['kind'] ?? '') === 'text') {
+            // Incident cases: an IP, an account, a domain, a hash... compared as HMAC hashes after normalising.
+            $correct = is_scalar($value) && is_string($expected)
+                && \App\Support\LabAnswer::matches((string) $value, (string) ($question['normalize'] ?? 'case_insensitive'), [$expected], $case->answerSalt($key));
+        } elseif (($question['kind'] ?? '') === 'number') {
             $clean = str_replace([' ', ',', 'FCFA', 'XAF', '%'], '', trim((string) $value));
             $correct = is_numeric($clean) && is_string($expected) && hash_equals($expected, hash('sha256', self::canonicalNumber((float) $clean)));
         } else {

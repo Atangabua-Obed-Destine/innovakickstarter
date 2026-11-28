@@ -109,6 +109,33 @@
         </div>
         @endif
 
+        {{-- Browser labs: lab questions found, and the terminal history if the fellow attaches it --}}
+        @if(!empty($lab))
+        <div class="card p-6" x-data="labAttach(@js($lab['terminalKey']), @js((bool) old('attach_terminal')))">
+            <h3 class="text-white font-semibold mb-3">🧪 Your lab work</h3>
+            @if($lab['summary'])
+                @include('partials.lesson.lab-evidence', ['summary' => $lab['summary']])
+                @if($lab['required'] && $lab['summary']['found'] < $lab['summary']['total'])
+                    <p class="text-amber-300 text-sm mt-3">This activity needs every lab question found before you submit. <a href="{{ route('curriculum.activity.show', $progress->curriculumActivity) }}#lab-questions" class="underline">Go back to the lab questions</a>.</p>
+                @endif
+            @endif
+            @if($lab['terminalKey'])
+                <div class="mt-4 pt-4 border-t border-dark-700">
+                    <label class="flex items-start gap-2 cursor-pointer">
+                        <input type="checkbox" name="attach_terminal" value="1" x-model="attach" class="mt-1 accent-primary-500" :disabled="!history.length">
+                        <span class="text-dark-200 text-sm">Attach my lab terminal history: the <b class="text-white" x-text="history.length"></b> commands I typed in this browser (not their output). Your reviewer sees how you investigated. Optional.</span>
+                    </label>
+                    <p class="text-dark-500 text-xs mt-1" x-show="!history.length">No commands found in this browser for this lab yet (the history stays on the device and browser you used).</p>
+                    <input type="hidden" name="terminal_history" :value="attach ? JSON.stringify(history) : ''">
+                    <details class="mt-2" x-show="attach && history.length" x-cloak>
+                        <summary class="cursor-pointer text-primary-300 text-sm">See what will be attached</summary>
+                        <pre class="mt-2 text-xs text-dark-200 bg-dark-800 rounded-lg p-3" style="white-space: pre-wrap; word-break: break-all; max-height: 240px; overflow-y: auto;" x-text="history.map((c, i) => String(i + 1).padStart(4) + '  ' + c).join('\n')"></pre>
+                    </details>
+                </div>
+            @endif
+        </div>
+        @endif
+
         {{-- Backend projects: API contract check --}}
         @if(!empty($progress->curriculumActivity->api_contract['checks']))
             @include('partials.lesson.api-contract', ['progress' => $progress])
@@ -284,6 +311,11 @@ function showTell(checkUrl, csrf, initial) {
             this.busy = false;
         },
     };
+}
+function labAttach(key, attached) {
+    let history = [];
+    try { const snap = key ? JSON.parse(localStorage.getItem(key) || 'null') : null; history = snap && Array.isArray(snap.history) ? snap.history.map(String).slice(-1000) : []; } catch (e) { history = []; }
+    return { history, attach: attached && history.length > 0 };
 }
 function useStructure() {
     const t = document.getElementById('evidence_text');

@@ -1,13 +1,21 @@
 @extends('layouts.app')
 
-@section('title', $case->title . ' · Data Detective')
+@section('title', $case->title . ' · ' . ($experience?->detective()['name'] ?? 'Data Detective'))
 
 @section('content')
 @include('partials.track.styles')
 @php
+    // Incident Detective cases investigate a lab dataset (logs, alerts, packets) and/or a lab terminal; Data Detective uses the track's data.
+    $dataset = $workspace['dataset'] ?? null;
+    $terminal = $workspace['terminal'] ?? null;
     $config = [
-        'tables' => $practiceConfig['sql_tables'] ?? [],
-        'files' => $practiceConfig['python_files'] ?? [],
+        'tables' => $dataset ? $dataset['tables'] : ($practiceConfig['sql_tables'] ?? []),
+        'types' => $dataset['types'] ?? [],
+        'files' => $dataset ? [] : ($practiceConfig['python_files'] ?? []),
+        'python' => !$dataset,
+        'sqlStart' => $dataset ? "-- Investigate here. Example:\nSELECT * FROM " . array_key_first($dataset['tables']) . "\nLIMIT 20;" : null,
+        'terminal' => $terminal ? ['scenarioUrl' => url($terminal['url']), 'storageKey' => \App\Support\LabWorkspace::storageKey(auth()->id() . ':case:' . $case->id, $terminal['name'])] : null,
+        'start' => ($case->workspace['type'] ?? ($dataset ? 'sql' : 'terminal')) === 'terminal' && $terminal ? 'terminal' : 'sql',
         'canonUrl' => asset('course-files/practice/practice_canon.py'),
         'answerUrl' => route('detective.answer', $case),
         'revealUrl' => route('detective.reveal', $case),
@@ -51,14 +59,30 @@
         <div class="card p-5 space-y-3 lg:col-span-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-white font-semibold">🔍 Investigate</h3>
-                <div class="flex gap-2">
-                    <button type="button" class="btn-secondary text-xs px-3 py-1.5" :class="lang === 'sql' ? 'is-picked' : ''" @click="switchTo('sql')">SQL</button>
-                    <button type="button" class="btn-secondary text-xs px-3 py-1.5" @click="switchTo('python')">Python (pandas)</button>
+                <div class="flex flex-wrap gap-2">
+                    @if($terminal)<button type="button" class="btn-secondary text-xs px-3 py-1.5" @click="switchTo('terminal')">⌨️ Terminal</button>@endif
+                    @if($config['tables'])<button type="button" class="btn-secondary text-xs px-3 py-1.5" :class="lang === 'sql' ? 'is-picked' : ''" @click="switchTo('sql')">SQL</button>@endif
+                    @if($config['python'])<button type="button" class="btn-secondary text-xs px-3 py-1.5" @click="switchTo('python')">Python (pandas)</button>@endif
                 </div>
             </div>
+            @if($terminal)
+                <div x-show="lang === 'terminal'" @if($config['start'] !== 'terminal') x-cloak @endif><div x-ref="term"><div x-ignore></div></div></div>
+            @endif
+            @if($dataset)
+                <div class="space-y-1" x-show="lang === 'sql'">
+                    <p class="text-dark-400 text-xs">{{ $dataset['description'] }}</p>
+                    @foreach($dataset['info'] as $t)
+                        <details class="text-xs"><summary class="cursor-pointer"><code class="text-primary-300">{{ $t['name'] }}</code> <span class="text-dark-400">{{ $t['description'] }}</span></summary>
+                            <p class="text-dark-300 mt-1 mb-2" style="padding-left: 1rem;">@foreach($t['columns'] as $c)<code class="text-white">{{ $c['name'] }}</code> <span class="text-dark-500">{{ $c['type'] }}</span>{{ $c['description'] ? ' · ' . $c['description'] : '' }}<br>@endforeach</p>
+                        </details>
+                    @endforeach
+                </div>
+            @else
             <p class="text-dark-500 text-xs" x-show="lang === 'sql'">Tables: <code>sales</code> (Jan-Jun 2026, four branches) and <code>branches</code>. About 1 MB to load, once.</p>
             <p class="text-dark-500 text-xs" x-show="lang === 'python'" x-cloak>Files in <code>/data/</code>: nkwen_traders_ch2_sales.csv, nkwen_traders_branches.csv, nkwen_traders_sales.csv. First run downloads about 22 MB, once.</p>
-            <textarea class="pl-editor" x-model="code" spellcheck="false" @keydown.ctrl.enter.prevent="run()" @keydown.tab.prevent="code += '    '"></textarea>
+            @endif
+            <div x-show="lang !== 'terminal'" @if($config['start'] === 'terminal') x-cloak @endif class="space-y-3">
+            <textarea class="pl-editor" x-model="code" spellcheck="false" @keydown.ctrl.enter.prevent="run()" @keydown.tab.prevent="code += '    '" aria-label="Your query"></textarea>
             <div class="flex items-center gap-2">
                 <button type="button" class="btn btn-primary btn-sm" :disabled="busy" @click="run()">▶ Run</button>
                 <span class="text-dark-400 text-sm" x-text="status"></span>
@@ -73,6 +97,7 @@
                     </table>
                 </div>
             </template>
+            </div>
             @if(!empty($case->hints))
                 <div x-data="{ shown: 0 }" class="pt-2">
                     <template x-for="(h, i) in @js($case->hints)" :key="i"><p class="text-dark-300 text-sm" x-show="i < shown">💡 <span x-text="h"></span></p></template>
@@ -89,7 +114,11 @@
                     <div class="lesson-md text-sm">{{ \App\Support\LessonMarkdown::render($q['prompt']) }}</div>
                     <template x-if="correct.includes('{{ $q['key'] }}')"><p class="text-green-400 text-sm font-semibold mt-2">✓ Solved</p></template>
                     <div x-show="!correct.includes('{{ $q['key'] }}')" class="mt-2 space-y-2">
-                        @if($q['kind'] === 'number')
+                        @if($q['kind'] === 'text')
+                            <input type="text" x-model="value" maxlength="{{ \App\Services\LabCheckService::MAX_ANSWER }}" autocomplete="off" autocapitalize="off" spellcheck="false"
+                                   placeholder="{{ ['ip' => 'An IP address', 'hash_lower' => 'A hash'][$q['normalize'] ?? ''] ?? 'Your answer' }}" aria-label="Your answer"
+                                   class="w-full bg-dark-800 border border-dark-600 rounded-lg px-3 py-2 text-white text-sm focus:border-primary-500" style="font-size: 16px; font-family: ui-monospace, Menlo, Consolas, monospace;">
+                        @elseif($q['kind'] === 'number')
                             <div class="flex items-center gap-2">
                                 <input type="text" inputmode="decimal" x-model="value" placeholder="Your number" class="flex-1 bg-dark-800 border border-dark-600 rounded-lg px-3 py-2 text-white text-sm focus:border-primary-500">
                                 @if(!empty($q['unit']))<span class="text-dark-400 text-sm">{{ $q['unit'] }}</span>@endif
@@ -140,19 +169,22 @@
 </div>
 
 @push('scripts')
-<script src="{{ asset('course-files/practice/practice-lab.js') }}?v=1"></script>
+<script src="{{ asset('course-files/practice/practice-lab.js') }}?v=2"></script>
+@if($terminal)<script src="{{ asset('js/iks-terminal.js') }}?v=1"></script>@endif
 <script>
 function detectiveCase(cfg) {
-    const starters = { sql: "-- Investigate here. Example:\nSELECT Branch, COUNT(*) AS sales, SUM(TotalSale_FCFA) AS revenue\nFROM sales\nGROUP BY Branch;", python: "import pandas as pd\nsales = pd.read_csv('/data/nkwen_traders_ch2_sales.csv')\nprint(sales.head())" };
+    const starters = { sql: cfg.sqlStart || "-- Investigate here. Example:\nSELECT Branch, COUNT(*) AS sales, SUM(TotalSale_FCFA) AS revenue\nFROM sales\nGROUP BY Branch;", python: "import pandas as pd\nsales = pd.read_csv('/data/nkwen_traders_ch2_sales.csv')\nprint(sales.head())" };
     return {
-        lang: 'sql', code: starters.sql, busy: false, status: '', error: '', output: '', result: null,
-        correct: cfg.correct, xpGained: 0, solutionHtml: @js($solutionHtml),
-        switchTo(l) { this.lang = l; this.code = starters[l]; this.error = ''; this.output = ''; this.result = null; },
+        lang: cfg.start === 'terminal' && cfg.terminal ? 'terminal' : 'sql', code: starters.sql, busy: false, status: '', error: '', output: '', result: null,
+        correct: cfg.correct, xpGained: 0, solutionHtml: @js($solutionHtml), term: null,
+        init() { if (this.lang === 'terminal') this.$nextTick(() => this.mountTerm()); },
+        mountTerm() { if (!this.term && cfg.terminal && this.$refs.term && window.IksTerminal) this.term = window.IksTerminal.mount(this.$refs.term.firstElementChild, cfg.terminal); },
+        switchTo(l) { this.lang = l; if (l === 'terminal') { this.$nextTick(() => this.mountTerm()); return; } this.code = starters[l]; this.error = ''; this.output = ''; this.result = null; },
         async run() {
             this.busy = true; this.error = ''; this.output = ''; this.result = null;
             try {
                 if (this.lang === 'sql') {
-                    this.result = await window.PracticeLab.runSql(this.code, { tables: cfg.tables, ordered: true, onStatus: s => this.status = s });
+                    this.result = await window.PracticeLab.runSql(this.code, { tables: cfg.tables, types: cfg.types, ordered: true, onStatus: s => this.status = s });
                 } else {
                     const r = await window.PracticeLab.runPython(this.code + '\nanswer = None', { setup: '', needsPandas: true, files: cfg.files, canonUrl: cfg.canonUrl, onStatus: s => this.status = s });
                     this.output = r.output; if (r.error) this.error = r.error;

@@ -21,6 +21,11 @@
         'csrf' => csrf_token(),
         'solved' => $solved,
         'xp' => (int) round($challenge->xp * ($isDaily ? 1.5 : 1)),
+        // Security lab (flag) challenges: the terminal scenario and/or log dataset to investigate.
+        'terminal' => !empty($workspace['terminal']) ? ['scenarioUrl' => url($workspace['terminal']['url']), 'storageKey' => \App\Support\LabWorkspace::storageKey(auth()->id() . ':practice:' . $challenge->id, $workspace['terminal']['name'])] : null,
+        'labTables' => $workspace['dataset']['tables'] ?? [],
+        'labTypes' => $workspace['dataset']['types'] ?? [],
+        'labStart' => !empty($workspace['dataset']) ? 'SELECT * FROM ' . array_key_first($workspace['dataset']['tables']) . ' LIMIT 20;' : '',
     ];
 @endphp
 <style>
@@ -63,6 +68,54 @@
                 </label>
             @endforeach
             <button type="button" class="btn btn-primary" :disabled="option === null || busy" @click="checkQuiz()">Check answer</button>
+        </div>
+    @elseif($challenge->kind === 'flag')
+        {{-- Security lab: investigate in the lab, then type what you found --}}
+        @if(!empty($workspace['terminal']))
+            <div class="card p-6 space-y-2">
+                <h3 class="text-white font-semibold">⌨️ Lab terminal</h3>
+                <div x-ref="term"><div x-ignore></div></div>
+                <p class="text-dark-500 text-xs">A simulated Linux machine in your browser: no command reaches a real server.</p>
+            </div>
+        @endif
+        @if(!empty($workspace['dataset']))
+            <div class="card p-6 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-white font-semibold">🗄️ {{ $workspace['dataset']['title'] }}</h3>
+                    <button type="button" class="btn-secondary text-xs px-3 py-1.5" @click="labSql = cfg.labStart">Reset</button>
+                </div>
+                <div class="space-y-1">
+                    @foreach($workspace['dataset']['info'] as $t)
+                        <details class="text-sm"><summary class="cursor-pointer"><code class="text-primary-300">{{ $t['name'] }}</code> <span class="text-dark-400">{{ $t['description'] }}</span></summary>
+                            <p class="text-dark-300 text-xs mt-1 mb-2" style="padding-left: 1rem;">@foreach($t['columns'] as $c)<code class="text-white">{{ $c['name'] }}</code> <span class="text-dark-500">{{ $c['type'] }}</span>{{ $c['description'] ? ' · ' . $c['description'] : '' }}<br>@endforeach</p>
+                        </details>
+                    @endforeach
+                </div>
+                <textarea class="pl-editor" style="min-height: 140px;" x-model="labSql" spellcheck="false" autocapitalize="off" @keydown.tab.prevent="labSql += '    '" @keydown.ctrl.enter.prevent="runQuery()" aria-label="SQL query"></textarea>
+                <div class="flex items-center gap-2">
+                    <button type="button" class="btn btn-secondary" :disabled="busy" @click="runQuery()">▶ Run query</button>
+                    <span class="text-dark-400 text-sm" x-show="status" x-text="status"></span>
+                </div>
+                <template x-if="error"><div class="pl-out text-amber-300" x-text="error"></div></template>
+                <template x-if="result && result.columns && result.columns.length">
+                    <div class="overflow-x-auto">
+                        <p class="text-dark-500 text-xs mb-1" x-text="result.rows.length + ' row(s)' + (result.rows.length > 100 ? ', showing the first 100' : '')"></p>
+                        <table class="pl-table">
+                            <thead><tr><template x-for="c in result.columns" :key="c"><th x-text="c"></th></template></tr></thead>
+                            <tbody><template x-for="(r, i) in result.rows.slice(0, 100)" :key="i"><tr><template x-for="(v, j) in r" :key="j"><td class="text-dark-200" x-text="v === null ? 'NULL' : v"></td></template></tr></template></tbody>
+                        </table>
+                    </div>
+                </template>
+            </div>
+        @endif
+        <div class="card p-6 space-y-3">
+            <h3 class="text-white font-semibold">🚩 Your answer</h3>
+            <p class="text-dark-400 text-sm">Type exactly what you found{{ ['ip' => ' (an IP address)', 'number' => ' (a number)', 'hash_lower' => ' (a hash)', 'case_insensitive' => ' (upper or lower case both work)'][$challenge->normalize] ?? '' }}. Flags look like <code>IKS{...}</code>.</p>
+            <form class="flex flex-col sm:flex-row gap-2" @submit.prevent="checkFlag()">
+                <input type="text" x-model="answer" maxlength="{{ \App\Services\LabCheckService::MAX_ANSWER }}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"
+                       class="w-full bg-dark-800 border border-dark-600 rounded-lg px-4 py-2.5 text-white placeholder-dark-500 focus:border-primary-500" style="font-size: 16px; font-family: ui-monospace, Menlo, Consolas, monospace;">
+                <button type="submit" class="btn btn-primary flex-shrink-0" :disabled="busy || !answer.trim()">Check answer</button>
+            </form>
         </div>
     @else
         {{-- SQL / Python --}}
@@ -135,13 +188,28 @@
 </div>
 
 @push('scripts')
-<script src="{{ asset('course-files/practice/practice-lab.js') }}?v=1"></script>
+<script src="{{ asset('course-files/practice/practice-lab.js') }}?v=2"></script>
+@if($challenge->kind === 'flag' && !empty($workspace['terminal']))<script src="{{ asset('js/iks-terminal.js') }}?v=1"></script>@endif
 <script>
 function practiceRunner(cfg) {
     return {
         kind: cfg.kind, starter: cfg.starter, code: cfg.starter, option: null,
         busy: false, status: '', error: '', output: '', preview: '', result: null, schema: null,
         verdict: null, hint: '', xpGained: 0, canReveal: false, explanationHtml: '',
+        cfg, answer: '', labSql: cfg.labStart, term: null,
+        init() {
+            if (cfg.terminal && this.$refs.term && window.IksTerminal) this.term = window.IksTerminal.mount(this.$refs.term.firstElementChild, cfg.terminal);
+        },
+        async runQuery() {
+            this.busy = true; this.error = ''; this.result = null;
+            try { this.result = await window.PracticeLab.runSql(this.labSql, { tables: cfg.labTables, types: cfg.labTypes, ordered: true, onStatus: s => this.setStatus(s) }); }
+            catch (e) { this.error = String(e.message || e); }
+            this.busy = false; this.status = '';
+        },
+        async checkFlag() {
+            this.busy = true; this.verdict = null;
+            try { await this.submit({ answer: this.answer }); } finally { this.busy = false; }
+        },
         insertTab(e) {
             const el = e.target, s = el.selectionStart;
             this.code = this.code.slice(0, s) + '    ' + this.code.slice(el.selectionEnd);

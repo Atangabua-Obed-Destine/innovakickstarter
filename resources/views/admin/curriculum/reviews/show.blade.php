@@ -121,6 +121,14 @@
                 </div>
                 @endif
 
+                @php $labEvidence = $progress->evidence['lab'] ?? null; @endphp
+                @if($progress->curriculumActivity?->hasLabChecks() || !empty($labEvidence['terminal_history']))
+                <div class="mb-4">
+                    <p class="text-dark-500 text-xs font-medium uppercase tracking-wider mb-1">Browser lab</p>
+                    @include('partials.lesson.lab-evidence', ['summary' => app(\App\Services\LabCheckService::class)->summary($progress->curriculumActivity, $labEvidence)])
+                </div>
+                @endif
+
                 @if($progress->show_tell_video)
                 <div class="mb-4">
                     <p class="text-dark-500 text-xs font-medium uppercase tracking-wider mb-1">Show &amp; Tell video</p>

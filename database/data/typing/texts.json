@@ -385,6 +385,53 @@
       "return response()->json(['message' => 'Not enough stock'], 409);",
       "$this->getJson('/api/products')->assertOk();",
       "public function branch(): BelongsTo\n{\n    return $this->belongsTo(Branch::class);\n}"
+    ],
+    "bash-security": [
+      "sudo grep \"Failed password\" /var/log/auth.log | tail -n 20",
+      "grep \"Failed password\" /var/log/auth.log | awk '{print $(NF-3)}' | sort | uniq -c | sort -rn | head",
+      "last -n 10",
+      "sudo ss -tulpn",
+      "ps aux --sort=-%cpu | head -n 10",
+      "find / -perm -4000 -type f 2>/dev/null",
+      "find /tmp -type f -mmin -60 -ls",
+      "sha256sum /usr/bin/ssh > ssh.sha256 && sha256sum -c ssh.sha256",
+      "sudo crontab -l -u deploy",
+      "ls -la /etc/cron.d /var/spool/cron/crontabs",
+      "stat -c '%a %U %n' /etc/shadow /etc/passwd",
+      "chmod 700 ~/.ssh && chmod 600 ~/.ssh/authorized_keys",
+      "awk -F: '$3 == 0 {print $1}' /etc/passwd",
+      "sudo journalctl -u ssh --since \"1 hour ago\"",
+      "grep -Ei \"error|denied|failed\" /var/log/syslog | wc -l",
+      "sudo ufw status verbose",
+      "id && groups && sudo -l",
+      "strings suspicious.bin | grep -Ei \"http|tcp|/bin/sh\"",
+      "cut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -n 5",
+      "grep -c \" 404 \" /var/log/nginx/access.log",
+      "sudo lsof -i -P -n | grep ESTABLISHED",
+      "echo \"c2VjdXJpdHk=\" | base64 -d"
+    ],
+    "powershell": [
+      "Get-LocalUser | Select-Object Name, Enabled, LastLogon",
+      "Get-LocalGroupMember -Group \"Administrators\"",
+      "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 20",
+      "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4720} | Format-List TimeCreated, Message",
+      "Get-Process | Sort-Object CPU -Descending | Select-Object -First 10",
+      "Get-NetTCPConnection -State Established | Select-Object LocalPort, RemoteAddress, RemotePort, OwningProcess",
+      "Get-Service | Where-Object { $_.Status -eq 'Running' }",
+      "Get-ScheduledTask | Where-Object { $_.State -ne 'Disabled' } | Select-Object TaskName, TaskPath",
+      "Get-FileHash C:\\Users\\Public\\update.exe -Algorithm SHA256",
+      "Get-ItemProperty HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+      "Get-MpComputerStatus | Select-Object AntivirusEnabled, RealTimeProtectionEnabled",
+      "Get-NetFirewallProfile | Select-Object Name, Enabled",
+      "Get-ChildItem -Path C:\\Users -Recurse -Filter *.ps1 -ErrorAction SilentlyContinue",
+      "Get-Acl C:\\Scripts\\backup.ps1 | Format-List",
+      "Test-NetConnection -ComputerName 10.10.30.5 -Port 445",
+      "Resolve-DnsName sync-update.example",
+      "Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 5",
+      "Select-String -Path C:\\Logs\\*.log -Pattern \"failed\" | Measure-Object",
+      "whoami /groups",
+      "Get-ComputerInfo | Select-Object OsName, OsVersion, CsName",
+      "Get-EventLog -LogName System -EntryType Error -Newest 10"
     ]
   },
   "track_code": {
@@ -402,10 +449,21 @@
       "bash"
     ],
     "cybersecurity": [
-      "bash"
+      "bash-security",
+      "powershell"
     ],
     "ai-ml-engineering": [
       "python"
     ]
+  },
+  "code_labels": {
+    "python": "Python",
+    "sql": "SQL",
+    "javascript": "JavaScript",
+    "html": "HTML",
+    "php": "PHP",
+    "bash": "Bash",
+    "bash-security": "Bash",
+    "powershell": "PowerShell"
   }
 }

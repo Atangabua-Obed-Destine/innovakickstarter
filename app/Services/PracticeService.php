@@ -38,7 +38,8 @@ class PracticeService
     }
 
     /**
-     * Check an answer. $payload: ['canonical' => string] for SQL/Python, ['option' => int] for quizzes.
+     * Check an answer. $payload: ['canonical' => string] for SQL/Python, ['option' => int] for quizzes,
+     * ['answer' => string] for security lab (flag) challenges.
      *
      * @return array{correct: bool, xp: int, first_solve: bool, explanation: ?string, hint: ?string, attempts: int, can_reveal: bool}
      */
@@ -47,6 +48,8 @@ class PracticeService
         app(FellowActivityService::class)->record($fellow, 'practice');
         $correct = match ($challenge->kind) {
             'quiz' => isset($payload['option']) && (int) $payload['option'] === (int) $challenge->answer_index,
+            'flag' => is_string($payload['answer'] ?? null) && $challenge->expected_hash !== null
+                && \App\Support\LabAnswer::matches($payload['answer'], $challenge->normalize ?: 'exact', [$challenge->expected_hash], $challenge->flagSalt()),
             default => is_string($payload['canonical'] ?? null) && $challenge->expected_hash !== null
                 && hash_equals($challenge->expected_hash, hash('sha256', $payload['canonical'])),
         };

@@ -1,0 +1,630 @@
+ts,host,event_id,account,logon_type,src_ip,process,message
+2026-03-13 18:01:47,WS-ACCT-02,4624,c.mbarga,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:02:58,WS-HR-01,4624,b.fonkou,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:03:47,WS-IT-01,4624,d.tchoua,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:03:50,WS-HR-01,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 18:04:47,WS-SALES-01,4634,d.tchoua,3,,,An account was logged off.
+2026-03-13 18:06:05,WS-IT-01,4624,c.mbarga,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:09:34,WS-SALES-01,4624,e.nkeng,3,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:10:27,WS-IT-01,4624,b.fonkou,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:11:40,WS-IT-01,4625,h.ewane,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 18:11:46,WS-OPS-01,4624,b.fonkou,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:13:27,WS-ACCT-02,4624,c.mbarga,2,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:13:41,WS-ACCT-02,4634,a.ngono,3,,,An account was logged off.
+2026-03-13 18:14:00,WS-SALES-01,4624,f.atangana,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:14:08,WS-OPS-01,4634,f.atangana,3,,,An account was logged off.
+2026-03-13 18:14:14,WS-OPS-01,4625,g.biya,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 18:15:29,WS-ACCT-01,4634,h.ewane,2,,,An account was logged off.
+2026-03-13 18:16:22,WS-OPS-01,4634,b.fonkou,3,,,An account was logged off.
+2026-03-13 18:16:51,WS-SALES-01,4624,c.mbarga,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:17:46,WS-HR-01,4634,d.tchoua,2,,,An account was logged off.
+2026-03-13 18:19:13,WS-IT-01,4624,c.mbarga,11,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:19:14,WS-ACCT-01,4624,a.ngono,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:21:38,WS-IT-01,4634,e.nkeng,2,,,An account was logged off.
+2026-03-13 18:22:16,WS-SALES-01,4634,d.tchoua,2,,,An account was logged off.
+2026-03-13 18:22:17,WS-HR-01,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 18:22:32,WS-HR-01,4624,a.ngono,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:22:44,WS-IT-01,4634,h.ewane,3,,,An account was logged off.
+2026-03-13 18:23:42,WS-ACCT-02,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 18:24:02,WS-IT-01,4634,c.mbarga,3,,,An account was logged off.
+2026-03-13 18:26:06,WS-SALES-02,4624,f.atangana,11,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:26:39,WS-SALES-02,4634,f.atangana,2,,,An account was logged off.
+2026-03-13 18:26:51,WS-HR-01,4634,b.fonkou,3,,,An account was logged off.
+2026-03-13 18:26:57,WS-OPS-01,4634,a.ngono,3,,,An account was logged off.
+2026-03-13 18:28:17,WS-OPS-01,4625,a.ngono,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 18:28:38,WS-ACCT-02,4624,d.tchoua,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:31:22,WS-SALES-01,4634,g.biya,3,,,An account was logged off.
+2026-03-13 18:33:23,WS-ACCT-01,4624,d.tchoua,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:33:57,WS-ACCT-02,4634,e.nkeng,2,,,An account was logged off.
+2026-03-13 18:34:17,WS-ACCT-01,4625,g.biya,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 18:35:25,WS-HR-01,4624,b.fonkou,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:37:09,WS-ACCT-01,4625,d.tchoua,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 18:37:26,WS-ACCT-01,4624,e.nkeng,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:37:26,WS-ACCT-01,4624,a.ngono,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:38:00,WS-OPS-01,4634,a.ngono,3,,,An account was logged off.
+2026-03-13 18:38:30,WS-SALES-02,4624,a.ngono,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:38:59,WS-OPS-02,4634,b.fonkou,3,,,An account was logged off.
+2026-03-13 18:39:31,WS-SALES-02,4625,a.ngono,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 18:40:14,WS-HR-01,4634,h.ewane,3,,,An account was logged off.
+2026-03-13 18:40:28,WS-ACCT-01,4624,g.biya,3,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:43:03,WS-SALES-02,4624,d.tchoua,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:43:15,WS-SALES-02,4634,e.nkeng,2,,,An account was logged off.
+2026-03-13 18:48:13,WS-ACCT-02,4634,d.tchoua,3,,,An account was logged off.
+2026-03-13 18:48:28,WS-OPS-01,4624,c.mbarga,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:49:40,WS-SALES-02,4634,c.mbarga,2,,,An account was logged off.
+2026-03-13 18:50:20,WS-SALES-01,4634,d.tchoua,2,,,An account was logged off.
+2026-03-13 18:51:12,WS-HR-01,4624,b.fonkou,3,10.10.30.14,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:52:16,WS-IT-01,4624,b.fonkou,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:52:25,WS-IT-01,4634,d.tchoua,2,,,An account was logged off.
+2026-03-13 18:52:37,WS-SALES-01,4624,h.ewane,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:53:20,WS-OPS-02,4624,e.nkeng,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:53:40,WS-OPS-01,4624,e.nkeng,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:53:49,WS-ACCT-01,4624,c.mbarga,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:54:38,WS-HR-01,4634,a.ngono,2,,,An account was logged off.
+2026-03-13 18:55:12,WS-ACCT-02,4624,f.atangana,2,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:56:27,WS-HR-01,4634,h.ewane,3,,,An account was logged off.
+2026-03-13 18:57:13,WS-IT-01,4624,g.biya,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:58:17,WS-IT-01,4634,e.nkeng,3,,,An account was logged off.
+2026-03-13 18:58:42,WS-IT-01,4624,g.biya,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 18:59:46,WS-HR-01,4624,d.tchoua,2,10.10.30.14,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:00:06,WS-SALES-01,4634,h.ewane,3,,,An account was logged off.
+2026-03-13 19:00:09,WS-SALES-02,4634,f.atangana,2,,,An account was logged off.
+2026-03-13 19:01:11,WS-SALES-01,4624,a.ngono,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:02:05,WS-IT-01,4624,a.ngono,10,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:02:42,WS-ACCT-01,4624,e.nkeng,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:03:40,WS-ACCT-02,4624,a.ngono,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:05:34,WS-HR-01,4634,h.ewane,2,,,An account was logged off.
+2026-03-13 19:06:51,WS-ACCT-01,4634,a.ngono,2,,,An account was logged off.
+2026-03-13 19:07:17,WS-ACCT-02,4624,c.mbarga,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:08:16,WS-IT-01,4624,d.tchoua,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:08:45,WS-HR-01,4634,f.atangana,2,,,An account was logged off.
+2026-03-13 19:09:25,WS-SALES-02,4624,e.nkeng,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:10:58,WS-SALES-02,4624,d.tchoua,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:11:21,WS-SALES-02,4624,d.tchoua,2,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:11:49,WS-ACCT-02,4625,g.biya,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 19:11:51,WS-SALES-01,4624,c.mbarga,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:12:24,WS-ACCT-02,4624,c.mbarga,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:13:07,WS-OPS-01,4634,c.mbarga,3,,,An account was logged off.
+2026-03-13 19:13:38,WS-ACCT-02,4624,g.biya,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:14:07,WS-IT-01,4624,g.biya,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:17:11,WS-OPS-01,4624,b.fonkou,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:17:28,WS-HR-01,4634,c.mbarga,3,,,An account was logged off.
+2026-03-13 19:19:17,WS-ACCT-01,4624,c.mbarga,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:20:53,WS-SALES-02,4624,d.tchoua,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:21:01,WS-HR-01,4624,c.mbarga,10,10.10.30.14,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:21:38,WS-ACCT-01,4624,a.ngono,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:22:19,WS-SALES-01,4624,d.tchoua,3,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:22:56,WS-SALES-02,4624,h.ewane,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:23:02,WS-ACCT-02,4634,a.ngono,2,,,An account was logged off.
+2026-03-13 19:23:42,WS-ACCT-02,4624,d.tchoua,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:24:34,WS-ACCT-02,4634,c.mbarga,3,,,An account was logged off.
+2026-03-13 19:24:43,WS-OPS-01,4624,h.ewane,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:25:12,WS-IT-01,4634,c.mbarga,2,,,An account was logged off.
+2026-03-13 19:26:03,WS-IT-01,4625,c.mbarga,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 19:27:04,WS-IT-01,4625,h.ewane,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 19:28:27,WS-HR-01,4634,e.nkeng,2,,,An account was logged off.
+2026-03-13 19:29:48,WS-ACCT-01,4624,a.ngono,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:31:39,WS-HR-01,4624,c.mbarga,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:32:17,WS-ACCT-02,4634,f.atangana,2,,,An account was logged off.
+2026-03-13 19:32:34,WS-ACCT-01,4624,a.ngono,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:33:21,WS-OPS-02,4634,g.biya,3,,,An account was logged off.
+2026-03-13 19:33:49,WS-ACCT-02,4624,f.atangana,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:35:15,WS-IT-01,4634,g.biya,2,,,An account was logged off.
+2026-03-13 19:36:29,WS-ACCT-02,4624,h.ewane,2,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:37:24,WS-ACCT-02,4624,g.biya,11,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:37:32,WS-ACCT-02,4624,b.fonkou,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:39:02,WS-SALES-01,4634,e.nkeng,3,,,An account was logged off.
+2026-03-13 19:40:10,WS-ACCT-02,4624,c.mbarga,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:40:14,WS-SALES-02,4634,h.ewane,2,,,An account was logged off.
+2026-03-13 19:40:32,WS-ACCT-02,4624,e.nkeng,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:40:37,WS-HR-01,4624,d.tchoua,10,10.10.30.14,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:41:55,WS-SALES-02,4624,b.fonkou,2,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:43:08,WS-ACCT-01,4624,b.fonkou,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:43:21,WS-ACCT-01,4624,b.fonkou,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:43:38,WS-ACCT-02,4634,d.tchoua,2,,,An account was logged off.
+2026-03-13 19:44:52,WS-ACCT-02,4634,a.ngono,3,,,An account was logged off.
+2026-03-13 19:45:37,WS-OPS-02,4624,g.biya,2,10.10.30.16,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:46:25,WS-ACCT-01,4624,g.biya,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:49:32,WS-SALES-02,4624,a.ngono,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:50:01,WS-OPS-01,4634,f.atangana,3,,,An account was logged off.
+2026-03-13 19:50:16,WS-OPS-01,4624,g.biya,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:50:55,WS-OPS-01,4624,f.atangana,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:51:14,WS-ACCT-01,4634,e.nkeng,2,,,An account was logged off.
+2026-03-13 19:51:16,WS-OPS-01,4634,c.mbarga,2,,,An account was logged off.
+2026-03-13 19:51:17,WS-OPS-02,4624,e.nkeng,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:51:40,WS-SALES-02,4624,h.ewane,11,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:51:46,WS-SALES-01,4634,f.atangana,3,,,An account was logged off.
+2026-03-13 19:55:08,WS-IT-01,4624,d.tchoua,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:55:18,WS-ACCT-02,4624,f.atangana,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:55:41,WS-ACCT-01,4624,c.mbarga,2,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:55:46,WS-SALES-01,4624,d.tchoua,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:58:11,WS-SALES-02,4624,e.nkeng,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:58:22,WS-ACCT-02,4624,e.nkeng,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:58:39,WS-OPS-02,4624,b.fonkou,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 19:59:07,WS-OPS-01,4624,h.ewane,3,10.10.30.15,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:00:19,WS-IT-01,4624,h.ewane,2,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:01:19,WS-OPS-02,4634,d.tchoua,3,,,An account was logged off.
+2026-03-13 20:01:30,WS-OPS-01,4634,d.tchoua,3,,,An account was logged off.
+2026-03-13 20:01:46,WS-SALES-01,4624,d.tchoua,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:03:18,WS-SALES-01,4624,g.biya,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:05:38,WS-SALES-02,4634,b.fonkou,2,,,An account was logged off.
+2026-03-13 20:06:38,WS-SALES-02,4624,a.ngono,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:07:10,WS-IT-01,4624,b.fonkou,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:08:59,WS-OPS-02,4624,b.fonkou,10,10.10.30.16,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:11:29,WS-ACCT-02,4634,c.mbarga,3,,,An account was logged off.
+2026-03-13 20:14:00,WS-OPS-01,4624,g.biya,10,10.10.30.15,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:14:45,WS-HR-01,4625,g.biya,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 20:15:10,WS-OPS-01,4624,e.nkeng,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:15:16,WS-OPS-02,4634,f.atangana,2,,,An account was logged off.
+2026-03-13 20:17:06,WS-ACCT-02,4625,d.tchoua,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 20:22:04,WS-SALES-02,4625,a.ngono,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 20:22:30,WS-ACCT-02,4624,f.atangana,11,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:23:38,WS-OPS-01,4624,g.biya,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:24:35,WS-IT-01,4625,e.nkeng,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 20:25:26,WS-SALES-02,4624,d.tchoua,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:25:32,WS-ACCT-01,4634,b.fonkou,2,,,An account was logged off.
+2026-03-13 20:26:46,WS-SALES-02,4625,h.ewane,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 20:27:51,WS-ACCT-01,4624,f.atangana,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:28:10,WS-OPS-01,4624,d.tchoua,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:28:26,WS-SALES-01,4624,c.mbarga,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:28:58,WS-ACCT-01,4634,g.biya,3,,,An account was logged off.
+2026-03-13 20:29:06,WS-HR-01,4624,g.biya,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:30:30,WS-OPS-02,4634,f.atangana,3,,,An account was logged off.
+2026-03-13 20:30:43,WS-SALES-02,4624,f.atangana,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:30:52,WS-IT-01,4634,b.fonkou,3,,,An account was logged off.
+2026-03-13 20:31:54,WS-IT-01,4634,g.biya,3,,,An account was logged off.
+2026-03-13 20:32:34,WS-OPS-01,4634,a.ngono,2,,,An account was logged off.
+2026-03-13 20:32:53,WS-SALES-02,4634,b.fonkou,2,,,An account was logged off.
+2026-03-13 20:34:09,WS-ACCT-01,4634,e.nkeng,2,,,An account was logged off.
+2026-03-13 20:34:58,WS-HR-01,4634,d.tchoua,3,,,An account was logged off.
+2026-03-13 20:35:06,WS-HR-01,4634,e.nkeng,2,,,An account was logged off.
+2026-03-13 20:35:16,WS-OPS-01,4625,h.ewane,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 20:35:29,WS-SALES-02,4624,h.ewane,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:35:30,WS-OPS-01,4624,c.mbarga,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:35:41,WS-SALES-02,4625,a.ngono,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 20:36:27,WS-ACCT-01,4624,c.mbarga,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:37:45,WS-ACCT-02,4624,f.atangana,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:38:59,WS-SALES-02,4634,f.atangana,2,,,An account was logged off.
+2026-03-13 20:40:46,WS-OPS-01,4624,g.biya,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:41:32,WS-ACCT-02,4634,f.atangana,3,,,An account was logged off.
+2026-03-13 20:42:19,WS-OPS-01,4624,f.atangana,2,10.10.30.15,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:42:36,WS-SALES-01,4624,h.ewane,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:42:51,WS-HR-01,4624,h.ewane,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:44:02,WS-ACCT-02,4624,h.ewane,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:44:18,WS-SALES-02,4624,h.ewane,11,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:44:37,WS-OPS-01,4634,b.fonkou,2,,,An account was logged off.
+2026-03-13 20:45:26,WS-OPS-01,4624,h.ewane,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:45:48,WS-SALES-01,4634,g.biya,3,,,An account was logged off.
+2026-03-13 20:45:58,WS-SALES-02,4634,g.biya,2,,,An account was logged off.
+2026-03-13 20:48:01,WS-SALES-01,4624,d.tchoua,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:48:11,WS-IT-01,4624,h.ewane,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:48:34,WS-IT-01,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 20:50:34,WS-OPS-02,4634,h.ewane,2,,,An account was logged off.
+2026-03-13 20:51:51,WS-SALES-02,4624,h.ewane,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:52:14,WS-SALES-02,4634,c.mbarga,3,,,An account was logged off.
+2026-03-13 20:52:18,WS-SALES-02,4625,g.biya,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 20:52:26,WS-OPS-01,4634,a.ngono,2,,,An account was logged off.
+2026-03-13 20:52:32,WS-ACCT-01,4624,d.tchoua,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:52:42,WS-SALES-01,4624,d.tchoua,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:52:43,WS-SALES-02,4624,e.nkeng,11,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:52:46,WS-SALES-02,4624,b.fonkou,2,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:52:57,WS-HR-01,4634,a.ngono,3,,,An account was logged off.
+2026-03-13 20:53:43,WS-OPS-01,4624,f.atangana,2,10.10.30.15,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:54:21,WS-ACCT-01,4624,g.biya,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:54:56,WS-SALES-02,4624,a.ngono,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:56:05,WS-IT-01,4624,e.nkeng,10,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:56:29,WS-ACCT-01,4634,c.mbarga,2,,,An account was logged off.
+2026-03-13 20:58:34,WS-IT-01,4624,f.atangana,2,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 20:58:42,WS-OPS-01,4624,b.fonkou,11,10.10.30.15,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:00:10,WS-IT-01,4624,e.nkeng,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:01:54,WS-IT-01,4624,c.mbarga,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:02:03,WS-SALES-02,4624,b.fonkou,11,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:03:04,WS-OPS-01,4625,f.atangana,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 21:06:21,WS-SALES-01,4624,h.ewane,10,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:06:34,WS-SALES-01,4624,g.biya,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:07:07,WS-SALES-01,4624,h.ewane,10,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:08:06,WS-SALES-02,4624,c.mbarga,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:10:08,WS-SALES-02,4624,b.fonkou,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:10:15,WS-ACCT-01,4625,c.mbarga,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 21:12:39,WS-OPS-01,4634,h.ewane,3,,,An account was logged off.
+2026-03-13 21:13:38,WS-SALES-01,4634,h.ewane,2,,,An account was logged off.
+2026-03-13 21:14:14,WS-IT-01,4634,b.fonkou,3,,,An account was logged off.
+2026-03-13 21:15:48,WS-OPS-01,4634,h.ewane,2,,,An account was logged off.
+2026-03-13 21:16:10,WS-SALES-01,4624,b.fonkou,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:17:23,WS-ACCT-02,4634,e.nkeng,3,,,An account was logged off.
+2026-03-13 21:17:53,WS-OPS-01,4624,e.nkeng,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:18:11,WS-IT-01,4634,g.biya,3,,,An account was logged off.
+2026-03-13 21:18:38,WS-SALES-01,4624,d.tchoua,11,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:19:19,WS-ACCT-02,4624,b.fonkou,2,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:19:39,WS-SALES-02,4634,a.ngono,3,,,An account was logged off.
+2026-03-13 21:20:36,WS-SALES-01,4634,b.fonkou,2,,,An account was logged off.
+2026-03-13 21:20:53,WS-IT-01,4624,d.tchoua,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:23:08,WS-SALES-01,4624,g.biya,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:23:17,WS-ACCT-01,4625,c.mbarga,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 21:23:54,WS-SALES-02,4625,e.nkeng,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 21:27:01,WS-SALES-02,4624,g.biya,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:28:56,WS-ACCT-02,4634,g.biya,3,,,An account was logged off.
+2026-03-13 21:29:17,WS-OPS-02,4624,c.mbarga,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:29:45,WS-IT-01,4634,f.atangana,3,,,An account was logged off.
+2026-03-13 21:29:50,WS-ACCT-01,4634,c.mbarga,2,,,An account was logged off.
+2026-03-13 21:31:22,WS-HR-01,4634,d.tchoua,3,,,An account was logged off.
+2026-03-13 21:31:44,WS-SALES-01,4634,c.mbarga,2,,,An account was logged off.
+2026-03-13 21:34:09,WS-SALES-02,4634,h.ewane,2,,,An account was logged off.
+2026-03-13 21:34:16,WS-HR-01,4625,d.tchoua,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 21:37:42,WS-SALES-02,4624,h.ewane,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:38:23,WS-SALES-01,4624,h.ewane,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:38:57,WS-ACCT-02,4634,c.mbarga,3,,,An account was logged off.
+2026-03-13 21:39:01,WS-IT-01,4624,c.mbarga,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:41:03,WS-OPS-01,4634,a.ngono,3,,,An account was logged off.
+2026-03-13 21:41:47,WS-IT-01,4625,a.ngono,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 21:42:11,WS-IT-01,4624,e.nkeng,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:42:21,WS-OPS-01,4624,f.atangana,3,10.10.30.15,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:42:43,WS-IT-01,4634,h.ewane,3,,,An account was logged off.
+2026-03-13 21:43:36,WS-OPS-02,4624,h.ewane,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:43:54,WS-OPS-01,4624,c.mbarga,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:44:04,WS-OPS-02,4634,d.tchoua,3,,,An account was logged off.
+2026-03-13 21:45:09,WS-ACCT-02,4625,g.biya,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 21:46:34,WS-OPS-02,4634,d.tchoua,3,,,An account was logged off.
+2026-03-13 21:46:40,WS-HR-01,4624,h.ewane,2,10.10.30.14,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:47:23,WS-SALES-02,4634,f.atangana,3,,,An account was logged off.
+2026-03-13 21:47:32,WS-IT-01,4624,e.nkeng,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:49:16,WS-IT-01,4624,f.atangana,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:49:45,WS-ACCT-01,4624,b.fonkou,2,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:49:48,WS-ACCT-01,4625,c.mbarga,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 21:49:55,WS-SALES-01,4624,c.mbarga,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:50:05,WS-SALES-01,4624,a.ngono,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:51:57,WS-SALES-01,4625,d.tchoua,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 21:52:29,WS-SALES-02,4624,e.nkeng,2,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:52:35,WS-ACCT-01,4625,h.ewane,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 21:54:01,WS-SALES-02,4625,f.atangana,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 21:54:30,WS-SALES-02,4624,c.mbarga,2,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:54:46,WS-OPS-02,4634,g.biya,3,,,An account was logged off.
+2026-03-13 21:55:57,WS-IT-01,4624,a.ngono,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:55:57,WS-SALES-01,4624,g.biya,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:57:14,WS-ACCT-01,4624,d.tchoua,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 21:57:35,WS-HR-01,4625,h.ewane,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 22:00:37,WS-HR-01,4634,e.nkeng,2,,,An account was logged off.
+2026-03-13 22:08:45,WS-OPS-02,4634,c.mbarga,3,,,An account was logged off.
+2026-03-13 22:13:39,WS-HR-01,4634,e.nkeng,3,,,An account was logged off.
+2026-03-13 22:18:30,WS-HR-01,4624,h.ewane,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 22:20:51,WS-ACCT-02,4634,a.ngono,2,,,An account was logged off.
+2026-03-13 22:21:09,WS-SALES-01,4624,a.ngono,11,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 22:21:50,WS-SALES-02,4634,g.biya,3,,,An account was logged off.
+2026-03-13 22:25:37,WS-ACCT-02,4634,c.mbarga,3,,,An account was logged off.
+2026-03-13 22:29:32,WS-SALES-01,4634,h.ewane,2,,,An account was logged off.
+2026-03-13 22:31:24,WS-OPS-01,4634,f.atangana,3,,,An account was logged off.
+2026-03-13 22:31:52,WS-SALES-01,4625,d.tchoua,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 22:36:30,WS-ACCT-02,4634,d.tchoua,2,,,An account was logged off.
+2026-03-13 22:47:23,WS-OPS-02,4624,a.ngono,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 22:55:44,WS-OPS-01,4624,d.tchoua,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 23:01:52,WS-ACCT-02,4624,d.tchoua,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 23:04:31,WS-OPS-01,4624,d.tchoua,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 23:06:39,WS-SALES-02,4634,f.atangana,2,,,An account was logged off.
+2026-03-13 23:07:20,WS-ACCT-01,4625,c.mbarga,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 23:11:40,WS-ACCT-02,4624,g.biya,10,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 23:11:42,WS-HR-01,4634,f.atangana,2,,,An account was logged off.
+2026-03-13 23:14:07,WS-ACCT-01,4624,c.mbarga,2,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 23:16:02,WS-SALES-02,4624,d.tchoua,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 23:16:14,WS-SALES-01,4624,h.ewane,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 23:35:11,WS-HR-01,4624,e.nkeng,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 23:37:13,WS-SALES-02,4625,c.mbarga,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 23:38:45,WS-ACCT-02,4624,b.fonkou,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 23:44:03,WS-SALES-02,4634,f.atangana,2,,,An account was logged off.
+2026-03-13 23:47:29,WS-IT-01,4634,c.mbarga,2,,,An account was logged off.
+2026-03-13 23:48:02,WS-SALES-01,4625,h.ewane,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-13 23:48:57,WS-ACCT-02,4624,c.mbarga,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-13 23:55:41,WS-HR-01,4624,a.ngono,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 00:08:54,WS-SALES-01,4634,e.nkeng,3,,,An account was logged off.
+2026-03-14 00:15:29,WS-ACCT-01,4624,e.nkeng,2,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 00:15:30,WS-IT-01,4624,f.atangana,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 00:16:10,WS-HR-01,4624,c.mbarga,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 00:19:43,WS-ACCT-02,4634,c.mbarga,2,,,An account was logged off.
+2026-03-14 00:25:47,WS-ACCT-02,4624,a.ngono,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 00:28:28,WS-OPS-02,4634,a.ngono,2,,,An account was logged off.
+2026-03-14 00:28:38,WS-SALES-02,4634,a.ngono,2,,,An account was logged off.
+2026-03-14 00:30:51,WS-IT-01,4634,g.biya,3,,,An account was logged off.
+2026-03-14 00:36:29,WS-ACCT-01,4634,d.tchoua,2,,,An account was logged off.
+2026-03-14 00:50:25,WS-ACCT-01,4625,g.biya,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 00:54:44,WS-ACCT-01,4634,e.nkeng,2,,,An account was logged off.
+2026-03-14 00:57:56,WS-SALES-02,4634,g.biya,2,,,An account was logged off.
+2026-03-14 00:58:34,WS-OPS-02,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 01:01:38,WS-SALES-01,4624,h.ewane,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 01:07:48,WS-SALES-01,4624,g.biya,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 01:10:02,WS-ACCT-02,4624,c.mbarga,3,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 01:12:20,WS-ACCT-02,4634,c.mbarga,2,,,An account was logged off.
+2026-03-14 01:12:36,WS-SALES-02,4624,e.nkeng,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 01:15:27,WS-SALES-01,4624,g.biya,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 01:25:57,WS-OPS-02,4625,h.ewane,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 01:26:27,WS-SALES-01,4624,g.biya,11,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 01:26:48,WS-SALES-01,4624,g.biya,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 01:32:38,WS-HR-01,4634,f.atangana,2,,,An account was logged off.
+2026-03-14 01:36:24,WS-OPS-01,4634,c.mbarga,2,,,An account was logged off.
+2026-03-14 01:39:40,WS-ACCT-01,4624,g.biya,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 01:39:44,WS-ACCT-01,4634,h.ewane,2,,,An account was logged off.
+2026-03-14 01:46:16,WS-HR-01,4634,f.atangana,2,,,An account was logged off.
+2026-03-14 01:50:12,WS-OPS-01,4624,f.atangana,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 01:50:12,WS-SALES-02,4624,h.ewane,3,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 01:54:43,WS-ACCT-02,4624,f.atangana,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 01:58:04,WS-SALES-01,4634,a.ngono,3,,,An account was logged off.
+2026-03-14 02:02:18,WS-OPS-01,4624,c.mbarga,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 02:06:53,WS-ACCT-02,4624,a.ngono,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 02:07:37,WS-ACCT-02,4624,f.atangana,2,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 02:09:26,WS-ACCT-01,4624,b.fonkou,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 02:10:02,WS-ACCT-01,4624,f.atangana,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 02:17:26,WS-ACCT-02,4634,b.fonkou,2,,,An account was logged off.
+2026-03-14 02:30:11,WS-IT-01,4624,e.nkeng,2,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 02:31:18,WS-ACCT-01,4634,e.nkeng,3,,,An account was logged off.
+2026-03-14 02:33:18,WS-SALES-01,4634,a.ngono,2,,,An account was logged off.
+2026-03-14 02:36:17,WS-OPS-02,4624,g.biya,11,10.10.30.16,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 02:42:44,WS-IT-01,4624,c.mbarga,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 02:44:03,WS-OPS-02,4624,f.atangana,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 02:44:19,WS-IT-01,4624,c.mbarga,3,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 02:44:56,WS-IT-01,4624,f.atangana,11,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 02:47:40,WS-SALES-01,4634,d.tchoua,2,,,An account was logged off.
+2026-03-14 02:54:12,WS-OPS-01,4624,b.fonkou,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 02:54:48,WS-SALES-01,4634,e.nkeng,2,,,An account was logged off.
+2026-03-14 02:58:26,WS-IT-01,4634,g.biya,2,,,An account was logged off.
+2026-03-14 03:00:30,WS-ACCT-01,4624,b.fonkou,2,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:01:55,WS-ACCT-02,4625,svc_backup,3,10.10.20.15,-,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 03:01:58,WS-OPS-01,4634,c.mbarga,2,,,An account was logged off.
+2026-03-14 03:01:59,WS-ACCT-02,4625,svc_backup,3,10.10.20.15,-,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 03:02:03,WS-ACCT-02,4625,svc_backup,3,10.10.20.15,-,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 03:02:07,WS-ACCT-02,4625,svc_backup,3,10.10.20.15,-,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 03:02:40,WS-ACCT-02,4624,svc_backup,3,10.10.20.15,-,An account was successfully logged on.
+2026-03-14 03:02:40,WS-ACCT-02,4672,svc_backup,,10.10.20.15,-,Special privileges assigned to new logon.
+2026-03-14 03:05:02,WS-ACCT-02,4720,svc_backup,,,C:\Windows\System32\net.exe,A user account was created. New account: helpdesk2
+2026-03-14 03:05:20,WS-ACCT-02,4732,svc_backup,,,C:\Windows\System32\net.exe,A member was added to a security-enabled local group. Member: helpdesk2 Group: Administrators
+2026-03-14 03:05:44,WS-IT-01,4624,c.mbarga,11,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:08:02,WS-ACCT-02,4634,svc_backup,3,,,An account was logged off.
+2026-03-14 03:09:47,WS-IT-01,4624,d.tchoua,2,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:13:54,WS-ACCT-02,4625,e.nkeng,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 03:14:35,WS-HR-01,4625,g.biya,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 03:16:22,WS-OPS-02,4625,d.tchoua,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 03:16:28,WS-HR-01,4634,d.tchoua,3,,,An account was logged off.
+2026-03-14 03:17:26,WS-OPS-02,4624,c.mbarga,2,10.10.30.16,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:19:10,WS-SALES-01,4634,d.tchoua,3,,,An account was logged off.
+2026-03-14 03:19:21,WS-SALES-02,4624,a.ngono,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:19:34,WS-SALES-01,4624,h.ewane,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:22:12,WS-SALES-02,4624,b.fonkou,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:23:21,WS-OPS-01,4624,f.atangana,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:25:18,WS-HR-01,4624,f.atangana,2,10.10.30.14,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:26:13,WS-OPS-02,4624,a.ngono,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:29:44,WS-SALES-02,4625,e.nkeng,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 03:31:00,WS-OPS-02,4624,g.biya,11,10.10.30.16,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:36:42,WS-ACCT-01,4634,f.atangana,3,,,An account was logged off.
+2026-03-14 03:37:58,WS-OPS-01,4624,h.ewane,11,10.10.30.15,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:38:36,WS-ACCT-02,4625,h.ewane,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 03:39:52,WS-ACCT-01,4624,b.fonkou,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:49:08,WS-ACCT-02,4634,f.atangana,3,,,An account was logged off.
+2026-03-14 03:50:45,WS-IT-01,4634,d.tchoua,2,,,An account was logged off.
+2026-03-14 03:51:08,WS-SALES-02,4624,g.biya,2,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 03:59:43,WS-IT-01,4624,e.nkeng,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 04:00:36,WS-IT-01,4624,a.ngono,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 04:03:06,WS-OPS-02,4624,g.biya,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 04:04:14,WS-HR-01,4634,h.ewane,2,,,An account was logged off.
+2026-03-14 04:04:28,WS-SALES-01,4624,e.nkeng,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 04:07:22,WS-OPS-01,4624,e.nkeng,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 04:07:55,WS-OPS-01,4624,c.mbarga,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 04:12:19,WS-OPS-01,4624,f.atangana,11,10.10.30.15,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 04:12:43,WS-OPS-01,4634,g.biya,2,,,An account was logged off.
+2026-03-14 04:13:02,WS-ACCT-01,4624,a.ngono,2,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 04:15:19,WS-SALES-01,4624,e.nkeng,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 04:24:33,WS-ACCT-01,4634,g.biya,3,,,An account was logged off.
+2026-03-14 04:34:13,WS-IT-01,4625,c.mbarga,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 04:43:36,WS-OPS-01,4624,b.fonkou,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 04:56:20,WS-OPS-01,4634,g.biya,2,,,An account was logged off.
+2026-03-14 05:00:00,WS-ACCT-02,4634,c.mbarga,2,,,An account was logged off.
+2026-03-14 05:01:12,WS-HR-01,4625,d.tchoua,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 05:04:46,WS-HR-01,4624,c.mbarga,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 05:09:25,WS-OPS-01,4634,b.fonkou,3,,,An account was logged off.
+2026-03-14 05:13:39,WS-SALES-01,4624,d.tchoua,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 05:16:51,WS-ACCT-02,4624,c.mbarga,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 05:19:27,WS-IT-01,4634,e.nkeng,2,,,An account was logged off.
+2026-03-14 05:21:27,WS-OPS-01,4624,a.ngono,11,10.10.30.15,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 05:24:39,WS-HR-01,4624,f.atangana,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 05:25:54,WS-ACCT-01,4624,d.tchoua,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 05:26:57,WS-ACCT-02,4634,b.fonkou,3,,,An account was logged off.
+2026-03-14 05:28:51,WS-HR-01,4624,a.ngono,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 05:34:41,WS-OPS-02,4634,d.tchoua,2,,,An account was logged off.
+2026-03-14 05:55:15,WS-ACCT-02,4634,g.biya,3,,,An account was logged off.
+2026-03-14 05:57:24,WS-HR-01,4634,h.ewane,2,,,An account was logged off.
+2026-03-14 05:57:25,WS-HR-01,4624,a.ngono,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 06:03:19,WS-ACCT-01,4624,h.ewane,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 06:09:37,WS-ACCT-02,4624,d.tchoua,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 06:11:41,WS-IT-01,4634,a.ngono,3,,,An account was logged off.
+2026-03-14 06:12:02,WS-SALES-01,4624,a.ngono,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 06:12:04,WS-SALES-02,4634,c.mbarga,3,,,An account was logged off.
+2026-03-14 06:14:10,WS-ACCT-01,4634,f.atangana,2,,,An account was logged off.
+2026-03-14 06:18:24,WS-ACCT-02,4634,d.tchoua,2,,,An account was logged off.
+2026-03-14 06:19:01,WS-OPS-01,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 06:27:15,WS-OPS-02,4624,b.fonkou,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 06:31:15,WS-ACCT-01,4624,b.fonkou,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 06:31:57,WS-ACCT-02,4624,c.mbarga,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 06:34:42,WS-ACCT-01,4634,f.atangana,3,,,An account was logged off.
+2026-03-14 06:44:30,WS-SALES-01,4624,e.nkeng,10,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 06:47:29,WS-HR-01,4625,g.biya,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 06:48:40,WS-IT-01,4624,d.tchoua,2,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 06:53:26,WS-SALES-02,4624,e.nkeng,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 06:56:13,WS-SALES-01,4624,d.tchoua,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 06:59:37,WS-ACCT-02,4624,a.ngono,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:01:29,WS-OPS-01,4634,h.ewane,3,,,An account was logged off.
+2026-03-14 07:01:32,WS-SALES-01,4634,f.atangana,3,,,An account was logged off.
+2026-03-14 07:01:46,WS-SALES-02,4624,e.nkeng,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:01:51,WS-OPS-02,4634,h.ewane,2,,,An account was logged off.
+2026-03-14 07:03:11,WS-SALES-01,4624,a.ngono,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:03:57,WS-ACCT-02,4624,c.mbarga,3,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:06:03,WS-HR-01,4624,d.tchoua,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:06:38,WS-IT-01,4625,d.tchoua,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:07:35,WS-ACCT-02,4625,e.nkeng,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:07:50,WS-HR-01,4624,g.biya,2,10.10.30.14,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:09:32,WS-OPS-02,4634,f.atangana,2,,,An account was logged off.
+2026-03-14 07:09:40,WS-SALES-02,4624,h.ewane,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:10:34,WS-OPS-01,4634,b.fonkou,3,,,An account was logged off.
+2026-03-14 07:10:43,WS-SALES-01,4624,f.atangana,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:11:11,WS-OPS-02,4634,f.atangana,3,,,An account was logged off.
+2026-03-14 07:12:01,WS-OPS-02,4634,a.ngono,2,,,An account was logged off.
+2026-03-14 07:13:19,WS-SALES-01,4624,c.mbarga,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:17:00,WS-OPS-01,4624,d.tchoua,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:17:54,WS-ACCT-01,4634,c.mbarga,3,,,An account was logged off.
+2026-03-14 07:19:03,WS-HR-01,4624,c.mbarga,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:19:26,WS-ACCT-01,4634,a.ngono,3,,,An account was logged off.
+2026-03-14 07:20:13,WS-IT-01,4634,a.ngono,2,,,An account was logged off.
+2026-03-14 07:20:57,WS-IT-01,4625,c.mbarga,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:21:23,WS-SALES-02,4624,e.nkeng,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:21:38,WS-IT-01,4634,e.nkeng,2,,,An account was logged off.
+2026-03-14 07:21:54,WS-OPS-01,4625,a.ngono,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:22:18,WS-SALES-01,4624,b.fonkou,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:22:25,WS-IT-01,4634,f.atangana,3,,,An account was logged off.
+2026-03-14 07:22:35,WS-SALES-01,4624,d.tchoua,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:22:37,WS-SALES-02,4624,h.ewane,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:23:34,WS-HR-01,4624,c.mbarga,3,10.10.30.14,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:24:05,WS-ACCT-01,4634,f.atangana,3,,,An account was logged off.
+2026-03-14 07:25:24,WS-SALES-01,4625,a.ngono,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:25:41,WS-SALES-02,4624,e.nkeng,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:26:12,WS-ACCT-02,4624,d.tchoua,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:27:15,WS-IT-01,4624,g.biya,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:28:51,WS-HR-01,4624,a.ngono,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:29:31,WS-ACCT-01,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:31:09,WS-SALES-02,4634,f.atangana,2,,,An account was logged off.
+2026-03-14 07:32:29,WS-OPS-01,4624,g.biya,10,10.10.30.15,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:32:32,WS-ACCT-01,4624,h.ewane,3,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:35:27,WS-OPS-01,4634,b.fonkou,3,,,An account was logged off.
+2026-03-14 07:35:44,WS-OPS-01,4624,h.ewane,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:36:06,WS-SALES-02,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:36:55,WS-IT-01,4634,a.ngono,3,,,An account was logged off.
+2026-03-14 07:37:15,WS-OPS-01,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:37:56,WS-IT-01,4625,a.ngono,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:38:44,WS-ACCT-01,4625,h.ewane,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:40:07,WS-HR-01,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:40:55,WS-SALES-02,4624,e.nkeng,10,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:41:15,WS-HR-01,4624,d.tchoua,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:41:58,WS-ACCT-01,4624,c.mbarga,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:44:40,WS-ACCT-02,4634,d.tchoua,2,,,An account was logged off.
+2026-03-14 07:45:20,WS-OPS-01,4624,h.ewane,3,10.10.30.15,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:45:54,WS-OPS-01,4624,h.ewane,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:46:14,WS-ACCT-01,4624,a.ngono,2,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:50:24,WS-ACCT-01,4624,f.atangana,2,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:50:32,WS-OPS-02,4624,f.atangana,3,10.10.30.16,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:51:00,WS-ACCT-02,4624,h.ewane,2,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:52:32,WS-ACCT-01,4624,b.fonkou,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:53:09,WS-HR-01,4625,g.biya,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:53:21,WS-ACCT-01,4634,h.ewane,3,,,An account was logged off.
+2026-03-14 07:53:58,WS-ACCT-01,4625,c.mbarga,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:55:03,WS-IT-01,4624,b.fonkou,3,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:55:10,WS-ACCT-02,4624,e.nkeng,11,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:56:06,WS-ACCT-02,4624,c.mbarga,3,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:56:25,WS-HR-01,4634,c.mbarga,2,,,An account was logged off.
+2026-03-14 07:57:22,WS-SALES-01,4624,g.biya,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:57:50,WS-IT-01,4624,d.tchoua,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:57:52,WS-OPS-01,4624,f.atangana,2,10.10.30.15,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:57:52,WS-SALES-01,4625,d.tchoua,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:57:57,WS-HR-01,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 07:58:14,WS-ACCT-01,4624,c.mbarga,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:58:18,WS-SALES-01,4624,h.ewane,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 07:59:34,WS-OPS-01,4625,c.mbarga,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 08:00:21,WS-SALES-01,4634,g.biya,3,,,An account was logged off.
+2026-03-14 08:01:50,WS-ACCT-02,4634,h.ewane,2,,,An account was logged off.
+2026-03-14 08:02:29,WS-ACCT-02,4624,b.fonkou,11,10.10.30.11,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:03:46,WS-ACCT-01,4624,a.ngono,2,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:03:48,WS-ACCT-02,4624,b.fonkou,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:03:53,WS-SALES-01,4634,d.tchoua,2,,,An account was logged off.
+2026-03-14 08:04:39,WS-IT-01,4624,a.ngono,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:05:27,WS-IT-01,4625,a.ngono,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 08:05:53,WS-ACCT-01,4624,h.ewane,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:06:23,WS-HR-01,4625,e.nkeng,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 08:07:17,WS-ACCT-01,4624,d.tchoua,3,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:07:53,WS-SALES-01,4624,a.ngono,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:08:47,WS-HR-01,4624,e.nkeng,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:10:32,WS-ACCT-02,4624,c.mbarga,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:10:34,WS-ACCT-01,4624,d.tchoua,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:11:35,WS-HR-01,4634,h.ewane,2,,,An account was logged off.
+2026-03-14 08:12:15,WS-SALES-01,4624,e.nkeng,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:12:37,WS-OPS-02,4634,h.ewane,3,,,An account was logged off.
+2026-03-14 08:14:56,WS-OPS-01,4634,a.ngono,3,,,An account was logged off.
+2026-03-14 08:16:29,WS-ACCT-02,4634,h.ewane,3,,,An account was logged off.
+2026-03-14 08:16:33,WS-HR-01,4624,e.nkeng,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:17:48,WS-HR-01,4624,g.biya,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:19:58,WS-OPS-02,4624,d.tchoua,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:20:08,WS-SALES-01,4634,h.ewane,3,,,An account was logged off.
+2026-03-14 08:22:16,WS-HR-01,4624,f.atangana,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:22:33,WS-SALES-02,4634,b.fonkou,3,,,An account was logged off.
+2026-03-14 08:24:47,WS-HR-01,4625,g.biya,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 08:24:56,WS-SALES-02,4625,c.mbarga,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 08:26:12,WS-HR-01,4634,b.fonkou,3,,,An account was logged off.
+2026-03-14 08:26:34,WS-OPS-01,4624,e.nkeng,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:27:29,WS-OPS-02,4624,d.tchoua,10,10.10.30.16,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:27:53,WS-ACCT-01,4624,e.nkeng,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:29:02,WS-IT-01,4634,f.atangana,2,,,An account was logged off.
+2026-03-14 08:29:14,WS-HR-01,4624,b.fonkou,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:29:34,WS-SALES-01,4624,a.ngono,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:29:46,WS-IT-01,4624,g.biya,2,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:31:23,WS-SALES-01,4624,h.ewane,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:31:31,WS-ACCT-01,4624,b.fonkou,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:31:37,WS-OPS-02,4634,h.ewane,3,,,An account was logged off.
+2026-03-14 08:37:25,WS-IT-01,4624,a.ngono,3,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:37:38,WS-OPS-02,4624,d.tchoua,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:38:16,WS-ACCT-02,4634,g.biya,3,,,An account was logged off.
+2026-03-14 08:39:04,WS-SALES-01,4624,f.atangana,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:39:06,WS-HR-01,4624,c.mbarga,2,10.10.30.14,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:39:52,WS-ACCT-01,4624,e.nkeng,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:42:15,WS-ACCT-02,4634,f.atangana,3,,,An account was logged off.
+2026-03-14 08:42:22,WS-SALES-02,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 08:44:12,WS-SALES-01,4624,e.nkeng,3,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:44:27,WS-OPS-02,4625,d.tchoua,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 08:44:45,WS-HR-01,4624,a.ngono,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:45:08,WS-SALES-02,4624,g.biya,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:46:12,WS-ACCT-02,4624,f.atangana,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:46:15,WS-SALES-01,4624,f.atangana,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:46:19,WS-OPS-02,4624,d.tchoua,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:46:32,WS-ACCT-01,4624,e.nkeng,2,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:46:48,WS-ACCT-01,4624,g.biya,2,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:48:11,WS-OPS-01,4624,e.nkeng,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:49:04,WS-SALES-01,4624,h.ewane,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:50:01,WS-ACCT-01,4624,h.ewane,2,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:50:28,WS-OPS-01,4624,c.mbarga,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:50:42,WS-ACCT-01,4625,c.mbarga,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 08:51:39,WS-SALES-02,4624,e.nkeng,2,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:52:55,WS-HR-01,4625,d.tchoua,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 08:53:14,WS-ACCT-01,4624,f.atangana,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:54:14,WS-SALES-02,4624,c.mbarga,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:54:25,WS-HR-01,4624,b.fonkou,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:55:27,WS-ACCT-01,4624,g.biya,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:56:15,WS-ACCT-02,4634,a.ngono,3,,,An account was logged off.
+2026-03-14 08:58:05,WS-SALES-02,4624,e.nkeng,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:58:51,WS-ACCT-01,4624,e.nkeng,10,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 08:58:54,WS-IT-01,4624,h.ewane,2,10.10.30.17,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:00:09,WS-ACCT-01,4634,b.fonkou,3,,,An account was logged off.
+2026-03-14 09:00:43,WS-ACCT-01,4624,h.ewane,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:01:51,WS-SALES-01,4624,h.ewane,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:02:01,WS-HR-01,4624,h.ewane,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:02:03,WS-IT-01,4625,h.ewane,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 09:03:13,WS-ACCT-01,4624,a.ngono,3,10.10.30.10,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:05:02,WS-OPS-02,4634,g.biya,3,,,An account was logged off.
+2026-03-14 09:05:32,WS-HR-01,4625,a.ngono,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 09:08:13,WS-ACCT-02,4624,d.tchoua,10,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:09:04,WS-SALES-02,4624,f.atangana,10,10.10.30.13,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:09:30,WS-OPS-01,4624,d.tchoua,10,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:09:31,WS-OPS-02,4624,c.mbarga,2,10.10.30.16,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:10:36,WS-SALES-01,4624,f.atangana,11,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:10:39,WS-OPS-01,4624,h.ewane,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:11:00,WS-OPS-02,4624,a.ngono,3,10.10.30.16,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:11:04,WS-HR-01,4634,c.mbarga,3,,,An account was logged off.
+2026-03-14 09:14:41,WS-ACCT-02,4634,b.fonkou,3,,,An account was logged off.
+2026-03-14 09:14:47,WS-IT-01,4634,b.fonkou,2,,,An account was logged off.
+2026-03-14 09:15:00,WS-SALES-01,4624,b.fonkou,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:15:19,WS-OPS-01,4624,e.nkeng,11,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:16:01,WS-OPS-01,4634,e.nkeng,2,,,An account was logged off.
+2026-03-14 09:16:18,WS-ACCT-02,4625,g.biya,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 09:16:38,WS-SALES-02,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 09:17:40,WS-HR-01,4624,b.fonkou,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:19:46,WS-SALES-01,4624,b.fonkou,2,10.10.30.12,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:20:31,WS-SALES-01,4634,e.nkeng,3,,,An account was logged off.
+2026-03-14 09:21:20,WS-OPS-02,4624,b.fonkou,11,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:21:34,WS-SALES-02,4634,g.biya,2,,,An account was logged off.
+2026-03-14 09:23:44,WS-SALES-02,4634,d.tchoua,2,,,An account was logged off.
+2026-03-14 09:24:00,WS-HR-01,4624,g.biya,3,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:24:41,WS-IT-01,4625,c.mbarga,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 09:26:31,WS-ACCT-01,4624,b.fonkou,2,,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:26:47,WS-SALES-02,4624,f.atangana,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.
+2026-03-14 09:28:25,WS-SALES-02,4625,b.fonkou,2,,C:\Windows\System32\winlogon.exe,An account failed to log on. Reason: unknown user name or bad password.
+2026-03-14 09:28:32,WS-IT-01,4624,f.atangana,2,10.10.30.5,C:\Windows\System32\svchost.exe,An account was successfully logged on.

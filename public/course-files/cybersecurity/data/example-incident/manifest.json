@@ -1,0 +1,363 @@
+{
+ "id": "example-incident",
+ "title": "Example incident: INC-0142 overnight compromise",
+ "description": "Fictional logs from a small client network (web server 10.10.20.15, workstations 10.10.30.x) from 13 March 18:00 to 14 March 09:30 UTC.",
+ "tables": [
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 797,
+   "description": "SSH, sudo and cron events from the Linux web server web-01 (10.10.20.15).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), YYYY-MM-DD HH:MM:SS"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Server that wrote the log"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "sshd, sudo or CRON"
+    },
+    {
+     "name": "event",
+     "type": "TEXT",
+     "description": "failed_password, invalid_user, accepted_password, accepted_publickey, session_opened, session_closed, sudo_denied"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account name tried or used"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Where the connection came from (empty for local events)"
+    },
+    {
+     "name": "src_port",
+     "type": "INTEGER",
+     "description": "Source port"
+    },
+    {
+     "name": "message",
+     "type": "TEXT",
+     "description": "The original log line"
+    }
+   ]
+  },
+  {
+   "name": "web_access",
+   "file": "web_access.csv",
+   "rows": 2460,
+   "description": "Requests to the public website on web-01.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Web server"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "Visitor address"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "GET, POST..."
+    },
+    {
+     "name": "path",
+     "type": "TEXT",
+     "description": "Requested path"
+    },
+    {
+     "name": "status",
+     "type": "INTEGER",
+     "description": "HTTP status code"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "Response size"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "Browser or tool"
+    }
+   ]
+  },
+  {
+   "name": "firewall",
+   "file": "firewall.csv",
+   "rows": 3148,
+   "description": "Connections allowed or blocked by the perimeter firewall.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "action",
+     "type": "TEXT",
+     "description": "ALLOW or DENY"
+    },
+    {
+     "name": "direction",
+     "type": "TEXT",
+     "description": "in (from the internet) or out"
+    },
+    {
+     "name": "proto",
+     "type": "TEXT",
+     "description": "tcp or udp"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "src_port",
+     "type": "INTEGER",
+     "description": "Source port"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination address"
+    },
+    {
+     "name": "dst_port",
+     "type": "INTEGER",
+     "description": "Destination port"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "Bytes in the connection"
+    },
+    {
+     "name": "rule",
+     "type": "TEXT",
+     "description": "Firewall rule that matched"
+    }
+   ]
+  },
+  {
+   "name": "dns_queries",
+   "file": "dns_queries.csv",
+   "rows": 1357,
+   "description": "Names the internal resolver (10.10.20.2) was asked to look up.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "Machine that asked"
+    },
+    {
+     "name": "query",
+     "type": "TEXT",
+     "description": "Domain name asked for"
+    },
+    {
+     "name": "qtype",
+     "type": "TEXT",
+     "description": "Record type"
+    },
+    {
+     "name": "answer",
+     "type": "TEXT",
+     "description": "Address returned"
+    },
+    {
+     "name": "rcode",
+     "type": "TEXT",
+     "description": "NOERROR or NXDOMAIN"
+    }
+   ]
+  },
+  {
+   "name": "alerts",
+   "file": "alerts.csv",
+   "rows": 41,
+   "description": "Alerts from the intrusion detection sensors and the SIEM. Some are false positives.",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "description": "Alert number"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "sensor",
+     "type": "TEXT",
+     "description": "ids-dmz, ids-lan or siem"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "low, medium, high"
+    },
+    {
+     "name": "signature",
+     "type": "TEXT",
+     "description": "What the rule detected"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination"
+    },
+    {
+     "name": "dst_port",
+     "type": "INTEGER",
+     "description": "Destination port"
+    },
+    {
+     "name": "category",
+     "type": "TEXT",
+     "description": "Kind of activity"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "new or closed_false_positive"
+    }
+   ]
+  },
+  {
+   "name": "windows_events",
+   "file": "windows_events.csv",
+   "rows": 629,
+   "description": "Security events from the Windows workstations (10.10.30.x).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Workstation"
+    },
+    {
+     "name": "event_id",
+     "type": "INTEGER",
+     "description": "4624 logon, 4625 failed logon, 4634 logoff, 4672 admin logon, 4720 user created, 4732 added to group"
+    },
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "Account"
+    },
+    {
+     "name": "logon_type",
+     "type": "INTEGER",
+     "description": "2 keyboard, 3 network, 10 remote desktop, 11 cached"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Where a network logon came from"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "Program involved"
+    },
+    {
+     "name": "message",
+     "type": "TEXT",
+     "description": "Event text"
+    }
+   ]
+  },
+  {
+   "name": "packets",
+   "file": "packets.csv",
+   "rows": 1470,
+   "description": "One row per packet captured on web-01's network card between 02:28 and 03:40.",
+   "columns": [
+    {
+     "name": "no",
+     "type": "INTEGER",
+     "description": "Packet number"
+    },
+    {
+     "name": "time",
+     "type": "TEXT",
+     "description": "Time (UTC) with milliseconds"
+    },
+    {
+     "name": "src",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "dst",
+     "type": "TEXT",
+     "description": "Destination address"
+    },
+    {
+     "name": "sport",
+     "type": "INTEGER",
+     "description": "Source port"
+    },
+    {
+     "name": "dport",
+     "type": "INTEGER",
+     "description": "Destination port"
+    },
+    {
+     "name": "proto",
+     "type": "TEXT",
+     "description": "TCP, SSH, DNS, HTTP..."
+    },
+    {
+     "name": "length",
+     "type": "INTEGER",
+     "description": "Bytes on the wire"
+    },
+    {
+     "name": "flags",
+     "type": "TEXT",
+     "description": "TCP flags"
+    },
+    {
+     "name": "info",
+     "type": "TEXT",
+     "description": "Summary, like a Wireshark Info column"
+    }
+   ]
+  }
+ ]
+}

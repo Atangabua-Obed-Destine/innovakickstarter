@@ -172,9 +172,16 @@ class JobMarketService
         $activityIds = TrackCurriculumActivity::where('track_id', $track->id)->pluck('id');
         $progress = FellowCurriculumProgress::where('fellow_id', $fellow->id)->whereIn('curriculum_activity_id', $activityIds)->with('curriculumActivity:id,title,type,interview_config')->get();
         $done = $progress->filter(fn ($p) => $p->status === CurriculumStatus::COMPLETED);
-        $mock = fn (string $type, $rows) => $rows->filter(fn ($p) => $p->curriculumActivity?->type?->value === 'mock_interview' && (($p->curriculumActivity->interview_config['type'] ?? null) === $type));
+        // "technical" = every chapter mock interview except purely behavioural ones, so pathways
+        // whose mocks are case or design interviews (e.g. GRC) count the same as coding ones.
+        $mock = fn (string $type, $rows) => $rows->filter(fn ($p) => $p->curriculumActivity?->type?->value === 'mock_interview'
+            && ($type === 'technical_coding'
+                ? (($p->curriculumActivity->interview_config['type'] ?? null) !== 'behavioral')
+                : (($p->curriculumActivity->interview_config['type'] ?? null) === $type)));
         $sessions = InterviewSession::where('fellow_id', $fellow->id)->where('status', 'completed')->whereNotNull('score')->where(fn ($q) => $q->where('is_practice', false)->orWhereNull('is_practice'))->get(['type', 'score', 'overall_score']);
-        $sessionPassed = fn (string $type) => $sessions->filter(fn ($s) => ($s->type?->value ?? $s->type) === $type && (float) $s->score >= 70)->count();
+        $sessionPassed = fn (string $type) => $sessions->filter(fn ($s) => ($type === 'technical_coding'
+            ? ($s->type?->value ?? $s->type) !== 'behavioral'
+            : ($s->type?->value ?? $s->type) === $type) && (float) $s->score >= 70)->count();
         $practiceSolved = PracticeAttempt::where('fellow_id', $fellow->id)->where('correct', true)->distinct('challenge_id')->count('challenge_id');
         $casesSolved = DetectiveAnswer::where('fellow_id', $fellow->id)->where('correct', true)->distinct('case_id')->count('case_id');
         $projects = $done->filter(fn ($p) => $p->curriculumActivity?->type?->value === 'project')->count();
@@ -197,7 +204,7 @@ class JobMarketService
                 $mock('technical_coding', $done)->count() . ' technical mock interviews passed (3 = ready)', 'Pass the technical mock interview at the end of each chapter.'),
             'take_home' => $status($projects >= 3, $projects > 0, "{$projects} projects approved (3 = ready)", 'Complete chapter projects: they are take-home assignments.'),
             'case' => $status($caseStudies + $casesSolved + $briefs >= 2, $caseStudies + $casesSolved + $briefs > 0,
-                "{$caseStudies} case studies approved, {$casesSolved} Detective cases solved, {$briefs} employer briefs shortlisted", 'Solve Data Detective cases and employer briefs.'),
+                "{$caseStudies} case studies approved, {$casesSolved} Detective cases solved, {$briefs} employer briefs shortlisted", 'Solve ' . \App\Support\TrackExperience::for($track)->detective()['name'] . ' cases and employer briefs.'),
             'presentation' => $status($presentations->where('status', Presentation::STATUS_APPROVED)->isNotEmpty(), $presentations->isNotEmpty(),
                 $presentations->where('status', Presentation::STATUS_APPROVED)->count() . ' presentations approved', 'Present your work at Presentation Day.'),
             'behavioural' => $status($mock('behavioral', $done)->isNotEmpty() || $sessionPassed('behavioral') > 0, $mock('behavioral', $progress)->isNotEmpty(),

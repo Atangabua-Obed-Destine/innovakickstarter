@@ -12,11 +12,12 @@ class PracticeChallenge extends Model
 {
     use HasUuids;
 
-    public const KINDS = ['sql' => 'SQL', 'python' => 'Python', 'javascript' => 'JavaScript', 'quiz' => 'Quick question'];
+    /** "flag": a security lab challenge answered by a string (a flag IKS{...}, an IP, a count...), checked like lab questions. */
+    public const KINDS = ['sql' => 'SQL', 'python' => 'Python', 'javascript' => 'JavaScript', 'quiz' => 'Quick question', 'flag' => 'Security lab'];
 
     protected $fillable = [
         'track_id', 'slug', 'title', 'skill', 'kind', 'difficulty', 'xp', 'prompt', 'starter_code', 'setup', 'hint',
-        'explanation', 'ordered', 'needs_pandas', 'options', 'answer_index', 'expected_hash', 'sort', 'is_active',
+        'explanation', 'ordered', 'needs_pandas', 'options', 'answer_index', 'expected_hash', 'normalize', 'workspace', 'sort', 'is_active',
     ];
 
     protected $hidden = ['answer_index', 'expected_hash', 'explanation'];
@@ -25,6 +26,7 @@ class PracticeChallenge extends Model
     {
         return [
             'options' => 'array',
+            'workspace' => 'array',
             'ordered' => 'boolean',
             'needs_pandas' => 'boolean',
             'is_active' => 'boolean',
@@ -42,6 +44,12 @@ class PracticeChallenge extends Model
     public function attempts(): HasMany
     {
         return $this->hasMany(PracticeAttempt::class, 'challenge_id');
+    }
+
+    /** Salt for a flag challenge's answer hash (see LabAnswer). */
+    public function flagSalt(): string
+    {
+        return 'practice:' . $this->slug;
     }
 
     public function kindLabel(): string

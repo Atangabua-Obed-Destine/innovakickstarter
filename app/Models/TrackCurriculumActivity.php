@@ -84,7 +84,8 @@ class TrackCurriculumActivity extends Model
      * The attributes that are mass assignable.
      */
     /** Admin-only reviewing notes and model answers: never serialised for fellows. */
-    protected $hidden = ['reviewer_guide'];
+    /** Lab answer hashes and their salt are never serialised either (see LabCheckService). */
+    protected $hidden = ['reviewer_guide', 'lab_checks'];
 
     protected $fillable = [
         'track_id',
@@ -114,6 +115,9 @@ class TrackCurriculumActivity extends Model
         'requires_video',
         'pathways',
         'api_contract',
+        'lab',
+        'lab_checks',
+        'lab_required',
         'requires_cross_track',
         'requires_peer_review',
         'ai_review_mode',
@@ -148,6 +152,9 @@ class TrackCurriculumActivity extends Model
             'requires_video' => 'boolean',
             'pathways' => 'array',
             'api_contract' => 'array',
+            'lab' => 'array',
+            'lab_checks' => 'array',
+            'lab_required' => 'boolean',
             'requires_cross_track' => 'boolean',
             'requires_peer_review' => 'boolean',
             'is_active' => 'boolean',
@@ -169,8 +176,15 @@ class TrackCurriculumActivity extends Model
         'requires_video' => false,
         'requires_cross_track' => false,
         'requires_peer_review' => false,
+        'lab_required' => false,
         'is_active' => true,
     ];
+
+    /** Does this activity ask lab questions (flags or values found in a lab)? */
+    public function hasLabChecks(): bool
+    {
+        return !empty($this->lab_checks['checks']);
+    }
 
     /**
      * Boot the model.

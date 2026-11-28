@@ -107,13 +107,16 @@
                         </span>
                     @endif
                 </div>
-                @if($colabUrl || $sandbox || $quickChecks->isNotEmpty())
+                @if($colabUrl || $sandbox || $quickChecks->isNotEmpty() || !empty($labQuestions))
                     <div class="flex flex-wrap items-center gap-2 mt-4">
                         @if($colabUrl)
                             <a href="{{ $colabUrl }}" target="_blank" rel="noopener" class="btn-primary text-sm px-4 py-2">📓 Open starter notebook in Colab ↗</a>
                         @endif
                         @if($sandbox)
-                            <a href="#try-it" class="btn-secondary text-sm px-4 py-2">🧪 Try code here</a>
+                            <a href="#try-it" class="btn-secondary text-sm px-4 py-2">{{ !empty($sandbox['terminal']) || !empty($sandbox['dataset']) ? '🧪 Open the lab' : '🧪 Try code here' }}</a>
+                        @endif
+                        @if(!empty($labQuestions))
+                            <a href="#lab-questions" class="text-dark-300 text-sm hover:text-white">🚩 {{ count($labQuestions) }} lab {{ Str::plural('question', count($labQuestions)) }}{{ $activity->lab_required ? ' (required)' : '' }}</a>
                         @endif
                         @if($quickChecks->isNotEmpty())
                             <span class="text-dark-400 text-sm">⚡ {{ $quickChecks->count() }} quick {{ Str::plural('check', $quickChecks->count()) }} inside</span>
@@ -484,6 +487,9 @@
     @endif
     @if($sandbox)
         @include('partials.lesson.sandbox', ['sandbox' => $sandbox, 'colabUrl' => $colabUrl])
+    @endif
+    @if(!empty($labQuestions))
+        @include('partials.lesson.lab-questions', ['questions' => $labQuestions, 'progress' => $progress, 'activity' => $activity])
     @endif
     @if($activity->instructions && !$lessonSections)
     <div class="card p-6">

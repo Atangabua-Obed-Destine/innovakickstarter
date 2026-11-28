@@ -113,6 +113,30 @@ class LessonController extends Controller
         return response()->json(['ok' => true, 'pending' => true, 'poll' => route('curriculum.contract-check.result', [$progress, $token])]);
     }
 
+    /**
+     * Browser labs: check one lab answer (a flag, or a value found in the logs). The reply only
+     * says found or not yet; attempts and the time found are kept on the progress evidence.
+     */
+    public function labAnswer(Request $request, FellowCurriculumProgress $progress, \App\Services\LabCheckService $labs)
+    {
+        abort_unless($progress->fellow_id === $request->user()->id, 403);
+        $progress->loadMissing('curriculumActivity');
+        abort_unless($progress->curriculumActivity?->hasLabChecks(), 404);
+        if (!in_array($progress->status, [CurriculumStatus::IN_PROGRESS, CurriculumStatus::REJECTED, CurriculumStatus::OVERDUE], true)) {
+            return response()->json(['ok' => false, 'error' => $progress->status->canSubmit()
+                ? 'Start the activity first, then answer the lab questions.'
+                : 'This activity is not open for lab answers (it was submitted or is locked).'], 422);
+        }
+        $data = $request->validate([
+            'key' => ['required', 'string', 'max:40'],
+            'answer' => ['required', 'string', 'max:' . \App\Services\LabCheckService::MAX_ANSWER],
+        ]);
+        $result = $labs->answer($progress, $data['key'], $data['answer']);
+        app(\App\Services\FellowActivityService::class)->record($request->user(), 'step');
+
+        return response()->json(['ok' => true] + $result);
+    }
+
     /** Result of a background API contract check (pending until the job has run). */
     public function contractResult(Request $request, FellowCurriculumProgress $progress, string $token)
     {

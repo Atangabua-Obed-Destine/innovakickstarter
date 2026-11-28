@@ -34,14 +34,18 @@ class TypingService
         return collect($this->lessons())->firstWhere('key', $key);
     }
 
-    /** Code languages for the fellow's track (Data Science: python and sql). */
+    /**
+     * Code snippets for the fellow's track (Data Science: python and sql; Cybersecurity: defensive
+     * bash and PowerShell). "lang" is the display name from code_labels (e.g. "PowerShell").
+     */
     public function codeFor(User $fellow): array
     {
         $slug = FellowTrack::where('fellow_id', $fellow->id)->where('is_primary', true)->first()?->track?->slug;
         $langs = $this->texts()['track_code'][$slug] ?? ['python'];
         $code = $this->texts()['code'] ?? [];
+        $labels = $this->texts()['code_labels'] ?? [];
 
-        return collect($langs)->flatMap(fn ($l) => array_map(fn ($c) => ['lang' => $l, 'code' => $c], $code[$l] ?? []))->all();
+        return collect($langs)->flatMap(fn ($l) => array_map(fn ($c) => ['lang' => $labels[$l] ?? $l, 'set' => $l, 'code' => $c], $code[$l] ?? []))->all();
     }
 
     protected function sentences(int $n): array

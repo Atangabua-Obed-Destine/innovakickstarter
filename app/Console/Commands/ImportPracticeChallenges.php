@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\DB;
  * Load Practice Lab challenges from a private JSON file. Expected answers are
  * stored only as SHA-256 hashes of their canonical form; solutions stay in the
  * file. Challenges missing from the file are deactivated (attempts are kept).
+ *
+ * Security labs: "kind": "flag" with a plain "answer" (a flag IKS{...} or a value found in the lab),
+ * "normalize" (exact | case_insensitive | ip | number | hash_lower) and an optional "workspace"
+ * ({"type": "terminal", "scenario": "..."} or {"type": "sql", "dataset": "..."}). The answer is
+ * stored as an HMAC hash keyed with the app key; it never reaches the page.
  */
 class ImportPracticeChallenges extends Command
 {
@@ -39,8 +44,18 @@ class ImportPracticeChallenges extends Command
                 $errors[] = "{$label}: duplicate slug.";
             }
             $slugs[] = $c['slug'] ?? null;
-            if (!in_array($c['kind'] ?? '', ['sql', 'python', 'javascript', 'quiz'], true)) {
-                $errors[] = "{$label}: kind must be sql, python, javascript or quiz.";
+            if (!in_array($c['kind'] ?? '', array_keys(PracticeChallenge::KINDS), true)) {
+                $errors[] = "{$label}: kind must be sql, python, javascript, quiz or flag.";
+            } elseif ($c['kind'] === 'flag') {
+                if (!is_scalar($c['answer'] ?? null) || trim((string) $c['answer']) === '') {
+                    $errors[] = "{$label}: a flag challenge needs a plain \"answer\" (it is hashed on import).";
+                }
+                if (!in_array($c['normalize'] ?? 'exact', \App\Support\LabAnswer::MODES, true)) {
+                    $errors[] = "{$label}: normalize must be one of " . implode(', ', \App\Support\LabAnswer::MODES) . '.';
+                }
+                if (!empty($c['workspace'])) {
+                    array_push($errors, ...\App\Support\LabWorkspace::errors($track->slug, $c['workspace'], $label));
+                }
             } elseif ($c['kind'] === 'quiz') {
                 if (count($c['options'] ?? []) < 2 || !isset($c['options'][$c['answer_index'] ?? -1])) {
                     $errors[] = "{$label}: a quiz needs options and a valid answer_index.";
@@ -81,7 +96,13 @@ class ImportPracticeChallenges extends Command
                         'needs_pandas' => (bool) ($c['needs_pandas'] ?? false),
                         'options' => $c['kind'] === 'quiz' ? array_values($c['options']) : null,
                         'answer_index' => $c['kind'] === 'quiz' ? (int) $c['answer_index'] : null,
-                        'expected_hash' => $c['kind'] === 'quiz' ? null : hash('sha256', $c['expected_canonical']),
+                        'expected_hash' => match ($c['kind']) {
+                            'quiz' => null,
+                            'flag' => \App\Support\LabAnswer::hash(\App\Support\LabAnswer::normalize((string) $c['answer'], $c['normalize'] ?? 'exact'), 'practice:' . $c['slug']),
+                            default => hash('sha256', $c['expected_canonical']),
+                        },
+                        'normalize' => $c['kind'] === 'flag' ? ($c['normalize'] ?? 'exact') : null,
+                        'workspace' => !empty($c['workspace']) ? array_intersect_key((array) $c['workspace'], array_flip(['type', 'scenario', 'dataset'])) : null,
                         'sort' => $i,
                         'is_active' => true,
                     ]
