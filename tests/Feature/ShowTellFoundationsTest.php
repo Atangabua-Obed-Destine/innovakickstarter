@@ -177,4 +177,52 @@ class ShowTellFoundationsTest extends TestCase
         $this->assertNull(app(PreSubmitCheckService::class)->clarity(['rating' => 'clear'], '  '));
         $this->assertSame('okay', app(PreSubmitCheckService::class)->clarity(['rating' => 'brilliant'], 'text')['rating']);
     }
+
+    /** The Base Camp lessons that exist (storage/app/private/foundations/foundations.json). */
+    private const BASE_CAMP_LESSONS = [
+        'computer' => ['computer-files-and-folders', 'computer-downloads-and-zip', 'computer-shortcuts-and-browser', 'computer-drive-and-safety'],
+        'maths' => ['maths-fractions-decimals-rounding', 'maths-percentages', 'maths-averages-ratios', 'maths-tables-negatives-order'],
+        'english' => ['english-reading-instructions', 'english-instruction-words', 'english-clear-answers', 'english-professional-messages'],
+        'spreadsheets' => ['spreadsheets-rows-columns-cells', 'spreadsheets-formulas-sum-average', 'spreadsheets-min-max-count', 'spreadsheets-sort-filter-freeze'],
+        'typing' => [],
+    ];
+
+    public function test_every_cybersecurity_skill_points_to_real_base_camp_lessons_with_a_reason(): void
+    {
+        $skills = ['networking', 'network_security', 'linux', 'windows_ad', 'security_fundamentals', 'cryptography', 'iam', 'email_phishing', 'endpoint_security', 'siem_logs',
+            'incident_response', 'threat_intel', 'fraud', 'vuln_management', 'pentest', 'web_appsec', 'scripting', 'cloud_security', 'grc_risk', 'frameworks', 'documentation', 'communication'];
+        $links = app(FoundationLinkService::class);
+        foreach ($skills as $skill) {
+            $this->assertArrayHasKey($skill, FoundationLinkService::BY_SKILL, "{$skill} has no Base Camp link");
+            foreach (FoundationLinkService::BY_SKILL[$skill] as $area => $lessons) {
+                $this->assertArrayHasKey($area, self::BASE_CAMP_LESSONS, "{$skill}: unknown Base Camp area {$area}");
+                $this->assertSame([], array_diff($lessons, self::BASE_CAMP_LESSONS[$area]), "{$skill}: lesson not in Base Camp");
+            }
+            $activity = new TrackCurriculumActivity(['type' => 'research', 'skills' => [$skill], 'description' => 'Read it.']);
+            foreach ($links->needs($activity) as $area => $need) {
+                $this->assertNotEmpty($need['why'], "{$skill}: no reason given for {$area}");
+            }
+        }
+    }
+
+    public function test_a_cybersecurity_log_lesson_needs_tables_and_time_zones(): void
+    {
+        $this->areas();
+        $m = TrackMilestone::where('track_id', $this->track->id)->orderBy('sequence_order')->first();
+        $lesson = TrackCurriculumActivity::create(['track_id' => $this->track->id, 'milestone_id' => $m->id, 'title' => 'Failed logins', 'type' => 'research',
+            'description' => 'Search the auth log. Times are in UTC; Cameroon is WAT (UTC+1).', 'skills' => ['siem_logs', 'incident_response'],
+            'career_capital_category' => 'technical', 'points' => 10, 'is_active' => true, 'is_required' => true, 'sequence_order' => 5]);
+
+        $needs = app(FoundationLinkService::class)->needs($lesson);
+        $this->assertContains('spreadsheets-sort-filter-freeze', $needs['spreadsheets']['lessons']);
+        $this->assertContains('english-instruction-words', $needs['english']['lessons']);
+        $this->assertContains('it uses times and time zones (UTC and WAT)', $needs['english']['why']);
+        $this->assertArrayHasKey('typing', $needs);
+
+        // Typing (the trainer) and the areas Base Camp has (English here) reach the fellow's card, with real lesson links.
+        $card = collect(app(FoundationLinkService::class)->forFellow($this->fellow, $lesson))->keyBy('key');
+        $this->assertSame(['typing', 'english'], $card->keys()->all());
+        $this->assertSame(route('typing.index'), $card['typing']['lessons'][0]['url']);
+        $this->assertSame('Clear answers', $card['english']['lessons'][0]['title']);
+    }
 }

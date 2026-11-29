@@ -39,6 +39,8 @@ class GlossaryService
                     'example' => (string) ($t['example'] ?? ''),
                     'chapter' => (int) ($t['chapter'] ?? 1),
                     'case_sensitive' => (bool) ($t['case_sensitive'] ?? false),
+                    // Words that, right after the term, mean it is NOT the term (e.g. "log" in "log in").
+                    'not_before' => array_values(array_filter((array) ($t['not_before'] ?? []), 'is_string')),
                 ])->unique('key')->values()->all();
         });
     }
@@ -73,7 +75,7 @@ class GlossaryService
         foreach ($terms as $t) {
             $pos = null;
             foreach ([$t['term'], ...$t['aliases']] as $word) {
-                $p = $this->position($text, $word, $t['case_sensitive']);
+                $p = $this->position($text, $word, $t['case_sensitive'], $t['not_before'] ?? []);
                 if ($p !== null && ($pos === null || $p < $pos)) {
                     $pos = $p;
                 }
@@ -97,9 +99,10 @@ class GlossaryService
         }, $found);
     }
 
-    private function position(string $text, string $word, bool $caseSensitive): ?int
+    private function position(string $text, string $word, bool $caseSensitive, array $notBefore = []): ?int
     {
-        $pattern = '/(?<![\p{L}\p{N}_])' . preg_quote($word, '/') . '(?![\p{L}\p{N}_])/u' . ($caseSensitive ? '' : 'i');
+        $after = $notBefore ? '(?!\s+(?:' . implode('|', array_map(fn ($w) => preg_quote($w, '/'), $notBefore)) . ')(?![\p{L}\p{N}_]))' : '';
+        $pattern = '/(?<![\p{L}\p{N}_])' . preg_quote($word, '/') . '(?![\p{L}\p{N}_])' . $after . '/u' . ($caseSensitive ? '' : 'i');
 
         return preg_match($pattern, $text, $m, PREG_OFFSET_CAPTURE) ? $m[0][1] : null;
     }

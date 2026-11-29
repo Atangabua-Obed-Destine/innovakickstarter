@@ -77,6 +77,28 @@ class PathwayTest extends TestCase
         return collect($this->m)->filter(fn ($m) => $m->fresh()->isUnlockedFor($u))->keys()->all();
     }
 
+    public function test_daily_cards_follow_the_fellows_own_route(): void
+    {
+        foreach (['core' => 1, 'back' => 2, 'front' => 3, 'fs' => 4, 'team' => 5] as $code => $chapter) {
+            \App\Models\FlashCard::create(['track_id' => $this->track->id, 'key' => "card-{$code}", 'chapter' => $chapter, 'question' => "Q {$code}?",
+                'options' => ['A', 'B'], 'answer_index' => 0, 'explanation' => 'E.', 'is_active' => true]);
+        }
+        $flash = app(\App\Services\FlashReviewService::class);
+
+        // A frontend fellow past the core is on the frontend chapter, never stuck on the backend one.
+        $u = $this->fellow('frontend');
+        $this->complete($u, 'core');
+        $this->assertSame(3, $flash->currentChapter($u, $this->track));
+        $keys = $flash->todaysCards($u, $this->track)->pluck('key')->sort()->values()->all();
+        $this->assertSame(['card-core', 'card-front'], $keys, 'Only cards from the shared chapter and their own pathway.');
+
+        // A backend minor adds that chapter's cards; full-stack-only chapters never appear.
+        $v = $this->fellow('frontend', ['back']);
+        $this->complete($v, 'core');
+        $this->complete($v, 'front');
+        $this->assertSame(['card-back', 'card-core', 'card-front'], $flash->todaysCards($v, $this->track)->pluck('key')->sort()->values()->all());
+    }
+
     public function test_tracks_without_pathways_behave_as_before(): void
     {
         $plain = Track::create(['name' => 'Plain', 'slug' => 'plain', 'category' => 'technical', 'description' => 'D.', 'is_active' => true]);

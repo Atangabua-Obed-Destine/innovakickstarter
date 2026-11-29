@@ -1,0 +1,305 @@
+{
+ "id": "px-practice-logs",
+ "title": "Practice pack: one day of logs from four clients (27 Nov 2026)",
+ "description": "Practice Lab only. Five log tables from different Wouri Shield clients on the same day, plus an intel feed and a scan. Each table says where it comes from. Everything is fictional.",
+ "tables": [
+  {
+   "name": "web_access",
+   "file": "web_access.csv",
+   "rows": 2471,
+   "description": "Nkwen Traders web servers (shop.nkwen.example and api.nkwen.example), 27 Nov 2026",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "site name"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "visitor address"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "HTTP method"
+    },
+    {
+     "name": "path",
+     "type": "TEXT",
+     "description": "path and query string"
+    },
+    {
+     "name": "status",
+     "type": "INTEGER",
+     "description": "HTTP status code"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "bytes sent back"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "browser or tool name"
+    },
+    {
+     "name": "referrer",
+     "type": "TEXT",
+     "description": "previous page, if any"
+    }
+   ]
+  },
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 269,
+   "description": "Mbengwi Savings Bank VPN gateway msb-vpn01, 27 Nov 2026",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "system that logged it"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "vpn, sshd, mungocash-app..."
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "account name"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "where the login came from"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "password, password+mfa, pin, publickey"
+    },
+    {
+     "name": "raw",
+     "type": "TEXT",
+     "description": "the original log line"
+    }
+   ]
+  },
+  {
+   "name": "dns_queries",
+   "file": "dns_queries.csv",
+   "rows": 5461,
+   "description": "Mungo Mobile internal DNS resolver, 27 Nov 2026, 08:00-12:00 UTC",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "computer that asked"
+    },
+    {
+     "name": "query",
+     "type": "TEXT",
+     "description": "name looked up"
+    },
+    {
+     "name": "qtype",
+     "type": "TEXT",
+     "description": "A, AAAA, MX, TXT..."
+    },
+    {
+     "name": "answer",
+     "type": "TEXT",
+     "description": "answer given (empty if none)"
+    },
+    {
+     "name": "rcode",
+     "type": "TEXT",
+     "description": "NOERROR or NXDOMAIN"
+    }
+   ]
+  },
+  {
+   "name": "threat_intel",
+   "file": "threat_intel.csv",
+   "rows": 31,
+   "description": "Indicators shared with the Watch Floor (fictional feeds)",
+   "columns": [
+    {
+     "name": "indicator",
+     "type": "TEXT",
+     "description": "the IOC value"
+    },
+    {
+     "name": "type",
+     "type": "TEXT",
+     "description": "domain, ip or sha256"
+    },
+    {
+     "name": "source",
+     "type": "TEXT",
+     "description": "feed name"
+    },
+    {
+     "name": "first_seen",
+     "type": "TEXT",
+     "description": "UTC date first reported"
+    },
+    {
+     "name": "confidence",
+     "type": "INTEGER",
+     "description": "0-100"
+    },
+    {
+     "name": "tlp",
+     "type": "TEXT",
+     "description": "sharing label"
+    },
+    {
+     "name": "tags",
+     "type": "TEXT",
+     "description": "semicolon-separated tags"
+    }
+   ]
+  },
+  {
+   "name": "firewall",
+   "file": "firewall.csv",
+   "rows": 2335,
+   "description": "Bamenda Hillside Hospital edge firewall (public address 203.0.113.5), 27 Nov 2026",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "action",
+     "type": "TEXT",
+     "description": "allow or deny"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "source"
+    },
+    {
+     "name": "src_port",
+     "type": "INTEGER",
+     "description": "source port"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "destination"
+    },
+    {
+     "name": "dst_port",
+     "type": "INTEGER",
+     "description": "destination port"
+    },
+    {
+     "name": "proto",
+     "type": "TEXT",
+     "description": "tcp or udp"
+    },
+    {
+     "name": "rule_id",
+     "type": "TEXT",
+     "description": "firewall rule that decided"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "bytes in the session"
+    }
+   ]
+  },
+  {
+   "name": "vulns",
+   "file": "vulns.csv",
+   "rows": 52,
+   "description": "Nkwen Traders vulnerability scan NKT-2026-11B (fictional CVE ids)",
+   "columns": [
+    {
+     "name": "scan_id",
+     "type": "TEXT",
+     "description": "scan"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "host name"
+    },
+    {
+     "name": "ip",
+     "type": "TEXT",
+     "description": "address"
+    },
+    {
+     "name": "port",
+     "type": "INTEGER",
+     "description": "port (0 = host-wide)"
+    },
+    {
+     "name": "cve",
+     "type": "TEXT",
+     "description": "fictional lab CVE id"
+    },
+    {
+     "name": "title",
+     "type": "TEXT",
+     "description": "finding"
+    },
+    {
+     "name": "cvss",
+     "type": "REAL",
+     "description": "CVSS base score"
+    },
+    {
+     "name": "epss",
+     "type": "REAL",
+     "description": "EPSS probability (0-1), empty if none"
+    },
+    {
+     "name": "kev",
+     "type": "INTEGER",
+     "description": "1 = in the KEV catalogue"
+    },
+    {
+     "name": "first_seen",
+     "type": "TEXT",
+     "description": "date first found"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "open or fixed"
+    }
+   ]
+  }
+ ]
+}

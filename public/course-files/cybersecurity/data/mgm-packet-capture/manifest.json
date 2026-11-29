@@ -1,0 +1,65 @@
+{
+ "id": "mgm-packet-capture",
+ "title": "Mungo Mobile: server switch capture, 20 minutes",
+ "description": "FICTIONAL training data. Monday 9 Nov 2026, 10:00-10:20 UTC (Cameroon time is UTC+1). A packet capture from the server switch of Mungo Mobile S.A. (Bonapriso, Douala), exported from Wireshark as one row per packet. The same packets are in mgm-capture.pcap in this folder, for Wireshark. Servers: mgm-ftp01 10.40.40.21 (legacy FTP drop), mgm-crm01 10.40.50.20 (customer care CRM, HTTPS), mgm-dns01 10.40.1.53, mgm-mon01 10.40.40.40 (monitoring). Staff workstations 10.40.20.0/24 and extra laptops 10.40.21.0/24, Wi-Fi 10.40.100.0/24.",
+ "tables": [
+  {
+   "name": "packets",
+   "file": "packets.csv",
+   "rows": 1502,
+   "description": "One row per captured packet, like the Wireshark packet list (File > Export Packet Dissections > As CSV).",
+   "columns": [
+    {
+     "name": "no",
+     "type": "INTEGER",
+     "description": "Packet number (No. column in Wireshark)"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Capture time, ISO-8601 UTC with milliseconds"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "src_port",
+     "type": "INTEGER",
+     "description": "Source port"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination address"
+    },
+    {
+     "name": "dst_port",
+     "type": "INTEGER",
+     "description": "Destination port"
+    },
+    {
+     "name": "protocol",
+     "type": "TEXT",
+     "description": "Highest protocol Wireshark recognised: TCP, FTP, FTP-DATA, TLSv1.3, SSH, DNS"
+    },
+    {
+     "name": "length",
+     "type": "INTEGER",
+     "description": "Frame length in bytes"
+    },
+    {
+     "name": "tcp_flags",
+     "type": "TEXT",
+     "description": "TCP flags set, e.g. SYN or SYN, ACK or RST, ACK (empty for UDP)"
+    },
+    {
+     "name": "info",
+     "type": "TEXT",
+     "description": "Summary, like the Info column in Wireshark"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+rule_id,position,src,dst,service,action,comment,hits_90d,last_hit
+131,1,10.50.1.10,10.50.0.1,tcp/443,ALLOW,Firewall admin page from the IT PC,212,2026-11-01T16:02:11Z
+122,2,any,10.50.0.1,any,DENY,Protect the firewall itself,1822,2026-11-02T05:40:09Z
+124,3,internet,10.50.0.30,tcp/443,ALLOW,Patient portal HTTPS,912400,2026-11-02T07:59:58Z
+133,4,internet,10.50.0.30,tcp/80,ALLOW,Patient portal HTTP (redirects to HTTPS),40120,2026-11-02T07:58:31Z
+117,5,internet,10.50.3.22,tcp/3389,ALLOW,Lab analyser vendor remote support - temporary (2023),15934,2026-11-02T03:12:44Z
+108,6,10.50.1.0/24,10.50.0.20,tcp/443,ALLOW,Clinical PCs to EMR,2104330,2026-11-02T07:59:59Z
+104,7,10.50.20.0/24,10.50.0.20,tcp/443,ALLOW,Staff Wi-Fi tablets to EMR,340211,2026-11-02T07:59:41Z
+139,8,10.50.0.20,10.50.0.21,tcp/445,ALLOW,EMR saves scanned documents on the file server,512077,2026-11-02T07:59:59Z
+113,9,10.50.0.0/16,10.50.0.2,udp/53,ALLOW,DNS to the internal resolver,3301876,2026-11-02T07:59:59Z
+137,10,10.50.0.0/16,10.50.0.5,"tcp/88,389,445",ALLOW,Windows logon to the domain controller,1209554,2026-11-02T07:59:57Z
+116,11,10.50.1.0/24,10.50.3.22,tcp/8080,ALLOW,Clinical PCs read lab results,410022,2026-11-02T07:55:02Z
+121,12,10.50.1.0/24,10.50.0.41,tcp/443,ALLOW,Pharmacy system,288410,2026-11-02T07:57:13Z
+123,13,10.50.1.0/24,10.50.0.21,tcp/445,ALLOW,Staff file shares,655901,2026-11-02T07:59:30Z
+102,14,10.50.100.0/24,10.50.0.21,tcp/445,ALLOW,Guest Wi-Fi to file server (visitors print forms),1203,2026-11-01T18:22:40Z
+129,15,10.50.0.0/24,10.50.0.50,tcp/22,ALLOW,Servers send backups to the backup server,2710,2026-11-02T01:30:12Z
+120,16,10.50.0.50,internet,tcp/443,ALLOW,Backup server copies offsite (cloud storage),92,2026-11-02T02:10:44Z
+103,17,10.50.1.0/24,10.50.0.60,tcp/104,ALLOW,Radiology viewers to PACS (DICOM),18320,2026-11-02T07:40:51Z
+126,18,10.50.0.0/16,10.50.5.10,tcp/23,ALLOW,Infusion pump gateway admin (telnet),44,2026-10-29T10:15:02Z
+118,19,10.50.1.10,10.50.0.0/16,any,ALLOW,IT PC full access for support,8044,2026-11-02T07:31:19Z
+136,20,10.50.0.0/16,internet,"tcp/80,443",ALLOW,Web browsing for staff,1830456,2026-11-02T07:59:59Z
+106,21,10.50.100.0/24,internet,"tcp/80,443",ALLOW,Guest Wi-Fi internet,988001,2026-11-02T07:59:59Z
+111,22,10.50.100.0/24,10.50.0.0/16,any,DENY,Isolate guest Wi-Fi from the hospital network,3401,2026-11-02T07:21:05Z
+112,23,internet,10.50.2.10,tcp/8000,ALLOW,CCTV remote viewing for the security company,2307,2026-11-02T06:44:20Z
+115,24,10.50.0.20,internet,any,ALLOW,EMR server outbound (vendor updates),66012,2026-11-02T07:59:12Z
+132,25,10.50.0.0/16,internet,udp/123,ALLOW,Time synchronisation,41100,2026-11-02T07:59:00Z
+110,26,10.50.1.0/24,10.50.4.0/24,tcp/9100,ALLOW,Printing,52004,2026-11-02T07:50:33Z
+140,27,10.50.0.0/16,10.50.0.21,tcp/21,ALLOW,Old FTP drop for the document scanner (scanner replaced 2024),0,2024-03-18T09:12:00Z
+128,28,internet,10.50.0.31,tcp/22,ALLOW,SSH to the old website server for the developer (contract ended 2025),0,2025-06-30T14:51:27Z
+105,29,10.50.1.0/24,10.50.0.30,tcp/443,ALLOW,Staff access to the portal admin page,7201,2026-11-01T15:12:08Z
+135,30,10.50.0.0/16,10.50.0.99,tcp/1433,ALLOW,Old laboratory database (decommissioned 2024),0,2024-08-02T11:03:51Z
+130,31,any,any,any,ALLOW,TEMP - allow all during EMR installation (2023),120334,2026-11-02T07:59:58Z
+107,32,10.50.20.0/24,10.50.5.10,any,DENY,Staff Wi-Fi must not reach medical devices,0,
+127,33,10.50.1.0/24,10.50.2.10,tcp/8000,ALLOW,CCTV viewing from reception,0,
+109,34,internet,10.50.0.30,tcp/443,ALLOW,Patient portal HTTPS,0,
+114,35,internet,10.50.0.0/16,tcp/3389,DENY,Block RDP from the internet,0,
+119,36,10.50.0.0/16,10.50.0.5,tcp/3389,ALLOW,RDP to the domain controller,0,
+125,37,10.50.0.50,10.50.0.20,tcp/5432,ALLOW,Backup server reads the EMR database,0,
+134,38,10.50.0.0/16,internet,tcp/25,DENY,Block outbound email from PCs (spam bots),0,
+138,39,10.50.0.0/16,internet,tcp/445,DENY,Block outbound SMB,0,
+101,40,any,any,any,DENY,Default deny,0,

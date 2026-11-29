@@ -1,0 +1,11 @@
+principal,policy_name,document_json
+user/p.ewane,AdministratorAccess,"{""Version"": ""2012-10-17"", ""Statement"": [{""Effect"": ""Allow"", ""Action"": ""*"", ""Resource"": ""*""}]}"
+user/svc-backup,AdministratorAccess,"{""Version"": ""2012-10-17"", ""Statement"": [{""Effect"": ""Allow"", ""Action"": ""*"", ""Resource"": ""*""}]}"
+user/ghef-sync,sync-exports-only,"{""Version"": ""2012-10-17"", ""Statement"": [{""Effect"": ""Allow"", ""Action"": ""s3:PutObject"", ""Resource"": ""arn:aws:s3:::ghef-registry-exports/*""}]}"
+group/volunteers,volunteers-s3,"{""Version"": ""2012-10-17"", ""Statement"": [{""Effect"": ""Allow"", ""Action"": ""s3:*"", ""Resource"": ""*""}]}"
+user/field.bamenda,field-photos,"{""Version"": ""2012-10-17"", ""Statement"": [{""Effect"": ""Allow"", ""Action"": [""s3:PutObject"", ""s3:GetObject""], ""Resource"": ""arn:aws:s3:::ghef-field-photos/*""}]}"
+user/j.manka,read-only-lite,"{""Version"": ""2012-10-17"", ""Statement"": [{""Effect"": ""Allow"", ""Action"": [""s3:Get*"", ""s3:List*"", ""ec2:Describe*""], ""Resource"": ""*""}]}"
+role/ghef-app01-role,app-role,"{""Version"": ""2012-10-17"", ""Statement"": [{""Effect"": ""Allow"", ""Action"": [""s3:*"", ""rds:*""], ""Resource"": ""*""}]}"
+bucket/ghef-field-photos,bucket-policy,"{""Version"": ""2012-10-17"", ""Statement"": [{""Effect"": ""Allow"", ""Principal"": ""*"", ""Action"": ""s3:GetObject"", ""Resource"": ""arn:aws:s3:::ghef-field-photos/*""}]}"
+bucket/ghef-website,bucket-policy,"{""Version"": ""2012-10-17"", ""Statement"": [{""Effect"": ""Allow"", ""Principal"": ""*"", ""Action"": ""s3:GetObject"", ""Resource"": ""arn:aws:s3:::ghef-website/*""}]}"
+bucket/ghef-registry-exports,bucket-policy,"{""Version"": ""2012-10-17"", ""Statement"": [{""Effect"": ""Deny"", ""Principal"": ""*"", ""Action"": ""s3:*"", ""Resource"": [""arn:aws:s3:::ghef-registry-exports"", ""arn:aws:s3:::ghef-registry-exports/*""], ""Condition"": {""Bool"": {""aws:SecureTransport"": ""false""}}}]}"

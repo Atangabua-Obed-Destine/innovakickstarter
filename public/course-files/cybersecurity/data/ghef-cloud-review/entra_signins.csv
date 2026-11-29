@@ -1,0 +1,1071 @@
+ts,user,app,src_ip,country,result,mfa,client
+2026-11-01T08:27:33Z,p.ewane@ghef.example,SharePoint Online,198.51.100.222,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-01T12:33:26Z,volunteer.bamenda06@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-01T13:08:22Z,d.tamfu@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-01T13:57:07Z,volunteer.bamenda06@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-01T16:44:51Z,d.tamfu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-02T06:16:47Z,t.wirba@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T06:36:12Z,s.azah@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-02T06:39:03Z,volunteer.bamenda02@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Browser
+2026-11-02T07:18:08Z,f.nde@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-02T07:47:54Z,volunteer.bamenda02@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-02T08:00:27Z,l.nkwain@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-02T08:00:36Z,p.ewane@ghef.example,Office 365 Exchange Online,198.51.100.139,CM,success,mfa,Browser
+2026-11-02T08:02:07Z,f.nde@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T08:15:03Z,r.kometa@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T08:16:19Z,volunteer.yaounde04@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T08:22:01Z,l.nkwain@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T08:23:51Z,h.lum@ghef.example,SharePoint Online,198.51.100.224,CM,success,single_factor,Browser
+2026-11-02T08:24:40Z,m.ebai@ghef.example,SharePoint Online,198.51.100.162,CM,success,single_factor,Browser
+2026-11-02T08:40:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-02T08:40:24Z,j.manka@ghef.example,SharePoint Online,198.51.100.201,CM,success,single_factor,Browser
+2026-11-02T08:52:47Z,h.lum@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T09:22:43Z,d.tamfu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T09:53:31Z,volunteer.yaounde03@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T10:19:56Z,volunteer.yaounde01@ghef.example,Microsoft 365 portal,198.51.100.130,CM,success,single_factor,Browser
+2026-11-02T10:23:44Z,volunteer.bamenda01@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-02T10:26:14Z,g.akwa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T10:37:25Z,volunteer.bamenda01@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-02T10:39:23Z,m.ebai@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T11:08:16Z,c.ngu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T11:19:24Z,j.manka@ghef.example,Office 365 Exchange Online,198.51.100.207,CM,success,single_factor,Browser
+2026-11-02T11:34:40Z,g.akwa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T11:57:51Z,d.tamfu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T12:14:20Z,n.fon@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T12:30:31Z,t.wirba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T12:31:57Z,c.ngu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T12:41:49Z,l.nkwain@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T12:46:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-02T12:55:41Z,s.azah@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-02T13:04:15Z,g.akwa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T13:39:35Z,volunteer.yaounde01@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-02T14:01:44Z,d.tamfu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-02T14:06:20Z,r.kometa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T14:17:36Z,volunteer.yaounde01@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T14:31:48Z,t.wirba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-02T15:00:15Z,o.ndze@ghef.example,OneDrive,198.51.100.164,CM,success,single_factor,Browser
+2026-11-02T15:27:10Z,volunteer.yaounde03@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T15:34:32Z,a.fomba@ghef.example,SharePoint Online,198.51.100.132,CM,success,mfa,Browser
+2026-11-02T16:17:38Z,s.azah@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T16:21:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-02T16:28:57Z,n.fon@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T16:52:01Z,r.kometa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-02T17:11:21Z,e.mbi@ghef.example,Microsoft Teams,198.51.100.132,CM,success,single_factor,Browser
+2026-11-02T17:21:40Z,n.fon@ghef.example,Microsoft 365 portal,198.51.100.236,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-02T17:43:48Z,k.ndip@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-02T18:11:49Z,i.tabe@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T06:45:34Z,p.ewane@ghef.example,Microsoft Teams,198.51.100.136,CM,success,mfa,Browser
+2026-11-03T06:45:50Z,volunteer.bamenda03@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T06:52:25Z,k.ndip@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T06:53:51Z,m.ebai@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T06:54:04Z,t.wirba@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T07:06:59Z,volunteer.yaounde01@ghef.example,SharePoint Online,198.51.100.206,CM,success,single_factor,Browser
+2026-11-03T07:11:15Z,r.kometa@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T07:47:30Z,k.ndip@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T07:50:34Z,r.kometa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T08:11:08Z,f.nde@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T08:18:07Z,p.ewane@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-03T08:19:06Z,m.ebai@ghef.example,Microsoft 365 portal,198.51.100.175,CM,success,single_factor,Browser
+2026-11-03T08:33:08Z,n.fon@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T08:36:37Z,i.tabe@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T08:40:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-03T09:13:18Z,volunteer.bamenda04@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Browser
+2026-11-03T09:26:56Z,j.manka@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T10:05:19Z,volunteer.bamenda03@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-03T10:10:47Z,a.fomba@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-03T10:14:37Z,volunteer.yaounde03@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T10:16:59Z,s.azah@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T10:27:15Z,volunteer.yaounde04@ghef.example,OneDrive,198.51.100.144,CM,success,single_factor,Browser
+2026-11-03T10:37:59Z,o.ndze@ghef.example,Microsoft Teams,198.51.100.207,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T10:48:54Z,s.azah@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T11:08:54Z,volunteer.yaounde03@ghef.example,Microsoft Teams,198.51.100.161,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T11:25:33Z,j.manka@ghef.example,SharePoint Online,198.51.100.222,CM,success,single_factor,Browser
+2026-11-03T11:42:05Z,e.mbi@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T11:56:12Z,c.ngu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T12:28:01Z,g.akwa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T12:32:04Z,volunteer.bamenda05@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-03T12:36:47Z,l.nkwain@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T12:39:50Z,d.tamfu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T12:56:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-03T13:05:09Z,m.ebai@ghef.example,Office 365 Exchange Online,198.51.100.235,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T13:12:52Z,volunteer.yaounde01@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T13:24:11Z,volunteer.bamenda03@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T14:17:43Z,g.akwa@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T14:53:59Z,f.nde@ghef.example,Microsoft Teams,198.51.100.147,CM,success,single_factor,Browser
+2026-11-03T14:55:30Z,e.mbi@ghef.example,Office 365 Exchange Online,198.51.100.208,CM,success,single_factor,Browser
+2026-11-03T14:57:21Z,r.kometa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T16:10:00Z,t.wirba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T16:14:01Z,n.fon@ghef.example,Office 365 Exchange Online,198.51.100.246,CM,success,single_factor,Browser
+2026-11-03T16:19:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-03T16:39:25Z,g.akwa@ghef.example,Office 365 Exchange Online,198.51.100.135,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-03T16:58:37Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-03T18:03:08Z,h.lum@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T18:50:06Z,l.nkwain@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T18:54:55Z,volunteer.yaounde04@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-03T18:58:45Z,j.manka@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T06:01:18Z,n.fon@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-04T06:04:28Z,e.mbi@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T06:29:54Z,volunteer.bamenda04@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-04T06:42:57Z,f.nde@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-04T06:50:48Z,g.akwa@ghef.example,Microsoft 365 portal,198.51.100.185,CM,success,single_factor,Browser
+2026-11-04T06:54:51Z,m.ebai@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T07:36:34Z,m.ebai@ghef.example,Microsoft 365 portal,198.51.100.233,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-04T07:49:23Z,g.akwa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-04T07:57:04Z,k.ndip@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T08:07:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-04T08:27:59Z,j.manka@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T08:37:24Z,l.nkwain@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T08:46:33Z,volunteer.yaounde01@ghef.example,Microsoft Teams,198.51.100.152,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-04T09:02:06Z,j.manka@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-04T09:22:46Z,volunteer.bamenda02@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-04T09:40:31Z,h.lum@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-04T10:26:56Z,s.azah@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T10:32:04Z,volunteer.yaounde04@ghef.example,Microsoft Teams,198.51.100.160,CM,success,single_factor,Browser
+2026-11-04T10:51:01Z,d.tamfu@ghef.example,OneDrive,198.51.100.226,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-04T11:02:47Z,h.lum@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T11:10:38Z,f.nde@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T11:51:16Z,f.nde@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T12:10:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-04T12:29:15Z,h.lum@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-04T12:57:55Z,r.kometa@ghef.example,Microsoft 365 portal,198.51.100.229,CM,success,single_factor,Browser
+2026-11-04T13:11:51Z,a.fomba@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-04T13:18:23Z,d.tamfu@ghef.example,Microsoft Teams,198.51.100.163,CM,success,single_factor,Browser
+2026-11-04T13:18:47Z,c.ngu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T13:29:34Z,volunteer.yaounde01@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-04T13:34:58Z,o.ndze@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T13:35:14Z,m.ebai@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-04T13:35:18Z,l.nkwain@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T13:42:51Z,p.ewane@ghef.example,Microsoft Teams,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-04T13:58:24Z,r.kometa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T14:24:32Z,c.ngu@ghef.example,OneDrive,198.51.100.216,CM,success,single_factor,Browser
+2026-11-04T15:50:38Z,s.azah@ghef.example,SharePoint Online,198.51.100.237,CM,success,single_factor,Browser
+2026-11-04T16:01:34Z,i.tabe@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-04T16:04:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-04T16:24:56Z,a.fomba@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-04T16:43:01Z,volunteer.bamenda02@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-04T16:44:12Z,volunteer.bamenda05@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-04T17:01:21Z,l.nkwain@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T17:02:29Z,r.kometa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T17:19:20Z,volunteer.bamenda02@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-04T17:27:42Z,n.fon@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-04T17:29:56Z,n.fon@ghef.example,OneDrive,198.51.100.162,CM,success,single_factor,Browser
+2026-11-04T17:54:42Z,a.fomba@ghef.example,OneDrive,198.51.100.246,CM,success,mfa,Browser
+2026-11-04T18:39:00Z,t.wirba@ghef.example,Microsoft 365 portal,198.51.100.169,CM,success,single_factor,Browser
+2026-11-04T18:39:24Z,d.tamfu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T06:03:20Z,e.mbi@ghef.example,SharePoint Online,198.51.100.196,CM,success,single_factor,Browser
+2026-11-05T06:41:53Z,l.nkwain@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T06:58:26Z,a.fomba@ghef.example,Microsoft 365 portal,198.51.100.139,CM,success,mfa,Browser
+2026-11-05T07:13:52Z,l.nkwain@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T07:32:52Z,i.tabe@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-05T07:54:43Z,i.tabe@ghef.example,SharePoint Online,198.51.100.212,CM,success,single_factor,Browser
+2026-11-05T08:01:07Z,a.fomba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-05T08:01:59Z,volunteer.bamenda01@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-05T08:15:21Z,t.wirba@ghef.example,Microsoft 365 portal,198.51.100.130,CM,success,single_factor,Browser
+2026-11-05T08:29:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-05T08:37:23Z,r.kometa@ghef.example,Microsoft Teams,198.51.100.240,CM,success,single_factor,Browser
+2026-11-05T08:55:19Z,m.ebai@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-05T09:13:44Z,volunteer.bamenda04@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-05T09:20:58Z,o.ndze@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T10:14:27Z,g.akwa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-05T10:22:38Z,volunteer.bamenda04@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-05T10:30:13Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-05T10:31:37Z,s.azah@ghef.example,Office 365 Exchange Online,198.51.100.130,CM,success,single_factor,Browser
+2026-11-05T11:13:26Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T11:59:40Z,e.mbi@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-05T12:24:08Z,r.kometa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T12:48:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-05T12:48:43Z,j.manka@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T13:08:27Z,c.ngu@ghef.example,SharePoint Online,198.51.100.193,CM,success,single_factor,Browser
+2026-11-05T13:29:10Z,h.lum@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T13:56:07Z,f.nde@ghef.example,Microsoft Teams,198.51.100.226,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-05T14:10:58Z,m.ebai@ghef.example,OneDrive,198.51.100.172,CM,success,single_factor,Browser
+2026-11-05T14:18:31Z,d.tamfu@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T14:22:05Z,n.fon@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T14:58:17Z,o.ndze@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-05T14:59:58Z,p.ewane@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Browser
+2026-11-05T15:39:52Z,g.akwa@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T15:46:43Z,h.lum@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T15:52:23Z,c.ngu@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T16:04:21Z,r.kometa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-05T16:32:55Z,g.akwa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T16:44:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-05T17:08:12Z,c.ngu@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T17:15:45Z,k.ndip@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T17:16:11Z,volunteer.bamenda01@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-05T17:27:46Z,m.ebai@ghef.example,Office 365 Exchange Online,198.51.100.145,CM,success,single_factor,Browser
+2026-11-05T17:52:36Z,h.lum@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-05T18:13:35Z,volunteer.yaounde03@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-05T18:14:20Z,p.ewane@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-05T18:47:08Z,volunteer.bamenda04@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T06:23:12Z,volunteer.bamenda03@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-06T06:26:56Z,t.wirba@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T06:29:54Z,volunteer.bamenda02@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T06:39:31Z,volunteer.bamenda06@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-06T06:43:47Z,o.ndze@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T06:56:44Z,i.tabe@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T07:01:16Z,m.ebai@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T07:07:54Z,h.lum@ghef.example,Microsoft Teams,198.51.100.243,CM,success,single_factor,Browser
+2026-11-06T07:23:32Z,n.fon@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T07:45:54Z,k.ndip@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T07:51:07Z,a.fomba@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-06T07:53:12Z,p.ewane@ghef.example,Microsoft Teams,198.51.100.190,CM,success,mfa,Browser
+2026-11-06T07:59:55Z,i.tabe@ghef.example,Microsoft Teams,198.51.100.211,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T08:10:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-06T08:37:22Z,d.tamfu@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T08:53:57Z,f.nde@ghef.example,Microsoft 365 portal,198.51.100.166,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T09:01:35Z,p.ewane@ghef.example,Microsoft Teams,203.0.113.70,CM,success,mfa,Browser
+2026-11-06T09:09:43Z,o.ndze@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T09:10:40Z,o.ndze@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T09:26:38Z,l.nkwain@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T09:58:08Z,d.tamfu@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T10:01:00Z,volunteer.bamenda01@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-06T10:13:25Z,k.ndip@ghef.example,Microsoft Teams,198.51.100.199,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T10:31:27Z,m.ebai@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T10:51:58Z,f.nde@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T11:59:29Z,volunteer.bamenda01@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-06T12:12:39Z,r.kometa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T12:30:58Z,s.azah@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T12:35:56Z,k.ndip@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T12:42:42Z,n.fon@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T12:58:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-06T13:10:37Z,volunteer.bamenda05@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-06T13:36:56Z,s.azah@ghef.example,SharePoint Online,198.51.100.214,CM,success,single_factor,Browser
+2026-11-06T13:56:36Z,volunteer.bamenda06@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-06T13:59:54Z,f.nde@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T14:16:39Z,volunteer.bamenda04@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T14:17:47Z,volunteer.bamenda03@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-06T14:24:06Z,s.azah@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T14:31:30Z,l.nkwain@ghef.example,OneDrive,198.51.100.151,CM,success,single_factor,Browser
+2026-11-06T15:00:32Z,i.tabe@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T15:03:23Z,p.ewane@ghef.example,Microsoft Teams,203.0.113.70,CM,success,mfa,Browser
+2026-11-06T15:28:31Z,t.wirba@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T15:44:40Z,volunteer.bamenda03@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-06T16:10:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-06T16:16:58Z,m.ebai@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T16:49:32Z,e.mbi@ghef.example,Microsoft 365 portal,198.51.100.207,CM,success,single_factor,Browser
+2026-11-06T17:16:51Z,h.lum@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T17:27:27Z,c.ngu@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T17:32:31Z,j.manka@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-06T17:39:11Z,volunteer.bamenda01@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-06T17:42:31Z,volunteer.yaounde03@ghef.example,Office 365 Exchange Online,198.51.100.210,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-06T18:03:12Z,t.wirba@ghef.example,SharePoint Online,198.51.100.144,CM,success,single_factor,Browser
+2026-11-06T18:13:22Z,g.akwa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-07T07:19:59Z,p.ewane@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-07T09:31:19Z,f.nde@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-07T09:32:37Z,volunteer.yaounde01@ghef.example,Microsoft 365 portal,198.51.100.237,CM,success,single_factor,Browser
+2026-11-07T09:51:27Z,volunteer.bamenda06@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-07T09:58:03Z,l.nkwain@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-07T10:15:32Z,volunteer.bamenda03@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-07T11:24:12Z,f.nde@ghef.example,Office 365 Exchange Online,198.51.100.161,CM,success,single_factor,Browser
+2026-11-07T13:48:52Z,volunteer.bamenda06@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-07T14:04:24Z,l.nkwain@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-07T14:51:11Z,volunteer.yaounde04@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-07T15:31:17Z,k.ndip@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-07T16:02:25Z,h.lum@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-07T17:20:33Z,f.nde@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-07T18:26:43Z,p.ewane@ghef.example,Office 365 Exchange Online,198.51.100.130,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-08T06:24:08Z,f.nde@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-08T09:52:13Z,t.wirba@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-08T11:02:18Z,c.ngu@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-08T18:04:39Z,f.nde@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-08T18:07:47Z,c.ngu@ghef.example,Microsoft 365 portal,198.51.100.156,CM,success,single_factor,Browser
+2026-11-09T06:25:35Z,volunteer.bamenda01@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-09T06:34:59Z,p.ewane@ghef.example,OneDrive,198.51.100.240,CM,success,mfa,Browser
+2026-11-09T06:51:31Z,t.wirba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T07:03:44Z,p.ewane@ghef.example,Microsoft Teams,203.0.113.70,CM,success,mfa,Browser
+2026-11-09T07:24:23Z,volunteer.bamenda01@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-09T07:29:26Z,e.mbi@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T07:49:22Z,l.nkwain@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T08:02:56Z,volunteer.bamenda06@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-09T08:03:33Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-09T08:08:20Z,t.wirba@ghef.example,Office 365 Exchange Online,198.51.100.207,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-09T08:19:38Z,c.ngu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T08:50:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-09T08:53:45Z,s.azah@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T09:05:36Z,volunteer.yaounde01@ghef.example,SharePoint Online,198.51.100.135,CM,success,single_factor,Browser
+2026-11-09T09:08:31Z,k.ndip@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-09T09:09:46Z,n.fon@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T09:27:12Z,s.azah@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T09:33:44Z,volunteer.bamenda04@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-09T10:00:01Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T10:18:50Z,j.manka@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T10:48:47Z,f.nde@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T11:09:43Z,m.ebai@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T11:18:16Z,p.ewane@ghef.example,Office 365 Exchange Online,198.51.100.191,CM,success,mfa,Browser
+2026-11-09T11:45:32Z,volunteer.bamenda05@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-09T12:14:13Z,volunteer.bamenda04@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Browser
+2026-11-09T12:22:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-09T12:22:51Z,r.kometa@ghef.example,Microsoft Teams,198.51.100.164,CM,success,single_factor,Browser
+2026-11-09T12:55:27Z,i.tabe@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-09T13:41:46Z,g.akwa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T13:42:56Z,m.ebai@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T13:46:23Z,l.nkwain@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-09T14:15:35Z,volunteer.bamenda05@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-09T14:16:46Z,h.lum@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-09T14:33:17Z,volunteer.bamenda04@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-09T14:59:40Z,l.nkwain@ghef.example,Microsoft Teams,198.51.100.224,CM,success,single_factor,Browser
+2026-11-09T15:30:50Z,s.azah@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T15:55:04Z,o.ndze@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T16:26:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-09T17:03:19Z,volunteer.yaounde02@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T17:05:32Z,j.manka@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T17:14:03Z,d.tamfu@ghef.example,Microsoft 365 portal,198.51.100.155,CM,success,single_factor,Browser
+2026-11-09T17:34:42Z,m.ebai@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T17:41:34Z,r.kometa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-09T17:58:57Z,volunteer.yaounde01@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T06:06:30Z,k.ndip@ghef.example,OneDrive,198.51.100.169,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-10T06:18:30Z,i.tabe@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T06:24:30Z,r.kometa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T06:31:05Z,g.akwa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T06:52:57Z,o.ndze@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-10T06:55:14Z,t.wirba@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T07:39:15Z,i.tabe@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T07:51:44Z,n.fon@ghef.example,Office 365 Exchange Online,198.51.100.231,CM,success,single_factor,Browser
+2026-11-10T08:03:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-10T08:24:31Z,h.lum@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T08:28:57Z,m.ebai@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T08:55:06Z,d.tamfu@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T09:34:36Z,volunteer.bamenda05@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-10T09:58:52Z,volunteer.bamenda03@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-10T10:10:53Z,e.mbi@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-10T10:12:41Z,g.akwa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T10:45:48Z,f.nde@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T10:51:23Z,r.kometa@ghef.example,Office 365 Exchange Online,198.51.100.162,CM,success,single_factor,Browser
+2026-11-10T10:56:25Z,l.nkwain@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T10:56:48Z,e.mbi@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T11:15:13Z,j.manka@ghef.example,Microsoft 365 portal,198.51.100.165,CM,success,single_factor,Browser
+2026-11-10T11:19:50Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T11:20:51Z,c.ngu@ghef.example,Microsoft Teams,198.51.100.240,CM,success,single_factor,Browser
+2026-11-10T11:22:09Z,p.ewane@ghef.example,Microsoft Teams,203.0.113.70,CM,success,mfa,Browser
+2026-11-10T11:26:11Z,n.fon@ghef.example,Microsoft 365 portal,198.51.100.226,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-10T11:26:28Z,d.tamfu@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-10T12:38:56Z,volunteer.bamenda05@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-10T12:41:16Z,n.fon@ghef.example,Microsoft Teams,198.51.100.227,CM,success,single_factor,Browser
+2026-11-10T12:41:41Z,m.ebai@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T12:43:07Z,t.wirba@ghef.example,SharePoint Online,198.51.100.178,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-10T12:58:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-10T13:39:58Z,a.fomba@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Browser
+2026-11-10T13:41:24Z,c.ngu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T14:21:22Z,volunteer.bamenda03@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-10T14:28:34Z,l.nkwain@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-10T14:45:34Z,s.azah@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T14:52:04Z,g.akwa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T14:55:51Z,p.ewane@ghef.example,Microsoft Teams,198.51.100.238,CM,success,mfa,Browser
+2026-11-10T15:00:10Z,i.tabe@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T15:31:52Z,j.manka@ghef.example,Microsoft 365 portal,198.51.100.196,CM,success,single_factor,Browser
+2026-11-10T15:37:47Z,volunteer.bamenda06@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-10T15:48:07Z,h.lum@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T16:25:23Z,k.ndip@ghef.example,Microsoft 365 portal,198.51.100.159,CM,success,single_factor,Browser
+2026-11-10T16:30:51Z,volunteer.bamenda04@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-10T16:33:09Z,e.mbi@ghef.example,Microsoft 365 portal,198.51.100.176,CM,success,single_factor,Browser
+2026-11-10T16:34:32Z,a.fomba@ghef.example,Microsoft Teams,203.0.113.70,CM,success,mfa,Browser
+2026-11-10T16:43:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-10T16:44:54Z,l.nkwain@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T18:36:59Z,o.ndze@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-10T18:43:41Z,f.nde@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-10T18:58:55Z,k.ndip@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T06:01:39Z,p.ewane@ghef.example,Microsoft 365 portal,198.51.100.239,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-11T06:10:04Z,s.azah@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T06:18:07Z,j.manka@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T06:18:07Z,h.lum@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-11T06:31:52Z,volunteer.bamenda03@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-11T07:05:51Z,i.tabe@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-11T07:16:03Z,k.ndip@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-11T07:26:35Z,d.tamfu@ghef.example,Office 365 Exchange Online,198.51.100.205,CM,success,single_factor,Browser
+2026-11-11T07:42:16Z,g.akwa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T07:50:43Z,g.akwa@ghef.example,Microsoft 365 portal,198.51.100.226,CM,success,single_factor,Browser
+2026-11-11T07:54:53Z,s.azah@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T08:02:02Z,c.ngu@ghef.example,SharePoint Online,198.51.100.209,CM,success,single_factor,Browser
+2026-11-11T08:06:46Z,e.mbi@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T08:30:20Z,volunteer.bamenda01@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-11T08:33:17Z,i.tabe@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T08:53:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-11T09:04:59Z,volunteer.bamenda04@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-11T09:11:13Z,f.nde@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-11T09:21:47Z,r.kometa@ghef.example,OneDrive,198.51.100.141,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-11T09:41:11Z,k.ndip@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T10:09:51Z,volunteer.bamenda04@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-11T10:39:14Z,volunteer.bamenda06@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-11T10:41:49Z,volunteer.bamenda03@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-11T10:52:45Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T11:07:38Z,volunteer.yaounde04@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T11:10:35Z,t.wirba@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T11:15:51Z,s.azah@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T11:51:22Z,o.ndze@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T12:00:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-11T12:14:17Z,a.fomba@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-11T12:30:08Z,m.ebai@ghef.example,OneDrive,198.51.100.169,CM,success,single_factor,Browser
+2026-11-11T12:55:57Z,p.ewane@ghef.example,SharePoint Online,198.51.100.220,CM,success,mfa,Browser
+2026-11-11T13:11:04Z,h.lum@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T13:31:26Z,g.akwa@ghef.example,Microsoft 365 portal,198.51.100.194,CM,success,single_factor,Browser
+2026-11-11T13:34:07Z,n.fon@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T14:27:54Z,l.nkwain@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T15:58:48Z,n.fon@ghef.example,Microsoft Teams,198.51.100.164,CM,success,single_factor,Browser
+2026-11-11T16:20:53Z,volunteer.bamenda03@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-11T16:22:07Z,f.nde@ghef.example,SharePoint Online,198.51.100.156,CM,success,single_factor,Browser
+2026-11-11T16:23:34Z,d.tamfu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T16:34:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-11T16:35:15Z,volunteer.bamenda06@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Browser
+2026-11-11T17:54:38Z,e.mbi@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-11T18:01:49Z,t.wirba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T18:06:50Z,a.fomba@ghef.example,Microsoft Teams,203.0.113.70,CM,success,mfa,Browser
+2026-11-11T18:08:34Z,e.mbi@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-11T18:22:02Z,d.tamfu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-11T18:24:57Z,h.lum@ghef.example,Microsoft Teams,198.51.100.181,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-11T18:26:49Z,p.ewane@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Browser
+2026-11-11T18:58:37Z,c.ngu@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T06:08:00Z,volunteer.bamenda01@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-12T07:57:44Z,e.mbi@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T08:18:05Z,g.akwa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T08:28:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-12T08:55:50Z,d.tamfu@ghef.example,Microsoft 365 portal,198.51.100.153,CM,success,single_factor,Browser
+2026-11-12T09:12:55Z,c.ngu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T09:21:05Z,a.fomba@ghef.example,OneDrive,198.51.100.210,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-12T09:23:14Z,volunteer.yaounde03@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T09:43:27Z,c.ngu@ghef.example,OneDrive,198.51.100.209,CM,success,single_factor,Browser
+2026-11-12T09:58:58Z,o.ndze@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T10:18:22Z,l.nkwain@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T10:20:11Z,a.fomba@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-12T10:58:02Z,d.tamfu@ghef.example,Office 365 Exchange Online,198.51.100.249,CM,success,single_factor,Browser
+2026-11-12T11:14:17Z,r.kometa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-12T11:15:29Z,f.nde@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T11:36:28Z,c.ngu@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T11:46:45Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T12:00:52Z,r.kometa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T12:13:52Z,f.nde@ghef.example,Microsoft Teams,198.51.100.183,CM,success,single_factor,Browser
+2026-11-12T12:21:35Z,volunteer.bamenda01@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-12T12:40:10Z,n.fon@ghef.example,Office 365 Exchange Online,198.51.100.149,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-12T12:50:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-12T13:07:30Z,volunteer.bamenda04@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-12T13:11:35Z,e.mbi@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T13:11:41Z,t.wirba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-12T13:11:55Z,volunteer.bamenda05@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-12T13:16:50Z,h.lum@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T13:21:52Z,volunteer.bamenda01@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-12T13:36:02Z,s.azah@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-12T13:40:28Z,t.wirba@ghef.example,SharePoint Online,198.51.100.196,CM,success,single_factor,Browser
+2026-11-12T14:08:59Z,m.ebai@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T14:17:19Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T15:20:44Z,p.ewane@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-12T15:51:16Z,h.lum@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T15:51:41Z,a.fomba@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-12T15:58:09Z,h.lum@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T16:10:02Z,volunteer.bamenda05@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-12T16:38:46Z,f.nde@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T16:42:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-12T17:20:12Z,k.ndip@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T17:35:05Z,t.wirba@ghef.example,Microsoft 365 portal,198.51.100.147,CM,success,single_factor,Browser
+2026-11-12T18:19:59Z,i.tabe@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-12T18:32:13Z,volunteer.bamenda05@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-12T18:46:51Z,l.nkwain@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-13T06:03:45Z,j.manka@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T06:15:29Z,o.ndze@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T06:38:25Z,volunteer.bamenda01@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-13T06:49:54Z,n.fon@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T06:58:46Z,a.fomba@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Browser
+2026-11-13T07:05:53Z,h.lum@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T07:08:49Z,m.ebai@ghef.example,OneDrive,198.51.100.173,CM,success,single_factor,Browser
+2026-11-13T08:04:36Z,h.lum@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T08:33:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-13T08:55:00Z,l.nkwain@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T08:55:35Z,o.ndze@ghef.example,Microsoft Teams,198.51.100.250,CM,success,single_factor,Browser
+2026-11-13T08:57:52Z,e.mbi@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T08:58:06Z,f.nde@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-13T09:11:59Z,r.kometa@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T10:03:13Z,a.fomba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,mfa,Browser
+2026-11-13T10:33:34Z,i.tabe@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-13T10:49:55Z,i.tabe@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T11:05:15Z,s.azah@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T11:07:58Z,m.ebai@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T11:38:02Z,e.mbi@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-13T11:39:54Z,g.akwa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-13T11:41:13Z,a.fomba@ghef.example,Microsoft 365 portal,198.51.100.244,CM,success,mfa,Browser
+2026-11-13T12:18:44Z,volunteer.bamenda05@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-13T12:19:43Z,d.tamfu@ghef.example,Microsoft 365 portal,198.51.100.134,CM,success,single_factor,Browser
+2026-11-13T12:21:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-13T12:22:27Z,volunteer.yaounde02@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T12:40:00Z,t.wirba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T12:43:35Z,f.nde@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T13:11:25Z,h.lum@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T13:15:01Z,n.fon@ghef.example,Microsoft Teams,198.51.100.144,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-13T13:28:51Z,j.manka@ghef.example,OneDrive,198.51.100.250,CM,success,single_factor,Browser
+2026-11-13T13:58:43Z,p.ewane@ghef.example,Office 365 Exchange Online,198.51.100.228,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-13T14:19:24Z,j.manka@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T14:22:44Z,s.azah@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T14:37:13Z,volunteer.bamenda05@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-13T16:21:16Z,l.nkwain@ghef.example,Office 365 Exchange Online,198.51.100.202,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-13T16:41:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-13T16:41:34Z,l.nkwain@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T16:41:43Z,k.ndip@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-13T16:52:30Z,m.ebai@ghef.example,Microsoft 365 portal,198.51.100.208,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-13T17:20:09Z,k.ndip@ghef.example,SharePoint Online,198.51.100.220,CM,success,single_factor,Browser
+2026-11-13T18:08:19Z,s.azah@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-13T18:42:52Z,c.ngu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-14T06:12:36Z,j.manka@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-14T08:21:05Z,volunteer.bamenda01@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-14T09:19:04Z,o.ndze@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-14T09:25:38Z,j.manka@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-14T10:32:18Z,j.manka@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-14T13:20:46Z,n.fon@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-14T16:00:36Z,volunteer.bamenda05@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Browser
+2026-11-14T18:31:15Z,n.fon@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-14T18:38:48Z,n.fon@ghef.example,Office 365 Exchange Online,198.51.100.201,CM,success,single_factor,Browser
+2026-11-15T07:44:13Z,s.azah@ghef.example,Microsoft 365 portal,198.51.100.199,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-15T07:47:21Z,p.ewane@ghef.example,OneDrive,198.51.100.155,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-15T07:51:49Z,s.azah@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-15T09:14:41Z,d.tamfu@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-15T09:47:32Z,f.nde@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-15T11:18:20Z,p.ewane@ghef.example,Microsoft Teams,203.0.113.70,CM,success,mfa,Browser
+2026-11-15T12:58:10Z,s.azah@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-15T15:27:13Z,k.ndip@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-15T16:04:28Z,p.ewane@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,mfa,Browser
+2026-11-15T16:21:44Z,n.fon@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-15T18:12:22Z,d.tamfu@ghef.example,Office 365 Exchange Online,198.51.100.249,CM,success,single_factor,Browser
+2026-11-15T18:20:15Z,n.fon@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-15T18:32:52Z,n.fon@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T06:16:59Z,t.wirba@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T06:22:54Z,h.lum@ghef.example,Office 365 Exchange Online,198.51.100.247,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T06:26:17Z,volunteer.yaounde03@ghef.example,SharePoint Online,198.51.100.165,CM,success,single_factor,Browser
+2026-11-16T06:26:25Z,c.ngu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T06:49:09Z,n.fon@ghef.example,SharePoint Online,198.51.100.213,CM,success,single_factor,Browser
+2026-11-16T06:56:24Z,volunteer.yaounde04@ghef.example,Office 365 Exchange Online,198.51.100.168,CM,success,single_factor,Browser
+2026-11-16T07:55:32Z,m.ebai@ghef.example,SharePoint Online,198.51.100.162,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T08:07:38Z,d.tamfu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T08:15:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-16T08:58:50Z,j.manka@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T10:15:42Z,i.tabe@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T10:39:31Z,j.manka@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T10:50:34Z,k.ndip@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T10:52:48Z,t.wirba@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T11:10:07Z,volunteer.bamenda04@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T11:15:10Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-16T11:29:26Z,m.ebai@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T11:52:15Z,m.ebai@ghef.example,Microsoft Teams,198.51.100.234,CM,success,single_factor,Browser
+2026-11-16T12:03:01Z,p.ewane@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Browser
+2026-11-16T12:04:32Z,p.ewane@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T12:21:37Z,l.nkwain@ghef.example,Microsoft 365 portal,198.51.100.201,CM,success,single_factor,Browser
+2026-11-16T12:42:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-16T13:00:47Z,volunteer.bamenda04@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-16T13:31:57Z,r.kometa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T13:38:10Z,o.ndze@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T13:52:12Z,n.fon@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T14:10:03Z,f.nde@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T15:34:31Z,d.tamfu@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T16:07:47Z,o.ndze@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T16:17:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-16T16:23:38Z,volunteer.yaounde04@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T16:24:14Z,e.mbi@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T16:37:51Z,g.akwa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T16:41:36Z,volunteer.yaounde03@ghef.example,SharePoint Online,198.51.100.229,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T16:42:28Z,d.tamfu@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T17:00:13Z,volunteer.yaounde04@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T17:06:37Z,volunteer.bamenda06@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-16T17:43:26Z,h.lum@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T18:15:53Z,g.akwa@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T18:21:44Z,s.azah@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-16T18:23:50Z,volunteer.bamenda03@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-16T18:24:58Z,r.kometa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T18:57:12Z,volunteer.bamenda04@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-17T06:11:18Z,a.fomba@ghef.example,OneDrive,198.51.100.154,CM,success,mfa,Browser
+2026-11-17T06:18:38Z,m.ebai@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T06:23:09Z,o.ndze@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T07:17:15Z,c.ngu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T07:44:23Z,i.tabe@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T07:53:22Z,f.nde@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T08:25:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-17T08:41:45Z,d.tamfu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T08:44:23Z,i.tabe@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T08:50:53Z,n.fon@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T09:02:21Z,r.kometa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T09:38:21Z,volunteer.bamenda05@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-17T09:50:28Z,j.manka@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T09:57:47Z,r.kometa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T10:39:13Z,volunteer.bamenda06@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-17T10:51:24Z,e.mbi@ghef.example,Microsoft Teams,198.51.100.224,CM,success,single_factor,Browser
+2026-11-17T11:20:11Z,n.fon@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T11:42:08Z,n.fon@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T12:07:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-17T12:11:29Z,k.ndip@ghef.example,Microsoft 365 portal,198.51.100.213,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T12:12:58Z,c.ngu@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T12:19:51Z,i.tabe@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T12:21:05Z,s.azah@ghef.example,Office 365 Exchange Online,198.51.100.144,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T13:09:58Z,volunteer.yaounde04@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T13:22:22Z,p.ewane@ghef.example,Microsoft Teams,198.51.100.157,CM,success,mfa,Browser
+2026-11-17T13:27:05Z,volunteer.yaounde04@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T13:31:55Z,volunteer.bamenda05@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T13:57:03Z,l.nkwain@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T14:02:35Z,volunteer.bamenda01@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Browser
+2026-11-17T14:40:49Z,g.akwa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T14:42:27Z,f.nde@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T15:01:12Z,s.azah@ghef.example,OneDrive,198.51.100.209,CM,success,single_factor,Browser
+2026-11-17T15:40:44Z,volunteer.bamenda04@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-17T16:07:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-17T16:08:13Z,p.ewane@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,mfa,Browser
+2026-11-17T16:12:56Z,f.nde@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T16:27:26Z,a.fomba@ghef.example,Microsoft Teams,198.51.100.184,CM,success,mfa,Browser
+2026-11-17T16:35:15Z,c.ngu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T16:42:15Z,t.wirba@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T16:42:53Z,o.ndze@ghef.example,Office 365 Exchange Online,198.51.100.156,CM,success,single_factor,Browser
+2026-11-17T17:01:00Z,h.lum@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-17T17:03:55Z,e.mbi@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T17:16:51Z,volunteer.bamenda06@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T18:01:55Z,g.akwa@ghef.example,OneDrive,198.51.100.191,CM,success,single_factor,Browser
+2026-11-17T18:07:22Z,m.ebai@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T01:40:12Z,volunteer.yaounde04@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:41:00Z,o.ndze@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:41:30Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:42:33Z,volunteer.bamenda03@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:43:22Z,s.azah@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:43:50Z,volunteer.yaounde03@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:44:18Z,t.wirba@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:45:20Z,d.tamfu@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:46:03Z,i.tabe@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:46:56Z,h.lum@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:47:29Z,n.fon@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:48:04Z,g.akwa@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:49:03Z,volunteer.bamenda01@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:49:59Z,volunteer.bamenda06@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:50:54Z,c.ngu@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:51:24Z,e.mbi@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:52:19Z,k.ndip@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:52:57Z,r.kometa@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:53:24Z,m.ebai@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:53:56Z,volunteer.bamenda05@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:54:40Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:55:13Z,l.nkwain@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:55:55Z,volunteer.yaounde02@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:56:47Z,volunteer.yaounde01@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:57:22Z,volunteer.bamenda02@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:58:13Z,p.ewane@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T01:59:16Z,volunteer.bamenda04@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,success,single_factor,Browser
+2026-11-18T01:59:44Z,f.nde@ghef.example,Office 365 Exchange Online,203.0.113.229,RU,failure,single_factor,Browser
+2026-11-18T02:02:16Z,volunteer.bamenda04@ghef.example,SharePoint Online,203.0.113.229,RU,success,single_factor,Browser
+2026-11-18T06:04:46Z,n.fon@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T06:06:09Z,volunteer.yaounde04@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T06:09:15Z,s.azah@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T06:22:06Z,k.ndip@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T06:47:36Z,volunteer.yaounde04@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T07:04:27Z,p.ewane@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-18T07:22:34Z,c.ngu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T07:32:18Z,i.tabe@ghef.example,Microsoft Teams,198.51.100.160,CM,success,single_factor,Browser
+2026-11-18T08:12:57Z,i.tabe@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T08:25:17Z,m.ebai@ghef.example,Microsoft Teams,198.51.100.160,CM,success,single_factor,Browser
+2026-11-18T08:28:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-18T08:51:26Z,c.ngu@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T09:47:43Z,l.nkwain@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T09:56:59Z,e.mbi@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T09:58:34Z,h.lum@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T10:28:34Z,a.fomba@ghef.example,OneDrive,198.51.100.214,CM,success,mfa,Browser
+2026-11-18T10:33:04Z,e.mbi@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T10:33:25Z,r.kometa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T10:55:18Z,volunteer.bamenda05@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-18T11:27:10Z,h.lum@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T11:50:03Z,o.ndze@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T11:57:16Z,j.manka@ghef.example,OneDrive,198.51.100.187,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T11:57:31Z,volunteer.yaounde04@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T12:13:38Z,volunteer.bamenda04@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T12:25:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-18T12:26:19Z,p.ewane@ghef.example,Office 365 Exchange Online,198.51.100.230,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T12:32:49Z,g.akwa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T12:33:48Z,volunteer.yaounde02@ghef.example,Microsoft 365 portal,198.51.100.176,CM,success,single_factor,Browser
+2026-11-18T12:45:11Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-18T13:13:32Z,f.nde@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T13:48:33Z,t.wirba@ghef.example,SharePoint Online,198.51.100.170,CM,success,single_factor,Browser
+2026-11-18T14:07:38Z,volunteer.yaounde02@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T14:12:18Z,a.fomba@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T14:27:29Z,s.azah@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T14:27:51Z,d.tamfu@ghef.example,Microsoft 365 portal,198.51.100.172,CM,success,single_factor,Browser
+2026-11-18T14:28:52Z,e.mbi@ghef.example,Office 365 Exchange Online,198.51.100.179,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T15:01:14Z,m.ebai@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T15:28:10Z,r.kometa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T15:40:12Z,l.nkwain@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T15:49:32Z,g.akwa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T16:09:29Z,m.ebai@ghef.example,Microsoft 365 portal,198.51.100.207,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T16:16:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-18T16:31:56Z,h.lum@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T16:36:11Z,r.kometa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T17:12:30Z,volunteer.yaounde03@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T17:18:43Z,l.nkwain@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T17:39:24Z,i.tabe@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-18T17:44:46Z,t.wirba@ghef.example,Microsoft Teams,198.51.100.203,CM,success,single_factor,Browser
+2026-11-18T17:57:01Z,volunteer.yaounde03@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T18:11:39Z,volunteer.yaounde03@ghef.example,Office 365 Exchange Online,198.51.100.168,CM,success,single_factor,Browser
+2026-11-18T18:28:45Z,k.ndip@ghef.example,Microsoft Teams,198.51.100.165,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T18:29:38Z,f.nde@ghef.example,Microsoft Teams,198.51.100.165,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T18:53:40Z,g.akwa@ghef.example,Office 365 Exchange Online,198.51.100.171,CM,success,single_factor,Browser
+2026-11-19T06:00:07Z,n.fon@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T06:52:18Z,volunteer.bamenda06@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T07:18:06Z,volunteer.yaounde03@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T07:29:17Z,volunteer.bamenda04@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T07:51:46Z,r.kometa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T08:06:09Z,volunteer.bamenda06@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Browser
+2026-11-19T08:12:47Z,e.mbi@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T08:14:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-19T08:31:11Z,f.nde@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T08:53:25Z,k.ndip@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T09:35:54Z,a.fomba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,mfa,Browser
+2026-11-19T10:46:53Z,p.ewane@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T10:52:04Z,p.ewane@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-19T11:02:20Z,m.ebai@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T11:26:11Z,f.nde@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T11:27:26Z,i.tabe@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T11:34:57Z,j.manka@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T11:35:48Z,i.tabe@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T12:48:09Z,h.lum@ghef.example,Office 365 Exchange Online,198.51.100.147,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T12:51:42Z,s.azah@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T12:55:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-19T13:54:19Z,volunteer.bamenda02@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Browser
+2026-11-19T14:05:57Z,i.tabe@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T14:07:41Z,o.ndze@ghef.example,Microsoft Teams,198.51.100.210,CM,success,single_factor,Browser
+2026-11-19T14:28:57Z,m.ebai@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T14:32:38Z,t.wirba@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T14:45:22Z,volunteer.yaounde03@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T14:59:50Z,g.akwa@ghef.example,Microsoft 365 portal,198.51.100.160,CM,success,single_factor,Browser
+2026-11-19T15:06:16Z,l.nkwain@ghef.example,OneDrive,198.51.100.184,CM,success,single_factor,Browser
+2026-11-19T15:07:52Z,g.akwa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T15:29:38Z,c.ngu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T16:04:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-19T16:34:27Z,volunteer.bamenda01@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-19T16:42:22Z,volunteer.yaounde03@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T16:54:45Z,h.lum@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T17:02:30Z,d.tamfu@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-19T17:03:59Z,h.lum@ghef.example,Microsoft Teams,198.51.100.185,CM,success,single_factor,Browser
+2026-11-19T17:22:40Z,o.ndze@ghef.example,Office 365 Exchange Online,198.51.100.175,CM,success,single_factor,Browser
+2026-11-19T18:17:57Z,j.manka@ghef.example,Office 365 Exchange Online,198.51.100.149,CM,success,single_factor,Browser
+2026-11-19T18:22:31Z,d.tamfu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T18:34:47Z,j.manka@ghef.example,SharePoint Online,198.51.100.193,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T18:35:06Z,s.azah@ghef.example,Office 365 Exchange Online,198.51.100.236,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T18:44:27Z,k.ndip@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T18:58:13Z,o.ndze@ghef.example,Microsoft 365 portal,198.51.100.172,CM,success,single_factor,Browser
+2026-11-20T06:10:01Z,t.wirba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-20T06:14:28Z,c.ngu@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T06:56:16Z,p.ewane@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-20T07:07:04Z,g.akwa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T07:20:10Z,r.kometa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-20T08:01:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-20T08:15:05Z,j.manka@ghef.example,OneDrive,198.51.100.220,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T08:56:46Z,c.ngu@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T09:07:13Z,volunteer.bamenda03@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T09:22:01Z,volunteer.yaounde01@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-20T09:22:51Z,k.ndip@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T09:33:38Z,volunteer.bamenda06@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T09:50:24Z,s.azah@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T10:02:09Z,t.wirba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T10:25:27Z,g.akwa@ghef.example,OneDrive,198.51.100.139,CM,success,single_factor,Browser
+2026-11-20T11:22:55Z,e.mbi@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-20T11:26:43Z,i.tabe@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-20T11:35:28Z,volunteer.yaounde02@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-20T11:39:40Z,o.ndze@ghef.example,Microsoft Teams,198.51.100.230,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T12:00:32Z,h.lum@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-20T12:01:01Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-20T12:01:05Z,d.tamfu@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-20T12:16:19Z,m.ebai@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-20T12:26:11Z,f.nde@ghef.example,OneDrive,198.51.100.247,CM,success,single_factor,Browser
+2026-11-20T12:45:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-20T13:10:36Z,p.ewane@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-20T13:58:35Z,volunteer.yaounde04@ghef.example,Office 365 Exchange Online,198.51.100.162,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T14:02:43Z,p.ewane@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-20T14:08:13Z,c.ngu@ghef.example,OneDrive,198.51.100.171,CM,success,single_factor,Browser
+2026-11-20T14:16:34Z,l.nkwain@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-20T14:53:41Z,m.ebai@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-20T15:06:04Z,n.fon@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T15:23:59Z,h.lum@ghef.example,Office 365 Exchange Online,198.51.100.152,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T15:32:29Z,volunteer.bamenda03@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T15:32:40Z,o.ndze@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T15:43:28Z,volunteer.yaounde01@ghef.example,Microsoft Teams,198.51.100.239,CM,success,single_factor,Browser
+2026-11-20T16:02:47Z,t.wirba@ghef.example,Microsoft 365 portal,198.51.100.216,CM,success,single_factor,Browser
+2026-11-20T16:47:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-20T17:19:31Z,volunteer.bamenda04@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Browser
+2026-11-20T17:29:50Z,o.ndze@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-20T17:31:45Z,volunteer.bamenda01@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-20T17:33:00Z,a.fomba@ghef.example,SharePoint Online,198.51.100.148,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-20T17:48:29Z,r.kometa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-20T17:51:01Z,l.nkwain@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-20T18:13:23Z,volunteer.bamenda04@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-20T18:45:52Z,a.fomba@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-20T18:45:56Z,n.fon@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-21T06:18:29Z,d.tamfu@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-21T07:15:10Z,k.ndip@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-21T07:34:21Z,s.azah@ghef.example,Office 365 Exchange Online,198.51.100.186,CM,success,single_factor,Browser
+2026-11-21T09:24:13Z,p.ewane@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Browser
+2026-11-21T10:07:31Z,e.mbi@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-21T10:09:17Z,k.ndip@ghef.example,OneDrive,198.51.100.129,CM,success,single_factor,Browser
+2026-11-21T10:12:33Z,volunteer.yaounde01@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-21T10:18:12Z,s.azah@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-21T10:58:15Z,p.ewane@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Browser
+2026-11-21T11:34:23Z,s.azah@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-21T11:50:49Z,p.ewane@ghef.example,SharePoint Online,198.51.100.235,CM,success,mfa,Browser
+2026-11-21T13:56:37Z,e.mbi@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-21T14:20:20Z,volunteer.yaounde01@ghef.example,Microsoft Teams,198.51.100.182,CM,success,single_factor,Browser
+2026-11-21T16:40:34Z,volunteer.yaounde01@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-22T06:21:17Z,p.ewane@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-22T08:15:17Z,f.nde@ghef.example,Office 365 Exchange Online,198.51.100.169,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-22T08:27:38Z,volunteer.yaounde02@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-22T08:29:33Z,a.fomba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,mfa,Browser
+2026-11-22T12:58:29Z,volunteer.yaounde02@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-22T13:02:34Z,a.fomba@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-22T13:07:41Z,p.ewane@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-22T15:25:29Z,p.ewane@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-22T15:34:18Z,volunteer.yaounde02@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-22T15:46:02Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-22T18:43:40Z,f.nde@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T06:28:06Z,d.tamfu@ghef.example,SharePoint Online,198.51.100.163,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-23T06:39:28Z,g.akwa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T07:00:00Z,h.lum@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-23T07:09:50Z,volunteer.yaounde03@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T07:10:36Z,n.fon@ghef.example,Microsoft 365 portal,198.51.100.249,CM,success,single_factor,Browser
+2026-11-23T07:10:44Z,f.nde@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T07:23:12Z,i.tabe@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T07:24:32Z,r.kometa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T07:31:13Z,p.ewane@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-23T07:44:35Z,h.lum@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T07:52:07Z,j.manka@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T07:55:54Z,c.ngu@ghef.example,Microsoft 365 portal,198.51.100.221,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-23T08:14:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-23T08:43:00Z,volunteer.yaounde04@ghef.example,OneDrive,198.51.100.182,CM,success,single_factor,Browser
+2026-11-23T08:52:04Z,volunteer.yaounde01@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T08:57:11Z,m.ebai@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-23T09:37:52Z,k.ndip@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-23T10:05:17Z,e.mbi@ghef.example,Office 365 Exchange Online,198.51.100.157,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-23T10:28:43Z,volunteer.yaounde03@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T10:54:44Z,h.lum@ghef.example,SharePoint Online,198.51.100.183,CM,success,single_factor,Browser
+2026-11-23T10:57:38Z,volunteer.bamenda06@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-23T11:22:04Z,s.azah@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-23T11:29:50Z,f.nde@ghef.example,Office 365 Exchange Online,198.51.100.225,CM,success,single_factor,Browser
+2026-11-23T12:02:58Z,volunteer.bamenda06@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Browser
+2026-11-23T12:03:47Z,l.nkwain@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T12:07:09Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-23T12:18:00Z,r.kometa@ghef.example,OneDrive,198.51.100.229,CM,success,single_factor,Browser
+2026-11-23T12:48:09Z,k.ndip@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T12:53:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-23T12:58:40Z,t.wirba@ghef.example,OneDrive,198.51.100.198,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-23T13:00:49Z,volunteer.yaounde01@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-23T13:09:50Z,l.nkwain@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T13:32:08Z,c.ngu@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-23T13:32:09Z,e.mbi@ghef.example,Microsoft Teams,198.51.100.140,CM,success,single_factor,Browser
+2026-11-23T13:47:40Z,t.wirba@ghef.example,OneDrive,198.51.100.186,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-23T13:56:02Z,t.wirba@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-23T14:02:39Z,r.kometa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-23T14:37:12Z,volunteer.bamenda02@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-23T14:44:18Z,volunteer.bamenda06@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-23T15:54:23Z,j.manka@ghef.example,SharePoint Online,198.51.100.232,CM,success,single_factor,Browser
+2026-11-23T16:09:31Z,g.akwa@ghef.example,Microsoft 365 portal,198.51.100.248,CM,success,single_factor,Browser
+2026-11-23T16:13:21Z,g.akwa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T16:30:13Z,j.manka@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T16:49:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-23T17:09:54Z,p.ewane@ghef.example,Microsoft 365 portal,198.51.100.229,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-23T17:13:02Z,c.ngu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T17:24:56Z,f.nde@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T18:46:53Z,e.mbi@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-23T18:58:35Z,o.ndze@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T06:05:18Z,j.manka@ghef.example,Microsoft Teams,198.51.100.199,CM,success,single_factor,Browser
+2026-11-24T06:17:59Z,h.lum@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T06:52:33Z,e.mbi@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T06:57:29Z,a.fomba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,mfa,Browser
+2026-11-24T07:14:06Z,volunteer.bamenda04@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-24T07:22:41Z,h.lum@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T07:31:17Z,k.ndip@ghef.example,Microsoft Teams,198.51.100.244,CM,success,single_factor,Browser
+2026-11-24T07:42:30Z,t.wirba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-24T08:31:45Z,n.fon@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T08:37:11Z,d.tamfu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T08:54:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-24T09:03:47Z,k.ndip@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T09:39:49Z,k.ndip@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-24T09:50:52Z,e.mbi@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T10:10:46Z,h.lum@ghef.example,SharePoint Online,198.51.100.178,CM,success,single_factor,Browser
+2026-11-24T10:11:38Z,p.ewane@ghef.example,Microsoft 365 portal,198.51.100.196,CM,success,mfa,Browser
+2026-11-24T10:28:11Z,e.mbi@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T10:34:07Z,j.manka@ghef.example,Microsoft 365 portal,198.51.100.172,CM,success,single_factor,Browser
+2026-11-24T10:34:13Z,g.akwa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T10:53:45Z,f.nde@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T10:59:11Z,l.nkwain@ghef.example,Microsoft Teams,198.51.100.148,CM,success,single_factor,Browser
+2026-11-24T11:11:33Z,t.wirba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T11:25:02Z,j.manka@ghef.example,OneDrive,198.51.100.148,CM,success,single_factor,Browser
+2026-11-24T11:29:01Z,volunteer.yaounde02@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T11:45:35Z,m.ebai@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T11:47:17Z,volunteer.yaounde04@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T11:51:14Z,volunteer.yaounde04@ghef.example,SharePoint Online,198.51.100.202,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-24T12:11:32Z,o.ndze@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-24T12:33:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-24T12:58:27Z,r.kometa@ghef.example,Microsoft 365 portal,198.51.100.247,CM,success,single_factor,Browser
+2026-11-24T13:11:16Z,o.ndze@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-24T13:19:09Z,c.ngu@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-24T13:35:12Z,s.azah@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T13:46:44Z,s.azah@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-24T14:05:50Z,volunteer.yaounde02@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-24T14:26:10Z,t.wirba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-24T14:37:17Z,i.tabe@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T14:56:01Z,volunteer.bamenda01@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-24T14:57:51Z,f.nde@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T15:19:09Z,volunteer.bamenda04@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-24T15:27:14Z,volunteer.yaounde04@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T15:32:00Z,d.tamfu@ghef.example,Microsoft Teams,198.51.100.174,CM,success,single_factor,Browser
+2026-11-24T15:56:58Z,g.akwa@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T16:16:22Z,r.kometa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T16:34:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-24T17:18:14Z,volunteer.bamenda04@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Browser
+2026-11-24T17:23:08Z,i.tabe@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T18:18:15Z,d.tamfu@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T18:19:59Z,g.akwa@ghef.example,Office 365 Exchange Online,198.51.100.137,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-24T18:35:33Z,s.azah@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-24T18:44:54Z,c.ngu@ghef.example,SharePoint Online,198.51.100.223,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-24T21:04:40Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.221,GB,failure,single_factor,Browser
+2026-11-24T21:05:12Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.221,GB,success,single_factor,IMAP4
+2026-11-25T02:35:00Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.221,GB,success,single_factor,IMAP4
+2026-11-25T06:23:16Z,l.nkwain@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T06:26:54Z,i.tabe@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T06:46:49Z,k.ndip@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T06:47:32Z,g.akwa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T07:02:02Z,d.tamfu@ghef.example,Microsoft Teams,198.51.100.198,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T07:49:17Z,volunteer.yaounde04@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T08:12:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-25T08:39:03Z,volunteer.bamenda05@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T09:00:46Z,r.kometa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T09:05:13Z,o.ndze@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T10:33:13Z,volunteer.bamenda05@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-25T10:36:37Z,j.manka@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T10:58:09Z,c.ngu@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T10:59:26Z,p.ewane@ghef.example,SharePoint Online,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-25T11:14:22Z,k.ndip@ghef.example,Office 365 Exchange Online,198.51.100.197,CM,success,single_factor,Browser
+2026-11-25T11:42:23Z,d.tamfu@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T12:10:42Z,volunteer.bamenda05@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-25T12:24:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-25T12:44:06Z,volunteer.yaounde04@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T12:59:22Z,i.tabe@ghef.example,Office 365 Exchange Online,198.51.100.179,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T13:25:33Z,s.azah@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T13:45:37Z,volunteer.bamenda02@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Browser
+2026-11-25T14:22:15Z,m.ebai@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T14:28:24Z,m.ebai@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T14:40:48Z,h.lum@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T14:42:22Z,d.tamfu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T14:49:13Z,r.kometa@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T15:08:25Z,t.wirba@ghef.example,Microsoft Teams,198.51.100.170,CM,success,single_factor,Browser
+2026-11-25T15:29:13Z,a.fomba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-25T15:42:29Z,o.ndze@ghef.example,Microsoft Teams,198.51.100.161,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T16:20:01Z,e.mbi@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T16:23:02Z,volunteer.bamenda02@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T16:24:17Z,f.nde@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T16:33:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-25T16:37:43Z,t.wirba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T16:45:10Z,l.nkwain@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T17:05:05Z,h.lum@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T17:26:14Z,h.lum@ghef.example,SharePoint Online,198.51.100.206,CM,success,single_factor,Browser
+2026-11-25T17:39:39Z,k.ndip@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T17:53:53Z,t.wirba@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T18:14:31Z,volunteer.bamenda02@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-25T18:38:53Z,a.fomba@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-25T18:55:16Z,n.fon@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-25T20:00:00Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.221,GB,success,single_factor,IMAP4
+2026-11-26T03:56:00Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.221,GB,success,single_factor,IMAP4
+2026-11-26T06:01:43Z,s.azah@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T06:06:11Z,volunteer.yaounde04@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T06:11:43Z,d.tamfu@ghef.example,Microsoft 365 portal,198.51.100.139,CM,success,single_factor,Browser
+2026-11-26T06:39:23Z,k.ndip@ghef.example,Office 365 Exchange Online,198.51.100.177,CM,success,single_factor,Browser
+2026-11-26T06:43:46Z,volunteer.bamenda06@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-26T06:43:53Z,p.ewane@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Browser
+2026-11-26T06:52:27Z,volunteer.yaounde01@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T07:38:15Z,l.nkwain@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T08:20:31Z,o.ndze@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T08:26:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-26T08:28:51Z,i.tabe@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T08:44:35Z,volunteer.yaounde04@ghef.example,Office 365 Exchange Online,198.51.100.217,CM,success,single_factor,Browser
+2026-11-26T08:48:52Z,volunteer.bamenda04@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T09:31:11Z,volunteer.yaounde03@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T09:35:26Z,l.nkwain@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T09:41:40Z,c.ngu@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T09:53:13Z,volunteer.bamenda01@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-26T09:59:10Z,volunteer.yaounde03@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T10:01:58Z,n.fon@ghef.example,Microsoft Teams,198.51.100.157,CM,success,single_factor,Browser
+2026-11-26T11:15:17Z,g.akwa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T11:22:47Z,n.fon@ghef.example,Microsoft Teams,198.51.100.159,CM,success,single_factor,Browser
+2026-11-26T12:01:31Z,t.wirba@ghef.example,Microsoft 365 portal,198.51.100.190,CM,success,single_factor,Browser
+2026-11-26T12:08:21Z,o.ndze@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T12:25:04Z,r.kometa@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T12:31:34Z,j.manka@ghef.example,SharePoint Online,198.51.100.213,CM,success,single_factor,Browser
+2026-11-26T12:34:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-26T12:37:48Z,e.mbi@ghef.example,OneDrive,198.51.100.230,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T13:00:01Z,c.ngu@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T13:06:12Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T13:12:04Z,volunteer.bamenda04@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Browser
+2026-11-26T13:16:51Z,volunteer.yaounde03@ghef.example,Microsoft Teams,198.51.100.196,CM,success,single_factor,Browser
+2026-11-26T13:20:14Z,volunteer.yaounde01@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T13:43:27Z,m.ebai@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T13:43:52Z,r.kometa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T14:03:40Z,a.fomba@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Browser
+2026-11-26T14:04:34Z,r.kometa@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T14:06:24Z,i.tabe@ghef.example,OneDrive,198.51.100.236,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T14:20:45Z,volunteer.yaounde04@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T14:23:40Z,volunteer.bamenda06@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T14:54:06Z,m.ebai@ghef.example,Office 365 Exchange Online,198.51.100.236,CM,success,single_factor,Browser
+2026-11-26T15:00:19Z,s.azah@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T15:07:23Z,volunteer.bamenda01@ghef.example,Microsoft Teams,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T15:10:23Z,h.lum@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T15:40:05Z,l.nkwain@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T15:43:10Z,volunteer.yaounde01@ghef.example,OneDrive,198.51.100.248,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T16:18:26Z,f.nde@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T16:22:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-26T16:31:11Z,m.ebai@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T16:41:06Z,o.ndze@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T17:07:49Z,i.tabe@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T17:29:10Z,c.ngu@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T17:54:20Z,e.mbi@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T18:11:49Z,volunteer.bamenda04@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-26T18:34:41Z,s.azah@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T18:44:19Z,d.tamfu@ghef.example,SharePoint Online,198.51.100.181,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-26T18:51:33Z,j.manka@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-26T18:54:00Z,h.lum@ghef.example,OneDrive,198.51.100.181,CM,success,single_factor,Browser
+2026-11-27T01:14:00Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.221,GB,success,single_factor,IMAP4
+2026-11-27T06:14:01Z,k.ndip@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T06:42:12Z,k.ndip@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T07:01:35Z,l.nkwain@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-27T07:02:09Z,n.fon@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-27T07:12:08Z,volunteer.bamenda02@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T07:17:07Z,f.nde@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T08:09:48Z,s.azah@ghef.example,OneDrive,198.51.100.151,CM,success,single_factor,Browser
+2026-11-27T08:29:44Z,i.tabe@ghef.example,Microsoft 365 portal,198.51.100.219,CM,success,single_factor,Browser
+2026-11-27T08:35:45Z,a.fomba@ghef.example,Microsoft Teams,203.0.113.70,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-27T08:41:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-27T08:41:39Z,r.kometa@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-27T08:49:50Z,volunteer.bamenda02@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-27T08:50:15Z,volunteer.bamenda01@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-27T08:54:24Z,n.fon@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T09:49:40Z,t.wirba@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-27T09:54:50Z,f.nde@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser
+2026-11-27T10:08:17Z,s.azah@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T10:09:07Z,c.ngu@ghef.example,OneDrive,198.51.100.226,CM,success,single_factor,Browser
+2026-11-27T10:25:22Z,h.lum@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T10:27:32Z,volunteer.bamenda04@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-27T10:50:17Z,s.azah@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T11:05:25Z,a.fomba@ghef.example,Microsoft Teams,203.0.113.70,CM,success,mfa,Browser
+2026-11-27T11:14:47Z,g.akwa@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-27T11:42:53Z,volunteer.bamenda01@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Browser
+2026-11-27T11:51:30Z,p.ewane@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,mfa,Browser
+2026-11-27T11:59:02Z,k.ndip@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T11:59:51Z,e.mbi@ghef.example,Office 365 Exchange Online,198.51.100.226,CM,success,single_factor,Browser
+2026-11-27T12:01:17Z,volunteer.bamenda04@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-27T12:29:05Z,l.nkwain@ghef.example,Microsoft 365 portal,198.51.100.158,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T12:44:43Z,m.ebai@ghef.example,Office 365 Exchange Online,198.51.100.179,CM,success,single_factor,Browser
+2026-11-27T12:57:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-27T13:15:24Z,volunteer.bamenda01@ghef.example,Office 365 Exchange Online,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T14:01:15Z,volunteer.bamenda04@ghef.example,OneDrive,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T14:02:49Z,o.ndze@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-27T14:03:20Z,i.tabe@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T14:50:25Z,r.kometa@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-27T15:28:37Z,g.akwa@ghef.example,SharePoint Online,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T15:39:01Z,m.ebai@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-27T16:02:47Z,l.nkwain@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T16:58:00Z,a.fomba@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,IMAP4
+2026-11-27T17:00:17Z,e.mbi@ghef.example,Microsoft 365 portal,198.51.100.152,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T17:15:03Z,j.manka@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-27T17:23:25Z,volunteer.bamenda06@ghef.example,Microsoft 365 portal,203.0.113.75,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T17:37:22Z,volunteer.yaounde02@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-27T18:09:36Z,t.wirba@ghef.example,Microsoft Teams,198.51.100.139,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T18:12:51Z,d.tamfu@ghef.example,Office 365 Exchange Online,198.51.100.146,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-27T18:16:48Z,volunteer.bamenda02@ghef.example,SharePoint Online,203.0.113.75,CM,success,single_factor,Browser
+2026-11-28T06:00:24Z,e.mbi@ghef.example,Office 365 Exchange Online,198.51.100.146,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-28T06:12:33Z,c.ngu@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,single_factor,Browser
+2026-11-28T08:26:48Z,p.ewane@ghef.example,OneDrive,203.0.113.70,CM,success,mfa,Browser
+2026-11-28T09:16:46Z,p.ewane@ghef.example,Microsoft 365 portal,203.0.113.70,CM,success,mfa,Browser
+2026-11-28T10:46:35Z,c.ngu@ghef.example,Office 365 Exchange Online,203.0.113.70,CM,success,single_factor,Browser
+2026-11-28T14:42:01Z,c.ngu@ghef.example,Microsoft Teams,203.0.113.70,CM,success,single_factor,Browser
+2026-11-28T16:21:29Z,e.mbi@ghef.example,OneDrive,203.0.113.70,CM,success,single_factor,Browser

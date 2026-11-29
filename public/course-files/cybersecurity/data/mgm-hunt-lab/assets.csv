@@ -1,0 +1,44 @@
+host,ip,client,owner,os,role,criticality,internet_facing
+MGM-WS-009,10.40.20.9,MGM,p.ngassa,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-012,10.40.20.12,MGM,j.ekane,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-015,10.40.20.15,MGM,r.fomum,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-016,10.40.20.16,MGM,a.eyong,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-017,10.40.20.17,MGM,c.atangana,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-018,10.40.20.18,MGM,l.mbah,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-019,10.40.20.19,MGM,b.nkongho,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-022,10.40.20.22,MGM,s.tchinda,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-026,10.40.20.26,MGM,d.ewane,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-029,10.40.20.29,MGM,f.ndi,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-031,10.40.20.31,MGM,m.nkeng,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-032,10.40.20.32,MGM,k.manga,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-044,10.40.20.44,MGM,n.fokou,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-045,10.40.20.45,MGM,o.akwa,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-048,10.40.20.48,MGM,t.nana,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-051,10.40.20.51,MGM,v.essomba,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-054,10.40.20.54,MGM,y.kamga,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-064,10.40.20.64,MGM,z.ngwa,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-073,10.40.20.73,MGM,i.ateba,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-076,10.40.20.76,MGM,u.monono,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-077,10.40.20.77,MGM,e.tabi,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-079,10.40.20.79,MGM,q.njoya,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-085,10.40.20.85,MGM,x.etame,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-087,10.40.20.87,MGM,g.fonyuy,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-091,10.40.20.91,MGM,e.nchinda,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-097,10.40.20.97,MGM,c.mukete,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-100,10.40.20.100,MGM,a.bessem,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-103,10.40.20.103,MGM,e.tita,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-112,10.40.20.112,MGM,f.ngoh,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-123,10.40.20.123,MGM,a.ebai,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-124,10.40.20.124,MGM,a.lyonga,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-126,10.40.20.126,MGM,i.ashu,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-130,10.40.20.130,MGM,j.enow,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-142,10.40.20.142,MGM,m.ayuk,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-145,10.40.20.145,MGM,p.ngassa,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-147,10.40.20.147,MGM,g.bih,Windows 11 23H2,Workstation,Medium,0
+MGM-WS-151,10.40.20.151,MGM,r.fomum,Windows 11 23H2,Workstation,Medium,0
+mgm-ad01,10.40.40.5,MGM,g.bih,Windows Server 2022,Domain controller,High,0
+mgm-dns01,10.40.1.53,MGM,g.bih,Windows Server 2022,Internal DNS resolver,High,0
+mgm-files01,10.40.40.50,MGM,g.bih,Windows Server 2022,File server,High,0
+mgm-mail01,10.40.10.5,MGM,g.bih,Windows Server 2022,Mail and webmail,High,0
+mgm-agentportal01,10.40.10.11,MGM,g.bih,Windows Server 2022,MungoCash agent portal,High,0
+mgm-wsus01,10.40.40.80,MGM,g.bih,Windows Server 2022,Update server,High,0

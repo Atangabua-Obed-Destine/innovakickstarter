@@ -1,0 +1,156 @@
+{
+ "id": "mgm-noisy-rule",
+ "title": "MungoCash: one day of the noisy new-device rule",
+ "description": "Fictional MungoCash app security events for Thu 12 Nov 2026 (00:00 to 24:00 UTC): new-device logins, failed PIN attempts and PIN resets (ordinary logins from known devices are left out to keep the file small), the SIM swaps done that day, and the alerts of rule 100310. Numbers are masked like real logs; the last four digits are unique in this dataset. Times are UTC (Cameroon is UTC+1).",
+ "tables": [
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 6790,
+   "description": "MungoCash app security events from the API server mgm-cashapi01. user is the masked wallet number.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "API server"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "mungocash-app"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Masked wallet number"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Mobile data address (Mungo Mobile pool 10.40.128.0/18)"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "pin (known device), otp+pin_new_device (SMS code then PIN on a new device), pin_reset (new PIN set with an SMS code)"
+    },
+    {
+     "name": "raw",
+     "type": "TEXT",
+     "description": "Original log line, with the device id"
+    }
+   ]
+  },
+  {
+   "name": "sim_swaps",
+   "file": "sim_swaps.csv",
+   "rows": 163,
+   "description": "SIM swaps (a number moved to a new SIM card) done on 12 Nov.",
+   "columns": [
+    {
+     "name": "msisdn_masked",
+     "type": "TEXT",
+     "description": "Masked number"
+    },
+    {
+     "name": "swap_ts",
+     "type": "TEXT",
+     "description": "Time of the swap (UTC)"
+    },
+    {
+     "name": "channel",
+     "type": "TEXT",
+     "description": "shop (Mungo Mobile shop) or agent"
+    },
+    {
+     "name": "agent_id",
+     "type": "TEXT",
+     "description": "Agent who did it (agent channel only)"
+    },
+    {
+     "name": "verified_by",
+     "type": "TEXT",
+     "description": "How identity was checked: biometric, id_and_puk, id_photo_only"
+    }
+   ]
+  },
+  {
+   "name": "alerts",
+   "file": "alerts.csv",
+   "rows": 3128,
+   "description": "Alerts of rule 100310 on 12 Nov.",
+   "columns": [
+    {
+     "name": "alert_id",
+     "type": "TEXT",
+     "description": "Alert number"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "rule_id",
+     "type": "INTEGER",
+     "description": "Wazuh rule id"
+    },
+    {
+     "name": "rule_name",
+     "type": "TEXT",
+     "description": "Rule name"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "Low, Medium, High, Critical"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Server"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Masked wallet number"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "MungoCash API public address"
+    },
+    {
+     "name": "mitre_technique",
+     "type": "TEXT",
+     "description": "ATT&CK technique"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "new or closed_fp"
+    },
+    {
+     "name": "ticket_id",
+     "type": "TEXT",
+     "description": "Ticket, if any"
+    }
+   ]
+  }
+ ]
+}

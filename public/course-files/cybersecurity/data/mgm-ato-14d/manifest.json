@@ -1,0 +1,209 @@
+{
+ "id": "mgm-ato-14d",
+ "title": "MungoCash: 14 days of wallets, logins and SIM swaps",
+ "description": "Fictional MungoCash data from Mon 2 Nov 00:00 to Mon 16 Nov 00:00 UTC 2026: every transaction of 470 wallets, the app security events, the SIM swaps, and the alerts of the three rules running today (100310, 100320, 100330). Numbers are masked like real logs; the last four digits are unique in this dataset. Device ids are app installations. Amounts are in FCFA. Times are UTC (Cameroon is UTC+1).",
+ "tables": [
+  {
+   "name": "momo_tx",
+   "file": "momo_tx.csv",
+   "rows": 6632,
+   "description": "MungoCash transactions.",
+   "columns": [
+    {
+     "name": "tx_id",
+     "type": "TEXT",
+     "description": "Transaction id"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "msisdn_masked",
+     "type": "TEXT",
+     "description": "Wallet that made it"
+    },
+    {
+     "name": "type",
+     "type": "TEXT",
+     "description": "cash_in, cash_out, p2p_send, bill_pay, airtime"
+    },
+    {
+     "name": "amount_fcfa",
+     "type": "INTEGER",
+     "description": "Amount in FCFA"
+    },
+    {
+     "name": "counterparty_masked",
+     "type": "TEXT",
+     "description": "Receiving wallet (p2p_send) or biller"
+    },
+    {
+     "name": "channel",
+     "type": "TEXT",
+     "description": "app, ussd or agent"
+    },
+    {
+     "name": "agent_id",
+     "type": "TEXT",
+     "description": "Agent (cash_in and cash_out)"
+    },
+    {
+     "name": "device_id",
+     "type": "TEXT",
+     "description": "App installation used (app channel)"
+    }
+   ]
+  },
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 2235,
+   "description": "MungoCash app security events from mgm-cashapi01. user is the masked wallet number.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "API server"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "mungocash-app"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Masked wallet number"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Mobile data address (pool 10.40.128.0/18)"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "pin (known device), otp+pin_new_device, pin_new_device_legacy (old app 3.x: PIN only on a new device), pin_reset"
+    },
+    {
+     "name": "raw",
+     "type": "TEXT",
+     "description": "Original log line, with the device id and app version"
+    }
+   ]
+  },
+  {
+   "name": "sim_swaps",
+   "file": "sim_swaps.csv",
+   "rows": 43,
+   "description": "SIM swaps (a number moved to a new SIM card).",
+   "columns": [
+    {
+     "name": "msisdn_masked",
+     "type": "TEXT",
+     "description": "Masked number"
+    },
+    {
+     "name": "swap_ts",
+     "type": "TEXT",
+     "description": "Time of the swap (UTC)"
+    },
+    {
+     "name": "channel",
+     "type": "TEXT",
+     "description": "shop or agent"
+    },
+    {
+     "name": "agent_id",
+     "type": "TEXT",
+     "description": "Agent who did it (agent channel only)"
+    },
+    {
+     "name": "verified_by",
+     "type": "TEXT",
+     "description": "biometric, id_and_puk or id_photo_only"
+    }
+   ]
+  },
+  {
+   "name": "alerts",
+   "file": "alerts.csv",
+   "rows": 181,
+   "description": "Alerts of the rules running today.",
+   "columns": [
+    {
+     "name": "alert_id",
+     "type": "TEXT",
+     "description": "Alert number"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "rule_id",
+     "type": "INTEGER",
+     "description": "Wazuh rule id"
+    },
+    {
+     "name": "rule_name",
+     "type": "TEXT",
+     "description": "Rule name"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "Low, Medium, High, Critical"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Server"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Masked wallet number"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "MungoCash API public address"
+    },
+    {
+     "name": "mitre_technique",
+     "type": "TEXT",
+     "description": "ATT&CK technique"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "new or closed_fp"
+    },
+    {
+     "name": "ticket_id",
+     "type": "TEXT",
+     "description": "Ticket, if any"
+    }
+   ]
+  }
+ ]
+}

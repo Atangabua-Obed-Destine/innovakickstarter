@@ -1,0 +1,113 @@
+{
+ "id": "msb-edge-24h",
+ "title": "Mbengwi Savings Bank: edge firewall and IDS, 24 hours",
+ "description": "FICTIONAL training data. 24 hours (Thursday 12 Nov 2026, 00:00-23:59 UTC; Cameroon time is UTC+1) on the internet edge of Mbengwi Savings Bank Plc (MSB): every connection the edge firewall allowed or denied, and the alerts of the IDS sensor behind it. MSB public range 198.51.100.0/26, internal range 10.30.0.0/16.",
+ "tables": [
+  {
+   "name": "firewall",
+   "file": "firewall.csv",
+   "rows": 5784,
+   "description": "One row per connection the MSB edge firewall allowed or denied. Rules: 10 = allow internet -> internet banking online.msb.example 198.51.100.12:443; 11 = allow -> webmail 198.51.100.11:443 (msb-owa01); 12 = allow -> VPN 198.51.100.10:443 (msb-vpn-yde); 13 = allow -> mail gateway 198.51.100.13:25; 14 = allow any -> 198.51.100.20:3389, forwarded to the admin jump host msb-jump01 10.30.5.10 (comment: \"TEMP vendor RDP - remove after go-live, 2024\"); 20 = allow proxy 10.30.1.80 -> internet :443; 21 = allow DNS 10.30.1.53 -> :53; 22 = allow mail relay 198.51.100.14 -> :25; 97 = deny direct web from workstations; 98 = deny outbound SMB; 99 = default deny (everything else)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time of the connection, ISO-8601 UTC (Cameroon time = UTC+1)"
+    },
+    {
+     "name": "action",
+     "type": "TEXT",
+     "description": "ALLOW or DENY"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address (who started the connection)"
+    },
+    {
+     "name": "src_port",
+     "type": "INTEGER",
+     "description": "Source port (usually a random high port)"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination address"
+    },
+    {
+     "name": "dst_port",
+     "type": "INTEGER",
+     "description": "Destination port: the service asked for (443 HTTPS, 25 SMTP, 3389 RDP...)"
+    },
+    {
+     "name": "proto",
+     "type": "TEXT",
+     "description": "tcp or udp"
+    },
+    {
+     "name": "rule_id",
+     "type": "INTEGER",
+     "description": "Firewall rule that matched (see the table description)"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "Bytes in the connection (60 or 78 for a denied first packet)"
+    }
+   ]
+  },
+  {
+   "name": "ids_alerts",
+   "file": "ids_alerts.csv",
+   "rows": 281,
+   "description": "Alerts from the Suricata-style IDS sensor ids-edge-01 behind the firewall. The LOCAL rules (signature ids 9000000+) were written by the Wouri Shield Watch Floor. The IDS only watches: it does not block.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time of the alert, ISO-8601 UTC"
+    },
+    {
+     "name": "sensor",
+     "type": "TEXT",
+     "description": "IDS sensor name"
+    },
+    {
+     "name": "signature_id",
+     "type": "INTEGER",
+     "description": "Rule number"
+    },
+    {
+     "name": "signature",
+     "type": "TEXT",
+     "description": "What the rule detected"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "Low, Medium, High or Critical"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination address"
+    },
+    {
+     "name": "dst_port",
+     "type": "INTEGER",
+     "description": "Destination port"
+    },
+    {
+     "name": "proto",
+     "type": "TEXT",
+     "description": "tcp or udp"
+    }
+   ]
+  }
+ ]
+}

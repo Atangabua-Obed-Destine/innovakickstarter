@@ -1,0 +1,21 @@
+control_id,framework,theme,title_paraphrase,owner,status,evidence_ref
+5.1,ISO/IEC 27001:2022 Annex A,Organizational,Have written security policies approved by management,Mr. Asong Bertrand,implemented,POL-01
+5.15,ISO/IEC 27001:2022 Annex A,Organizational,"Decide who may access what, based on business need",Mr. Asong Bertrand,implemented,POL-04
+5.17,ISO/IEC 27001:2022 Annex A,Organizational,Manage how passwords and other secrets are given and protected,Mr. Asong Bertrand,implemented,
+5.18,ISO/IEC 27001:2022 Annex A,Organizational,"Give, review and remove access rights, including when staff leave",Mr. Asong Bertrand,implemented,HR-LEAVER-PROC
+5.19,ISO/IEC 27001:2022 Annex A,Organizational,Manage security risks from suppliers,Mr. Asong Bertrand,partial,VEND-01
+5.24,ISO/IEC 27001:2022 Annex A,Organizational,Plan and prepare for handling incidents,Mr. Asong Bertrand,partial,IR-PLAN-DRAFT
+5.30,ISO/IEC 27001:2022 Annex A,Organizational,Make sure IT is ready for business continuity,Mr. Asong Bertrand,missing,
+6.3,ISO/IEC 27001:2022 Annex A,People,Give staff security awareness training,HR Manager,implemented,
+6.5,ISO/IEC 27001:2022 Annex A,People,Keep security duties after a job ends or changes,HR Manager,partial,
+7.2,ISO/IEC 27001:2022 Annex A,Physical,Control physical entry to offices and server rooms,Facilities,implemented,ACCESS-LOG-HQ
+8.2,ISO/IEC 27001:2022 Annex A,Technological,Restrict and control privileged access rights,Mr. Asong Bertrand,implemented,
+8.5,ISO/IEC 27001:2022 Annex A,Technological,Use secure authentication such as MFA,Mr. Asong Bertrand,partial,MFA-REPORT-10
+8.7,ISO/IEC 27001:2022 Annex A,Technological,Protect against malware,Mr. Asong Bertrand,implemented,AV-CONSOLE-EXPORT
+8.8,ISO/IEC 27001:2022 Annex A,Technological,Manage technical vulnerabilities,Mr. Asong Bertrand,implemented,SCAN-NKT-2026-11
+8.13,ISO/IEC 27001:2022 Annex A,Technological,Back up information and test restores,Mr. Asong Bertrand,implemented,
+8.15,ISO/IEC 27001:2022 Annex A,Technological,Record and keep logs of activities,Mr. Asong Bertrand,implemented,WAZUH-RETENTION
+8.16,ISO/IEC 27001:2022 Annex A,Technological,Monitor networks and systems for unusual behaviour,Mr. Asong Bertrand,implemented,WS-SOC-CONTRACT
+8.24,ISO/IEC 27001:2022 Annex A,Technological,Use cryptography correctly,Mr. Asong Bertrand,partial,
+8.25,ISO/IEC 27001:2022 Annex A,Technological,Build security into the development life cycle,Mr. Asong Bertrand,partial,SE-REVIEW-CHECKLIST
+8.32,ISO/IEC 27001:2022 Annex A,Technological,Control changes to systems,Mr. Asong Bertrand,implemented,CHANGE-REGISTER

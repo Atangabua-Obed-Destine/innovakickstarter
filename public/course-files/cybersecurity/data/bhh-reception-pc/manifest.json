@@ -1,0 +1,55 @@
+{
+ "id": "bhh-reception-pc",
+ "title": "Bamenda Hillside Hospital: reception PC process snapshot (fictional)",
+ "description": "Running processes on two reception PCs at Bamenda Hillside Hospital, 26 Nov 2026 10:15 UTC, like the output of Get-CimInstance Win32_Process. BHH-REC-02 is a normal PC to compare with. The sha256 values are fictional.",
+ "tables": [
+  {
+   "name": "processes",
+   "file": "processes.csv",
+   "rows": 100,
+   "description": "One row per running process on BHH-REC-01 and BHH-REC-02.",
+   "columns": [
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Computer name"
+    },
+    {
+     "name": "pid",
+     "type": "INTEGER",
+     "description": "Process ID"
+    },
+    {
+     "name": "ppid",
+     "type": "INTEGER",
+     "description": "Parent process ID (the process that started it)"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "description": "Program name"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account the process runs as"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Full command line (program path and arguments)"
+    },
+    {
+     "name": "start_ts",
+     "type": "TEXT",
+     "description": "When it started (ISO-8601 UTC). Cameroon time (WAT) = UTC+1"
+    },
+    {
+     "name": "sha256",
+     "type": "TEXT",
+     "description": "FICTIONAL hash of the program file (training data, not real hashes)"
+    }
+   ]
+  }
+ ]
+}

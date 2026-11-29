@@ -1,0 +1,307 @@
+ts,host,service,user,src_ip,result,method,raw
+2026-11-12T00:01:25Z,nkt-web01,sshd,admin,203.0.113.228,failure,password,Nov 12 00:01:25 nkt-web01 sshd[7874]: Failed password for admin from 203.0.113.228 port 48468 ssh2
+2026-11-12T00:07:03Z,nkt-web01,sshd,root,203.0.113.238,failure,password,Nov 12 00:07:03 nkt-web01 sshd[6221]: Failed password for root from 203.0.113.238 port 30783 ssh2
+2026-11-12T00:10:52Z,nkt-web01,sshd,root,203.0.113.210,failure,password,Nov 12 00:10:52 nkt-web01 sshd[2355]: Failed password for root from 203.0.113.210 port 30706 ssh2
+2026-11-12T00:18:29Z,nkt-web01,sshd,root,203.0.113.219,failure,password,Nov 12 00:18:29 nkt-web01 sshd[5251]: Failed password for root from 203.0.113.219 port 46079 ssh2
+2026-11-12T00:34:53Z,nkt-web01,sshd,admin,203.0.113.247,failure,password,Nov 12 00:34:53 nkt-web01 sshd[4314]: Failed password for admin from 203.0.113.247 port 48570 ssh2
+2026-11-12T01:48:56Z,nkt-web01,sshd,ubuntu,203.0.113.219,failure,password,Nov 12 01:48:56 nkt-web01 sshd[7322]: Failed password for ubuntu from 203.0.113.219 port 58833 ssh2
+2026-11-12T02:53:03Z,nkt-web01,sshd,root,203.0.113.220,failure,password,Nov 12 02:53:03 nkt-web01 sshd[6749]: Failed password for root from 203.0.113.220 port 56883 ssh2
+2026-11-12T03:05:41Z,nkt-web01,sshd,oracle,203.0.113.211,failure,password,Nov 12 03:05:41 nkt-web01 sshd[5219]: Failed password for oracle from 203.0.113.211 port 64122 ssh2
+2026-11-12T03:20:00Z,msb-owa01,owa,a.nanga,203.0.113.205,failure,password,2026-11-12T03:20:00Z msb-owa01 owa: LOGIN_FAILED user=a.nanga@msb.example client=203.0.113.205
+2026-11-12T03:20:37Z,msb-owa01,owa,b.ewodo,203.0.113.205,failure,password,2026-11-12T03:20:37Z msb-owa01 owa: LOGIN_FAILED user=b.ewodo@msb.example client=203.0.113.205
+2026-11-12T03:21:14Z,msb-owa01,owa,c.tabi,203.0.113.205,failure,password,2026-11-12T03:21:14Z msb-owa01 owa: LOGIN_FAILED user=c.tabi@msb.example client=203.0.113.205
+2026-11-12T03:21:51Z,msb-owa01,owa,d.mbappe,203.0.113.205,failure,password,2026-11-12T03:21:51Z msb-owa01 owa: LOGIN_FAILED user=d.mbappe@msb.example client=203.0.113.205
+2026-11-12T03:22:28Z,msb-owa01,owa,e.ngassa,203.0.113.205,failure,password,2026-11-12T03:22:28Z msb-owa01 owa: LOGIN_FAILED user=e.ngassa@msb.example client=203.0.113.205
+2026-11-12T03:23:05Z,msb-owa01,owa,f.ndongo,203.0.113.205,failure,password,2026-11-12T03:23:05Z msb-owa01 owa: LOGIN_FAILED user=f.ndongo@msb.example client=203.0.113.205
+2026-11-12T03:23:42Z,msb-owa01,owa,g.atangana,203.0.113.205,failure,password,2026-11-12T03:23:42Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.205
+2026-11-12T03:24:19Z,msb-owa01,owa,h.essomba,203.0.113.205,failure,password,2026-11-12T03:24:19Z msb-owa01 owa: LOGIN_FAILED user=h.essomba@msb.example client=203.0.113.205
+2026-11-12T03:24:56Z,msb-owa01,owa,i.fouda,203.0.113.205,failure,password,2026-11-12T03:24:56Z msb-owa01 owa: LOGIN_FAILED user=i.fouda@msb.example client=203.0.113.205
+2026-11-12T03:25:33Z,msb-owa01,owa,j.manga,203.0.113.205,failure,password,2026-11-12T03:25:33Z msb-owa01 owa: LOGIN_FAILED user=j.manga@msb.example client=203.0.113.205
+2026-11-12T03:26:10Z,msb-owa01,owa,k.ngo,203.0.113.205,failure,password,2026-11-12T03:26:10Z msb-owa01 owa: LOGIN_FAILED user=k.ngo@msb.example client=203.0.113.205
+2026-11-12T03:26:47Z,msb-owa01,owa,l.abena,203.0.113.205,failure,password,2026-11-12T03:26:47Z msb-owa01 owa: LOGIN_FAILED user=l.abena@msb.example client=203.0.113.205
+2026-11-12T03:27:24Z,msb-owa01,owa,m.etoa,203.0.113.205,failure,password,2026-11-12T03:27:24Z msb-owa01 owa: LOGIN_FAILED user=m.etoa@msb.example client=203.0.113.205
+2026-11-12T03:28:01Z,msb-owa01,owa,n.kamga,203.0.113.205,failure,password,2026-11-12T03:28:01Z msb-owa01 owa: LOGIN_FAILED user=n.kamga@msb.example client=203.0.113.205
+2026-11-12T03:28:38Z,msb-owa01,owa,o.bilong,203.0.113.205,failure,password,2026-11-12T03:28:38Z msb-owa01 owa: LOGIN_FAILED user=o.bilong@msb.example client=203.0.113.205
+2026-11-12T03:29:15Z,msb-owa01,owa,p.mbarga,203.0.113.205,failure,password,2026-11-12T03:29:15Z msb-owa01 owa: LOGIN_FAILED user=p.mbarga@msb.example client=203.0.113.205
+2026-11-12T03:29:52Z,msb-owa01,owa,r.fokou,203.0.113.205,failure,password,2026-11-12T03:29:52Z msb-owa01 owa: LOGIN_FAILED user=r.fokou@msb.example client=203.0.113.205
+2026-11-12T03:30:29Z,msb-owa01,owa,s.njoya,203.0.113.205,failure,password,2026-11-12T03:30:29Z msb-owa01 owa: LOGIN_FAILED user=s.njoya@msb.example client=203.0.113.205
+2026-11-12T03:31:06Z,msb-owa01,owa,t.owona,203.0.113.205,failure,password,2026-11-12T03:31:06Z msb-owa01 owa: LOGIN_FAILED user=t.owona@msb.example client=203.0.113.205
+2026-11-12T03:31:43Z,msb-owa01,owa,v.zambo,203.0.113.205,failure,password,2026-11-12T03:31:43Z msb-owa01 owa: LOGIN_FAILED user=v.zambo@msb.example client=203.0.113.205
+2026-11-12T03:32:20Z,msb-owa01,owa,w.ondoa,203.0.113.205,failure,password,2026-11-12T03:32:20Z msb-owa01 owa: LOGIN_FAILED user=w.ondoa@msb.example client=203.0.113.205
+2026-11-12T03:32:57Z,msb-owa01,owa,y.mekongo,203.0.113.205,failure,password,2026-11-12T03:32:57Z msb-owa01 owa: LOGIN_FAILED user=y.mekongo@msb.example client=203.0.113.205
+2026-11-12T03:33:34Z,msb-owa01,owa,z.ebode,203.0.113.205,failure,password,2026-11-12T03:33:34Z msb-owa01 owa: LOGIN_FAILED user=z.ebode@msb.example client=203.0.113.205
+2026-11-12T03:34:11Z,msb-owa01,owa,a.tchinda,203.0.113.205,failure,password,2026-11-12T03:34:11Z msb-owa01 owa: LOGIN_FAILED user=a.tchinda@msb.example client=203.0.113.205
+2026-11-12T03:46:08Z,nkt-web01,sshd,ubuntu,203.0.113.234,failure,password,Nov 12 03:46:08 nkt-web01 sshd[6745]: Failed password for ubuntu from 203.0.113.234 port 32678 ssh2
+2026-11-12T03:52:17Z,nkt-web01,sshd,ubuntu,203.0.113.217,failure,password,Nov 12 03:52:17 nkt-web01 sshd[4127]: Failed password for ubuntu from 203.0.113.217 port 58860 ssh2
+2026-11-12T04:00:36Z,nkt-web01,sshd,root,203.0.113.217,failure,password,Nov 12 04:00:36 nkt-web01 sshd[4601]: Failed password for root from 203.0.113.217 port 45120 ssh2
+2026-11-12T04:00:47Z,nkt-web01,sshd,oracle,203.0.113.246,failure,password,Nov 12 04:00:47 nkt-web01 sshd[7492]: Failed password for oracle from 203.0.113.246 port 38520 ssh2
+2026-11-12T04:18:34Z,nkt-web01,sshd,root,203.0.113.228,failure,password,Nov 12 04:18:34 nkt-web01 sshd[4054]: Failed password for root from 203.0.113.228 port 52243 ssh2
+2026-11-12T04:45:47Z,nkt-web01,sshd,oracle,203.0.113.250,failure,password,Nov 12 04:45:47 nkt-web01 sshd[1556]: Failed password for oracle from 203.0.113.250 port 42271 ssh2
+2026-11-12T05:06:44Z,nkt-web01,sshd,oracle,203.0.113.247,failure,password,Nov 12 05:06:44 nkt-web01 sshd[9532]: Failed password for oracle from 203.0.113.247 port 51704 ssh2
+2026-11-12T05:16:03Z,nkt-web01,sshd,admin,203.0.113.222,failure,password,Nov 12 05:16:03 nkt-web01 sshd[1884]: Failed password for admin from 203.0.113.222 port 59359 ssh2
+2026-11-12T05:36:39Z,nkt-web01,sshd,admin,203.0.113.223,failure,password,Nov 12 05:36:39 nkt-web01 sshd[4442]: Failed password for admin from 203.0.113.223 port 42844 ssh2
+2026-11-12T05:55:19Z,nkt-web01,sshd,ubuntu,203.0.113.249,failure,password,Nov 12 05:55:19 nkt-web01 sshd[4188]: Failed password for ubuntu from 203.0.113.249 port 38139 ssh2
+2026-11-12T06:04:13Z,msb-owa01,owa,y.mekongo,198.51.100.172,success,password,2026-11-12T06:04:13Z msb-owa01 owa: LOGIN_OK user=y.mekongo@msb.example client=198.51.100.172
+2026-11-12T06:05:22Z,nkt-web01,sshd,ubuntu,203.0.113.212,failure,password,Nov 12 06:05:22 nkt-web01 sshd[5403]: Failed password for ubuntu from 203.0.113.212 port 36780 ssh2
+2026-11-12T06:07:48Z,msb-owa01,owa,s.njoya,10.30.20.27,success,password,2026-11-12T06:07:48Z msb-owa01 owa: LOGIN_OK user=s.njoya@msb.example client=10.30.20.27
+2026-11-12T06:09:46Z,nkt-web01,sshd,ubuntu,203.0.113.216,failure,password,Nov 12 06:09:46 nkt-web01 sshd[2380]: Failed password for ubuntu from 203.0.113.216 port 35519 ssh2
+2026-11-12T06:10:49Z,msb-owa01,owa,a.tchinda,10.30.20.33,success,password,2026-11-12T06:10:49Z msb-owa01 owa: LOGIN_OK user=a.tchinda@msb.example client=10.30.20.33
+2026-11-12T06:12:13Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 06:12:13 nkt-web01 sshd[1087]: Accepted publickey for deploy from 10.20.10.60 port 57752 ssh2
+2026-11-12T06:16:05Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 06:16:05 nkt-web01 sshd[3368]: Accepted publickey for deploy from 10.20.10.60 port 59527 ssh2
+2026-11-12T06:19:39Z,msb-vpn01,vpn,f.ndongo,198.51.100.180,success,password+mfa,2026-11-12T06:19:39Z msb-vpn01 vpn: user=f.ndongo src=198.51.100.180 auth=OK
+2026-11-12T06:30:24Z,nkt-web01,sshd,oracle,203.0.113.238,failure,password,Nov 12 06:30:24 nkt-web01 sshd[5935]: Failed password for oracle from 203.0.113.238 port 63401 ssh2
+2026-11-12T06:40:15Z,msb-owa01,owa,d.mbappe,198.51.100.227,success,password,2026-11-12T06:40:15Z msb-owa01 owa: LOGIN_OK user=d.mbappe@msb.example client=198.51.100.227
+2026-11-12T06:40:37Z,msb-owa01,owa,m.etoa,198.51.100.149,success,password,2026-11-12T06:40:37Z msb-owa01 owa: LOGIN_OK user=m.etoa@msb.example client=198.51.100.149
+2026-11-12T06:41:42Z,msb-vpn01,vpn,n.kamga,198.51.100.238,success,password+mfa,2026-11-12T06:41:42Z msb-vpn01 vpn: user=n.kamga src=198.51.100.238 auth=OK
+2026-11-12T06:42:44Z,msb-owa01,owa,a.nanga,10.30.20.10,success,password,2026-11-12T06:42:44Z msb-owa01 owa: LOGIN_OK user=a.nanga@msb.example client=10.30.20.10
+2026-11-12T06:46:55Z,msb-owa01,owa,h.essomba,10.30.20.17,success,password,2026-11-12T06:46:55Z msb-owa01 owa: LOGIN_OK user=h.essomba@msb.example client=10.30.20.17
+2026-11-12T06:55:05Z,nkt-web01,sshd,oracle,203.0.113.249,failure,password,Nov 12 06:55:05 nkt-web01 sshd[9731]: Failed password for oracle from 203.0.113.249 port 39563 ssh2
+2026-11-12T06:56:23Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 06:56:23 nkt-web01 sshd[4425]: Accepted publickey for deploy from 10.20.10.60 port 57195 ssh2
+2026-11-12T06:58:19Z,msb-owa01,owa,j.manga,10.30.20.19,success,password,2026-11-12T06:58:19Z msb-owa01 owa: LOGIN_OK user=j.manga@msb.example client=10.30.20.19
+2026-11-12T07:01:19Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 07:01:19 nkt-web01 sshd[9569]: Accepted publickey for deploy from 10.20.10.60 port 50283 ssh2
+2026-11-12T07:03:07Z,msb-vpn01,vpn,a.tchinda,198.51.100.133,success,password+mfa,2026-11-12T07:03:07Z msb-vpn01 vpn: user=a.tchinda src=198.51.100.133 auth=OK
+2026-11-12T07:13:09Z,nkt-web01,sshd,root,203.0.113.221,failure,password,Nov 12 07:13:09 nkt-web01 sshd[9541]: Failed password for root from 203.0.113.221 port 46522 ssh2
+2026-11-12T07:14:45Z,msb-owa01,owa,i.fouda,10.30.20.18,success,password,2026-11-12T07:14:45Z msb-owa01 owa: LOGIN_OK user=i.fouda@msb.example client=10.30.20.18
+2026-11-12T07:15:38Z,msb-vpn01,vpn,l.abena,198.51.100.193,success,password+mfa,2026-11-12T07:15:38Z msb-vpn01 vpn: user=l.abena src=198.51.100.193 auth=OK
+2026-11-12T07:16:26Z,msb-owa01,owa,l.abena,10.30.20.21,success,password,2026-11-12T07:16:26Z msb-owa01 owa: LOGIN_OK user=l.abena@msb.example client=10.30.20.21
+2026-11-12T07:18:34Z,msb-owa01,owa,j.manga,10.30.20.19,success,password,2026-11-12T07:18:34Z msb-owa01 owa: LOGIN_OK user=j.manga@msb.example client=10.30.20.19
+2026-11-12T07:22:37Z,msb-owa01,owa,v.zambo,10.30.20.29,failure,password,2026-11-12T07:22:37Z msb-owa01 owa: LOGIN_FAILED user=v.zambo@msb.example client=10.30.20.29
+2026-11-12T07:24:36Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 07:24:36 nkt-web01 sshd[6246]: Accepted publickey for deploy from 10.20.10.60 port 54285 ssh2
+2026-11-12T07:26:58Z,msb-owa01,owa,b.ewodo,10.30.20.11,success,password,2026-11-12T07:26:58Z msb-owa01 owa: LOGIN_OK user=b.ewodo@msb.example client=10.30.20.11
+2026-11-12T07:27:30Z,msb-owa01,owa,r.fokou,10.30.20.26,success,password,2026-11-12T07:27:30Z msb-owa01 owa: LOGIN_OK user=r.fokou@msb.example client=10.30.20.26
+2026-11-12T07:27:40Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 07:27:40 nkt-web01 sshd[6321]: Accepted publickey for deploy from 10.20.10.60 port 37908 ssh2
+2026-11-12T07:28:30Z,nkt-web01,sshd,admin,203.0.113.223,failure,password,Nov 12 07:28:30 nkt-web01 sshd[7303]: Failed password for admin from 203.0.113.223 port 50947 ssh2
+2026-11-12T07:33:56Z,nkt-web01,sshd,ubuntu,203.0.113.218,failure,password,Nov 12 07:33:56 nkt-web01 sshd[5376]: Failed password for ubuntu from 203.0.113.218 port 51566 ssh2
+2026-11-12T07:33:57Z,msb-owa01,owa,z.ebode,10.30.20.32,success,password,2026-11-12T07:33:57Z msb-owa01 owa: LOGIN_OK user=z.ebode@msb.example client=10.30.20.32
+2026-11-12T07:34:58Z,msb-owa01,owa,b.ewodo,10.30.20.11,success,password,2026-11-12T07:34:58Z msb-owa01 owa: LOGIN_OK user=b.ewodo@msb.example client=10.30.20.11
+2026-11-12T07:38:49Z,msb-owa01,owa,o.bilong,10.30.20.24,success,password,2026-11-12T07:38:49Z msb-owa01 owa: LOGIN_OK user=o.bilong@msb.example client=10.30.20.24
+2026-11-12T07:48:25Z,msb-vpn01,vpn,s.njoya,198.51.100.247,success,password+mfa,2026-11-12T07:48:25Z msb-vpn01 vpn: user=s.njoya src=198.51.100.247 auth=OK
+2026-11-12T07:50:14Z,nkt-web01,sshd,oracle,203.0.113.240,failure,password,Nov 12 07:50:14 nkt-web01 sshd[7721]: Failed password for oracle from 203.0.113.240 port 42980 ssh2
+2026-11-12T07:57:17Z,msb-owa01,owa,z.ebode,10.30.20.32,success,password,2026-11-12T07:57:17Z msb-owa01 owa: LOGIN_OK user=z.ebode@msb.example client=10.30.20.32
+2026-11-12T07:59:26Z,msb-vpn01,vpn,z.ebode,198.51.100.245,success,password+mfa,2026-11-12T07:59:26Z msb-vpn01 vpn: user=z.ebode src=198.51.100.245 auth=OK
+2026-11-12T08:03:00Z,msb-owa01,owa,k.ngo,10.30.20.20,failure,password,2026-11-12T08:03:00Z msb-owa01 owa: LOGIN_FAILED user=k.ngo@msb.example client=10.30.20.20
+2026-11-12T08:03:20Z,msb-owa01,owa,k.ngo,10.30.20.20,failure,password,2026-11-12T08:03:20Z msb-owa01 owa: LOGIN_FAILED user=k.ngo@msb.example client=10.30.20.20
+2026-11-12T08:03:40Z,msb-owa01,owa,k.ngo,10.30.20.20,failure,password,2026-11-12T08:03:40Z msb-owa01 owa: LOGIN_FAILED user=k.ngo@msb.example client=10.30.20.20
+2026-11-12T08:04:00Z,msb-owa01,owa,k.ngo,10.30.20.20,failure,password,2026-11-12T08:04:00Z msb-owa01 owa: LOGIN_FAILED user=k.ngo@msb.example client=10.30.20.20
+2026-11-12T08:04:35Z,msb-owa01,owa,k.ngo,10.30.20.20,success,password,2026-11-12T08:04:35Z msb-owa01 owa: LOGIN_OK user=k.ngo@msb.example client=10.30.20.20
+2026-11-12T08:06:06Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 08:06:06 nkt-web01 sshd[4995]: Accepted publickey for deploy from 10.20.10.60 port 40760 ssh2
+2026-11-12T08:08:11Z,msb-owa01,owa,e.ngassa,10.30.20.14,success,password,2026-11-12T08:08:11Z msb-owa01 owa: LOGIN_OK user=e.ngassa@msb.example client=10.30.20.14
+2026-11-12T08:10:47Z,msb-owa01,owa,b.ewodo,198.51.100.150,success,password,2026-11-12T08:10:47Z msb-owa01 owa: LOGIN_OK user=b.ewodo@msb.example client=198.51.100.150
+2026-11-12T08:10:56Z,msb-owa01,owa,h.essomba,10.30.20.17,success,password,2026-11-12T08:10:56Z msb-owa01 owa: LOGIN_OK user=h.essomba@msb.example client=10.30.20.17
+2026-11-12T08:11:28Z,nkt-web01,sshd,ubuntu,203.0.113.248,failure,password,Nov 12 08:11:28 nkt-web01 sshd[5851]: Failed password for ubuntu from 203.0.113.248 port 38197 ssh2
+2026-11-12T08:18:31Z,msb-owa01,owa,n.kamga,198.51.100.173,success,password,2026-11-12T08:18:31Z msb-owa01 owa: LOGIN_OK user=n.kamga@msb.example client=198.51.100.173
+2026-11-12T08:33:38Z,msb-owa01,owa,y.mekongo,10.30.20.31,success,password,2026-11-12T08:33:38Z msb-owa01 owa: LOGIN_OK user=y.mekongo@msb.example client=10.30.20.31
+2026-11-12T08:34:37Z,msb-owa01,owa,r.fokou,10.30.20.26,success,password,2026-11-12T08:34:37Z msb-owa01 owa: LOGIN_OK user=r.fokou@msb.example client=10.30.20.26
+2026-11-12T08:39:19Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 08:39:19 nkt-web01 sshd[7074]: Accepted publickey for deploy from 10.20.10.60 port 43522 ssh2
+2026-11-12T08:39:46Z,msb-owa01,owa,v.zambo,10.30.20.29,success,password,2026-11-12T08:39:46Z msb-owa01 owa: LOGIN_OK user=v.zambo@msb.example client=10.30.20.29
+2026-11-12T08:41:10Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 08:41:10 nkt-web01 sshd[1205]: Accepted publickey for deploy from 10.20.10.60 port 44854 ssh2
+2026-11-12T08:43:35Z,nkt-web01,sshd,ubuntu,203.0.113.240,failure,password,Nov 12 08:43:35 nkt-web01 sshd[5525]: Failed password for ubuntu from 203.0.113.240 port 32168 ssh2
+2026-11-12T08:44:44Z,msb-owa01,owa,y.mekongo,10.30.20.31,success,password,2026-11-12T08:44:44Z msb-owa01 owa: LOGIN_OK user=y.mekongo@msb.example client=10.30.20.31
+2026-11-12T08:48:24Z,msb-owa01,owa,t.owona,10.30.20.28,success,password,2026-11-12T08:48:24Z msb-owa01 owa: LOGIN_OK user=t.owona@msb.example client=10.30.20.28
+2026-11-12T08:58:30Z,msb-owa01,owa,i.fouda,198.51.100.137,success,password,2026-11-12T08:58:30Z msb-owa01 owa: LOGIN_OK user=i.fouda@msb.example client=198.51.100.137
+2026-11-12T09:04:15Z,nkt-web01,sshd,oracle,203.0.113.214,failure,password,Nov 12 09:04:15 nkt-web01 sshd[4376]: Failed password for oracle from 203.0.113.214 port 34665 ssh2
+2026-11-12T09:04:32Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 09:04:32 nkt-web01 sshd[4804]: Accepted publickey for deploy from 10.20.10.60 port 52470 ssh2
+2026-11-12T09:05:21Z,msb-vpn01,vpn,c.tabi,198.51.100.226,success,password+mfa,2026-11-12T09:05:21Z msb-vpn01 vpn: user=c.tabi src=198.51.100.226 auth=OK
+2026-11-12T09:06:09Z,msb-owa01,owa,c.tabi,10.30.20.12,success,password,2026-11-12T09:06:09Z msb-owa01 owa: LOGIN_OK user=c.tabi@msb.example client=10.30.20.12
+2026-11-12T09:08:11Z,msb-owa01,owa,l.abena,198.51.100.182,success,password,2026-11-12T09:08:11Z msb-owa01 owa: LOGIN_OK user=l.abena@msb.example client=198.51.100.182
+2026-11-12T09:08:25Z,msb-owa01,owa,a.tchinda,198.51.100.147,success,password,2026-11-12T09:08:25Z msb-owa01 owa: LOGIN_OK user=a.tchinda@msb.example client=198.51.100.147
+2026-11-12T09:12:16Z,msb-owa01,owa,p.mbarga,10.30.20.25,success,password,2026-11-12T09:12:16Z msb-owa01 owa: LOGIN_OK user=p.mbarga@msb.example client=10.30.20.25
+2026-11-12T09:13:35Z,msb-owa01,owa,a.nanga,10.30.20.10,success,password,2026-11-12T09:13:35Z msb-owa01 owa: LOGIN_OK user=a.nanga@msb.example client=10.30.20.10
+2026-11-12T09:13:43Z,nkt-web01,sshd,root,203.0.113.234,failure,password,Nov 12 09:13:43 nkt-web01 sshd[4245]: Failed password for root from 203.0.113.234 port 36508 ssh2
+2026-11-12T09:13:45Z,msb-owa01,owa,c.tabi,198.51.100.211,success,password,2026-11-12T09:13:45Z msb-owa01 owa: LOGIN_OK user=c.tabi@msb.example client=198.51.100.211
+2026-11-12T09:14:51Z,msb-owa01,owa,k.ngo,198.51.100.166,success,password,2026-11-12T09:14:51Z msb-owa01 owa: LOGIN_OK user=k.ngo@msb.example client=198.51.100.166
+2026-11-12T09:18:43Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 09:18:43 nkt-web01 sshd[5812]: Accepted publickey for deploy from 10.20.10.60 port 48098 ssh2
+2026-11-12T09:18:44Z,nkt-web01,sshd,admin,203.0.113.229,failure,password,Nov 12 09:18:44 nkt-web01 sshd[9701]: Failed password for admin from 203.0.113.229 port 41712 ssh2
+2026-11-12T09:19:59Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 09:19:59 nkt-web01 sshd[1833]: Accepted publickey for deploy from 10.20.10.60 port 62432 ssh2
+2026-11-12T09:23:43Z,nkt-web01,sshd,root,203.0.113.228,failure,password,Nov 12 09:23:43 nkt-web01 sshd[9091]: Failed password for root from 203.0.113.228 port 45827 ssh2
+2026-11-12T09:24:00Z,msb-owa01,owa,g.atangana,10.30.20.16,success,password,2026-11-12T09:24:00Z msb-owa01 owa: LOGIN_OK user=g.atangana@msb.example client=10.30.20.16
+2026-11-12T09:32:48Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 09:32:48 nkt-web01 sshd[5976]: Accepted publickey for deploy from 10.20.10.60 port 42710 ssh2
+2026-11-12T09:38:29Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 09:38:29 nkt-web01 sshd[3859]: Accepted publickey for deploy from 10.20.10.60 port 36485 ssh2
+2026-11-12T09:40:47Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 09:40:47 nkt-web01 sshd[1110]: Accepted publickey for deploy from 10.20.10.60 port 64106 ssh2
+2026-11-12T09:40:56Z,msb-owa01,owa,a.nanga,10.30.20.10,success,password,2026-11-12T09:40:56Z msb-owa01 owa: LOGIN_OK user=a.nanga@msb.example client=10.30.20.10
+2026-11-12T09:43:24Z,msb-owa01,owa,v.zambo,198.51.100.220,success,password,2026-11-12T09:43:24Z msb-owa01 owa: LOGIN_OK user=v.zambo@msb.example client=198.51.100.220
+2026-11-12T09:44:32Z,msb-owa01,owa,f.ndongo,10.30.20.15,failure,password,2026-11-12T09:44:32Z msb-owa01 owa: LOGIN_FAILED user=f.ndongo@msb.example client=10.30.20.15
+2026-11-12T09:44:35Z,msb-owa01,owa,b.ewodo,198.51.100.157,success,password,2026-11-12T09:44:35Z msb-owa01 owa: LOGIN_OK user=b.ewodo@msb.example client=198.51.100.157
+2026-11-12T09:48:32Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 09:48:32 nkt-web01 sshd[9679]: Accepted publickey for deploy from 10.20.10.60 port 42791 ssh2
+2026-11-12T09:54:36Z,msb-owa01,owa,o.bilong,198.51.100.153,success,password,2026-11-12T09:54:36Z msb-owa01 owa: LOGIN_OK user=o.bilong@msb.example client=198.51.100.153
+2026-11-12T09:55:24Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 09:55:24 nkt-web01 sshd[4883]: Accepted publickey for deploy from 10.20.10.60 port 47409 ssh2
+2026-11-12T09:56:22Z,msb-owa01,owa,w.ondoa,198.51.100.152,success,password,2026-11-12T09:56:22Z msb-owa01 owa: LOGIN_OK user=w.ondoa@msb.example client=198.51.100.152
+2026-11-12T09:57:41Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 09:57:41 nkt-web01 sshd[5067]: Accepted publickey for deploy from 10.20.10.60 port 39100 ssh2
+2026-11-12T10:00:11Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 10:00:11 nkt-web01 sshd[4751]: Accepted publickey for deploy from 10.20.10.60 port 61030 ssh2
+2026-11-12T10:02:32Z,msb-owa01,owa,w.ondoa,10.30.20.30,success,password,2026-11-12T10:02:32Z msb-owa01 owa: LOGIN_OK user=w.ondoa@msb.example client=10.30.20.30
+2026-11-12T10:08:47Z,msb-owa01,owa,z.ebode,10.30.20.32,success,password,2026-11-12T10:08:47Z msb-owa01 owa: LOGIN_OK user=z.ebode@msb.example client=10.30.20.32
+2026-11-12T10:10:08Z,msb-vpn01,vpn,f.ndongo,198.51.100.198,success,password+mfa,2026-11-12T10:10:08Z msb-vpn01 vpn: user=f.ndongo src=198.51.100.198 auth=OK
+2026-11-12T10:11:42Z,msb-vpn01,vpn,t.owona,198.51.100.158,success,password+mfa,2026-11-12T10:11:42Z msb-vpn01 vpn: user=t.owona src=198.51.100.158 auth=OK
+2026-11-12T10:23:23Z,nkt-web01,sshd,admin,203.0.113.245,failure,password,Nov 12 10:23:23 nkt-web01 sshd[6608]: Failed password for admin from 203.0.113.245 port 55789 ssh2
+2026-11-12T10:25:12Z,msb-owa01,owa,d.mbappe,10.30.20.13,success,password,2026-11-12T10:25:12Z msb-owa01 owa: LOGIN_OK user=d.mbappe@msb.example client=10.30.20.13
+2026-11-12T10:37:47Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 10:37:47 nkt-web01 sshd[9883]: Accepted publickey for deploy from 10.20.10.60 port 35540 ssh2
+2026-11-12T10:39:00Z,msb-owa01,owa,v.zambo,10.30.20.29,success,password,2026-11-12T10:39:00Z msb-owa01 owa: LOGIN_OK user=v.zambo@msb.example client=10.30.20.29
+2026-11-12T10:41:08Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 10:41:08 nkt-web01 sshd[1246]: Accepted publickey for deploy from 10.20.10.60 port 36970 ssh2
+2026-11-12T10:43:19Z,msb-owa01,owa,r.fokou,198.51.100.170,success,password,2026-11-12T10:43:19Z msb-owa01 owa: LOGIN_OK user=r.fokou@msb.example client=198.51.100.170
+2026-11-12T10:43:50Z,msb-vpn01,vpn,s.njoya,198.51.100.178,success,password+mfa,2026-11-12T10:43:50Z msb-vpn01 vpn: user=s.njoya src=198.51.100.178 auth=OK
+2026-11-12T10:47:24Z,msb-owa01,owa,s.njoya,198.51.100.161,success,password,2026-11-12T10:47:24Z msb-owa01 owa: LOGIN_OK user=s.njoya@msb.example client=198.51.100.161
+2026-11-12T10:48:56Z,nkt-web01,sshd,root,203.0.113.216,failure,password,Nov 12 10:48:56 nkt-web01 sshd[9411]: Failed password for root from 203.0.113.216 port 63973 ssh2
+2026-11-12T10:56:34Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 10:56:34 nkt-web01 sshd[2941]: Accepted publickey for deploy from 10.20.10.60 port 52776 ssh2
+2026-11-12T11:01:09Z,msb-owa01,owa,y.mekongo,198.51.100.239,success,password,2026-11-12T11:01:09Z msb-owa01 owa: LOGIN_OK user=y.mekongo@msb.example client=198.51.100.239
+2026-11-12T11:05:30Z,msb-owa01,owa,o.bilong,10.30.20.24,success,password,2026-11-12T11:05:30Z msb-owa01 owa: LOGIN_OK user=o.bilong@msb.example client=10.30.20.24
+2026-11-12T11:10:34Z,msb-owa01,owa,g.atangana,10.30.20.16,success,password,2026-11-12T11:10:34Z msb-owa01 owa: LOGIN_OK user=g.atangana@msb.example client=10.30.20.16
+2026-11-12T11:15:13Z,msb-owa01,owa,a.nanga,10.30.20.10,success,password,2026-11-12T11:15:13Z msb-owa01 owa: LOGIN_OK user=a.nanga@msb.example client=10.30.20.10
+2026-11-12T11:15:33Z,msb-owa01,owa,w.ondoa,10.30.20.30,success,password,2026-11-12T11:15:33Z msb-owa01 owa: LOGIN_OK user=w.ondoa@msb.example client=10.30.20.30
+2026-11-12T11:21:57Z,msb-owa01,owa,k.ngo,10.30.20.20,success,password,2026-11-12T11:21:57Z msb-owa01 owa: LOGIN_OK user=k.ngo@msb.example client=10.30.20.20
+2026-11-12T11:24:39Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 11:24:39 nkt-web01 sshd[8099]: Accepted publickey for deploy from 10.20.10.60 port 47011 ssh2
+2026-11-12T11:26:59Z,msb-owa01,owa,y.mekongo,10.30.20.31,success,password,2026-11-12T11:26:59Z msb-owa01 owa: LOGIN_OK user=y.mekongo@msb.example client=10.30.20.31
+2026-11-12T11:27:17Z,msb-owa01,owa,w.ondoa,198.51.100.152,success,password,2026-11-12T11:27:17Z msb-owa01 owa: LOGIN_OK user=w.ondoa@msb.example client=198.51.100.152
+2026-11-12T11:28:46Z,msb-owa01,owa,o.bilong,10.30.20.24,success,password,2026-11-12T11:28:46Z msb-owa01 owa: LOGIN_OK user=o.bilong@msb.example client=10.30.20.24
+2026-11-12T11:34:39Z,msb-owa01,owa,m.etoa,10.30.20.22,success,password,2026-11-12T11:34:39Z msb-owa01 owa: LOGIN_OK user=m.etoa@msb.example client=10.30.20.22
+2026-11-12T11:37:23Z,msb-owa01,owa,a.tchinda,198.51.100.217,success,password,2026-11-12T11:37:23Z msb-owa01 owa: LOGIN_OK user=a.tchinda@msb.example client=198.51.100.217
+2026-11-12T11:40:26Z,msb-vpn01,vpn,a.nanga,198.51.100.196,success,password+mfa,2026-11-12T11:40:26Z msb-vpn01 vpn: user=a.nanga src=198.51.100.196 auth=OK
+2026-11-12T11:40:26Z,msb-owa01,owa,n.kamga,10.30.20.23,success,password,2026-11-12T11:40:26Z msb-owa01 owa: LOGIN_OK user=n.kamga@msb.example client=10.30.20.23
+2026-11-12T11:51:03Z,nkt-web01,sshd,root,203.0.113.224,failure,password,Nov 12 11:51:03 nkt-web01 sshd[2884]: Failed password for root from 203.0.113.224 port 56536 ssh2
+2026-11-12T11:54:55Z,nkt-web01,sshd,admin,203.0.113.244,failure,password,Nov 12 11:54:55 nkt-web01 sshd[4020]: Failed password for admin from 203.0.113.244 port 47789 ssh2
+2026-11-12T12:00:44Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 12:00:44 nkt-web01 sshd[6289]: Accepted publickey for deploy from 10.20.10.60 port 62324 ssh2
+2026-11-12T12:04:13Z,msb-vpn01,vpn,l.abena,198.51.100.245,success,password+mfa,2026-11-12T12:04:13Z msb-vpn01 vpn: user=l.abena src=198.51.100.245 auth=OK
+2026-11-12T12:05:06Z,msb-owa01,owa,i.fouda,198.51.100.245,success,password,2026-11-12T12:05:06Z msb-owa01 owa: LOGIN_OK user=i.fouda@msb.example client=198.51.100.245
+2026-11-12T12:08:20Z,msb-owa01,owa,t.owona,10.30.20.28,success,password,2026-11-12T12:08:20Z msb-owa01 owa: LOGIN_OK user=t.owona@msb.example client=10.30.20.28
+2026-11-12T12:09:37Z,msb-owa01,owa,s.njoya,10.30.20.27,success,password,2026-11-12T12:09:37Z msb-owa01 owa: LOGIN_OK user=s.njoya@msb.example client=10.30.20.27
+2026-11-12T12:20:03Z,msb-owa01,owa,d.mbappe,10.30.20.13,success,password,2026-11-12T12:20:03Z msb-owa01 owa: LOGIN_OK user=d.mbappe@msb.example client=10.30.20.13
+2026-11-12T12:21:59Z,msb-owa01,owa,o.bilong,10.30.20.24,success,password,2026-11-12T12:21:59Z msb-owa01 owa: LOGIN_OK user=o.bilong@msb.example client=10.30.20.24
+2026-11-12T12:31:02Z,nkt-web01,sshd,ubuntu,203.0.113.217,failure,password,Nov 12 12:31:02 nkt-web01 sshd[3101]: Failed password for ubuntu from 203.0.113.217 port 60092 ssh2
+2026-11-12T12:33:44Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 12:33:44 nkt-web01 sshd[9294]: Accepted publickey for deploy from 10.20.10.60 port 48214 ssh2
+2026-11-12T12:33:55Z,msb-owa01,owa,c.tabi,10.30.20.12,success,password,2026-11-12T12:33:55Z msb-owa01 owa: LOGIN_OK user=c.tabi@msb.example client=10.30.20.12
+2026-11-12T12:36:58Z,msb-owa01,owa,i.fouda,10.30.20.18,failure,password,2026-11-12T12:36:58Z msb-owa01 owa: LOGIN_FAILED user=i.fouda@msb.example client=10.30.20.18
+2026-11-12T12:38:51Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 12:38:51 nkt-web01 sshd[8154]: Accepted publickey for deploy from 10.20.10.60 port 52348 ssh2
+2026-11-12T12:39:59Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 12:39:59 nkt-web01 sshd[9797]: Accepted publickey for deploy from 10.20.10.60 port 41811 ssh2
+2026-11-12T12:46:03Z,msb-owa01,owa,s.njoya,10.30.20.27,success,password,2026-11-12T12:46:03Z msb-owa01 owa: LOGIN_OK user=s.njoya@msb.example client=10.30.20.27
+2026-11-12T12:50:45Z,msb-owa01,owa,h.essomba,10.30.20.17,success,password,2026-11-12T12:50:45Z msb-owa01 owa: LOGIN_OK user=h.essomba@msb.example client=10.30.20.17
+2026-11-12T12:53:07Z,nkt-web01,sshd,admin,203.0.113.217,failure,password,Nov 12 12:53:07 nkt-web01 sshd[9447]: Failed password for admin from 203.0.113.217 port 62433 ssh2
+2026-11-12T12:54:27Z,msb-owa01,owa,a.tchinda,10.30.20.33,success,password,2026-11-12T12:54:27Z msb-owa01 owa: LOGIN_OK user=a.tchinda@msb.example client=10.30.20.33
+2026-11-12T12:55:56Z,msb-owa01,owa,y.mekongo,10.30.20.31,success,password,2026-11-12T12:55:56Z msb-owa01 owa: LOGIN_OK user=y.mekongo@msb.example client=10.30.20.31
+2026-11-12T13:00:22Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 13:00:22 nkt-web01 sshd[2099]: Accepted publickey for deploy from 10.20.10.60 port 46899 ssh2
+2026-11-12T13:06:44Z,msb-vpn01,vpn,r.fokou,198.51.100.162,success,password+mfa,2026-11-12T13:06:44Z msb-vpn01 vpn: user=r.fokou src=198.51.100.162 auth=OK
+2026-11-12T13:08:51Z,msb-owa01,owa,h.essomba,10.30.20.17,success,password,2026-11-12T13:08:51Z msb-owa01 owa: LOGIN_OK user=h.essomba@msb.example client=10.30.20.17
+2026-11-12T13:16:20Z,msb-vpn01,vpn,i.fouda,198.51.100.186,success,password+mfa,2026-11-12T13:16:20Z msb-vpn01 vpn: user=i.fouda src=198.51.100.186 auth=OK
+2026-11-12T13:17:26Z,nkt-web01,sshd,admin,203.0.113.215,failure,password,Nov 12 13:17:26 nkt-web01 sshd[5355]: Failed password for admin from 203.0.113.215 port 54967 ssh2
+2026-11-12T13:17:31Z,msb-owa01,owa,b.ewodo,198.51.100.197,success,password,2026-11-12T13:17:31Z msb-owa01 owa: LOGIN_OK user=b.ewodo@msb.example client=198.51.100.197
+2026-11-12T13:18:49Z,msb-owa01,owa,l.abena,10.30.20.21,success,password,2026-11-12T13:18:49Z msb-owa01 owa: LOGIN_OK user=l.abena@msb.example client=10.30.20.21
+2026-11-12T13:18:54Z,msb-owa01,owa,e.ngassa,10.30.20.14,success,password,2026-11-12T13:18:54Z msb-owa01 owa: LOGIN_OK user=e.ngassa@msb.example client=10.30.20.14
+2026-11-12T13:19:03Z,msb-owa01,owa,g.atangana,10.30.20.16,failure,password,2026-11-12T13:19:03Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=10.30.20.16
+2026-11-12T13:19:59Z,msb-vpn01,vpn,o.bilong,198.51.100.173,success,password+mfa,2026-11-12T13:19:59Z msb-vpn01 vpn: user=o.bilong src=198.51.100.173 auth=OK
+2026-11-12T13:20:36Z,msb-owa01,owa,i.fouda,198.51.100.229,success,password,2026-11-12T13:20:36Z msb-owa01 owa: LOGIN_OK user=i.fouda@msb.example client=198.51.100.229
+2026-11-12T13:21:04Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:21:04Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:21:45Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:21:45Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:23:04Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:23:04Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:23:46Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:23:46Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:24:12Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:24:12Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:25:38Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 13:25:38 nkt-web01 sshd[4136]: Accepted publickey for deploy from 10.20.10.60 port 33366 ssh2
+2026-11-12T13:26:29Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:26:29Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:26:32Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:26:32Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:27:22Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:27:22Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:29:14Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:29:14Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:29:28Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:29:28Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:30:04Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:30:04Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:30:49Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 13:30:49 nkt-web01 sshd[7670]: Accepted publickey for deploy from 10.20.10.60 port 31463 ssh2
+2026-11-12T13:31:20Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:31:20Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:31:28Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:31:28Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:31:41Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:31:41Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:32:26Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:32:26Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:33:04Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:33:04Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:33:45Z,msb-owa01,owa,e.ngassa,10.30.20.14,success,password,2026-11-12T13:33:45Z msb-owa01 owa: LOGIN_OK user=e.ngassa@msb.example client=10.30.20.14
+2026-11-12T13:35:28Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:35:28Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:36:00Z,msb-owa01,owa,r.fokou,198.51.100.235,success,password,2026-11-12T13:36:00Z msb-owa01 owa: LOGIN_OK user=r.fokou@msb.example client=198.51.100.235
+2026-11-12T13:36:22Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:36:22Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:36:33Z,msb-vpn01,vpn,h.essomba,198.51.100.235,success,password+mfa,2026-11-12T13:36:33Z msb-vpn01 vpn: user=h.essomba src=198.51.100.235 auth=OK
+2026-11-12T13:37:07Z,msb-vpn01,vpn,d.mbappe,198.51.100.197,success,password+mfa,2026-11-12T13:37:07Z msb-vpn01 vpn: user=d.mbappe src=198.51.100.197 auth=OK
+2026-11-12T13:37:10Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:37:10Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:37:24Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:37:24Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:37:52Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:37:52Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:38:08Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 13:38:08 nkt-web01 sshd[5088]: Accepted publickey for deploy from 10.20.10.60 port 41397 ssh2
+2026-11-12T13:38:43Z,msb-owa01,owa,l.abena,10.30.20.21,success,password,2026-11-12T13:38:43Z msb-owa01 owa: LOGIN_OK user=l.abena@msb.example client=10.30.20.21
+2026-11-12T13:39:28Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:39:28Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:39:43Z,msb-owa01,owa,a.nanga,10.30.20.10,success,password,2026-11-12T13:39:43Z msb-owa01 owa: LOGIN_OK user=a.nanga@msb.example client=10.30.20.10
+2026-11-12T13:42:36Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:42:36Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:42:51Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 13:42:51 nkt-web01 sshd[2728]: Accepted publickey for deploy from 10.20.10.60 port 54243 ssh2
+2026-11-12T13:43:34Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:43:34Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:44:03Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 13:44:03 nkt-web01 sshd[1682]: Accepted publickey for deploy from 10.20.10.60 port 47343 ssh2
+2026-11-12T13:44:50Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:44:50Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:45:38Z,msb-owa01,owa,g.atangana,203.0.113.199,failure,password,2026-11-12T13:45:38Z msb-owa01 owa: LOGIN_FAILED user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:47:12Z,msb-owa01,owa,g.atangana,203.0.113.199,success,password,2026-11-12T13:47:12Z msb-owa01 owa: LOGIN_OK user=g.atangana@msb.example client=203.0.113.199
+2026-11-12T13:47:14Z,nkt-web01,sshd,ubuntu,203.0.113.237,failure,password,Nov 12 13:47:14 nkt-web01 sshd[3620]: Failed password for ubuntu from 203.0.113.237 port 56101 ssh2
+2026-11-12T13:49:28Z,msb-owa01,owa,r.fokou,10.30.20.26,success,password,2026-11-12T13:49:28Z msb-owa01 owa: LOGIN_OK user=r.fokou@msb.example client=10.30.20.26
+2026-11-12T13:49:59Z,msb-owa01,owa,w.ondoa,10.30.20.30,success,password,2026-11-12T13:49:59Z msb-owa01 owa: LOGIN_OK user=w.ondoa@msb.example client=10.30.20.30
+2026-11-12T13:52:13Z,msb-owa01,owa,t.owona,10.30.20.28,success,password,2026-11-12T13:52:13Z msb-owa01 owa: LOGIN_OK user=t.owona@msb.example client=10.30.20.28
+2026-11-12T13:54:59Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 13:54:59 nkt-web01 sshd[8997]: Accepted publickey for deploy from 10.20.10.60 port 34248 ssh2
+2026-11-12T14:01:48Z,msb-owa01,owa,p.mbarga,10.30.20.25,success,password,2026-11-12T14:01:48Z msb-owa01 owa: LOGIN_OK user=p.mbarga@msb.example client=10.30.20.25
+2026-11-12T14:03:03Z,msb-vpn01,vpn,g.atangana,198.51.100.193,success,password+mfa,2026-11-12T14:03:03Z msb-vpn01 vpn: user=g.atangana src=198.51.100.193 auth=OK
+2026-11-12T14:07:35Z,msb-owa01,owa,a.nanga,10.30.20.10,success,password,2026-11-12T14:07:35Z msb-owa01 owa: LOGIN_OK user=a.nanga@msb.example client=10.30.20.10
+2026-11-12T14:14:12Z,msb-owa01,owa,j.manga,10.30.20.19,success,password,2026-11-12T14:14:12Z msb-owa01 owa: LOGIN_OK user=j.manga@msb.example client=10.30.20.19
+2026-11-12T14:23:06Z,msb-owa01,owa,f.ndongo,10.30.20.15,success,password,2026-11-12T14:23:06Z msb-owa01 owa: LOGIN_OK user=f.ndongo@msb.example client=10.30.20.15
+2026-11-12T14:23:30Z,msb-owa01,owa,i.fouda,10.30.20.18,success,password,2026-11-12T14:23:30Z msb-owa01 owa: LOGIN_OK user=i.fouda@msb.example client=10.30.20.18
+2026-11-12T14:27:10Z,msb-owa01,owa,j.manga,10.30.20.19,success,password,2026-11-12T14:27:10Z msb-owa01 owa: LOGIN_OK user=j.manga@msb.example client=10.30.20.19
+2026-11-12T14:28:56Z,msb-vpn01,vpn,w.ondoa,198.51.100.227,success,password+mfa,2026-11-12T14:28:56Z msb-vpn01 vpn: user=w.ondoa src=198.51.100.227 auth=OK
+2026-11-12T14:30:10Z,nkt-web01,sshd,ubuntu,203.0.113.235,failure,password,Nov 12 14:30:10 nkt-web01 sshd[7092]: Failed password for ubuntu from 203.0.113.235 port 35717 ssh2
+2026-11-12T14:32:15Z,msb-owa01,owa,l.abena,10.30.20.21,success,password,2026-11-12T14:32:15Z msb-owa01 owa: LOGIN_OK user=l.abena@msb.example client=10.30.20.21
+2026-11-12T14:33:48Z,nkt-web01,sshd,admin,203.0.113.227,failure,password,Nov 12 14:33:48 nkt-web01 sshd[8625]: Failed password for admin from 203.0.113.227 port 56898 ssh2
+2026-11-12T14:38:19Z,nkt-web01,sshd,admin,203.0.113.214,failure,password,Nov 12 14:38:19 nkt-web01 sshd[3186]: Failed password for admin from 203.0.113.214 port 64718 ssh2
+2026-11-12T14:45:09Z,msb-owa01,owa,w.ondoa,198.51.100.156,success,password,2026-11-12T14:45:09Z msb-owa01 owa: LOGIN_OK user=w.ondoa@msb.example client=198.51.100.156
+2026-11-12T14:49:46Z,msb-owa01,owa,s.njoya,10.30.20.27,success,password,2026-11-12T14:49:46Z msb-owa01 owa: LOGIN_OK user=s.njoya@msb.example client=10.30.20.27
+2026-11-12T14:51:01Z,msb-owa01,owa,m.etoa,10.30.20.22,success,password,2026-11-12T14:51:01Z msb-owa01 owa: LOGIN_OK user=m.etoa@msb.example client=10.30.20.22
+2026-11-12T14:56:18Z,msb-owa01,owa,g.atangana,10.30.20.16,success,password,2026-11-12T14:56:18Z msb-owa01 owa: LOGIN_OK user=g.atangana@msb.example client=10.30.20.16
+2026-11-12T14:58:15Z,msb-owa01,owa,k.ngo,10.30.20.20,success,password,2026-11-12T14:58:15Z msb-owa01 owa: LOGIN_OK user=k.ngo@msb.example client=10.30.20.20
+2026-11-12T14:59:02Z,msb-owa01,owa,a.tchinda,10.30.20.33,success,password,2026-11-12T14:59:02Z msb-owa01 owa: LOGIN_OK user=a.tchinda@msb.example client=10.30.20.33
+2026-11-12T15:03:54Z,msb-owa01,owa,m.etoa,198.51.100.222,success,password,2026-11-12T15:03:54Z msb-owa01 owa: LOGIN_OK user=m.etoa@msb.example client=198.51.100.222
+2026-11-12T15:07:35Z,msb-owa01,owa,e.ngassa,198.51.100.142,success,password,2026-11-12T15:07:35Z msb-owa01 owa: LOGIN_OK user=e.ngassa@msb.example client=198.51.100.142
+2026-11-12T15:08:58Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 15:08:58 nkt-web01 sshd[4211]: Accepted publickey for deploy from 10.20.10.60 port 54976 ssh2
+2026-11-12T15:10:29Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 15:10:29 nkt-web01 sshd[2993]: Accepted publickey for deploy from 10.20.10.60 port 45664 ssh2
+2026-11-12T15:10:54Z,msb-owa01,owa,p.mbarga,10.30.20.25,success,password,2026-11-12T15:10:54Z msb-owa01 owa: LOGIN_OK user=p.mbarga@msb.example client=10.30.20.25
+2026-11-12T15:19:30Z,msb-owa01,owa,h.essomba,10.30.20.17,success,password,2026-11-12T15:19:30Z msb-owa01 owa: LOGIN_OK user=h.essomba@msb.example client=10.30.20.17
+2026-11-12T15:28:54Z,msb-vpn01,vpn,g.atangana,198.51.100.142,success,password+mfa,2026-11-12T15:28:54Z msb-vpn01 vpn: user=g.atangana src=198.51.100.142 auth=OK
+2026-11-12T15:38:28Z,msb-owa01,owa,c.tabi,198.51.100.187,success,password,2026-11-12T15:38:28Z msb-owa01 owa: LOGIN_OK user=c.tabi@msb.example client=198.51.100.187
+2026-11-12T15:42:39Z,msb-owa01,owa,o.bilong,198.51.100.171,success,password,2026-11-12T15:42:39Z msb-owa01 owa: LOGIN_OK user=o.bilong@msb.example client=198.51.100.171
+2026-11-12T15:46:45Z,msb-vpn01,vpn,t.owona,198.51.100.243,success,password+mfa,2026-11-12T15:46:45Z msb-vpn01 vpn: user=t.owona src=198.51.100.243 auth=OK
+2026-11-12T15:46:57Z,msb-vpn01,vpn,d.mbappe,198.51.100.151,success,password+mfa,2026-11-12T15:46:57Z msb-vpn01 vpn: user=d.mbappe src=198.51.100.151 auth=OK
+2026-11-12T15:49:26Z,msb-owa01,owa,v.zambo,198.51.100.216,success,password,2026-11-12T15:49:26Z msb-owa01 owa: LOGIN_OK user=v.zambo@msb.example client=198.51.100.216
+2026-11-12T15:50:03Z,msb-owa01,owa,r.fokou,10.30.20.26,success,password,2026-11-12T15:50:03Z msb-owa01 owa: LOGIN_OK user=r.fokou@msb.example client=10.30.20.26
+2026-11-12T15:52:24Z,msb-owa01,owa,m.etoa,10.30.20.22,failure,password,2026-11-12T15:52:24Z msb-owa01 owa: LOGIN_FAILED user=m.etoa@msb.example client=10.30.20.22
+2026-11-12T15:53:39Z,msb-owa01,owa,g.atangana,10.30.20.16,success,password,2026-11-12T15:53:39Z msb-owa01 owa: LOGIN_OK user=g.atangana@msb.example client=10.30.20.16
+2026-11-12T15:56:00Z,nkt-web01,sshd,oracle,203.0.113.210,failure,password,Nov 12 15:56:00 nkt-web01 sshd[9242]: Failed password for oracle from 203.0.113.210 port 61719 ssh2
+2026-11-12T15:59:02Z,msb-owa01,owa,d.mbappe,10.30.20.13,success,password,2026-11-12T15:59:02Z msb-owa01 owa: LOGIN_OK user=d.mbappe@msb.example client=10.30.20.13
+2026-11-12T15:59:19Z,msb-owa01,owa,p.mbarga,10.30.20.25,success,password,2026-11-12T15:59:19Z msb-owa01 owa: LOGIN_OK user=p.mbarga@msb.example client=10.30.20.25
+2026-11-12T16:00:15Z,msb-vpn01,vpn,h.essomba,198.51.100.161,success,password+mfa,2026-11-12T16:00:15Z msb-vpn01 vpn: user=h.essomba src=198.51.100.161 auth=OK
+2026-11-12T16:02:51Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 16:02:51 nkt-web01 sshd[2740]: Accepted publickey for deploy from 10.20.10.60 port 54047 ssh2
+2026-11-12T16:03:24Z,msb-owa01,owa,m.etoa,10.30.20.22,success,password,2026-11-12T16:03:24Z msb-owa01 owa: LOGIN_OK user=m.etoa@msb.example client=10.30.20.22
+2026-11-12T16:06:24Z,msb-owa01,owa,g.atangana,198.51.100.186,success,password,2026-11-12T16:06:24Z msb-owa01 owa: LOGIN_OK user=g.atangana@msb.example client=198.51.100.186
+2026-11-12T16:07:36Z,msb-owa01,owa,h.essomba,10.30.20.17,success,password,2026-11-12T16:07:36Z msb-owa01 owa: LOGIN_OK user=h.essomba@msb.example client=10.30.20.17
+2026-11-12T16:08:16Z,msb-owa01,owa,n.kamga,10.30.20.23,success,password,2026-11-12T16:08:16Z msb-owa01 owa: LOGIN_OK user=n.kamga@msb.example client=10.30.20.23
+2026-11-12T16:11:05Z,nkt-web01,sshd,ubuntu,203.0.113.241,failure,password,Nov 12 16:11:05 nkt-web01 sshd[9890]: Failed password for ubuntu from 203.0.113.241 port 64038 ssh2
+2026-11-12T16:13:36Z,msb-owa01,owa,k.ngo,10.30.20.20,failure,password,2026-11-12T16:13:36Z msb-owa01 owa: LOGIN_FAILED user=k.ngo@msb.example client=10.30.20.20
+2026-11-12T16:14:24Z,msb-owa01,owa,l.abena,10.30.20.21,success,password,2026-11-12T16:14:24Z msb-owa01 owa: LOGIN_OK user=l.abena@msb.example client=10.30.20.21
+2026-11-12T16:18:58Z,msb-owa01,owa,d.mbappe,198.51.100.155,success,password,2026-11-12T16:18:58Z msb-owa01 owa: LOGIN_OK user=d.mbappe@msb.example client=198.51.100.155
+2026-11-12T16:20:05Z,msb-vpn01,vpn,w.ondoa,198.51.100.222,success,password+mfa,2026-11-12T16:20:05Z msb-vpn01 vpn: user=w.ondoa src=198.51.100.222 auth=OK
+2026-11-12T16:21:33Z,msb-vpn01,vpn,r.fokou,198.51.100.227,success,password+mfa,2026-11-12T16:21:33Z msb-vpn01 vpn: user=r.fokou src=198.51.100.227 auth=OK
+2026-11-12T16:22:42Z,msb-owa01,owa,f.ndongo,10.30.20.15,success,password,2026-11-12T16:22:42Z msb-owa01 owa: LOGIN_OK user=f.ndongo@msb.example client=10.30.20.15
+2026-11-12T16:35:35Z,msb-owa01,owa,c.tabi,10.30.20.12,failure,password,2026-11-12T16:35:35Z msb-owa01 owa: LOGIN_FAILED user=c.tabi@msb.example client=10.30.20.12
+2026-11-12T16:47:28Z,msb-owa01,owa,z.ebode,10.30.20.32,success,password,2026-11-12T16:47:28Z msb-owa01 owa: LOGIN_OK user=z.ebode@msb.example client=10.30.20.32
+2026-11-12T16:49:21Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 16:49:21 nkt-web01 sshd[5927]: Accepted publickey for deploy from 10.20.10.60 port 58930 ssh2
+2026-11-12T16:50:07Z,msb-owa01,owa,s.njoya,10.30.20.27,success,password,2026-11-12T16:50:07Z msb-owa01 owa: LOGIN_OK user=s.njoya@msb.example client=10.30.20.27
+2026-11-12T16:51:37Z,msb-owa01,owa,g.atangana,10.30.20.16,success,password,2026-11-12T16:51:37Z msb-owa01 owa: LOGIN_OK user=g.atangana@msb.example client=10.30.20.16
+2026-11-12T16:52:11Z,msb-owa01,owa,i.fouda,10.30.20.18,success,password,2026-11-12T16:52:11Z msb-owa01 owa: LOGIN_OK user=i.fouda@msb.example client=10.30.20.18
+2026-11-12T16:53:17Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 16:53:17 nkt-web01 sshd[8835]: Accepted publickey for deploy from 10.20.10.60 port 32757 ssh2
+2026-11-12T16:54:05Z,msb-vpn01,vpn,c.tabi,198.51.100.205,success,password+mfa,2026-11-12T16:54:05Z msb-vpn01 vpn: user=c.tabi src=198.51.100.205 auth=OK
+2026-11-12T16:56:30Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov 12 16:56:30 nkt-web01 sshd[6698]: Accepted publickey for deploy from 10.20.10.60 port 31716 ssh2
+2026-11-12T16:58:27Z,msb-owa01,owa,f.ndongo,10.30.20.15,success,password,2026-11-12T16:58:27Z msb-owa01 owa: LOGIN_OK user=f.ndongo@msb.example client=10.30.20.15
+2026-11-12T16:58:50Z,msb-owa01,owa,j.manga,198.51.100.215,success,password,2026-11-12T16:58:50Z msb-owa01 owa: LOGIN_OK user=j.manga@msb.example client=198.51.100.215
+2026-11-12T17:27:32Z,nkt-web01,sshd,root,203.0.113.242,failure,password,Nov 12 17:27:32 nkt-web01 sshd[5902]: Failed password for root from 203.0.113.242 port 40106 ssh2
+2026-11-12T17:32:34Z,nkt-web01,sshd,oracle,203.0.113.210,failure,password,Nov 12 17:32:34 nkt-web01 sshd[6377]: Failed password for oracle from 203.0.113.210 port 43946 ssh2
+2026-11-12T18:02:55Z,nkt-web01,sshd,oracle,203.0.113.234,failure,password,Nov 12 18:02:55 nkt-web01 sshd[7467]: Failed password for oracle from 203.0.113.234 port 58091 ssh2
+2026-11-12T18:03:44Z,nkt-web01,sshd,root,203.0.113.246,failure,password,Nov 12 18:03:44 nkt-web01 sshd[5503]: Failed password for root from 203.0.113.246 port 37619 ssh2
+2026-11-12T18:45:17Z,nkt-web01,sshd,ubuntu,203.0.113.211,failure,password,Nov 12 18:45:17 nkt-web01 sshd[6276]: Failed password for ubuntu from 203.0.113.211 port 50001 ssh2
+2026-11-12T19:53:54Z,nkt-web01,sshd,oracle,203.0.113.239,failure,password,Nov 12 19:53:54 nkt-web01 sshd[5275]: Failed password for oracle from 203.0.113.239 port 62464 ssh2
+2026-11-12T19:59:15Z,nkt-web01,sshd,root,203.0.113.226,failure,password,Nov 12 19:59:15 nkt-web01 sshd[9859]: Failed password for root from 203.0.113.226 port 61469 ssh2
+2026-11-12T20:08:49Z,nkt-web01,sshd,root,203.0.113.231,failure,password,Nov 12 20:08:49 nkt-web01 sshd[4135]: Failed password for root from 203.0.113.231 port 51597 ssh2
+2026-11-12T21:12:47Z,nkt-web01,sshd,admin,203.0.113.221,failure,password,Nov 12 21:12:47 nkt-web01 sshd[8053]: Failed password for admin from 203.0.113.221 port 55519 ssh2
+2026-11-12T21:20:16Z,nkt-web01,sshd,root,203.0.113.239,failure,password,Nov 12 21:20:16 nkt-web01 sshd[5464]: Failed password for root from 203.0.113.239 port 36839 ssh2
+2026-11-12T22:20:15Z,nkt-web01,sshd,ubuntu,203.0.113.238,failure,password,Nov 12 22:20:15 nkt-web01 sshd[3728]: Failed password for ubuntu from 203.0.113.238 port 51936 ssh2
+2026-11-12T22:25:45Z,nkt-web01,sshd,root,203.0.113.245,failure,password,Nov 12 22:25:45 nkt-web01 sshd[7434]: Failed password for root from 203.0.113.245 port 37011 ssh2
+2026-11-12T23:25:32Z,nkt-web01,sshd,root,203.0.113.228,failure,password,Nov 12 23:25:32 nkt-web01 sshd[6856]: Failed password for root from 203.0.113.228 port 46041 ssh2
+2026-11-12T23:26:47Z,nkt-web01,sshd,admin,203.0.113.232,failure,password,Nov 12 23:26:47 nkt-web01 sshd[2622]: Failed password for admin from 203.0.113.232 port 51375 ssh2
+2026-11-12T23:46:34Z,nkt-web01,sshd,admin,203.0.113.210,failure,password,Nov 12 23:46:34 nkt-web01 sshd[4417]: Failed password for admin from 203.0.113.210 port 64226 ssh2

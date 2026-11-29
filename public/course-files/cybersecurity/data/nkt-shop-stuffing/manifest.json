@@ -1,0 +1,108 @@
+{
+ "id": "nkt-shop-stuffing",
+ "title": "Nkwen online shop: three days of web and login logs (10-12 Nov 2026)",
+ "description": "Fictional. nginx access logs of shop.nkwen.example and the shop application login log from 10 to 12 November 2026 (UTC; Cameroon is UTC+1). Customer addresses use the documentation range 198.51.100.128/25; 10.20.10.60 is the Watch Floor health check.",
+ "tables": [
+  {
+   "name": "web_access",
+   "file": "web_access.csv",
+   "rows": 7247,
+   "description": "Every request to shop.nkwen.example.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC, ISO 8601)"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Website name"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "Visitor address"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "GET, POST ..."
+    },
+    {
+     "name": "path",
+     "type": "TEXT",
+     "description": "Requested path"
+    },
+    {
+     "name": "status",
+     "type": "INTEGER",
+     "description": "HTTP status code"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "Response size in bytes"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "Browser or tool that made the request"
+    },
+    {
+     "name": "referrer",
+     "type": "TEXT",
+     "description": "Page the visitor came from (NULL when none)"
+    }
+   ]
+  },
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 2133,
+   "description": "One row per login attempt on the shop (service shop-web, written by nkt-web01).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC, ISO 8601)"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "System that wrote the log line"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "sshd, vpn, owa, shop-web ..."
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account name tried or used"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Where the login came from"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "password, publickey, mfa ..."
+    },
+    {
+     "name": "raw",
+     "type": "TEXT",
+     "description": "The original log line"
+    }
+   ]
+  }
+ ]
+}

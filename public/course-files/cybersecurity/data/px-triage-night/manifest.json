@@ -1,0 +1,292 @@
+{
+ "id": "px-triage-night",
+ "title": "Watch Floor night queue: 8 alerts to triage (26-27 Nov 2026, 22:00-06:00 UTC)",
+ "description": "Incident Detective. The night queue on the Watch Floor, with the logs behind each alert and the client asset list. Fictional.",
+ "tables": [
+  {
+   "name": "alerts",
+   "file": "alerts.csv",
+   "rows": 8,
+   "description": "The 8 alerts waiting in the night queue",
+   "columns": [
+    {
+     "name": "alert_id",
+     "type": "TEXT",
+     "description": "alert number"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "rule_id",
+     "type": "INTEGER",
+     "description": "Wazuh rule"
+    },
+    {
+     "name": "rule_name",
+     "type": "TEXT",
+     "description": "what the rule looks for"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "Low, Medium, High, Critical"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "host"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "account, if any"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "source address, if any"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "destination address, if any"
+    },
+    {
+     "name": "mitre_technique",
+     "type": "TEXT",
+     "description": "ATT&CK technique the rule maps to"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "new, open, closed"
+    },
+    {
+     "name": "ticket_id",
+     "type": "TEXT",
+     "description": "ticket, if any"
+    }
+   ]
+  },
+  {
+   "name": "assets",
+   "file": "assets.csv",
+   "rows": 12,
+   "description": "Client assets named in the alerts (from the client asset registers)",
+   "columns": [
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "host name"
+    },
+    {
+     "name": "ip",
+     "type": "TEXT",
+     "description": "address"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "client code"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "who owns it"
+    },
+    {
+     "name": "os",
+     "type": "TEXT",
+     "description": "operating system or type"
+    },
+    {
+     "name": "role",
+     "type": "TEXT",
+     "description": "what it does"
+    },
+    {
+     "name": "criticality",
+     "type": "TEXT",
+     "description": "Low, Medium, High, Critical"
+    },
+    {
+     "name": "internet_facing",
+     "type": "INTEGER",
+     "description": "1 = reachable from the internet"
+    }
+   ]
+  },
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 278,
+   "description": "VPN, webmail and SSH logins (MSB and Nkwen Traders)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "system that logged it"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "vpn, sshd, mungocash-app..."
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "account name"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "where the login came from"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "password, password+mfa, pin, publickey"
+    },
+    {
+     "name": "raw",
+     "type": "TEXT",
+     "description": "the original log line"
+    }
+   ]
+  },
+  {
+   "name": "win_events",
+   "file": "win_events.csv",
+   "rows": 141,
+   "description": "Windows security and system events (MSB, BHH, Nkwen Traders)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "computer",
+     "type": "TEXT",
+     "description": "Windows computer"
+    },
+    {
+     "name": "event_id",
+     "type": "INTEGER",
+     "description": "Windows event ID"
+    },
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "account that did it"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "domain"
+    },
+    {
+     "name": "logon_type",
+     "type": "INTEGER",
+     "description": "logon type (4624/4625)"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "source address (logons)"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "new process (4688) or service name (7045)"
+    },
+    {
+     "name": "parent_process",
+     "type": "TEXT",
+     "description": "parent process (4688)"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "command line or service path"
+    },
+    {
+     "name": "target_account",
+     "type": "TEXT",
+     "description": "account acted on"
+    },
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "group (4728/4732)"
+    }
+   ]
+  },
+  {
+   "name": "firewall",
+   "file": "firewall.csv",
+   "rows": 169,
+   "description": "Firewall sessions for the hosts in the alerts",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "action",
+     "type": "TEXT",
+     "description": "allow or deny"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "source"
+    },
+    {
+     "name": "src_port",
+     "type": "INTEGER",
+     "description": "source port"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "destination"
+    },
+    {
+     "name": "dst_port",
+     "type": "INTEGER",
+     "description": "destination port"
+    },
+    {
+     "name": "proto",
+     "type": "TEXT",
+     "description": "tcp or udp"
+    },
+    {
+     "name": "rule_id",
+     "type": "TEXT",
+     "description": "firewall rule that decided"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "bytes in the session"
+    }
+   ]
+  }
+ ]
+}

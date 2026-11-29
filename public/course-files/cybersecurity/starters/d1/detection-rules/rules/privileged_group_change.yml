@@ -1,0 +1,24 @@
+# Rule 3: a member added to a privileged group outside office hours. Fill in every TODO.
+title: TODO
+id: TODO
+status: experimental
+description: TODO
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: TODO          # member added to a security-enabled global group
+    group_name:            # in the IKS lab table the column is group_name
+      - TODO
+      - Enterprise Admins
+      - Administrators
+  condition: selection
+  # Sigma has no simple "outside office hours" field: say in falsepositives how you handle
+  # documented changes, and do the time filter in your SIEM query (see queries.sql).
+falsepositives:
+  - TODO
+level: TODO
+tags:
+  - attack.TODO
+  - attack.tTODO

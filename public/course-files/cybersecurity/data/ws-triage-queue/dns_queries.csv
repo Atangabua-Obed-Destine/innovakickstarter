@@ -1,0 +1,3 @@
+ts,client_ip,query,qtype,answer,rcode
+2026-11-18T00:02:30Z,10.50.3.22,cdn-sync-update.test,A,192.0.2.200,NOERROR
+2026-11-18T06:41:03Z,10.40.61.107,mungocash-verify.test,A,192.0.2.150,NOERROR

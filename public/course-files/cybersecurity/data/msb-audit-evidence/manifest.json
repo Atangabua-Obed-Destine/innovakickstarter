@@ -1,0 +1,194 @@
+{
+ "id": "msb-audit-evidence",
+ "title": "Mbengwi Savings Bank: readiness audit evidence (fictional)",
+ "description": "FICTIONAL training data for the Chapter G2 audit. Change tickets for in-scope production systems from 1 Jul to 31 Oct 2026 (exported 27 Nov 2026), role assignments in the core banking system (CoreBanking) and the card management system (CardMS) on 27 Nov 2026, and the same Active Directory export (25 Nov 2026) and HR leavers list you used in Chapter 4. Names and accounts are invented. Times are UTC; Cameroon time (WAT) = UTC+1.",
+ "tables": [
+  {
+   "name": "change_tickets",
+   "file": "change_tickets.csv",
+   "rows": 155,
+   "description": "Changes to production systems, 1 Jul - 31 Oct 2026 (one row per change).",
+   "columns": [
+    {
+     "name": "change_id",
+     "type": "TEXT",
+     "description": "Change number, e.g. CHG-2026-0301 (numbers follow the date raised)"
+    },
+    {
+     "name": "system",
+     "type": "TEXT",
+     "description": "Production system changed (MSB-CBS01 core banking, MSB-CMS01 card management, MSB-ATMSW01 ATM/POS switch, MSB-DC01 domain controller, MSB-FW01 edge firewall, MSB-VPN01 VPN, MSB-EXCH01 mail, MSB-IB01 internet banking)"
+    },
+    {
+     "name": "requested_by",
+     "type": "TEXT",
+     "description": "Who asked for the change (AD sam)"
+    },
+    {
+     "name": "approved_by",
+     "type": "TEXT",
+     "description": "Who approved it (AD sam); empty = no approval recorded"
+    },
+    {
+     "name": "implemented_by",
+     "type": "TEXT",
+     "description": "Who made the change (AD sam)"
+    },
+    {
+     "name": "date",
+     "type": "TEXT",
+     "description": "Date the change was raised (YYYY-MM-DD)"
+    },
+    {
+     "name": "emergency",
+     "type": "INTEGER",
+     "description": "1 = emergency change, 0 = normal change"
+    },
+    {
+     "name": "approved_at",
+     "type": "TEXT",
+     "description": "When the approval was recorded (ISO-8601 UTC); empty = never"
+    },
+    {
+     "name": "implemented_at",
+     "type": "TEXT",
+     "description": "When the change was made (ISO-8601 UTC)"
+    },
+    {
+     "name": "summary",
+     "type": "TEXT",
+     "description": "What was changed"
+    }
+   ]
+  },
+  {
+   "name": "app_roles",
+   "file": "app_roles.csv",
+   "rows": 214,
+   "description": "Who holds which role in CoreBanking and CardMS (27 Nov 2026). One row per user and role.",
+   "columns": [
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "AD sam of the person (joins to ad_users.sam)"
+    },
+    {
+     "name": "application",
+     "type": "TEXT",
+     "description": "CoreBanking or CardMS"
+    },
+    {
+     "name": "role",
+     "type": "TEXT",
+     "description": "Role name (see the role list in the lesson)"
+    },
+    {
+     "name": "granted",
+     "type": "TEXT",
+     "description": "Date the role was granted (YYYY-MM-DD)"
+    },
+    {
+     "name": "granted_by",
+     "type": "TEXT",
+     "description": "Account that granted it"
+    }
+   ]
+  },
+  {
+   "name": "ad_users",
+   "file": "ad_users.csv",
+   "rows": 185,
+   "description": "Every account in corp.msb.example, exported from Active Directory on 25 Nov 2026 06:00 UTC (same as Chapter 4).",
+   "columns": [
+    {
+     "name": "sam",
+     "type": "TEXT",
+     "description": "Account name (sAMAccountName), e.g. e.ngassa"
+    },
+    {
+     "name": "display_name",
+     "type": "TEXT",
+     "description": "Name shown in the address book (SURNAME First name)"
+    },
+    {
+     "name": "department",
+     "type": "TEXT",
+     "description": "Department"
+    },
+    {
+     "name": "title",
+     "type": "TEXT",
+     "description": "Job title"
+    },
+    {
+     "name": "enabled",
+     "type": "INTEGER",
+     "description": "1 = the account can log on, 0 = disabled"
+    },
+    {
+     "name": "last_logon",
+     "type": "TEXT",
+     "description": "Last successful logon (ISO-8601 UTC); empty = never"
+    },
+    {
+     "name": "pwd_last_set",
+     "type": "TEXT",
+     "description": "When the password was last changed (ISO-8601 UTC)"
+    },
+    {
+     "name": "mfa_enabled",
+     "type": "INTEGER",
+     "description": "1 = multi-factor authentication registered for VPN, webmail and remote access"
+    },
+    {
+     "name": "is_admin",
+     "type": "INTEGER",
+     "description": "1 = member (directly or through a nested group) of a privileged AD group"
+    },
+    {
+     "name": "is_service",
+     "type": "INTEGER",
+     "description": "1 = service account used by a program, not a person"
+    },
+    {
+     "name": "manager",
+     "type": "TEXT",
+     "description": "sam of the manager"
+    },
+    {
+     "name": "ou",
+     "type": "TEXT",
+     "description": "Organisational unit: where the account sits in the directory tree"
+    }
+   ]
+  },
+  {
+   "name": "hr_leavers",
+   "file": "hr_leavers.csv",
+   "rows": 45,
+   "description": "People who left the bank in 2026, from the HR system (typed by hand: check spelling and capitals).",
+   "columns": [
+    {
+     "name": "employee_id",
+     "type": "TEXT",
+     "description": "HR employee number"
+    },
+    {
+     "name": "sam",
+     "type": "TEXT",
+     "description": "Account name as typed by HR"
+    },
+    {
+     "name": "leave_date",
+     "type": "TEXT",
+     "description": "Last working day (YYYY-MM-DD)"
+    },
+    {
+     "name": "department",
+     "type": "TEXT",
+     "description": "Department when they left"
+    }
+   ]
+  }
+ ]
+}

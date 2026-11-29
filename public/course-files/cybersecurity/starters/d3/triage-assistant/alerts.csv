@@ -1,0 +1,41 @@
+alert_id,ts,client,rule_id,rule_name,severity,host,user,src_ip,dst_ip,indicator,mitre_technique
+A-7001,2026-11-24T18:12:02Z,NKT,100502,Web vulnerability scanner user agent,Low,nkt-web01,www-data,192.0.2.215,10.20.10.15,192.0.2.215,T1595.002
+A-7002,2026-11-24T18:13:03Z,NKT,100502,Web vulnerability scanner user agent,Low,nkt-web01,www-data,192.0.2.215,10.20.10.15,192.0.2.215,T1595.002
+A-7003,2026-11-24T18:15:05Z,NKT,100502,Web vulnerability scanner user agent,Low,nkt-web01,www-data,192.0.2.215,10.20.10.15,192.0.2.215,T1595.002
+A-7004,2026-11-24T18:17:07Z,NKT,100502,Web vulnerability scanner user agent,Low,nkt-web01,www-data,192.0.2.215,10.20.10.15,192.0.2.215,T1595.002
+A-7005,2026-11-24T18:18:08Z,NKT,100502,Web vulnerability scanner user agent,Low,nkt-web01,www-data,192.0.2.215,10.20.10.15,192.0.2.215,T1595.002
+A-7006,2026-11-24T18:21:01Z,NKT,100502,Web vulnerability scanner user agent,Low,nkt-web01,www-data,192.0.2.215,10.20.10.15,192.0.2.215,T1595.002
+A-7007,2026-11-24T18:24:04Z,NKT,100502,Web vulnerability scanner user agent,Low,nkt-web01,www-data,192.0.2.215,10.20.10.15,192.0.2.215,T1595.002
+A-7008,2026-11-24T18:26:06Z,NKT,100502,Web vulnerability scanner user agent,Low,nkt-web01,www-data,192.0.2.215,10.20.10.15,192.0.2.215,T1595.002
+A-7009,2026-11-24T18:47:10Z,MSB,100201,User reported a phishing email,Medium,MSB-EXCH01,c.fotso,10.30.1.55,,msb-secure-login.test,T1566.002
+A-7010,2026-11-24T18:52:33Z,MSB,100201,User reported a phishing email,Medium,MSB-EXCH01,c.fotso,10.30.1.61,,msb-secure-login.test,T1566.002
+A-7011,2026-11-24T19:01:05Z,MSB,100201,User reported a phishing email,Medium,MSB-EXCH01,c.fotso,10.30.1.70,,msb-secure-login.test,T1566.002
+A-7012,2026-11-24T19:02:11Z,MSB,100102,"Password spray: one source, many accounts",High,MSB-VPN01,t.essomba,203.0.113.205,10.30.1.20,203.0.113.205,T1110.003
+A-7013,2026-11-24T19:04:40Z,MSB,100102,"Password spray: one source, many accounts",High,MSB-VPN01,t.essomba,203.0.113.205,10.30.1.20,203.0.113.205,T1110.003
+A-7014,2026-11-24T19:07:02Z,MSB,100102,"Password spray: one source, many accounts",High,MSB-VPN01,t.essomba,203.0.113.205,10.30.1.20,203.0.113.205,T1110.003
+A-7015,2026-11-24T19:09:55Z,MSB,100102,"Password spray: one source, many accounts",High,MSB-VPN01,t.essomba,203.0.113.205,10.30.1.20,203.0.113.205,T1110.003
+A-7016,2026-11-24T19:12:31Z,MSB,100102,"Password spray: one source, many accounts",High,MSB-VPN01,t.essomba,203.0.113.205,10.30.1.20,203.0.113.205,T1110.003
+A-7017,2026-11-24T19:15:08Z,MSB,100102,"Password spray: one source, many accounts",High,MSB-VPN01,t.essomba,203.0.113.205,10.30.1.20,203.0.113.205,T1110.003
+A-7018,2026-11-24T20:31:09Z,GHEF,100202,Click on a known phishing URL,High,ghef-m365,j.manka,10.60.1.71,,ghef-docs-share.test,T1566.002
+A-7019,2026-11-24T20:31:52Z,GHEF,100202,Click on a known phishing URL,High,ghef-m365,j.manka,10.60.1.71,,ghef-docs-share.test,T1566.002
+A-7020,2026-11-24T21:40:19Z,MGM,100601,MungoCash: SIM swap then high-value transfer,Critical,mgm-cashapi01,svc_api,10.40.10.21,,,T1451
+A-7021,2026-11-24T22:05:44Z,BHH,100801,USB storage connected to a clinical workstation,Low,BHH-WS-07,n.awah,10.50.3.27,,,
+A-7022,2026-11-24T23:11:30Z,MSB,100301,PowerShell with an encoded command,High,MSB-WS-033,h.moukouri,10.30.2.33,192.0.2.244,192.0.2.244,T1059.001
+A-7023,2026-11-24T23:18:02Z,MSB,100301,PowerShell with an encoded command,High,MSB-WS-033,h.moukouri,10.30.2.33,192.0.2.244,192.0.2.244,T1059.001
+A-7024,2026-11-24T23:26:45Z,MSB,100301,PowerShell with an encoded command,High,MSB-WS-033,h.moukouri,10.30.2.33,192.0.2.244,192.0.2.244,T1059.001
+A-7025,2026-11-25T00:14:20Z,MGM,100602,MungoCash agent: many cash-outs in 10 minutes,High,mgm-agentportal01,agent-0457,,10.40.10.11,,
+A-7026,2026-11-25T00:19:03Z,MGM,100602,MungoCash agent: many cash-outs in 10 minutes,High,mgm-agentportal01,agent-0457,,10.40.10.11,,
+A-7027,2026-11-25T00:23:47Z,MGM,100602,MungoCash agent: many cash-outs in 10 minutes,High,mgm-agentportal01,agent-0457,,10.40.10.11,,
+A-7028,2026-11-25T00:28:12Z,MGM,100602,MungoCash agent: many cash-outs in 10 minutes,High,mgm-agentportal01,agent-0457,,10.40.10.11,,
+A-7029,2026-11-25T01:02:13Z,NKT,100110,Many failed logins for one account,Low,nkt-pos-baf01,r.kenfack,10.20.4.23,10.20.4.5,10.20.4.23,T1110.001
+A-7030,2026-11-25T01:02:40Z,NKT,100110,Many failed logins for one account,Low,nkt-pos-baf01,r.kenfack,10.20.4.23,10.20.4.5,10.20.4.23,T1110.001
+A-7031,2026-11-25T01:03:05Z,NKT,100110,Many failed logins for one account,Low,nkt-pos-baf01,r.kenfack,10.20.4.23,10.20.4.5,10.20.4.23,T1110.001
+A-7032,2026-11-25T01:03:31Z,NKT,100110,Many failed logins for one account,Low,nkt-pos-baf01,r.kenfack,10.20.4.23,10.20.4.5,10.20.4.23,T1110.001
+A-7033,2026-11-25T01:04:02Z,NKT,100110,Many failed logins for one account,Low,nkt-pos-baf01,r.kenfack,10.20.4.23,10.20.4.5,10.20.4.23,T1110.001
+A-7034,2026-11-25T02:15:00Z,BHH,100802,Admin tool run outside a change window,Low,bhh-emr01,d.che,10.50.1.9,10.50.10.5,,
+A-7035,2026-11-25T03:30:41Z,GHEF,100302,Antivirus detection: file quarantined,Medium,GHEF-LT-08,p.ewane,10.60.2.18,,a81642ecc5b3ce0c9962d9576f2bc9e10e8f49feb8c5fb6fda67443c4795d589,T1204.002
+A-7036,2026-11-25T04:12:09Z,MGM,100401,VPN login from a new country,Medium,mgm-vpn01,e.ngassa,203.0.113.233,10.40.10.2,203.0.113.233,T1078
+A-7037,2026-11-25T04:13:30Z,MGM,100401,VPN login from a new country,Medium,mgm-vpn01,e.ngassa,203.0.113.233,10.40.10.2,203.0.113.233,T1078
+A-7038,2026-11-25T04:40:12Z,NKT,100101,Multiple failed logins then success (possible brute force),High,nkt-api01,deploy,203.0.113.250,10.20.10.21,203.0.113.250,T1110.001
+A-7039,2026-11-25T04:41:55Z,NKT,100101,Multiple failed logins then success (possible brute force),High,nkt-api01,deploy,203.0.113.250,10.20.10.21,203.0.113.250,T1110.001
+A-7040,2026-11-25T05:21:37Z,MSB,100901,Security event log cleared (Event 1102),Critical,MSB-DC01,svc_backup,10.30.10.5,,,T1685.005

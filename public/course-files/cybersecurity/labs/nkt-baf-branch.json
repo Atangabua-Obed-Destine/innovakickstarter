@@ -1,0 +1,1170 @@
+{
+ "id": "nkt-baf-branch",
+ "version": 1,
+ "title": "nkt-baf-pos2: Bafoussam till cannot reach the Orders API",
+ "description": "FICTIONAL. Read-only diagnosis of a Nkwen Traders till PC in Bafoussam that stopped sending orders on 16 Nov 2026 (ticket WS-SOC-2026-0127).",
+ "hostname": "nkt-baf-pos2",
+ "user": "support",
+ "cwd": "/home/support",
+ "now": "2026-11-18T08:30:00Z",
+ "motd": "nkt-baf-pos2 - Nkwen Traders Bafoussam Centre (BAF), till 2. Ubuntu 22.04 LTS. FICTIONAL LAB MACHINE.\nWouri Shield support session for ticket WS-SOC-2026-0127 (read-only). Start with:  cat ticket.txt",
+ "env": {
+  "TZ": "UTC"
+ },
+ "users": [
+  {
+   "name": "root",
+   "uid": 0,
+   "gid": 0,
+   "home": "/root",
+   "shell": "/bin/bash",
+   "gecos": "root"
+  },
+  {
+   "name": "support",
+   "uid": 1001,
+   "gid": 1001,
+   "group": "support",
+   "groups": [
+    "adm"
+   ],
+   "home": "/home/support",
+   "shell": "/bin/bash",
+   "gecos": "Wouri Shield remote support"
+  },
+  {
+   "name": "pos",
+   "uid": 998,
+   "gid": 998,
+   "group": "pos",
+   "home": "/opt/pos-agent",
+   "shell": "/usr/sbin/nologin",
+   "gecos": "POS agent"
+  }
+ ],
+ "groups": [
+  {
+   "name": "adm",
+   "gid": 4,
+   "members": [
+    "support"
+   ]
+  }
+ ],
+ "sudoers": {
+  "support": [
+   "/usr/bin/cat /etc/netplan/*",
+   "/usr/bin/ls *",
+   "/usr/bin/diff *"
+  ]
+ },
+ "dirs": {
+  "/home/support": {
+   "mode": "750",
+   "owner": "support",
+   "group": "support",
+   "mtime": "2026-11-18T08:15:00Z"
+  },
+  "/etc/netplan": {
+   "mode": "755",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2026-11-16T06:58:40Z"
+  },
+  "/var/log/pos-agent": {
+   "mode": "750",
+   "owner": "pos",
+   "group": "adm",
+   "mtime": "2026-11-18T08:28:00Z"
+  }
+ },
+ "files": {
+  "/home/support/ticket.txt": {
+   "content": "WS-SOC-2026-0127  |  Client: Nkwen Traders Ltd. (NKT)  |  FICTIONAL\nReported by: Mr. Kenfack Roland, Branch Manager, Bafoussam Centre (BAF)\nReported at: 2026-11-18 09:10 WAT (08:10 UTC) by phone to the Watch Floor\n\n\"Since Monday morning our till 2 cannot send orders to HQ. Cash sales still print a receipt,\nbut MoMo and Orange Money payments cannot be confirmed, so customers wait or leave.\nTill 1 is fine. A man from the internet company came on Monday to install a new box.\"\n\nNote: till 2 is the Ubuntu pilot till (the other Nkwen tills run Windows 10 IoT).\n\nScope (approved by Mr. Asong Bertrand, Head of Engineering): READ-ONLY diagnosis of this till PC\n(nkt-baf-pos2) through the Wouri Shield support account. Do not change any setting yourself.\nFind the cause, collect the evidence, and write the exact fix for HQ IT to apply.\nThe branch network standard is in ~/branch-network-BAF.txt.\n",
+   "mode": "644",
+   "owner": "support",
+   "group": "support",
+   "mtime": "2026-11-18T08:15:00Z"
+  },
+  "/home/support/branch-network-BAF.txt": {
+   "content": "NKWEN TRADERS - BRANCH NETWORK STANDARD: BAFOUSSAM CENTRE (BAF)      (HQ IT, July 2025)\n-----------------------------------------------------------------------------------------\nBranch network        10.20.4.0/24\nBranch router         nkt-baf-rtr01   10.20.4.1   (default gateway for every device)\nTills                 10.20.4.10 - 10.20.4.12\nOffice PCs            10.20.4.30 - 10.20.4.45\nDNS servers (HQ)      nkt-dns01 10.20.10.53, nkt-dns02 10.20.10.54   (reached through the branch router and the WAN)\nOrders API            https://api.nkwen.example  (TCP 443)\nNever use the ISP internet box as DNS or gateway for tills: it cannot reach HQ.\nSupport: Wouri Shield Watch Floor (ticket prefix WS-SOC-).\n",
+   "mode": "644",
+   "owner": "support",
+   "group": "support",
+   "mtime": "2025-07-01T09:00:00Z"
+  },
+  "/etc/netplan/01-branch.yaml": {
+   "content": "# Branch network settings (BAF till 2). Edited 2026-11-16 during the new internet box install.\nnetwork:\n  version: 2\n  renderer: networkd\n  ethernets:\n    ens18:\n      dhcp4: false\n      addresses:\n        - 10.20.4.11/24\n      routes:\n        - to: default\n          via: 10.20.4.254\n      nameservers:\n        search: [nkwen.example]\n        addresses: [192.168.1.1]\n",
+   "mode": "600",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2026-11-16T06:58:40Z"
+  },
+  "/etc/netplan/01-branch.yaml.bak-2025-07-01": {
+   "content": "# Branch network settings (BAF till 2). HQ IT standard, 2025-07-01.\nnetwork:\n  version: 2\n  renderer: networkd\n  ethernets:\n    ens18:\n      dhcp4: false\n      addresses:\n        - 10.20.4.11/24\n      routes:\n        - to: default\n          via: 10.20.4.1\n      nameservers:\n        search: [nkwen.example]\n        addresses: [10.20.10.53, 10.20.10.54]\n",
+   "mode": "600",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2025-07-01T09:00:00Z"
+  },
+  "/etc/resolv.conf": {
+   "content": "# This is /run/systemd/resolve/stub-resolv.conf managed by systemd-resolved.\n# Run \"resolvectl status\" to see the DNS servers really in use.\nnameserver 127.0.0.53\noptions edns0 trust-ad\nsearch nkwen.example\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2026-11-16T06:58:40Z"
+  },
+  "/etc/hosts": {
+   "content": "127.0.0.1 localhost\n10.20.4.11 nkt-baf-pos2.nkwen.example nkt-baf-pos2\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2025-07-01T09:00:00Z"
+  },
+  "/var/log/pos-agent/agent.log": {
+   "lines": [
+    "2026-11-13T06:00:00Z INFO  order 51201 sent to https://api.nkwen.example/api/v1/orders (201 Created, 194 ms)",
+    "2026-11-13T06:16:00Z INFO  order 51202 sent to https://api.nkwen.example/api/v1/orders (201 Created, 128 ms)",
+    "2026-11-13T06:23:00Z INFO  order 51203 sent to https://api.nkwen.example/api/v1/orders (201 Created, 99 ms)",
+    "2026-11-13T06:36:00Z INFO  order 51204 sent to https://api.nkwen.example/api/v1/orders (201 Created, 285 ms)",
+    "2026-11-13T06:52:00Z INFO  order 51205 sent to https://api.nkwen.example/api/v1/orders (201 Created, 343 ms)",
+    "2026-11-13T07:11:00Z INFO  order 51206 sent to https://api.nkwen.example/api/v1/orders (201 Created, 174 ms)",
+    "2026-11-13T07:23:00Z INFO  order 51207 sent to https://api.nkwen.example/api/v1/orders (201 Created, 91 ms)",
+    "2026-11-13T07:36:00Z INFO  order 51208 sent to https://api.nkwen.example/api/v1/orders (201 Created, 368 ms)",
+    "2026-11-13T07:43:00Z INFO  order 51209 sent to https://api.nkwen.example/api/v1/orders (201 Created, 279 ms)",
+    "2026-11-13T07:49:00Z INFO  order 51210 sent to https://api.nkwen.example/api/v1/orders (201 Created, 196 ms)",
+    "2026-11-13T08:03:00Z INFO  order 51211 sent to https://api.nkwen.example/api/v1/orders (201 Created, 272 ms)",
+    "2026-11-13T08:12:00Z INFO  order 51212 sent to https://api.nkwen.example/api/v1/orders (201 Created, 381 ms)",
+    "2026-11-13T08:34:00Z INFO  order 51213 sent to https://api.nkwen.example/api/v1/orders (201 Created, 196 ms)",
+    "2026-11-13T08:52:00Z INFO  order 51214 sent to https://api.nkwen.example/api/v1/orders (201 Created, 163 ms)",
+    "2026-11-13T09:04:00Z INFO  order 51215 sent to https://api.nkwen.example/api/v1/orders (201 Created, 388 ms)",
+    "2026-11-13T09:17:00Z INFO  order 51216 sent to https://api.nkwen.example/api/v1/orders (201 Created, 144 ms)",
+    "2026-11-13T09:38:00Z INFO  order 51217 sent to https://api.nkwen.example/api/v1/orders (201 Created, 308 ms)",
+    "2026-11-13T09:50:00Z INFO  order 51218 sent to https://api.nkwen.example/api/v1/orders (201 Created, 116 ms)",
+    "2026-11-13T10:10:00Z INFO  order 51219 sent to https://api.nkwen.example/api/v1/orders (201 Created, 182 ms)",
+    "2026-11-13T10:33:00Z INFO  order 51220 sent to https://api.nkwen.example/api/v1/orders (201 Created, 220 ms)",
+    "2026-11-13T10:58:00Z INFO  order 51221 sent to https://api.nkwen.example/api/v1/orders (201 Created, 168 ms)",
+    "2026-11-13T11:16:00Z INFO  order 51222 sent to https://api.nkwen.example/api/v1/orders (201 Created, 282 ms)",
+    "2026-11-13T11:33:00Z INFO  order 51223 sent to https://api.nkwen.example/api/v1/orders (201 Created, 119 ms)",
+    "2026-11-13T11:41:00Z INFO  order 51224 sent to https://api.nkwen.example/api/v1/orders (201 Created, 241 ms)",
+    "2026-11-13T11:57:00Z INFO  order 51225 sent to https://api.nkwen.example/api/v1/orders (201 Created, 395 ms)",
+    "2026-11-13T12:22:00Z INFO  order 51226 sent to https://api.nkwen.example/api/v1/orders (201 Created, 282 ms)",
+    "2026-11-13T12:32:00Z INFO  order 51227 sent to https://api.nkwen.example/api/v1/orders (201 Created, 293 ms)",
+    "2026-11-13T12:46:00Z INFO  order 51228 sent to https://api.nkwen.example/api/v1/orders (201 Created, 262 ms)",
+    "2026-11-13T12:55:00Z INFO  order 51229 sent to https://api.nkwen.example/api/v1/orders (201 Created, 190 ms)",
+    "2026-11-13T13:19:00Z INFO  order 51230 sent to https://api.nkwen.example/api/v1/orders (201 Created, 231 ms)",
+    "2026-11-13T13:38:00Z INFO  order 51231 sent to https://api.nkwen.example/api/v1/orders (201 Created, 331 ms)",
+    "2026-11-13T13:48:00Z INFO  order 51232 sent to https://api.nkwen.example/api/v1/orders (201 Created, 377 ms)",
+    "2026-11-13T13:58:00Z INFO  order 51233 sent to https://api.nkwen.example/api/v1/orders (201 Created, 123 ms)",
+    "2026-11-13T14:23:00Z INFO  order 51234 sent to https://api.nkwen.example/api/v1/orders (201 Created, 213 ms)",
+    "2026-11-13T14:41:00Z INFO  order 51235 sent to https://api.nkwen.example/api/v1/orders (201 Created, 328 ms)",
+    "2026-11-13T15:00:00Z INFO  order 51236 sent to https://api.nkwen.example/api/v1/orders (201 Created, 363 ms)",
+    "2026-11-13T15:06:00Z INFO  order 51237 sent to https://api.nkwen.example/api/v1/orders (201 Created, 232 ms)",
+    "2026-11-13T15:24:00Z INFO  order 51238 sent to https://api.nkwen.example/api/v1/orders (201 Created, 137 ms)",
+    "2026-11-13T15:46:00Z INFO  order 51239 sent to https://api.nkwen.example/api/v1/orders (201 Created, 186 ms)",
+    "2026-11-13T15:53:00Z INFO  order 51240 sent to https://api.nkwen.example/api/v1/orders (201 Created, 266 ms)",
+    "2026-11-13T16:00:00Z INFO  order 51241 sent to https://api.nkwen.example/api/v1/orders (201 Created, 143 ms)",
+    "2026-11-13T16:21:00Z INFO  order 51242 sent to https://api.nkwen.example/api/v1/orders (201 Created, 225 ms)",
+    "2026-11-13T16:44:00Z INFO  order 51243 sent to https://api.nkwen.example/api/v1/orders (201 Created, 291 ms)",
+    "2026-11-13T17:02:00Z INFO  order 51244 sent to https://api.nkwen.example/api/v1/orders (201 Created, 190 ms)",
+    "2026-11-13T17:11:00Z INFO  order 51245 sent to https://api.nkwen.example/api/v1/orders (201 Created, 320 ms)",
+    "2026-11-13T17:22:00Z INFO  order 51246 sent to https://api.nkwen.example/api/v1/orders (201 Created, 99 ms)",
+    "2026-11-13T17:45:00Z INFO  order 51247 sent to https://api.nkwen.example/api/v1/orders (201 Created, 111 ms)",
+    "2026-11-13T18:06:00Z INFO  order 51248 sent to https://api.nkwen.example/api/v1/orders (201 Created, 118 ms)",
+    "2026-11-13T18:17:00Z INFO  order 51249 sent to https://api.nkwen.example/api/v1/orders (201 Created, 164 ms)",
+    "2026-11-13T18:28:00Z INFO  order 51250 sent to https://api.nkwen.example/api/v1/orders (201 Created, 320 ms)",
+    "2026-11-13T18:50:00Z INFO  order 51251 sent to https://api.nkwen.example/api/v1/orders (201 Created, 164 ms)",
+    "2026-11-14T06:06:00Z INFO  order 51252 sent to https://api.nkwen.example/api/v1/orders (201 Created, 297 ms)",
+    "2026-11-14T06:21:00Z INFO  order 51253 sent to https://api.nkwen.example/api/v1/orders (201 Created, 226 ms)",
+    "2026-11-14T06:32:00Z INFO  order 51254 sent to https://api.nkwen.example/api/v1/orders (201 Created, 268 ms)",
+    "2026-11-14T06:51:00Z INFO  order 51255 sent to https://api.nkwen.example/api/v1/orders (201 Created, 386 ms)",
+    "2026-11-14T06:57:00Z INFO  order 51256 sent to https://api.nkwen.example/api/v1/orders (201 Created, 262 ms)",
+    "2026-11-14T07:21:00Z INFO  order 51257 sent to https://api.nkwen.example/api/v1/orders (201 Created, 379 ms)",
+    "2026-11-14T07:41:00Z INFO  order 51258 sent to https://api.nkwen.example/api/v1/orders (201 Created, 186 ms)",
+    "2026-11-14T07:58:00Z INFO  order 51259 sent to https://api.nkwen.example/api/v1/orders (201 Created, 166 ms)",
+    "2026-11-14T08:11:00Z INFO  order 51260 sent to https://api.nkwen.example/api/v1/orders (201 Created, 161 ms)",
+    "2026-11-14T08:21:00Z INFO  order 51261 sent to https://api.nkwen.example/api/v1/orders (201 Created, 300 ms)",
+    "2026-11-14T08:35:00Z INFO  order 51262 sent to https://api.nkwen.example/api/v1/orders (201 Created, 361 ms)",
+    "2026-11-14T08:54:00Z INFO  order 51263 sent to https://api.nkwen.example/api/v1/orders (201 Created, 333 ms)",
+    "2026-11-14T09:00:00Z INFO  order 51264 sent to https://api.nkwen.example/api/v1/orders (201 Created, 165 ms)",
+    "2026-11-14T09:17:00Z INFO  order 51265 sent to https://api.nkwen.example/api/v1/orders (201 Created, 376 ms)",
+    "2026-11-14T09:28:00Z INFO  order 51266 sent to https://api.nkwen.example/api/v1/orders (201 Created, 298 ms)",
+    "2026-11-14T09:42:00Z INFO  order 51267 sent to https://api.nkwen.example/api/v1/orders (201 Created, 220 ms)",
+    "2026-11-14T10:07:00Z INFO  order 51268 sent to https://api.nkwen.example/api/v1/orders (201 Created, 188 ms)",
+    "2026-11-14T10:25:00Z INFO  order 51269 sent to https://api.nkwen.example/api/v1/orders (201 Created, 248 ms)",
+    "2026-11-14T10:48:00Z INFO  order 51270 sent to https://api.nkwen.example/api/v1/orders (201 Created, 258 ms)",
+    "2026-11-14T10:54:00Z INFO  order 51271 sent to https://api.nkwen.example/api/v1/orders (201 Created, 143 ms)",
+    "2026-11-14T11:15:00Z INFO  order 51272 sent to https://api.nkwen.example/api/v1/orders (201 Created, 206 ms)",
+    "2026-11-14T11:39:00Z INFO  order 51273 sent to https://api.nkwen.example/api/v1/orders (201 Created, 171 ms)",
+    "2026-11-14T11:59:00Z INFO  order 51274 sent to https://api.nkwen.example/api/v1/orders (201 Created, 198 ms)",
+    "2026-11-14T12:23:00Z INFO  order 51275 sent to https://api.nkwen.example/api/v1/orders (201 Created, 209 ms)",
+    "2026-11-14T12:45:00Z INFO  order 51276 sent to https://api.nkwen.example/api/v1/orders (201 Created, 205 ms)",
+    "2026-11-14T12:54:00Z INFO  order 51277 sent to https://api.nkwen.example/api/v1/orders (201 Created, 292 ms)",
+    "2026-11-14T13:19:00Z INFO  order 51278 sent to https://api.nkwen.example/api/v1/orders (201 Created, 352 ms)",
+    "2026-11-14T13:38:00Z INFO  order 51279 sent to https://api.nkwen.example/api/v1/orders (201 Created, 304 ms)",
+    "2026-11-14T14:01:00Z INFO  order 51280 sent to https://api.nkwen.example/api/v1/orders (201 Created, 215 ms)",
+    "2026-11-14T14:22:00Z INFO  order 51281 sent to https://api.nkwen.example/api/v1/orders (201 Created, 337 ms)",
+    "2026-11-14T14:37:00Z INFO  order 51282 sent to https://api.nkwen.example/api/v1/orders (201 Created, 347 ms)",
+    "2026-11-14T14:50:00Z INFO  order 51283 sent to https://api.nkwen.example/api/v1/orders (201 Created, 170 ms)",
+    "2026-11-14T15:05:00Z INFO  order 51284 sent to https://api.nkwen.example/api/v1/orders (201 Created, 179 ms)",
+    "2026-11-14T15:23:00Z INFO  order 51285 sent to https://api.nkwen.example/api/v1/orders (201 Created, 375 ms)",
+    "2026-11-14T15:48:00Z INFO  order 51286 sent to https://api.nkwen.example/api/v1/orders (201 Created, 250 ms)",
+    "2026-11-14T16:13:00Z INFO  order 51287 sent to https://api.nkwen.example/api/v1/orders (201 Created, 386 ms)",
+    "2026-11-14T16:29:00Z INFO  order 51288 sent to https://api.nkwen.example/api/v1/orders (201 Created, 148 ms)",
+    "2026-11-14T16:45:00Z INFO  order 51289 sent to https://api.nkwen.example/api/v1/orders (201 Created, 254 ms)",
+    "2026-11-14T16:56:00Z INFO  order 51290 sent to https://api.nkwen.example/api/v1/orders (201 Created, 283 ms)",
+    "2026-11-14T17:05:00Z INFO  order 51291 sent to https://api.nkwen.example/api/v1/orders (201 Created, 293 ms)",
+    "2026-11-14T17:16:00Z INFO  order 51292 sent to https://api.nkwen.example/api/v1/orders (201 Created, 150 ms)",
+    "2026-11-14T17:39:00Z INFO  order 51293 sent to https://api.nkwen.example/api/v1/orders (201 Created, 260 ms)",
+    "2026-11-14T17:57:00Z INFO  order 51294 sent to https://api.nkwen.example/api/v1/orders (201 Created, 126 ms)",
+    "2026-11-14T18:08:00Z INFO  order 51295 sent to https://api.nkwen.example/api/v1/orders (201 Created, 212 ms)",
+    "2026-11-14T18:16:00Z INFO  order 51296 sent to https://api.nkwen.example/api/v1/orders (201 Created, 325 ms)",
+    "2026-11-14T18:37:00Z INFO  order 51297 sent to https://api.nkwen.example/api/v1/orders (201 Created, 285 ms)",
+    "2026-11-14T18:50:00Z INFO  order 51298 sent to https://api.nkwen.example/api/v1/orders (201 Created, 126 ms)",
+    "2026-11-14T18:56:00Z INFO  order 51299 sent to https://api.nkwen.example/api/v1/orders (201 Created, 98 ms)",
+    "2026-11-15T06:19:00Z INFO  order 51300 sent to https://api.nkwen.example/api/v1/orders (201 Created, 174 ms)",
+    "2026-11-15T06:26:00Z INFO  order 51301 sent to https://api.nkwen.example/api/v1/orders (201 Created, 132 ms)",
+    "2026-11-15T06:49:00Z INFO  order 51302 sent to https://api.nkwen.example/api/v1/orders (201 Created, 275 ms)",
+    "2026-11-15T06:55:00Z INFO  order 51303 sent to https://api.nkwen.example/api/v1/orders (201 Created, 107 ms)",
+    "2026-11-15T07:06:00Z INFO  order 51304 sent to https://api.nkwen.example/api/v1/orders (201 Created, 307 ms)",
+    "2026-11-15T07:31:00Z INFO  order 51305 sent to https://api.nkwen.example/api/v1/orders (201 Created, 122 ms)",
+    "2026-11-15T07:37:00Z INFO  order 51306 sent to https://api.nkwen.example/api/v1/orders (201 Created, 165 ms)",
+    "2026-11-15T07:56:00Z INFO  order 51307 sent to https://api.nkwen.example/api/v1/orders (201 Created, 240 ms)",
+    "2026-11-15T08:04:00Z INFO  order 51308 sent to https://api.nkwen.example/api/v1/orders (201 Created, 378 ms)",
+    "2026-11-15T08:22:00Z INFO  order 51309 sent to https://api.nkwen.example/api/v1/orders (201 Created, 164 ms)",
+    "2026-11-15T08:45:00Z INFO  order 51310 sent to https://api.nkwen.example/api/v1/orders (201 Created, 201 ms)",
+    "2026-11-15T08:55:00Z INFO  order 51311 sent to https://api.nkwen.example/api/v1/orders (201 Created, 272 ms)",
+    "2026-11-15T09:17:00Z INFO  order 51312 sent to https://api.nkwen.example/api/v1/orders (201 Created, 386 ms)",
+    "2026-11-15T09:34:00Z INFO  order 51313 sent to https://api.nkwen.example/api/v1/orders (201 Created, 320 ms)",
+    "2026-11-15T09:42:00Z INFO  order 51314 sent to https://api.nkwen.example/api/v1/orders (201 Created, 181 ms)",
+    "2026-11-15T09:50:00Z INFO  order 51315 sent to https://api.nkwen.example/api/v1/orders (201 Created, 384 ms)",
+    "2026-11-15T10:06:00Z INFO  order 51316 sent to https://api.nkwen.example/api/v1/orders (201 Created, 131 ms)",
+    "2026-11-15T10:16:00Z INFO  order 51317 sent to https://api.nkwen.example/api/v1/orders (201 Created, 112 ms)",
+    "2026-11-15T10:36:00Z INFO  order 51318 sent to https://api.nkwen.example/api/v1/orders (201 Created, 249 ms)",
+    "2026-11-15T10:50:00Z INFO  order 51319 sent to https://api.nkwen.example/api/v1/orders (201 Created, 103 ms)",
+    "2026-11-15T11:03:00Z INFO  order 51320 sent to https://api.nkwen.example/api/v1/orders (201 Created, 232 ms)",
+    "2026-11-15T11:12:00Z INFO  order 51321 sent to https://api.nkwen.example/api/v1/orders (201 Created, 122 ms)",
+    "2026-11-15T11:32:00Z INFO  order 51322 sent to https://api.nkwen.example/api/v1/orders (201 Created, 354 ms)",
+    "2026-11-15T11:43:00Z INFO  order 51323 sent to https://api.nkwen.example/api/v1/orders (201 Created, 290 ms)",
+    "2026-11-15T11:50:00Z INFO  order 51324 sent to https://api.nkwen.example/api/v1/orders (201 Created, 135 ms)",
+    "2026-11-15T12:01:00Z INFO  order 51325 sent to https://api.nkwen.example/api/v1/orders (201 Created, 328 ms)",
+    "2026-11-15T12:22:00Z INFO  order 51326 sent to https://api.nkwen.example/api/v1/orders (201 Created, 300 ms)",
+    "2026-11-15T12:45:00Z INFO  order 51327 sent to https://api.nkwen.example/api/v1/orders (201 Created, 164 ms)",
+    "2026-11-15T13:04:00Z INFO  order 51328 sent to https://api.nkwen.example/api/v1/orders (201 Created, 128 ms)",
+    "2026-11-15T13:24:00Z INFO  order 51329 sent to https://api.nkwen.example/api/v1/orders (201 Created, 153 ms)",
+    "2026-11-15T13:30:00Z INFO  order 51330 sent to https://api.nkwen.example/api/v1/orders (201 Created, 200 ms)",
+    "2026-11-15T13:45:00Z INFO  order 51331 sent to https://api.nkwen.example/api/v1/orders (201 Created, 172 ms)",
+    "2026-11-15T13:52:00Z INFO  order 51332 sent to https://api.nkwen.example/api/v1/orders (201 Created, 211 ms)",
+    "2026-11-15T14:14:00Z INFO  order 51333 sent to https://api.nkwen.example/api/v1/orders (201 Created, 350 ms)",
+    "2026-11-15T14:25:00Z INFO  order 51334 sent to https://api.nkwen.example/api/v1/orders (201 Created, 238 ms)",
+    "2026-11-15T14:48:00Z INFO  order 51335 sent to https://api.nkwen.example/api/v1/orders (201 Created, 381 ms)",
+    "2026-11-15T15:04:00Z INFO  order 51336 sent to https://api.nkwen.example/api/v1/orders (201 Created, 337 ms)",
+    "2026-11-15T15:12:00Z INFO  order 51337 sent to https://api.nkwen.example/api/v1/orders (201 Created, 301 ms)",
+    "2026-11-15T15:27:00Z INFO  order 51338 sent to https://api.nkwen.example/api/v1/orders (201 Created, 371 ms)",
+    "2026-11-15T15:40:00Z INFO  order 51339 sent to https://api.nkwen.example/api/v1/orders (201 Created, 399 ms)",
+    "2026-11-15T15:46:00Z INFO  order 51340 sent to https://api.nkwen.example/api/v1/orders (201 Created, 246 ms)",
+    "2026-11-15T16:08:00Z INFO  order 51341 sent to https://api.nkwen.example/api/v1/orders (201 Created, 180 ms)",
+    "2026-11-15T16:21:00Z INFO  order 51342 sent to https://api.nkwen.example/api/v1/orders (201 Created, 282 ms)",
+    "2026-11-15T16:35:00Z INFO  order 51343 sent to https://api.nkwen.example/api/v1/orders (201 Created, 100 ms)",
+    "2026-11-15T16:44:00Z INFO  order 51344 sent to https://api.nkwen.example/api/v1/orders (201 Created, 193 ms)",
+    "2026-11-15T17:05:00Z INFO  order 51345 sent to https://api.nkwen.example/api/v1/orders (201 Created, 155 ms)",
+    "2026-11-15T17:18:00Z INFO  order 51346 sent to https://api.nkwen.example/api/v1/orders (201 Created, 337 ms)",
+    "2026-11-15T17:29:00Z INFO  order 51347 sent to https://api.nkwen.example/api/v1/orders (201 Created, 96 ms)",
+    "2026-11-15T17:39:00Z INFO  order 51348 sent to https://api.nkwen.example/api/v1/orders (201 Created, 146 ms)",
+    "2026-11-15T18:04:00Z INFO  order 51349 sent to https://api.nkwen.example/api/v1/orders (201 Created, 352 ms)",
+    "2026-11-15T18:15:00Z INFO  order 51350 sent to https://api.nkwen.example/api/v1/orders (201 Created, 377 ms)",
+    "2026-11-15T18:23:00Z INFO  order 51351 sent to https://api.nkwen.example/api/v1/orders (201 Created, 167 ms)",
+    "2026-11-15T18:35:00Z INFO  order 51352 sent to https://api.nkwen.example/api/v1/orders (201 Created, 334 ms)",
+    "2026-11-15T18:52:00Z INFO  order 51353 sent to https://api.nkwen.example/api/v1/orders (201 Created, 386 ms)",
+    "2026-11-16T06:06:00Z INFO  order 51354 sent to https://api.nkwen.example/api/v1/orders (201 Created, 247 ms)",
+    "2026-11-16T06:26:00Z INFO  order 51355 sent to https://api.nkwen.example/api/v1/orders (201 Created, 318 ms)",
+    "2026-11-16T06:46:00Z INFO  order 51356 sent to https://api.nkwen.example/api/v1/orders (201 Created, 383 ms)",
+    "2026-11-16T06:57:00Z INFO  order 51357 sent to https://api.nkwen.example/api/v1/orders (201 Created, 232 ms)",
+    "2026-11-16T06:58:40Z INFO  network settings changed (netplan apply); restarting connections",
+    "2026-11-16T07:02:11Z ERROR order 51358 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=1",
+    "2026-11-16T08:22:11Z ERROR order 51359 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=2",
+    "2026-11-16T09:13:11Z ERROR order 51360 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=3",
+    "2026-11-16T10:09:11Z ERROR order 51361 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=4",
+    "2026-11-16T11:33:11Z ERROR order 51362 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=5",
+    "2026-11-16T12:46:11Z ERROR order 51363 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=6",
+    "2026-11-16T13:51:11Z ERROR order 51364 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=7",
+    "2026-11-16T14:47:11Z ERROR order 51365 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=8",
+    "2026-11-16T16:29:11Z ERROR order 51366 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=9",
+    "2026-11-16T17:39:11Z ERROR order 51367 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=10",
+    "2026-11-16T18:28:11Z ERROR order 51368 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=11",
+    "2026-11-17T06:03:11Z ERROR order 51369 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=12",
+    "2026-11-17T07:33:11Z ERROR order 51370 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=13",
+    "2026-11-17T08:50:11Z ERROR order 51371 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=14",
+    "2026-11-17T09:32:11Z ERROR order 51372 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=15",
+    "2026-11-17T10:31:11Z ERROR order 51373 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=16",
+    "2026-11-17T11:22:11Z ERROR order 51374 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=17",
+    "2026-11-17T12:50:11Z ERROR order 51375 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=18",
+    "2026-11-17T14:15:11Z ERROR order 51376 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=19",
+    "2026-11-17T15:58:11Z ERROR order 51377 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=20",
+    "2026-11-17T17:12:11Z ERROR order 51378 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=21",
+    "2026-11-17T18:48:11Z ERROR order 51379 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=22",
+    "2026-11-18T06:05:11Z ERROR order 51380 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=23",
+    "2026-11-18T07:36:11Z ERROR order 51381 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=24",
+    "2026-11-18T08:17:11Z ERROR order 51382 not sent: could not resolve host api.nkwen.example (DNS timeout). Queued. queue_size=25",
+    "2026-11-18T08:28:00Z WARN  25 orders waiting in the offline queue. Mobile money payments cannot be confirmed while offline."
+   ],
+   "mode": "640",
+   "owner": "pos",
+   "group": "adm",
+   "mtime": "2026-11-18T08:28:00Z"
+  },
+  "/etc/os-release": {
+   "content": "PRETTY_NAME=\"Ubuntu 22.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"22.04\"\nID=ubuntu\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2025-07-01T09:00:00Z"
+  }
+ },
+ "fixtures": {
+  "ip a": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    link/ether 02:20:04:00:00:0b brd ff:ff:ff:ff:ff:ff\n    altname enp0s18\n    inet 10.20.4.11/24 brd 10.20.4.255 scope global ens18\n       valid_lft forever preferred_lft forever\n",
+  "ip addr": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    link/ether 02:20:04:00:00:0b brd ff:ff:ff:ff:ff:ff\n    altname enp0s18\n    inet 10.20.4.11/24 brd 10.20.4.255 scope global ens18\n       valid_lft forever preferred_lft forever\n",
+  "ip address": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    link/ether 02:20:04:00:00:0b brd ff:ff:ff:ff:ff:ff\n    altname enp0s18\n    inet 10.20.4.11/24 brd 10.20.4.255 scope global ens18\n       valid_lft forever preferred_lft forever\n",
+  "ip addr show": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    link/ether 02:20:04:00:00:0b brd ff:ff:ff:ff:ff:ff\n    altname enp0s18\n    inet 10.20.4.11/24 brd 10.20.4.255 scope global ens18\n       valid_lft forever preferred_lft forever\n",
+  "ip address show": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    link/ether 02:20:04:00:00:0b brd ff:ff:ff:ff:ff:ff\n    altname enp0s18\n    inet 10.20.4.11/24 brd 10.20.4.255 scope global ens18\n       valid_lft forever preferred_lft forever\n",
+  "ip a show ens18": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    link/ether 02:20:04:00:00:0b brd ff:ff:ff:ff:ff:ff\n    altname enp0s18\n    inet 10.20.4.11/24 brd 10.20.4.255 scope global ens18\n       valid_lft forever preferred_lft forever\n",
+  "ip addr show ens18": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    link/ether 02:20:04:00:00:0b brd ff:ff:ff:ff:ff:ff\n    altname enp0s18\n    inet 10.20.4.11/24 brd 10.20.4.255 scope global ens18\n       valid_lft forever preferred_lft forever\n",
+  "ip -4 a": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    link/ether 02:20:04:00:00:0b brd ff:ff:ff:ff:ff:ff\n    altname enp0s18\n    inet 10.20.4.11/24 brd 10.20.4.255 scope global ens18\n       valid_lft forever preferred_lft forever\n",
+  "ip -4 addr": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00\n    inet 127.0.0.1/8 scope host lo\n       valid_lft forever preferred_lft forever\n2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    link/ether 02:20:04:00:00:0b brd ff:ff:ff:ff:ff:ff\n    altname enp0s18\n    inet 10.20.4.11/24 brd 10.20.4.255 scope global ens18\n       valid_lft forever preferred_lft forever\n",
+  "ip -br a": "lo               UNKNOWN        127.0.0.1/8\nens18            UP             10.20.4.11/24\n",
+  "ip -br addr": "lo               UNKNOWN        127.0.0.1/8\nens18            UP             10.20.4.11/24\n",
+  "ip -brief address": "lo               UNKNOWN        127.0.0.1/8\nens18            UP             10.20.4.11/24\n",
+  "ip r": "default via 10.20.4.254 dev ens18 proto static\n10.20.4.0/24 dev ens18 proto kernel scope link src 10.20.4.11\n",
+  "ip route": "default via 10.20.4.254 dev ens18 proto static\n10.20.4.0/24 dev ens18 proto kernel scope link src 10.20.4.11\n",
+  "ip route show": "default via 10.20.4.254 dev ens18 proto static\n10.20.4.0/24 dev ens18 proto kernel scope link src 10.20.4.11\n",
+  "ip ro": "default via 10.20.4.254 dev ens18 proto static\n10.20.4.0/24 dev ens18 proto kernel scope link src 10.20.4.11\n",
+  "ip -4 route": "default via 10.20.4.254 dev ens18 proto static\n10.20.4.0/24 dev ens18 proto kernel scope link src 10.20.4.11\n",
+  "route -n": "Kernel IP routing table\nDestination     Gateway         Genmask         Flags Metric Ref    Use Iface\n0.0.0.0         10.20.4.254     0.0.0.0         UG    0      0        0 ens18\n10.20.4.0       0.0.0.0         255.255.255.0   U     0      0        0 ens18\n",
+  "ip route list": "default via 10.20.4.254 dev ens18 proto static\n10.20.4.0/24 dev ens18 proto kernel scope link src 10.20.4.11\n",
+  "ip neigh": "10.20.4.254 dev ens18 FAILED\n10.20.4.10 dev ens18 lladdr 02:20:04:00:00:0a STALE\n10.20.4.1 dev ens18 lladdr 02:20:04:00:00:01 STALE\n10.20.4.12 dev ens18 lladdr 02:20:04:00:00:0c REACHABLE\n",
+  "ip n": "10.20.4.254 dev ens18 FAILED\n10.20.4.10 dev ens18 lladdr 02:20:04:00:00:0a STALE\n10.20.4.1 dev ens18 lladdr 02:20:04:00:00:01 STALE\n10.20.4.12 dev ens18 lladdr 02:20:04:00:00:0c REACHABLE\n",
+  "ip neighbour": "10.20.4.254 dev ens18 FAILED\n10.20.4.10 dev ens18 lladdr 02:20:04:00:00:0a STALE\n10.20.4.1 dev ens18 lladdr 02:20:04:00:00:01 STALE\n10.20.4.12 dev ens18 lladdr 02:20:04:00:00:0c REACHABLE\n",
+  "ip neigh show": "10.20.4.254 dev ens18 FAILED\n10.20.4.10 dev ens18 lladdr 02:20:04:00:00:0a STALE\n10.20.4.1 dev ens18 lladdr 02:20:04:00:00:01 STALE\n10.20.4.12 dev ens18 lladdr 02:20:04:00:00:0c REACHABLE\n",
+  "arp -n": "Address                  HWtype  HWaddress           Flags Mask            Iface\n10.20.4.254              (incomplete)                              ens18\n10.20.4.10               ether   02:20:04:00:00:0a   C                     ens18\n10.20.4.1                ether   02:20:04:00:00:01   C                     ens18\n10.20.4.12               ether   02:20:04:00:00:0c   C                     ens18\n",
+  "arp -a": "Address                  HWtype  HWaddress           Flags Mask            Iface\n10.20.4.254              (incomplete)                              ens18\n10.20.4.10               ether   02:20:04:00:00:0a   C                     ens18\n10.20.4.1                ether   02:20:04:00:00:01   C                     ens18\n10.20.4.12               ether   02:20:04:00:00:0c   C                     ens18\n",
+  "arp": "Address                  HWtype  HWaddress           Flags Mask            Iface\n10.20.4.254              (incomplete)                              ens18\n10.20.4.10               ether   02:20:04:00:00:0a   C                     ens18\n10.20.4.1                ether   02:20:04:00:00:01   C                     ens18\n10.20.4.12               ether   02:20:04:00:00:0c   C                     ens18\n",
+  "ip": {
+   "output": "",
+   "err": "Try: ip a (addresses), ip r (routes), ip neigh (neighbours on the local network)",
+   "code": 1
+  },
+  "ping 10.20.4.1": "PING 10.20.4.1 (10.20.4.1) 56(84) bytes of data.\n64 bytes from 10.20.4.1: icmp_seq=1 ttl=64 time=1.09 ms\n64 bytes from 10.20.4.1: icmp_seq=2 ttl=64 time=1.38 ms\n64 bytes from 10.20.4.1: icmp_seq=3 ttl=64 time=2.08 ms\n64 bytes from 10.20.4.1: icmp_seq=4 ttl=64 time=0.63 ms\n\n--- 10.20.4.1 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 0.630/1.295/2.080/0.410 ms\n",
+  "ping -c 4 10.20.4.1": "PING 10.20.4.1 (10.20.4.1) 56(84) bytes of data.\n64 bytes from 10.20.4.1: icmp_seq=1 ttl=64 time=1.02 ms\n64 bytes from 10.20.4.1: icmp_seq=2 ttl=64 time=0.54 ms\n64 bytes from 10.20.4.1: icmp_seq=3 ttl=64 time=1.99 ms\n64 bytes from 10.20.4.1: icmp_seq=4 ttl=64 time=1.28 ms\n\n--- 10.20.4.1 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 0.540/1.208/1.990/0.410 ms\n",
+  "ping -c4 10.20.4.1": "PING 10.20.4.1 (10.20.4.1) 56(84) bytes of data.\n64 bytes from 10.20.4.1: icmp_seq=1 ttl=64 time=0.94 ms\n64 bytes from 10.20.4.1: icmp_seq=2 ttl=64 time=2.27 ms\n64 bytes from 10.20.4.1: icmp_seq=3 ttl=64 time=1.98 ms\n64 bytes from 10.20.4.1: icmp_seq=4 ttl=64 time=1.6 ms\n\n--- 10.20.4.1 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 0.940/1.698/2.270/0.410 ms\n",
+  "ping 10.20.4.1 -c 4": "PING 10.20.4.1 (10.20.4.1) 56(84) bytes of data.\n64 bytes from 10.20.4.1: icmp_seq=1 ttl=64 time=2.37 ms\n64 bytes from 10.20.4.1: icmp_seq=2 ttl=64 time=1.01 ms\n64 bytes from 10.20.4.1: icmp_seq=3 ttl=64 time=2.24 ms\n64 bytes from 10.20.4.1: icmp_seq=4 ttl=64 time=2.22 ms\n\n--- 10.20.4.1 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 1.010/1.960/2.370/0.410 ms\n",
+  "ping -c 1 10.20.4.1": "PING 10.20.4.1 (10.20.4.1) 56(84) bytes of data.\n64 bytes from 10.20.4.1: icmp_seq=1 ttl=64 time=1.37 ms\n\n--- 10.20.4.1 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 3ms\nrtt min/avg/max/mdev = 1.370/1.370/1.370/0.410 ms\n",
+  "ping -c1 10.20.4.1": "PING 10.20.4.1 (10.20.4.1) 56(84) bytes of data.\n64 bytes from 10.20.4.1: icmp_seq=1 ttl=64 time=1.02 ms\n\n--- 10.20.4.1 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 3ms\nrtt min/avg/max/mdev = 1.020/1.020/1.020/0.410 ms\n",
+  "ping -c 2 10.20.4.1": "PING 10.20.4.1 (10.20.4.1) 56(84) bytes of data.\n64 bytes from 10.20.4.1: icmp_seq=1 ttl=64 time=0.8 ms\n64 bytes from 10.20.4.1: icmp_seq=2 ttl=64 time=1.83 ms\n\n--- 10.20.4.1 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1003ms\nrtt min/avg/max/mdev = 0.800/1.315/1.830/0.410 ms\n",
+  "ping -c2 10.20.4.1": "PING 10.20.4.1 (10.20.4.1) 56(84) bytes of data.\n64 bytes from 10.20.4.1: icmp_seq=1 ttl=64 time=0.53 ms\n64 bytes from 10.20.4.1: icmp_seq=2 ttl=64 time=1.64 ms\n\n--- 10.20.4.1 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1003ms\nrtt min/avg/max/mdev = 0.530/1.085/1.640/0.410 ms\n",
+  "ping -c 3 10.20.4.1": "PING 10.20.4.1 (10.20.4.1) 56(84) bytes of data.\n64 bytes from 10.20.4.1: icmp_seq=1 ttl=64 time=2.15 ms\n64 bytes from 10.20.4.1: icmp_seq=2 ttl=64 time=1.82 ms\n64 bytes from 10.20.4.1: icmp_seq=3 ttl=64 time=1.18 ms\n\n--- 10.20.4.1 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2003ms\nrtt min/avg/max/mdev = 1.180/1.717/2.150/0.410 ms\n",
+  "ping -c3 10.20.4.1": "PING 10.20.4.1 (10.20.4.1) 56(84) bytes of data.\n64 bytes from 10.20.4.1: icmp_seq=1 ttl=64 time=1.17 ms\n64 bytes from 10.20.4.1: icmp_seq=2 ttl=64 time=0.76 ms\n64 bytes from 10.20.4.1: icmp_seq=3 ttl=64 time=0.58 ms\n\n--- 10.20.4.1 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2003ms\nrtt min/avg/max/mdev = 0.580/0.837/1.170/0.410 ms\n",
+  "ping -c 5 10.20.4.1": "PING 10.20.4.1 (10.20.4.1) 56(84) bytes of data.\n64 bytes from 10.20.4.1: icmp_seq=1 ttl=64 time=2.06 ms\n64 bytes from 10.20.4.1: icmp_seq=2 ttl=64 time=1.9 ms\n64 bytes from 10.20.4.1: icmp_seq=3 ttl=64 time=2.01 ms\n64 bytes from 10.20.4.1: icmp_seq=4 ttl=64 time=1.27 ms\n64 bytes from 10.20.4.1: icmp_seq=5 ttl=64 time=2.31 ms\n\n--- 10.20.4.1 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4003ms\nrtt min/avg/max/mdev = 1.270/1.910/2.310/0.410 ms\n",
+  "ping -c5 10.20.4.1": "PING 10.20.4.1 (10.20.4.1) 56(84) bytes of data.\n64 bytes from 10.20.4.1: icmp_seq=1 ttl=64 time=1.87 ms\n64 bytes from 10.20.4.1: icmp_seq=2 ttl=64 time=2.15 ms\n64 bytes from 10.20.4.1: icmp_seq=3 ttl=64 time=0.62 ms\n64 bytes from 10.20.4.1: icmp_seq=4 ttl=64 time=1.08 ms\n64 bytes from 10.20.4.1: icmp_seq=5 ttl=64 time=1.59 ms\n\n--- 10.20.4.1 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4003ms\nrtt min/avg/max/mdev = 0.620/1.462/2.150/0.410 ms\n",
+  "ping 10.20.4.10": "PING 10.20.4.10 (10.20.4.10) 56(84) bytes of data.\n64 bytes from 10.20.4.10: icmp_seq=1 ttl=64 time=2.15 ms\n64 bytes from 10.20.4.10: icmp_seq=2 ttl=64 time=1.12 ms\n64 bytes from 10.20.4.10: icmp_seq=3 ttl=64 time=2.09 ms\n64 bytes from 10.20.4.10: icmp_seq=4 ttl=64 time=1.08 ms\n\n--- 10.20.4.10 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 1.080/1.610/2.150/0.410 ms\n",
+  "ping -c 4 10.20.4.10": "PING 10.20.4.10 (10.20.4.10) 56(84) bytes of data.\n64 bytes from 10.20.4.10: icmp_seq=1 ttl=64 time=1.29 ms\n64 bytes from 10.20.4.10: icmp_seq=2 ttl=64 time=1.47 ms\n64 bytes from 10.20.4.10: icmp_seq=3 ttl=64 time=0.74 ms\n64 bytes from 10.20.4.10: icmp_seq=4 ttl=64 time=2.36 ms\n\n--- 10.20.4.10 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 0.740/1.465/2.360/0.410 ms\n",
+  "ping -c4 10.20.4.10": "PING 10.20.4.10 (10.20.4.10) 56(84) bytes of data.\n64 bytes from 10.20.4.10: icmp_seq=1 ttl=64 time=1.49 ms\n64 bytes from 10.20.4.10: icmp_seq=2 ttl=64 time=1.48 ms\n64 bytes from 10.20.4.10: icmp_seq=3 ttl=64 time=2.3 ms\n64 bytes from 10.20.4.10: icmp_seq=4 ttl=64 time=1.32 ms\n\n--- 10.20.4.10 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 1.320/1.647/2.300/0.410 ms\n",
+  "ping 10.20.4.10 -c 4": "PING 10.20.4.10 (10.20.4.10) 56(84) bytes of data.\n64 bytes from 10.20.4.10: icmp_seq=1 ttl=64 time=1.47 ms\n64 bytes from 10.20.4.10: icmp_seq=2 ttl=64 time=2.32 ms\n64 bytes from 10.20.4.10: icmp_seq=3 ttl=64 time=0.46 ms\n64 bytes from 10.20.4.10: icmp_seq=4 ttl=64 time=1.04 ms\n\n--- 10.20.4.10 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 0.460/1.323/2.320/0.410 ms\n",
+  "ping -c 1 10.20.4.10": "PING 10.20.4.10 (10.20.4.10) 56(84) bytes of data.\n64 bytes from 10.20.4.10: icmp_seq=1 ttl=64 time=0.99 ms\n\n--- 10.20.4.10 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 3ms\nrtt min/avg/max/mdev = 0.990/0.990/0.990/0.410 ms\n",
+  "ping -c1 10.20.4.10": "PING 10.20.4.10 (10.20.4.10) 56(84) bytes of data.\n64 bytes from 10.20.4.10: icmp_seq=1 ttl=64 time=1.15 ms\n\n--- 10.20.4.10 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 3ms\nrtt min/avg/max/mdev = 1.150/1.150/1.150/0.410 ms\n",
+  "ping -c 2 10.20.4.10": "PING 10.20.4.10 (10.20.4.10) 56(84) bytes of data.\n64 bytes from 10.20.4.10: icmp_seq=1 ttl=64 time=2.12 ms\n64 bytes from 10.20.4.10: icmp_seq=2 ttl=64 time=0.97 ms\n\n--- 10.20.4.10 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1003ms\nrtt min/avg/max/mdev = 0.970/1.545/2.120/0.410 ms\n",
+  "ping -c2 10.20.4.10": "PING 10.20.4.10 (10.20.4.10) 56(84) bytes of data.\n64 bytes from 10.20.4.10: icmp_seq=1 ttl=64 time=0.84 ms\n64 bytes from 10.20.4.10: icmp_seq=2 ttl=64 time=0.87 ms\n\n--- 10.20.4.10 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1003ms\nrtt min/avg/max/mdev = 0.840/0.855/0.870/0.410 ms\n",
+  "ping -c 3 10.20.4.10": "PING 10.20.4.10 (10.20.4.10) 56(84) bytes of data.\n64 bytes from 10.20.4.10: icmp_seq=1 ttl=64 time=2.38 ms\n64 bytes from 10.20.4.10: icmp_seq=2 ttl=64 time=1.85 ms\n64 bytes from 10.20.4.10: icmp_seq=3 ttl=64 time=0.45 ms\n\n--- 10.20.4.10 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2003ms\nrtt min/avg/max/mdev = 0.450/1.560/2.380/0.410 ms\n",
+  "ping -c3 10.20.4.10": "PING 10.20.4.10 (10.20.4.10) 56(84) bytes of data.\n64 bytes from 10.20.4.10: icmp_seq=1 ttl=64 time=0.97 ms\n64 bytes from 10.20.4.10: icmp_seq=2 ttl=64 time=1.7 ms\n64 bytes from 10.20.4.10: icmp_seq=3 ttl=64 time=2.47 ms\n\n--- 10.20.4.10 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2003ms\nrtt min/avg/max/mdev = 0.970/1.713/2.470/0.410 ms\n",
+  "ping -c 5 10.20.4.10": "PING 10.20.4.10 (10.20.4.10) 56(84) bytes of data.\n64 bytes from 10.20.4.10: icmp_seq=1 ttl=64 time=1.04 ms\n64 bytes from 10.20.4.10: icmp_seq=2 ttl=64 time=2.14 ms\n64 bytes from 10.20.4.10: icmp_seq=3 ttl=64 time=2.23 ms\n64 bytes from 10.20.4.10: icmp_seq=4 ttl=64 time=1.29 ms\n64 bytes from 10.20.4.10: icmp_seq=5 ttl=64 time=2.13 ms\n\n--- 10.20.4.10 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4003ms\nrtt min/avg/max/mdev = 1.040/1.766/2.230/0.410 ms\n",
+  "ping -c5 10.20.4.10": "PING 10.20.4.10 (10.20.4.10) 56(84) bytes of data.\n64 bytes from 10.20.4.10: icmp_seq=1 ttl=64 time=1.4 ms\n64 bytes from 10.20.4.10: icmp_seq=2 ttl=64 time=1.75 ms\n64 bytes from 10.20.4.10: icmp_seq=3 ttl=64 time=0.84 ms\n64 bytes from 10.20.4.10: icmp_seq=4 ttl=64 time=0.52 ms\n64 bytes from 10.20.4.10: icmp_seq=5 ttl=64 time=0.93 ms\n\n--- 10.20.4.10 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4003ms\nrtt min/avg/max/mdev = 0.520/1.088/1.750/0.410 ms\n",
+  "ping 10.20.4.12": "PING 10.20.4.12 (10.20.4.12) 56(84) bytes of data.\n64 bytes from 10.20.4.12: icmp_seq=1 ttl=64 time=1.48 ms\n64 bytes from 10.20.4.12: icmp_seq=2 ttl=64 time=1.66 ms\n64 bytes from 10.20.4.12: icmp_seq=3 ttl=64 time=1.48 ms\n64 bytes from 10.20.4.12: icmp_seq=4 ttl=64 time=0.79 ms\n\n--- 10.20.4.12 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 0.790/1.353/1.660/0.410 ms\n",
+  "ping -c 4 10.20.4.12": "PING 10.20.4.12 (10.20.4.12) 56(84) bytes of data.\n64 bytes from 10.20.4.12: icmp_seq=1 ttl=64 time=2.05 ms\n64 bytes from 10.20.4.12: icmp_seq=2 ttl=64 time=1.91 ms\n64 bytes from 10.20.4.12: icmp_seq=3 ttl=64 time=2.0 ms\n64 bytes from 10.20.4.12: icmp_seq=4 ttl=64 time=2.02 ms\n\n--- 10.20.4.12 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 1.910/1.995/2.050/0.410 ms\n",
+  "ping -c4 10.20.4.12": "PING 10.20.4.12 (10.20.4.12) 56(84) bytes of data.\n64 bytes from 10.20.4.12: icmp_seq=1 ttl=64 time=2.34 ms\n64 bytes from 10.20.4.12: icmp_seq=2 ttl=64 time=2.03 ms\n64 bytes from 10.20.4.12: icmp_seq=3 ttl=64 time=1.51 ms\n64 bytes from 10.20.4.12: icmp_seq=4 ttl=64 time=1.7 ms\n\n--- 10.20.4.12 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 1.510/1.895/2.340/0.410 ms\n",
+  "ping 10.20.4.12 -c 4": "PING 10.20.4.12 (10.20.4.12) 56(84) bytes of data.\n64 bytes from 10.20.4.12: icmp_seq=1 ttl=64 time=2.03 ms\n64 bytes from 10.20.4.12: icmp_seq=2 ttl=64 time=1.65 ms\n64 bytes from 10.20.4.12: icmp_seq=3 ttl=64 time=2.29 ms\n64 bytes from 10.20.4.12: icmp_seq=4 ttl=64 time=2.17 ms\n\n--- 10.20.4.12 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 1.650/2.035/2.290/0.410 ms\n",
+  "ping -c 1 10.20.4.12": "PING 10.20.4.12 (10.20.4.12) 56(84) bytes of data.\n64 bytes from 10.20.4.12: icmp_seq=1 ttl=64 time=0.57 ms\n\n--- 10.20.4.12 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 3ms\nrtt min/avg/max/mdev = 0.570/0.570/0.570/0.410 ms\n",
+  "ping -c1 10.20.4.12": "PING 10.20.4.12 (10.20.4.12) 56(84) bytes of data.\n64 bytes from 10.20.4.12: icmp_seq=1 ttl=64 time=1.06 ms\n\n--- 10.20.4.12 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 3ms\nrtt min/avg/max/mdev = 1.060/1.060/1.060/0.410 ms\n",
+  "ping -c 2 10.20.4.12": "PING 10.20.4.12 (10.20.4.12) 56(84) bytes of data.\n64 bytes from 10.20.4.12: icmp_seq=1 ttl=64 time=1.44 ms\n64 bytes from 10.20.4.12: icmp_seq=2 ttl=64 time=2.4 ms\n\n--- 10.20.4.12 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1003ms\nrtt min/avg/max/mdev = 1.440/1.920/2.400/0.410 ms\n",
+  "ping -c2 10.20.4.12": "PING 10.20.4.12 (10.20.4.12) 56(84) bytes of data.\n64 bytes from 10.20.4.12: icmp_seq=1 ttl=64 time=1.27 ms\n64 bytes from 10.20.4.12: icmp_seq=2 ttl=64 time=0.86 ms\n\n--- 10.20.4.12 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1003ms\nrtt min/avg/max/mdev = 0.860/1.065/1.270/0.410 ms\n",
+  "ping -c 3 10.20.4.12": "PING 10.20.4.12 (10.20.4.12) 56(84) bytes of data.\n64 bytes from 10.20.4.12: icmp_seq=1 ttl=64 time=1.46 ms\n64 bytes from 10.20.4.12: icmp_seq=2 ttl=64 time=1.96 ms\n64 bytes from 10.20.4.12: icmp_seq=3 ttl=64 time=2.28 ms\n\n--- 10.20.4.12 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2003ms\nrtt min/avg/max/mdev = 1.460/1.900/2.280/0.410 ms\n",
+  "ping -c3 10.20.4.12": "PING 10.20.4.12 (10.20.4.12) 56(84) bytes of data.\n64 bytes from 10.20.4.12: icmp_seq=1 ttl=64 time=2.18 ms\n64 bytes from 10.20.4.12: icmp_seq=2 ttl=64 time=0.97 ms\n64 bytes from 10.20.4.12: icmp_seq=3 ttl=64 time=1.22 ms\n\n--- 10.20.4.12 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2003ms\nrtt min/avg/max/mdev = 0.970/1.457/2.180/0.410 ms\n",
+  "ping -c 5 10.20.4.12": "PING 10.20.4.12 (10.20.4.12) 56(84) bytes of data.\n64 bytes from 10.20.4.12: icmp_seq=1 ttl=64 time=1.36 ms\n64 bytes from 10.20.4.12: icmp_seq=2 ttl=64 time=1.92 ms\n64 bytes from 10.20.4.12: icmp_seq=3 ttl=64 time=0.92 ms\n64 bytes from 10.20.4.12: icmp_seq=4 ttl=64 time=0.79 ms\n64 bytes from 10.20.4.12: icmp_seq=5 ttl=64 time=0.51 ms\n\n--- 10.20.4.12 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4003ms\nrtt min/avg/max/mdev = 0.510/1.100/1.920/0.410 ms\n",
+  "ping -c5 10.20.4.12": "PING 10.20.4.12 (10.20.4.12) 56(84) bytes of data.\n64 bytes from 10.20.4.12: icmp_seq=1 ttl=64 time=1.37 ms\n64 bytes from 10.20.4.12: icmp_seq=2 ttl=64 time=2.49 ms\n64 bytes from 10.20.4.12: icmp_seq=3 ttl=64 time=0.92 ms\n64 bytes from 10.20.4.12: icmp_seq=4 ttl=64 time=1.62 ms\n64 bytes from 10.20.4.12: icmp_seq=5 ttl=64 time=2.5 ms\n\n--- 10.20.4.12 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4003ms\nrtt min/avg/max/mdev = 0.920/1.780/2.500/0.410 ms\n",
+  "ping 127.0.0.1": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=1.14 ms\n64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.52 ms\n64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=2.34 ms\n64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.74 ms\n\n--- 127.0.0.1 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 0.520/1.185/2.340/0.410 ms\n",
+  "ping -c 4 127.0.0.1": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=2.15 ms\n64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.84 ms\n64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=1.59 ms\n64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=1.6 ms\n\n--- 127.0.0.1 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 0.840/1.545/2.150/0.410 ms\n",
+  "ping -c4 127.0.0.1": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=1.4 ms\n64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=2.11 ms\n64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.58 ms\n64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=1.09 ms\n\n--- 127.0.0.1 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 0.580/1.295/2.110/0.410 ms\n",
+  "ping 127.0.0.1 -c 4": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.81 ms\n64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=1.45 ms\n64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=2.12 ms\n64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.45 ms\n\n--- 127.0.0.1 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 0.450/1.208/2.120/0.410 ms\n",
+  "ping -c 1 127.0.0.1": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=1.68 ms\n\n--- 127.0.0.1 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 3ms\nrtt min/avg/max/mdev = 1.680/1.680/1.680/0.410 ms\n",
+  "ping -c1 127.0.0.1": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=1.5 ms\n\n--- 127.0.0.1 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 3ms\nrtt min/avg/max/mdev = 1.500/1.500/1.500/0.410 ms\n",
+  "ping -c 2 127.0.0.1": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=2.44 ms\n64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=1.49 ms\n\n--- 127.0.0.1 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1003ms\nrtt min/avg/max/mdev = 1.490/1.965/2.440/0.410 ms\n",
+  "ping -c2 127.0.0.1": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=2.44 ms\n64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=2.14 ms\n\n--- 127.0.0.1 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1003ms\nrtt min/avg/max/mdev = 2.140/2.290/2.440/0.410 ms\n",
+  "ping -c 3 127.0.0.1": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=1.98 ms\n64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=1.82 ms\n64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=1.79 ms\n\n--- 127.0.0.1 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2003ms\nrtt min/avg/max/mdev = 1.790/1.863/1.980/0.410 ms\n",
+  "ping -c3 127.0.0.1": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=2.39 ms\n64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=2.19 ms\n64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.88 ms\n\n--- 127.0.0.1 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2003ms\nrtt min/avg/max/mdev = 0.880/1.820/2.390/0.410 ms\n",
+  "ping -c 5 127.0.0.1": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=1.05 ms\n64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=2.15 ms\n64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=1.3 ms\n64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=2.11 ms\n64 bytes from 127.0.0.1: icmp_seq=5 ttl=64 time=0.53 ms\n\n--- 127.0.0.1 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4003ms\nrtt min/avg/max/mdev = 0.530/1.428/2.150/0.410 ms\n",
+  "ping -c5 127.0.0.1": "PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=1.43 ms\n64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=1.87 ms\n64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=1.38 ms\n64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=2.26 ms\n64 bytes from 127.0.0.1: icmp_seq=5 ttl=64 time=2.47 ms\n\n--- 127.0.0.1 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4003ms\nrtt min/avg/max/mdev = 1.380/1.882/2.470/0.410 ms\n",
+  "ping 10.20.4.11": "PING 10.20.4.11 (10.20.4.11) 56(84) bytes of data.\n64 bytes from 10.20.4.11: icmp_seq=1 ttl=64 time=0.45 ms\n64 bytes from 10.20.4.11: icmp_seq=2 ttl=64 time=1.11 ms\n64 bytes from 10.20.4.11: icmp_seq=3 ttl=64 time=1.82 ms\n64 bytes from 10.20.4.11: icmp_seq=4 ttl=64 time=1.29 ms\n\n--- 10.20.4.11 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 0.450/1.167/1.820/0.410 ms\n",
+  "ping -c 4 10.20.4.11": "PING 10.20.4.11 (10.20.4.11) 56(84) bytes of data.\n64 bytes from 10.20.4.11: icmp_seq=1 ttl=64 time=1.49 ms\n64 bytes from 10.20.4.11: icmp_seq=2 ttl=64 time=1.28 ms\n64 bytes from 10.20.4.11: icmp_seq=3 ttl=64 time=1.23 ms\n64 bytes from 10.20.4.11: icmp_seq=4 ttl=64 time=1.27 ms\n\n--- 10.20.4.11 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 1.230/1.317/1.490/0.410 ms\n",
+  "ping -c4 10.20.4.11": "PING 10.20.4.11 (10.20.4.11) 56(84) bytes of data.\n64 bytes from 10.20.4.11: icmp_seq=1 ttl=64 time=0.47 ms\n64 bytes from 10.20.4.11: icmp_seq=2 ttl=64 time=0.72 ms\n64 bytes from 10.20.4.11: icmp_seq=3 ttl=64 time=0.5 ms\n64 bytes from 10.20.4.11: icmp_seq=4 ttl=64 time=1.05 ms\n\n--- 10.20.4.11 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 0.470/0.685/1.050/0.410 ms\n",
+  "ping 10.20.4.11 -c 4": "PING 10.20.4.11 (10.20.4.11) 56(84) bytes of data.\n64 bytes from 10.20.4.11: icmp_seq=1 ttl=64 time=0.77 ms\n64 bytes from 10.20.4.11: icmp_seq=2 ttl=64 time=1.77 ms\n64 bytes from 10.20.4.11: icmp_seq=3 ttl=64 time=1.76 ms\n64 bytes from 10.20.4.11: icmp_seq=4 ttl=64 time=0.61 ms\n\n--- 10.20.4.11 ping statistics ---\n4 packets transmitted, 4 received, 0% packet loss, time 3003ms\nrtt min/avg/max/mdev = 0.610/1.228/1.770/0.410 ms\n",
+  "ping -c 1 10.20.4.11": "PING 10.20.4.11 (10.20.4.11) 56(84) bytes of data.\n64 bytes from 10.20.4.11: icmp_seq=1 ttl=64 time=1.72 ms\n\n--- 10.20.4.11 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 3ms\nrtt min/avg/max/mdev = 1.720/1.720/1.720/0.410 ms\n",
+  "ping -c1 10.20.4.11": "PING 10.20.4.11 (10.20.4.11) 56(84) bytes of data.\n64 bytes from 10.20.4.11: icmp_seq=1 ttl=64 time=1.17 ms\n\n--- 10.20.4.11 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 3ms\nrtt min/avg/max/mdev = 1.170/1.170/1.170/0.410 ms\n",
+  "ping -c 2 10.20.4.11": "PING 10.20.4.11 (10.20.4.11) 56(84) bytes of data.\n64 bytes from 10.20.4.11: icmp_seq=1 ttl=64 time=0.63 ms\n64 bytes from 10.20.4.11: icmp_seq=2 ttl=64 time=1.44 ms\n\n--- 10.20.4.11 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1003ms\nrtt min/avg/max/mdev = 0.630/1.035/1.440/0.410 ms\n",
+  "ping -c2 10.20.4.11": "PING 10.20.4.11 (10.20.4.11) 56(84) bytes of data.\n64 bytes from 10.20.4.11: icmp_seq=1 ttl=64 time=1.07 ms\n64 bytes from 10.20.4.11: icmp_seq=2 ttl=64 time=1.63 ms\n\n--- 10.20.4.11 ping statistics ---\n2 packets transmitted, 2 received, 0% packet loss, time 1003ms\nrtt min/avg/max/mdev = 1.070/1.350/1.630/0.410 ms\n",
+  "ping -c 3 10.20.4.11": "PING 10.20.4.11 (10.20.4.11) 56(84) bytes of data.\n64 bytes from 10.20.4.11: icmp_seq=1 ttl=64 time=1.55 ms\n64 bytes from 10.20.4.11: icmp_seq=2 ttl=64 time=1.56 ms\n64 bytes from 10.20.4.11: icmp_seq=3 ttl=64 time=0.51 ms\n\n--- 10.20.4.11 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2003ms\nrtt min/avg/max/mdev = 0.510/1.207/1.560/0.410 ms\n",
+  "ping -c3 10.20.4.11": "PING 10.20.4.11 (10.20.4.11) 56(84) bytes of data.\n64 bytes from 10.20.4.11: icmp_seq=1 ttl=64 time=1.6 ms\n64 bytes from 10.20.4.11: icmp_seq=2 ttl=64 time=1.62 ms\n64 bytes from 10.20.4.11: icmp_seq=3 ttl=64 time=1.79 ms\n\n--- 10.20.4.11 ping statistics ---\n3 packets transmitted, 3 received, 0% packet loss, time 2003ms\nrtt min/avg/max/mdev = 1.600/1.670/1.790/0.410 ms\n",
+  "ping -c 5 10.20.4.11": "PING 10.20.4.11 (10.20.4.11) 56(84) bytes of data.\n64 bytes from 10.20.4.11: icmp_seq=1 ttl=64 time=1.93 ms\n64 bytes from 10.20.4.11: icmp_seq=2 ttl=64 time=2.35 ms\n64 bytes from 10.20.4.11: icmp_seq=3 ttl=64 time=2.31 ms\n64 bytes from 10.20.4.11: icmp_seq=4 ttl=64 time=1.47 ms\n64 bytes from 10.20.4.11: icmp_seq=5 ttl=64 time=0.46 ms\n\n--- 10.20.4.11 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4003ms\nrtt min/avg/max/mdev = 0.460/1.704/2.350/0.410 ms\n",
+  "ping -c5 10.20.4.11": "PING 10.20.4.11 (10.20.4.11) 56(84) bytes of data.\n64 bytes from 10.20.4.11: icmp_seq=1 ttl=64 time=0.77 ms\n64 bytes from 10.20.4.11: icmp_seq=2 ttl=64 time=1.17 ms\n64 bytes from 10.20.4.11: icmp_seq=3 ttl=64 time=0.7 ms\n64 bytes from 10.20.4.11: icmp_seq=4 ttl=64 time=0.62 ms\n64 bytes from 10.20.4.11: icmp_seq=5 ttl=64 time=1.64 ms\n\n--- 10.20.4.11 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4003ms\nrtt min/avg/max/mdev = 0.620/0.980/1.640/0.410 ms\n",
+  "ping 10.20.4.254": {
+   "output": "PING 10.20.4.254 (10.20.4.254) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.4.254 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 4 10.20.4.254": {
+   "output": "PING 10.20.4.254 (10.20.4.254) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.4.254 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c4 10.20.4.254": {
+   "output": "PING 10.20.4.254 (10.20.4.254) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.4.254 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping 10.20.4.254 -c 4": {
+   "output": "PING 10.20.4.254 (10.20.4.254) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.4.254 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 1 10.20.4.254": {
+   "output": "PING 10.20.4.254 (10.20.4.254) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 10.20.4.254 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c1 10.20.4.254": {
+   "output": "PING 10.20.4.254 (10.20.4.254) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 10.20.4.254 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c 2 10.20.4.254": {
+   "output": "PING 10.20.4.254 (10.20.4.254) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 10.20.4.254 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c2 10.20.4.254": {
+   "output": "PING 10.20.4.254 (10.20.4.254) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 10.20.4.254 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c 3 10.20.4.254": {
+   "output": "PING 10.20.4.254 (10.20.4.254) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 10.20.4.254 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c3 10.20.4.254": {
+   "output": "PING 10.20.4.254 (10.20.4.254) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 10.20.4.254 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c 5 10.20.4.254": {
+   "output": "PING 10.20.4.254 (10.20.4.254) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 10.20.4.254 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping -c5 10.20.4.254": {
+   "output": "PING 10.20.4.254 (10.20.4.254) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 10.20.4.254 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping 10.20.10.53": {
+   "output": "PING 10.20.10.53 (10.20.10.53) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.10.53 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 4 10.20.10.53": {
+   "output": "PING 10.20.10.53 (10.20.10.53) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.10.53 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c4 10.20.10.53": {
+   "output": "PING 10.20.10.53 (10.20.10.53) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.10.53 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping 10.20.10.53 -c 4": {
+   "output": "PING 10.20.10.53 (10.20.10.53) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.10.53 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 1 10.20.10.53": {
+   "output": "PING 10.20.10.53 (10.20.10.53) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 10.20.10.53 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c1 10.20.10.53": {
+   "output": "PING 10.20.10.53 (10.20.10.53) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 10.20.10.53 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c 2 10.20.10.53": {
+   "output": "PING 10.20.10.53 (10.20.10.53) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 10.20.10.53 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c2 10.20.10.53": {
+   "output": "PING 10.20.10.53 (10.20.10.53) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 10.20.10.53 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c 3 10.20.10.53": {
+   "output": "PING 10.20.10.53 (10.20.10.53) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 10.20.10.53 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c3 10.20.10.53": {
+   "output": "PING 10.20.10.53 (10.20.10.53) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 10.20.10.53 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c 5 10.20.10.53": {
+   "output": "PING 10.20.10.53 (10.20.10.53) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 10.20.10.53 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping -c5 10.20.10.53": {
+   "output": "PING 10.20.10.53 (10.20.10.53) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 10.20.10.53 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping 10.20.10.54": {
+   "output": "PING 10.20.10.54 (10.20.10.54) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.10.54 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 4 10.20.10.54": {
+   "output": "PING 10.20.10.54 (10.20.10.54) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.10.54 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c4 10.20.10.54": {
+   "output": "PING 10.20.10.54 (10.20.10.54) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.10.54 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping 10.20.10.54 -c 4": {
+   "output": "PING 10.20.10.54 (10.20.10.54) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.10.54 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 1 10.20.10.54": {
+   "output": "PING 10.20.10.54 (10.20.10.54) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 10.20.10.54 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c1 10.20.10.54": {
+   "output": "PING 10.20.10.54 (10.20.10.54) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 10.20.10.54 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c 2 10.20.10.54": {
+   "output": "PING 10.20.10.54 (10.20.10.54) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 10.20.10.54 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c2 10.20.10.54": {
+   "output": "PING 10.20.10.54 (10.20.10.54) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 10.20.10.54 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c 3 10.20.10.54": {
+   "output": "PING 10.20.10.54 (10.20.10.54) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 10.20.10.54 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c3 10.20.10.54": {
+   "output": "PING 10.20.10.54 (10.20.10.54) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 10.20.10.54 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c 5 10.20.10.54": {
+   "output": "PING 10.20.10.54 (10.20.10.54) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 10.20.10.54 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping -c5 10.20.10.54": {
+   "output": "PING 10.20.10.54 (10.20.10.54) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 10.20.10.54 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping 192.168.1.1": {
+   "output": "PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 192.168.1.1 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 4 192.168.1.1": {
+   "output": "PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 192.168.1.1 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c4 192.168.1.1": {
+   "output": "PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 192.168.1.1 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping 192.168.1.1 -c 4": {
+   "output": "PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 192.168.1.1 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 1 192.168.1.1": {
+   "output": "PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 192.168.1.1 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c1 192.168.1.1": {
+   "output": "PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 192.168.1.1 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c 2 192.168.1.1": {
+   "output": "PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 192.168.1.1 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c2 192.168.1.1": {
+   "output": "PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 192.168.1.1 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c 3 192.168.1.1": {
+   "output": "PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 192.168.1.1 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c3 192.168.1.1": {
+   "output": "PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 192.168.1.1 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c 5 192.168.1.1": {
+   "output": "PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 192.168.1.1 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping -c5 192.168.1.1": {
+   "output": "PING 192.168.1.1 (192.168.1.1) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 192.168.1.1 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping 192.0.2.71": {
+   "output": "PING 192.0.2.71 (192.0.2.71) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 192.0.2.71 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 4 192.0.2.71": {
+   "output": "PING 192.0.2.71 (192.0.2.71) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 192.0.2.71 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c4 192.0.2.71": {
+   "output": "PING 192.0.2.71 (192.0.2.71) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 192.0.2.71 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping 192.0.2.71 -c 4": {
+   "output": "PING 192.0.2.71 (192.0.2.71) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 192.0.2.71 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 1 192.0.2.71": {
+   "output": "PING 192.0.2.71 (192.0.2.71) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 192.0.2.71 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c1 192.0.2.71": {
+   "output": "PING 192.0.2.71 (192.0.2.71) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 192.0.2.71 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c 2 192.0.2.71": {
+   "output": "PING 192.0.2.71 (192.0.2.71) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 192.0.2.71 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c2 192.0.2.71": {
+   "output": "PING 192.0.2.71 (192.0.2.71) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 192.0.2.71 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c 3 192.0.2.71": {
+   "output": "PING 192.0.2.71 (192.0.2.71) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 192.0.2.71 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c3 192.0.2.71": {
+   "output": "PING 192.0.2.71 (192.0.2.71) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 192.0.2.71 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c 5 192.0.2.71": {
+   "output": "PING 192.0.2.71 (192.0.2.71) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 192.0.2.71 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping -c5 192.0.2.71": {
+   "output": "PING 192.0.2.71 (192.0.2.71) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 192.0.2.71 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping 192.0.2.70": {
+   "output": "PING 192.0.2.70 (192.0.2.70) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 192.0.2.70 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 4 192.0.2.70": {
+   "output": "PING 192.0.2.70 (192.0.2.70) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 192.0.2.70 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c4 192.0.2.70": {
+   "output": "PING 192.0.2.70 (192.0.2.70) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 192.0.2.70 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping 192.0.2.70 -c 4": {
+   "output": "PING 192.0.2.70 (192.0.2.70) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 192.0.2.70 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 1 192.0.2.70": {
+   "output": "PING 192.0.2.70 (192.0.2.70) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 192.0.2.70 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c1 192.0.2.70": {
+   "output": "PING 192.0.2.70 (192.0.2.70) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 192.0.2.70 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c 2 192.0.2.70": {
+   "output": "PING 192.0.2.70 (192.0.2.70) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 192.0.2.70 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c2 192.0.2.70": {
+   "output": "PING 192.0.2.70 (192.0.2.70) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 192.0.2.70 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c 3 192.0.2.70": {
+   "output": "PING 192.0.2.70 (192.0.2.70) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 192.0.2.70 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c3 192.0.2.70": {
+   "output": "PING 192.0.2.70 (192.0.2.70) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 192.0.2.70 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c 5 192.0.2.70": {
+   "output": "PING 192.0.2.70 (192.0.2.70) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 192.0.2.70 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping -c5 192.0.2.70": {
+   "output": "PING 192.0.2.70 (192.0.2.70) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 192.0.2.70 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping 10.20.10.30": {
+   "output": "PING 10.20.10.30 (10.20.10.30) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.10.30 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 4 10.20.10.30": {
+   "output": "PING 10.20.10.30 (10.20.10.30) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.10.30 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c4 10.20.10.30": {
+   "output": "PING 10.20.10.30 (10.20.10.30) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.10.30 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping 10.20.10.30 -c 4": {
+   "output": "PING 10.20.10.30 (10.20.10.30) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.10.30 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 1 10.20.10.30": {
+   "output": "PING 10.20.10.30 (10.20.10.30) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 10.20.10.30 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c1 10.20.10.30": {
+   "output": "PING 10.20.10.30 (10.20.10.30) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 10.20.10.30 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c 2 10.20.10.30": {
+   "output": "PING 10.20.10.30 (10.20.10.30) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 10.20.10.30 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c2 10.20.10.30": {
+   "output": "PING 10.20.10.30 (10.20.10.30) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 10.20.10.30 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c 3 10.20.10.30": {
+   "output": "PING 10.20.10.30 (10.20.10.30) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 10.20.10.30 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c3 10.20.10.30": {
+   "output": "PING 10.20.10.30 (10.20.10.30) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 10.20.10.30 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c 5 10.20.10.30": {
+   "output": "PING 10.20.10.30 (10.20.10.30) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 10.20.10.30 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping -c5 10.20.10.30": {
+   "output": "PING 10.20.10.30 (10.20.10.30) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 10.20.10.30 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping 10.20.1.10": {
+   "output": "PING 10.20.1.10 (10.20.1.10) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.1.10 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 4 10.20.1.10": {
+   "output": "PING 10.20.1.10 (10.20.1.10) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.1.10 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c4 10.20.1.10": {
+   "output": "PING 10.20.1.10 (10.20.1.10) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.1.10 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping 10.20.1.10 -c 4": {
+   "output": "PING 10.20.1.10 (10.20.1.10) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\n\n--- 10.20.1.10 ping statistics ---\n4 packets transmitted, 0 received, +4 errors, 100% packet loss, time 3030ms\n",
+   "code": 1
+  },
+  "ping -c 1 10.20.1.10": {
+   "output": "PING 10.20.1.10 (10.20.1.10) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 10.20.1.10 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c1 10.20.1.10": {
+   "output": "PING 10.20.1.10 (10.20.1.10) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\n\n--- 10.20.1.10 ping statistics ---\n1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 30ms\n",
+   "code": 1
+  },
+  "ping -c 2 10.20.1.10": {
+   "output": "PING 10.20.1.10 (10.20.1.10) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 10.20.1.10 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c2 10.20.1.10": {
+   "output": "PING 10.20.1.10 (10.20.1.10) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\n\n--- 10.20.1.10 ping statistics ---\n2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1030ms\n",
+   "code": 1
+  },
+  "ping -c 3 10.20.1.10": {
+   "output": "PING 10.20.1.10 (10.20.1.10) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 10.20.1.10 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c3 10.20.1.10": {
+   "output": "PING 10.20.1.10 (10.20.1.10) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\n\n--- 10.20.1.10 ping statistics ---\n3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2030ms\n",
+   "code": 1
+  },
+  "ping -c 5 10.20.1.10": {
+   "output": "PING 10.20.1.10 (10.20.1.10) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 10.20.1.10 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping -c5 10.20.1.10": {
+   "output": "PING 10.20.1.10 (10.20.1.10) 56(84) bytes of data.\nFrom 10.20.4.11 icmp_seq=1 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=2 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=3 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=4 Destination Host Unreachable\nFrom 10.20.4.11 icmp_seq=5 Destination Host Unreachable\n\n--- 10.20.1.10 ping statistics ---\n5 packets transmitted, 0 received, +5 errors, 100% packet loss, time 4030ms\n",
+   "code": 1
+  },
+  "ping api.nkwen.example": {
+   "output": "",
+   "err": "ping: api.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 4 api.nkwen.example": {
+   "output": "",
+   "err": "ping: api.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c4 api.nkwen.example": {
+   "output": "",
+   "err": "ping: api.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 1 api.nkwen.example": {
+   "output": "",
+   "err": "ping: api.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 2 api.nkwen.example": {
+   "output": "",
+   "err": "ping: api.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 3 api.nkwen.example": {
+   "output": "",
+   "err": "ping: api.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping shop.nkwen.example": {
+   "output": "",
+   "err": "ping: shop.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 4 shop.nkwen.example": {
+   "output": "",
+   "err": "ping: shop.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c4 shop.nkwen.example": {
+   "output": "",
+   "err": "ping: shop.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 1 shop.nkwen.example": {
+   "output": "",
+   "err": "ping: shop.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 2 shop.nkwen.example": {
+   "output": "",
+   "err": "ping: shop.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 3 shop.nkwen.example": {
+   "output": "",
+   "err": "ping: shop.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping nkt-dns01.nkwen.example": {
+   "output": "",
+   "err": "ping: nkt-dns01.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 4 nkt-dns01.nkwen.example": {
+   "output": "",
+   "err": "ping: nkt-dns01.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c4 nkt-dns01.nkwen.example": {
+   "output": "",
+   "err": "ping: nkt-dns01.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 1 nkt-dns01.nkwen.example": {
+   "output": "",
+   "err": "ping: nkt-dns01.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 2 nkt-dns01.nkwen.example": {
+   "output": "",
+   "err": "ping: nkt-dns01.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 3 nkt-dns01.nkwen.example": {
+   "output": "",
+   "err": "ping: nkt-dns01.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping mail.nkwen.example": {
+   "output": "",
+   "err": "ping: mail.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 4 mail.nkwen.example": {
+   "output": "",
+   "err": "ping: mail.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c4 mail.nkwen.example": {
+   "output": "",
+   "err": "ping: mail.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 1 mail.nkwen.example": {
+   "output": "",
+   "err": "ping: mail.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 2 mail.nkwen.example": {
+   "output": "",
+   "err": "ping: mail.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping -c 3 mail.nkwen.example": {
+   "output": "",
+   "err": "ping: mail.nkwen.example: Temporary failure in name resolution",
+   "code": 2
+  },
+  "ping": {
+   "output": "",
+   "err": "ping: usage error: Destination address required\nExample:  ping -c 4 10.20.4.1",
+   "code": 2
+  },
+  "traceroute 10.20.4.254": {
+   "output": "traceroute to 10.20.4.254 (10.20.4.254), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute -n 10.20.4.254": {
+   "output": "traceroute to 10.20.4.254 (10.20.4.254), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute 10.20.10.53": {
+   "output": "traceroute to 10.20.10.53 (10.20.10.53), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute -n 10.20.10.53": {
+   "output": "traceroute to 10.20.10.53 (10.20.10.53), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute 10.20.10.54": {
+   "output": "traceroute to 10.20.10.54 (10.20.10.54), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute -n 10.20.10.54": {
+   "output": "traceroute to 10.20.10.54 (10.20.10.54), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute 192.168.1.1": {
+   "output": "traceroute to 192.168.1.1 (192.168.1.1), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute -n 192.168.1.1": {
+   "output": "traceroute to 192.168.1.1 (192.168.1.1), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute 192.0.2.71": {
+   "output": "traceroute to 192.0.2.71 (192.0.2.71), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute -n 192.0.2.71": {
+   "output": "traceroute to 192.0.2.71 (192.0.2.71), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute 192.0.2.70": {
+   "output": "traceroute to 192.0.2.70 (192.0.2.70), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute -n 192.0.2.70": {
+   "output": "traceroute to 192.0.2.70 (192.0.2.70), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute 10.20.10.30": {
+   "output": "traceroute to 10.20.10.30 (10.20.10.30), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute -n 10.20.10.30": {
+   "output": "traceroute to 10.20.10.30 (10.20.10.30), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute 10.20.1.10": {
+   "output": "traceroute to 10.20.1.10 (10.20.1.10), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute -n 10.20.1.10": {
+   "output": "traceroute to 10.20.1.10 (10.20.1.10), 30 hops max, 60 byte packets\n 1  nkt-baf-pos2 (10.20.4.11)  3071.552 ms !H  3071.488 ms !H  3071.442 ms !H\n",
+   "code": 1
+  },
+  "traceroute 10.20.4.1": "traceroute to 10.20.4.1 (10.20.4.1), 30 hops max, 60 byte packets\n 1  10.20.4.1 (10.20.4.1)  0.912 ms  0.851 ms  0.833 ms\n",
+  "traceroute -n 10.20.4.1": "traceroute to 10.20.4.1 (10.20.4.1), 30 hops max, 60 byte packets\n 1  10.20.4.1 (10.20.4.1)  0.912 ms  0.851 ms  0.833 ms\n",
+  "traceroute api.nkwen.example": {
+   "output": "",
+   "err": "api.nkwen.example: Temporary failure in name resolution\nCannot handle \"host\" cmdline arg `api.nkwen.example' on position 1 (argc 1)",
+   "code": 2
+  },
+  "traceroute": {
+   "output": "",
+   "err": "Usage: traceroute [-n] host\nExample:  traceroute -n 192.0.2.71",
+   "code": 2
+  },
+  "dig api.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> api.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig +short api.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> api.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @10.20.10.53 api.nkwen.example": {
+   "output": ";; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.53 api.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @10.20.10.53 +short api.nkwen.example": {
+   "output": ";; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.53 api.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig +short @10.20.10.53 api.nkwen.example": {
+   "output": ";; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.53 api.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @10.20.10.54 api.nkwen.example": {
+   "output": ";; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.54 api.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @10.20.10.54 +short api.nkwen.example": {
+   "output": ";; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.54 api.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig +short @10.20.10.54 api.nkwen.example": {
+   "output": ";; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.54 api.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @192.168.1.1 api.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> api.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @192.168.1.1 +short api.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> api.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig +short @192.168.1.1 api.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> api.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "nslookup api.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; no servers could be reached\n\n",
+   "code": 1
+  },
+  "host api.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; no servers could be reached\n",
+   "code": 1
+  },
+  "dig shop.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> shop.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig +short shop.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> shop.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @10.20.10.53 shop.nkwen.example": {
+   "output": ";; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.53 shop.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @10.20.10.53 +short shop.nkwen.example": {
+   "output": ";; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.53 shop.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig +short @10.20.10.53 shop.nkwen.example": {
+   "output": ";; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.53 shop.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @10.20.10.54 shop.nkwen.example": {
+   "output": ";; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.54 shop.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @10.20.10.54 +short shop.nkwen.example": {
+   "output": ";; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.54 shop.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig +short @10.20.10.54 shop.nkwen.example": {
+   "output": ";; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.54 shop.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @192.168.1.1 shop.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> shop.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @192.168.1.1 +short shop.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> shop.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig +short @192.168.1.1 shop.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> shop.nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "nslookup shop.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; no servers could be reached\n\n",
+   "code": 1
+  },
+  "host shop.nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; no servers could be reached\n",
+   "code": 1
+  },
+  "dig nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig +short nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @10.20.10.53 nkwen.example": {
+   "output": ";; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.53 nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @10.20.10.53 +short nkwen.example": {
+   "output": ";; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.53 nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig +short @10.20.10.53 nkwen.example": {
+   "output": ";; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n;; communications error to 10.20.10.53#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.53 nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @10.20.10.54 nkwen.example": {
+   "output": ";; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.54 nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @10.20.10.54 +short nkwen.example": {
+   "output": ";; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.54 nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig +short @10.20.10.54 nkwen.example": {
+   "output": ";; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n;; communications error to 10.20.10.54#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> @10.20.10.54 nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @192.168.1.1 nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig @192.168.1.1 +short nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "dig +short @192.168.1.1 nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n\n; <<>> DiG 9.18.28-0ubuntu0.22.04.1-Ubuntu <<>> nkwen.example\n;; global options: +cmd\n;; no servers could be reached\n",
+   "code": 9
+  },
+  "nslookup nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; communications error to 192.168.1.1#53: timed out\n;; no servers could be reached\n\n",
+   "code": 1
+  },
+  "host nkwen.example": {
+   "output": ";; communications error to 192.168.1.1#53: timed out\n;; no servers could be reached\n",
+   "code": 1
+  },
+  "dig": {
+   "output": "",
+   "err": "Try: dig api.nkwen.example   or ask a chosen server: dig @10.20.10.53 api.nkwen.example",
+   "code": 1
+  },
+  "resolvectl status": "Global\n         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\n  resolv.conf mode: stub\n\nLink 2 (ens18)\n    Current Scopes: DNS\n         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\nCurrent DNS Server: 192.168.1.1\n       DNS Servers: 192.168.1.1\n        DNS Domain: nkwen.example\n",
+  "resolvectl": "Global\n         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\n  resolv.conf mode: stub\n\nLink 2 (ens18)\n    Current Scopes: DNS\n         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\nCurrent DNS Server: 192.168.1.1\n       DNS Servers: 192.168.1.1\n        DNS Domain: nkwen.example\n",
+  "systemd-resolve --status": "Global\n         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\n  resolv.conf mode: stub\n\nLink 2 (ens18)\n    Current Scopes: DNS\n         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported\nCurrent DNS Server: 192.168.1.1\n       DNS Servers: 192.168.1.1\n        DNS Domain: nkwen.example\n",
+  "resolvectl dns": "Global:\nLink 2 (ens18): 192.168.1.1\n",
+  "ss -tn": "State      Recv-Q Send-Q   Local Address:Port    Peer Address:Port Process\nSYN-SENT   0      1        10.20.4.11:49702    192.0.2.71:443\n",
+  "ss -tnp": "State      Recv-Q Send-Q   Local Address:Port    Peer Address:Port Process\nSYN-SENT   0      1        10.20.4.11:49702    192.0.2.71:443\n",
+  "hostname -I": "10.20.4.11 \n"
+ }
+}

@@ -1,0 +1,9 @@
+alert_id,ts,rule_id,rule_name,severity,host,user,src_ip,dst_ip,mitre_technique,status,ticket_id
+WZ-1126-0204,2026-11-26T23:05:18Z,100201,Port scan: one source touched more than 100 ports,Medium,bhh-lab-pc03,,10.10.20.5,10.50.3.23,T1046,new,
+WZ-1126-0211,2026-11-26T23:36:42Z,100140,Many failed VPN logins followed by a success,High,msb-vpn01,adm.f.etah,203.0.113.171,,T1110,new,
+WZ-1127-0219,2026-11-27T01:09:34Z,100320,New service installed remotely (event 7045),Medium,bhh-lab-pc03,adm.che,10.50.0.5,,T1543.003,new,
+WZ-1127-0233,2026-11-27T02:18:15Z,100410,Office application started PowerShell,High,nkt-hq-pc07,m.fombe,10.20.10.57,,T1059.001,new,
+WZ-1127-0240,2026-11-27T03:02:10Z,100150,Impossible travel: sign-ins from two locations within 15 minutes,Medium,msb-owa01,j.ekwalla,198.51.100.10,,T1078,new,
+WZ-1127-0252,2026-11-27T03:42:30Z,100510,Large outbound data transfer (more than 1 GB in 30 minutes),High,mgm-backup01,,10.40.40.30,198.51.100.70,T1048,new,
+WZ-1127-0261,2026-11-27T04:25:56Z,100330,Security event log cleared (event 1102),High,msb-dc02,adm.f.etah,,,T1685.005,new,
+WZ-1127-0270,2026-11-27T05:04:10Z,100120,SSH brute force: more than 50 failed logins from one address,Medium,nkt-web01,,203.0.113.140,,T1110.001,new,

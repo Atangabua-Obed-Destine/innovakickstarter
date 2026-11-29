@@ -1,0 +1,22 @@
+name,scope,description
+Domain Admins,Global,Full control of the domain. Keep this group almost empty.
+Enterprise Admins,Universal,Full control of the forest.
+Schema Admins,Universal,Can change the AD schema.
+Administrators,DomainLocal,Built-in administrators of the domain controllers.
+Account Operators,DomainLocal,Can create and change most user accounts.
+Backup Operators,DomainLocal,Can back up and restore files on domain controllers.
+IT-Server-Admins,Global,"Server administrators (nested in Domain Admins in 2023 ""temporarily"")."
+IT-Helpdesk,Global,Password resets and PC support.
+VPN-Users,Global,May connect to the VPN.
+CoreBanking-Users,Global,Core banking application users.
+CoreBanking-Supervisors,Global,Approve transactions above limits.
+Cards-PCI,Global,Access to the card data environment (PCI DSS scope).
+HR-Staff,Global,HR file shares.
+Finance-Staff,Global,Finance file shares.
+Agency-Tellers,Global,Teller workstations in the 22 agencies.
+Agency-Managers,Global,Agency managers.
+Compliance-Staff,Global,Compliance and AML tools.
+OWA-Users,Global,Webmail access from the internet.
+Remote Desktop Users,DomainLocal,May log on with Remote Desktop to the jump server MSB-JUMP01.
+SQL-Admins,Global,SQL Server administrators.
+All-Staff,Global,Every employee (email lists).

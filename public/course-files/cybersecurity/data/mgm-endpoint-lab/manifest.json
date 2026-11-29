@@ -1,0 +1,108 @@
+{
+ "id": "mgm-endpoint-lab",
+ "title": "Mungo Mobile: EDR telemetry and a process snapshot",
+ "description": "Fictional endpoint data from 12 Mungo Mobile workstations: EDR events (Microsoft Defender-style fields) from Tue 10 Nov 00:00 to Thu 12 Nov 00:00 UTC 2026, and a list of the processes running on each PC at 09:30 UTC on Wed 11 Nov. Hashes are fictional. Times are UTC (Cameroon is UTC+1).",
+ "tables": [
+  {
+   "name": "processes",
+   "file": "processes.csv",
+   "rows": 235,
+   "description": "Processes running at 2026-11-11T09:30Z, one row per process. ppid is the parent process ID.",
+   "columns": [
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Computer name"
+    },
+    {
+     "name": "pid",
+     "type": "INTEGER",
+     "description": "Process ID"
+    },
+    {
+     "name": "ppid",
+     "type": "INTEGER",
+     "description": "Parent process ID"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "description": "Program name"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account that runs it"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Full command line"
+    },
+    {
+     "name": "start_ts",
+     "type": "TEXT",
+     "description": "When it started (UTC)"
+    },
+    {
+     "name": "sha256",
+     "type": "TEXT",
+     "description": "SHA-256 of the program file (fictional)"
+    }
+   ]
+  },
+  {
+   "name": "edr_events",
+   "file": "edr_events.csv",
+   "rows": 1329,
+   "description": "EDR events: process_created, network_connection, file_created, process_access and alert.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Computer name"
+    },
+    {
+     "name": "event_type",
+     "type": "TEXT",
+     "description": "process_created, network_connection, file_created, process_access, alert"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "Program that did the action (full path)"
+    },
+    {
+     "name": "parent",
+     "type": "TEXT",
+     "description": "Its parent program (full path)"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Command line, or the alert text for alerts"
+    },
+    {
+     "name": "file_path",
+     "type": "TEXT",
+     "description": "File written or process opened"
+    },
+    {
+     "name": "remote_ip",
+     "type": "TEXT",
+     "description": "Address contacted (network_connection)"
+    },
+    {
+     "name": "verdict",
+     "type": "TEXT",
+     "description": "EDR opinion: clean, unknown, suspicious, malicious"
+    }
+   ]
+  }
+ ]
+}

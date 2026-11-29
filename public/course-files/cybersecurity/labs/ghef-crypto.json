@@ -1,0 +1,301 @@
+{
+ "id": "ghef-crypto",
+ "version": 1,
+ "title": "ghef-crypto: cryptography check-up for GHEF",
+ "description": "A fictional workstation with files from the Grassfields Health & Education Foundation: hashes to identify, an encoded note, an encrypted note, signed exports and public keys.",
+ "hostname": "ghef-lab",
+ "user": "trainee",
+ "cwd": "/home/trainee/ghef",
+ "now": "2026-11-27T09:00:00Z",
+ "motd": "ghef-lab (Ubuntu 22.04). FICTIONAL LAB MACHINE - GHEF is a training organisation.\nTicket WS-GRC-2026-0058. Start with: cat README.txt",
+ "env": {},
+ "users": [
+  {
+   "name": "trainee",
+   "uid": 1000,
+   "gid": 1000,
+   "gecos": "Wouri Shield trainee"
+  }
+ ],
+ "groups": [],
+ "sudoers": {},
+ "dirs": {
+  "/home/trainee/ghef": {
+   "mode": "755",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/hashes": {
+   "mode": "755",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/portal": {
+   "mode": "755",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/messages": {
+   "mode": "755",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/transfer": {
+   "mode": "755",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/signing": {
+   "mode": "755",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/keys": {
+   "mode": "755",
+   "owner": "trainee",
+   "group": "trainee"
+  }
+ },
+ "files": {
+  "/home/trainee/ghef/README.txt": {
+   "lines": [
+    "GHEF - Grassfields Health & Education Foundation (Bastos, Yaounde) - FICTIONAL TRAINING DATA",
+    "Wouri Shield ticket WS-GRC-2026-0058: cryptography check-up for Mr. Ewane Paul (volunteer IT lead).",
+    "",
+    "Folders:",
+    "  hashes/     strings from old systems: which hash is which?",
+    "  portal/     a sample of the beneficiary portal accounts (passwords stored as unsalted MD5)",
+    "  messages/   a note from Mr. Ewane, base64 encoded",
+    "  transfer/   a note from Ms. Manka'a Joy, encrypted with AES-256 (symmetric)",
+    "  signing/    November exports, signed with GHEF's RSA key (asymmetric), and the public key",
+    "  keys/       public keys GHEF still uses",
+    "",
+    "The passphrase for transfer/transfer-note.enc was read to you by Mr. Ewane on the phone",
+    "(a separate channel, never in the same email as the file): Ndop-Plain-Rice-88",
+    "",
+    "openssl in this browser lab only knows the commands written in the lesson (canned output).",
+    "Everything else (cat, ls, wc, md5sum, sha256sum, base64, grep, awk, sort, uniq) works normally."
+   ],
+   "mode": "644",
+   "mtime": "2026-11-27T08:00:00Z",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/hashes/identify.txt": {
+   "lines": [
+    "Mr. Ewane Paul found these strings in old GHEF systems. Which kind of hash is each one?",
+    "Hint: count the characters (wc -c, or awk length), and look at how they start.",
+    "",
+    "1  e1a9b45f0085e2ca78fd452dc8122515e87ede5a67ce26cc2caef1487b5cf204",
+    "2  123e98f0bfb8f8912dfca7a89761e3b0",
+    "3  $2b$12$Q9vY1kTqH3mW8pLs2eXrUe0jZcN4bA7fD5gH1kL3mN9pR2sT6uV8w",
+    "4  510cbc65ecd0d85613a51291e79d2fa5e53f2528",
+    "5  4c2e25e65a6647cfa8a13afa657a75c6ddcf5ed13f984c62f993c6cdba2421f219136fce21e1d56ca88f75ebdc267f786f20d434ed193804071b436bb63bc324",
+    "6  6fa48c2716edcf29b99992b521af353b   (from a Windows account export)"
+   ],
+   "mode": "644",
+   "mtime": "2026-11-26T15:00:00Z",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/portal/users_sample.csv": {
+   "lines": [
+    "user_id,username,password_md5",
+    "301,joy.v01@ghef.example,2ac9cb7dc02b3c0083eb70898e549b63",
+    "302,paul.v02@ghef.example,d22a5f4b7902efa27c6bf74fbcf49e58",
+    "303,grace.v03@ghef.example,d22a5f4b7902efa27c6bf74fbcf49e58",
+    "304,divine.v04@ghef.example,25f9e794323b453885f5181f1b624d0b",
+    "305,esther.v05@ghef.example,7cd47c0d6b93473a5529c60a044eb1df",
+    "306,collins.v06@ghef.example,641d2f3ddbe738c3af8b4fe811e227be",
+    "307,brenda.v07@ghef.example,fbf2ec1f23a569a6d3e0e6e3dba1503d",
+    "308,ivo.v08@ghef.example,a219df1b08789409e51630c92f080ecd",
+    "309,mercy.v09@ghef.example,7cd47c0d6b93473a5529c60a044eb1df",
+    "310,clovis.v10@ghef.example,2ac9cb7dc02b3c0083eb70898e549b63",
+    "311,nancy.v11@ghef.example,d22a5f4b7902efa27c6bf74fbcf49e58",
+    "312,emile.v12@ghef.example,313841871d6831f95becba15dc6e445a",
+    "313,gladys.v13@ghef.example,d22a5f4b7902efa27c6bf74fbcf49e58",
+    "314,peter.v14@ghef.example,825571e9aae1ef95f7e889c86fc14b70",
+    "315,judith.v15@ghef.example,00ea62890dfd46c0b6fe8806f8ac8e8a",
+    "316,bruno.v16@ghef.example,25f9e794323b453885f5181f1b624d0b",
+    "317,linda.v17@ghef.example,7cd47c0d6b93473a5529c60a044eb1df",
+    "318,eric.v18@ghef.example,d22a5f4b7902efa27c6bf74fbcf49e58",
+    "319,patience.v19@ghef.example,5b92f47e64e245c2cda7e02cc7288cfe",
+    "320,kevin.v20@ghef.example,2b995e2003b935df870404d31567755a",
+    "321,blessing.v21@ghef.example,63b645ed80905f43078ac2f09643377d",
+    "322,frank.v22@ghef.example,b42cb69f23e87cc77b548ce6844e2d11",
+    "323,lucy.v23@ghef.example,d22a5f4b7902efa27c6bf74fbcf49e58",
+    "324,yannick.v24@ghef.example,152ca71768b69eaa3219e357c7576f39"
+   ],
+   "mode": "640",
+   "mtime": "2026-11-26T15:10:00Z",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/portal/common-passwords.txt": {
+   "lines": [
+    "# Passwords seen most often in public leak studies and in GHEF's own awareness survey",
+    "123456789",
+    "Password1",
+    "Ghef2026",
+    "azerty123",
+    "Bamenda237",
+    "Yaounde2026",
+    "ghef@2026",
+    "Welcome1"
+   ],
+   "mode": "644",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/messages/note-from-ewane.b64": {
+   "lines": [
+    "SGVsbG8gdHJhaW5lZSwKCllvdSBkZWNvZGVkIHRoaXMgd2l0aCBiYXNlNjQgLWQuIE5vdGljZTog",
+    "eW91IGRpZCBub3QgbmVlZCBhbnkga2V5IG9yIHBhc3N3b3JkLgpCYXNlNjQgaXMgYW4gRU5DT0RJ",
+    "Tkc6IGl0IGNoYW5nZXMgaG93IGRhdGEgbG9va3MsIG5vdCB3aG8gY2FuIHJlYWQgaXQuIE5ldmVy",
+    "IGNhbGwgaXQgZW5jcnlwdGlvbi4KClByb29mOiBJS1N7ZW5jb2RpbmdfaXNfbm90X2VuY3J5cHRp",
+    "b259CgotIEV3YW5lIFBhdWwsIEdIRUYgdm9sdW50ZWVyIElUIGxlYWQK"
+   ],
+   "mode": "644",
+   "mtime": "2026-11-27T07:55:00Z",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/messages/hello.txt": {
+   "content": "Meet at the Bastos office at 10:00.\n",
+   "mode": "644",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/transfer/transfer-note.enc": {
+   "content": "U2FsdGVkX18rhILTbTFmO1Q/Zbp4gm/HON9CWjjdSDFvi9KmmYVmdvDYtUXstVvg\nvK71c5BVR9PYgnUSXRCqnM07FpzZW8uVDZElpjIkptPIjDMrtt8bY6NEISYidng0\nfi8AKYf76+d8SmL/dWGs4Ak2dG05N4aO/3JllkYy1OvMdBJYMaESe/W7XZ/2xohA\nFlluSga70xl1xi54i2uqNr7cdoMYPyXFF0K8rvU51T1nbcbMVtbFj1/Ti2sqWVD5\nWS1CD3gZ8EXixfXKeqjouaxg8bexrYl+cSlpxQGXkqc1LXCiKAF4wzObw76Z32R7\nKW/oKOHSh9hyj87yPSLAG0bW/SIcoCbdeYoW+SgM0C8=\n",
+   "mode": "644",
+   "mtime": "2026-11-27T07:58:00Z",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/signing/ghef-release.pub.pem": {
+   "content": "-----BEGIN PUBLIC KEY-----\r\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2SYEpVYtWwfZyLhgK99E\r\n+NNiruc4kMnif8ejWP+J3JYI0GkvCbCDLWpNfVjGHnS4u3UaLOigWZ0QnFK5gLg3\r\nZSFE1HPAXTTKHUTKP1hnZIKFa9debYnyGaGsqRZ8dLU2rnNoGJ2rdxkOlXmaA6BF\r\np1HAPdRiMRrrsxVH2JxsVwIezx+K0C7+sfhGN0xOfmatI0HLbPbhttcDwV/FrW7q\r\neZnckCTcpDcp5f4FXWADZMD7PssUiRQFkxh4GXA2Ir/91pbQiNm/xHBBqlj1KLpI\r\nJ6HhxTIjU5f6pijZUwP447ca7kfrCVvjtP5SctfaD46RLgx/TQFD4m28OmUCzApK\r\nXQIDAQAB\r\n-----END PUBLIC KEY-----\r\n",
+   "mode": "644",
+   "mtime": "2026-01-10T09:00:00Z",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/signing/beneficiary-export-2026-11.csv": {
+   "content": "beneficiary_id,village,programme,month,amount_fcfa\nGHEF-B10403,Bambui,maternal-health,2026-11,30000\nGHEF-B10406,Wum,maternal-health,2026-11,25000\nGHEF-B10409,Nkambe,school-fees,2026-11,45000\nGHEF-B10412,Ndop,school-fees,2026-11,15000\nGHEF-B10415,Nkambe,school-fees,2026-11,15000\nGHEF-B10418,Nkambe,maternal-health,2026-11,25000\nGHEF-B10421,Bambui,maternal-health,2026-11,45000\nGHEF-B10424,Nkambe,maternal-health,2026-11,15000\nGHEF-B10427,Bambui,school-fees,2026-11,30000\nGHEF-B10430,Kumbo,maternal-health,2026-11,15000\nGHEF-B10433,Bambui,school-fees,2026-11,25000\nGHEF-B10436,Nkambe,school-fees,2026-11,30000\nGHEF-B10439,Nkambe,school-fees,2026-11,45000\nGHEF-B10442,Nkambe,school-fees,2026-11,25000\nGHEF-B10445,Wum,maternal-health,2026-11,15000\nGHEF-B10448,Wum,cash-transfer,2026-11,25000\nGHEF-B10451,Batibo,maternal-health,2026-11,15000\nGHEF-B10454,Kumbo,cash-transfer,2026-11,15000\nGHEF-B10457,Bafut,cash-transfer,2026-11,15000\nGHEF-B10460,Wum,cash-transfer,2026-11,30000\nGHEF-B10463,Batibo,school-fees,2026-11,30000\nGHEF-B10466,Ndop,cash-transfer,2026-11,15000\nGHEF-B10469,Batibo,cash-transfer,2026-11,45000\nGHEF-B10472,Kumbo,maternal-health,2026-11,30000\nGHEF-B10475,Nkambe,school-fees,2026-11,25000\nGHEF-B10478,Wum,cash-transfer,2026-11,15000\nGHEF-B10481,Batibo,cash-transfer,2026-11,30000\nGHEF-B10484,Bambui,maternal-health,2026-11,15000\nGHEF-B10487,Nkambe,maternal-health,2026-11,15000\nGHEF-B10490,Ndop,maternal-health,2026-11,15000\nGHEF-B10493,Wum,school-fees,2026-11,30000\nGHEF-B10496,Bambui,school-fees,2026-11,15000\nGHEF-B10499,Wum,maternal-health,2026-11,30000\nGHEF-B10502,Nkambe,school-fees,2026-11,45000\nGHEF-B10505,Wum,cash-transfer,2026-11,30000\nGHEF-B10508,Kumbo,maternal-health,2026-11,15000\nGHEF-B10511,Santa,cash-transfer,2026-11,25000\nGHEF-B10514,Batibo,cash-transfer,2026-11,30000\nGHEF-B10517,Nkambe,school-fees,2026-11,45000\nGHEF-B10520,Kumbo,school-fees,2026-11,45000\n",
+   "mode": "644",
+   "mtime": "2026-11-27T07:30:00Z",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/signing/beneficiary-export-2026-11.csv.sig": {
+   "base64": "cW+0aHzK6wEJ1hSvDvNQ5GnqjXPB8GrOkkn4onNm9AwFumMfgvEt7W7OIuXYVRx0nhFxGsJAE2Ku/cqX7edy9iBFhyBNUWgrpvzQaOEUyrAfWq4I42SwH48jZCiE45p0kotdfGOocSs7+79erUPPV39hlMgYv9NqUxWyY1PAuaMsTeI5rq1OuT8sIQ0rdvqc10fQummxm09RvTVCUdEd7u9YgGCs3gr/nTXokbPB/qxJ/YzGdu+BUMT+qqM474lF9Htu49u5TJd2cmJt7ZmKg9W1hIVFbcTlYz59Sf8vk7ibBfEa9HxGRyM8Y1UIT9bGG1iP4w/uoxvWp0NLIxyI5Q==",
+   "mode": "644",
+   "mtime": "2026-11-27T07:30:05Z",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/signing/beneficiary-export-2026-11-b.csv": {
+   "content": "beneficiary_id,village,programme,month,amount_fcfa\nGHEF-B10403,Bambui,maternal-health,2026-11,30000\nGHEF-B10406,Wum,maternal-health,2026-11,25000\nGHEF-B10409,Nkambe,school-fees,2026-11,45000\nGHEF-B10412,Ndop,school-fees,2026-11,15000\nGHEF-B10415,Nkambe,school-fees,2026-11,15000\nGHEF-B10418,Nkambe,maternal-health,2026-11,25000\nGHEF-B10421,Bambui,maternal-health,2026-11,45000\nGHEF-B10424,Nkambe,maternal-health,2026-11,15000\nGHEF-B10427,Bambui,school-fees,2026-11,30000\nGHEF-B10430,Kumbo,maternal-health,2026-11,15000\nGHEF-B10433,Bambui,school-fees,2026-11,25000\nGHEF-B10436,Nkambe,school-fees,2026-11,30000\nGHEF-B10439,Nkambe,school-fees,2026-11,45000\nGHEF-B10442,Nkambe,school-fees,2026-11,25000\nGHEF-B10445,Wum,maternal-health,2026-11,15000\nGHEF-B10448,Wum,cash-transfer,2026-11,25000\nGHEF-B10451,Batibo,maternal-health,2026-11,450000\nGHEF-B10454,Kumbo,cash-transfer,2026-11,15000\nGHEF-B10457,Bafut,cash-transfer,2026-11,15000\nGHEF-B10460,Wum,cash-transfer,2026-11,30000\nGHEF-B10463,Batibo,school-fees,2026-11,30000\nGHEF-B10466,Ndop,cash-transfer,2026-11,15000\nGHEF-B10469,Batibo,cash-transfer,2026-11,45000\nGHEF-B10472,Kumbo,maternal-health,2026-11,30000\nGHEF-B10475,Nkambe,school-fees,2026-11,25000\nGHEF-B10478,Wum,cash-transfer,2026-11,15000\nGHEF-B10481,Batibo,cash-transfer,2026-11,30000\nGHEF-B10484,Bambui,maternal-health,2026-11,15000\nGHEF-B10487,Nkambe,maternal-health,2026-11,15000\nGHEF-B10490,Ndop,maternal-health,2026-11,15000\nGHEF-B10493,Wum,school-fees,2026-11,30000\nGHEF-B10496,Bambui,school-fees,2026-11,15000\nGHEF-B10499,Wum,maternal-health,2026-11,30000\nGHEF-B10502,Nkambe,school-fees,2026-11,45000\nGHEF-B10505,Wum,cash-transfer,2026-11,30000\nGHEF-B10508,Kumbo,maternal-health,2026-11,15000\nGHEF-B10511,Santa,cash-transfer,2026-11,25000\nGHEF-B10514,Batibo,cash-transfer,2026-11,30000\nGHEF-B10517,Nkambe,school-fees,2026-11,45000\nGHEF-B10520,Kumbo,school-fees,2026-11,45000\n",
+   "mode": "644",
+   "mtime": "2026-11-27T07:44:51Z",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/signing/beneficiary-export-2026-11-b.csv.sig": {
+   "base64": "cW+0aHzK6wEJ1hSvDvNQ5GnqjXPB8GrOkkn4onNm9AwFumMfgvEt7W7OIuXYVRx0nhFxGsJAE2Ku/cqX7edy9iBFhyBNUWgrpvzQaOEUyrAfWq4I42SwH48jZCiE45p0kotdfGOocSs7+79erUPPV39hlMgYv9NqUxWyY1PAuaMsTeI5rq1OuT8sIQ0rdvqc10fQummxm09RvTVCUdEd7u9YgGCs3gr/nTXokbPB/qxJ/YzGdu+BUMT+qqM474lF9Htu49u5TJd2cmJt7ZmKg9W1hIVFbcTlYz59Sf8vk7ibBfEa9HxGRyM8Y1UIT9bGG1iP4w/uoxvWp0NLIxyI5Q==",
+   "mode": "644",
+   "mtime": "2026-11-27T07:30:05Z",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/signing/SHA256SUMS": {
+   "lines": [
+    "ba0b1709ab646ae894920167e2b1e53f6b3114b7119a32d29bad5e6ed2a2ebec  beneficiary-export-2026-11.csv"
+   ],
+   "mode": "644",
+   "mtime": "2026-11-27T07:30:06Z",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/keys/old-vpn.pub.pem": {
+   "content": "-----BEGIN PUBLIC KEY-----\r\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCevQWTulMn6lJ0aJSVsouIxhWu\r\nrh6L6WD4UqQrs8SL6U9qdc/WdUXeCRd43LnJvM4MCvCIsvERrjjPK4VaRUhuLQH0\r\nnCykpLHjeITHTaW6rrWfQjKcr4P9x6CuVi0WsRFYHQ7EviwFE1ogeGVqzcbRTOpW\r\nJjxwGm13WeZWMOrW8QIDAQAB\r\n-----END PUBLIC KEY-----\r\n",
+   "mode": "644",
+   "mtime": "2019-04-02T10:00:00Z",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/keys/ghef-backup.pub.pem": {
+   "content": "-----BEGIN PUBLIC KEY-----\r\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAmVtM3m5UTaWppcRC79Jz\r\nPe5sgNVTrS+k3enFzr3KwCZ2HrD/Db6uUa0TcabnZhdCBCe20eX5d/4vDm5Oth1o\r\n3Qne8yPOr+sK8nNjXHIENzeMd/XnV1XiTJ6foEc8Ukx9iEB2pmi2TfJGJ6IYfSEv\r\nJFdcs3Y0KUTzyRprZyHFolaK434c2DPH7jbFdMbl1QeSNgcZcdPMDVi5A4V57Wvl\r\nrhLTCizbU0LTfQQRulXuxHqF/6seKaxH5d+vNz5pvKy3x0CCTJMZJt5WLspsjzVD\r\n0Zjm0vdjjX80H8PJSnpInRq8FChWoN8COY+mqoSeKdsYU7AtxYsmxIxtKcdIBCPd\r\nnyGpodtuGZiUnGd+PkFizHAK7TY2iddvhs5GYXFVhEdg5m3tCKdtlGTUjT46Gur+\r\nfywt0uoD2uYIFSX+x41dmD6BTaUBtjUkaLamMOhpKc5iOkAXb00nQwinlV8yRgJc\r\nyjYsftbj06zI48K2qfY+IfNwwolgtseQsZZmx8JpTvJFAgMBAAE=\r\n-----END PUBLIC KEY-----\r\n",
+   "mode": "644",
+   "mtime": "2025-02-14T10:00:00Z",
+   "owner": "trainee",
+   "group": "trainee"
+  },
+  "/home/trainee/ghef/keys/ghef-sftp.pub": {
+   "content": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBVciXrDYfA2e81lzclKso46JvF52u/98FkMgzHKDCF6 sftp@ghef-files\n",
+   "mode": "644",
+   "mtime": "2025-06-01T10:00:00Z",
+   "owner": "trainee",
+   "group": "trainee"
+  }
+ },
+ "fixtures": {
+  "openssl enc -d -aes-256-cbc -pbkdf2 -a -in transfer/transfer-note.enc -pass pass:Ndop-Plain-Rice-88": "To: Ewane Paul (IT)\nFrom: Manka'a Joy (Programme Director)\nSubject: November cash transfer batch, Bamenda field office\n\nBatch: 312 beneficiaries, total 9,360,000 FCFA.\nTransfer reference: GHEF-TRF-2026-1187\nPlease prepare the signed export by Friday.\n",
+  "openssl enc -d -aes-256-cbc -pbkdf2 -a -in /home/trainee/ghef/transfer/transfer-note.enc -pass pass:Ndop-Plain-Rice-88": "To: Ewane Paul (IT)\nFrom: Manka'a Joy (Programme Director)\nSubject: November cash transfer batch, Bamenda field office\n\nBatch: 312 beneficiaries, total 9,360,000 FCFA.\nTransfer reference: GHEF-TRF-2026-1187\nPlease prepare the signed export by Friday.\n",
+  "openssl enc -d -aes-256-cbc -pbkdf2 -a -in transfer/transfer-note.enc": {
+   "output": "",
+   "err": "enter AES-256-CBC decryption password:\n(lab: this terminal cannot ask for a password. Add -pass pass:<the passphrase from README.txt>)",
+   "code": 1
+  },
+  "openssl enc -d -aes-256-cbc -pbkdf2 -a -in /home/trainee/ghef/transfer/transfer-note.enc": {
+   "output": "",
+   "err": "enter AES-256-CBC decryption password:\n(lab: this terminal cannot ask for a password. Add -pass pass:<the passphrase from README.txt>)",
+   "code": 1
+  },
+  "openssl enc -d -aes-256-cbc -pbkdf2 -a -in transfer/transfer-note.enc -pass pass:wrong": {
+   "output": "",
+   "err": "bad decrypt\n40F7D4E5D57F0000:error:1C800064:Provider routines:ossl_cipher_unpadblock:bad decrypt:../providers/implementations/ciphers/ciphercommon_block.c:124:",
+   "code": 1
+  },
+  "openssl enc -d -aes-256-cbc -pbkdf2 -a -in /home/trainee/ghef/transfer/transfer-note.enc -pass pass:wrong": {
+   "output": "",
+   "err": "bad decrypt\n40F7D4E5D57F0000:error:1C800064:Provider routines:ossl_cipher_unpadblock:bad decrypt:../providers/implementations/ciphers/ciphercommon_block.c:124:",
+   "code": 1
+  },
+  "openssl enc -aes-256-cbc -pbkdf2 -a -in messages/hello.txt -pass pass:demo": "U2FsdGVkX19vUIRrhGgnO2t1ghkR75arcsY7TNYdlbTLA836vL9No9iXvVJE7G3D\nfAIakxZAd7/vwtj2vY4WNA==",
+  "openssl enc -aes-256-cbc -pbkdf2 -a -in /home/trainee/ghef/messages/hello.txt -pass pass:demo": "U2FsdGVkX19vUIRrhGgnO2t1ghkR75arcsY7TNYdlbTLA836vL9No9iXvVJE7G3D\nfAIakxZAd7/vwtj2vY4WNA==",
+  "openssl dgst -sha256 -verify signing/ghef-release.pub.pem -signature signing/beneficiary-export-2026-11.csv.sig signing/beneficiary-export-2026-11.csv": "Verified OK",
+  "openssl dgst -sha256 -verify /home/trainee/ghef/signing/ghef-release.pub.pem -signature /home/trainee/ghef/signing/beneficiary-export-2026-11.csv.sig /home/trainee/ghef/signing/beneficiary-export-2026-11.csv": "Verified OK",
+  "openssl dgst -sha256 -verify signing/ghef-release.pub.pem -signature signing/beneficiary-export-2026-11-b.csv.sig signing/beneficiary-export-2026-11-b.csv": {
+   "output": "Verification failure",
+   "code": 1
+  },
+  "openssl dgst -sha256 -verify /home/trainee/ghef/signing/ghef-release.pub.pem -signature /home/trainee/ghef/signing/beneficiary-export-2026-11-b.csv.sig /home/trainee/ghef/signing/beneficiary-export-2026-11-b.csv": {
+   "output": "Verification failure",
+   "code": 1
+  },
+  "openssl pkey -pubin -in signing/ghef-release.pub.pem -text -noout": "Public-Key: (2048 bit)\nModulus:\n    00:d9:26:04:a5:56:2d:5b:07:d9:c8:b8:60:2b:df:\n    44:f8:d3:62:ae:e7:38:90:c9:e2:7f:c7:a3:58:ff:\n    89:dc:96:08:d0:69:2f:09:b0:83:2d:6a:4d:7d:58:\n    c6:1e:74:b8:bb:75:1a:2c:e8:a0:59:9d:10:9c:52:\n    b9:80:b8:37:65:21:44:d4:73:c0:5d:34:ca:1d:44:\n    ca:3f:58:67:64:82:85:6b:d7:5e:6d:89:f2:19:a1:\n    ac:a9:16:7c:74:b5:36:ae:73:68:18:9d:ab:77:19:\n    0e:95:79:9a:03:a0:45:a7:51:c0:3d:d4:62:31:1a:\n    eb:b3:15:47:d8:9c:6c:57:02:1e:cf:1f:8a:d0:2e:\n    fe:b1:f8:46:37:4c:4e:7e:66:ad:23:41:cb:6c:f6:\n    e1:b6:d7:03:c1:5f:c5:ad:6e:ea:79:99:dc:90:24:\n    dc:a4:37:29:e5:fe:05:5d:60:03:64:c0:fb:3e:cb:\n    14:89:14:05:93:18:78:19:70:36:22:bf:fd:d6:96:\n    d0:88:d9:bf:c4:70:41:aa:58:f5:28:ba:48:27:a1:\n    e1:c5:32:23:53:97:fa:a6:28:d9:53:03:f8:e3:b7:\n    1a:ee:47:eb:09:5b:e3:b4:fe:52:72:d7:da:0f:8e:\n    91:2e:0c:7f:4d:01:43:e2:6d:bc:3a:65:02:cc:0a:\n    4a:5d\nExponent: 65537 (0x10001)",
+  "openssl pkey -pubin -in /home/trainee/ghef/signing/ghef-release.pub.pem -text -noout": "Public-Key: (2048 bit)\nModulus:\n    00:d9:26:04:a5:56:2d:5b:07:d9:c8:b8:60:2b:df:\n    44:f8:d3:62:ae:e7:38:90:c9:e2:7f:c7:a3:58:ff:\n    89:dc:96:08:d0:69:2f:09:b0:83:2d:6a:4d:7d:58:\n    c6:1e:74:b8:bb:75:1a:2c:e8:a0:59:9d:10:9c:52:\n    b9:80:b8:37:65:21:44:d4:73:c0:5d:34:ca:1d:44:\n    ca:3f:58:67:64:82:85:6b:d7:5e:6d:89:f2:19:a1:\n    ac:a9:16:7c:74:b5:36:ae:73:68:18:9d:ab:77:19:\n    0e:95:79:9a:03:a0:45:a7:51:c0:3d:d4:62:31:1a:\n    eb:b3:15:47:d8:9c:6c:57:02:1e:cf:1f:8a:d0:2e:\n    fe:b1:f8:46:37:4c:4e:7e:66:ad:23:41:cb:6c:f6:\n    e1:b6:d7:03:c1:5f:c5:ad:6e:ea:79:99:dc:90:24:\n    dc:a4:37:29:e5:fe:05:5d:60:03:64:c0:fb:3e:cb:\n    14:89:14:05:93:18:78:19:70:36:22:bf:fd:d6:96:\n    d0:88:d9:bf:c4:70:41:aa:58:f5:28:ba:48:27:a1:\n    e1:c5:32:23:53:97:fa:a6:28:d9:53:03:f8:e3:b7:\n    1a:ee:47:eb:09:5b:e3:b4:fe:52:72:d7:da:0f:8e:\n    91:2e:0c:7f:4d:01:43:e2:6d:bc:3a:65:02:cc:0a:\n    4a:5d\nExponent: 65537 (0x10001)",
+  "openssl rsa -pubin -in signing/ghef-release.pub.pem -text -noout": "Public-Key: (2048 bit)\nModulus:\n    00:d9:26:04:a5:56:2d:5b:07:d9:c8:b8:60:2b:df:\n    44:f8:d3:62:ae:e7:38:90:c9:e2:7f:c7:a3:58:ff:\n    89:dc:96:08:d0:69:2f:09:b0:83:2d:6a:4d:7d:58:\n    c6:1e:74:b8:bb:75:1a:2c:e8:a0:59:9d:10:9c:52:\n    b9:80:b8:37:65:21:44:d4:73:c0:5d:34:ca:1d:44:\n    ca:3f:58:67:64:82:85:6b:d7:5e:6d:89:f2:19:a1:\n    ac:a9:16:7c:74:b5:36:ae:73:68:18:9d:ab:77:19:\n    0e:95:79:9a:03:a0:45:a7:51:c0:3d:d4:62:31:1a:\n    eb:b3:15:47:d8:9c:6c:57:02:1e:cf:1f:8a:d0:2e:\n    fe:b1:f8:46:37:4c:4e:7e:66:ad:23:41:cb:6c:f6:\n    e1:b6:d7:03:c1:5f:c5:ad:6e:ea:79:99:dc:90:24:\n    dc:a4:37:29:e5:fe:05:5d:60:03:64:c0:fb:3e:cb:\n    14:89:14:05:93:18:78:19:70:36:22:bf:fd:d6:96:\n    d0:88:d9:bf:c4:70:41:aa:58:f5:28:ba:48:27:a1:\n    e1:c5:32:23:53:97:fa:a6:28:d9:53:03:f8:e3:b7:\n    1a:ee:47:eb:09:5b:e3:b4:fe:52:72:d7:da:0f:8e:\n    91:2e:0c:7f:4d:01:43:e2:6d:bc:3a:65:02:cc:0a:\n    4a:5d\nExponent: 65537 (0x10001)",
+  "openssl rsa -pubin -in /home/trainee/ghef/signing/ghef-release.pub.pem -text -noout": "Public-Key: (2048 bit)\nModulus:\n    00:d9:26:04:a5:56:2d:5b:07:d9:c8:b8:60:2b:df:\n    44:f8:d3:62:ae:e7:38:90:c9:e2:7f:c7:a3:58:ff:\n    89:dc:96:08:d0:69:2f:09:b0:83:2d:6a:4d:7d:58:\n    c6:1e:74:b8:bb:75:1a:2c:e8:a0:59:9d:10:9c:52:\n    b9:80:b8:37:65:21:44:d4:73:c0:5d:34:ca:1d:44:\n    ca:3f:58:67:64:82:85:6b:d7:5e:6d:89:f2:19:a1:\n    ac:a9:16:7c:74:b5:36:ae:73:68:18:9d:ab:77:19:\n    0e:95:79:9a:03:a0:45:a7:51:c0:3d:d4:62:31:1a:\n    eb:b3:15:47:d8:9c:6c:57:02:1e:cf:1f:8a:d0:2e:\n    fe:b1:f8:46:37:4c:4e:7e:66:ad:23:41:cb:6c:f6:\n    e1:b6:d7:03:c1:5f:c5:ad:6e:ea:79:99:dc:90:24:\n    dc:a4:37:29:e5:fe:05:5d:60:03:64:c0:fb:3e:cb:\n    14:89:14:05:93:18:78:19:70:36:22:bf:fd:d6:96:\n    d0:88:d9:bf:c4:70:41:aa:58:f5:28:ba:48:27:a1:\n    e1:c5:32:23:53:97:fa:a6:28:d9:53:03:f8:e3:b7:\n    1a:ee:47:eb:09:5b:e3:b4:fe:52:72:d7:da:0f:8e:\n    91:2e:0c:7f:4d:01:43:e2:6d:bc:3a:65:02:cc:0a:\n    4a:5d\nExponent: 65537 (0x10001)",
+  "openssl pkey -pubin -in keys/old-vpn.pub.pem -text -noout": "Public-Key: (1024 bit)\nModulus:\n    00:9e:bd:05:93:ba:53:27:ea:52:74:68:94:95:b2:\n    8b:88:c6:15:ae:ae:1e:8b:e9:60:f8:52:a4:2b:b3:\n    c4:8b:e9:4f:6a:75:cf:d6:75:45:de:09:17:78:dc:\n    b9:c9:bc:ce:0c:0a:f0:88:b2:f1:11:ae:38:cf:2b:\n    85:5a:45:48:6e:2d:01:f4:9c:2c:a4:a4:b1:e3:78:\n    84:c7:4d:a5:ba:ae:b5:9f:42:32:9c:af:83:fd:c7:\n    a0:ae:56:2d:16:b1:11:58:1d:0e:c4:be:2c:05:13:\n    5a:20:78:65:6a:cd:c6:d1:4c:ea:56:26:3c:70:1a:\n    6d:77:59:e6:56:30:ea:d6:f1\nExponent: 65537 (0x10001)",
+  "openssl pkey -pubin -in /home/trainee/ghef/keys/old-vpn.pub.pem -text -noout": "Public-Key: (1024 bit)\nModulus:\n    00:9e:bd:05:93:ba:53:27:ea:52:74:68:94:95:b2:\n    8b:88:c6:15:ae:ae:1e:8b:e9:60:f8:52:a4:2b:b3:\n    c4:8b:e9:4f:6a:75:cf:d6:75:45:de:09:17:78:dc:\n    b9:c9:bc:ce:0c:0a:f0:88:b2:f1:11:ae:38:cf:2b:\n    85:5a:45:48:6e:2d:01:f4:9c:2c:a4:a4:b1:e3:78:\n    84:c7:4d:a5:ba:ae:b5:9f:42:32:9c:af:83:fd:c7:\n    a0:ae:56:2d:16:b1:11:58:1d:0e:c4:be:2c:05:13:\n    5a:20:78:65:6a:cd:c6:d1:4c:ea:56:26:3c:70:1a:\n    6d:77:59:e6:56:30:ea:d6:f1\nExponent: 65537 (0x10001)",
+  "openssl rsa -pubin -in keys/old-vpn.pub.pem -text -noout": "Public-Key: (1024 bit)\nModulus:\n    00:9e:bd:05:93:ba:53:27:ea:52:74:68:94:95:b2:\n    8b:88:c6:15:ae:ae:1e:8b:e9:60:f8:52:a4:2b:b3:\n    c4:8b:e9:4f:6a:75:cf:d6:75:45:de:09:17:78:dc:\n    b9:c9:bc:ce:0c:0a:f0:88:b2:f1:11:ae:38:cf:2b:\n    85:5a:45:48:6e:2d:01:f4:9c:2c:a4:a4:b1:e3:78:\n    84:c7:4d:a5:ba:ae:b5:9f:42:32:9c:af:83:fd:c7:\n    a0:ae:56:2d:16:b1:11:58:1d:0e:c4:be:2c:05:13:\n    5a:20:78:65:6a:cd:c6:d1:4c:ea:56:26:3c:70:1a:\n    6d:77:59:e6:56:30:ea:d6:f1\nExponent: 65537 (0x10001)",
+  "openssl rsa -pubin -in /home/trainee/ghef/keys/old-vpn.pub.pem -text -noout": "Public-Key: (1024 bit)\nModulus:\n    00:9e:bd:05:93:ba:53:27:ea:52:74:68:94:95:b2:\n    8b:88:c6:15:ae:ae:1e:8b:e9:60:f8:52:a4:2b:b3:\n    c4:8b:e9:4f:6a:75:cf:d6:75:45:de:09:17:78:dc:\n    b9:c9:bc:ce:0c:0a:f0:88:b2:f1:11:ae:38:cf:2b:\n    85:5a:45:48:6e:2d:01:f4:9c:2c:a4:a4:b1:e3:78:\n    84:c7:4d:a5:ba:ae:b5:9f:42:32:9c:af:83:fd:c7:\n    a0:ae:56:2d:16:b1:11:58:1d:0e:c4:be:2c:05:13:\n    5a:20:78:65:6a:cd:c6:d1:4c:ea:56:26:3c:70:1a:\n    6d:77:59:e6:56:30:ea:d6:f1\nExponent: 65537 (0x10001)",
+  "openssl pkey -pubin -in keys/ghef-backup.pub.pem -text -noout": "Public-Key: (3072 bit)\nModulus:\n    00:99:5b:4c:de:6e:54:4d:a5:a9:a5:c4:42:ef:d2:\n    73:3d:ee:6c:80:d5:53:ad:2f:a4:dd:e9:c5:ce:bd:\n    ca:c0:26:76:1e:b0:ff:0d:be:ae:51:ad:13:71:a6:\n    e7:66:17:42:04:27:b6:d1:e5:f9:77:fe:2f:0e:6e:\n    4e:b6:1d:68:dd:09:de:f3:23:ce:af:eb:0a:f2:73:\n    63:5c:72:04:37:37:8c:77:f5:e7:57:55:e2:4c:9e:\n    9f:a0:47:3c:52:4c:7d:88:40:76:a6:68:b6:4d:f2:\n    46:27:a2:18:7d:21:2f:24:57:5c:b3:76:34:29:44:\n    f3:c9:1a:6b:67:21:c5:a2:56:8a:e3:7e:1c:d8:33:\n    c7:ee:36:c5:74:c6:e5:d5:07:92:36:07:19:71:d3:\n    cc:0d:58:b9:03:85:79:ed:6b:e5:ae:12:d3:0a:2c:\n    db:53:42:d3:7d:04:11:ba:55:ee:c4:7a:85:ff:ab:\n    1e:29:ac:47:e5:df:af:37:3e:69:bc:ac:b7:c7:40:\n    82:4c:93:19:26:de:56:2e:ca:6c:8f:35:43:d1:98:\n    e6:d2:f7:63:8d:7f:34:1f:c3:c9:4a:7a:48:9d:1a:\n    bc:14:28:56:a0:df:02:39:8f:a6:aa:84:9e:29:db:\n    18:53:b0:2d:c5:8b:26:c4:8c:6d:29:c7:48:04:23:\n    dd:9f:21:a9:a1:db:6e:19:98:94:9c:67:7e:3e:41:\n    62:cc:70:0a:ed:36:36:89:d7:6f:86:ce:46:61:71:\n    55:84:47:60:e6:6d:ed:08:a7:6d:94:64:d4:8d:3e:\n    3a:1a:ea:fe:7f:2c:2d:d2:ea:03:da:e6:08:15:25:\n    fe:c7:8d:5d:98:3e:81:4d:a5:01:b6:35:24:68:b6:\n    a6:30:e8:69:29:ce:62:3a:40:17:6f:4d:27:43:08:\n    a7:95:5f:32:46:02:5c:ca:36:2c:7e:d6:e3:d3:ac:\n    c8:e3:c2:b6:a9:f6:3e:21:f3:70:c2:89:60:b6:c7:\n    90:b1:96:66:c7:c2:69:4e:f2:45\nExponent: 65537 (0x10001)",
+  "openssl pkey -pubin -in /home/trainee/ghef/keys/ghef-backup.pub.pem -text -noout": "Public-Key: (3072 bit)\nModulus:\n    00:99:5b:4c:de:6e:54:4d:a5:a9:a5:c4:42:ef:d2:\n    73:3d:ee:6c:80:d5:53:ad:2f:a4:dd:e9:c5:ce:bd:\n    ca:c0:26:76:1e:b0:ff:0d:be:ae:51:ad:13:71:a6:\n    e7:66:17:42:04:27:b6:d1:e5:f9:77:fe:2f:0e:6e:\n    4e:b6:1d:68:dd:09:de:f3:23:ce:af:eb:0a:f2:73:\n    63:5c:72:04:37:37:8c:77:f5:e7:57:55:e2:4c:9e:\n    9f:a0:47:3c:52:4c:7d:88:40:76:a6:68:b6:4d:f2:\n    46:27:a2:18:7d:21:2f:24:57:5c:b3:76:34:29:44:\n    f3:c9:1a:6b:67:21:c5:a2:56:8a:e3:7e:1c:d8:33:\n    c7:ee:36:c5:74:c6:e5:d5:07:92:36:07:19:71:d3:\n    cc:0d:58:b9:03:85:79:ed:6b:e5:ae:12:d3:0a:2c:\n    db:53:42:d3:7d:04:11:ba:55:ee:c4:7a:85:ff:ab:\n    1e:29:ac:47:e5:df:af:37:3e:69:bc:ac:b7:c7:40:\n    82:4c:93:19:26:de:56:2e:ca:6c:8f:35:43:d1:98:\n    e6:d2:f7:63:8d:7f:34:1f:c3:c9:4a:7a:48:9d:1a:\n    bc:14:28:56:a0:df:02:39:8f:a6:aa:84:9e:29:db:\n    18:53:b0:2d:c5:8b:26:c4:8c:6d:29:c7:48:04:23:\n    dd:9f:21:a9:a1:db:6e:19:98:94:9c:67:7e:3e:41:\n    62:cc:70:0a:ed:36:36:89:d7:6f:86:ce:46:61:71:\n    55:84:47:60:e6:6d:ed:08:a7:6d:94:64:d4:8d:3e:\n    3a:1a:ea:fe:7f:2c:2d:d2:ea:03:da:e6:08:15:25:\n    fe:c7:8d:5d:98:3e:81:4d:a5:01:b6:35:24:68:b6:\n    a6:30:e8:69:29:ce:62:3a:40:17:6f:4d:27:43:08:\n    a7:95:5f:32:46:02:5c:ca:36:2c:7e:d6:e3:d3:ac:\n    c8:e3:c2:b6:a9:f6:3e:21:f3:70:c2:89:60:b6:c7:\n    90:b1:96:66:c7:c2:69:4e:f2:45\nExponent: 65537 (0x10001)",
+  "openssl rsa -pubin -in keys/ghef-backup.pub.pem -text -noout": "Public-Key: (3072 bit)\nModulus:\n    00:99:5b:4c:de:6e:54:4d:a5:a9:a5:c4:42:ef:d2:\n    73:3d:ee:6c:80:d5:53:ad:2f:a4:dd:e9:c5:ce:bd:\n    ca:c0:26:76:1e:b0:ff:0d:be:ae:51:ad:13:71:a6:\n    e7:66:17:42:04:27:b6:d1:e5:f9:77:fe:2f:0e:6e:\n    4e:b6:1d:68:dd:09:de:f3:23:ce:af:eb:0a:f2:73:\n    63:5c:72:04:37:37:8c:77:f5:e7:57:55:e2:4c:9e:\n    9f:a0:47:3c:52:4c:7d:88:40:76:a6:68:b6:4d:f2:\n    46:27:a2:18:7d:21:2f:24:57:5c:b3:76:34:29:44:\n    f3:c9:1a:6b:67:21:c5:a2:56:8a:e3:7e:1c:d8:33:\n    c7:ee:36:c5:74:c6:e5:d5:07:92:36:07:19:71:d3:\n    cc:0d:58:b9:03:85:79:ed:6b:e5:ae:12:d3:0a:2c:\n    db:53:42:d3:7d:04:11:ba:55:ee:c4:7a:85:ff:ab:\n    1e:29:ac:47:e5:df:af:37:3e:69:bc:ac:b7:c7:40:\n    82:4c:93:19:26:de:56:2e:ca:6c:8f:35:43:d1:98:\n    e6:d2:f7:63:8d:7f:34:1f:c3:c9:4a:7a:48:9d:1a:\n    bc:14:28:56:a0:df:02:39:8f:a6:aa:84:9e:29:db:\n    18:53:b0:2d:c5:8b:26:c4:8c:6d:29:c7:48:04:23:\n    dd:9f:21:a9:a1:db:6e:19:98:94:9c:67:7e:3e:41:\n    62:cc:70:0a:ed:36:36:89:d7:6f:86:ce:46:61:71:\n    55:84:47:60:e6:6d:ed:08:a7:6d:94:64:d4:8d:3e:\n    3a:1a:ea:fe:7f:2c:2d:d2:ea:03:da:e6:08:15:25:\n    fe:c7:8d:5d:98:3e:81:4d:a5:01:b6:35:24:68:b6:\n    a6:30:e8:69:29:ce:62:3a:40:17:6f:4d:27:43:08:\n    a7:95:5f:32:46:02:5c:ca:36:2c:7e:d6:e3:d3:ac:\n    c8:e3:c2:b6:a9:f6:3e:21:f3:70:c2:89:60:b6:c7:\n    90:b1:96:66:c7:c2:69:4e:f2:45\nExponent: 65537 (0x10001)",
+  "openssl rsa -pubin -in /home/trainee/ghef/keys/ghef-backup.pub.pem -text -noout": "Public-Key: (3072 bit)\nModulus:\n    00:99:5b:4c:de:6e:54:4d:a5:a9:a5:c4:42:ef:d2:\n    73:3d:ee:6c:80:d5:53:ad:2f:a4:dd:e9:c5:ce:bd:\n    ca:c0:26:76:1e:b0:ff:0d:be:ae:51:ad:13:71:a6:\n    e7:66:17:42:04:27:b6:d1:e5:f9:77:fe:2f:0e:6e:\n    4e:b6:1d:68:dd:09:de:f3:23:ce:af:eb:0a:f2:73:\n    63:5c:72:04:37:37:8c:77:f5:e7:57:55:e2:4c:9e:\n    9f:a0:47:3c:52:4c:7d:88:40:76:a6:68:b6:4d:f2:\n    46:27:a2:18:7d:21:2f:24:57:5c:b3:76:34:29:44:\n    f3:c9:1a:6b:67:21:c5:a2:56:8a:e3:7e:1c:d8:33:\n    c7:ee:36:c5:74:c6:e5:d5:07:92:36:07:19:71:d3:\n    cc:0d:58:b9:03:85:79:ed:6b:e5:ae:12:d3:0a:2c:\n    db:53:42:d3:7d:04:11:ba:55:ee:c4:7a:85:ff:ab:\n    1e:29:ac:47:e5:df:af:37:3e:69:bc:ac:b7:c7:40:\n    82:4c:93:19:26:de:56:2e:ca:6c:8f:35:43:d1:98:\n    e6:d2:f7:63:8d:7f:34:1f:c3:c9:4a:7a:48:9d:1a:\n    bc:14:28:56:a0:df:02:39:8f:a6:aa:84:9e:29:db:\n    18:53:b0:2d:c5:8b:26:c4:8c:6d:29:c7:48:04:23:\n    dd:9f:21:a9:a1:db:6e:19:98:94:9c:67:7e:3e:41:\n    62:cc:70:0a:ed:36:36:89:d7:6f:86:ce:46:61:71:\n    55:84:47:60:e6:6d:ed:08:a7:6d:94:64:d4:8d:3e:\n    3a:1a:ea:fe:7f:2c:2d:d2:ea:03:da:e6:08:15:25:\n    fe:c7:8d:5d:98:3e:81:4d:a5:01:b6:35:24:68:b6:\n    a6:30:e8:69:29:ce:62:3a:40:17:6f:4d:27:43:08:\n    a7:95:5f:32:46:02:5c:ca:36:2c:7e:d6:e3:d3:ac:\n    c8:e3:c2:b6:a9:f6:3e:21:f3:70:c2:89:60:b6:c7:\n    90:b1:96:66:c7:c2:69:4e:f2:45\nExponent: 65537 (0x10001)",
+  "openssl version": "OpenSSL 3.0.2 15 Mar 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)",
+  "openssl rand -hex 16": "9f4c2a7d81e05b36c4d2e9a1b7f03c58",
+  "openssl rand -hex 32": "3b7e1f9a2c4d6e8f0a1b3c5d7e9f1a2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f",
+  "openssl genpkey -algorithm ED25519": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAfAHTrGFgkVnCVCHVk40RDzWtb57GgGiAv0RlnSC+Fj\n-----END PRIVATE KEY-----\n(lab demo: this canned key is printed to everyone who types the command. A real private key is secret and is never shown, shared or pasted anywhere.)",
+  "ssh-keygen -lf keys/ghef-sftp.pub": "256 SHA256:RayUoaKvZTkowLy+lL2jTpLNO9ohOtdhCC/LVPVsnp4 sftp@ghef-files (ED25519)",
+  "ssh-keygen -lf /home/trainee/ghef/keys/ghef-sftp.pub": "256 SHA256:RayUoaKvZTkowLy+lL2jTpLNO9ohOtdhCC/LVPVsnp4 sftp@ghef-files (ED25519)",
+  "openssl": {
+   "output": "",
+   "err": "openssl: this browser lab only knows the openssl commands written in the lesson (try: openssl version). On WSL Ubuntu every openssl command works for real.",
+   "code": 1
+  }
+ }
+}

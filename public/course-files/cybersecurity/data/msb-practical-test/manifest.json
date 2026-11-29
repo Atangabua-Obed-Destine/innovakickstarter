@@ -1,0 +1,318 @@
+{
+ "id": "msb-practical-test",
+ "title": "MSB timed practical test (SOC, GRC and offensive variants)",
+ "description": "FICTIONAL training data for the T2 timed practical test. Mbengwi Savings Bank Plc. SOC variant: VPN and webmail logins (auth_log) and Windows Security events from the jump host msb-jump01 (10.30.5.10) and the domain controller msb-dc01 (10.30.5.5), Fri 27 Nov 22:00 to Sat 28 Nov 2026 06:00 UTC (Cameroon is UTC+1). VPN clients get an address in 10.30.250.0/24. GRC variant: HR leavers, the current core banking (CBS) role export of 30 Nov 2026 and the change log for 1 Oct to 30 Nov 2026. Offensive variant: Wouri Shield's authorised test WS-PT-2026-0019 of the MSB UAT range 10.30.60.0/24 (test data only): Nmap results and two web scanners' raw findings. Names and accounts are invented.",
+ "tables": [
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 258,
+   "description": "SOC: VPN (msb-vpn01) and webmail (msb-owa01) logins",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "msb-vpn01 or msb-owa01"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "vpn or owa"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account name"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "password+mfa, or password (accounts exempt from MFA, or failed before MFA)"
+    },
+    {
+     "name": "raw",
+     "type": "TEXT",
+     "description": "Original log line (reason, MFA result, VPN address assigned)"
+    }
+   ]
+  },
+  {
+   "name": "win_events",
+   "file": "win_events.csv",
+   "rows": 315,
+   "description": "SOC: Windows Security events from msb-jump01 and msb-dc01",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "computer",
+     "type": "TEXT",
+     "description": "Computer that logged the event"
+    },
+    {
+     "name": "event_id",
+     "type": "INTEGER",
+     "description": "4624 logon, 4625 failed logon, 4634 logoff, 4688 process created, 4740 account locked out"
+    },
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "Account that did it"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "CORP"
+    },
+    {
+     "name": "logon_type",
+     "type": "INTEGER",
+     "description": "3 network, 10 remote desktop"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "Program (4688)"
+    },
+    {
+     "name": "parent_process",
+     "type": "TEXT",
+     "description": "Program that started it (4688)"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Command line (4688)"
+    },
+    {
+     "name": "target_account",
+     "type": "TEXT",
+     "description": "Account acted on (4740)"
+    },
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "Group (group changes)"
+    }
+   ]
+  },
+  {
+   "name": "hr_leavers",
+   "file": "hr_leavers.csv",
+   "rows": 24,
+   "description": "GRC: staff who left, 1 Sep to 30 Nov 2026 (HR export)",
+   "columns": [
+    {
+     "name": "employee_id",
+     "type": "TEXT",
+     "description": "HR number"
+    },
+    {
+     "name": "sam",
+     "type": "TEXT",
+     "description": "Account name"
+    },
+    {
+     "name": "leave_date",
+     "type": "TEXT",
+     "description": "Last working day (YYYY-MM-DD)"
+    },
+    {
+     "name": "department",
+     "type": "TEXT",
+     "description": "Department"
+    }
+   ]
+  },
+  {
+   "name": "app_roles",
+   "file": "app_roles.csv",
+   "rows": 88,
+   "description": "GRC: application roles that exist on 30 Nov 2026 (CBS = core banking)",
+   "columns": [
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account name"
+    },
+    {
+     "name": "application",
+     "type": "TEXT",
+     "description": "CBS, CARDS or HRPORTAL"
+    },
+    {
+     "name": "role",
+     "type": "TEXT",
+     "description": "Role name"
+    },
+    {
+     "name": "granted",
+     "type": "TEXT",
+     "description": "Date granted (YYYY-MM-DD)"
+    },
+    {
+     "name": "granted_by",
+     "type": "TEXT",
+     "description": "Who granted it"
+    }
+   ]
+  },
+  {
+   "name": "change_tickets",
+   "file": "change_tickets.csv",
+   "rows": 73,
+   "description": "GRC: changes, 1 Oct to 30 Nov 2026",
+   "columns": [
+    {
+     "name": "change_id",
+     "type": "TEXT",
+     "description": "Change number"
+    },
+    {
+     "name": "system",
+     "type": "TEXT",
+     "description": "CBS, CARDS, NETWORK or OWA"
+    },
+    {
+     "name": "requested_by",
+     "type": "TEXT",
+     "description": "Requester"
+    },
+    {
+     "name": "approved_by",
+     "type": "TEXT",
+     "description": "Approver (empty if none)"
+    },
+    {
+     "name": "implemented_by",
+     "type": "TEXT",
+     "description": "Who made the change"
+    },
+    {
+     "name": "date",
+     "type": "TEXT",
+     "description": "Date (YYYY-MM-DD)"
+    },
+    {
+     "name": "emergency",
+     "type": "INTEGER",
+     "description": "1 = emergency change (policy: approval may follow within 5 days)"
+    }
+   ]
+  },
+  {
+   "name": "nmap_results",
+   "file": "nmap_results.csv",
+   "rows": 37,
+   "description": "OFF: Nmap TCP scan of 10.30.60.0/24 (authorised test WS-PT-2026-0019)",
+   "columns": [
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Host name"
+    },
+    {
+     "name": "ip",
+     "type": "TEXT",
+     "description": "Address"
+    },
+    {
+     "name": "port",
+     "type": "INTEGER",
+     "description": "TCP port"
+    },
+    {
+     "name": "proto",
+     "type": "TEXT",
+     "description": "tcp"
+    },
+    {
+     "name": "state",
+     "type": "TEXT",
+     "description": "open, closed or filtered"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "Service name"
+    },
+    {
+     "name": "version",
+     "type": "TEXT",
+     "description": "Version detected"
+    },
+    {
+     "name": "script_output",
+     "type": "TEXT",
+     "description": "Nmap script output (shortened)"
+    }
+   ]
+  },
+  {
+   "name": "scanner_findings",
+   "file": "scanner_findings.csv",
+   "rows": 22,
+   "description": "OFF: raw findings of two web scanners (zap, nikto), not yet checked",
+   "columns": [
+    {
+     "name": "finding_id",
+     "type": "TEXT",
+     "description": "Finding number"
+    },
+    {
+     "name": "tool",
+     "type": "TEXT",
+     "description": "zap or nikto"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Host"
+    },
+    {
+     "name": "path",
+     "type": "TEXT",
+     "description": "Path tested"
+    },
+    {
+     "name": "title",
+     "type": "TEXT",
+     "description": "Finding title"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "Severity given by the tool"
+    },
+    {
+     "name": "evidence",
+     "type": "TEXT",
+     "description": "What the tool saw"
+    }
+   ]
+  }
+ ]
+}

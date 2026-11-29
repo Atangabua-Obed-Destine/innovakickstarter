@@ -1,0 +1,179 @@
+{
+ "id": "ws-cloud-lab",
+ "title": "Wouri Shield cloud training account (AWS 444455556666 and Microsoft 365 wourishield.example)",
+ "description": "FICTIONAL training data. Wouri Shield's own cloud TRAINING account, set up by Mr. Fru Emmanuel with deliberate mistakes for practice. cloud_resources and iam_policies are a snapshot taken on 20 Nov 2026; cloudtrail covers Thursday 19 Nov 2026; entra_signins covers Monday 16 to Thursday 19 Nov 2026. All times UTC (Cameroon is UTC+1). Wouri Shield's office leaves the internet from 192.0.2.10. AWS account 444455556666 is an AWS documentation example.",
+ "tables": [
+  {
+   "name": "cloud_resources",
+   "file": "cloud_resources.csv",
+   "rows": 30,
+   "description": "Inventory of cloud resources (AWS account and Microsoft 365 / Azure tenant)",
+   "columns": [
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "AWS account id or Microsoft tenant"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "s3, ebs-snapshot, ec2, security-group, rds, kms, cloudtrail, iam-user, iam-root, azure-blob, sharepoint, onedrive"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "Resource name or id"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "Cloud region, or global"
+    },
+    {
+     "name": "public",
+     "type": "INTEGER",
+     "description": "1 = reachable or readable by anyone on the internet"
+    },
+    {
+     "name": "encrypted",
+     "type": "INTEGER",
+     "description": "1 = encrypted at rest, 0 = not, empty = not applicable"
+    },
+    {
+     "name": "tags",
+     "type": "TEXT",
+     "description": "key=value pairs separated by ;"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "Person or account responsible"
+    }
+   ]
+  },
+  {
+   "name": "iam_policies",
+   "file": "iam_policies.csv",
+   "rows": 15,
+   "description": "IAM policies (identity policies of users, groups and roles, and S3 bucket policies) as JSON documents",
+   "columns": [
+    {
+     "name": "principal",
+     "type": "TEXT",
+     "description": "user/..., group/..., role/... or bucket/... (a bucket policy)"
+    },
+    {
+     "name": "policy_name",
+     "type": "TEXT",
+     "description": "Policy name"
+    },
+    {
+     "name": "document_json",
+     "type": "TEXT",
+     "description": "The policy document (JSON)"
+    }
+   ]
+  },
+  {
+   "name": "cloudtrail",
+   "file": "cloudtrail.csv",
+   "rows": 468,
+   "description": "AWS CloudTrail management events, Thursday 19 Nov 2026",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "eventTime (UTC)"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "user_identity",
+     "type": "TEXT",
+     "description": "Who: Root, IAMUser/<name> or AssumedRole/<role>/<session>"
+    },
+    {
+     "name": "event_source",
+     "type": "TEXT",
+     "description": "AWS service that received the call"
+    },
+    {
+     "name": "event_name",
+     "type": "TEXT",
+     "description": "API action, e.g. ConsoleLogin, PutBucketPolicy"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "sourceIPAddress"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "Console browser, AWS CLI or SDK"
+    },
+    {
+     "name": "error_code",
+     "type": "TEXT",
+     "description": "Empty if the call worked, e.g. AccessDenied"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "Main resource (ARN or id); for ConsoleLogin, whether MFA was used"
+    }
+   ]
+  },
+  {
+   "name": "entra_signins",
+   "file": "entra_signins.csv",
+   "rows": 425,
+   "description": "Microsoft Entra ID sign-in logs for wourishield.example, 16-19 Nov 2026",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "User principal name"
+    },
+    {
+     "name": "app",
+     "type": "TEXT",
+     "description": "Application signed in to"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "country",
+     "type": "TEXT",
+     "description": "Country code from the address (CM = Cameroon)"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "mfa",
+     "type": "TEXT",
+     "description": "mfa = a second factor was used; single_factor = password only"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "Client app: Browser, Mobile Apps and Desktop clients, Exchange ActiveSync, IMAP4, Authenticated SMTP"
+    }
+   ]
+  }
+ ]
+}

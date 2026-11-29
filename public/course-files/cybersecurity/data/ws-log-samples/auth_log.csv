@@ -1,0 +1,40 @@
+ts,host,service,user,src_ip,result,method,raw
+2026-11-09T06:03:19Z,msb-vpn01,vpn,s.njoya,198.51.100.156,success,password+mfa,2026-11-09T06:03:19Z msb-vpn01 vpn: user=s.njoya src=198.51.100.156 auth=OK mfa=push_approved
+2026-11-09T06:05:04Z,msb-vpn01,vpn,l.abena,198.51.100.174,success,password+mfa,2026-11-09T06:05:04Z msb-vpn01 vpn: user=l.abena src=198.51.100.174 auth=OK mfa=push_approved
+2026-11-09T06:05:48Z,nkt-web01,sshd,root,203.0.113.180,failure,password,Nov  9 06:05:48 nkt-web01 sshd[4811]: Failed password for root from 203.0.113.180 port 49225 ssh2
+2026-11-09T06:10:53Z,msb-vpn01,vpn,s.njoya,198.51.100.180,success,password+mfa,2026-11-09T06:10:53Z msb-vpn01 vpn: user=s.njoya src=198.51.100.180 auth=OK mfa=push_approved
+2026-11-09T06:13:08Z,msb-vpn01,vpn,l.abena,198.51.100.238,success,password+mfa,2026-11-09T06:13:08Z msb-vpn01 vpn: user=l.abena src=198.51.100.238 auth=OK mfa=push_approved
+2026-11-09T06:14:23Z,nkt-web01,sshd,root,203.0.113.180,failure,password,Nov  9 06:14:23 nkt-web01 sshd[4815]: Failed password for root from 203.0.113.180 port 52997 ssh2
+2026-11-09T06:15:58Z,msb-vpn01,vpn,c.tabi,198.51.100.230,failure,password+mfa,2026-11-09T06:15:58Z msb-vpn01 vpn: user=c.tabi src=198.51.100.230 auth=FAILED reason=bad_password mfa=not_reached
+2026-11-09T06:16:04Z,msb-vpn01,vpn,p.mbarga,198.51.100.154,success,password+mfa,2026-11-09T06:16:04Z msb-vpn01 vpn: user=p.mbarga src=198.51.100.154 auth=OK mfa=push_approved
+2026-11-09T06:17:47Z,msb-vpn01,vpn,e.ngassa,198.51.100.209,success,password+mfa,2026-11-09T06:17:47Z msb-vpn01 vpn: user=e.ngassa src=198.51.100.209 auth=OK mfa=push_approved
+2026-11-09T06:18:02Z,nkt-web01,sshd,ubuntu,203.0.113.180,failure,password,Nov  9 06:18:02 nkt-web01 sshd[8617]: Failed password for invalid user ubuntu from 203.0.113.180 port 44138 ssh2
+2026-11-09T06:18:03Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov  9 06:18:03 nkt-web01 sshd[7761]: Accepted publickey for deploy from 10.20.10.60 port 34090 ssh2: ED25519 SHA256:FICTIONALkeyFINGERPRINT
+2026-11-09T06:18:33Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov  9 06:18:33 nkt-web01 sshd[2887]: Accepted publickey for deploy from 10.20.10.60 port 60348 ssh2: ED25519 SHA256:FICTIONALkeyFINGERPRINT
+2026-11-09T06:20:09Z,nkt-web01,sshd,admin,203.0.113.180,failure,password,Nov  9 06:20:09 nkt-web01 sshd[4214]: Failed password for invalid user admin from 203.0.113.180 port 45245 ssh2
+2026-11-09T06:21:03Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov  9 06:21:03 nkt-web01 sshd[4619]: Accepted publickey for deploy from 10.20.10.60 port 58091 ssh2: ED25519 SHA256:FICTIONALkeyFINGERPRINT
+2026-11-09T06:22:33Z,msb-vpn01,vpn,c.tabi,198.51.100.186,success,password+mfa,2026-11-09T06:22:33Z msb-vpn01 vpn: user=c.tabi src=198.51.100.186 auth=OK mfa=push_approved
+2026-11-09T06:23:26Z,msb-vpn01,vpn,s.njoya,198.51.100.143,success,password+mfa,2026-11-09T06:23:26Z msb-vpn01 vpn: user=s.njoya src=198.51.100.143 auth=OK mfa=push_approved
+2026-11-09T06:23:45Z,msb-vpn01,vpn,t.owona,198.51.100.205,failure,password+mfa,2026-11-09T06:23:45Z msb-vpn01 vpn: user=t.owona src=198.51.100.205 auth=FAILED reason=bad_password mfa=not_reached
+2026-11-09T06:29:33Z,nkt-web01,sshd,root,203.0.113.181,failure,password,Nov  9 06:29:33 nkt-web01 sshd[4936]: Failed password for root from 203.0.113.181 port 42507 ssh2
+2026-11-09T06:29:58Z,msb-vpn01,vpn,e.ngassa,198.51.100.206,success,password+mfa,2026-11-09T06:29:58Z msb-vpn01 vpn: user=e.ngassa src=198.51.100.206 auth=OK mfa=push_approved
+2026-11-09T06:33:41Z,msb-vpn01,vpn,j.manga,198.51.100.188,success,password+mfa,2026-11-09T06:33:41Z msb-vpn01 vpn: user=j.manga src=198.51.100.188 auth=OK mfa=push_approved
+2026-11-09T06:37:41Z,nkt-web01,sshd,root,203.0.113.181,failure,password,Nov  9 06:37:41 nkt-web01 sshd[3432]: Failed password for root from 203.0.113.181 port 36643 ssh2
+2026-11-09T06:39:47Z,nkt-web01,sshd,root,203.0.113.180,failure,password,Nov  9 06:39:47 nkt-web01 sshd[7650]: Failed password for root from 203.0.113.180 port 64869 ssh2
+2026-11-09T06:40:27Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov  9 06:40:27 nkt-web01 sshd[6198]: Accepted publickey for deploy from 10.20.10.60 port 31643 ssh2: ED25519 SHA256:FICTIONALkeyFINGERPRINT
+2026-11-09T06:41:40Z,msb-vpn01,vpn,n.kamga,198.51.100.155,success,password+mfa,2026-11-09T06:41:40Z msb-vpn01 vpn: user=n.kamga src=198.51.100.155 auth=OK mfa=push_approved
+2026-11-09T06:42:38Z,msb-vpn01,vpn,s.njoya,198.51.100.248,success,password+mfa,2026-11-09T06:42:38Z msb-vpn01 vpn: user=s.njoya src=198.51.100.248 auth=OK mfa=push_approved
+2026-11-09T06:43:08Z,nkt-web01,sshd,ubuntu,203.0.113.180,failure,password,Nov  9 06:43:08 nkt-web01 sshd[6969]: Failed password for invalid user ubuntu from 203.0.113.180 port 47754 ssh2
+2026-11-09T06:43:34Z,msb-vpn01,vpn,c.tabi,198.51.100.162,failure,password+mfa,2026-11-09T06:43:34Z msb-vpn01 vpn: user=c.tabi src=198.51.100.162 auth=FAILED reason=bad_password mfa=not_reached
+2026-11-09T06:45:15Z,nkt-web01,sshd,b.asong,10.20.10.101,failure,password,Nov  9 06:45:15 nkt-web01 sshd[4411]: Failed password for b.asong from 10.20.10.101 port 52144 ssh2
+2026-11-09T06:45:29Z,nkt-web01,sshd,b.asong,10.20.10.101,success,password,Nov  9 06:45:29 nkt-web01 sshd[4413]: Accepted password for b.asong from 10.20.10.101 port 52150 ssh2
+2026-11-09T06:49:35Z,msb-vpn01,vpn,n.kamga,198.51.100.235,success,password+mfa,2026-11-09T06:49:35Z msb-vpn01 vpn: user=n.kamga src=198.51.100.235 auth=OK mfa=push_approved
+2026-11-09T06:51:42Z,nkt-web01,sshd,admin,203.0.113.180,failure,password,Nov  9 06:51:42 nkt-web01 sshd[4013]: Failed password for invalid user admin from 203.0.113.180 port 39528 ssh2
+2026-11-09T06:51:58Z,msb-vpn01,vpn,j.manga,198.51.100.153,success,password+mfa,2026-11-09T06:51:58Z msb-vpn01 vpn: user=j.manga src=198.51.100.153 auth=OK mfa=push_approved
+2026-11-09T06:52:02Z,nkt-web01,sshd,deploy,10.20.10.60,success,publickey,Nov  9 06:52:02 nkt-web01 sshd[4905]: Accepted publickey for deploy from 10.20.10.60 port 55065 ssh2: ED25519 SHA256:FICTIONALkeyFINGERPRINT
+2026-11-09T06:54:12Z,nkt-web01,sshd,root,203.0.113.181,failure,password,Nov  9 06:54:12 nkt-web01 sshd[8472]: Failed password for root from 203.0.113.181 port 49612 ssh2
+2026-11-09T06:54:34Z,nkt-web01,sshd,ubuntu,203.0.113.180,failure,password,Nov  9 06:54:34 nkt-web01 sshd[5147]: Failed password for invalid user ubuntu from 203.0.113.180 port 34550 ssh2
+2026-11-09T06:54:36Z,msb-vpn01,vpn,l.abena,198.51.100.224,failure,password+mfa,2026-11-09T06:54:36Z msb-vpn01 vpn: user=l.abena src=198.51.100.224 auth=FAILED reason=bad_password mfa=not_reached
+2026-11-09T06:54:59Z,nkt-web01,sshd,ubuntu,203.0.113.180,failure,password,Nov  9 06:54:59 nkt-web01 sshd[5897]: Failed password for invalid user ubuntu from 203.0.113.180 port 59158 ssh2
+2026-11-09T06:55:09Z,msb-vpn01,vpn,n.kamga,198.51.100.185,success,password+mfa,2026-11-09T06:55:09Z msb-vpn01 vpn: user=n.kamga src=198.51.100.185 auth=OK mfa=push_approved
+2026-11-09T06:59:34Z,nkt-web01,sshd,root,203.0.113.181,failure,password,Nov  9 06:59:34 nkt-web01 sshd[3230]: Failed password for root from 203.0.113.181 port 60852 ssh2

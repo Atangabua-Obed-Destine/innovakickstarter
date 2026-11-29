@@ -40,6 +40,28 @@ class FoundationLinkService
         'frontend' => ['computer' => ['computer-files-and-folders'], 'typing' => []],
         'mobile' => ['computer' => ['computer-downloads-and-zip', 'computer-drive-and-safety'], 'typing' => []],
         'security' => ['computer' => ['computer-drive-and-safety']],
+        // Cybersecurity
+        'networking' => ['computer' => ['computer-shortcuts-and-browser'], 'maths' => ['maths-tables-negatives-order']],
+        'network_security' => ['maths' => ['maths-tables-negatives-order'], 'english' => ['english-reading-instructions']],
+        'linux' => ['computer' => ['computer-files-and-folders', 'computer-downloads-and-zip'], 'typing' => []],
+        'windows_ad' => ['computer' => ['computer-files-and-folders', 'computer-shortcuts-and-browser'], 'spreadsheets' => ['spreadsheets-rows-columns-cells']],
+        'security_fundamentals' => ['computer' => ['computer-drive-and-safety'], 'english' => ['english-reading-instructions']],
+        'cryptography' => ['computer' => ['computer-drive-and-safety', 'computer-files-and-folders']],
+        'iam' => ['computer' => ['computer-drive-and-safety'], 'spreadsheets' => ['spreadsheets-rows-columns-cells', 'spreadsheets-sort-filter-freeze']],
+        'email_phishing' => ['english' => ['english-reading-instructions', 'english-professional-messages'], 'computer' => ['computer-shortcuts-and-browser']],
+        'endpoint_security' => ['computer' => ['computer-files-and-folders', 'computer-downloads-and-zip']],
+        'siem_logs' => ['spreadsheets' => ['spreadsheets-rows-columns-cells', 'spreadsheets-sort-filter-freeze'], 'english' => ['english-instruction-words'], 'typing' => []],
+        'incident_response' => ['english' => ['english-clear-answers', 'english-professional-messages', 'english-instruction-words']],
+        'threat_intel' => ['english' => ['english-reading-instructions'], 'spreadsheets' => ['spreadsheets-sort-filter-freeze']],
+        'fraud' => ['maths' => ['maths-percentages', 'maths-averages-ratios'], 'spreadsheets' => ['spreadsheets-sort-filter-freeze', 'spreadsheets-min-max-count']],
+        'vuln_management' => ['spreadsheets' => ['spreadsheets-sort-filter-freeze', 'spreadsheets-min-max-count'], 'maths' => ['maths-fractions-decimals-rounding', 'maths-percentages']],
+        'pentest' => ['english' => ['english-reading-instructions'], 'computer' => ['computer-shortcuts-and-browser'], 'typing' => []],
+        'web_appsec' => ['computer' => ['computer-shortcuts-and-browser', 'computer-files-and-folders'], 'typing' => []],
+        'scripting' => ['computer' => ['computer-files-and-folders', 'computer-downloads-and-zip'], 'typing' => []],
+        'cloud_security' => ['computer' => ['computer-drive-and-safety', 'computer-files-and-folders']],
+        'grc_risk' => ['spreadsheets' => ['spreadsheets-rows-columns-cells', 'spreadsheets-formulas-sum-average'], 'maths' => ['maths-tables-negatives-order'], 'english' => ['english-clear-answers']],
+        'frameworks' => ['english' => ['english-reading-instructions', 'english-instruction-words']],
+        'documentation' => ['english' => ['english-clear-answers', 'english-professional-messages'], 'computer' => ['computer-files-and-folders']],
     ];
 
     /** Words in a lesson => [area, lesson key, why]. */
@@ -51,6 +73,7 @@ class FoundationLinkService
         ['/\b(round(ed|ing)?|decimals?)\b/i', 'maths', 'maths-fractions-decimals-rounding', 'it rounds numbers and uses decimals'],
         ['/\b(google sheets|spreadsheet|excel|pivot)\b/i', 'spreadsheets', 'spreadsheets-formulas-sum-average', 'it uses a spreadsheet'],
         ['/\b(sort(ed|ing)?|filter(ed|ing)?)\b/i', 'spreadsheets', 'spreadsheets-sort-filter-freeze', 'you sort and filter data'],
+        ['/\b(UTC|WAT)\b|\b[Tt]ime ?zones?\b/', 'english', 'english-instruction-words', 'it uses times and time zones (UTC and WAT)'],
     ];
 
     /** Why an area matters, by skill. */
@@ -73,6 +96,27 @@ class FoundationLinkService
         'frontend' => ['computer' => 'a React app is a folder of files', 'typing' => 'you type code'],
         'mobile' => ['computer' => 'you download SDKs and install apps safely', 'typing' => 'you type code'],
         'security' => ['computer' => 'safe habits with passwords and accounts'],
+        'networking' => ['computer' => 'you work with web addresses and the browser', 'maths' => 'you read tables of addresses, ports and protocols'],
+        'network_security' => ['maths' => 'firewall rules are a table read from top to bottom, in order', 'english' => 'every rule and alert must be read carefully, word by word'],
+        'linux' => ['computer' => 'Linux is files and folders you reach by typing their paths', 'typing' => 'you type every command in the terminal'],
+        'windows_ad' => ['computer' => 'you find your way around Windows: files, folders and shortcuts', 'spreadsheets' => 'Active Directory exports are tables of users and groups'],
+        'security_fundamentals' => ['computer' => 'security starts with your own passwords, accounts and saved work', 'english' => 'you read each scenario carefully before you decide'],
+        'cryptography' => ['computer' => 'you hash files and learn why passwords must be stored safely'],
+        'iam' => ['computer' => 'access starts with passwords and who you share a link with', 'spreadsheets' => 'an access review is a list of accounts you sort, filter and check'],
+        'email_phishing' => ['english' => 'phishing hides in the wording, so you read every line carefully', 'computer' => 'you check links in the browser before anyone clicks them'],
+        'endpoint_security' => ['computer' => 'malware hides behind file names, extensions and downloads'],
+        'siem_logs' => ['spreadsheets' => 'logs are rows and columns you sort and filter', 'english' => 'log times use the 24-hour clock and time zones (UTC and WAT)', 'typing' => 'you type search queries'],
+        'incident_response' => ['english' => 'tickets, timelines and escalations are short, precise messages'],
+        'threat_intel' => ['english' => 'threat reports must be read carefully', 'spreadsheets' => 'you sort and filter lists of indicators'],
+        'fraud' => ['maths' => 'fraud shows up as unusual amounts, averages and percentages', 'spreadsheets' => 'you sort and count transactions to find the odd ones'],
+        'vuln_management' => ['spreadsheets' => 'a scan report is a long table you sort, filter and count', 'maths' => 'CVSS scores are decimals and EPSS is a percentage'],
+        'pentest' => ['english' => 'the rules of engagement must be read and followed exactly', 'computer' => 'you test web addresses in the browser', 'typing' => 'you type commands all day'],
+        'web_appsec' => ['computer' => 'you work in the browser and its developer tools, and a web lab is a folder of files', 'typing' => 'you type requests and code'],
+        'scripting' => ['computer' => 'you save, find and run script files', 'typing' => 'you type code'],
+        'cloud_security' => ['computer' => 'cloud storage is files and folders shared by link, like Google Drive'],
+        'grc_risk' => ['spreadsheets' => 'a risk register is a spreadsheet with formulas', 'maths' => 'risk scores are worked out from a table, in the right order', 'english' => 'findings must be short and clear'],
+        'frameworks' => ['english' => 'standards and laws use precise rule words such as "must" and "should"'],
+        'documentation' => ['english' => 'reports and tickets are written for someone else to act on', 'computer' => 'evidence files need clear names and the right folder'],
     ];
 
     public function __construct(protected FoundationService $foundations) {}

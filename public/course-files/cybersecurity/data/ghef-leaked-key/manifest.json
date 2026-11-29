@@ -1,0 +1,60 @@
+{
+ "id": "ghef-leaked-key",
+ "title": "GHEF AWS account: CloudTrail around the leaked access key (12-13 Oct 2026)",
+ "description": "FICTIONAL training data. CloudTrail events of the Grassfields Foundation AWS account 111122223333 (an AWS documentation example id) from Monday 12 to Tuesday 13 October 2026, UTC (Cameroon is UTC+1). Management events come from CloudTrail Event history; S3 object reads and writes (data events) come from the trail ghef-trail. GHEF offices: Yaounde 203.0.113.70 (also the NAS that runs sync_registry.py), Bamenda 203.0.113.75. The key ids in this file are AWS documentation examples and are not real keys.",
+ "tables": [
+  {
+   "name": "cloudtrail",
+   "file": "cloudtrail.csv",
+   "rows": 136,
+   "description": "AWS CloudTrail events, 12-13 Oct 2026",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "eventTime (UTC)"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "user_identity",
+     "type": "TEXT",
+     "description": "Root, IAMUser/<name> or AssumedRole/<role>/<session>"
+    },
+    {
+     "name": "event_source",
+     "type": "TEXT",
+     "description": "AWS service that received the call"
+    },
+    {
+     "name": "event_name",
+     "type": "TEXT",
+     "description": "API action"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "sourceIPAddress"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "Console browser, AWS CLI or SDK"
+    },
+    {
+     "name": "error_code",
+     "type": "TEXT",
+     "description": "Empty if the call worked"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "Main resource (ARN, user, key id or trail)"
+    }
+   ]
+  }
+ ]
+}

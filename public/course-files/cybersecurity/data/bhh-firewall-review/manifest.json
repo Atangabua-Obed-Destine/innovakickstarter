@@ -1,0 +1,108 @@
+{
+ "id": "bhh-firewall-review",
+ "title": "Bamenda Hillside Hospital: firewall rules and assets",
+ "description": "FICTIONAL training data. Exported on 2 Nov 2026 at 08:00 UTC by Mr. Che Divine, the only IT officer of Bamenda Hillside Hospital (BHH). One firewall (bhh-fw01) sits between the internet and a flat internal network 10.50.0.0/16. Public addresses 203.0.113.0/26 (the firewall itself answers on 203.0.113.10).",
+ "tables": [
+  {
+   "name": "firewall_rules",
+   "file": "firewall_rules.csv",
+   "rows": 40,
+   "description": "The 40 rules of bhh-fw01. The firewall reads them from position 1 down and uses the FIRST rule that matches. \"internet\" means any address outside 10.50.0.0/16; \"any\" means every address. Rules use internal addresses: for traffic from the internet the firewall first translates the public address (NAT), for example 203.0.113.12 (portal.bhh.example) becomes bhh-portal01 10.50.0.30.",
+   "columns": [
+    {
+     "name": "rule_id",
+     "type": "INTEGER",
+     "description": "Rule number given when the rule was created (not the order)"
+    },
+    {
+     "name": "position",
+     "type": "INTEGER",
+     "description": "Order in which the firewall checks the rule (1 = first)"
+    },
+    {
+     "name": "src",
+     "type": "TEXT",
+     "description": "Source: an address, a network (CIDR), internet or any"
+    },
+    {
+     "name": "dst",
+     "type": "TEXT",
+     "description": "Destination: an address, a network (CIDR), internet or any"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "Protocol/port, e.g. tcp/443, tcp/88,389,445, udp/53 or any"
+    },
+    {
+     "name": "action",
+     "type": "TEXT",
+     "description": "ALLOW or DENY"
+    },
+    {
+     "name": "comment",
+     "type": "TEXT",
+     "description": "Why the rule was added (written by whoever added it)"
+    },
+    {
+     "name": "hits_90d",
+     "type": "INTEGER",
+     "description": "How many connections matched this rule in the last 90 days"
+    },
+    {
+     "name": "last_hit",
+     "type": "TEXT",
+     "description": "Last time the rule matched, ISO-8601 UTC (empty = never)"
+    }
+   ]
+  },
+  {
+   "name": "assets",
+   "file": "assets.csv",
+   "rows": 18,
+   "description": "The hospital asset list kept by the IT officer (some rows are networks, not single hosts).",
+   "columns": [
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Host name"
+    },
+    {
+     "name": "ip",
+     "type": "TEXT",
+     "description": "Internal address (or network)"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "Client code (BHH)"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "Business owner"
+    },
+    {
+     "name": "os",
+     "type": "TEXT",
+     "description": "Operating system"
+    },
+    {
+     "name": "role",
+     "type": "TEXT",
+     "description": "What it does"
+    },
+    {
+     "name": "criticality",
+     "type": "TEXT",
+     "description": "Low, Medium, High or Critical (Critical = patient care stops without it)"
+    },
+    {
+     "name": "internet_facing",
+     "type": "TEXT",
+     "description": "yes or no, as written in the asset list"
+    }
+   ]
+  }
+ ]
+}

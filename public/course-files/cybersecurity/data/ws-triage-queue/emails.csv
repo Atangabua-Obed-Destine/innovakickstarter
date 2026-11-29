@@ -1,0 +1,3 @@
+msg_id,ts,from_addr,from_display,reply_to,return_path,to_addr,subject,spf,dkim,dmarc,has_attachment,attachment_name,reported_by
+msb-20261116-0900-0412@msb.example,2026-11-16T09:00:00Z,it.helpdesk@msb.example,MSB IT Helpdesk,,it.helpdesk@msb.example,all.staff@msb.example,Reminder: every staff password expires on Wednesday 18 November at 07:00 UTC,pass,pass,pass,0,,
+bhh-20261117-2350-0007@bhh.example,2026-11-17T23:50:00Z,che.divine@bhh.example,Che Divine,,che.divine@bhh.example,soc@wourishield.example,Antivirus test tonight on bhh-it-pc01 (EICAR file),pass,pass,pass,0,,

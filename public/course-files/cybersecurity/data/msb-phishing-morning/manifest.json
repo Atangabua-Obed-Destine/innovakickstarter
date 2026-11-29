@@ -1,0 +1,330 @@
+{
+ "id": "msb-phishing-morning",
+ "title": "The Phishing Morning at MSB (Monday 16 Nov 2026, 06:00-12:00 UTC)",
+ "description": "Fictional. Six hours of Mbengwi Savings Bank logs collected by the Watch Floor on Monday 16 November 2026 (UTC; Cameroon is UTC+1): mail delivered to staff mailboxes, links in those emails, webmail and VPN logins, Windows Security events from the domain controller, DNS lookups from staff workstations, and Wazuh alerts. Staff workstations use 10.30.20.0/24 and 10.30.21.0/24.",
+ "tables": [
+  {
+   "name": "emails",
+   "file": "emails.csv",
+   "rows": 210,
+   "description": "Mail delivered to MSB staff mailboxes (one row per copy).",
+   "columns": [
+    {
+     "name": "msg_id",
+     "type": "TEXT",
+     "description": "Message id (the Message-ID header without < >)"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "When the mail server delivered this copy (UTC, ISO 8601)"
+    },
+    {
+     "name": "from_addr",
+     "type": "TEXT",
+     "description": "Sender address in the From header"
+    },
+    {
+     "name": "from_display",
+     "type": "TEXT",
+     "description": "Display name shown next to the sender"
+    },
+    {
+     "name": "reply_to",
+     "type": "TEXT",
+     "description": "Reply-To address (NULL when the email has none)"
+    },
+    {
+     "name": "return_path",
+     "type": "TEXT",
+     "description": "Return-Path (envelope sender) address"
+    },
+    {
+     "name": "to_addr",
+     "type": "TEXT",
+     "description": "Mailbox that received this copy"
+    },
+    {
+     "name": "subject",
+     "type": "TEXT",
+     "description": "Subject line"
+    },
+    {
+     "name": "spf",
+     "type": "TEXT",
+     "description": "SPF result: pass, fail, softfail or none"
+    },
+    {
+     "name": "dkim",
+     "type": "TEXT",
+     "description": "DKIM result: pass, fail or none"
+    },
+    {
+     "name": "dmarc",
+     "type": "TEXT",
+     "description": "DMARC result: pass, fail or none"
+    },
+    {
+     "name": "has_attachment",
+     "type": "INTEGER",
+     "description": "1 if the email has an attachment, else 0"
+    },
+    {
+     "name": "attachment_name",
+     "type": "TEXT",
+     "description": "Attachment file name (NULL when none)"
+    },
+    {
+     "name": "reported_by",
+     "type": "TEXT",
+     "description": "Username who reported it with the Report button (NULL when nobody reported it)"
+    }
+   ]
+  },
+  {
+   "name": "email_urls",
+   "file": "email_urls.csv",
+   "rows": 70,
+   "description": "Links found in those emails.",
+   "columns": [
+    {
+     "name": "msg_id",
+     "type": "TEXT",
+     "description": "Message id (joins to emails.msg_id)"
+    },
+    {
+     "name": "url",
+     "type": "TEXT",
+     "description": "A link found in the email body (lab links use .test and never resolve; never open links from reported emails)"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "The domain part of the link"
+    }
+   ]
+  },
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 273,
+   "description": "Webmail (msb-owa01, service owa) and VPN (msb-vpn01, service vpn) logins.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC, ISO 8601)"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "System that wrote the log line"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "sshd, vpn, owa, shop-web ..."
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account name tried or used"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Where the login came from"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "password, publickey, mfa ..."
+    },
+    {
+     "name": "raw",
+     "type": "TEXT",
+     "description": "The original log line"
+    }
+   ]
+  },
+  {
+   "name": "win_events",
+   "file": "win_events.csv",
+   "rows": 253,
+   "description": "Windows Security events from the domain controller msb-dc01 and staff PCs.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC, ISO 8601)"
+    },
+    {
+     "name": "computer",
+     "type": "TEXT",
+     "description": "Windows computer that logged the event"
+    },
+    {
+     "name": "event_id",
+     "type": "INTEGER",
+     "description": "Windows Security event id (4624 logon, 4625 failed logon, 4688 new process ...)"
+    },
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "Account that did the action"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "Domain of the account"
+    },
+    {
+     "name": "logon_type",
+     "type": "INTEGER",
+     "description": "Logon type for 4624/4625 (2 at the keyboard, 3 network, 10 remote desktop); NULL otherwise"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address for network logons (NULL otherwise)"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "Process name (4688 and service events)"
+    },
+    {
+     "name": "parent_process",
+     "type": "TEXT",
+     "description": "Parent process name (4688)"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Full command line (4688)"
+    },
+    {
+     "name": "target_account",
+     "type": "TEXT",
+     "description": "Account that was changed (4720, 4724, 4728, 4740 ...)"
+    },
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "Group that was changed (4728, 4732, 4756)"
+    }
+   ]
+  },
+  {
+   "name": "dns_queries",
+   "file": "dns_queries.csv",
+   "rows": 910,
+   "description": "DNS lookups by staff workstations (MSB internal resolver).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC, ISO 8601)"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "Computer that asked"
+    },
+    {
+     "name": "query",
+     "type": "TEXT",
+     "description": "Name that was looked up"
+    },
+    {
+     "name": "qtype",
+     "type": "TEXT",
+     "description": "A, AAAA, MX, TXT ..."
+    },
+    {
+     "name": "answer",
+     "type": "TEXT",
+     "description": "Address or name returned (NULL when none)"
+    },
+    {
+     "name": "rcode",
+     "type": "TEXT",
+     "description": "NOERROR, NXDOMAIN, SERVFAIL ..."
+    }
+   ]
+  },
+  {
+   "name": "alerts",
+   "file": "alerts.csv",
+   "rows": 22,
+   "description": "Wazuh alerts raised during the morning.",
+   "columns": [
+    {
+     "name": "alert_id",
+     "type": "TEXT",
+     "description": "Alert id"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time the rule fired (UTC, ISO 8601)"
+    },
+    {
+     "name": "rule_id",
+     "type": "INTEGER",
+     "description": "Wazuh rule id (custom rules are 100000 and above)"
+    },
+    {
+     "name": "rule_name",
+     "type": "TEXT",
+     "description": "Rule description"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "Low, Medium, High or Critical"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Host the alert is about"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account the alert is about (NULL when none)"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address (NULL when none)"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination address (NULL when none)"
+    },
+    {
+     "name": "mitre_technique",
+     "type": "TEXT",
+     "description": "MITRE ATT&CK technique id the rule maps to"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "new, in_progress or closed"
+    },
+    {
+     "name": "ticket_id",
+     "type": "TEXT",
+     "description": "Linked WS-SOC ticket (NULL when none)"
+    }
+   ]
+  }
+ ]
+}

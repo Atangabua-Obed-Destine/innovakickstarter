@@ -1,0 +1,66 @@
+scan_id,host,ip,port,cve,title,cvss,epss,kev,first_seen,status
+NKT-2026-11,nkt-api01,10.20.10.12,443,CVE-2026-109618,PHP remote code execution after out-of-memory error (PHP2Shell),9.8,0.45083,1,2026-10-27,open
+NKT-2026-11,nkt-api01,10.20.10.12,443,CVE-2026-109619,PHP use of freed request memory (PHP2Shell),8.1,0.20754,1,2026-10-27,open
+NKT-2026-11,nkt-api01,10.20.10.12,22,CVE-2099-31002,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-07-06,open
+NKT-2026-11,nkt-api01,10.20.10.12,443,,Web server version disclosure in HTTP headers,5.3,,0,2026-06-02,open
+NKT-2026-11,nkt-api01,10.20.10.12,443,,API returns detailed error messages (stack traces),5.3,,0,2026-10-05,open
+NKT-2026-11,nkt-api01,10.20.10.12,443,,"Missing HTTP security headers (HSTS, CSP)",4.3,,0,2026-06-02,open
+NKT-2026-11,nkt-backup01,10.20.10.40,0,CVE-2099-41004,Backup agent privilege escalation (fictional lab id),7.8,0.12,0,2026-10-12,open
+NKT-2026-11,nkt-backup01,10.20.10.40,22,CVE-2099-31002,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-07-06,open
+NKT-2026-11,nkt-baf-pos1,10.20.4.10,8443,CVE-2099-41003,POS agent service remote code execution (fictional lab id),9.0,0.002,0,2026-09-07,open
+NKT-2026-11,nkt-baf-pos1,10.20.4.10,0,CVE-2099-21001,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-10-12,open
+NKT-2026-11,nkt-baf-pos1,10.20.4.10,3389,,Remote Desktop enabled without Network Level Authentication,7.5,,0,2026-06-02,open
+NKT-2026-11,nkt-baf-pos1,10.20.4.10,0,,Card terminal driver needs TLS 1.0 (vendor limitation),5.3,,0,2026-06-02,risk_accepted
+NKT-2026-11,nkt-bi01,10.20.10.35,3000,,Dashboard login page over plain HTTP,6.5,,0,2026-08-03,open
+NKT-2026-11,nkt-bi01,10.20.10.35,22,CVE-2099-31002,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-07-06,risk_accepted
+NKT-2026-11,nkt-cav-pos1,10.20.3.10,8443,CVE-2099-41003,POS agent service remote code execution (fictional lab id),9.0,0.002,0,2026-09-07,open
+NKT-2026-11,nkt-cav-pos1,10.20.3.10,0,CVE-2099-21001,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-10-12,fixed
+NKT-2026-11,nkt-cav-pos1,10.20.3.10,3389,,Remote Desktop enabled without Network Level Authentication,7.5,,0,2026-06-02,open
+NKT-2026-11,nkt-cav-pos1,10.20.3.10,0,,Card terminal driver needs TLS 1.0 (vendor limitation),5.3,,0,2026-06-02,risk_accepted
+NKT-2026-11,nkt-db01,10.20.10.20,3306,,MySQL account with empty password (test user),9.8,,0,2026-11-23,open
+NKT-2026-11,nkt-db01,10.20.10.20,3306,,MySQL reachable from all branch networks,6.5,,0,2026-06-02,open
+NKT-2026-11,nkt-db01,10.20.10.20,22,CVE-2099-31002,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-07-06,open
+NKT-2026-11,nkt-dev01,10.20.10.50,8080,CVE-2026-109618,PHP remote code execution after out-of-memory error (PHP2Shell),9.8,0.45083,1,2026-10-27,open
+NKT-2026-11,nkt-dev01,10.20.10.50,8080,CVE-2026-109619,PHP use of freed request memory (PHP2Shell),8.1,0.20754,1,2026-10-27,open
+NKT-2026-11,nkt-dev01,10.20.10.50,8080,,Laravel debug mode enabled,7.5,,0,2026-09-07,open
+NKT-2026-11,nkt-dev01,10.20.10.50,3306,,MySQL reachable from all branch networks,6.5,,0,2026-09-07,open
+NKT-2026-11,nkt-files01,10.20.10.25,0,CVE-2099-21001,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-10-12,open
+NKT-2026-11,nkt-files01,10.20.10.25,445,,SMBv1 protocol enabled,8.1,,0,2026-06-02,open
+NKT-2026-11,nkt-files01,10.20.10.25,0,CVE-2099-21002,Windows print service privilege escalation (fictional lab id),7.8,0.054,0,2026-08-10,fixed
+NKT-2026-11,nkt-fw01,10.20.10.1,443,CVE-2099-51005,Firewall VPN portal path traversal (fictional lab id),7.5,0.61,1,2026-09-14,fixed
+NKT-2026-11,nkt-fw01,10.20.10.1,22,,SSH management reachable from guest Wi-Fi network,6.5,,0,2026-08-10,open
+NKT-2026-11,nkt-fw01,10.20.10.1,443,,VPN portal allows TLS 1.0 and 1.1,5.3,,0,2026-06-02,open
+NKT-2026-11,nkt-hq-pc01,10.20.10.101,0,CVE-2099-21001,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-10-12,fixed
+NKT-2026-11,nkt-hq-pc01,10.20.10.101,0,CVE-2099-21002,Windows print service privilege escalation (fictional lab id),7.8,0.054,0,2026-08-10,fixed
+NKT-2026-11,nkt-hq-pc01,10.20.10.101,0,,Antivirus signatures older than 7 days,5.0,,0,2026-11-23,fixed
+NKT-2026-11,nkt-hq-pc02,10.20.10.102,0,CVE-2099-21001,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-10-12,fixed
+NKT-2026-11,nkt-hq-pc02,10.20.10.102,0,CVE-2099-21002,Windows print service privilege escalation (fictional lab id),7.8,0.054,0,2026-08-10,fixed
+NKT-2026-11,nkt-hq-pc02,10.20.10.102,0,,Antivirus signatures older than 7 days,5.0,,0,2026-11-23,fixed
+NKT-2026-11,nkt-hq-pc03,10.20.10.103,0,CVE-2099-21001,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-10-12,fixed
+NKT-2026-11,nkt-hq-pc03,10.20.10.103,0,CVE-2099-21002,Windows print service privilege escalation (fictional lab id),7.8,0.054,0,2026-08-10,fixed
+NKT-2026-11,nkt-hq-pc03,10.20.10.103,0,,Antivirus signatures older than 7 days,5.0,,0,2026-11-23,fixed
+NKT-2026-11,nkt-hq-pc04,10.20.10.104,0,CVE-2099-21001,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-10-12,open
+NKT-2026-11,nkt-hq-pc04,10.20.10.104,0,CVE-2099-21002,Windows print service privilege escalation (fictional lab id),7.8,0.054,0,2026-08-10,fixed
+NKT-2026-11,nkt-hq-pc04,10.20.10.104,0,,Antivirus signatures older than 7 days,5.0,,0,2026-11-23,open
+NKT-2026-11,nkt-mail01,10.20.10.13,25,CVE-2099-71007,Mail server denial of service (fictional lab id),7.5,0.008,0,2026-09-07,open
+NKT-2026-11,nkt-mail01,10.20.10.13,25,,SMTP server allows TLS 1.0,5.3,,0,2026-06-02,open
+NKT-2026-11,nkt-mail01,10.20.10.13,443,,Webmail TLS certificate expires in 14 days,5.3,,0,2026-11-23,open
+NKT-2026-11,nkt-ml4-pos1,10.20.2.10,8443,CVE-2099-41003,POS agent service remote code execution (fictional lab id),9.0,0.002,0,2026-09-07,open
+NKT-2026-11,nkt-ml4-pos1,10.20.2.10,0,CVE-2099-21001,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-10-12,open
+NKT-2026-11,nkt-ml4-pos1,10.20.2.10,3389,,Remote Desktop enabled without Network Level Authentication,7.5,,0,2026-06-02,open
+NKT-2026-11,nkt-ml4-pos1,10.20.2.10,0,,Card terminal driver needs TLS 1.0 (vendor limitation),5.3,,0,2026-06-02,risk_accepted
+NKT-2026-11,nkt-nkw-pos1,10.20.1.10,8443,CVE-2099-41003,POS agent service remote code execution (fictional lab id),9.0,0.002,0,2026-09-07,open
+NKT-2026-11,nkt-nkw-pos1,10.20.1.10,0,CVE-2099-21001,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-10-12,fixed
+NKT-2026-11,nkt-nkw-pos1,10.20.1.10,3389,,Remote Desktop enabled without Network Level Authentication,7.5,,0,2026-06-02,fixed
+NKT-2026-11,nkt-nkw-pos1,10.20.1.10,0,,Card terminal driver needs TLS 1.0 (vendor limitation),5.3,,0,2026-06-02,risk_accepted
+NKT-2026-11,nkt-pos01,10.20.10.30,8443,CVE-2099-41003,POS agent service remote code execution (fictional lab id),9.0,0.002,0,2026-09-07,open
+NKT-2026-11,nkt-pos01,10.20.10.30,22,CVE-2099-31002,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-07-06,open
+NKT-2026-11,nkt-web01,10.20.10.11,443,CVE-2026-109618,PHP remote code execution after out-of-memory error (PHP2Shell),9.8,0.45083,1,2026-10-27,fixed
+NKT-2026-11,nkt-web01,10.20.10.11,443,CVE-2026-109619,PHP use of freed request memory (PHP2Shell),8.1,0.20754,1,2026-10-27,fixed
+NKT-2026-11,nkt-web01,10.20.10.11,443,CVE-2099-61006,"Outdated JavaScript library, cross-site scripting (fictional lab id)",6.1,0.011,0,2026-08-03,fixed
+NKT-2026-11,nkt-web01,10.20.10.11,22,CVE-2099-31002,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-07-06,open
+NKT-2026-11,nkt-web01,10.20.10.11,443,,Web server version disclosure in HTTP headers,5.3,,0,2026-06-02,open
+NKT-2026-11,nkt-web01,10.20.10.11,443,,TLS certificate uses SHA-1 intermediate,5.3,,0,2026-09-07,fixed
+NKT-2026-11,nkt-web01,10.20.10.11,443,,"Missing HTTP security headers (HSTS, CSP)",4.3,,0,2026-06-02,open
+NKT-2026-11,nkt-wifi01,10.20.100.2,443,,Default administrator password on Wi-Fi controller,9.8,,0,2026-11-23,open
+NKT-2026-11,nkt-wifi01,10.20.100.2,80,,Admin page over plain HTTP,6.5,,0,2026-08-03,open

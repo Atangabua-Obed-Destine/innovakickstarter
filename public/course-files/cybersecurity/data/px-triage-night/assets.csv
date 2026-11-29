@@ -1,0 +1,13 @@
+host,ip,client,owner,os,role,criticality,internet_facing
+msb-vpn01,10.30.1.10,MSB,MSB IT - Mr. Ekwalla Jean-Paul,VPN appliance,Staff VPN gateway; VPN users get addresses in 10.30.250.0/24,High,1
+msb-vpn-yde,198.51.100.10,MSB,MSB IT - Mr. Ekwalla Jean-Paul,VPN appliance,Public exit of the bank VPN in Yaounde: staff on the VPN reach the internet from this address,High,1
+msb-dc01,10.30.5.10,MSB,MSB IT,Windows Server 2022,Domain controller corp.msb.example,Critical,0
+msb-dc02,10.30.5.11,MSB,MSB IT,Windows Server 2022,Domain controller corp.msb.example,Critical,0
+ws-scan01,10.10.20.5,WS,Wouri Shield - Offensive team,Ubuntu 24.04,Authorised vulnerability scanner. Weekly client scans on Thursdays 23:00-01:00 UTC (schedule WS-PT-2026-SCAN),Medium,0
+bhh-it-pc01,10.50.0.5,BHH,BHH IT - Mr. Che Divine,Windows 11,IT officer workstation; pushes the ManageEngine endpoint agent to hospital PCs,Medium,0
+bhh-lab-pc03,10.50.3.23,BHH,BHH Laboratory,Windows 10,Laboratory results PC,High,0
+nkt-hq-pc07,10.20.10.57,NKT,Nkwen Traders Accounts office,Windows 11,Accounts office PC (HQ Bamenda),Medium,0
+nkt-web01,10.20.10.11,NKT,Nkwen Traders Engineering,Ubuntu 22.04,Online shop web server (public 192.0.2.70),High,1
+mgm-backup01,10.40.40.30,MGM,Mungo Mobile Infrastructure,Ubuntu 22.04,Backup server; replicates every night from 03:30 UTC to the offsite vault,High,0
+mgm-offsite-vault,198.51.100.70,MGM,Mungo Mobile Infrastructure,Storage appliance,Offsite backup vault at the Mungo Mobile disaster-recovery site (Mungo Mobile public range),High,1
+bhh-lab-pc04,10.50.3.24,BHH,BHH Laboratory,Windows 10,Laboratory results PC,High,0

@@ -1,0 +1,60 @@
+{
+ "id": "msb-phish-sim",
+ "title": "Mbengwi Savings Bank: phishing simulation results 2026 (fictional)",
+ "description": "FICTIONAL training data for Chapter G3. Results of three approved phishing simulations at MSB in 2026, one row per campaign and department. Counts are people, not emails: \"clicked\" people also \"opened\"; \"submitted_credentials\" people also clicked. A person who reported may or may not have clicked. Head-office departments took a 20-minute e-learning in April 2026; the agencies were trained only in October 2026. All lure domains use the reserved .test name.",
+ "tables": [
+  {
+   "name": "phish_sim_results",
+   "file": "phish_sim_results.csv",
+   "rows": 33,
+   "description": "One row per campaign and department.",
+   "columns": [
+    {
+     "name": "campaign",
+     "type": "TEXT",
+     "description": "Campaign name (month and lure)"
+    },
+    {
+     "name": "department",
+     "type": "TEXT",
+     "description": "Department (same names as ad_users.department)"
+    },
+    {
+     "name": "sent",
+     "type": "INTEGER",
+     "description": "People who received the email"
+    },
+    {
+     "name": "opened",
+     "type": "INTEGER",
+     "description": "People who opened it"
+    },
+    {
+     "name": "clicked",
+     "type": "INTEGER",
+     "description": "People who clicked the link"
+    },
+    {
+     "name": "reported",
+     "type": "INTEGER",
+     "description": "People who pressed \"Report phishing\""
+    },
+    {
+     "name": "submitted_credentials",
+     "type": "INTEGER",
+     "description": "People who typed a username and password on the fake page"
+    },
+    {
+     "name": "sent_on",
+     "type": "TEXT",
+     "description": "Date sent (YYYY-MM-DD)"
+    },
+    {
+     "name": "lure",
+     "type": "TEXT",
+     "description": "What the email pretended to be (fictional, .test domains)"
+    }
+   ]
+  }
+ ]
+}

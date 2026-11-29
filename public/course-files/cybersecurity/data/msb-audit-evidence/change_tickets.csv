@@ -1,0 +1,156 @@
+change_id,system,requested_by,approved_by,implemented_by,date,emergency,approved_at,implemented_at,summary
+CHG-2026-0301,MSB-ATMSW01,h.ntamack,j.ekwalla,r.mbida,2026-07-01,0,2026-07-01T10:20:00Z,2026-07-08T01:41:50Z,New ATM terminal added
+CHG-2026-0302,MSB-CBS01,t.ndjock,a.wamba,r.mbida,2026-07-02,0,2026-07-05T14:19:00Z,2026-07-08T01:13:01Z,Core banking report fix
+CHG-2026-0303,MSB-CMS01,p.bessala,p.bessala,z.wamba,2026-07-02,0,2026-07-03T09:05:00Z,2026-07-08T01:14:52Z,Card management patch
+CHG-2026-0304,MSB-FW01,i.mbarga,j.ekwalla,i.mbarga,2026-07-03,0,2026-07-03T13:57:00Z,2026-07-08T01:33:34Z,Firewall firmware update
+CHG-2026-0305,MSB-EXCH01,s.tchinda,j.ekwalla,m.che,2026-07-06,0,2026-07-07T11:13:00Z,2026-07-08T01:13:02Z,Mail server cumulative update
+CHG-2026-0306,MSB-CBS01,d.atangana,j.ekwalla,f.abena,2026-07-07,0,2026-07-07T10:29:00Z,2026-07-08T01:26:42Z,New agency branch code
+CHG-2026-0307,MSB-IB01,a.wamba,j.ekwalla,z.wamba,2026-07-08,0,2026-07-09T15:02:00Z,2026-07-15T01:06:27Z,Internet banking login page text change
+CHG-2026-0308,MSB-DC01,s.tchinda,s.tchinda,z.wamba,2026-07-09,0,2026-07-11T14:49:00Z,2026-07-15T01:35:02Z,New organisational unit for agency
+CHG-2026-0309,MSB-IB01,a.wamba,j.ekwalla,r.mbida,2026-07-09,0,2026-07-12T12:45:00Z,2026-07-15T01:06:32Z,Internet banking TLS settings
+CHG-2026-0310,MSB-CBS01,t.ndjock,j.ekwalla,e.tita,2026-07-10,0,2026-07-13T11:35:00Z,2026-07-15T01:42:59Z,Interest calculation parameter update
+CHG-2026-0311,MSB-CBS01,a.wamba,j.ekwalla,e.tita,2026-07-13,0,2026-07-13T08:24:00Z,2026-07-15T01:42:31Z,Core banking report fix
+CHG-2026-0312,MSB-EXCH01,s.tchinda,s.tchinda,m.che,2026-07-14,0,2026-07-20T00:31:00Z,2026-07-14T22:31:00Z,Mail server cumulative update
+CHG-2026-0313,MSB-VPN01,s.tchinda,s.tchinda,l.nana,2026-07-15,0,2026-07-16T10:39:00Z,2026-07-22T01:46:52Z,VPN appliance patch
+CHG-2026-0314,MSB-CMS01,e.ayuk,j.ekwalla,m.che,2026-07-15,0,2026-07-18T11:38:00Z,2026-07-22T01:30:12Z,TLS certificate renewal
+CHG-2026-0315,MSB-VPN01,s.tchinda,s.tchinda,s.tchinda,2026-07-16,0,2026-07-18T09:07:00Z,2026-07-22T01:35:35Z,Mail server cumulative update
+CHG-2026-0316,MSB-EXCH01,f.abena,j.ekwalla,m.che,2026-07-17,0,2026-07-20T08:39:00Z,2026-07-22T01:21:06Z,Anti-spam policy change
+CHG-2026-0317,MSB-VPN01,s.tchinda,s.tchinda,l.nana,2026-07-19,0,2026-07-20T09:56:00Z,2026-07-22T01:47:41Z,VPN client profile update
+CHG-2026-0318,MSB-FW01,s.tchinda,j.ekwalla,i.mbarga,2026-07-20,0,2026-07-22T08:21:00Z,2026-07-29T01:11:17Z,Firewall rule: vendor access window
+CHG-2026-0319,MSB-CMS01,j.ekwalla,p.bessala,e.kamga,2026-07-20,1,2026-07-25T20:15:00Z,2026-07-20T19:15:00Z,EMERGENCY: card management certificate expired
+CHG-2026-0320,MSB-ATMSW01,p.bessala,j.ekwalla,r.mbida,2026-07-20,0,2026-07-20T12:26:00Z,2026-07-22T01:41:14Z,ATM switch patch
+CHG-2026-0321,MSB-ATMSW01,p.bessala,p.bessala,e.kamga,2026-07-21,0,2026-07-22T13:04:00Z,2026-07-29T01:08:11Z,ATM switch patch
+CHG-2026-0322,MSB-CBS01,a.wamba,j.ekwalla,z.wamba,2026-07-21,0,2026-07-23T15:04:00Z,2026-07-29T01:50:08Z,Core banking monthly patch
+CHG-2026-0323,MSB-CBS01,l.kenne,j.ekwalla,p.ndongo,2026-07-21,0,2026-07-23T15:12:00Z,2026-07-29T01:49:37Z,New agency branch code
+CHG-2026-0324,MSB-VPN01,s.tchinda,,w.wamba,2026-07-22,0,,2026-07-29T01:23:56Z,VPN client profile update
+CHG-2026-0325,MSB-FW01,s.tchinda,s.tchinda,l.nana,2026-07-22,0,2026-07-22T11:04:00Z,2026-07-29T01:40:17Z,Firewall firmware update
+CHG-2026-0326,MSB-IB01,j.ekwalla,j.ekwalla,z.wamba,2026-07-23,0,2026-07-25T13:57:00Z,2026-07-29T01:43:06Z,Internet banking login page text change
+CHG-2026-0327,MSB-CMS01,e.ayuk,j.ekwalla,e.kamga,2026-07-24,0,2026-07-24T09:48:00Z,2026-07-29T01:39:37Z,New debit card product parameters
+CHG-2026-0328,MSB-FW01,s.tchinda,s.tchinda,l.nana,2026-07-24,0,2026-07-24T10:38:00Z,2026-07-29T01:32:08Z,Firewall rule: new agency VPN tunnel
+CHG-2026-0329,MSB-CMS01,p.bessala,j.ekwalla,m.che,2026-07-24,0,2026-07-24T13:59:00Z,2026-07-29T01:37:39Z,TLS certificate renewal
+CHG-2026-0330,MSB-CBS01,n.ayissi,a.wamba,z.wamba,2026-07-27,0,2026-07-28T10:24:00Z,2026-07-29T01:33:49Z,Core banking report fix
+CHG-2026-0331,MSB-IB01,l.muma,a.wamba,e.tita,2026-07-28,0,2026-07-30T14:00:00Z,2026-08-05T01:37:06Z,Internet banking TLS settings
+CHG-2026-0332,MSB-CBS01,l.kenne,j.ekwalla,z.wamba,2026-07-28,0,2026-07-28T10:06:00Z,2026-07-29T01:36:56Z,New agency branch code
+CHG-2026-0333,MSB-FW01,s.tchinda,j.ekwalla,l.nana,2026-07-29,0,2026-07-30T08:55:00Z,2026-08-05T01:48:06Z,Firewall firmware update
+CHG-2026-0334,MSB-IB01,j.ekwalla,j.ekwalla,e.tita,2026-07-29,0,2026-07-29T13:01:00Z,2026-08-05T01:16:55Z,Internet banking release
+CHG-2026-0335,MSB-ATMSW01,h.ntamack,j.ekwalla,e.kamga,2026-07-30,0,2026-07-30T12:10:00Z,2026-08-05T01:34:23Z,POS merchant fee table update
+CHG-2026-0336,MSB-EXCH01,f.abena,j.ekwalla,m.che,2026-07-30,0,2026-07-31T15:02:00Z,2026-08-05T01:48:22Z,Mail server cumulative update
+CHG-2026-0337,MSB-DC01,s.tchinda,s.tchinda,s.tchinda,2026-07-31,0,2026-07-31T11:37:00Z,2026-08-05T01:17:11Z,Mail server cumulative update
+CHG-2026-0338,MSB-CBS01,l.kenne,a.wamba,z.wamba,2026-07-31,0,2026-07-31T15:41:00Z,2026-08-05T01:42:13Z,Core banking monthly patch
+CHG-2026-0339,MSB-IB01,l.muma,j.ekwalla,r.mbida,2026-07-31,0,2026-07-31T15:15:00Z,2026-08-05T01:50:20Z,Internet banking login page text change
+CHG-2026-0340,MSB-IB01,j.ekwalla,a.wamba,e.tita,2026-08-03,0,2026-08-04T11:40:00Z,2026-08-05T01:13:07Z,Internet banking TLS settings
+CHG-2026-0341,MSB-FW01,s.tchinda,s.tchinda,l.nana,2026-08-03,0,2026-08-03T15:32:00Z,2026-08-05T01:17:28Z,Firewall firmware update
+CHG-2026-0342,MSB-CBS01,n.ayissi,j.ekwalla,f.abena,2026-08-03,0,2026-08-04T11:09:00Z,2026-08-05T01:18:56Z,Database index rebuild
+CHG-2026-0343,MSB-IB01,j.ekwalla,j.ekwalla,z.wamba,2026-08-04,0,2026-08-06T08:30:00Z,2026-08-12T01:44:16Z,Internet banking release
+CHG-2026-0344,MSB-CBS01,l.kenne,j.ekwalla,r.mbida,2026-08-05,0,2026-08-07T14:22:00Z,2026-08-12T01:19:40Z,Database index rebuild
+CHG-2026-0345,MSB-CBS01,t.ndjock,j.ekwalla,m.che,2026-08-05,0,2026-08-08T13:18:00Z,2026-08-12T01:48:46Z,Core banking monthly patch
+CHG-2026-0346,MSB-ATMSW01,p.bessala,p.bessala,e.kamga,2026-08-06,0,2026-08-06T14:43:00Z,2026-08-12T01:30:38Z,POS merchant fee table update
+CHG-2026-0347,MSB-CMS01,s.mbarga,p.bessala,e.kamga,2026-08-06,0,2026-08-09T12:32:00Z,2026-08-12T01:22:55Z,Card management patch
+CHG-2026-0348,MSB-EXCH01,f.abena,s.tchinda,f.abena,2026-08-06,0,2026-08-07T14:01:00Z,2026-08-12T01:44:33Z,Mail server cumulative update
+CHG-2026-0349,MSB-CMS01,s.tchinda,p.bessala,e.kamga,2026-08-07,1,2026-08-08T14:11:00Z,2026-08-07T20:11:00Z,EMERGENCY: card management certificate expired
+CHG-2026-0350,MSB-DC01,j.ekwalla,j.ekwalla,e.tita,2026-08-10,0,2026-08-10T15:28:00Z,2026-08-12T01:48:36Z,Domain controller monthly patch
+CHG-2026-0351,MSB-CBS01,a.wamba,j.ekwalla,e.tita,2026-08-11,0,2026-08-12T13:52:00Z,2026-08-19T01:46:20Z,Core banking report fix
+CHG-2026-0352,MSB-IB01,l.muma,a.wamba,r.mbida,2026-08-11,0,2026-08-11T08:34:00Z,2026-08-12T01:31:34Z,Internet banking TLS settings
+CHG-2026-0353,MSB-FW01,s.tchinda,j.ekwalla,l.nana,2026-08-12,0,2026-08-14T15:54:00Z,2026-08-19T01:25:06Z,Firewall rule cleanup
+CHG-2026-0354,MSB-EXCH01,f.abena,s.tchinda,f.abena,2026-08-13,0,2026-08-14T09:06:00Z,2026-08-19T01:05:35Z,Anti-spam policy change
+CHG-2026-0355,MSB-DC01,s.tchinda,j.ekwalla,f.abena,2026-08-13,0,2026-08-13T13:02:00Z,2026-08-19T01:50:19Z,Group Policy update
+CHG-2026-0356,MSB-CBS01,t.ndjock,a.wamba,p.ndongo,2026-08-14,0,2026-08-16T15:59:00Z,2026-08-19T01:50:44Z,Core banking monthly patch
+CHG-2026-0357,MSB-DC01,s.tchinda,s.tchinda,f.abena,2026-08-17,0,2026-08-18T13:50:00Z,2026-08-19T01:08:00Z,Password policy change
+CHG-2026-0358,MSB-DC01,j.ekwalla,s.tchinda,p.ndongo,2026-08-17,0,2026-08-19T12:21:00Z,2026-08-26T01:20:32Z,Domain controller monthly patch
+CHG-2026-0359,MSB-ATMSW01,h.ntamack,j.ekwalla,e.kamga,2026-08-17,0,2026-08-20T13:30:00Z,2026-08-26T01:50:48Z,New ATM terminal added
+CHG-2026-0360,MSB-IB01,l.muma,a.wamba,z.wamba,2026-08-18,0,2026-08-21T12:54:00Z,2026-08-26T01:41:09Z,Internet banking release
+CHG-2026-0361,MSB-EXCH01,s.tchinda,j.ekwalla,f.abena,2026-08-18,0,2026-08-18T10:02:00Z,2026-08-19T01:11:03Z,Mail server cumulative update
+CHG-2026-0362,MSB-IB01,a.wamba,a.wamba,r.mbida,2026-08-19,0,2026-08-22T14:40:00Z,2026-08-26T01:23:34Z,Internet banking release
+CHG-2026-0363,MSB-FW01,s.tchinda,s.tchinda,l.nana,2026-08-19,0,2026-08-22T15:06:00Z,2026-08-26T01:16:49Z,Firewall rule cleanup
+CHG-2026-0364,MSB-IB01,a.wamba,j.ekwalla,e.tita,2026-08-20,0,2026-08-20T10:07:00Z,2026-08-26T01:15:44Z,Internet banking TLS settings
+CHG-2026-0365,MSB-IB01,a.wamba,a.wamba,r.mbida,2026-08-21,0,2026-08-23T12:11:00Z,2026-08-26T01:39:03Z,Internet banking TLS settings
+CHG-2026-0366,MSB-FW01,i.mbarga,j.ekwalla,l.nana,2026-08-21,0,2026-08-22T08:54:00Z,2026-08-26T01:33:33Z,Firewall firmware update
+CHG-2026-0367,MSB-CMS01,e.ayuk,p.bessala,z.wamba,2026-08-24,0,2026-08-26T11:54:00Z,2026-09-02T01:38:34Z,New debit card product parameters
+CHG-2026-0368,MSB-CBS01,a.wamba,j.ekwalla,m.che,2026-08-24,0,2026-08-25T08:51:00Z,2026-08-26T01:45:57Z,Interest calculation parameter update
+CHG-2026-0369,MSB-VPN01,l.nana,j.ekwalla,w.wamba,2026-08-25,0,2026-08-26T09:33:00Z,2026-09-02T01:48:22Z,VPN appliance patch
+CHG-2026-0370,MSB-IB01,a.wamba,j.ekwalla,e.tita,2026-08-25,0,2026-08-26T10:02:00Z,2026-09-02T01:22:19Z,Internet banking TLS settings
+CHG-2026-0371,MSB-CMS01,e.ayuk,j.ekwalla,e.kamga,2026-08-26,0,2026-08-29T12:22:00Z,2026-09-02T01:28:05Z,Card management patch
+CHG-2026-0372,MSB-EXCH01,s.tchinda,s.tchinda,r.mbida,2026-08-27,0,2026-08-29T10:20:00Z,2026-09-02T01:21:17Z,Mail transport rule update
+CHG-2026-0373,MSB-CBS01,d.atangana,j.ekwalla,p.ndongo,2026-08-27,0,2026-08-27T14:38:00Z,2026-09-02T01:41:23Z,Database index rebuild
+CHG-2026-0374,MSB-IB01,l.muma,a.wamba,r.mbida,2026-08-27,0,2026-08-29T14:04:00Z,2026-09-02T01:22:35Z,Internet banking login page text change
+CHG-2026-0375,MSB-ATMSW01,h.ntamack,j.ekwalla,r.mbida,2026-08-28,0,2026-08-31T15:27:00Z,2026-09-02T01:19:19Z,ATM switch patch
+CHG-2026-0376,MSB-CBS01,l.kenne,,e.tita,2026-08-28,0,,2026-09-02T01:45:33Z,New agency branch code
+CHG-2026-0377,MSB-DC01,s.tchinda,s.tchinda,z.wamba,2026-08-28,0,2026-08-29T11:16:00Z,2026-09-02T01:38:19Z,Domain controller monthly patch
+CHG-2026-0378,MSB-EXCH01,s.tchinda,j.ekwalla,r.mbida,2026-08-31,0,2026-08-31T10:10:00Z,2026-09-02T01:20:35Z,Mail server cumulative update
+CHG-2026-0379,MSB-ATMSW01,p.bessala,p.bessala,e.kamga,2026-09-01,0,2026-09-01T15:26:00Z,2026-09-02T01:26:32Z,POS merchant fee table update
+CHG-2026-0380,MSB-FW01,i.mbarga,j.ekwalla,i.mbarga,2026-09-02,0,2026-09-02T13:34:00Z,2026-09-09T01:46:53Z,Firewall rule: new agency VPN tunnel
+CHG-2026-0381,MSB-ATMSW01,h.ntamack,j.ekwalla,r.mbida,2026-09-02,0,2026-09-03T09:09:00Z,2026-09-09T01:11:25Z,ATM switch patch
+CHG-2026-0382,MSB-FW01,i.mbarga,j.ekwalla,l.nana,2026-09-02,0,2026-09-05T15:22:00Z,2026-09-09T01:18:50Z,Firewall rule: new agency VPN tunnel
+CHG-2026-0383,MSB-CBS01,t.ndjock,j.ekwalla,z.wamba,2026-09-03,0,2026-09-04T15:55:00Z,2026-09-09T01:45:35Z,Core banking report fix
+CHG-2026-0384,MSB-CMS01,t.ndjock,p.bessala,m.che,2026-09-04,1,2026-09-05T20:35:00Z,2026-09-04T19:35:00Z,EMERGENCY: card management certificate expired
+CHG-2026-0385,MSB-FW01,a.wamba,s.tchinda,i.mbarga,2026-09-04,1,2026-09-05T23:47:00Z,2026-09-04T20:47:00Z,EMERGENCY: block attacking IP range on firewall
+CHG-2026-0386,MSB-CMS01,s.mbarga,j.ekwalla,z.wamba,2026-09-06,0,2026-09-06T13:08:00Z,2026-09-09T01:31:53Z,Card management patch
+CHG-2026-0387,MSB-EXCH01,s.tchinda,j.ekwalla,m.che,2026-09-07,0,2026-09-10T14:30:00Z,2026-09-16T01:34:36Z,Mail transport rule update
+CHG-2026-0388,MSB-CBS01,t.ndjock,j.ekwalla,z.wamba,2026-09-08,0,2026-09-08T10:26:00Z,2026-09-09T01:13:41Z,Core banking monthly patch
+CHG-2026-0389,MSB-FW01,s.tchinda,j.ekwalla,i.mbarga,2026-09-08,0,2026-09-10T08:27:00Z,2026-09-16T01:23:24Z,Firewall firmware update
+CHG-2026-0390,MSB-ATMSW01,p.bessala,j.ekwalla,r.mbida,2026-09-08,0,2026-09-10T09:22:00Z,2026-09-16T01:08:13Z,ATM switch patch
+CHG-2026-0391,MSB-IB01,l.muma,j.ekwalla,e.tita,2026-09-09,0,2026-09-11T11:30:00Z,2026-09-16T01:07:10Z,Internet banking release
+CHG-2026-0392,MSB-CBS01,a.wamba,j.ekwalla,m.che,2026-09-09,0,2026-09-12T12:36:00Z,2026-09-16T01:09:47Z,New agency branch code
+CHG-2026-0393,MSB-CBS01,a.wamba,a.wamba,m.che,2026-09-10,0,2026-09-12T11:53:00Z,2026-09-16T01:30:40Z,Core banking monthly patch
+CHG-2026-0394,MSB-CMS01,h.ntamack,j.ekwalla,m.che,2026-09-10,1,2026-09-11T13:37:00Z,2026-09-10T20:37:00Z,EMERGENCY: card management certificate expired
+CHG-2026-0395,MSB-FW01,s.tchinda,j.ekwalla,i.mbarga,2026-09-10,0,2026-09-11T09:59:00Z,2026-09-16T01:42:50Z,Firewall rule: new agency VPN tunnel
+CHG-2026-0396,MSB-IB01,l.muma,a.wamba,r.mbida,2026-09-11,0,2026-09-12T15:00:00Z,2026-09-11T13:00:00Z,Internet banking release
+CHG-2026-0397,MSB-IB01,l.muma,a.wamba,z.wamba,2026-09-14,0,2026-09-17T09:33:00Z,2026-09-23T01:05:31Z,Internet banking release
+CHG-2026-0398,MSB-DC01,j.ekwalla,j.ekwalla,p.ndongo,2026-09-15,0,2026-09-18T14:23:00Z,2026-09-23T01:12:40Z,New organisational unit for agency
+CHG-2026-0399,MSB-VPN01,s.tchinda,s.tchinda,w.wamba,2026-09-15,0,2026-09-18T14:22:00Z,2026-09-23T01:06:18Z,VPN appliance patch
+CHG-2026-0400,MSB-CBS01,l.kenne,j.ekwalla,z.wamba,2026-09-16,0,2026-09-18T14:20:00Z,2026-09-23T01:19:17Z,Database index rebuild
+CHG-2026-0401,MSB-CBS01,n.ayissi,a.wamba,p.ndongo,2026-09-16,0,2026-09-17T11:38:00Z,2026-09-23T01:39:59Z,Core banking report fix
+CHG-2026-0402,MSB-CBS01,l.kenne,a.wamba,p.ndongo,2026-09-17,0,2026-09-19T10:52:00Z,2026-09-23T01:46:24Z,Core banking monthly patch
+CHG-2026-0403,MSB-CMS01,e.ayuk,p.bessala,z.wamba,2026-09-18,0,2026-09-19T15:45:00Z,2026-09-23T01:25:32Z,Card limit table update
+CHG-2026-0404,MSB-FW01,j.ekwalla,,i.mbarga,2026-09-19,1,,2026-09-19T23:32:00Z,EMERGENCY: block attacking IP range on firewall
+CHG-2026-0405,MSB-IB01,a.wamba,,r.mbida,2026-09-21,0,,2026-09-30T01:22:16Z,Internet banking TLS settings
+CHG-2026-0406,MSB-ATMSW01,s.tchinda,j.ekwalla,r.mbida,2026-09-22,1,2026-09-23T14:10:00Z,2026-09-22T20:10:00Z,"EMERGENCY: ATM switch down at night, restart and hotfix"
+CHG-2026-0407,MSB-CMS01,e.ayuk,j.ekwalla,z.wamba,2026-09-22,0,2026-09-24T08:18:00Z,2026-09-30T01:25:34Z,TLS certificate renewal
+CHG-2026-0408,MSB-EXCH01,f.abena,j.ekwalla,r.mbida,2026-09-23,0,2026-09-25T15:22:00Z,2026-09-30T01:44:02Z,Mail transport rule update
+CHG-2026-0409,MSB-IB01,l.muma,a.wamba,e.tita,2026-09-23,0,2026-09-23T14:43:00Z,2026-09-30T01:14:27Z,Internet banking release
+CHG-2026-0410,MSB-FW01,s.tchinda,s.tchinda,l.nana,2026-09-24,0,2026-09-24T15:39:00Z,2026-09-30T01:20:32Z,Firewall rule: new agency VPN tunnel
+CHG-2026-0411,MSB-EXCH01,f.abena,j.ekwalla,f.abena,2026-09-24,0,2026-09-24T08:03:00Z,2026-09-30T01:34:54Z,Mail server cumulative update
+CHG-2026-0412,MSB-CMS01,p.bessala,p.bessala,z.wamba,2026-09-25,0,2026-10-01T15:00:00Z,2026-09-25T13:00:00Z,Card limit table update
+CHG-2026-0413,MSB-VPN01,l.nana,j.ekwalla,l.nana,2026-09-25,0,2026-09-27T15:00:00Z,2026-09-25T13:00:00Z,VPN certificate renewal
+CHG-2026-0414,MSB-FW01,j.ekwalla,s.tchinda,w.wamba,2026-09-28,1,2026-09-30T09:59:00Z,2026-09-28T20:59:00Z,EMERGENCY: block attacking IP range on firewall
+CHG-2026-0415,MSB-CBS01,a.wamba,a.wamba,r.mbida,2026-09-28,0,2026-09-30T13:36:00Z,2026-10-07T01:50:43Z,Core banking report fix
+CHG-2026-0416,MSB-IB01,l.muma,j.ekwalla,z.wamba,2026-09-29,0,2026-09-29T15:58:00Z,2026-09-30T01:09:25Z,Internet banking TLS settings
+CHG-2026-0417,MSB-VPN01,l.nana,s.tchinda,i.mbarga,2026-09-30,0,2026-10-03T11:45:00Z,2026-10-07T01:36:56Z,VPN appliance patch
+CHG-2026-0418,MSB-ATMSW01,p.bessala,j.ekwalla,e.kamga,2026-10-01,0,2026-10-01T12:59:00Z,2026-10-07T01:23:19Z,New ATM terminal added
+CHG-2026-0419,MSB-ATMSW01,s.tchinda,p.bessala,r.mbida,2026-10-02,1,2026-10-06T16:31:00Z,2026-10-02T19:31:00Z,"EMERGENCY: ATM switch down at night, restart and hotfix"
+CHG-2026-0420,MSB-FW01,s.tchinda,j.ekwalla,l.nana,2026-10-05,1,2026-10-06T05:17:00Z,2026-10-05T21:17:00Z,EMERGENCY: block attacking IP range on firewall
+CHG-2026-0421,MSB-IB01,a.wamba,a.wamba,r.mbida,2026-10-05,0,2026-10-08T15:27:00Z,2026-10-14T01:32:40Z,Internet banking TLS settings
+CHG-2026-0422,MSB-ATMSW01,p.bessala,p.bessala,r.mbida,2026-10-05,0,2026-10-08T13:26:00Z,2026-10-14T01:23:08Z,New ATM terminal added
+CHG-2026-0423,MSB-DC01,s.tchinda,j.ekwalla,f.abena,2026-10-06,0,2026-10-08T08:44:00Z,2026-10-14T01:18:46Z,Domain controller monthly patch
+CHG-2026-0424,MSB-DC01,s.tchinda,j.ekwalla,f.abena,2026-10-06,0,2026-10-08T11:09:00Z,2026-10-14T01:22:27Z,New organisational unit for agency
+CHG-2026-0425,MSB-VPN01,s.tchinda,s.tchinda,w.wamba,2026-10-07,0,2026-10-07T10:56:00Z,2026-10-14T01:10:04Z,VPN client profile update
+CHG-2026-0426,MSB-ATMSW01,h.ntamack,p.bessala,r.mbida,2026-10-08,0,2026-10-10T15:23:00Z,2026-10-14T01:23:19Z,New ATM terminal added
+CHG-2026-0427,MSB-CMS01,e.ayuk,p.bessala,e.kamga,2026-10-09,0,2026-10-09T09:13:00Z,2026-10-14T01:10:21Z,TLS certificate renewal
+CHG-2026-0428,MSB-IB01,a.wamba,j.ekwalla,z.wamba,2026-10-09,0,2026-10-09T15:04:00Z,2026-10-14T01:39:11Z,Internet banking release
+CHG-2026-0429,MSB-CBS01,t.ndjock,a.wamba,r.mbida,2026-10-10,0,2026-10-11T14:11:00Z,2026-10-14T01:49:26Z,Core banking report fix
+CHG-2026-0430,MSB-ATMSW01,p.bessala,j.ekwalla,r.mbida,2026-10-12,0,2026-10-15T15:59:00Z,2026-10-21T01:44:36Z,New ATM terminal added
+CHG-2026-0431,MSB-DC01,s.tchinda,j.ekwalla,p.ndongo,2026-10-12,0,2026-10-13T09:12:44Z,2026-10-14T01:22:09Z,Group Policy update
+CHG-2026-0432,MSB-CBS01,t.ndjock,j.ekwalla,r.mbida,2026-10-12,0,2026-10-14T10:23:00Z,2026-10-21T01:09:23Z,Core banking monthly patch
+CHG-2026-0433,MSB-DC01,s.tchinda,s.tchinda,z.wamba,2026-10-13,0,2026-10-14T15:18:00Z,2026-10-21T01:11:44Z,New organisational unit for agency
+CHG-2026-0434,MSB-ATMSW01,h.ntamack,j.ekwalla,r.mbida,2026-10-13,0,2026-10-13T10:11:00Z,2026-10-14T01:42:30Z,ATM switch routing table update
+CHG-2026-0435,MSB-DC01,s.tchinda,s.tchinda,s.tchinda,2026-10-14,0,2026-10-15T15:20:00Z,2026-10-21T01:19:57Z,Firewall rule: new agency VPN tunnel
+CHG-2026-0436,MSB-FW01,s.tchinda,s.tchinda,i.mbarga,2026-10-15,0,2026-10-15T12:06:00Z,2026-10-21T01:29:40Z,Firewall rule: new agency VPN tunnel
+CHG-2026-0437,MSB-EXCH01,s.tchinda,s.tchinda,f.abena,2026-10-15,0,2026-10-16T12:12:00Z,2026-10-21T01:49:16Z,Mail server cumulative update
+CHG-2026-0438,MSB-DC01,s.tchinda,,e.tita,2026-10-16,0,,2026-10-21T01:49:02Z,Password policy change
+CHG-2026-0439,MSB-FW01,s.tchinda,j.ekwalla,l.nana,2026-10-19,0,2026-10-21T15:42:00Z,2026-10-28T01:47:43Z,Firewall rule: vendor access window
+CHG-2026-0440,MSB-DC01,s.tchinda,j.ekwalla,f.abena,2026-10-20,0,2026-10-23T09:30:00Z,2026-10-28T01:11:58Z,New organisational unit for agency
+CHG-2026-0441,MSB-ATMSW01,p.bessala,p.bessala,e.kamga,2026-10-20,0,2026-10-20T13:44:00Z,2026-10-21T01:10:16Z,ATM switch patch
+CHG-2026-0442,MSB-ATMSW01,p.bessala,j.ekwalla,e.kamga,2026-10-21,0,2026-10-22T09:38:00Z,2026-10-28T01:35:21Z,New ATM terminal added
+CHG-2026-0443,MSB-CMS01,p.bessala,p.bessala,e.kamga,2026-10-22,0,2026-10-23T13:06:00Z,2026-10-28T01:10:36Z,Card limit table update
+CHG-2026-0444,MSB-ATMSW01,h.ntamack,j.ekwalla,r.mbida,2026-10-23,0,2026-10-26T12:08:00Z,2026-10-28T01:14:57Z,New ATM terminal added
+CHG-2026-0445,MSB-CMS01,s.mbarga,p.bessala,e.kamga,2026-10-23,0,2026-10-25T09:20:00Z,2026-10-28T01:12:55Z,Card limit table update
+CHG-2026-0446,MSB-FW01,s.tchinda,j.ekwalla,i.mbarga,2026-10-23,0,2026-10-23T11:41:00Z,2026-10-28T01:43:31Z,Firewall rule: vendor access window
+CHG-2026-0447,MSB-DC01,s.tchinda,s.tchinda,e.tita,2026-10-26,0,2026-10-28T14:41:00Z,2026-11-04T01:48:09Z,Domain controller monthly patch
+CHG-2026-0448,MSB-CBS01,a.wamba,j.ekwalla,z.wamba,2026-10-26,0,2026-10-27T10:37:00Z,2026-10-28T01:38:18Z,Database index rebuild
+CHG-2026-0449,MSB-ATMSW01,p.bessala,p.bessala,e.kamga,2026-10-27,0,2026-11-02T00:40:00Z,2026-10-27T22:40:00Z,New ATM terminal added
+CHG-2026-0450,MSB-CBS01,n.ayissi,a.wamba,e.tita,2026-10-28,0,2026-10-29T08:38:00Z,2026-11-04T01:43:48Z,Interest calculation parameter update
+CHG-2026-0451,MSB-CBS01,a.wamba,a.wamba,e.tita,2026-10-28,0,2026-10-30T15:15:00Z,2026-11-04T01:21:43Z,Core banking report fix
+CHG-2026-0452,MSB-IB01,a.wamba,a.wamba,z.wamba,2026-10-29,0,2026-10-29T14:08:00Z,2026-11-04T01:37:33Z,Internet banking login page text change
+CHG-2026-0453,MSB-FW01,s.tchinda,s.tchinda,l.nana,2026-10-29,0,2026-11-01T11:22:00Z,2026-11-04T01:06:52Z,Firewall rule: vendor access window
+CHG-2026-0454,MSB-EXCH01,s.tchinda,j.ekwalla,m.che,2026-10-30,0,2026-10-30T15:20:00Z,2026-11-04T01:14:14Z,Anti-spam policy change
+CHG-2026-0455,MSB-CBS01,l.kenne,a.wamba,e.tita,2026-10-31,0,2026-11-03T11:42:00Z,2026-11-04T01:30:01Z,Core banking monthly patch

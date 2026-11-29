@@ -1,0 +1,297 @@
+{
+ "id": "bhh-ransomware-night",
+ "title": "Bamenda Hillside Hospital: the ransomware night (20-21 Nov 2026)",
+ "description": "Fictional logs from five sources at Bamenda Hillside Hospital (10.50.0.0/16), Friday 20 Nov 18:00 UTC to Saturday 21 Nov 06:00 UTC. WARNING: the VPN log and the firewall log are written in LOCAL Cameroon time (WAT, UTC+1, shown as +01:00). The Windows, EDR and Wazuh tables are in UTC (shown as Z). bhh-emr01 (10.50.0.20) is Linux and has no EDR agent. All addresses and names are fictional.",
+ "tables": [
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 63,
+   "description": "The hospital VPN server bhh-vpn01 (OpenVPN, public 203.0.113.10). LOCAL TIME (+01:00). method says whether a one-time code (OTP) was required.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time in LOCAL WAT, e.g. 2026-11-20T23:00:00+01:00"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Server that wrote the log"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "openvpn"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account name tried or used"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Where the connection came from"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success, failure or disconnect"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "password or password+otp"
+    },
+    {
+     "name": "raw",
+     "type": "TEXT",
+     "description": "Original log line"
+    }
+   ]
+  },
+  {
+   "name": "firewall",
+   "file": "firewall.csv",
+   "rows": 1374,
+   "description": "The hospital firewall. LOCAL TIME (+01:00). bytes is the size of the whole connection. VPN users get addresses in 10.50.250.0/24.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time in LOCAL WAT"
+    },
+    {
+     "name": "action",
+     "type": "TEXT",
+     "description": "ALLOW or DENY"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "src_port",
+     "type": "INTEGER",
+     "description": "Source port"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination address"
+    },
+    {
+     "name": "dst_port",
+     "type": "INTEGER",
+     "description": "Destination port"
+    },
+    {
+     "name": "proto",
+     "type": "TEXT",
+     "description": "tcp or udp"
+    },
+    {
+     "name": "rule_id",
+     "type": "INTEGER",
+     "description": "Firewall rule number"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "Bytes in the connection"
+    }
+   ]
+  },
+  {
+   "name": "win_events",
+   "file": "win_events.csv",
+   "rows": 428,
+   "description": "Security events from the Windows file server BHH-FS01 (10.50.0.21), UTC. 4624 logon, 4625 failed logon, 4634 logoff, 4672 admin rights, 4688 new process, 1102 log cleared.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "computer",
+     "type": "TEXT",
+     "description": "Computer"
+    },
+    {
+     "name": "event_id",
+     "type": "INTEGER",
+     "description": "Windows event ID"
+    },
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "Account"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "Account domain"
+    },
+    {
+     "name": "logon_type",
+     "type": "INTEGER",
+     "description": "3 network, 10 remote desktop"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source of the logon"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "Program"
+    },
+    {
+     "name": "parent_process",
+     "type": "TEXT",
+     "description": "Program that started it"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Command line or event text"
+    },
+    {
+     "name": "target_account",
+     "type": "TEXT",
+     "description": "Account the event is about"
+    },
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "Group"
+    }
+   ]
+  },
+  {
+   "name": "edr_events",
+   "file": "edr_events.csv",
+   "rows": 486,
+   "description": "EDR telemetry (Defender-style fields) from the Windows machines, UTC. verdict is the EDR opinion: benign, suspicious or malicious.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Computer"
+    },
+    {
+     "name": "event_type",
+     "type": "TEXT",
+     "description": "process_create, network_connect, file_rename, file_create"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "Program"
+    },
+    {
+     "name": "parent",
+     "type": "TEXT",
+     "description": "Parent program"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Command line"
+    },
+    {
+     "name": "file_path",
+     "type": "TEXT",
+     "description": "File touched"
+    },
+    {
+     "name": "remote_ip",
+     "type": "TEXT",
+     "description": "Remote address (network events)"
+    },
+    {
+     "name": "verdict",
+     "type": "TEXT",
+     "description": "benign, suspicious or malicious"
+    }
+   ]
+  },
+  {
+   "name": "alerts",
+   "file": "alerts.csv",
+   "rows": 29,
+   "description": "Wazuh alerts for the hospital, UTC. Wouri Shield watches BHH only on weekdays 07:00-19:00 WAT, so night alerts wait in the queue (status new).",
+   "columns": [
+    {
+     "name": "alert_id",
+     "type": "TEXT",
+     "description": "Alert number"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "rule_id",
+     "type": "INTEGER",
+     "description": "Wazuh rule (custom rules are 100000+)"
+    },
+    {
+     "name": "rule_name",
+     "type": "TEXT",
+     "description": "What the rule detects"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "Low, Medium, High, Critical"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Host"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination"
+    },
+    {
+     "name": "mitre_technique",
+     "type": "TEXT",
+     "description": "MITRE ATT&CK technique ID"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "new, in_progress or closed_false_positive"
+    },
+    {
+     "name": "ticket_id",
+     "type": "TEXT",
+     "description": "Ticket, if one was opened"
+    }
+   ]
+  }
+ ]
+}

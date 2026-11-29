@@ -1,0 +1,41 @@
+ts,host,client_ip,method,path,status,bytes,user_agent,referrer
+2026-11-09T06:00:04Z,shop.nkwen.example,198.51.100.163,GET,/cart,200,5228,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:01:17Z,shop.nkwen.example,203.0.113.190,GET,/phpmyadmin/,404,162,Mozilla/5.0 (compatible; scanner-lab/1.0),
+2026-11-09T06:03:36Z,shop.nkwen.example,198.51.100.194,GET,/static/app.js,200,61279,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:03:48Z,shop.nkwen.example,198.51.100.230,POST,/login,302,380,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,https://shop.nkwen.example/login
+2026-11-09T06:04:31Z,shop.nkwen.example,198.51.100.200,POST,/login,302,380,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,https://shop.nkwen.example/login
+2026-11-09T06:04:37Z,shop.nkwen.example,198.51.100.179,GET,/products/rice-25kg,200,9503,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:05:53Z,shop.nkwen.example,198.51.100.194,GET,/products/palm-oil-5l,200,8952,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:08:44Z,shop.nkwen.example,198.51.100.149,GET,/products/rice-25kg,200,9424,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:09:34Z,shop.nkwen.example,198.51.100.245,GET,/products/sugar-1kg,200,8771,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:10:59Z,shop.nkwen.example,198.51.100.227,GET,/static/app.js,200,61193,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:10:59Z,shop.nkwen.example,198.51.100.231,POST,/login,401,1210,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,https://shop.nkwen.example/login
+2026-11-09T06:11:43Z,shop.nkwen.example,198.51.100.219,GET,/products/sugar-1kg,200,8985,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:12:16Z,shop.nkwen.example,198.51.100.171,GET,/,200,18591,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,
+2026-11-09T06:13:03Z,shop.nkwen.example,198.51.100.138,GET,/favicon.ico,404,410,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:13:24Z,shop.nkwen.example,198.51.100.238,GET,/static/app.js,200,61020,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:13:45Z,shop.nkwen.example,198.51.100.181,GET,/products/palm-oil-5l,200,9030,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:14:15Z,shop.nkwen.example,198.51.100.145,GET,/static/app.js,200,61016,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:16:53Z,shop.nkwen.example,198.51.100.159,GET,/products/rice-25kg,200,9454,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:16:55Z,shop.nkwen.example,198.51.100.181,GET,/products/sugar-1kg,200,8897,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:20:25Z,shop.nkwen.example,203.0.113.190,GET,/.env,404,162,Mozilla/5.0 (compatible; scanner-lab/1.0),
+2026-11-09T06:20:35Z,shop.nkwen.example,198.51.100.160,GET,/static/app.css,200,22205,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:20:47Z,shop.nkwen.example,198.51.100.140,GET,/products/rice-25kg,200,9315,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:21:09Z,shop.nkwen.example,198.51.100.220,POST,/login,302,380,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/login
+2026-11-09T06:24:51Z,shop.nkwen.example,203.0.113.190,GET,/admin.php,404,162,Mozilla/5.0 (compatible; scanner-lab/1.0),
+2026-11-09T06:26:07Z,shop.nkwen.example,198.51.100.247,GET,/static/app.js,200,61259,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:26:08Z,shop.nkwen.example,198.51.100.155,GET,/cart,200,5255,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:27:54Z,shop.nkwen.example,198.51.100.138,GET,/,200,18554,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36,
+2026-11-09T06:28:33Z,shop.nkwen.example,198.51.100.212,GET,/products/sugar-1kg,200,8808,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:32:32Z,shop.nkwen.example,198.51.100.205,GET,/static/app.css,200,22003,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:33:14Z,shop.nkwen.example,198.51.100.215,GET,/products/sugar-1kg,200,8798,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:38:19Z,shop.nkwen.example,203.0.113.190,GET,/wp-login.php,404,162,Mozilla/5.0 (compatible; scanner-lab/1.0),
+2026-11-09T06:39:29Z,shop.nkwen.example,198.51.100.234,GET,/static/app.js,200,61236,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:42:12Z,shop.nkwen.example,198.51.100.174,GET,/favicon.ico,404,163,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:43:22Z,shop.nkwen.example,198.51.100.185,GET,/products/sugar-1kg,200,8738,Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:46:05Z,shop.nkwen.example,198.51.100.223,GET,/cart,200,5163,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:48:26Z,shop.nkwen.example,198.51.100.189,GET,/static/app.css,200,22242,Mozilla/5.0 (Linux; Android 12; itel) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:50:45Z,shop.nkwen.example,198.51.100.185,GET,/favicon.ico,404,248,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/
+2026-11-09T06:54:06Z,shop.nkwen.example,203.0.113.190,GET,/backup.zip,404,162,Mozilla/5.0 (compatible; scanner-lab/1.0),
+2026-11-09T06:57:38Z,shop.nkwen.example,198.51.100.214,POST,/login,401,1210,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/login
+2026-11-09T06:57:47Z,shop.nkwen.example,198.51.100.201,GET,/favicon.ico,404,201,Mozilla/5.0 (Linux; Android 13; TECNO) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36,https://shop.nkwen.example/

@@ -1,0 +1,54 @@
+ts,user,app,src_ip,country,result,mfa,client
+2026-11-24T06:20:20Z,m.ngum@ghef.example,SharePoint Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T06:21:30Z,g.suh@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T06:24:10Z,z.tabe@ghef.example,Office 365 Exchange Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T06:32:19Z,p.ewane@ghef.example,Office 365 Exchange Online,198.51.100.171,CM,success,approved,Browser
+2026-11-24T06:39:37Z,g.suh@ghef.example,SharePoint Online,198.51.100.195,CM,success,approved,Browser
+2026-11-24T06:42:03Z,y.bih@ghef.example,Office 365 Exchange Online,198.51.100.233,CM,success,approved,Browser
+2026-11-24T06:44:22Z,n.fomba@ghef.example,SharePoint Online,198.51.100.213,CM,success,approved,Browser
+2026-11-24T06:50:53Z,l.wirba@ghef.example,SharePoint Online,198.51.100.240,CM,success,approved,Browser
+2026-11-24T06:55:36Z,n.fomba@ghef.example,Office 365 Exchange Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T06:55:49Z,q.forba@ghef.example,Office 365 Exchange Online,198.51.100.217,CM,success,approved,Browser
+2026-11-24T07:05:23Z,g.suh@ghef.example,Office 365 Exchange Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T07:10:16Z,m.ngum@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T07:13:44Z,v.kum@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T07:14:57Z,t.mbah@ghef.example,Office 365 Exchange Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T07:29:12Z,t.mbah@ghef.example,Office 365 Exchange Online,192.0.2.141,DE,failure,not_prompted,Browser
+2026-11-24T07:31:40Z,a.nfor@ghef.example,Office 365 Exchange Online,192.0.2.141,DE,failure,denied,Browser
+2026-11-24T07:34:44Z,l.wirba@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T07:34:50Z,a.nfor@ghef.example,Office 365 Exchange Online,192.0.2.141,DE,failure,denied,Browser
+2026-11-24T07:34:54Z,a.nfor@ghef.example,SharePoint Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T07:37:15Z,a.nfor@ghef.example,Office 365 Exchange Online,192.0.2.141,DE,failure,denied,Browser
+2026-11-24T07:39:22Z,a.nfor@ghef.example,Office 365 Exchange Online,192.0.2.141,DE,failure,denied,Browser
+2026-11-24T07:42:12Z,a.nfor@ghef.example,Office 365 Exchange Online,192.0.2.141,DE,success,approved,Browser
+2026-11-24T07:43:33Z,k.ambe@ghef.example,SharePoint Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T07:47:01Z,b.ngwa@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T07:48:12Z,a.nfor@ghef.example,SharePoint Online,192.0.2.141,DE,success,not_prompted,Browser
+2026-11-24T07:51:51Z,t.mbah@ghef.example,SharePoint Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T07:56:50Z,w.neba@ghef.example,SharePoint Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T08:07:34Z,m.ngum@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T08:09:58Z,a.nfor@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T08:35:04Z,t.mbah@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T08:36:58Z,v.kum@ghef.example,Office 365 Exchange Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T08:37:48Z,f.ndi@ghef.example,SharePoint Online,198.51.100.235,CM,success,approved,Browser
+2026-11-24T09:12:18Z,e.nkeng@ghef.example,SharePoint Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T09:14:03Z,f.ndi@ghef.example,SharePoint Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T09:20:16Z,s.yuh@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T09:29:13Z,e.nkeng@ghef.example,Microsoft Teams,198.51.100.180,CM,success,approved,Browser
+2026-11-24T09:35:36Z,i.bate@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T09:43:45Z,j.manka@ghef.example,SharePoint Online,198.51.100.161,CM,success,approved,Browser
+2026-11-24T09:56:36Z,b.ngwa@ghef.example,SharePoint Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T10:05:57Z,e.nkeng@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T10:08:13Z,w.neba@ghef.example,Office 365 Exchange Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T10:08:58Z,y.bih@ghef.example,SharePoint Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T10:39:01Z,h.chia@ghef.example,Microsoft Teams,198.51.100.214,CM,success,approved,Browser
+2026-11-24T10:40:41Z,r.fon@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T10:43:30Z,p.ewane@ghef.example,SharePoint Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T10:56:40Z,p.ewane@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T11:01:57Z,o.tanyi@ghef.example,Office 365 Exchange Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T11:06:02Z,b.ngwa@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T11:18:27Z,j.manka@ghef.example,SharePoint Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T11:22:08Z,d.awah@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser
+2026-11-24T11:27:24Z,c.tita@ghef.example,Office 365 Exchange Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T11:41:55Z,h.chia@ghef.example,SharePoint Online,203.0.113.66,CM,success,approved,Browser
+2026-11-24T11:49:05Z,c.tita@ghef.example,Microsoft Teams,203.0.113.66,CM,success,approved,Browser

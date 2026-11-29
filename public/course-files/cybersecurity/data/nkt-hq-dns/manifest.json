@@ -1,0 +1,45 @@
+{
+ "id": "nkt-hq-dns",
+ "title": "Nkwen Traders: HQ DNS resolver, one day",
+ "description": "FICTIONAL training data. Tuesday 10 Nov 2026, 00:00-23:59 UTC (Cameroon time is UTC+1). Every name that computers in the Nkwen Traders branches asked the HQ resolver nkt-dns01 (10.20.10.53, Bamenda) to look up. Branch ranges: NKW 10.20.1.0/24, ML4 10.20.2.0/24, CAV 10.20.3.0/24, BAF 10.20.4.0/24, HQ servers 10.20.10.0/24, guest Wi-Fi 10.20.100.0/24. Tills end in .10-.12.",
+ "tables": [
+  {
+   "name": "dns_queries",
+   "file": "dns_queries.csv",
+   "rows": 3770,
+   "description": "One row per DNS question the HQ resolver answered.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time of the question, ISO-8601 UTC"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "Computer that asked"
+    },
+    {
+     "name": "query",
+     "type": "TEXT",
+     "description": "Name asked for"
+    },
+    {
+     "name": "qtype",
+     "type": "TEXT",
+     "description": "Record type: A (IPv4 address), AAAA (IPv6), MX (mail server), TXT (text), PTR (reverse: address to name)"
+    },
+    {
+     "name": "answer",
+     "type": "TEXT",
+     "description": "First answer returned (empty when there was none)"
+    },
+    {
+     "name": "rcode",
+     "type": "TEXT",
+     "description": "NOERROR (answered), NXDOMAIN (name does not exist) or SERVFAIL (the server failed)"
+    }
+   ]
+  }
+ ]
+}

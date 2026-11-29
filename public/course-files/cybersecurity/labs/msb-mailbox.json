@@ -1,0 +1,125 @@
+{
+ "id": "msb-mailbox",
+ "version": 1,
+ "title": "MSB reported emails: read the headers (WS-SOC-2026-0388)",
+ "description": "A fictional Wouri Shield analyst laptop with three emails reported by Mbengwi Savings Bank staff, saved as .eml files. Read the headers with less and grep.",
+ "hostname": "ws-soc-ana07",
+ "user": "analyst",
+ "cwd": "/home/analyst",
+ "now": "2026-11-06T07:30:00Z",
+ "motd": "Wouri Shield analyst laptop ws-soc-ana07 (Ubuntu 24.04 LTS). FICTIONAL LAB MACHINE.\nCase WS-SOC-2026-0388 is waiting in ~/cases/. Never open links from reported emails.",
+ "env": {
+  "HOME": "/home/analyst",
+  "USER": "analyst",
+  "SHELL": "/bin/bash",
+  "CASE": "/home/analyst/cases/WS-SOC-2026-0388"
+ },
+ "users": [
+  {
+   "name": "root",
+   "uid": 0,
+   "gid": 0,
+   "group": "root",
+   "groups": [],
+   "home": "/root",
+   "shell": "/bin/bash",
+   "gecos": "root"
+  },
+  {
+   "name": "analyst",
+   "uid": 1001,
+   "gid": 1001,
+   "group": "analyst",
+   "groups": [
+    "analyst"
+   ],
+   "home": "/home/analyst",
+   "shell": "/bin/bash",
+   "gecos": "Wouri Shield SOC Analyst"
+  }
+ ],
+ "groups": [
+  {
+   "name": "analyst",
+   "gid": 1001,
+   "members": [
+    "analyst"
+   ]
+  }
+ ],
+ "sudoers": {},
+ "dirs": {
+  "/home/analyst": {
+   "mode": "0750",
+   "owner": "analyst",
+   "group": "analyst",
+   "mtime": "2026-11-06T07:05:00Z"
+  },
+  "/home/analyst/cases": {
+   "mode": "0750",
+   "owner": "analyst",
+   "group": "analyst",
+   "mtime": "2026-11-06T07:05:00Z"
+  },
+  "/home/analyst/cases/WS-SOC-2026-0388": {
+   "mode": "0750",
+   "owner": "analyst",
+   "group": "analyst",
+   "mtime": "2026-11-06T07:05:00Z"
+  }
+ },
+ "files": {
+  "/home/analyst/README.txt": {
+   "content": "Welcome to the Wouri Shield analyst laptop (FICTIONAL LAB MACHINE).\nYour case files are in ~/cases/. Start with: cd ~/cases/WS-SOC-2026-0388 && cat README.txt\n",
+   "owner": "analyst",
+   "group": "analyst",
+   "mode": "0644",
+   "mtime": "2026-11-06T07:00:00Z"
+  },
+  "/home/analyst/header-cheatsheet.txt": {
+   "content": "Header cheat sheet (Wouri Shield Watch Floor)\nFrom:          what the reader sees. Easy to fake.\nReturn-Path:   the envelope sender. SPF checks THIS domain.\nReply-To:      where replies go. Attackers change it in BEC emails.\nReceived:      one line per mail server. Read them from the BOTTOM up:\n               the bottom one is the first server that handled the email.\nAuthentication-Results: the receiving server's verdict for SPF, DKIM and DMARC.\nDKIM-Signature: d= is the domain that signed the email.\nDMARC passes only if SPF or DKIM passes AND that domain matches the From domain.\n",
+   "owner": "analyst",
+   "group": "analyst",
+   "mode": "0644",
+   "mtime": "2026-10-01T08:00:00Z"
+  },
+  "/home/analyst/cases/WS-SOC-2026-0388/README.txt": {
+   "content": "Ticket WS-SOC-2026-0388 (Mbengwi Savings Bank)\nThree emails reported by MSB staff, exported as .eml files.\nFor each file: who really sent it, did SPF, DKIM and DMARC pass, where do the links go,\nand is it phishing, spoofing or genuine? Never open the links.\n\nUseful commands:\n  ls -l\n  less <file>                     (q to quit)\n  grep -i '^from:' *.eml\n  grep -i -A3 'authentication-results' <file>\n  grep -i '^received:' -A1 <file>\n  grep -o 'https://[^\" ]*' <file>\n",
+   "owner": "analyst",
+   "group": "analyst",
+   "mode": "0644",
+   "mtime": "2026-11-06T07:05:00Z"
+  },
+  "/home/analyst/cases/WS-SOC-2026-0388/WS-SOC-2026-0388-1.eml": {
+   "content": "Return-Path: <bounce@bulk-mailer.test>\nReceived: from mx1.msb.example (mx1.msb.example [10.30.1.25])\n\tby mail01.corp.msb.example with ESMTP id 77B0E4\n\tfor <p.mbarga@msb.example>; Wed, 4 Nov 2026 09:02:17 +0000\nReceived: from relay7.bulk-mailer.test (relay7.bulk-mailer.test [192.0.2.160])\n\tby mx1.msb.example with ESMTP id 1D4C90\n\tfor <p.mbarga@msb.example>; Wed, 4 Nov 2026 09:02:16 +0000\nAuthentication-Results: mx1.msb.example;\n\tspf=softfail (domain of transitioning bulk-mailer.test does not designate 192.0.2.160 as permitted sender) smtp.mailfrom=bulk-mailer.test;\n\tdkim=none (message not signed);\n\tdmarc=fail (p=quarantine) header.from=msb.example\nFrom: \"MSB IT Support\" <it.support@msb.example>\nTo: <p.mbarga@msb.example>\nSubject: Mailbox quota exceeded: increase your storage\nDate: Wed, 4 Nov 2026 09:02:15 +0000\nMessage-ID: <q7.20261104090215.88@bulk-mailer.test>\nMIME-Version: 1.0\nContent-Type: text/plain; charset=\"utf-8\"\nX-MSB-Reported-By: p.mbarga\n\nDear user,\n\nYour mailbox has used 99% of its storage. New emails will be refused from today.\nIncrease your storage now: https://msb-mailbox-quota.test/increase?id=9853\n\nMSB IT Support\n",
+   "owner": "analyst",
+   "group": "analyst",
+   "mode": "0640",
+   "mtime": "2026-11-04T09:02:17Z"
+  },
+  "/home/analyst/cases/WS-SOC-2026-0388/WS-SOC-2026-0388-2.eml": {
+   "content": "Return-Path: <hr@msb.example>\nReceived: from mail02.corp.msb.example (mail02.corp.msb.example [10.30.1.26])\n\tby mail01.corp.msb.example with ESMTP id 0A9F33\n\tfor <l.abena@msb.example>; Thu, 5 Nov 2026 08:30:03 +0000\nDKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=msb.example; s=sel2026;\n\th=from:to:subject:date:message-id; bh=FICTIONALbodyhashFICTIONAL=; b=FICTIONALsignatureFICTIONAL=\nAuthentication-Results: mail01.corp.msb.example;\n\tspf=pass (domain of msb.example designates 10.30.1.26 as permitted sender) smtp.mailfrom=msb.example;\n\tdkim=pass header.d=msb.example header.s=sel2026;\n\tdmarc=pass (p=quarantine) header.from=msb.example\nFrom: \"MSB Human Resources\" <hr@msb.example>\nTo: <l.abena@msb.example>\nSubject: Annual leave plan 2027: please submit by 20 November\nDate: Thu, 5 Nov 2026 08:30:01 +0000\nMessage-ID: <hr-20261105-0830-0193@msb.example>\nMIME-Version: 1.0\nContent-Type: text/plain; charset=\"utf-8\"\nX-MSB-Reported-By: l.abena\n\nDear colleagues,\n\nPlease submit your annual leave plan for 2027 on the intranet by 20 November:\nhttps://intranet.msb.example/hr/forms\n\nIf you have questions, call HR on extension 2140.\n\nHuman Resources, Mbengwi Savings Bank\n",
+   "owner": "analyst",
+   "group": "analyst",
+   "mode": "0640",
+   "mtime": "2026-11-05T08:30:03Z"
+  },
+  "/home/analyst/cases/WS-SOC-2026-0388/WS-SOC-2026-0388-3.eml": {
+   "content": "Return-Path: <bounce-5132@msb-secure-login.test>\nReceived: from mx1.msb.example (mx1.msb.example [10.30.1.25])\n\tby mail01.corp.msb.example with ESMTP id 4F2A11\n\tfor <a.nanga@msb.example>; Tue, 3 Nov 2026 07:14:52 +0000\nReceived: from mail.msb-secure-login.test (mail.msb-secure-login.test [203.0.113.141])\n\tby mx1.msb.example with ESMTP id 9C01D2\n\tfor <a.nanga@msb.example>; Tue, 3 Nov 2026 07:14:51 +0000\nAuthentication-Results: mx1.msb.example;\n\tspf=pass (domain of msb-secure-login.test designates 203.0.113.141 as permitted sender) smtp.mailfrom=msb-secure-login.test;\n\tdkim=none (message not signed);\n\tdmarc=none (no DMARC record) header.from=msb-secure-login.test\nFrom: \"MSB Internet Banking\" <no-reply@msb-secure-login.test>\nTo: <a.nanga@msb.example>\nSubject: Action required: confirm your MSB staff mailbox today\nDate: Tue, 3 Nov 2026 07:14:49 +0000\nMessage-ID: <20261103071449.4471@msb-secure-login.test>\nMIME-Version: 1.0\nContent-Type: text/html; charset=\"utf-8\"\nX-MSB-Reported-By: a.nanga\n\n<html><body>\n<p>Dear colleague,</p>\n<p>Our security system found a problem with your MSB staff mailbox. To avoid closure, confirm your details within 24 hours.</p>\n<p><a href=\"https://msb-secure-login.test/owa/verify?u=a.nanga\">Confirm my mailbox</a></p>\n<p>MSB Internet Banking Team</p>\n</body></html>\n",
+   "owner": "analyst",
+   "group": "analyst",
+   "mode": "0640",
+   "mtime": "2026-11-03T07:14:52Z"
+  }
+ },
+ "fixtures": {
+  "curl": {
+   "err": "curl: blocked on this laptop. Never open links from reported emails: analyse them as text.",
+   "code": 1
+  },
+  "wget": {
+   "err": "wget: blocked on this laptop. Never open links from reported emails: analyse them as text.",
+   "code": 1
+  }
+ }
+}

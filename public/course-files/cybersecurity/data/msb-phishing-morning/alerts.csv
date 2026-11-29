@@ -1,0 +1,23 @@
+alert_id,ts,rule_id,rule_name,severity,host,user,src_ip,dst_ip,mitre_technique,status,ticket_id
+WZ-1116-0020,2026-11-16T06:08:00Z,100120,Windows logon failure,Low,msb-dc01,f.ekambi,10.30.20.40,,T1110,closed,
+WZ-1116-0001,2026-11-16T06:52:14Z,100300,Email reported as phishing by a user,Low,msb-mail01,v.ngoh,,,T1566.002,closed,WS-SOC-2026-0471
+WZ-1116-0002,2026-11-16T06:55:02Z,100300,Email reported as phishing by a user,Low,msb-mail01,i.ewodo,,,T1566.002,closed,WS-SOC-2026-0471
+WZ-1116-0003,2026-11-16T06:58:31Z,100300,Email reported as phishing by a user,Low,msb-mail01,j.ekambi,,,T1566.002,closed,WS-SOC-2026-0471
+WZ-1116-0004,2026-11-16T07:00:47Z,100300,Email reported as phishing by a user,Low,msb-mail01,s.ondoa,,,T1566.002,closed,WS-SOC-2026-0471
+WZ-1116-0005,2026-11-16T07:02:09Z,100300,Email reported as phishing by a user,Low,msb-mail01,b.ngassa,,,T1566.002,closed,WS-SOC-2026-0471
+WZ-1116-0014,2026-11-16T07:03:55Z,100215,Webmail login without MFA from an address never seen for this user,High,msb-owa01,c.tabi,203.0.113.150,,T1078,closed,WS-SOC-2026-0471
+WZ-1116-0006,2026-11-16T07:04:58Z,100300,Email reported as phishing by a user,Low,msb-mail01,w.sone,,,T1566.002,closed,WS-SOC-2026-0471
+WZ-1116-0015,2026-11-16T07:07:30Z,100245,Several MFA push requests denied for one account,Medium,msb-vpn01,c.tabi,203.0.113.150,,T1621,closed,WS-SOC-2026-0471
+WZ-1116-0016,2026-11-16T07:16:50Z,100231,One mailbox sent more than 20 internal emails in 5 minutes,Medium,msb-owa01,c.tabi,,,T1534,closed,WS-SOC-2026-0471
+WZ-1116-0022,2026-11-16T07:19:00Z,100120,Windows logon failure,Low,msb-dc01,i.owona,10.30.20.55,,T1110,closed,
+WZ-1116-0007,2026-11-16T07:19:03Z,100300,Email reported as phishing by a user,Low,msb-mail01,o.onana,,,T1566.002,closed,WS-SOC-2026-0471
+WZ-1116-0012,2026-11-16T07:21:30Z,100300,Email reported as phishing by a user,Low,msb-mail01,a.abanda,,,T1566.002,closed,WS-SOC-2026-0471
+WZ-1116-0013,2026-11-16T07:25:30Z,100300,Email reported as phishing by a user,Low,msb-mail01,a.mbella,,,T1566.002,closed,WS-SOC-2026-0471
+WZ-1116-0008,2026-11-16T07:33:40Z,100300,Email reported as phishing by a user,Low,msb-mail01,e.ateba,,,T1566.002,closed,WS-SOC-2026-0471
+WZ-1116-0009,2026-11-16T08:02:15Z,100300,Email reported as phishing by a user,Low,msb-mail01,d.ateba,,,T1566.002,closed,WS-SOC-2026-0471
+WZ-1116-0021,2026-11-16T08:35:00Z,100120,Windows logon failure,Low,msb-dc01,v.ngoh,10.30.20.107,,T1110,closed,
+WZ-1116-0019,2026-11-16T08:38:00Z,100120,Windows logon failure,Low,msb-dc01,o.doumbe,10.30.20.79,,T1110,closed,
+WZ-1116-0010,2026-11-16T08:40:07Z,100300,Email reported as phishing by a user,Low,msb-mail01,n.epee,,,T1566.002,closed,WS-SOC-2026-0471
+WZ-1116-0011,2026-11-16T09:12:51Z,100300,Email reported as phishing by a user,Low,msb-mail01,o.bilong,,,T1566.002,closed,WS-SOC-2026-0471
+WZ-1116-0017,2026-11-16T10:59:00Z,100120,Windows logon failure,Low,msb-dc01,s.ondoa,10.30.20.98,,T1110,closed,
+WZ-1116-0018,2026-11-16T11:30:00Z,100120,Windows logon failure,Low,msb-dc01,k.priso,10.30.20.63,,T1110,closed,

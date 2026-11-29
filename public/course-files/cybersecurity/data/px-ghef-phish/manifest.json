@@ -1,0 +1,194 @@
+{
+ "id": "px-ghef-phish",
+ "title": "Grassfields Foundation: the phishing morning (Tuesday 24 Nov 2026, 06:00-12:00 UTC)",
+ "description": "Incident Detective. GHEF mail log, link list, office DNS and Microsoft 365 (Entra ID) sign-ins for one morning. Fictional.",
+ "tables": [
+  {
+   "name": "emails",
+   "file": "emails.csv",
+   "rows": 41,
+   "description": "Emails delivered to GHEF mailboxes",
+   "columns": [
+    {
+     "name": "msg_id",
+     "type": "TEXT",
+     "description": "message id"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time received"
+    },
+    {
+     "name": "from_addr",
+     "type": "TEXT",
+     "description": "From address"
+    },
+    {
+     "name": "from_display",
+     "type": "TEXT",
+     "description": "From display name"
+    },
+    {
+     "name": "reply_to",
+     "type": "TEXT",
+     "description": "Reply-To, if any"
+    },
+    {
+     "name": "return_path",
+     "type": "TEXT",
+     "description": "Return-Path (envelope sender)"
+    },
+    {
+     "name": "to_addr",
+     "type": "TEXT",
+     "description": "mailbox"
+    },
+    {
+     "name": "subject",
+     "type": "TEXT",
+     "description": "subject"
+    },
+    {
+     "name": "spf",
+     "type": "TEXT",
+     "description": "pass, fail, softfail, none"
+    },
+    {
+     "name": "dkim",
+     "type": "TEXT",
+     "description": "pass, fail, none"
+    },
+    {
+     "name": "dmarc",
+     "type": "TEXT",
+     "description": "pass, fail, none"
+    },
+    {
+     "name": "has_attachment",
+     "type": "INTEGER",
+     "description": "1 = attachment"
+    },
+    {
+     "name": "attachment_name",
+     "type": "TEXT",
+     "description": "file name"
+    },
+    {
+     "name": "reported_by",
+     "type": "TEXT",
+     "description": "who pressed \"Report phishing\", if anyone"
+    }
+   ]
+  },
+  {
+   "name": "email_urls",
+   "file": "email_urls.csv",
+   "rows": 15,
+   "description": "Links found in those emails",
+   "columns": [
+    {
+     "name": "msg_id",
+     "type": "TEXT",
+     "description": "message id (matches emails)"
+    },
+    {
+     "name": "url",
+     "type": "TEXT",
+     "description": "link in the email"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "link domain"
+    }
+   ]
+  },
+  {
+   "name": "dns_queries",
+   "file": "dns_queries.csv",
+   "rows": 527,
+   "description": "GHEF office DNS resolver (workstations 10.60.1.0/24)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "computer that asked"
+    },
+    {
+     "name": "query",
+     "type": "TEXT",
+     "description": "name looked up"
+    },
+    {
+     "name": "qtype",
+     "type": "TEXT",
+     "description": "A, AAAA, MX, TXT..."
+    },
+    {
+     "name": "answer",
+     "type": "TEXT",
+     "description": "answer given (empty if none)"
+    },
+    {
+     "name": "rcode",
+     "type": "TEXT",
+     "description": "NOERROR or NXDOMAIN"
+    }
+   ]
+  },
+  {
+   "name": "entra_signins",
+   "file": "entra_signins.csv",
+   "rows": 53,
+   "description": "Microsoft 365 sign-ins for ghef.example accounts (GHEF office public address 203.0.113.66)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "account"
+    },
+    {
+     "name": "app",
+     "type": "TEXT",
+     "description": "application"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "public address"
+    },
+    {
+     "name": "country",
+     "type": "TEXT",
+     "description": "country code from the address"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "mfa",
+     "type": "TEXT",
+     "description": "approved, denied, not_prompted, single_factor"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "client type"
+    }
+   ]
+  }
+ ]
+}

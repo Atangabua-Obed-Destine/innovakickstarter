@@ -1,0 +1,123 @@
+{
+ "id": "mgm-detection-lab",
+ "title": "Mungo Mobile: one week of logins and domain controller events",
+ "description": "Fictional Mungo Mobile logs from Mon 9 Nov 00:00 to Mon 16 Nov 00:00 UTC 2026: VPN, webmail (OWA) and MungoCash agent portal logins, and Windows security events from the domain controller mgm-ad01 (10.40.40.5) and some workstations. The office NAT address is 198.51.100.66. Times are UTC (Cameroon is UTC+1).",
+ "tables": [
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 2236,
+   "description": "Logins to the VPN (mgm-vpn01), webmail (mgm-mail01) and the MungoCash agent portal (mgm-agentportal01).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "System that wrote the log"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "vpn, owa or agent-portal"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account name"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Where the login came from"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "password, password+mfa or password+otp"
+    },
+    {
+     "name": "raw",
+     "type": "TEXT",
+     "description": "The original log line"
+    }
+   ]
+  },
+  {
+   "name": "win_events",
+   "file": "win_events.csv",
+   "rows": 2258,
+   "description": "Windows Security events: 4624 logon, 4625 failed logon, 4634 logoff, 4672 admin logon, 4688 new process, 4720 user created, 4728 member added to a global group, 1102 audit log cleared.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "computer",
+     "type": "TEXT",
+     "description": "Computer that wrote the event"
+    },
+    {
+     "name": "event_id",
+     "type": "INTEGER",
+     "description": "Windows event ID"
+    },
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "Account that did the action"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "Domain (MGM)"
+    },
+    {
+     "name": "logon_type",
+     "type": "INTEGER",
+     "description": "2 keyboard, 3 network, 10 remote desktop"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Where a logon came from"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "Program involved"
+    },
+    {
+     "name": "parent_process",
+     "type": "TEXT",
+     "description": "Program that started it (4688)"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Full command (4688)"
+    },
+    {
+     "name": "target_account",
+     "type": "TEXT",
+     "description": "Account created or added (4720, 4728)"
+    },
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "Group changed (4728)"
+    }
+   ]
+  }
+ ]
+}

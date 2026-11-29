@@ -1,0 +1,413 @@
+scan_id,host,ip,port,cve,title,cvss,epss,kev,first_seen,status
+MGM-2026-11,mgm-ad01,10.40.40.5,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-10-20,open
+MGM-2026-11,mgm-ad01,10.40.40.5,445,CVE-2099-12009,Windows print spooler privilege escalation (fictional lab id),8.8,0.45,1,2026-09-19,open
+MGM-2026-11,mgm-ad01,10.40.40.5,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-09-06,open
+MGM-2026-11,mgm-ad01,10.40.40.5,445,,SMB signing not required,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-ad01,10.40.40.5,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-10-20,open
+MGM-2026-11,mgm-ad02,10.40.40.6,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-03-25,open
+MGM-2026-11,mgm-ad02,10.40.40.6,445,CVE-2099-12009,Windows print spooler privilege escalation (fictional lab id),8.8,0.45,1,2026-09-19,open
+MGM-2026-11,mgm-ad02,10.40.40.6,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-09-06,open
+MGM-2026-11,mgm-ad02,10.40.40.6,445,,SMB signing not required,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-ad02,10.40.40.6,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-08-22,open
+MGM-2026-11,mgm-ad02,10.40.40.6,443,,Self-signed TLS certificate,4.3,,0,2026-10-27,open
+MGM-2026-11,mgm-agentportal01,10.40.10.11,443,CVE-2026-109618,PHP remote code execution after out-of-memory error (PHP2Shell),9.8,0.45083,1,2026-10-27,open
+MGM-2026-11,mgm-agentportal01,10.40.10.11,443,,Agent portal search form: SQL injection (web scanner finding),9.1,,0,2026-11-03,open
+MGM-2026-11,mgm-agentportal01,10.40.10.11,443,CVE-2026-109619,PHP use of freed request memory (PHP2Shell),8.1,0.20754,1,2026-10-27,open
+MGM-2026-11,mgm-agentportal01,10.40.10.11,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-07-23,open
+MGM-2026-11,mgm-agentportal01,10.40.10.11,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-11-03,open
+MGM-2026-11,mgm-agentportal01,10.40.10.11,443,CVE-2099-12012,"Outdated JavaScript library, cross-site scripting (fictional lab id)",6.1,0.011,0,2026-09-19,open
+MGM-2026-11,mgm-agentportal01,10.40.10.11,22,,SSH server allows weak ciphers,5.3,,0,2026-03-25,open
+MGM-2026-11,mgm-agentportal01,10.40.10.11,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-10-20,open
+MGM-2026-11,mgm-agentportal01,10.40.10.11,443,,Service version disclosure,5.3,,0,2026-05-24,open
+MGM-2026-11,mgm-agentportal01,10.40.10.11,443,,Service version disclosure,5.3,,0,2026-09-19,open
+MGM-2026-11,mgm-agentportal01,10.40.10.11,443,,Service version disclosure,5.3,,0,2026-10-20,open
+MGM-2026-11,mgm-agentportal01,10.40.10.11,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-09-19,open
+MGM-2026-11,mgm-agentportal01,10.40.10.11,443,,Self-signed TLS certificate,4.3,,0,2026-10-27,open
+MGM-2026-11,mgm-agentportal02,10.40.10.12,443,,Agent portal search form: SQL injection (web scanner finding),9.1,,0,2026-11-03,open
+MGM-2026-11,mgm-agentportal02,10.40.10.12,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-05-24,open
+MGM-2026-11,mgm-agentportal02,10.40.10.12,443,CVE-2099-12012,"Outdated JavaScript library, cross-site scripting (fictional lab id)",6.1,0.011,0,2026-11-17,open
+MGM-2026-11,mgm-agentportal02,10.40.10.12,22,,SSH server allows weak ciphers,5.3,,0,2026-06-23,open
+MGM-2026-11,mgm-agentportal02,10.40.10.12,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-11-17,open
+MGM-2026-11,mgm-agentportal02,10.40.10.12,443,,Service version disclosure,5.3,,0,2026-09-19,open
+MGM-2026-11,mgm-agentportal02,10.40.10.12,443,,Service version disclosure,5.3,,0,2026-05-24,open
+MGM-2026-11,mgm-agentportal02,10.40.10.12,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-aggr-gw01,10.40.10.30,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-10-27,open
+MGM-2026-11,mgm-aggr-gw01,10.40.10.30,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-06-23,open
+MGM-2026-11,mgm-aggr-gw01,10.40.10.30,443,CVE-2099-12012,"Outdated JavaScript library, cross-site scripting (fictional lab id)",6.1,0.011,0,2026-10-27,open
+MGM-2026-11,mgm-aggr-gw01,10.40.10.30,22,,SSH server allows weak ciphers,5.3,,0,2026-03-25,open
+MGM-2026-11,mgm-aggr-gw01,10.40.10.30,22,,SSH server allows weak ciphers,5.3,,0,2026-07-23,open
+MGM-2026-11,mgm-aggr-gw01,10.40.10.30,22,,SSH server allows weak ciphers,5.3,,0,2026-07-23,open
+MGM-2026-11,mgm-aggr-gw01,10.40.10.30,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-11-17,open
+MGM-2026-11,mgm-aggr-gw01,10.40.10.30,443,,Service version disclosure,5.3,,0,2026-09-06,open
+MGM-2026-11,mgm-aggr-gw01,10.40.10.30,443,,Service version disclosure,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-aggr-gw01,10.40.10.30,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-03-25,open
+MGM-2026-11,mgm-aggr-gw01,10.40.10.30,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-05-24,open
+MGM-2026-11,mgm-aggr-gw01,10.40.10.30,443,,Self-signed TLS certificate,4.3,,0,2026-10-27,open
+MGM-2026-11,mgm-backup01,10.40.40.30,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-10-06,open
+MGM-2026-11,mgm-backup01,10.40.40.30,161,,"SNMP default community string ""public""",7.5,,0,2026-03-25,open
+MGM-2026-11,mgm-backup01,10.40.40.30,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-11-03,open
+MGM-2026-11,mgm-backup01,10.40.40.30,22,,SSH server allows weak ciphers,5.3,,0,2026-10-27,open
+MGM-2026-11,mgm-backup01,10.40.40.30,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-03-25,open
+MGM-2026-11,mgm-backup01,10.40.40.30,443,,Service version disclosure,5.3,,0,2026-08-22,open
+MGM-2026-11,mgm-backup01,10.40.40.30,443,,Service version disclosure,5.3,,0,2026-10-27,open
+MGM-2026-11,mgm-bss01,10.40.50.11,8080,CVE-2099-12005,Java application server deserialization (fictional lab id),9.8,0.004,0,2026-10-27,open
+MGM-2026-11,mgm-bss01,10.40.50.11,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-11-10,open
+MGM-2026-11,mgm-bss01,10.40.50.11,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-06-23,open
+MGM-2026-11,mgm-bss01,10.40.50.11,22,,SSH server allows weak ciphers,5.3,,0,2026-06-23,open
+MGM-2026-11,mgm-bss01,10.40.50.11,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-10-06,open
+MGM-2026-11,mgm-bss01,10.40.50.11,443,,Self-signed TLS certificate,4.3,,0,2026-11-17,open
+MGM-2026-11,mgm-bss02,10.40.50.12,8080,CVE-2021-44228,Apache Log4j2 remote code execution (Log4Shell),10.0,0.99999,1,2026-03-25,open
+MGM-2026-11,mgm-bss02,10.40.50.12,8080,CVE-2099-12005,Java application server deserialization (fictional lab id),9.8,0.004,0,2026-11-03,open
+MGM-2026-11,mgm-bss02,10.40.50.12,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-09-19,open
+MGM-2026-11,mgm-bss02,10.40.50.12,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-09-06,open
+MGM-2026-11,mgm-bss02,10.40.50.12,22,,SSH server allows weak ciphers,5.3,,0,2026-11-03,open
+MGM-2026-11,mgm-bss02,10.40.50.12,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-10-27,open
+MGM-2026-11,mgm-bss02,10.40.50.12,443,,Service version disclosure,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-bss03,10.40.50.13,8080,CVE-2099-12005,Java application server deserialization (fictional lab id),9.8,0.004,0,2026-03-25,open
+MGM-2026-11,mgm-bss03,10.40.50.13,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-08-22,open
+MGM-2026-11,mgm-bss03,10.40.50.13,22,,SSH server allows weak ciphers,5.3,,0,2026-10-27,open
+MGM-2026-11,mgm-bss03,10.40.50.13,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-07-23,open
+MGM-2026-11,mgm-call-pc01,10.40.62.101,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-09-19,open
+MGM-2026-11,mgm-call-pc01,10.40.62.101,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-08-22,open
+MGM-2026-11,mgm-call-pc01,10.40.62.101,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-10-27,open
+MGM-2026-11,mgm-call-pc01,10.40.62.101,445,,SMB signing not required,5.3,,0,2026-03-25,open
+MGM-2026-11,mgm-call-pc01,10.40.62.101,445,,SMB signing not required,5.3,,0,2026-09-19,open
+MGM-2026-11,mgm-call-pc01,10.40.62.101,443,,Self-signed TLS certificate,4.3,,0,2026-11-17,open
+MGM-2026-11,mgm-call-pc02,10.40.62.102,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-06-23,open
+MGM-2026-11,mgm-call-pc02,10.40.62.102,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-07-23,open
+MGM-2026-11,mgm-call-pc02,10.40.62.102,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-09-06,open
+MGM-2026-11,mgm-call-pc02,10.40.62.102,445,,SMB signing not required,5.3,,0,2026-08-22,open
+MGM-2026-11,mgm-call-pc02,10.40.62.102,0,,Antivirus signatures older than 7 days,5.0,,0,2026-05-24,open
+MGM-2026-11,mgm-call-pc02,10.40.62.102,0,,Antivirus signatures older than 7 days,5.0,,0,2026-03-25,open
+MGM-2026-11,mgm-call-pc03,10.40.62.103,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-10-06,open
+MGM-2026-11,mgm-call-pc03,10.40.62.103,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-07-23,open
+MGM-2026-11,mgm-call-pc03,10.40.62.103,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-11-10,open
+MGM-2026-11,mgm-call-pc03,10.40.62.103,445,,SMB signing not required,5.3,,0,2026-09-06,open
+MGM-2026-11,mgm-call-pc03,10.40.62.103,0,,Antivirus signatures older than 7 days,5.0,,0,2026-08-22,open
+MGM-2026-11,mgm-call-pc04,10.40.62.104,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-07-23,open
+MGM-2026-11,mgm-call-pc04,10.40.62.104,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-09-06,open
+MGM-2026-11,mgm-call-pc04,10.40.62.104,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-09-19,open
+MGM-2026-11,mgm-call-pc04,10.40.62.104,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-06-23,open
+MGM-2026-11,mgm-call-pc04,10.40.62.104,445,,SMB signing not required,5.3,,0,2026-05-24,open
+MGM-2026-11,mgm-call-pc04,10.40.62.104,443,,Service version disclosure,5.3,,0,2026-10-06,open
+MGM-2026-11,mgm-call-pc04,10.40.62.104,0,,Antivirus signatures older than 7 days,5.0,,0,2026-10-20,open
+MGM-2026-11,mgm-call-pc04,10.40.62.104,443,,Self-signed TLS certificate,4.3,,0,2026-07-23,open
+MGM-2026-11,mgm-call-pc05,10.40.62.105,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-10-27,open
+MGM-2026-11,mgm-call-pc05,10.40.62.105,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-08-22,open
+MGM-2026-11,mgm-call-pc05,10.40.62.105,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-09-19,open
+MGM-2026-11,mgm-call-pc05,10.40.62.105,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-06-23,open
+MGM-2026-11,mgm-call-pc05,10.40.62.105,445,,SMB signing not required,5.3,,0,2026-09-06,open
+MGM-2026-11,mgm-call-pc05,10.40.62.105,0,,Antivirus signatures older than 7 days,5.0,,0,2026-11-17,open
+MGM-2026-11,mgm-call-pc06,10.40.62.106,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-11-17,open
+MGM-2026-11,mgm-call-pc06,10.40.62.106,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-09-19,open
+MGM-2026-11,mgm-call-pc06,10.40.62.106,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-08-22,open
+MGM-2026-11,mgm-call-pc06,10.40.62.106,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-11-10,open
+MGM-2026-11,mgm-call-pc06,10.40.62.106,445,,SMB signing not required,5.3,,0,2026-09-06,open
+MGM-2026-11,mgm-call-pc06,10.40.62.106,445,,SMB signing not required,5.3,,0,2026-08-22,open
+MGM-2026-11,mgm-call-pc06,10.40.62.106,445,,SMB signing not required,5.3,,0,2026-10-20,open
+MGM-2026-11,mgm-call-pc07,10.40.62.107,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-06-23,open
+MGM-2026-11,mgm-call-pc07,10.40.62.107,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-08-22,open
+MGM-2026-11,mgm-call-pc07,10.40.62.107,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-10-27,open
+MGM-2026-11,mgm-call-pc07,10.40.62.107,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-09-19,open
+MGM-2026-11,mgm-call-pc07,10.40.62.107,445,,SMB signing not required,5.3,,0,2026-10-20,open
+MGM-2026-11,mgm-call-pc07,10.40.62.107,0,,Antivirus signatures older than 7 days,5.0,,0,2026-11-17,open
+MGM-2026-11,mgm-call-pc07,10.40.62.107,0,,Antivirus signatures older than 7 days,5.0,,0,2026-11-03,open
+MGM-2026-11,mgm-call-pc08,10.40.62.108,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-11-17,open
+MGM-2026-11,mgm-call-pc08,10.40.62.108,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-07-23,open
+MGM-2026-11,mgm-call-pc08,10.40.62.108,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-11-10,open
+MGM-2026-11,mgm-call-pc08,10.40.62.108,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-08-22,open
+MGM-2026-11,mgm-call-pc08,10.40.62.108,445,,SMB signing not required,5.3,,0,2026-05-24,open
+MGM-2026-11,mgm-call-pc08,10.40.62.108,0,,Antivirus signatures older than 7 days,5.0,,0,2026-10-27,open
+MGM-2026-11,mgm-call-pc09,10.40.62.109,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-10-06,open
+MGM-2026-11,mgm-call-pc09,10.40.62.109,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-09-19,open
+MGM-2026-11,mgm-call-pc09,10.40.62.109,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-09-06,open
+MGM-2026-11,mgm-call-pc09,10.40.62.109,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-03-25,open
+MGM-2026-11,mgm-call-pc09,10.40.62.109,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-09-06,open
+MGM-2026-11,mgm-call-pc09,10.40.62.109,445,,SMB signing not required,5.3,,0,2026-09-19,open
+MGM-2026-11,mgm-call-pc09,10.40.62.109,443,,Service version disclosure,5.3,,0,2026-10-06,open
+MGM-2026-11,mgm-call-pc10,10.40.62.110,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-10-20,open
+MGM-2026-11,mgm-call-pc10,10.40.62.110,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-11-03,open
+MGM-2026-11,mgm-call-pc10,10.40.62.110,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-10-27,open
+MGM-2026-11,mgm-call-pc10,10.40.62.110,445,,SMB signing not required,5.3,,0,2026-09-06,open
+MGM-2026-11,mgm-call-pc10,10.40.62.110,445,,SMB signing not required,5.3,,0,2026-11-17,open
+MGM-2026-11,mgm-call-pc10,10.40.62.110,0,,Antivirus signatures older than 7 days,5.0,,0,2026-11-10,open
+MGM-2026-11,mgm-call-pc11,10.40.62.111,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-10-20,open
+MGM-2026-11,mgm-call-pc11,10.40.62.111,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-11-17,open
+MGM-2026-11,mgm-call-pc11,10.40.62.111,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-05-24,open
+MGM-2026-11,mgm-call-pc11,10.40.62.111,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-03-25,open
+MGM-2026-11,mgm-call-pc11,10.40.62.111,445,,SMB signing not required,5.3,,0,2026-10-20,open
+MGM-2026-11,mgm-call-pc11,10.40.62.111,0,,Antivirus signatures older than 7 days,5.0,,0,2026-09-06,open
+MGM-2026-11,mgm-call-pc11,10.40.62.111,0,,Antivirus signatures older than 7 days,5.0,,0,2026-07-23,open
+MGM-2026-11,mgm-call-pc12,10.40.62.112,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-10-20,open
+MGM-2026-11,mgm-call-pc12,10.40.62.112,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-11-17,open
+MGM-2026-11,mgm-call-pc12,10.40.62.112,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-03-25,open
+MGM-2026-11,mgm-call-pc12,10.40.62.112,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-03-25,open
+MGM-2026-11,mgm-call-pc12,10.40.62.112,445,,SMB signing not required,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-call-pc12,10.40.62.112,0,,Antivirus signatures older than 7 days,5.0,,0,2026-05-24,open
+MGM-2026-11,mgm-cashapi01,10.40.10.21,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-06-23,open
+MGM-2026-11,mgm-cashapi01,10.40.10.21,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-06-23,open
+MGM-2026-11,mgm-cashapi01,10.40.10.21,443,CVE-2099-12012,"Outdated JavaScript library, cross-site scripting (fictional lab id)",6.1,0.011,0,2026-08-22,open
+MGM-2026-11,mgm-cashapi01,10.40.10.21,22,,SSH server allows weak ciphers,5.3,,0,2026-06-23,open
+MGM-2026-11,mgm-cashapi01,10.40.10.21,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-05-24,open
+MGM-2026-11,mgm-cashapi01,10.40.10.21,443,,Service version disclosure,5.3,,0,2026-11-17,open
+MGM-2026-11,mgm-cashapi01,10.40.10.21,443,,Service version disclosure,5.3,,0,2026-08-22,open
+MGM-2026-11,mgm-cashapi01,10.40.10.21,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-10-06,open
+MGM-2026-11,mgm-cashapi01,10.40.10.21,443,,Self-signed TLS certificate,4.3,,0,2026-10-20,open
+MGM-2026-11,mgm-cashapi02,10.40.10.22,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-07-23,open
+MGM-2026-11,mgm-cashapi02,10.40.10.22,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-11-17,open
+MGM-2026-11,mgm-cashapi02,10.40.10.22,443,CVE-2099-12012,"Outdated JavaScript library, cross-site scripting (fictional lab id)",6.1,0.011,0,2026-11-10,open
+MGM-2026-11,mgm-cashapi02,10.40.10.22,22,,SSH server allows weak ciphers,5.3,,0,2026-10-06,open
+MGM-2026-11,mgm-cashapi02,10.40.10.22,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-07-23,open
+MGM-2026-11,mgm-cashapi02,10.40.10.22,443,,Service version disclosure,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-cashapi02,10.40.10.22,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-crm01,10.40.50.20,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-11-10,open
+MGM-2026-11,mgm-crm01,10.40.50.20,445,CVE-2099-12004,Windows SMB remote code execution (fictional lab id),8.1,0.19,1,2026-11-17,open
+MGM-2026-11,mgm-crm01,10.40.50.20,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-05-24,open
+MGM-2026-11,mgm-crm01,10.40.50.20,443,CVE-2099-12012,"Outdated JavaScript library, cross-site scripting (fictional lab id)",6.1,0.011,0,2026-05-24,open
+MGM-2026-11,mgm-crm01,10.40.50.20,445,,SMB signing not required,5.3,,0,2026-10-06,open
+MGM-2026-11,mgm-crm01,10.40.50.20,443,,Service version disclosure,5.3,,0,2026-08-22,open
+MGM-2026-11,mgm-crm01,10.40.50.20,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-03-25,open
+MGM-2026-11,mgm-crm01,10.40.50.20,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-crm01,10.40.50.20,0,,Antivirus signatures older than 7 days,5.0,,0,2026-06-23,open
+MGM-2026-11,mgm-db01,10.40.30.11,5432,,Database account with default password,9.8,,0,2026-10-27,open
+MGM-2026-11,mgm-db01,10.40.30.11,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-05-24,open
+MGM-2026-11,mgm-db01,10.40.30.11,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-10-06,open
+MGM-2026-11,mgm-db01,10.40.30.11,22,,SSH server allows weak ciphers,5.3,,0,2026-03-25,open
+MGM-2026-11,mgm-db01,10.40.30.11,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-10-06,open
+MGM-2026-11,mgm-db02,10.40.30.12,5432,,Database account with default password,9.8,,0,2026-11-17,open
+MGM-2026-11,mgm-db02,10.40.30.12,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-09-19,open
+MGM-2026-11,mgm-db02,10.40.30.12,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-11-17,open
+MGM-2026-11,mgm-db02,10.40.30.12,22,,SSH server allows weak ciphers,5.3,,0,2026-05-24,open
+MGM-2026-11,mgm-db02,10.40.30.12,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-08-22,open
+MGM-2026-11,mgm-db02,10.40.30.12,443,,Service version disclosure,5.3,,0,2026-10-06,open
+MGM-2026-11,mgm-db02,10.40.30.12,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-db03,10.40.30.13,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-05-24,open
+MGM-2026-11,mgm-db03,10.40.30.13,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-11-03,open
+MGM-2026-11,mgm-db03,10.40.30.13,22,,SSH server allows weak ciphers,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-db03,10.40.30.13,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-05-24,open
+MGM-2026-11,mgm-db03,10.40.30.13,443,,Service version disclosure,5.3,,0,2026-07-23,open
+MGM-2026-11,mgm-db04,10.40.30.14,5432,,Database account with default password,9.8,,0,2026-10-27,open
+MGM-2026-11,mgm-db04,10.40.30.14,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-05-24,open
+MGM-2026-11,mgm-db04,10.40.30.14,22,,SSH server allows weak ciphers,5.3,,0,2026-10-06,open
+MGM-2026-11,mgm-db04,10.40.30.14,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-05-24,open
+MGM-2026-11,mgm-db04,10.40.30.14,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-06-23,open
+MGM-2026-11,mgm-db04,10.40.30.14,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-03-25,open
+MGM-2026-11,mgm-db04,10.40.30.14,443,,Self-signed TLS certificate,4.3,,0,2026-03-25,open
+MGM-2026-11,mgm-files01,10.40.40.50,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-10-27,open
+MGM-2026-11,mgm-files01,10.40.40.50,445,CVE-2099-12004,Windows SMB remote code execution (fictional lab id),8.1,0.19,1,2026-10-06,open
+MGM-2026-11,mgm-files01,10.40.40.50,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-09-06,open
+MGM-2026-11,mgm-files01,10.40.40.50,445,,SMB signing not required,5.3,,0,2026-11-17,open
+MGM-2026-11,mgm-files01,10.40.40.50,445,,SMB signing not required,5.3,,0,2026-08-22,open
+MGM-2026-11,mgm-files01,10.40.40.50,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-files01,10.40.40.50,0,,Antivirus signatures older than 7 days,5.0,,0,2026-09-06,open
+MGM-2026-11,mgm-fin-pc01,10.40.61.101,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-09-19,open
+MGM-2026-11,mgm-fin-pc01,10.40.61.101,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-03-25,open
+MGM-2026-11,mgm-fin-pc01,10.40.61.101,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-09-19,open
+MGM-2026-11,mgm-fin-pc01,10.40.61.101,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-06-23,open
+MGM-2026-11,mgm-fin-pc01,10.40.61.101,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-07-23,open
+MGM-2026-11,mgm-fin-pc01,10.40.61.101,445,,SMB signing not required,5.3,,0,2026-09-06,open
+MGM-2026-11,mgm-fin-pc01,10.40.61.101,0,,Antivirus signatures older than 7 days,5.0,,0,2026-10-20,open
+MGM-2026-11,mgm-fin-pc02,10.40.61.102,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-09-06,open
+MGM-2026-11,mgm-fin-pc02,10.40.61.102,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-06-23,open
+MGM-2026-11,mgm-fin-pc02,10.40.61.102,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-05-24,open
+MGM-2026-11,mgm-fin-pc02,10.40.61.102,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-10-06,open
+MGM-2026-11,mgm-fin-pc02,10.40.61.102,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-10-20,open
+MGM-2026-11,mgm-fin-pc02,10.40.61.102,445,,SMB signing not required,5.3,,0,2026-11-03,open
+MGM-2026-11,mgm-fin-pc02,10.40.61.102,0,,Antivirus signatures older than 7 days,5.0,,0,2026-11-10,open
+MGM-2026-11,mgm-fin-pc03,10.40.61.103,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-09-19,open
+MGM-2026-11,mgm-fin-pc03,10.40.61.103,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-08-22,open
+MGM-2026-11,mgm-fin-pc03,10.40.61.103,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-10-20,open
+MGM-2026-11,mgm-fin-pc03,10.40.61.103,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-09-06,open
+MGM-2026-11,mgm-fin-pc03,10.40.61.103,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-11-03,open
+MGM-2026-11,mgm-fin-pc03,10.40.61.103,445,,SMB signing not required,5.3,,0,2026-07-23,open
+MGM-2026-11,mgm-fin-pc03,10.40.61.103,0,,Antivirus signatures older than 7 days,5.0,,0,2026-11-17,open
+MGM-2026-11,mgm-fin-pc03,10.40.61.103,443,,Self-signed TLS certificate,4.3,,0,2026-09-19,open
+MGM-2026-11,mgm-fin-pc04,10.40.61.104,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-11-17,open
+MGM-2026-11,mgm-fin-pc04,10.40.61.104,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-09-19,open
+MGM-2026-11,mgm-fin-pc04,10.40.61.104,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-05-24,open
+MGM-2026-11,mgm-fin-pc04,10.40.61.104,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-09-19,open
+MGM-2026-11,mgm-fin-pc04,10.40.61.104,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-11-17,open
+MGM-2026-11,mgm-fin-pc04,10.40.61.104,445,,SMB signing not required,5.3,,0,2026-03-25,open
+MGM-2026-11,mgm-fin-pc05,10.40.61.105,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-10-27,open
+MGM-2026-11,mgm-fin-pc05,10.40.61.105,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-03-25,open
+MGM-2026-11,mgm-fin-pc05,10.40.61.105,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-09-19,open
+MGM-2026-11,mgm-fin-pc05,10.40.61.105,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-11-03,open
+MGM-2026-11,mgm-fin-pc05,10.40.61.105,445,,SMB signing not required,5.3,,0,2026-11-17,open
+MGM-2026-11,mgm-fin-pc05,10.40.61.105,0,,Antivirus signatures older than 7 days,5.0,,0,2026-05-24,open
+MGM-2026-11,mgm-fin-pc06,10.40.61.106,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-07-23,open
+MGM-2026-11,mgm-fin-pc06,10.40.61.106,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-09-19,open
+MGM-2026-11,mgm-fin-pc06,10.40.61.106,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-07-23,open
+MGM-2026-11,mgm-fin-pc06,10.40.61.106,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-05-24,open
+MGM-2026-11,mgm-fin-pc06,10.40.61.106,445,,SMB signing not required,5.3,,0,2026-11-03,open
+MGM-2026-11,mgm-fin-pc06,10.40.61.106,0,,Antivirus signatures older than 7 days,5.0,,0,2026-06-23,open
+MGM-2026-11,mgm-fin-pc06,10.40.61.106,0,,Antivirus signatures older than 7 days,5.0,,0,2026-10-20,open
+MGM-2026-11,mgm-fin-pc06,10.40.61.106,443,,Self-signed TLS certificate,4.3,,0,2026-03-25,open
+MGM-2026-11,mgm-fin-pc07,10.40.61.107,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-09-06,open
+MGM-2026-11,mgm-fin-pc07,10.40.61.107,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-03-25,open
+MGM-2026-11,mgm-fin-pc07,10.40.61.107,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-11-03,open
+MGM-2026-11,mgm-fin-pc07,10.40.61.107,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-11-03,open
+MGM-2026-11,mgm-fin-pc07,10.40.61.107,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-10-20,open
+MGM-2026-11,mgm-fin-pc07,10.40.61.107,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-07-23,open
+MGM-2026-11,mgm-fin-pc07,10.40.61.107,445,,SMB signing not required,5.3,,0,2026-07-23,open
+MGM-2026-11,mgm-fin-pc07,10.40.61.107,0,,Antivirus signatures older than 7 days,5.0,,0,2026-08-22,open
+MGM-2026-11,mgm-fin-pc08,10.40.61.108,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-06-23,open
+MGM-2026-11,mgm-fin-pc08,10.40.61.108,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-03-25,open
+MGM-2026-11,mgm-fin-pc08,10.40.61.108,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-11-10,open
+MGM-2026-11,mgm-fin-pc08,10.40.61.108,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-09-06,open
+MGM-2026-11,mgm-fin-pc08,10.40.61.108,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-09-19,open
+MGM-2026-11,mgm-fin-pc08,10.40.61.108,445,,SMB signing not required,5.3,,0,2026-11-17,open
+MGM-2026-11,mgm-fin-pc08,10.40.61.108,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-05-24,open
+MGM-2026-11,mgm-fin-pc08,10.40.61.108,443,,Self-signed TLS certificate,4.3,,0,2026-06-23,open
+MGM-2026-11,mgm-fin-pc09,10.40.61.109,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-11-17,open
+MGM-2026-11,mgm-fin-pc09,10.40.61.109,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-07-23,open
+MGM-2026-11,mgm-fin-pc09,10.40.61.109,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-10-27,open
+MGM-2026-11,mgm-fin-pc09,10.40.61.109,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-03-25,open
+MGM-2026-11,mgm-fin-pc09,10.40.61.109,445,,SMB signing not required,5.3,,0,2026-06-23,open
+MGM-2026-11,mgm-fin-pc10,10.40.61.110,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-10-06,open
+MGM-2026-11,mgm-fin-pc10,10.40.61.110,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-09-06,open
+MGM-2026-11,mgm-fin-pc10,10.40.61.110,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-11-03,open
+MGM-2026-11,mgm-fin-pc10,10.40.61.110,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-11-17,open
+MGM-2026-11,mgm-fin-pc10,10.40.61.110,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-10-27,open
+MGM-2026-11,mgm-fin-pc10,10.40.61.110,445,,SMB signing not required,5.3,,0,2026-08-22,open
+MGM-2026-11,mgm-fin-pc10,10.40.61.110,0,,Antivirus signatures older than 7 days,5.0,,0,2026-11-03,open
+MGM-2026-11,mgm-mail01,10.40.10.5,443,CVE-2099-12002,Mail server remote code execution (fictional lab id),9.1,0.33,0,2026-10-20,open
+MGM-2026-11,mgm-mail01,10.40.10.5,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-03-25,open
+MGM-2026-11,mgm-mail01,10.40.10.5,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-09-19,open
+MGM-2026-11,mgm-mail01,10.40.10.5,443,CVE-2099-12012,"Outdated JavaScript library, cross-site scripting (fictional lab id)",6.1,0.011,0,2026-10-06,open
+MGM-2026-11,mgm-mail01,10.40.10.5,445,,SMB signing not required,5.3,,0,2026-09-19,open
+MGM-2026-11,mgm-mail01,10.40.10.5,443,,Service version disclosure,5.3,,0,2026-11-17,open
+MGM-2026-11,mgm-mail01,10.40.10.5,443,,Service version disclosure,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-mail01,10.40.10.5,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-11-17,open
+MGM-2026-11,mgm-mail01,10.40.10.5,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-10-06,open
+MGM-2026-11,mgm-mail01,10.40.10.5,443,,Self-signed TLS certificate,4.3,,0,2026-10-20,open
+MGM-2026-11,mgm-mail01,10.40.10.5,443,,Self-signed TLS certificate,4.3,,0,2026-07-23,open
+MGM-2026-11,mgm-mail01,10.40.10.5,443,,Self-signed TLS certificate,4.3,,0,2026-05-24,open
+MGM-2026-11,mgm-mon01,10.40.40.40,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-10-06,open
+MGM-2026-11,mgm-mon01,10.40.40.40,161,,"SNMP default community string ""public""",7.5,,0,2026-11-03,open
+MGM-2026-11,mgm-mon01,10.40.40.40,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-11-03,open
+MGM-2026-11,mgm-mon01,10.40.40.40,443,CVE-2099-12012,"Outdated JavaScript library, cross-site scripting (fictional lab id)",6.1,0.011,0,2026-08-22,open
+MGM-2026-11,mgm-mon01,10.40.40.40,22,,SSH server allows weak ciphers,5.3,,0,2026-10-27,open
+MGM-2026-11,mgm-mon01,10.40.40.40,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-10-06,open
+MGM-2026-11,mgm-mon01,10.40.40.40,443,,Service version disclosure,5.3,,0,2026-06-23,open
+MGM-2026-11,mgm-mon01,10.40.40.40,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-10-27,open
+MGM-2026-11,mgm-mon01,10.40.40.40,443,,Self-signed TLS certificate,4.3,,0,2026-10-20,open
+MGM-2026-11,mgm-mon01,10.40.40.40,443,,Self-signed TLS certificate,4.3,,0,2026-09-06,open
+MGM-2026-11,mgm-noc-pc01,10.40.60.101,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-11-03,open
+MGM-2026-11,mgm-noc-pc01,10.40.60.101,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-10-06,open
+MGM-2026-11,mgm-noc-pc01,10.40.60.101,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-05-24,open
+MGM-2026-11,mgm-noc-pc01,10.40.60.101,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-08-22,open
+MGM-2026-11,mgm-noc-pc01,10.40.60.101,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-03-25,open
+MGM-2026-11,mgm-noc-pc01,10.40.60.101,445,,SMB signing not required,5.3,,0,2026-10-27,open
+MGM-2026-11,mgm-noc-pc01,10.40.60.101,443,,Self-signed TLS certificate,4.3,,0,2026-10-27,open
+MGM-2026-11,mgm-noc-pc02,10.40.60.102,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-03-25,open
+MGM-2026-11,mgm-noc-pc02,10.40.60.102,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-09-19,open
+MGM-2026-11,mgm-noc-pc02,10.40.60.102,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-10-20,open
+MGM-2026-11,mgm-noc-pc02,10.40.60.102,445,,SMB signing not required,5.3,,0,2026-06-23,open
+MGM-2026-11,mgm-noc-pc02,10.40.60.102,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-09-06,open
+MGM-2026-11,mgm-noc-pc02,10.40.60.102,0,,Antivirus signatures older than 7 days,5.0,,0,2026-10-27,open
+MGM-2026-11,mgm-noc-pc03,10.40.60.103,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-10-20,open
+MGM-2026-11,mgm-noc-pc03,10.40.60.103,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-11-10,open
+MGM-2026-11,mgm-noc-pc03,10.40.60.103,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-11-10,open
+MGM-2026-11,mgm-noc-pc03,10.40.60.103,445,,SMB signing not required,5.3,,0,2026-11-03,open
+MGM-2026-11,mgm-noc-pc03,10.40.60.103,0,,Antivirus signatures older than 7 days,5.0,,0,2026-11-03,open
+MGM-2026-11,mgm-noc-pc04,10.40.60.104,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-03-25,open
+MGM-2026-11,mgm-noc-pc04,10.40.60.104,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-08-22,open
+MGM-2026-11,mgm-noc-pc04,10.40.60.104,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-11-10,open
+MGM-2026-11,mgm-noc-pc04,10.40.60.104,445,,SMB signing not required,5.3,,0,2026-11-03,open
+MGM-2026-11,mgm-noc-pc04,10.40.60.104,443,,Self-signed TLS certificate,4.3,,0,2026-08-22,open
+MGM-2026-11,mgm-noc-pc04,10.40.60.104,443,,Self-signed TLS certificate,4.3,,0,2026-10-06,open
+MGM-2026-11,mgm-noc-pc05,10.40.60.105,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-08-22,open
+MGM-2026-11,mgm-noc-pc05,10.40.60.105,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-10-06,open
+MGM-2026-11,mgm-noc-pc05,10.40.60.105,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-11-17,open
+MGM-2026-11,mgm-noc-pc05,10.40.60.105,445,,SMB signing not required,5.3,,0,2026-11-03,open
+MGM-2026-11,mgm-noc-pc05,10.40.60.105,0,,Antivirus signatures older than 7 days,5.0,,0,2026-05-24,open
+MGM-2026-11,mgm-noc-pc06,10.40.60.106,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-08-22,open
+MGM-2026-11,mgm-noc-pc06,10.40.60.106,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-11-03,open
+MGM-2026-11,mgm-noc-pc06,10.40.60.106,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-07-23,open
+MGM-2026-11,mgm-noc-pc06,10.40.60.106,445,,SMB signing not required,5.3,,0,2026-11-03,open
+MGM-2026-11,mgm-noc-pc06,10.40.60.106,0,,Antivirus signatures older than 7 days,5.0,,0,2026-05-24,open
+MGM-2026-11,mgm-noc-pc07,10.40.60.107,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-07-23,open
+MGM-2026-11,mgm-noc-pc07,10.40.60.107,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-11-17,open
+MGM-2026-11,mgm-noc-pc07,10.40.60.107,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-06-23,open
+MGM-2026-11,mgm-noc-pc07,10.40.60.107,445,,SMB signing not required,5.3,,0,2026-11-17,open
+MGM-2026-11,mgm-noc-pc07,10.40.60.107,443,,Service version disclosure,5.3,,0,2026-09-06,open
+MGM-2026-11,mgm-noc-pc07,10.40.60.107,443,,Service version disclosure,5.3,,0,2026-05-24,open
+MGM-2026-11,mgm-noc-pc07,10.40.60.107,0,,Antivirus signatures older than 7 days,5.0,,0,2026-10-20,open
+MGM-2026-11,mgm-noc-pc07,10.40.60.107,0,,Antivirus signatures older than 7 days,5.0,,0,2026-10-27,open
+MGM-2026-11,mgm-noc-pc08,10.40.60.108,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-11-17,open
+MGM-2026-11,mgm-noc-pc08,10.40.60.108,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-07-23,open
+MGM-2026-11,mgm-noc-pc08,10.40.60.108,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-06-23,open
+MGM-2026-11,mgm-noc-pc08,10.40.60.108,445,,SMB signing not required,5.3,,0,2026-11-03,open
+MGM-2026-11,mgm-noc-pc08,10.40.60.108,0,,Antivirus signatures older than 7 days,5.0,,0,2026-08-22,open
+MGM-2026-11,mgm-noc-pc09,10.40.60.109,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-11-03,open
+MGM-2026-11,mgm-noc-pc09,10.40.60.109,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-11-17,open
+MGM-2026-11,mgm-noc-pc09,10.40.60.109,0,CVE-2099-12013,Office suite macro security bypass (fictional lab id),7.8,0.088,0,2026-11-03,open
+MGM-2026-11,mgm-noc-pc09,10.40.60.109,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-03-25,open
+MGM-2026-11,mgm-noc-pc09,10.40.60.109,445,,SMB signing not required,5.3,,0,2026-09-19,open
+MGM-2026-11,mgm-noc-pc09,10.40.60.109,0,,Antivirus signatures older than 7 days,5.0,,0,2026-07-23,open
+MGM-2026-11,mgm-noc-pc09,10.40.60.109,443,,Self-signed TLS certificate,4.3,,0,2026-05-24,open
+MGM-2026-11,mgm-noc-pc10,10.40.60.110,0,CVE-2099-12007,"Web browser out of date, memory corruption (fictional lab id)",8.8,0.062,0,2026-11-10,open
+MGM-2026-11,mgm-noc-pc10,10.40.60.110,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-09-06,open
+MGM-2026-11,mgm-noc-pc10,10.40.60.110,0,CVE-2099-12008,PDF reader code execution (fictional lab id),7.8,0.15,1,2026-10-06,open
+MGM-2026-11,mgm-noc-pc10,10.40.60.110,445,,SMB signing not required,5.3,,0,2026-06-23,open
+MGM-2026-11,mgm-noc-pc10,10.40.60.110,443,,Service version disclosure,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-noc-pc10,10.40.60.110,443,,Service version disclosure,5.3,,0,2026-11-03,open
+MGM-2026-11,mgm-noc-pc10,10.40.60.110,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-08-22,open
+MGM-2026-11,mgm-noc-pc10,10.40.60.110,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-11-17,open
+MGM-2026-11,mgm-noc-pc10,10.40.60.110,0,,Antivirus signatures older than 7 days,5.0,,0,2026-11-10,open
+MGM-2026-11,mgm-print01,10.40.40.60,0,CVE-2099-12003,Windows cumulative update missing (fictional lab id),8.8,0.031,0,2026-05-24,open
+MGM-2026-11,mgm-print01,10.40.40.60,445,CVE-2099-12004,Windows SMB remote code execution (fictional lab id),8.1,0.19,1,2026-03-25,open
+MGM-2026-11,mgm-print01,10.40.40.60,3389,,Remote Desktop without Network Level Authentication,7.5,,0,2026-11-10,open
+MGM-2026-11,mgm-print01,10.40.40.60,445,,SMB signing not required,5.3,,0,2026-03-25,open
+MGM-2026-11,mgm-print01,10.40.40.60,445,,SMB signing not required,5.3,,0,2026-11-03,open
+MGM-2026-11,mgm-print01,10.40.40.60,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-05-24,open
+MGM-2026-11,mgm-print01,10.40.40.60,443,,Self-signed TLS certificate,4.3,,0,2026-11-17,open
+MGM-2026-11,mgm-sms01,10.40.20.11,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-11-17,open
+MGM-2026-11,mgm-sms01,10.40.20.11,161,,"SNMP default community string ""public""",7.5,,0,2026-10-20,open
+MGM-2026-11,mgm-sms01,10.40.20.11,22,,SSH server allows weak ciphers,5.3,,0,2026-09-06,open
+MGM-2026-11,mgm-sms01,10.40.20.11,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-10-06,open
+MGM-2026-11,mgm-sms01,10.40.20.11,443,,Service version disclosure,5.3,,0,2026-11-03,open
+MGM-2026-11,mgm-test01,10.40.90.11,443,CVE-2026-109618,PHP remote code execution after out-of-memory error (PHP2Shell),9.8,0.45083,1,2026-10-27,open
+MGM-2026-11,mgm-test01,10.40.90.11,443,CVE-2026-109619,PHP use of freed request memory (PHP2Shell),8.1,0.20754,1,2026-10-27,open
+MGM-2026-11,mgm-test01,10.40.90.11,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-09-06,open
+MGM-2026-11,mgm-test01,10.40.90.11,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-11-10,open
+MGM-2026-11,mgm-test01,10.40.90.11,22,,SSH server allows weak ciphers,5.3,,0,2026-06-23,open
+MGM-2026-11,mgm-test01,10.40.90.11,22,,SSH server allows weak ciphers,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-test01,10.40.90.11,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-10-27,open
+MGM-2026-11,mgm-test01,10.40.90.11,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-03-25,open
+MGM-2026-11,mgm-test02,10.40.90.12,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-09-06,open
+MGM-2026-11,mgm-test02,10.40.90.12,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-08-22,open
+MGM-2026-11,mgm-test02,10.40.90.12,22,,SSH server allows weak ciphers,5.3,,0,2026-09-19,open
+MGM-2026-11,mgm-test02,10.40.90.12,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-09-06,open
+MGM-2026-11,mgm-test02,10.40.90.12,443,,Service version disclosure,5.3,,0,2026-10-20,open
+MGM-2026-11,mgm-test03,10.40.90.13,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-11-10,open
+MGM-2026-11,mgm-test03,10.40.90.13,22,,SSH server allows weak ciphers,5.3,,0,2026-11-10,open
+MGM-2026-11,mgm-test03,10.40.90.13,22,,SSH server allows weak ciphers,5.3,,0,2026-10-27,open
+MGM-2026-11,mgm-test03,10.40.90.13,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-03-25,open
+MGM-2026-11,mgm-test03,10.40.90.13,443,,Service version disclosure,5.3,,0,2026-09-06,open
+MGM-2026-11,mgm-test04,10.40.90.14,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-06-23,open
+MGM-2026-11,mgm-test04,10.40.90.14,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-08-22,open
+MGM-2026-11,mgm-test04,10.40.90.14,22,,SSH server allows weak ciphers,5.3,,0,2026-06-23,open
+MGM-2026-11,mgm-test04,10.40.90.14,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-10-27,open
+MGM-2026-11,mgm-ussd01,10.40.20.10,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-03-25,open
+MGM-2026-11,mgm-ussd01,10.40.20.10,161,,"SNMP default community string ""public""",7.5,,0,2026-06-23,open
+MGM-2026-11,mgm-ussd01,10.40.20.10,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-06-23,open
+MGM-2026-11,mgm-ussd01,10.40.20.10,22,,SSH server allows weak ciphers,5.3,,0,2026-03-25,open
+MGM-2026-11,mgm-ussd01,10.40.20.10,22,,SSH server allows weak ciphers,5.3,,0,2026-10-06,open
+MGM-2026-11,mgm-ussd01,10.40.20.10,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-05-24,open
+MGM-2026-11,mgm-ussd01,10.40.20.10,443,,Service version disclosure,5.3,,0,2026-08-22,open
+MGM-2026-11,mgm-vpn01,10.40.10.2,443,CVE-2099-12001,VPN appliance authentication bypass (fictional lab id),9.8,0.72,1,2026-10-06,open
+MGM-2026-11,mgm-vpn01,10.40.10.2,161,,"SNMP default community string ""public""",7.5,,0,2026-09-06,open
+MGM-2026-11,mgm-vpn01,10.40.10.2,443,,Service version disclosure,5.3,,0,2026-11-17,open
+MGM-2026-11,mgm-web01,10.40.10.40,443,CVE-2026-109618,PHP remote code execution after out-of-memory error (PHP2Shell),9.8,0.45083,1,2026-10-27,open
+MGM-2026-11,mgm-web01,10.40.10.40,443,CVE-2026-109619,PHP use of freed request memory (PHP2Shell),8.1,0.20754,1,2026-10-27,open
+MGM-2026-11,mgm-web01,10.40.10.40,0,CVE-2099-12010,Linux kernel local privilege escalation (fictional lab id),7.8,0.009,0,2026-10-06,open
+MGM-2026-11,mgm-web01,10.40.10.40,443,CVE-2099-12006,TLS library memory disclosure (fictional lab id),7.5,0.021,0,2026-10-27,open
+MGM-2026-11,mgm-web01,10.40.10.40,443,CVE-2099-12012,"Outdated JavaScript library, cross-site scripting (fictional lab id)",6.1,0.011,0,2026-05-24,open
+MGM-2026-11,mgm-web01,10.40.10.40,22,,SSH server allows weak ciphers,5.3,,0,2026-06-23,open
+MGM-2026-11,mgm-web01,10.40.10.40,22,CVE-2099-12011,SSH server user enumeration (fictional lab id),5.3,0.004,0,2026-11-17,open
+MGM-2026-11,mgm-web01,10.40.10.40,443,,Service version disclosure,5.3,,0,2026-10-20,open
+MGM-2026-11,mgm-web01,10.40.10.40,443,,Service version disclosure,5.3,,0,2026-09-19,open
+MGM-2026-11,mgm-web01,10.40.10.40,443,,Service version disclosure,5.3,,0,2026-05-24,open
+MGM-2026-11,mgm-web01,10.40.10.40,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-11-03,open
+MGM-2026-11,mgm-web01,10.40.10.40,443,,TLS 1.0 and 1.1 enabled,5.3,,0,2026-09-06,open

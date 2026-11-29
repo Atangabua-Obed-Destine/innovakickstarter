@@ -1,0 +1,75 @@
+{
+ "_about": "Asset criticality from the client asset registers: 3 = business-critical, 2 = important, 1 = ordinary. FICTIONAL.",
+ "assets": {
+  "MSB-VPN01": {
+   "client": "MSB",
+   "criticality": 3,
+   "owner": "Mr. Ekwalla Jean-Paul (IT Director)"
+  },
+  "MSB-EXCH01": {
+   "client": "MSB",
+   "criticality": 3,
+   "owner": "Mr. Ekwalla Jean-Paul (IT Director)"
+  },
+  "MSB-DC01": {
+   "client": "MSB",
+   "criticality": 3,
+   "owner": "Mr. Ekwalla Jean-Paul (IT Director)"
+  },
+  "MSB-WS-033": {
+   "client": "MSB",
+   "criticality": 2,
+   "owner": "Finance department"
+  },
+  "mgm-cashapi01": {
+   "client": "MGM",
+   "criticality": 3,
+   "owner": "Mr. Ngassa Patrick (Fraud & Revenue Assurance)"
+  },
+  "mgm-agentportal01": {
+   "client": "MGM",
+   "criticality": 3,
+   "owner": "Mr. Ngassa Patrick (Fraud & Revenue Assurance)"
+  },
+  "mgm-vpn01": {
+   "client": "MGM",
+   "criticality": 2,
+   "owner": "Mrs. Bih Gladys (Network Operations)"
+  },
+  "nkt-web01": {
+   "client": "NKT",
+   "criticality": 2,
+   "owner": "Mr. Asong Bertrand (Engineering)"
+  },
+  "nkt-api01": {
+   "client": "NKT",
+   "criticality": 3,
+   "owner": "Mr. Asong Bertrand (Engineering)"
+  },
+  "nkt-pos-baf01": {
+   "client": "NKT",
+   "criticality": 2,
+   "owner": "Mr. Kenfack Roland (BAF branch)"
+  },
+  "BHH-WS-07": {
+   "client": "BHH",
+   "criticality": 2,
+   "owner": "Mr. Che Divine (IT)"
+  },
+  "bhh-emr01": {
+   "client": "BHH",
+   "criticality": 3,
+   "owner": "Dr. Achu Florence (Medical Director)"
+  },
+  "ghef-m365": {
+   "client": "GHEF",
+   "criticality": 3,
+   "owner": "Mr. Ewane Paul (volunteer IT lead)"
+  },
+  "GHEF-LT-08": {
+   "client": "GHEF",
+   "criticality": 1,
+   "owner": "Programme staff laptop"
+  }
+ }
+}

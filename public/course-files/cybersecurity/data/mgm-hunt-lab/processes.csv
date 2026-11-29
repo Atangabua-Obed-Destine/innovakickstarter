@@ -1,0 +1,401 @@
+host,pid,ppid,name,user,command_line,start_ts,sha256
+MGM-WS-009,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-23T22:00:00Z,
+MGM-WS-009,348,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-23T22:00:00Z,0da9f56bc6ad4750fd32e77c637f76b3e7fdb114c4eebb8227b188d90d5c952f
+MGM-WS-009,1888,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-23T22:00:00Z,47f10d6f1b381c4f4a143b07f8ca78ac8b838b08f89d3e9d20a071c4c5e5fd62
+MGM-WS-009,1924,348,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-23T22:00:00Z,e5de883c96a5e90c4884d4d7d8ff2a181c3bea66a2202b6a6897d46b0e3178af
+MGM-WS-009,2512,348,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-23T22:00:00Z,10506e3873ed2c37e9fcb0f6b84e5e8a5803b1b8fd6c1d4f2af46763ba98d5bb
+MGM-WS-009,3332,348,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-23T22:00:00Z,4486d7009839f1e58876f679fdde8e4ed167d9807c78a97066142bcd26577c97
+MGM-WS-009,3748,348,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-23T22:00:00Z,51612f401481c0d8f4c523b6ec2296b2aa305dbe45aa711b843ea239b378b660
+MGM-WS-009,4296,779,explorer.exe,MGM\p.ngassa,C:\Windows\Explorer.EXE,2026-11-25T06:01:00Z,eae2c7114bbf6b299515772d587aef7df096d20fccea78084036c85497d2f165
+MGM-WS-009,5680,4296,Teams.exe,MGM\p.ngassa,"""C:\Users\p.ngassa\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T06:24:00Z,f3e3004b46e53c47c67b456f0248d21ac09f700b14297659fb3e3b182b4a3639
+MGM-WS-012,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-25T05:00:00Z,
+MGM-WS-012,320,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-25T05:00:00Z,93c5f551d57665a50404b76beaeaadb0d4eafd14efd6a88169c2c4a5c51ba413
+MGM-WS-012,360,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-25T05:00:00Z,8e61ab16d760ae4a9e3e4acc90cf0f222f14b1742b48352d6aad8b224632221b
+MGM-WS-012,996,320,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-25T05:00:00Z,10bff8e93811307b549042b0f9aab8f803343797063aec37549d83309482cd81
+MGM-WS-012,2520,320,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-25T05:00:00Z,4d04df54173233fc98f2f9cbb04a4efca26f8522d6edb5b6e85ee0291685ef1f
+MGM-WS-012,3772,320,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-25T05:00:00Z,b49de111611b2f5cd2bd1190df7b350ccfe96dadafe332d121a7b449696b15cd
+MGM-WS-012,4736,320,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-25T05:00:00Z,321eb1b6a922809194c85e29edae3ebeedc0fcfd7ee072417aad021dff75ce5d
+MGM-WS-012,5516,820,explorer.exe,MGM\j.ekane,C:\Windows\Explorer.EXE,2026-11-25T07:50:00Z,298b32233eb0b9480c9e90d5fe2c6160899154b72d398d56decec5f1e66e7019
+MGM-WS-012,7008,5516,OUTLOOK.EXE,MGM\j.ekane,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:46:00Z,e6e4a98d67dc700f50a6df231cce30f2b2a3d81da98d89ff63e31513e2d5f0cc
+MGM-WS-012,7468,5516,msedge.exe,MGM\j.ekane,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T08:39:00Z,c8ca7645b51be2b8ec2521e8fb7f41022863e8a3c602b09cb397fcf7468dc2ad
+MGM-WS-012,8952,5516,Teams.exe,MGM\j.ekane,"""C:\Users\j.ekane\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:22:00Z,401e0f245739edfef18b98107993ecf2ef896cb712ce18419a8f220913a12858
+MGM-WS-012,10416,5516,powershell.exe,MGM\j.ekane,powershell.exe -ExecutionPolicy Bypass -File C:\IT\inventory.ps1,2026-11-25T09:48:00Z,adeb4eef7fb4b8eb7d02589c29bfd01920628b0338e9e89add3909c65946b7ad
+MGM-WS-012,10688,5516,powershell_ise.exe,MGM\j.ekane,"""C:\Windows\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe""",2026-11-25T09:10:00Z,4d7025e30f429ba2852b544c806e1e2ea8fe72b81564251b77d60d0c5c02864d
+MGM-WS-015,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T19:00:00Z,
+MGM-WS-015,832,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T19:00:00Z,1642b0277f13c362acadb6c0c5130acda3a49afadcc31cf39ab025df7d77d787
+MGM-WS-015,2288,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T19:00:00Z,e09dd269ddd7489ace99ef8b2263643595a704d8e62b8ab93fc29b52c27b6a11
+MGM-WS-015,3008,832,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T19:00:00Z,71a67f357d68fbc87d2328ced6b7410d21c584943337549c012dcf1ee29e3167
+MGM-WS-015,4576,832,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T19:00:00Z,2dc9edecd66e95fe9a51d14b969ac4ba90eafa1a066fdcdfdf9d0fdc19c7adf2
+MGM-WS-015,5908,832,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T19:00:00Z,f16c23b472389ef3f263122e2d9535dfae8c2aad0c6080a7ab049676d5616e16
+MGM-WS-015,7368,832,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T19:00:00Z,5eb308c44c7f67257efa3d7ba4ddcf6bebca02791170d36fcda0f1772f713542
+MGM-WS-015,8168,755,explorer.exe,MGM\r.fomum,C:\Windows\Explorer.EXE,2026-11-25T07:58:00Z,8228a4c8550478bd5c89e908a1ddfed7c09332e34e9ff54625b4cd09efc48ae1
+MGM-WS-015,9200,8168,msedge.exe,MGM\r.fomum,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T08:39:00Z,c380e86740e175e3fbd3e3e485dbc61bd7d15ed4d4ba927f8efc32225f13ed16
+MGM-WS-015,9620,8168,Teams.exe,MGM\r.fomum,"""C:\Users\r.fomum\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:04:00Z,016da3a201fce98d994e5265ca08d6b7a7332a7dc4445f581c4fc1d0c567f389
+MGM-WS-016,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T12:00:00Z,
+MGM-WS-016,60,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T12:00:00Z,943f731f63419eaf349b9bdc503039c23dce4b8e3a22cb410e0be72ffd129aa5
+MGM-WS-016,268,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T12:00:00Z,fbeec0e036934c5dfd46a8950fb32e9f51337ec704a4049ac1c4113c0363abb1
+MGM-WS-016,1488,60,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T12:00:00Z,a117c8c75ba13c80133886bdf1e0b1f4a48cc2d7dcaf34c2d71cf032a9625b5c
+MGM-WS-016,1640,60,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T12:00:00Z,cbc504a6d5e3c9611249244f1b325e4737a75833716a3e8cd66711d4218f4749
+MGM-WS-016,2976,60,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T12:00:00Z,cf95fe9f5eccdf60d53ae8b8006d9a3df415123610b439e7aeef0c7f6ac1db34
+MGM-WS-016,4356,60,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T12:00:00Z,a1ff950dac2ea752fc8adccab4b2aa60e84cc88dff6e24466df40dadaf8d559b
+MGM-WS-016,5144,833,explorer.exe,MGM\a.eyong,C:\Windows\Explorer.EXE,2026-11-25T07:41:00Z,a9dfa35b5b7c6d3a92d696e3282b9f8d8a65634bd486d9e20f8883c263a57044
+MGM-WS-016,6316,5144,OUTLOOK.EXE,MGM\a.eyong,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:08:00Z,df3ac477a61220244b849836fa4e27bf498e8d1f6b3432865aa1717316f148f2
+MGM-WS-016,7472,5144,msedge.exe,MGM\a.eyong,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T08:15:00Z,e48ad56e0c4ac674eea7284a21f93edbc1b482eca2be33498f5bbd631ee35f33
+MGM-WS-016,8160,5144,Teams.exe,MGM\a.eyong,"""C:\Users\a.eyong\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T07:57:00Z,4c2e60a3ec74b935e17eb14a8304e3b5ed17f457729212f8a1dfd1c9a1cffe28
+MGM-WS-017,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T03:00:00Z,
+MGM-WS-017,308,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T03:00:00Z,a3c832e633abc47d542c313ed94676907d9420a0a6ad5f15bac98695cd0fb9c3
+MGM-WS-017,860,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T03:00:00Z,8882949e26655b903533c26c02f87406a3dbdbdece2e3b875e47a2d2056403f7
+MGM-WS-017,1196,308,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T03:00:00Z,d2b60684e764030be7a3691892ebc5541adb397263ee513e5ff0cb369df0c908
+MGM-WS-017,1484,308,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T03:00:00Z,70f2441ed945a4e0a6f4df5a8bf169b7ca195b52b616f8a947a6419a1f5f217f
+MGM-WS-017,1756,308,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T03:00:00Z,de676bb567066f46f1234eab6fae51b86a97006d2ee1bb2cd239c1f8f7ca35ac
+MGM-WS-017,1892,308,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T03:00:00Z,d3778c2f1e7fca0761aa6b8f2f982407e178e312e84871e6031ba90ba60532e5
+MGM-WS-017,3084,870,explorer.exe,MGM\c.atangana,C:\Windows\Explorer.EXE,2026-11-25T07:16:00Z,ce8043d65bc64cf6042e57446564e1de088719a122a1e7f17e272ee57c3d2805
+MGM-WS-017,4184,3084,OUTLOOK.EXE,MGM\c.atangana,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:15:00Z,0ce3e7fc075e3fb1c5320fad33c59f59c97f570a4acf6813178a9cd8f34ca132
+MGM-WS-017,4256,3084,msedge.exe,MGM\c.atangana,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T08:15:00Z,3e1efb87f2d5a7869283c78df5061019ab9515ad24af2268ae50141b100fe0d4
+MGM-WS-017,4948,3084,Teams.exe,MGM\c.atangana,"""C:\Users\c.atangana\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:14:00Z,585db9b0e1ca1c960a86a785a446ed42f8f4fb4844ab3ce32741333a36cf18fd
+MGM-WS-018,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T17:00:00Z,
+MGM-WS-018,1136,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T17:00:00Z,0af1b1023022c796f0ff65554c42b3be4e36909ba68d4b19446cf6d9781041d4
+MGM-WS-018,2456,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T17:00:00Z,b477ed7c4302c0e01604558dab8929964ec72310f56c9f7b0c28838968250631
+MGM-WS-018,3008,1136,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T17:00:00Z,0a9c7e5ca36e723b95793f2a46fdd65237118cac2765cc42a427bc9bd2612cb0
+MGM-WS-018,3420,1136,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T17:00:00Z,13f09b3364ea0244ebbc6c24b848cfee02b9aded81bf2707fa3ddd90447035b2
+MGM-WS-018,3648,1136,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T17:00:00Z,2086e1ac6ab574597cb56a1114ce667235ae7708fc0ae9b7f3c11c3cbf8c2bf5
+MGM-WS-018,4912,1136,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T17:00:00Z,e6a08ded1ca8b62af2ef4268cc19c4290ab6d9b1f081e36228e970299e91eb01
+MGM-WS-018,5148,865,explorer.exe,MGM\l.mbah,C:\Windows\Explorer.EXE,2026-11-25T07:04:00Z,32456f10278bf52a84313e190633dee0f8590733cf372edfed7d237a5e0c6a40
+MGM-WS-018,6072,5148,OUTLOOK.EXE,MGM\l.mbah,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T07:12:00Z,a703af477b5c0e058f3c9f379d79f1dd3e27d310b6cbe00b41e880e8ab82d23f
+MGM-WS-018,7096,5148,msedge.exe,MGM\l.mbah,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:13:00Z,1ccfc31ed3106b389f68ca2ccf079adb634fb94deeb43c4347dbb48fffd76239
+MGM-WS-018,7500,5148,Teams.exe,MGM\l.mbah,"""C:\Users\l.mbah\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T07:50:00Z,31739f8a313429e51fd0d2506d06f406bb1d394e2064e63808bb3485fa5660df
+MGM-WS-019,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T00:00:00Z,
+MGM-WS-019,1424,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T00:00:00Z,58a743164d1f31cb2527b4b0efc51ca2f21fdf22c5c5d6f379e3e0ee00888d6d
+MGM-WS-019,1812,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T00:00:00Z,8df28d33c23217e4cde690c1e1ef278ac389203d3b5bed99e992ab88c05b8f44
+MGM-WS-019,3348,1424,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T00:00:00Z,ee4d88de69c03fad1f61beff9db803b88e59f9f3b76496a7fd4552b2a086dbb0
+MGM-WS-019,3936,1424,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T00:00:00Z,090d259841b6f8ce90bbc2944aba7bdb7686328b09aaa46655e9d85fbeb3269e
+MGM-WS-019,5344,1424,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T00:00:00Z,77cecfb9df4821d4584d2292864c260d8bdeb074bb6b40c4d21b3222ecdb63df
+MGM-WS-019,6540,1424,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T00:00:00Z,fcc4beabc90d77e2938e0bfaa6895a424361f161163725716a95a818b04789a1
+MGM-WS-019,7724,894,explorer.exe,MGM\b.nkongho,C:\Windows\Explorer.EXE,2026-11-25T06:55:00Z,e618fc7a1d79f1816792b99cdff6137a4bbdc41b669d0e6ca2b0d04203f4f218
+MGM-WS-019,7976,7724,OUTLOOK.EXE,MGM\b.nkongho,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T07:21:00Z,4d5557597119ca4f31c63e97c819b4cbb9178c9ea0c539ec41c05ce7074f2226
+MGM-WS-019,8524,7724,msedge.exe,MGM\b.nkongho,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:37:00Z,3df1dcb15683e97afc57b3569ef795f8c475e06f2607271076b89e1815c259ba
+MGM-WS-019,8564,7724,Teams.exe,MGM\b.nkongho,"""C:\Users\b.nkongho\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T07:30:00Z,eca47f93573673046407d28385fef8c4100bf9ce8212c592f2a77f8523627b3b
+MGM-WS-022,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T01:00:00Z,
+MGM-WS-022,540,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T01:00:00Z,e142043e94bfb0b824f9c3dd5ff9b5849c9f6d581bf16a5806dbc2038b9a8fc3
+MGM-WS-022,1628,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T01:00:00Z,272e2780deb5458e6c0686a3503f3be8ae8fbc54fbe524e6969d589066dfe46a
+MGM-WS-022,2068,540,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T01:00:00Z,f48eed6d9dc653b1a230b9d53906198cf20ef3e1f32868c94cc7ffbf05690fdf
+MGM-WS-022,2396,540,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T01:00:00Z,c3cda4b5954e91c4acb06e829b0fd97fec8345c81008e7f345596fbf1d9e8849
+MGM-WS-022,3128,540,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T01:00:00Z,854f50a595c1be535a5a612721ed4ddb6e2092b7d06e773f1c1151fe9dfda6e4
+MGM-WS-022,3692,540,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T01:00:00Z,6c269dacc331d72c1f915f6b0d654bf3cbbbc739bc672a87c5db4642d006c4ae
+MGM-WS-022,4988,685,explorer.exe,MGM\s.tchinda,C:\Windows\Explorer.EXE,2026-11-25T08:06:00Z,f15d9e4b2e0a124c4d745e510da7f28f2f7d4a4b55715c1ba5d060bf020120bd
+MGM-WS-022,6356,4988,OUTLOOK.EXE,MGM\s.tchinda,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:54:00Z,5dcab6abaa15bbfde210abf6246b48c9b92ff2b347f45f9686e32d26a0c1d5cd
+MGM-WS-022,7468,4988,msedge.exe,MGM\s.tchinda,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T08:51:00Z,9cfb58fe1f8204effe9805e45c80431e537408f7897c312781a6e7ded850dcb3
+MGM-WS-022,8864,4988,Teams.exe,MGM\s.tchinda,"""C:\Users\s.tchinda\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:56:00Z,1341494ac1e01338c4f069e88553662b5227957f208dfc350a7a56812e4e3e2f
+MGM-WS-026,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T14:00:00Z,
+MGM-WS-026,540,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T14:00:00Z,156fe6bda5fcac5b8df8b5633c5253f900db0db8527c2b0a5fdee492e8e00b35
+MGM-WS-026,1076,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T14:00:00Z,eb3aa5bbceedd346b7e37868155e510c0cae6c3a1fc728084867a54414ca7b95
+MGM-WS-026,2204,540,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T14:00:00Z,9ce50530ff349cdbc77e4f1bf8707c9c0b4deef462b3e8afd73e7fe304ca81f9
+MGM-WS-026,3296,540,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T14:00:00Z,b07ddcade941f69c568e18dc04609b8b447177a15c59d11b17968fbd29f5b3d1
+MGM-WS-026,4732,540,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T14:00:00Z,b66bacb8009a8a640adbf0db671758170f20eaf64e8c4e02b169d735c516fa0b
+MGM-WS-026,5592,540,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T14:00:00Z,d5ed40582e0798de849943835003d82e6719899970be727c3e0a975115d0f542
+MGM-WS-026,6120,884,explorer.exe,MGM\d.ewane,C:\Windows\Explorer.EXE,2026-11-25T07:21:00Z,b7aa8c3d5a32d2e586df58de2315f83cf9e6f308e0252d4055d0504fb3d33ec8
+MGM-WS-026,7292,6120,OUTLOOK.EXE,MGM\d.ewane,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:05:00Z,f4c105cd5be5a28a3a0995c8b267ff39f118ceadcea13cfe35fa29fa61f200da
+MGM-WS-026,7980,6120,msedge.exe,MGM\d.ewane,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T08:10:00Z,873e5092e0d9b09ec3e3bb21c3e2b1a9f207fd01888db4e091ba8b4cc58aee2a
+MGM-WS-026,9420,6120,Teams.exe,MGM\d.ewane,"""C:\Users\d.ewane\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:01:00Z,15c084c25fb5b5d5e1103e4981aa09562c4cb188fb433bc6fe7c40255ebe4cf9
+MGM-WS-029,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-23T21:00:00Z,
+MGM-WS-029,1396,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-23T21:00:00Z,e778f72c483f335d53df8304fecb81ab930f7d5632c7e800a5103ddb1203770f
+MGM-WS-029,1564,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-23T21:00:00Z,af46099bd7d856d4089f3c7ad828629de625c7c305ba5fa515536e5b2b496725
+MGM-WS-029,2816,1396,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-23T21:00:00Z,2d83d1ec8b46e50400824a43c61d8c528f60c15e65552678309c3df816bfa19d
+MGM-WS-029,3004,1396,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-23T21:00:00Z,0d28b9e14ea3381fa7f0024479931c3d7c9be24991f2760e775ce1e6e31216d5
+MGM-WS-029,4064,1396,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-23T21:00:00Z,052aa431be1455dd6c124a8bcaec3a3ea484916f4da64b2056b8134d5ac4097a
+MGM-WS-029,4744,1396,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-23T21:00:00Z,962cca06c620ce987ee08bc183400e26e8782cff9efee10b56d7f811cb7e99c1
+MGM-WS-029,6144,670,explorer.exe,MGM\f.ndi,C:\Windows\Explorer.EXE,2026-11-25T07:26:00Z,8b7d45def2c8e8bd80fc9a011a3def8847db416752ce742ee876da77343401d3
+MGM-WS-029,6992,6144,OUTLOOK.EXE,MGM\f.ndi,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T07:57:00Z,ede5e17c4bf7a4931410ee52907d59ac35b8afa7d300b043d6a59fcd5c66f15e
+MGM-WS-029,8128,6144,msedge.exe,MGM\f.ndi,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:39:00Z,32f75b0173b8d2210e534518690416171b0d681995830d91c1cf62d0bb25dcd2
+MGM-WS-029,9128,6144,Teams.exe,MGM\f.ndi,"""C:\Users\f.ndi\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:10:00Z,23bb0732fb531754291d9964559cbc27e20468ccec9210fbc5867dd39acdf306
+MGM-WS-031,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T23:00:00Z,
+MGM-WS-031,84,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T23:00:00Z,56ff50877fcc8a59252579b676ddc620760937974c92d7692367b297aa26d4c4
+MGM-WS-031,1496,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T23:00:00Z,9351b4afdd97f2d6f9084828c060d20ff0f15a5e6f5110850f07f4641fad7a77
+MGM-WS-031,1540,84,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T23:00:00Z,ffe13526a84d44aac9d41d72a4f99dfe825d314c7c3e1e7900310c46f6e60035
+MGM-WS-031,2908,84,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T23:00:00Z,5b4b80d463ad95a7cf9cec8e3a4c94271b23f010e0521d9f270bba7f0f6d31c8
+MGM-WS-031,3688,84,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T23:00:00Z,3600628894e0a2fb33b3fdfc40998dfe9fe66e0483046bc75bab63075e3b8968
+MGM-WS-031,4320,84,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T23:00:00Z,802d44a79ad3a4ddb8e248bfeb1bd2a4b8ae564059f9fb24ee63b6b34671dac6
+MGM-WS-031,5508,881,explorer.exe,MGM\m.nkeng,C:\Windows\Explorer.EXE,2026-11-25T08:25:00Z,142dbfe94051a76dc8b6d0762abcc99985953f498c86927c8b4788034397e3a9
+MGM-WS-031,6972,5508,OUTLOOK.EXE,MGM\m.nkeng,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:57:00Z,f969335d07a84d99668be84c87c87a7efe00192eabf3826df88b2afeb8691221
+MGM-WS-031,8092,5508,msedge.exe,MGM\m.nkeng,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T09:18:00Z,b8176105562487579a49ead73d5a1e2ee5a4ad729f7cce568a3bb076c25aab14
+MGM-WS-031,8196,5508,Teams.exe,MGM\m.nkeng,"""C:\Users\m.nkeng\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:48:00Z,40e7700a11b82fa6dfb8822f3e4975d24e6918441b53120ac8f9f1e2d7da95a2
+MGM-WS-032,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T03:00:00Z,
+MGM-WS-032,652,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T03:00:00Z,f63af463c61b6f5069924de004eb6f1c0c6d1f2a30c431ef4653dc5e90f8feb7
+MGM-WS-032,1808,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T03:00:00Z,24671c2facd4f46612e1f8d9388645ba23cb989eb32c103d3b5a049d198faf51
+MGM-WS-032,3060,652,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T03:00:00Z,ea9503d4d657e1eebd8d81e0d78ffba99d1f658c6b1ba78b28d2182c369a8469
+MGM-WS-032,3688,652,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T03:00:00Z,6ced825d98f6c744ce2cae20952a84cb779ae89f1cb4e60a8cd8008da53e5c1b
+MGM-WS-032,5212,652,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T03:00:00Z,24d487b586b4742dfbf51d020de2c5c13d1782ccf932c724d66af2877d4c908a
+MGM-WS-032,5660,652,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T03:00:00Z,b242408306696646c493d79e41780e8fd204422c3f6b39d7ccb57c33ecb98502
+MGM-WS-032,7256,774,explorer.exe,MGM\k.manga,C:\Windows\Explorer.EXE,2026-11-25T07:04:00Z,a1dbbacf005d277881e2e4cf2d91a1941de67e0158f01b62708ab484d94d89cd
+MGM-WS-032,7488,7256,OUTLOOK.EXE,MGM\k.manga,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:00:00Z,5165b2cbfdfd568b4362315f0861f9e45c6860d99ad2eff4082b938a0a6e737b
+MGM-WS-032,7808,7256,msedge.exe,MGM\k.manga,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:20:00Z,1a671eade0e17aa9f4f9e0ab6dd2f4b70f1bcdb0067b3f5683e377bf182e9695
+MGM-WS-032,9132,7256,Teams.exe,MGM\k.manga,"""C:\Users\k.manga\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T07:55:00Z,42eaed8d8a59770e6416c6af613ff837b1e7aec337bd3c0f04ac619b21da1ca0
+MGM-WS-044,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T07:00:00Z,
+MGM-WS-044,1372,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T07:00:00Z,321f92419ae7d346cd1ce380fc127a87f7b20d11196355bd36f361c5fd1deb42
+MGM-WS-044,2456,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T07:00:00Z,4ed50a7b45dd6ec44e2b0d7214256281a14f2383b1e9c73e269c6d064592ea8f
+MGM-WS-044,2632,1372,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T07:00:00Z,1c70b8eb486545e37c8a9f63b7b954c25cb7a1d2a22fcf2cc4bf6d8437e51547
+MGM-WS-044,3888,1372,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T07:00:00Z,f5877bcb5ad2f9521b0f2a41128f39b577d2f9633c164700b04e27f58cccf882
+MGM-WS-044,3980,1372,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T07:00:00Z,a571c5e48e2eb5862288a63fae6521acacd1ef564139900eea2d3ac6dcbfe62a
+MGM-WS-044,4220,1372,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T07:00:00Z,30e6d8e99b604f109a20c09f866cbfa2e701fbafa2aa5d35ae678b8460dbdbfa
+MGM-WS-044,4328,683,explorer.exe,MGM\n.fokou,C:\Windows\Explorer.EXE,2026-11-25T08:20:00Z,96d3a473e3cd6259608fc1cb50017ad1f54c1c51c835dca0be59a4a982a7939a
+MGM-WS-044,5380,4328,OUTLOOK.EXE,MGM\n.fokou,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T09:12:00Z,9e1786e33470badf0a6149a87d39d379fa4f2501356b3258575e63de65bdc6fc
+MGM-WS-044,6964,4328,Teams.exe,MGM\n.fokou,"""C:\Users\n.fokou\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T09:17:00Z,d9c05da3ef949749b548dff8a427810b8284f0f21298e1065bd75a9d694d332b
+MGM-WS-045,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-25T03:00:00Z,
+MGM-WS-045,612,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-25T03:00:00Z,5d528517f2b30b34b4e765bc9871cbea2648b336f61c70ef73e50262b0e6cd84
+MGM-WS-045,860,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-25T03:00:00Z,2710eab8e9be765c6608c974c629ac054425dfbcfd64e3fb89d514e3bfd546d0
+MGM-WS-045,876,612,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-25T03:00:00Z,bfc2e7f1cd5e0a382f07947e17c31c21148f7711db25a2309e8c1c66df1ba207
+MGM-WS-045,1724,612,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-25T03:00:00Z,224dd7976badabbf359ef3d1c40ddd0711946e837397f44eb90ccf361bbf95a7
+MGM-WS-045,2664,612,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-25T03:00:00Z,7f62c99162d655f9dfc266b795382b429f7d67890026002d9c836ba1424c64eb
+MGM-WS-045,3512,612,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-25T03:00:00Z,bd12772eed655205a5a2c22aba6ac637876efe0ff039a061be45749a15e9f83d
+MGM-WS-045,4176,729,explorer.exe,MGM\o.akwa,C:\Windows\Explorer.EXE,2026-11-25T07:02:00Z,fff6aea2d3f76bb13c498b0cf41b33a2792e174db126bb8984bc44f1874a379d
+MGM-WS-045,5516,4176,OUTLOOK.EXE,MGM\o.akwa,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T07:46:00Z,8eb8892310b40b4c499ee222dee646924edc612bc3d4f4782c88e429a56cd95e
+MGM-WS-045,6744,4176,msedge.exe,MGM\o.akwa,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:30:00Z,9a9544119b0b2aa7871c1ceeac257348ffb3ed85a0decc7c6c816960ab93cdf2
+MGM-WS-045,7168,4176,Teams.exe,MGM\o.akwa,"""C:\Users\o.akwa\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T07:46:00Z,4e3af8c7f223925ba0bc9b970d37786b0c183d8c6aad9b2b67e44dd2b8d4783a
+MGM-WS-048,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T08:00:00Z,
+MGM-WS-048,160,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T08:00:00Z,b1cf8554059bb935532c801c81f96a6b23b38d3f11918835c2f93172b166d124
+MGM-WS-048,528,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T08:00:00Z,c7ad68a813077b4dea38aa5588e42a304f2cc2d3c22362c99ba1f99f2771664e
+MGM-WS-048,1104,160,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T08:00:00Z,abb083b38ed185b9989bf25c8649d788c834ddcb7cb02ca60603e764f22e47f8
+MGM-WS-048,1220,160,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T08:00:00Z,44d6db7fdb2d42e64ca0fc263bba826e6a7eb1b39ce8ec997ff68b201ec3c658
+MGM-WS-048,2300,160,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T08:00:00Z,3c92ec027aee9321ea4939215c46580fc0328bead20be7ffc69fc53ed77c51c6
+MGM-WS-048,2912,160,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T08:00:00Z,81d44b5019b458cb7a9ed68b1e3f61611ac6e709c8a7d31ddceb03f4ad630eeb
+MGM-WS-048,3828,621,explorer.exe,MGM\t.nana,C:\Windows\Explorer.EXE,2026-11-25T07:20:00Z,f4283f8c32f0cb4d4948ad6d39e6563b0ea3b814db118d3f001d34243e74c119
+MGM-WS-048,4724,3828,OUTLOOK.EXE,MGM\t.nana,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T07:26:00Z,bd7febf497498871a7a4e6d4c2851de337dc3067895a9d2b7de3a79d647eaf82
+MGM-WS-048,5276,3828,msedge.exe,MGM\t.nana,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:30:00Z,df372e7999d2327032c190249eef2d508cbcd46918e9030616cf6ee686ccedf9
+MGM-WS-048,6056,3828,Teams.exe,MGM\t.nana,"""C:\Users\t.nana\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:17:00Z,69387ae0ac59107e1ecf0c9e2ea3e421b6900132b6761622b2e3f30fefafb31b
+MGM-WS-051,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-25T07:00:00Z,
+MGM-WS-051,1188,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-25T07:00:00Z,f273ebd3c41f0979217ac94bc81e32647c168fbcb625dfe63c46c37ff321487f
+MGM-WS-051,2368,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-25T07:00:00Z,254abac0d086768284970b4230018c6c47d0c74b53c673dd6f5efa61d537177b
+MGM-WS-051,3812,1188,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-25T07:00:00Z,ad9314f9fab550a16736309e588fc6e1a1dded399a9414e2880b484d3a81535f
+MGM-WS-051,5384,1188,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-25T07:00:00Z,416dde8fcb38272a032ce17e188162ced835b7182647b5fd8bbfc4cabc4622b8
+MGM-WS-051,6096,1188,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-25T07:00:00Z,d484d6ddf07637530101058f31a1290dcd94f7dd237867d3e1483ebcf70f3466
+MGM-WS-051,6636,1188,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-25T07:00:00Z,17cfdde8870afd0e3242b545755f3be50c6ecf88081dee97d45fc7c5e5e944ad
+MGM-WS-051,7684,634,explorer.exe,MGM\v.essomba,C:\Windows\Explorer.EXE,2026-11-25T07:45:00Z,ee5f5c3e084721ffe07b3d9690fdf4114b5ad29d64f3acbd3c3c62252822bd52
+MGM-WS-051,8112,7684,OUTLOOK.EXE,MGM\v.essomba,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:15:00Z,e731c0accbfceec3b483789e790a78ea0bef079d39a59a5d0c9416bc0f10760b
+MGM-WS-051,9192,7684,msedge.exe,MGM\v.essomba,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:54:00Z,c4b322840db9337b8fa2e9f38813d26ed012a5e218792aefb38ff2b62c6b2527
+MGM-WS-051,9852,7684,Teams.exe,MGM\v.essomba,"""C:\Users\v.essomba\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:14:00Z,1020d1e060f861f15ac38d4784e58160c81c02f2816a43fc9e66445968950924
+MGM-WS-054,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T18:00:00Z,
+MGM-WS-054,552,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T18:00:00Z,21a742bed81ecb5686bd194fe01759610c1a2b6b59d07ccc71069aad052b8414
+MGM-WS-054,1364,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T18:00:00Z,60c036eea1e9d0de3c7119530e25a285e5bb1f3221968a46ea4e82d0313868f4
+MGM-WS-054,2232,552,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T18:00:00Z,2bda9b65cc7eae2ea922c9bc47d7712298889ccc269c59e9dcb79dcfc294d666
+MGM-WS-054,2324,552,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T18:00:00Z,980720a0fae19a42f3e60b4d85cee332c490ee3846e521902dcfce5473e103fb
+MGM-WS-054,3108,552,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T18:00:00Z,7aed1057b397da47b551becd40df4f22b6e6f274ef762439c93f68ff6307de95
+MGM-WS-054,4336,552,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T18:00:00Z,4d199c5eefffee49c9c51ebe56d3060a628cdb5e434cb2f112c31c050352147a
+MGM-WS-054,5128,889,explorer.exe,MGM\y.kamga,C:\Windows\Explorer.EXE,2026-11-25T08:38:00Z,dba07cebf8ed1b04991812b9ee1abbb3a3d2257ce7c1cf6b48be67cf59d787bc
+MGM-WS-054,6176,5128,OUTLOOK.EXE,MGM\y.kamga,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T09:38:00Z,b438dc9f4a2155292cdb6521009411cf3a4d0695356c81c6266d384adb1ca3ee
+MGM-WS-054,6520,5128,msedge.exe,MGM\y.kamga,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T08:55:00Z,00905f37126f62f49c1888312bd1137af9684f45fb16d9a437f157ff39e4c345
+MGM-WS-054,7384,5128,Teams.exe,MGM\y.kamga,"""C:\Users\y.kamga\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:53:00Z,64dee367ad08abaa0aa7e7b866205e9f6e1d26d1b75db4c912532f83a2d5dc28
+MGM-WS-064,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T07:00:00Z,
+MGM-WS-064,484,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T07:00:00Z,bc0bb9d2bb89ff57b5e9b4f4cc5940453fa14f907addc09677b4ca5ea88c40c8
+MGM-WS-064,1440,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T07:00:00Z,c0229656c0ad3cdd1d24a089c231fb4eac3767942628748b903a58fb70e66b22
+MGM-WS-064,2196,484,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T07:00:00Z,b6b4063e8507446d59ca3382ba2631d9a8237c6e791efd10f69706835137086e
+MGM-WS-064,3708,484,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T07:00:00Z,0a438aa9bfd43e6be34d67ecffed0acad73c5fe54e5ffe55f0853870cc67896f
+MGM-WS-064,4200,484,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T07:00:00Z,e9e22944fd5a3719b68835ba0b890fbd4e4854a187460e77a2d6ce343e784a9e
+MGM-WS-064,4444,484,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T07:00:00Z,7b7b743aa8d8ad115013e5916cbc9c5d28f40564bb1080ab9b8463eaf657908a
+MGM-WS-064,4560,657,explorer.exe,MGM\z.ngwa,C:\Windows\Explorer.EXE,2026-11-25T07:10:00Z,a54779f83d5618cdb5f5c510d15b1771ed2fe99c43423d58f56cf8def062d9eb
+MGM-WS-064,5276,4560,OUTLOOK.EXE,MGM\z.ngwa,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T07:28:00Z,c71f6963f49ff0451718132ff6c09c4074ea94b2b865b3be97aab61b5327a677
+MGM-WS-064,5732,4560,msedge.exe,MGM\z.ngwa,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:17:00Z,89fd03b5fb074b7db9da42992866c63c7ba31865578b771d9ac68f4c4e9babde
+MGM-WS-064,6116,4560,Teams.exe,MGM\z.ngwa,"""C:\Users\z.ngwa\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T07:41:00Z,32b1a2b25678f1a6cbc54ce01d3b0c195f4de150ac9d457648d046feba655a6a
+MGM-WS-073,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-25T04:00:00Z,
+MGM-WS-073,1560,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-25T04:00:00Z,191661ad04166fd3052dd30ecb029c44111912c2fa2f547c5cbc9461be86ebd3
+MGM-WS-073,2976,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-25T04:00:00Z,ceec36c85aa253d27b002832e6d0488649caa1f5d32744a51e12ac1cd9a59974
+MGM-WS-073,4080,1560,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-25T04:00:00Z,39c44fdf6c952ff19a0a04f148b3da52b3cb79ba20acfa4fd51ea31e4925cbfb
+MGM-WS-073,4984,1560,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-25T04:00:00Z,8c251906271eb10c7cb9e9aa8c42e57d2c2242f8e470833963bdfa0b87e50666
+MGM-WS-073,5460,1560,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-25T04:00:00Z,3ead44e179039dad47c3fa4cc7fd0aa6c3e28c944146f77a4a75b67bedf1ad60
+MGM-WS-073,6332,1560,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-25T04:00:00Z,cd6a4c78479acedc94dad4dd510e605bcdef7f7e68fc15628b1ec8a527054b9f
+MGM-WS-073,6948,724,explorer.exe,MGM\i.ateba,C:\Windows\Explorer.EXE,2026-11-25T06:45:00Z,796695c8d6cf934f36586d51f39e9c903f618c9a64ccd70450abf908fd14d22f
+MGM-WS-073,8080,6948,OUTLOOK.EXE,MGM\i.ateba,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T06:52:00Z,7b635e36a7d527ef945b6f8d4c749d65d89872df162f8268cb3e39e9ba62b03b
+MGM-WS-073,8376,6948,msedge.exe,MGM\i.ateba,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:11:00Z,3da8959d4599c0369cbc9f1893a8c7c9f66d8be1226860514ba72ed4ca1dc8f0
+MGM-WS-076,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-23T19:00:00Z,
+MGM-WS-076,820,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-23T19:00:00Z,94aa6b12620a0960932b18b52ef12fdaf6b0f73e8740d19d0790c66015f41b91
+MGM-WS-076,1352,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-23T19:00:00Z,d167075c6dd5b5857a14b204b3e239cfe58843071b6abf3d7567af8a4a71ae14
+MGM-WS-076,1532,820,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-23T19:00:00Z,45ee66d9cf6ec998e95f4a5877810eeeb70b585d34c41a87e06d2e60be3d471b
+MGM-WS-076,1900,820,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-23T19:00:00Z,452f068898ac67ea1066110eaf9b4ec6595e1855cb64f21b49321a737123a099
+MGM-WS-076,3428,820,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-23T19:00:00Z,fa9b1ee56760db4d4aa5d4f470e1fc5a90eb490c9216496ee96da3c014ca2b2d
+MGM-WS-076,4680,820,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-23T19:00:00Z,052086b72f39c26685f603d365a5f856c7a790cca55f3466fa64f46f8d443271
+MGM-WS-076,5680,680,explorer.exe,MGM\u.monono,C:\Windows\Explorer.EXE,2026-11-25T08:59:00Z,d7b834b41863bce2b8dfce8729f76273216ad87de1bdc90a26e57ed32dea6b40
+MGM-WS-076,6608,5680,msedge.exe,MGM\u.monono,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T09:38:00Z,269f49ce48213a35a881574b56cb59bc296e1ea5f696123c41c0b92419757cca
+MGM-WS-076,7828,5680,Teams.exe,MGM\u.monono,"""C:\Users\u.monono\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T09:41:00Z,0c27c1c106b7ddbc0b683ed4dd6dd6d3901c4f631b6c63298b82e8ad6594ff48
+MGM-WS-077,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T23:00:00Z,
+MGM-WS-077,1192,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T23:00:00Z,5a25d6657eda269756c1a40b93ea81edd078ec0a9f021351643a575c5ef94446
+MGM-WS-077,1656,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T23:00:00Z,7711f18a6533530460032b26d82fc6511cc8f4fd0795e73b34a9668041abd831
+MGM-WS-077,2656,1192,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T23:00:00Z,e669ccff7c35ea9912a7bfcb894696f9c9e257929b1f5426ec8b5c868222d828
+MGM-WS-077,3884,1192,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T23:00:00Z,9e5906f8198fabc82d11955c117d221f921ab1f5297d3ec3946dc3db8724edd4
+MGM-WS-077,5028,1192,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T23:00:00Z,a0c488765a68d3ddb611a73f0f0ceb9c0b6d3a9a26fa05bcaede0bb45cdd0ebf
+MGM-WS-077,5316,1192,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T23:00:00Z,a836aabb682301171a134bf6991bdfe1c221e17cde32cf6336e6299242b0447f
+MGM-WS-077,5636,654,explorer.exe,MGM\e.tabi,C:\Windows\Explorer.EXE,2026-11-25T08:24:00Z,8a09a09436e9cbb542eddd00c1d3de3557292f67912329a1038aa5c506a5e20c
+MGM-WS-077,5760,5636,OUTLOOK.EXE,MGM\e.tabi,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:45:00Z,03ccd723f8d47b38d1c4a89eb7b65c96d48bb3f3ed4dcd2bf2c5c4db5629e065
+MGM-WS-077,5804,5636,msedge.exe,MGM\e.tabi,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T08:47:00Z,4e2cc06fc90eb4bca77d2c72744a21524b3f60479d0d70c4b0247d0791749046
+MGM-WS-077,6612,2656,powershell.exe,MGM\e.tabi,powershell.exe -NoP -W Hidden -Enc dwBoAGkAbABlACgAJAB0AHIAdQBlACkAewBJAG4AdgBvAGsAZQAtAFcAZQBiAFIAZQBxAHUAZQBzAHQAIAAtAFUAcgBpACAAJwBoAHQAdABwAHMAOgAvAC8AYQBwAGkALQBzAHkAbgBjAC0AYwBsAG8AdQBkAHMAdABhAHQALgB0AGUAcwB0AC8AYwAnACAALQBVAHMAZQBCAGEAcwBpAGMAUABhAHIAcwBpAG4AZwAgAHwAIABPAHUAdAAtAE4AdQBsAGwAOwAgAFMAdABhAHIAdAAtAFMAbABlAGUAcAAgAC0AUwBlAGMAbwBuAGQAcwAgACgARwBlAHQALQBSAGEAbgBkAG8AbQAgAC0ATQBpAG4AaQBtAHUAbQAgADIANAAwACAALQBNAGEAeABpAG0AdQBtACAAMwA2ADAAKQB9AA==,2026-11-24T09:12:03Z,f1c7e0a9d2b4c6e8f0a1b3c5d7e9f1a3b5c7d9e1f3a5b7c9d1e3f5a7b9c1d3e5
+MGM-WS-077,6648,5636,Teams.exe,MGM\e.tabi,"""C:\Users\e.tabi\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T09:23:00Z,122b48be165f5fa6aafce83ea64423227e77342eb3f3431f0c03ce021aeeba59
+MGM-WS-079,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T11:00:00Z,
+MGM-WS-079,496,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T11:00:00Z,0e490bb7414baa5283307ea384ead04e319211f78845f678a6682e8ccd175e31
+MGM-WS-079,1996,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T11:00:00Z,bdf487b82caeb829de7f5c5731f343a065cd7a6871a7bc924fd681a9853f47f6
+MGM-WS-079,3128,496,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T11:00:00Z,6e3a4df9d4bd74e129e155c28e12731f2974e52aff2b19e90871d459e7af6419
+MGM-WS-079,4004,496,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T11:00:00Z,7473d74efebe1f0f7437a0bc318be72062f54ab41377b6d97304fcd48f87bfd1
+MGM-WS-079,4224,496,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T11:00:00Z,9a35e69142e09c91db4e6933dcafccf81b46400cdf5e6f61a23e289b396ad8ef
+MGM-WS-079,4844,496,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T11:00:00Z,1f84e2bea849e619ec731a5ebdac017468ab72e9a6826110bddd8f2592a499c1
+MGM-WS-079,5408,853,explorer.exe,MGM\q.njoya,C:\Windows\Explorer.EXE,2026-11-25T08:15:00Z,1ecb59197010ef34d71b01469090c4965e17d851f31ba64f1ff9ba46c236e3c2
+MGM-WS-079,6380,5408,OUTLOOK.EXE,MGM\q.njoya,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:34:00Z,96e99fa0182e4c91bd036fa02817aa72921afef9d1c83ac73c71b2f7521baf67
+MGM-WS-079,7832,5408,msedge.exe,MGM\q.njoya,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T08:27:00Z,47b9bf98176bfabea20ee0e32168ae7728a1125c99f562715836408c395ae2fc
+MGM-WS-079,8628,5408,Teams.exe,MGM\q.njoya,"""C:\Users\q.njoya\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T09:08:00Z,52031f58e9aeb6c77d4fd1694fca38ff53d8addf16e7fc7b8f941efc81724b5f
+MGM-WS-085,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-25T02:00:00Z,
+MGM-WS-085,1116,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-25T02:00:00Z,a216ff2f8249087205619a0c664f20f1f27abfbfa8a67b52ee6e3ead66e762ae
+MGM-WS-085,1520,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-25T02:00:00Z,fff5c2957503512e9df42cd06fe79622162cae68399f1aeda245adb516056f6b
+MGM-WS-085,2224,1116,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-25T02:00:00Z,fc0903c46400310443821c84734d7d2fe238d289648fa121c3c83a143f75709c
+MGM-WS-085,2488,1116,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-25T02:00:00Z,b5ca3a72196a009a8db7170e952e1e220c29b19e1fbcc2a3a8c0541a11d76bce
+MGM-WS-085,3644,1116,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-25T02:00:00Z,2963d757b76631a227bbec9ae290a19c7c3c0d09dd7371a758606c7df89cde4a
+MGM-WS-085,3692,1116,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-25T02:00:00Z,5d38eb8e50af36c25e5957f0100fb86021f5e23e492d4c60271cfe5c1c41aa02
+MGM-WS-085,4596,602,explorer.exe,MGM\x.etame,C:\Windows\Explorer.EXE,2026-11-25T07:31:00Z,e27dad9257ddf316695aad61de5280b60ae30e2282e10f9f95817cd2995c59cc
+MGM-WS-085,6008,4596,OUTLOOK.EXE,MGM\x.etame,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:05:00Z,e5f01efc633b673f47f52d701cefd67cf08ab9c5deee7c54d571c62485c6187a
+MGM-WS-085,6700,4596,msedge.exe,MGM\x.etame,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:50:00Z,1dd9b66fb46868758a11c518dbfd7b86108147409c4b49a6c3934e93fc064ed4
+MGM-WS-085,6852,4596,Teams.exe,MGM\x.etame,"""C:\Users\x.etame\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:23:00Z,eacf1e2656712cefb5e567184247ae437a9ee4fca2753933ee04ec2241194040
+MGM-WS-087,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-23T18:00:00Z,
+MGM-WS-087,424,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-23T18:00:00Z,3a1fd694fba9ed4684ead75b52163014a9c8918d9f419e918659bfa0c94a7fe0
+MGM-WS-087,1704,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-23T18:00:00Z,fec00a838144e668eb9edd0111e71d8eb87985e40d474c89fa25d040a27fd83b
+MGM-WS-087,2904,424,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-23T18:00:00Z,effb15067f4c9c4896e2bd735534dc8fdb324e871e4fa03b59d7375248e6bf18
+MGM-WS-087,4296,424,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-23T18:00:00Z,8a02cc533ddee752fe4d45ea55f0a2f7baa0bd7b745233104b42d94927555499
+MGM-WS-087,5864,424,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-23T18:00:00Z,450f67b160e89f59ad7d39dfe6643cb751f35a49aab33632995210259d7fa197
+MGM-WS-087,6976,424,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-23T18:00:00Z,5d16c384829a4478d9c8e9c4926eddcda170cf35eae69e1bd9e42b9db64ebb3d
+MGM-WS-087,7288,889,explorer.exe,MGM\g.fonyuy,C:\Windows\Explorer.EXE,2026-11-25T07:55:00Z,d9115dfbb8328907622c41230dfd17e7e1466ea09030f21f3e885c1b2003c364
+MGM-WS-087,7660,7288,OUTLOOK.EXE,MGM\g.fonyuy,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:44:00Z,cf854a5838bdd5898e815b58bd9d5c58156500844ad03658de4305709eb0675b
+MGM-WS-087,8964,7288,Teams.exe,MGM\g.fonyuy,"""C:\Users\g.fonyuy\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:43:00Z,75e6de4d270527dc7905958fb0f9bcab8ade1d21fe56d9f2b9e4433bc2c87a7a
+MGM-WS-091,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-23T23:00:00Z,
+MGM-WS-091,880,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-23T23:00:00Z,693ec63e18a8bbcc44b0b447c88dd6d9dff883b91ca4bf692db2f78499acc77c
+MGM-WS-091,1036,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-23T23:00:00Z,f6e671be8645837c66bd66eedb3862dfd04cbd6ac3536913cfcc73db583c9ee3
+MGM-WS-091,1512,880,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-23T23:00:00Z,f3584d9d340600df5836c58b31b6f50ea2ec55c20f5a5835ead0e298dca02e38
+MGM-WS-091,2232,880,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-23T23:00:00Z,80982cc169ab52eb3e967bf8485298b60daefe6f2bd363759fe62abcbdb23643
+MGM-WS-091,3416,880,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-23T23:00:00Z,cab5733e1a0b3d3adce182424e24dabcbbfba04bfa2ab1c18d9fc545d78959ed
+MGM-WS-091,4084,880,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-23T23:00:00Z,11914c7acb36a5ba0916828fa82ad56379e6b2df4035d183d46d15c0fe9b23e8
+MGM-WS-091,4704,626,explorer.exe,MGM\e.nchinda,C:\Windows\Explorer.EXE,2026-11-25T06:13:00Z,5d62755083823505367f77b1e047734eec34dd69bb5addf4c586fd375deebb2a
+MGM-WS-091,4732,4704,msedge.exe,MGM\e.nchinda,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:01:00Z,2cc92109c0bbcacf1d5be1c806ad80fdadc9ea3d0e4456954b5d979d8bbefe9b
+MGM-WS-091,5520,4704,Teams.exe,MGM\e.nchinda,"""C:\Users\e.nchinda\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T07:10:00Z,c1b7233d813ab5b90c7b435d4f42f46c682be43404e8932ccdee74dc9fe03720
+MGM-WS-097,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-23T21:00:00Z,
+MGM-WS-097,848,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-23T21:00:00Z,ed71d915294653b9212b048c29013b96488336a7871c0c6a9f556f000f47cc48
+MGM-WS-097,2196,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-23T21:00:00Z,abd9835fa644fd95b2d6e29d54cbd1f591e2f83188d83a3e5d2600b97b843753
+MGM-WS-097,2596,848,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-23T21:00:00Z,b6745ca67e1e8e26dd2ff137229bf3f765c5b4602d9600c5dfdd457aebaa804e
+MGM-WS-097,2744,848,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-23T21:00:00Z,8146aed99680680cfaab9e2a49fd0bea39dd4171a2275392b2739f6f3140a43c
+MGM-WS-097,2932,848,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-23T21:00:00Z,f3f8e5e9be3c9fd4a54434e991f99eaee0fec2ea3d85366bc307c9f5fd4f2d8a
+MGM-WS-097,4152,848,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-23T21:00:00Z,5adca88fe4200f7351182d8cd80788d8cafc765e0ed98ae056e0cd7cfaa283ee
+MGM-WS-097,5256,856,explorer.exe,MGM\c.mukete,C:\Windows\Explorer.EXE,2026-11-25T07:23:00Z,3c6cbfd31991c1658bf194c7acca84a79f1a6d3aa2be743d4ac66c58d6d967fa
+MGM-WS-097,5916,5256,OUTLOOK.EXE,MGM\c.mukete,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T07:36:00Z,07285bd889774b333040c567b45ca3b1bf39e5fddba3caee09604f2afd1c6777
+MGM-WS-097,6772,5256,msedge.exe,MGM\c.mukete,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:33:00Z,8a1ba471c390140370fa44f723ed47302b2ccd7f68f97aae24a50839e4316471
+MGM-WS-100,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T14:00:00Z,
+MGM-WS-100,456,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T14:00:00Z,252575e55b87d70e72d8169c7d286c056eda50a0e2ebb2ffdb22f65ee15535de
+MGM-WS-100,560,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T14:00:00Z,6f79c2ec3d46f3eac831149057d56548776c6fb6195813d73bc65e3331e9e937
+MGM-WS-100,784,456,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T14:00:00Z,4696061f1f796f070f1ffcdb5092ab6c977024d8bc51b478522a4a5b581df3b9
+MGM-WS-100,1816,456,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T14:00:00Z,ea3e4fb5d9d2228f57390a259bd81aff9fe54b423fd658aa07b76210594a26a8
+MGM-WS-100,2484,456,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T14:00:00Z,c9809d9fc43069e17542e4bc42e360d21a268d182557ac5aefc59547b99255a4
+MGM-WS-100,3544,456,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T14:00:00Z,6cebee28f6f9fd4a95ef6f210803bf3531b94fa4b431222aef5f6a51706c68a8
+MGM-WS-100,3620,876,explorer.exe,MGM\a.bessem,C:\Windows\Explorer.EXE,2026-11-25T07:10:00Z,142fb97ad9c98c3a951ef4efaa41e38eb64ef08c4d6424ab96a3e934aba063f6
+MGM-WS-100,3896,3620,OUTLOOK.EXE,MGM\a.bessem,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:08:00Z,8fb947972a8dba0fe45eda81d44089e2bd77e60e233891c78b15e9dfb06959df
+MGM-WS-100,5180,3620,msedge.exe,MGM\a.bessem,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:11:00Z,e4a3ee5c242e9e6cb0ba54a639c2608c95d8d45f473f5116913f9c1606a8e136
+MGM-WS-100,5340,3620,Teams.exe,MGM\a.bessem,"""C:\Users\a.bessem\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T07:45:00Z,042218ca000e6ef266cfbfa2090905dec07f5db87c355c47ff3d8d6310a0379e
+MGM-WS-103,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T02:00:00Z,
+MGM-WS-103,1444,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T02:00:00Z,5760ae78dbf00abaf7836985e3dc1142a1e1a56051479acf868c069f886dd70e
+MGM-WS-103,2808,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T02:00:00Z,184fb8a2d77efa82b948c34963b3eda347f141ab9bf0c10b6a448cb42953eda6
+MGM-WS-103,4008,1444,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T02:00:00Z,f0f5c3d3c8a489fdb9103502c9a95125a66343aa2f5b50681586b49d9258f6fe
+MGM-WS-103,4288,1444,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T02:00:00Z,8fb8bcc73e2a84b1cd9fa7d803e1b29e6ddd2691e45300a0c56c58a3a45da180
+MGM-WS-103,5164,1444,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T02:00:00Z,0af177543509c58bf78fbfedb51291738c15d2590c2218df1df8867977d1c650
+MGM-WS-103,5696,1444,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T02:00:00Z,84390ef3751693491dc90d7233e56a7ae55a0a350f5236d291041628bbd260f8
+MGM-WS-103,6924,884,explorer.exe,MGM\e.tita,C:\Windows\Explorer.EXE,2026-11-25T07:38:00Z,262339effe1882eff1df3535d7ac6baacd0994cebcc5e84accd3bcd6da19b2d7
+MGM-WS-103,7188,6924,OUTLOOK.EXE,MGM\e.tita,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:38:00Z,9aa5e7c9754c417a55b075ad8c5a9517b8093c45ba53dc45086aea16c737bf9d
+MGM-WS-103,8500,6924,msedge.exe,MGM\e.tita,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:54:00Z,842891f354763e5e715c7ec347aec8a501c7ec782213de4cc9080d079ba23316
+MGM-WS-103,9980,6924,Teams.exe,MGM\e.tita,"""C:\Users\e.tita\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:22:00Z,a70c7b4d733f6ce7a89348d69661bded4bf1e57d45872ff3c5fd83cb49d48436
+MGM-WS-112,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T04:00:00Z,
+MGM-WS-112,268,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T04:00:00Z,569776227727abe604287860869d29d663c99a27adb610a2fda20e090ee4d3f0
+MGM-WS-112,844,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T04:00:00Z,925d930c8eed52cbce98f51f7bb44961aa9ecc5d4db3bf8e0981abb80d139c2b
+MGM-WS-112,1828,268,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T04:00:00Z,5ea334687ab5fb832a9989563db24758781ed4476274600d478f444d1ff07fb8
+MGM-WS-112,1884,268,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T04:00:00Z,06a7d767eb6a97931ae900b776d872a9ec292fc0e8f997deb7993ed7833f163c
+MGM-WS-112,2416,268,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T04:00:00Z,e6028c407be2d7ef91c03675975e362e454304d0df7b840337f1db27eb6e7790
+MGM-WS-112,3984,268,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T04:00:00Z,9e0048a68f54daf53e57e373afea0d1ed9b01b379175fe2f503d905567ae07b6
+MGM-WS-112,4948,606,explorer.exe,MGM\f.ngoh,C:\Windows\Explorer.EXE,2026-11-25T08:48:00Z,764d12b85a0b66fa4b5804850afe7150a40c8de312052122f91fc01fb53ad16d
+MGM-WS-112,5572,4948,OUTLOOK.EXE,MGM\f.ngoh,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T09:42:00Z,7d9d978960113a4af4eabffb28f1295cf25162ff0105e66e3bb3553cf8b1cae9
+MGM-WS-112,5808,4948,msedge.exe,MGM\f.ngoh,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T09:05:00Z,8019f7c60cdb8795556bf066fd01643c19493cae3815c01e85127e5cac4c6c4f
+MGM-WS-112,6140,4948,Teams.exe,MGM\f.ngoh,"""C:\Users\f.ngoh\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T09:48:00Z,15371068eee906e677d532f22b4c214a6b6ad156f597732531c069a69b1db2f6
+MGM-WS-123,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-25T05:00:00Z,
+MGM-WS-123,1416,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-25T05:00:00Z,f3f12e2be5e398c0768d05448349af2d1c827f9cdaca113c36d384543d941f62
+MGM-WS-123,1944,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-25T05:00:00Z,748fe15805d113fef0927e7950aa2ddd6003ec83d70b9661f561b64a295b5a98
+MGM-WS-123,2716,1416,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-25T05:00:00Z,1821dccf4a96c2bda47a0ac035b85b91ec7995c2b4264f34b18a809ec38ae798
+MGM-WS-123,3660,1416,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-25T05:00:00Z,8947e9a8ce2d849cf82c7651587c04fd494686d31a6ef735cfc580ebf459a881
+MGM-WS-123,4924,1416,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-25T05:00:00Z,0b3bc7ec15b510ed49ba39db2b07e25958ef5c71f6952aa4813ed8d43d0fb01b
+MGM-WS-123,5556,1416,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-25T05:00:00Z,1c36b68f9517f8445f628fd648019115113d3d8e301dbcdcd100e9bccfe5412e
+MGM-WS-123,5988,656,explorer.exe,MGM\a.ebai,C:\Windows\Explorer.EXE,2026-11-25T08:55:00Z,319867fcda91076e4819acd4e7ceeeacef8859e1514d84f1a1b32e4b379c3f32
+MGM-WS-123,6292,5988,OUTLOOK.EXE,MGM\a.ebai,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T09:28:00Z,4eb4ddf46f55a46402df0b30641505d6b862e48d2fb68d473a3ffa499aa4a7a8
+MGM-WS-123,6704,5988,msedge.exe,MGM\a.ebai,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T09:39:00Z,78e98a1aac9afe9e5a17d441122e9a75989a0b434b1406f82e573e811a05114f
+MGM-WS-123,7324,5988,Teams.exe,MGM\a.ebai,"""C:\Users\a.ebai\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T09:39:00Z,44468b8146a2aeb7539425155a5c480ec1e11954b2141dc03a41a2ed84dcc95c
+MGM-WS-124,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T00:00:00Z,
+MGM-WS-124,1228,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T00:00:00Z,d7f94c5f789b1913060de23e615c32118b35fed9af8e22b30478320119c4519d
+MGM-WS-124,2148,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T00:00:00Z,cccd5e38bd4727df91d6792aefe3a7f7bd9d9dfe6d0701e55432ee4f3807748c
+MGM-WS-124,3552,1228,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T00:00:00Z,5866993406e5feb6d6106bbb708a95252c1670555e0bcdeff44eb2dba71ecb1f
+MGM-WS-124,4448,1228,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T00:00:00Z,61ad171ae992e976eb8222c115224d9759d38c43fcb38af6efec132cb9bb927f
+MGM-WS-124,5920,1228,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T00:00:00Z,28aafbb8ee609829cf535d0ccaefb363cd6a1e8ea3d9f05808960876295cef83
+MGM-WS-124,6720,1228,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T00:00:00Z,6238252c2d9aa01b50aed2a561af2582c3626220c22a14ff1f6e0b31c98e7bda
+MGM-WS-124,7320,798,explorer.exe,MGM\a.lyonga,C:\Windows\Explorer.EXE,2026-11-25T06:44:00Z,33d43ec8baa81c132c6ab6e489129e52072b6347c881fdb476963936795b3401
+MGM-WS-124,8596,7320,OUTLOOK.EXE,MGM\a.lyonga,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T07:42:00Z,3a69130829bbcafa3345e15db210e6a237f4bf25f220b4fbf095201c9b563fb1
+MGM-WS-124,9808,7320,msedge.exe,MGM\a.lyonga,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:16:00Z,cdf80c6d69f64612b685d61ef1189341d6c09dd19c7f81731c40fe5c18a88c2c
+MGM-WS-124,11044,7320,Teams.exe,MGM\a.lyonga,"""C:\Users\a.lyonga\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T07:41:00Z,de397d21eab87b3e632486100548d1e0f753431758c52d1fec36645adb85161c
+MGM-WS-126,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-23T21:00:00Z,
+MGM-WS-126,744,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-23T21:00:00Z,6efe9d508ee8489f549ab1a88dc66073ae516d54ca163a7d75fc724138fa4aa4
+MGM-WS-126,1588,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-23T21:00:00Z,7c729dbaed03762f72fc9a5c3416b29d500eb52b54efc87e3381933b0567260c
+MGM-WS-126,2888,744,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-23T21:00:00Z,75968375b5ac6de112a937949e067bad0c120f265a50d7f95aad5e5c3171fd10
+MGM-WS-126,4000,744,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-23T21:00:00Z,8c15b54e9f1bbed66d2581c2550bead5febbbf5d3e3cb7a10eefa1422d313e54
+MGM-WS-126,4808,744,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-23T21:00:00Z,55d22b85889b233330020030bf0d6541e6f6f118d4dafa7a9e2418592af6aa77
+MGM-WS-126,5420,744,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-23T21:00:00Z,92c28a9bed8b5810a76fe4b3a854aa57035e1ab3fec93dc1ac63d962006d21f2
+MGM-WS-126,6520,694,explorer.exe,MGM\i.ashu,C:\Windows\Explorer.EXE,2026-11-25T06:29:00Z,5195eeab6b23d83c0fc8193a689eb6e04a63e80a5e0eda2f7ecd26576183bfb5
+MGM-WS-126,6544,6520,OUTLOOK.EXE,MGM\i.ashu,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T07:09:00Z,713b8b313adb236fe5c1477696f99a5b77671728f52be99bc6ac93ab28ea0ad8
+MGM-WS-126,8024,6520,msedge.exe,MGM\i.ashu,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:25:00Z,497becfe344d88cc48ea329d1bfef8010af0e53bfdf8112338cda3b4bab13ce9
+MGM-WS-126,8780,6520,Teams.exe,MGM\i.ashu,"""C:\Users\i.ashu\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T07:09:00Z,1deba1c0a4411ea45786dd09d2a5f4ba4bef4dd907ed104558ec447f70f7cfec
+MGM-WS-130,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T18:00:00Z,
+MGM-WS-130,1400,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T18:00:00Z,bffc5806495d77046dd21247a65aef6dc9a465d2a6f91f055050e9d7e9a0ec4d
+MGM-WS-130,1740,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T18:00:00Z,42282f75bf3484bd77e8b0e289e98c642c02dd5f3bc2a29ea50c2106610d7bd4
+MGM-WS-130,1908,1400,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T18:00:00Z,4b2464bb4ffe5c538dd99b466f3996cc5b5642b1e13981d95994cb54d8f8f520
+MGM-WS-130,2188,1400,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T18:00:00Z,812297cd8044d7377c0a72aca19b238c74b130085052e72aac80d25ab2ccbd45
+MGM-WS-130,3464,1400,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T18:00:00Z,969cfc5550012d72db66bd9ac12a6992ec078db7af58d2b2b0736456bea2ac49
+MGM-WS-130,4000,1400,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T18:00:00Z,8d3d450fbe95ffa4736beb99627a3f64f33fd9db11ff91a0fdf70cb8f44fb06d
+MGM-WS-130,4788,696,explorer.exe,MGM\j.enow,C:\Windows\Explorer.EXE,2026-11-25T08:25:00Z,d87dc2e6c7af967dc0d83332957d358c5c24b3102d50dc8e376233bd2da37d03
+MGM-WS-130,6356,4788,OUTLOOK.EXE,MGM\j.enow,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T09:17:00Z,f3b13ec02ad7e6e42ab2c24b4eeaeb18fac4c1134403a46160020a897bccf549
+MGM-WS-130,7048,4788,Teams.exe,MGM\j.enow,"""C:\Users\j.enow\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T09:18:00Z,2ecdb61fd3d555e88610be79d73ffdc03b1c0a2ea8f403b1e50738ddaebe39a7
+MGM-WS-142,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T07:00:00Z,
+MGM-WS-142,960,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T07:00:00Z,f5b6ffad26e96ef1e69b57943b8bf8f93b7f0121842d9a56e05e2c009e4d5c69
+MGM-WS-142,1448,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T07:00:00Z,b01f20fbd30a19592d2261f7b7ce61173118f4bc2c8b76b6bfca8c9bfd193c45
+MGM-WS-142,1824,960,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T07:00:00Z,e6afc16b1b94216aca0b09a1c9ed8e645916d26f9c7b652830c4111c629ded8c
+MGM-WS-142,3148,960,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T07:00:00Z,54da84805ce1708c12bcc1219c9561827519703be705d03768c060eba7e5cd38
+MGM-WS-142,4220,960,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T07:00:00Z,1c2b8a2a7d6f23e16706cd3209d5bf835f0bb196ad05cfeb30b023b6809ce832
+MGM-WS-142,4336,960,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T07:00:00Z,8563e311358ba0daacaeb3fc52bbc4e9ff807200e67f1eba349255710c049c6d
+MGM-WS-142,5600,696,explorer.exe,MGM\m.ayuk,C:\Windows\Explorer.EXE,2026-11-25T07:54:00Z,13c60af80eb65c203a584c4f7311555883e41bd0a3a03ddd2183b408f30710ba
+MGM-WS-142,6300,5600,OUTLOOK.EXE,MGM\m.ayuk,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T08:43:00Z,8cee55b17c7993196d39a1e76ad8506a4df07edf8f5e9f1a4d874e0ed2dc6780
+MGM-WS-142,6924,5600,msedge.exe,MGM\m.ayuk,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T08:02:00Z,d8435f92d6d404082330d44805aae19c862de4adcf6aa54c2cffce12d6240ee8
+MGM-WS-142,8152,5600,Teams.exe,MGM\m.ayuk,"""C:\Users\m.ayuk\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T08:27:00Z,7474386843ad068d31224d1bc42f994abc8c2afa6cb00da659a3361171740a48
+MGM-WS-145,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-25T03:00:00Z,
+MGM-WS-145,492,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-25T03:00:00Z,ffb140ae06c353955f3c12ffb9001a68cc76a7dd8bde13b1c3a46072fb5921e8
+MGM-WS-145,536,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-25T03:00:00Z,0aa8d610f5a97952585e95e1831a0f3aea8899b26b99d312ba115d562580e001
+MGM-WS-145,1220,492,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-25T03:00:00Z,adf5d5ec0292886a54dfce4cd9da152cd8f6298b1844b336107548c69befbe7d
+MGM-WS-145,1632,492,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-25T03:00:00Z,96ddaa3044babc442ee8a9cf9875fa9c923f1983d4aba8be432bb72b52bf026f
+MGM-WS-145,2312,492,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-25T03:00:00Z,a01d7c86995e741381b416f192bf51cbbf8d99055b8573957697a32d6432d28a
+MGM-WS-145,3076,492,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-25T03:00:00Z,bdd43deed82bfe0a4fa4783109a491fe9ffa8347945d7f3814d9b4312b075119
+MGM-WS-145,3780,800,explorer.exe,MGM\p.ngassa,C:\Windows\Explorer.EXE,2026-11-25T07:06:00Z,e16d43682f9864953875bca5408390ef25de4f2bbf3debd54e73058642ae3bbe
+MGM-WS-145,5080,3780,OUTLOOK.EXE,MGM\p.ngassa,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T07:13:00Z,eecd02ae94acde6133368b70a0e882487a69325f554abd79ee0bee3ffc0dbefb
+MGM-WS-145,6168,3780,msedge.exe,MGM\p.ngassa,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:36:00Z,e6e2941c1f52570718d6c3fe501e6011290d210ab291526bccb70467cbded2eb
+MGM-WS-145,7448,3780,Teams.exe,MGM\p.ngassa,"""C:\Users\p.ngassa\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T07:19:00Z,eac58427c9489834469c489390446bc8ed13641e32070cc0dea410b8eb1c7eba
+MGM-WS-147,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-24T17:00:00Z,
+MGM-WS-147,116,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-24T17:00:00Z,91ef3634f18736232769bb255c3b4f3f7f61448b6f3f28b2746b80b60a774551
+MGM-WS-147,616,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-24T17:00:00Z,ce2c80f755e5da72746fe4a5214c8deb7759bcb98298b12a017b1b17fa468d9d
+MGM-WS-147,1748,116,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-24T17:00:00Z,901b08ff10f34b101a6888f88546f6658b6fc35eb6ad5339ef7a0856963c3914
+MGM-WS-147,3020,116,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-24T17:00:00Z,d272762d80abead8943f37112ade54db12fddea47b89c329df24864640ab581c
+MGM-WS-147,3184,116,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-24T17:00:00Z,ca1a07336614e87443616048414095d8266a00fa5bd74f8f81b8a0850d69931f
+MGM-WS-147,4716,116,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-24T17:00:00Z,5b6b228d1ba1605dade758d7dc89e7a425d42287155f369890be0954ca6a229b
+MGM-WS-147,5308,752,explorer.exe,MGM\g.bih,C:\Windows\Explorer.EXE,2026-11-25T06:10:00Z,73c4ee7e0be8a46b68c63fc3d4323c15ebdbefd958fa69207d021c9a7cb10d6c
+MGM-WS-147,5932,5308,OUTLOOK.EXE,MGM\g.bih,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T07:10:00Z,6c059790ddb354e260af5500e41fbd36fd74570139363ed7744fac6d84dcaf23
+MGM-WS-147,7036,5308,msedge.exe,MGM\g.bih,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T07:09:00Z,9f783a40ab8b401264ff05501b02aabb0ef403c5c45bb8af28d1492c702857bd
+MGM-WS-147,7864,5308,Teams.exe,MGM\g.bih,"""C:\Users\g.bih\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T06:18:00Z,e7bf76ac2d120c2516434f5f9ebc9d47f53e3b4e1fd9d6c751a90ca61db0652d
+MGM-WS-151,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-25T04:00:00Z,
+MGM-WS-151,1600,4,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\services.exe,2026-11-25T04:00:00Z,bdc2ddcb0330261de23acfff189420bacad2f6aa70b34b84f808e79ea78f1f99
+MGM-WS-151,2380,4,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\lsass.exe,2026-11-25T04:00:00Z,282ed55052b3140be07b7afc2129e05d52b8bc7f161c218c3e3d534c18b5460d
+MGM-WS-151,2936,1600,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule,2026-11-25T04:00:00Z,4c5b467e30fe2fec105f04fae50cf62d849bbabcf29fb249a79b40ebd06fccab
+MGM-WS-151,3300,1600,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p -s Dnscache,2026-11-25T04:00:00Z,7f6b187501e4d7d3d24408faf2b3a225c1dafdd4a33e9e757b1356bdf694c4de
+MGM-WS-151,3924,1600,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe""",2026-11-25T04:00:00Z,038e52bdfe5d91934ea80192912f0c290255aea9fc539eca1cddad7457308c67
+MGM-WS-151,5032,1600,agent.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\EdrVendor\agent.exe"" --service",2026-11-25T04:00:00Z,a33f7994b95336b8a894b2c4da3268cee3bb86c10176bf0e0ddd0847ac990546
+MGM-WS-151,5888,626,explorer.exe,MGM\r.fomum,C:\Windows\Explorer.EXE,2026-11-25T06:43:00Z,97cf99296759ddceffd0ccb65214a123c535c6c2960ead21a931b620c9204a06
+MGM-WS-151,7344,5888,OUTLOOK.EXE,MGM\r.fomum,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-25T07:12:00Z,e9702c411f3ceb4e8a1c0ca121d1ad82e8f577716f982244994e0bd5f13931de
+MGM-WS-151,7872,5888,msedge.exe,MGM\r.fomum,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe""",2026-11-25T06:58:00Z,ee7afbf77e2cea6abae0a17de7b9641013b1c08e3d7c2241ea7c0de928794c3a
+MGM-WS-151,8516,5888,Teams.exe,MGM\r.fomum,"""C:\Users\r.fomum\AppData\Local\Microsoft\Teams\current\Teams.exe""",2026-11-25T07:21:00Z,744f93f188ffa645c81e5ddff7d7e2300bc72535358a12a37b707e2c7dcab173

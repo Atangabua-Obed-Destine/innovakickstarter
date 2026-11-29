@@ -1,0 +1,121 @@
+{
+ "id": "mgm-fraud-lab",
+ "title": "MungoCash: one week of transactions, SIM swaps and agents (2-8 Nov 2026)",
+ "description": "Fictional MungoCash mobile-money data from Mungo Mobile, Monday 2 Nov to Sunday 8 Nov 2026, in UTC. Phone numbers are masked (2376XXXX + 4 digits); in this dataset the last four digits are unique, so a masked number identifies one wallet. Amounts are FCFA.",
+ "tables": [
+  {
+   "name": "momo_tx",
+   "file": "momo_tx.csv",
+   "rows": 3838,
+   "description": "One row per wallet event. p2p_send moves money to counterparty_masked. cash_in and cash_out happen at an agent. pin_reset (amount 0) is a PIN change and shows the device used. Billers are shown as BILLER-...",
+   "columns": [
+    {
+     "name": "tx_id",
+     "type": "TEXT",
+     "description": "Transaction ID"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "msisdn_masked",
+     "type": "TEXT",
+     "description": "Wallet (masked phone number)"
+    },
+    {
+     "name": "type",
+     "type": "TEXT",
+     "description": "cash_in, cash_out, p2p_send, bill_pay, airtime, pin_reset"
+    },
+    {
+     "name": "amount_fcfa",
+     "type": "INTEGER",
+     "description": "Amount in FCFA"
+    },
+    {
+     "name": "counterparty_masked",
+     "type": "TEXT",
+     "description": "Receiving wallet or biller (p2p_send, bill_pay)"
+    },
+    {
+     "name": "channel",
+     "type": "TEXT",
+     "description": "app, ussd or agent"
+    },
+    {
+     "name": "agent_id",
+     "type": "TEXT",
+     "description": "Agent for cash_in / cash_out"
+    },
+    {
+     "name": "device_id",
+     "type": "TEXT",
+     "description": "Phone used (app and pin_reset events)"
+    }
+   ]
+  },
+  {
+   "name": "sim_swaps",
+   "file": "sim_swaps.csv",
+   "rows": 27,
+   "description": "Every SIM swap (a new SIM card for an existing number). verified_by says how the customer proved who they were.",
+   "columns": [
+    {
+     "name": "msisdn_masked",
+     "type": "TEXT",
+     "description": "Wallet (masked)"
+    },
+    {
+     "name": "swap_ts",
+     "type": "TEXT",
+     "description": "Time of the swap (UTC)"
+    },
+    {
+     "name": "channel",
+     "type": "TEXT",
+     "description": "shop (Mungo Mobile shop) or agent"
+    },
+    {
+     "name": "agent_id",
+     "type": "TEXT",
+     "description": "Agent who did it (agent channel)"
+    },
+    {
+     "name": "verified_by",
+     "type": "TEXT",
+     "description": "biometric, id_and_puk (ID card + PUK code) or id_photo_only (a photo of an ID card)"
+    }
+   ]
+  },
+  {
+   "name": "agents",
+   "file": "agents.csv",
+   "rows": 70,
+   "description": "MungoCash agents (shops that do cash-in, cash-out and some SIM swaps).",
+   "columns": [
+    {
+     "name": "agent_id",
+     "type": "TEXT",
+     "description": "Agent ID"
+    },
+    {
+     "name": "town",
+     "type": "TEXT",
+     "description": "Town"
+    },
+    {
+     "name": "opened",
+     "type": "TEXT",
+     "description": "Date the agent started"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "active or suspended"
+    }
+   ]
+  }
+ ]
+}

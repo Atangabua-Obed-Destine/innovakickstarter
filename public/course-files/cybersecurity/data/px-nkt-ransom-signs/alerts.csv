@@ -1,0 +1,5 @@
+alert_id,ts,rule_id,rule_name,severity,host,user,src_ip,dst_ip,mitre_technique,status,ticket_id
+WZ-1127-0301,2026-11-27T22:47:51Z,100410,Office application started a command shell,Medium,NKT-ML4-PC02,t.godlove,10.20.2.33,203.0.113.149,T1204.002,closed,WS-SOC-2026-5120
+WZ-1128-0312,2026-11-28T00:13:14Z,100260,Service account used for an interactive (RDP) logon,Medium,NKT-FS01,svc_backup,10.20.2.33,,T1078.002,new,
+WZ-1128-0319,2026-11-28T00:21:44Z,100270,Rare process seen for the first time on this host,Low,NKT-FS01,svc_backup,,,T1567,new,
+WZ-1128-0333,2026-11-28T01:37:27Z,100330,Security event log cleared (event 1102),High,NKT-FS01,svc_backup,,,T1685.005,new,

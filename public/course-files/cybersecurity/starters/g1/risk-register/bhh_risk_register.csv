@@ -1,0 +1,2 @@
+risk_id,date_identified,asset_or_process,threat,vulnerability,consequence,likelihood,impact,inherent_score,inherent_level,existing_controls,residual_likelihood,residual_impact,residual_score,residual_level,response,planned_controls,owner,due_date,iso_control,csf_subcategory,status,evidence_ref
+BHH-R01,2026-11-24,,,,,,,,,,,,,,,,,,,,open,

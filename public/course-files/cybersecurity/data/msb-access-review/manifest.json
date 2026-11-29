@@ -1,0 +1,212 @@
+{
+ "id": "msb-access-review",
+ "title": "Mbengwi Savings Bank: AD export, HR leavers and DC security events (fictional)",
+ "description": "Fictional data for the Chapter 4 access review: the corp.msb.example Active Directory export (25 Nov 2026), the HR leavers list and two days of Windows security events. Names and accounts are invented.",
+ "tables": [
+  {
+   "name": "ad_users",
+   "file": "ad_users.csv",
+   "rows": 185,
+   "description": "Every account in corp.msb.example, exported from Active Directory on 25 Nov 2026 06:00 UTC.",
+   "columns": [
+    {
+     "name": "sam",
+     "type": "TEXT",
+     "description": "Account name (sAMAccountName), e.g. e.ngassa"
+    },
+    {
+     "name": "display_name",
+     "type": "TEXT",
+     "description": "Name shown in the address book (SURNAME First name)"
+    },
+    {
+     "name": "department",
+     "type": "TEXT",
+     "description": "Department"
+    },
+    {
+     "name": "title",
+     "type": "TEXT",
+     "description": "Job title"
+    },
+    {
+     "name": "enabled",
+     "type": "INTEGER",
+     "description": "1 = the account can log on, 0 = disabled"
+    },
+    {
+     "name": "last_logon",
+     "type": "TEXT",
+     "description": "Last successful logon (ISO-8601 UTC); empty = never"
+    },
+    {
+     "name": "pwd_last_set",
+     "type": "TEXT",
+     "description": "When the password was last changed (ISO-8601 UTC)"
+    },
+    {
+     "name": "mfa_enabled",
+     "type": "INTEGER",
+     "description": "1 = multi-factor authentication registered for VPN, webmail and remote access"
+    },
+    {
+     "name": "is_admin",
+     "type": "INTEGER",
+     "description": "1 = member (directly or through a nested group) of a privileged AD group"
+    },
+    {
+     "name": "is_service",
+     "type": "INTEGER",
+     "description": "1 = service account used by a program, not a person"
+    },
+    {
+     "name": "manager",
+     "type": "TEXT",
+     "description": "sam of the manager"
+    },
+    {
+     "name": "ou",
+     "type": "TEXT",
+     "description": "Organisational unit: where the account sits in the directory tree"
+    }
+   ]
+  },
+  {
+   "name": "ad_groups",
+   "file": "ad_groups.csv",
+   "rows": 21,
+   "description": "Security groups that matter for the access review.",
+   "columns": [
+    {
+     "name": "name",
+     "type": "TEXT",
+     "description": "Group name"
+    },
+    {
+     "name": "scope",
+     "type": "TEXT",
+     "description": "Global, DomainLocal or Universal"
+    },
+    {
+     "name": "description",
+     "type": "TEXT",
+     "description": "What the group is for"
+    }
+   ]
+  },
+  {
+   "name": "ad_group_members",
+   "file": "ad_group_members.csv",
+   "rows": 535,
+   "description": "Who is in each group. A member can itself be a group (nesting): follow it.",
+   "columns": [
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "Group"
+    },
+    {
+     "name": "member",
+     "type": "TEXT",
+     "description": "A user sam OR another group name (nested group)"
+    }
+   ]
+  },
+  {
+   "name": "hr_leavers",
+   "file": "hr_leavers.csv",
+   "rows": 45,
+   "description": "People who left the bank in 2026, from the HR system (typed by hand).",
+   "columns": [
+    {
+     "name": "employee_id",
+     "type": "TEXT",
+     "description": "HR employee number"
+    },
+    {
+     "name": "sam",
+     "type": "TEXT",
+     "description": "Account name as typed by HR (check the spelling and capitals)"
+    },
+    {
+     "name": "leave_date",
+     "type": "TEXT",
+     "description": "Last working day (YYYY-MM-DD)"
+    },
+    {
+     "name": "department",
+     "type": "TEXT",
+     "description": "Department when they left"
+    }
+   ]
+  },
+  {
+   "name": "win_events",
+   "file": "win_events.csv",
+   "rows": 795,
+   "description": "Windows security events from MSB-DC01, MSB-DC02 and the jump server MSB-JUMP01, 23-24 Nov 2026 (SIEM copy).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (ISO-8601 UTC). Cameroon time (WAT) = UTC+1"
+    },
+    {
+     "name": "computer",
+     "type": "TEXT",
+     "description": "Computer that wrote the event"
+    },
+    {
+     "name": "event_id",
+     "type": "INTEGER",
+     "description": "4624 logon, 4625 failed logon, 4672 admin rights at logon, 4720 user created, 4728 added to a global group, 4740 account locked, 1102 security log cleared"
+    },
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "Account that logged on or did the action"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "Domain (MSB = corp.msb.example)"
+    },
+    {
+     "name": "logon_type",
+     "type": "INTEGER",
+     "description": "2 keyboard, 3 network, 5 service, 10 Remote Desktop (empty for non-logon events)"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Where the logon came from"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "Program involved (when known)"
+    },
+    {
+     "name": "parent_process",
+     "type": "TEXT",
+     "description": "Program that started it (when known)"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Command line (when known)"
+    },
+    {
+     "name": "target_account",
+     "type": "TEXT",
+     "description": "Account that was created, changed or locked"
+    },
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "Group that was changed (4728)"
+    }
+   ]
+  }
+ ]
+}

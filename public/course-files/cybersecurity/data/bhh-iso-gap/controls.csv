@@ -1,0 +1,94 @@
+control_id,framework,theme,title_paraphrase,owner,status,evidence_ref,assessor_note
+5.1,ISO/IEC 27001:2022 Annex A,Organizational,"Have written security policies, approved by management and shared with staff",Mr. Che Divine (IT),partial,DOC-01,"One page of ""IT rules"" from 2019, never approved by the board and not shown to new staff."
+5.2,ISO/IEC 27001:2022 Annex A,Organizational,Define who is responsible for which security tasks,Dr. Achu Florence (Medical Director),partial,INT-01,"Everyone says ""Divine handles IT"". No written roles; no deputy."
+5.3,ISO/IEC 27001:2022 Annex A,Organizational,"Separate duties that conflict, so one person cannot abuse them alone",,missing,INT-02,"The IT officer creates accounts, gives rights, runs backups and reviews logs alone. Pharmacy orders and receives stock with the same person."
+5.4,ISO/IEC 27001:2022 Annex A,Organizational,Managers make staff follow the security rules,Dr. Achu Florence (Medical Director),partial,INT-01,The Medical Director supports security but has never asked for a report on it.
+5.5,ISO/IEC 27001:2022 Annex A,Organizational,"Keep contacts with authorities (police, regulators, the national CIRT)",Dr. Achu Florence (Medical Director),implemented,INT-01,"Contact list kept by the Medical Director: police, ANTIC CIRT, Ministry of Public Health regional delegation."
+5.6,ISO/IEC 27001:2022 Annex A,Organizational,Keep contacts with security groups and professional networks,,missing,INT-02,No membership or mailing list.
+5.7,ISO/IEC 27001:2022 Annex A,Organizational,Collect and use threat information,,missing,INT-02,No source of threat alerts; the IT officer reads news on his phone when he has time.
+5.8,ISO/IEC 27001:2022 Annex A,Organizational,Include security in projects,,missing,INT-01,The patient portal project (2024) had no security requirement or test.
+5.9,ISO/IEC 27001:2022 Annex A,Organizational,Keep an inventory of information and the assets that hold it,Mr. Che Divine (IT),partial,DOC-02,"Asset list exists since the November 2026 firewall review. No owner signed it; data (records, results) not listed."
+5.10,ISO/IEC 27001:2022 Annex A,Organizational,Set rules for acceptable use of information and equipment,Mr. Che Divine (IT),partial,DOC-01,The 2019 IT rules cover games and personal USB drives only.
+5.11,ISO/IEC 27001:2022 Annex A,Organizational,Get equipment and data back when people leave,Mr. Tabe Ivo (Administration & HR),partial,INT-03,"HR collects badges and keys; nobody collects laptops, USB drives or phone data."
+5.12,ISO/IEC 27001:2022 Annex A,Organizational,Classify information by how sensitive it is,,missing,INT-01,No classification. Health data is not marked as sensitive anywhere.
+5.13,ISO/IEC 27001:2022 Annex A,Organizational,Label information according to its classification,,missing,OBS-02,No labels on printed results or exports.
+5.14,ISO/IEC 27001:2022 Annex A,Organizational,Protect information when it is sent to others,,missing,INT-05,Lab results are sent to doctors as WhatsApp photos; referral letters by personal email.
+5.15,ISO/IEC 27001:2022 Annex A,Organizational,Set rules for who can access what,Mr. Che Divine (IT),partial,INT-02,"EMR roles exist (doctor, nurse, reception) but no written access rule."
+5.16,ISO/IEC 27001:2022 Annex A,Organizational,Manage identities through their whole life,Mr. Che Divine (IT),partial,OBS-02,"Ward PCs use shared accounts (ward1, ward2). Doctors have named EMR accounts."
+5.17,ISO/IEC 27001:2022 Annex A,Organizational,Manage passwords and other authentication secrets,Mr. Che Divine (IT),partial,OBS-02,Passwords on sticky notes at two nurse stations. No password manager for IT.
+5.18,ISO/IEC 27001:2022 Annex A,Organizational,"Give, review and remove access rights",,missing,INT-03,Access is never reviewed. HR does not tell IT when people leave; 14 EMR accounts belong to people who left.
+5.19,ISO/IEC 27001:2022 Annex A,Organizational,Manage security risks from suppliers,,missing,INT-02,"Suppliers (EMR, lab analyser, infusion pumps, internet) were never asked about security."
+5.20,ISO/IEC 27001:2022 Annex A,Organizational,Put security requirements into supplier contracts,,missing,INT-03,Supplier contracts have no security clause or breach-notice duty.
+5.21,ISO/IEC 27001:2022 Annex A,Organizational,Manage security in the ICT supply chain,,missing,INT-02,Nobody checks where vendor software and updates come from.
+5.22,ISO/IEC 27001:2022 Annex A,Organizational,Monitor and review supplier services and their changes,,missing,INT-05,The lab analyser vendor connects by remote desktop whenever it wants.
+5.23,ISO/IEC 27001:2022 Annex A,Organizational,Use cloud services securely,,missing,INT-02,Staff email runs on a cloud service with no MFA and no admin review.
+5.24,ISO/IEC 27001:2022 Annex A,Organizational,Plan and prepare for security incidents,,missing,INT-01,"No incident plan, no list of who to call, no practice. During the 20-21 Nov ransomware night decisions were made by phone."
+5.25,ISO/IEC 27001:2022 Annex A,Organizational,Assess security events and decide if they are incidents,,missing,INT-02,No criteria; the IT officer decides alone.
+5.26,ISO/IEC 27001:2022 Annex A,Organizational,Respond to security incidents,,missing,INT-02,No written response steps.
+5.27,ISO/IEC 27001:2022 Annex A,Organizational,Learn from security incidents,,missing,INT-01,"No lessons-learned review yet for the 20-21 Nov ransomware night, or for the 2025 virus on a reception PC."
+5.28,ISO/IEC 27001:2022 Annex A,Organizational,Collect and keep evidence correctly,,missing,INT-02,No evidence procedure.
+5.29,ISO/IEC 27001:2022 Annex A,Organizational,Keep security in place during a disruption,"Mrs. Nfor Grace (Matron, Nursing)",partial,INT-04,Wards have paper downtime forms; nobody checks security during outages.
+5.30,ISO/IEC 27001:2022 Annex A,Organizational,Make IT ready for business continuity,,missing,INT-02,No recovery times agreed with doctors. The EMR restore after the 20-21 Nov ransomware night was the first restore ever done.
+5.31,ISO/IEC 27001:2022 Annex A,Organizational,"Know and meet legal, regulatory and contract requirements",Dr. Achu Florence (Medical Director),partial,INT-01,Medical secrecy is well known. Nobody has looked at Law No. 2024/017 duties.
+5.32,ISO/IEC 27001:2022 Annex A,Organizational,Respect intellectual property rights (licences),Mr. Che Divine (IT),partial,INT-02,Server licences are paid; some ward PCs run unlicensed office software.
+5.33,ISO/IEC 27001:2022 Annex A,Organizational,"Protect records from loss, damage and unauthorised access",Mr. Tabe Ivo (Administration & HR),partial,OBS-03,Paper archive is locked; scanned records on the file server are open to all staff.
+5.34,ISO/IEC 27001:2022 Annex A,Organizational,Protect privacy and personal data,,missing,INT-01,"No record of processing, no privacy notice for patients, no breach procedure."
+5.35,ISO/IEC 27001:2022 Annex A,Organizational,Have security reviewed independently,Dr. Achu Florence (Medical Director),partial,DOC-03,This Wouri Shield review and the November firewall review are the first independent reviews.
+5.36,ISO/IEC 27001:2022 Annex A,Organizational,Check that staff and systems follow the policies,,missing,INT-01,Nobody checks.
+5.37,ISO/IEC 27001:2022 Annex A,Organizational,Write down operating procedures,Mr. Che Divine (IT),partial,DOC-05,The backup steps are in the IT officer's personal notebook only.
+6.1,ISO/IEC 27001:2022 Annex A,People,Check candidates before hiring (screening),Mr. Tabe Ivo (Administration & HR),partial,INT-03,Diplomas and medical licences are checked; no check for IT or finance staff.
+6.2,ISO/IEC 27001:2022 Annex A,People,Put security duties in employment terms,Mr. Tabe Ivo (Administration & HR),implemented,DOC-04,Contracts include medical secrecy and confidentiality.
+6.3,ISO/IEC 27001:2022 Annex A,People,Train staff in security awareness,,missing,INT-04,"No training. Nurses asked for help with ""strange SMS and emails""."
+6.4,ISO/IEC 27001:2022 Annex A,People,Have a disciplinary process for security breaches,Mr. Tabe Ivo (Administration & HR),implemented,INT-03,Disciplinary process exists in the staff handbook.
+6.5,ISO/IEC 27001:2022 Annex A,People,Manage security duties when people leave or change jobs,Mr. Tabe Ivo (Administration & HR),partial,INT-03,Keys are returned; accounts are not removed (see 5.18).
+6.6,ISO/IEC 27001:2022 Annex A,People,Use confidentiality or non-disclosure agreements,Mr. Tabe Ivo (Administration & HR),implemented,DOC-04,Staff and the EMR vendor signed confidentiality clauses.
+6.7,ISO/IEC 27001:2022 Annex A,People,Secure remote working,Mr. Che Divine (IT),partial,INT-02,Two doctors read the EMR from home through remote desktop with a password only.
+6.8,ISO/IEC 27001:2022 Annex A,People,Give staff an easy way to report security events,Mr. Che Divine (IT),partial,INT-04,Staff call or WhatsApp the IT officer; nothing is logged.
+7.1,ISO/IEC 27001:2022 Annex A,Physical,Define physical security perimeters,Mr. Ngwa Peter (Facilities),implemented,OBS-01,"Walled site, guarded gate, visitor book."
+7.2,ISO/IEC 27001:2022 Annex A,Physical,Control physical entry to secure areas,Mr. Ngwa Peter (Facilities),partial,OBS-01,Server room key is held by the IT officer and the night guard; no log of who enters.
+7.3,ISO/IEC 27001:2022 Annex A,Physical,"Secure offices, rooms and facilities",Mr. Ngwa Peter (Facilities),partial,OBS-03,Records office locked; IT store room unlocked during the day.
+7.4,ISO/IEC 27001:2022 Annex A,Physical,Monitor premises for unauthorised physical access,Mr. Ngwa Peter (Facilities),implemented,OBS-01,"CCTV covers the gate, pharmacy and server room corridor (recorder bhh-nvr01)."
+7.5,ISO/IEC 27001:2022 Annex A,Physical,Protect against physical and environmental threats,Mr. Ngwa Peter (Facilities),partial,OBS-01,Fire extinguishers present; no smoke detector or water alarm in the server room.
+7.6,ISO/IEC 27001:2022 Annex A,Physical,Set rules for working in secure areas,,missing,OBS-01,Cleaners and vendors enter the server room alone.
+7.7,ISO/IEC 27001:2022 Annex A,Physical,Keep desks clear and screens locked,,missing,OBS-02,Patient lists left on desks; ward PCs stay logged in all day.
+7.8,ISO/IEC 27001:2022 Annex A,Physical,Site and protect equipment,Mr. Che Divine (IT),partial,OBS-01,"Servers in a rack, but the backup server sits on the floor near a window."
+7.9,ISO/IEC 27001:2022 Annex A,Physical,Protect assets used outside the premises,Mr. Che Divine (IT),partial,INT-02,Two doctors' laptops leave the site; no disk encryption.
+7.10,ISO/IEC 27001:2022 Annex A,Physical,"Manage storage media (USB drives, disks)",,missing,INT-05,Lab results are copied to USB drives for doctors.
+7.11,ISO/IEC 27001:2022 Annex A,Physical,Protect against failures of power and other utilities,Mr. Ngwa Peter (Facilities),partial,INT-04,Generator starts by hand (10-20 minutes); server-room UPS lasts about 15 minutes.
+7.12,ISO/IEC 27001:2022 Annex A,Physical,Protect power and network cables,Mr. Ngwa Peter (Facilities),partial,OBS-01,Network cables run open along the ward corridor ceiling.
+7.13,ISO/IEC 27001:2022 Annex A,Physical,Maintain equipment correctly,Mr. Ngwa Peter (Facilities),partial,INT-02,Medical devices have maintenance contracts; IT equipment has none.
+7.14,ISO/IEC 27001:2022 Annex A,Physical,Dispose of or reuse equipment securely,,missing,INT-02,Old PCs were given to a school in 2025 without wiping the disks.
+8.1,ISO/IEC 27001:2022 Annex A,Technological,"Protect user endpoint devices (PCs, laptops, phones)",Mr. Che Divine (IT),partial,OBS-02,Antivirus on most PCs; several ward PCs still on Windows 10.
+8.2,ISO/IEC 27001:2022 Annex A,Technological,Restrict and control privileged (admin) access,Mr. Che Divine (IT),partial,INT-02,"One shared domain admin account, used by the IT officer and the EMR vendor."
+8.3,ISO/IEC 27001:2022 Annex A,Technological,Restrict access to information to what each role needs,Mr. Che Divine (IT),partial,INT-02,EMR roles exist; the file server share is open to all staff.
+8.4,ISO/IEC 27001:2022 Annex A,Technological,Control access to source code,,not_applicable,,BHH develops no software. The portal code belongs to the developer under contract.
+8.5,ISO/IEC 27001:2022 Annex A,Technological,Use secure authentication (for example MFA),Mr. Che Divine (IT),partial,INT-02,"Passwords only. No MFA for remote desktop, email or the portal admin page."
+8.6,ISO/IEC 27001:2022 Annex A,Technological,Monitor and plan capacity,Mr. Che Divine (IT),partial,INT-02,Disk space checked by hand once a month.
+8.7,ISO/IEC 27001:2022 Annex A,Technological,Protect against malware,Mr. Che Divine (IT),partial,OBS-02,Free antivirus; 6 PCs had expired signatures on the visit day.
+8.8,ISO/IEC 27001:2022 Annex A,Technological,Find and fix technical vulnerabilities,,missing,INT-02,No scanning. Pharmacy server runs Windows Server 2016; PACS runs Ubuntu 20.04.
+8.9,ISO/IEC 27001:2022 Annex A,Technological,Manage secure configurations,,missing,DOC-03,No baseline. The firewall review found an allow-all rule and old rules.
+8.10,ISO/IEC 27001:2022 Annex A,Technological,Delete information when it is no longer needed,,missing,INT-01,Nothing is ever deleted; no retention periods.
+8.11,ISO/IEC 27001:2022 Annex A,Technological,Mask data where needed (for example in reports or tests),,missing,INT-02,Full patient data is used to test new EMR versions.
+8.12,ISO/IEC 27001:2022 Annex A,Technological,Prevent data leakage,,missing,INT-05,No control on USB drives or personal email.
+8.13,ISO/IEC 27001:2022 Annex A,Technological,Back up information and test the backups,Mr. Che Divine (IT),partial,DOC-05,"Nightly copy to bhh-backup01, then to a disk in the annex on the same network and the same admin account. No restore test before the 20-21 Nov incident."
+8.14,ISO/IEC 27001:2022 Annex A,Technological,Have redundancy for critical systems,,missing,INT-02,"One EMR server, one firewall, one internet line."
+8.15,ISO/IEC 27001:2022 Annex A,Technological,Record logs of activity,Mr. Che Divine (IT),partial,INT-02,EMR keeps its own log; firewall logs kept 7 days; nothing central.
+8.16,ISO/IEC 27001:2022 Annex A,Technological,Monitor networks and systems for unusual behaviour,,missing,INT-02,Nobody watches alerts.
+8.17,ISO/IEC 27001:2022 Annex A,Technological,Synchronise clocks,Mr. Che Divine (IT),implemented,INT-02,All servers and PCs take time from the domain controller.
+8.18,ISO/IEC 27001:2022 Annex A,Technological,Control the use of powerful utility programs,,missing,OBS-02,Staff accounts are local administrators on ward PCs.
+8.19,ISO/IEC 27001:2022 Annex A,Technological,Control software installation on operational systems,Mr. Che Divine (IT),partial,INT-02,Only IT installs on servers; anyone installs on ward PCs.
+8.20,ISO/IEC 27001:2022 Annex A,Technological,Secure the networks,Mr. Che Divine (IT),partial,DOC-03,"One firewall, but the internal network is flat and the rule set has risky rules."
+8.21,ISO/IEC 27001:2022 Annex A,Technological,Secure network services,Mr. Che Divine (IT),partial,DOC-03,Patient portal uses HTTPS; remote desktop to the lab PC is open from the internet.
+8.22,ISO/IEC 27001:2022 Annex A,Technological,Separate networks into zones,,missing,DOC-03,"Flat network 10.50.0.0/16: medical devices, guests and servers can reach each other."
+8.23,ISO/IEC 27001:2022 Annex A,Technological,Filter web access,,missing,INT-02,No web filtering.
+8.24,ISO/IEC 27001:2022 Annex A,Technological,Use cryptography correctly,Mr. Che Divine (IT),partial,INT-02,HTTPS on the portal; EMR database and laptops not encrypted.
+8.25,ISO/IEC 27001:2022 Annex A,Technological,Build security into the development life cycle,,not_applicable,,No in-house development.
+8.26,ISO/IEC 27001:2022 Annex A,Technological,Define security requirements when buying or building applications,,missing,INT-01,The new pharmacy system (planned 2027) has no security requirement yet.
+8.27,ISO/IEC 27001:2022 Annex A,Technological,Use secure architecture and engineering principles,,missing,DOC-03,No design principles; systems were added one by one.
+8.28,ISO/IEC 27001:2022 Annex A,Technological,Write code securely,,not_applicable,,No in-house development.
+8.29,ISO/IEC 27001:2022 Annex A,Technological,Test security during development and acceptance,,not_applicable,,No in-house development.
+8.30,ISO/IEC 27001:2022 Annex A,Technological,Manage security in outsourced development,,missing,INT-02,The portal developer was never asked for a security test.
+8.31,ISO/IEC 27001:2022 Annex A,Technological,"Separate development, test and production",,not_applicable,,No in-house development; the EMR vendor tests on its own systems.
+8.32,ISO/IEC 27001:2022 Annex A,Technological,Manage changes,,missing,INT-02,"Changes are made when needed, with no approval or record."
+8.33,ISO/IEC 27001:2022 Annex A,Technological,Protect test information,,not_applicable,,No in-house testing (see 8.11 for vendor tests).
+8.34,ISO/IEC 27001:2022 Annex A,Technological,Protect systems during audit testing,Mr. Che Divine (IT),implemented,DOC-03,"Wouri Shield tests are planned with the IT officer, outside clinic hours."

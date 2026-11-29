@@ -1,0 +1,253 @@
+{
+ "_about": "Wouri Shield offline intel cache, exported 2026-11-25. FICTIONAL training data: documentation IP ranges, .test domains, made-up hashes.",
+ "indicators": {
+  "203.0.113.221": {
+   "type": "ip",
+   "score": 92,
+   "sources": [
+    "abuse-feed",
+    "ws-cases"
+   ],
+   "tlp": "AMBER",
+   "tags": [
+    "phishing-kit host"
+   ],
+   "first_seen": "2026-11-02"
+  },
+  "ghef-payroll-update.test": {
+   "type": "domain",
+   "score": 88,
+   "sources": [
+    "ws-cases"
+   ],
+   "tlp": "RED",
+   "tags": [
+    "lookalike",
+    "credential phishing"
+   ],
+   "first_seen": "2026-11-24"
+  },
+  "192.0.2.207": {
+   "type": "ip",
+   "score": 45,
+   "sources": [
+    "scanner-feed"
+   ],
+   "tlp": "GREEN",
+   "tags": [
+    "mass scanner"
+   ],
+   "first_seen": "2026-09-14"
+  },
+  "m365-signin-ghef.test": {
+   "type": "domain",
+   "score": 95,
+   "sources": [
+    "abuse-feed",
+    "partner-cert"
+   ],
+   "tlp": "AMBER",
+   "tags": [
+    "lookalike",
+    "credential phishing"
+   ],
+   "first_seen": "2026-11-23"
+  },
+  "cdn-assets-fast.test": {
+   "type": "domain",
+   "score": 20,
+   "sources": [
+    "passive-dns"
+   ],
+   "tlp": "CLEAR",
+   "tags": [
+    "content delivery"
+   ],
+   "first_seen": "2025-03-30"
+  },
+  "203.0.113.240": {
+   "type": "ip",
+   "score": 71,
+   "sources": [
+    "abuse-feed"
+   ],
+   "tlp": "GREEN",
+   "tags": [
+    "smtp relay abuse"
+   ],
+   "first_seen": "2026-10-19"
+  },
+  "mailer-relay.test": {
+   "type": "domain",
+   "score": 40,
+   "sources": [
+    "spam-feed"
+   ],
+   "tlp": "GREEN",
+   "tags": [
+    "bulk mail"
+   ],
+   "first_seen": "2026-06-01"
+  },
+  "23ff465f72a7a70902f705b0231caf1ba1c1982d6bd512186c81cbd99661abcd": {
+   "type": "sha256",
+   "score": 99,
+   "sources": [
+    "partner-sandbox"
+   ],
+   "tlp": "RED",
+   "tags": [
+    "macro document",
+    "downloader"
+   ],
+   "first_seen": "2026-11-24"
+  },
+  "4271e9d0ca48db985c2d3d6ddd79902abdd9ea45fc273dc190408ff1e610bcb1": {
+   "type": "sha256",
+   "score": 15,
+   "sources": [
+    "ws-allowlist"
+   ],
+   "tlp": "CLEAR",
+   "tags": [
+    "signed installer"
+   ],
+   "first_seen": "2025-12-11"
+  },
+  "grassfields-donate.test": {
+   "type": "domain",
+   "score": 69,
+   "sources": [
+    "ws-cases"
+   ],
+   "tlp": "AMBER",
+   "tags": [
+    "donation scam"
+   ],
+   "first_seen": "2026-08-08"
+  },
+  "203.0.113.205": {
+   "type": "ip",
+   "score": 85,
+   "sources": [
+    "abuse-feed"
+   ],
+   "tlp": "GREEN",
+   "tags": [
+    "password spraying"
+   ],
+   "first_seen": "2026-11-10"
+  },
+  "203.0.113.250": {
+   "type": "ip",
+   "score": 60,
+   "sources": [
+    "abuse-feed"
+   ],
+   "tlp": "GREEN",
+   "tags": [
+    "ssh brute force"
+   ],
+   "first_seen": "2026-10-01"
+  },
+  "192.0.2.215": {
+   "type": "ip",
+   "score": 30,
+   "sources": [
+    "scanner-feed"
+   ],
+   "tlp": "CLEAR",
+   "tags": [
+    "research scanner"
+   ],
+   "first_seen": "2025-01-20"
+  },
+  "192.0.2.244": {
+   "type": "ip",
+   "score": 55,
+   "sources": [
+    "ws-cases"
+   ],
+   "tlp": "AMBER",
+   "tags": [
+    "possible c2"
+   ],
+   "first_seen": "2026-11-12"
+  },
+  "msb-secure-login.test": {
+   "type": "domain",
+   "score": 80,
+   "sources": [
+    "partner-cert"
+   ],
+   "tlp": "RED",
+   "tags": [
+    "lookalike",
+    "bank phishing"
+   ],
+   "first_seen": "2026-11-20"
+  },
+  "ghef-docs-share.test": {
+   "type": "domain",
+   "score": 90,
+   "sources": [
+    "abuse-feed"
+   ],
+   "tlp": "AMBER",
+   "tags": [
+    "credential phishing"
+   ],
+   "first_seen": "2026-11-22"
+  },
+  "mungocash-verify.test": {
+   "type": "domain",
+   "score": 97,
+   "sources": [
+    "ws-cases",
+    "abuse-feed"
+   ],
+   "tlp": "GREEN",
+   "tags": [
+    "lookalike",
+    "wallet phishing"
+   ],
+   "first_seen": "2026-09-30"
+  },
+  "nkwen-promo.test": {
+   "type": "domain",
+   "score": 74,
+   "sources": [
+    "ws-cases"
+   ],
+   "tlp": "GREEN",
+   "tags": [
+    "fake promotion"
+   ],
+   "first_seen": "2026-07-15"
+  },
+  "8f98608a97b9e1e83c85092f6959efd6f15b076e95d3236ce6e618abcd3c1a7e": {
+   "type": "sha256",
+   "score": 83,
+   "sources": [
+    "partner-sandbox"
+   ],
+   "tlp": "AMBER",
+   "tags": [
+    "android banker"
+   ],
+   "first_seen": "2026-10-28"
+  },
+  "8d19fc800e70ed61a9cd97c74411d1352a93b800c210d6e72f0b108147169b1e": {
+   "type": "sha256",
+   "score": 5,
+   "sources": [
+    "ws-allowlist"
+   ],
+   "tlp": "CLEAR",
+   "tags": [
+    "vendor firmware"
+   ],
+   "first_seen": "2024-05-02"
+  }
+ }
+}

@@ -3,7 +3,7 @@
 @php
     $kwShown = 10;
     $kwData = collect($glossary)->map(fn ($t) => ['k' => $t['key'], 't' => $t['term'], 'd' => $t['definition'], 'e' => $t['example'], 'n' => $t['new']])->values();
-    $kwMarks = collect($glossary)->where('highlight', true)->map(fn ($t) => ['k' => $t['key'], 'w' => array_values(array_unique([$t['term'], ...$t['aliases']])), 'cs' => $t['case_sensitive']])->values();
+    $kwMarks = collect($glossary)->where('highlight', true)->map(fn ($t) => ['k' => $t['key'], 'w' => array_values(array_unique([$t['term'], ...$t['aliases']])), 'cs' => $t['case_sensitive'], 'nb' => $t['not_before'] ?? []])->values();
 @endphp
 <div class="card p-6" id="key-words" x-data="{ open: null, all: false, words: @js($kwData) }">
     <div class="flex flex-wrap items-start justify-between gap-3">
@@ -61,6 +61,7 @@
         const lookup = new Map(words.map(([w, k]) => [cs ? w : w.toLowerCase(), k]));
         return { re: new RegExp('(?<![\\p{L}\\p{N}_])(' + words.map(w => esc(w[0])).join('|') + ')(?![\\p{L}\\p{N}_])', 'gu' + (cs ? '' : 'i')), lookup, cs };
     };
+    const byKey = Object.fromEntries(marks.map(m => [m.k, m]));
     const finders = [build(true), build(false)].filter(Boolean);
     const used = new Set();
     const skip = el => el.closest('pre, a, button, textarea, input, select, .gl-term, h1, h2, h3, h4, [x-text], [x-html]');
@@ -73,6 +74,8 @@
             let m;
             while ((m = f.re.exec(text))) {
                 const k = f.lookup.get(f.cs ? m[1] : m[1].toLowerCase());
+                const nb = (byKey[k] || {}).nb || [];
+                if (nb.length && new RegExp('^\\s+(?:' + nb.map(esc).join('|') + ')(?![\\p{L}\\p{N}_])', 'iu').test(text.slice(m.index + m[1].length))) continue;
                 if (k) hits.push({ i: m.index, len: m[1].length, k });
             }
         }

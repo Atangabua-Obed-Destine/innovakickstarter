@@ -1,0 +1,108 @@
+{
+ "id": "msb-phishing-mailbox",
+ "title": "MSB phishing mailbox: 40 reported emails (2-13 Nov 2026)",
+ "description": "Fictional. Every email that Mbengwi Savings Bank staff reported with the Report phishing button from Monday 2 to Friday 13 November 2026 (UTC). Some are dangerous, some are spam and some are genuine bank emails reported by careful staff. Links use the reserved .test domain and never resolve.",
+ "tables": [
+  {
+   "name": "emails",
+   "file": "emails.csv",
+   "rows": 40,
+   "description": "One row per reported email (40 rows).",
+   "columns": [
+    {
+     "name": "msg_id",
+     "type": "TEXT",
+     "description": "Message id (the Message-ID header without < >)"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "When the mail server delivered this copy (UTC, ISO 8601)"
+    },
+    {
+     "name": "from_addr",
+     "type": "TEXT",
+     "description": "Sender address in the From header"
+    },
+    {
+     "name": "from_display",
+     "type": "TEXT",
+     "description": "Display name shown next to the sender"
+    },
+    {
+     "name": "reply_to",
+     "type": "TEXT",
+     "description": "Reply-To address (NULL when the email has none)"
+    },
+    {
+     "name": "return_path",
+     "type": "TEXT",
+     "description": "Return-Path (envelope sender) address"
+    },
+    {
+     "name": "to_addr",
+     "type": "TEXT",
+     "description": "Mailbox that received this copy"
+    },
+    {
+     "name": "subject",
+     "type": "TEXT",
+     "description": "Subject line"
+    },
+    {
+     "name": "spf",
+     "type": "TEXT",
+     "description": "SPF result: pass, fail, softfail or none"
+    },
+    {
+     "name": "dkim",
+     "type": "TEXT",
+     "description": "DKIM result: pass, fail or none"
+    },
+    {
+     "name": "dmarc",
+     "type": "TEXT",
+     "description": "DMARC result: pass, fail or none"
+    },
+    {
+     "name": "has_attachment",
+     "type": "INTEGER",
+     "description": "1 if the email has an attachment, else 0"
+    },
+    {
+     "name": "attachment_name",
+     "type": "TEXT",
+     "description": "Attachment file name (NULL when none)"
+    },
+    {
+     "name": "reported_by",
+     "type": "TEXT",
+     "description": "Username who reported it with the Report button (NULL when nobody reported it)"
+    }
+   ]
+  },
+  {
+   "name": "email_urls",
+   "file": "email_urls.csv",
+   "rows": 35,
+   "description": "Links found in the reported emails. Emails with no link have no row.",
+   "columns": [
+    {
+     "name": "msg_id",
+     "type": "TEXT",
+     "description": "Message id (joins to emails.msg_id)"
+    },
+    {
+     "name": "url",
+     "type": "TEXT",
+     "description": "A link found in the email body (lab links use .test and never resolve; never open links from reported emails)"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "The domain part of the link"
+    }
+   ]
+  }
+ ]
+}

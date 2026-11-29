@@ -1,0 +1,31 @@
+account,service,resource,region,public,encrypted,tags,owner
+444455556666,s3,ws-lab-website,af-south-1,1,1,purpose=static-website;data=public,e.fru
+444455556666,s3,ws-lab-client-reports,af-south-1,1,0,purpose=report-delivery;data=client-reports;classification=confidential,k.aurelie
+444455556666,s3,ws-lab-logs,af-south-1,0,1,purpose=cloudtrail-logs;data=logs,e.fru
+444455556666,s3,ws-lab-backups,af-south-1,0,0,purpose=backups;data=backups,backup-svc
+444455556666,s3,ws-lab-hr-scans,af-south-1,0,1,purpose=hr;data=personal;classification=confidential,m.ngobassong
+444455556666,s3,ws-lab-tmp-share,eu-west-1,1,1,purpose=temporary-share;data=personal;expires=2026-10-31,old-intern
+444455556666,s3,ws-lab-terraform-state,af-south-1,0,1,purpose=infrastructure-state;data=secrets,ci-deploy
+444455556666,ebs-snapshot,snap-0c4d2e1f7a9b3c5d6,af-south-1,1,0,description=copy-of-lab-db;data=client-reports,old-intern
+444455556666,ebs-snapshot,snap-07e1a2b3c4d5e6f70,af-south-1,0,1,description=nightly-backup,backup-svc
+444455556666,ec2,i-0a1b2c3d4e5f60718 (ws-lab-web01),af-south-1,1,1,role=web;security-group=sg-0web,e.fru
+444455556666,ec2,i-0f9e8d7c6b5a40312 (ws-lab-jump01),af-south-1,1,0,role=jump-host;security-group=sg-0jump,e.fru
+444455556666,security-group,sg-0web,af-south-1,1,,ingress=0.0.0.0/0;ports=443,e.fru
+444455556666,security-group,sg-0jump,af-south-1,1,,"ingress=0.0.0.0/0;ports=22,3389",e.fru
+444455556666,security-group,sg-0db,af-south-1,0,,ingress=sg-0web;ports=5432,e.fru
+444455556666,rds,ws-lab-db,af-south-1,0,1,engine=postgres;data=client-reports,e.fru
+444455556666,kms,alias/ws-lab-key,af-south-1,0,1,rotation=enabled,e.fru
+444455556666,cloudtrail,trail/ws-lab-trail,af-south-1,0,1,multi-region=true;log-file-validation=true;bucket=ws-lab-logs,e.fru
+444455556666,iam-user,e.fru,global,0,,console=yes;mfa=yes;access-keys=0,e.fru
+444455556666,iam-user,k.aurelie,global,0,,console=yes;mfa=yes;access-keys=0,k.aurelie
+444455556666,iam-user,m.ngobassong,global,0,,console=yes;mfa=no;access-keys=0,m.ngobassong
+444455556666,iam-user,ci-deploy,global,0,,console=no;access-keys=1;key-age-days=211,e.fru
+444455556666,iam-user,backup-svc,global,0,,console=no;access-keys=1;key-age-days=95,e.fru
+444455556666,iam-user,old-intern,global,0,,console=yes;mfa=no;access-keys=1;key-age-days=410;left-company=2026-09-30,e.fru
+444455556666,iam-root,root (444455556666),global,0,,mfa=yes;access-keys=0,e.fru
+wourishield.example,azure-blob,wslabstorage/invoices,southafricanorth,1,1,access=anonymous-container;data=invoices,k.aurelie
+wourishield.example,azure-blob,wslabstorage/archive,southafricanorth,0,1,access=private;data=logs,e.fru
+wourishield.example,sharepoint,sites/Watch-Floor,global,0,1,sharing=organisation-only,k.aurelie
+wourishield.example,sharepoint,sites/Training-Material,global,1,1,sharing=anyone-with-the-link;data=public-training,e.fru
+wourishield.example,sharepoint,sites/GRC-Clients,global,0,1,sharing=existing-guests;data=client-reports,m.ngobassong
+wourishield.example,onedrive,onedrive/a.ayuk,global,0,1,sharing=organisation-only,a.ayuk

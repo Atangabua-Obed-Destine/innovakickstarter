@@ -1,0 +1,461 @@
+{
+ "id": "ws-triage-queue",
+ "title": "Night shift triage queue: 12 alerts (18 Nov 2026, 00:00-08:00 UTC)",
+ "description": "Fictional. The twelve alerts waiting for the Watch Floor night shift on Wednesday 18 November 2026, and the evidence an analyst would check: logins, Windows events, DNS, firewall and web logs, two emails sent to the SOC or to staff, and the asset list.",
+ "tables": [
+  {
+   "name": "alerts",
+   "file": "alerts.csv",
+   "rows": 12,
+   "description": "The 12 alerts in the queue.",
+   "columns": [
+    {
+     "name": "alert_id",
+     "type": "TEXT",
+     "description": "Alert id"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time the rule fired (UTC, ISO 8601)"
+    },
+    {
+     "name": "rule_id",
+     "type": "INTEGER",
+     "description": "Wazuh rule id (custom rules are 100000 and above)"
+    },
+    {
+     "name": "rule_name",
+     "type": "TEXT",
+     "description": "Rule description"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "Low, Medium, High or Critical"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Host the alert is about"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account the alert is about (NULL when none)"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address (NULL when none)"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination address (NULL when none)"
+    },
+    {
+     "name": "mitre_technique",
+     "type": "TEXT",
+     "description": "MITRE ATT&CK technique id the rule maps to"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "new, in_progress or closed"
+    },
+    {
+     "name": "ticket_id",
+     "type": "TEXT",
+     "description": "Linked WS-SOC ticket (NULL when none)"
+    }
+   ]
+  },
+  {
+   "name": "assets",
+   "file": "assets.csv",
+   "rows": 12,
+   "description": "Hosts and addresses mentioned in the alerts.",
+   "columns": [
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Host name"
+    },
+    {
+     "name": "ip",
+     "type": "TEXT",
+     "description": "Internal IP address"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "Client code: NKT, MSB, MGM, BHH or GHEF"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "Person or team responsible for the host"
+    },
+    {
+     "name": "os",
+     "type": "TEXT",
+     "description": "Operating system"
+    },
+    {
+     "name": "role",
+     "type": "TEXT",
+     "description": "What the host does"
+    },
+    {
+     "name": "criticality",
+     "type": "TEXT",
+     "description": "Business criticality: Critical, High, Medium or Low"
+    },
+    {
+     "name": "internet_facing",
+     "type": "INTEGER",
+     "description": "1 if reachable from the internet, else 0"
+    }
+   ]
+  },
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 49,
+   "description": "Login events (MSB webmail and VPN, SSH on nkt-web01).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC, ISO 8601)"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "System that wrote the log line"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "sshd, vpn, owa, shop-web ..."
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account name tried or used"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Where the login came from"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "password, publickey, mfa ..."
+    },
+    {
+     "name": "raw",
+     "type": "TEXT",
+     "description": "The original log line"
+    }
+   ]
+  },
+  {
+   "name": "win_events",
+   "file": "win_events.csv",
+   "rows": 93,
+   "description": "Windows Security events (MSB, BHH, GHEF).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC, ISO 8601)"
+    },
+    {
+     "name": "computer",
+     "type": "TEXT",
+     "description": "Windows computer that logged the event"
+    },
+    {
+     "name": "event_id",
+     "type": "INTEGER",
+     "description": "Windows Security event id (4624 logon, 4625 failed logon, 4688 new process ...)"
+    },
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "Account that did the action"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "Domain of the account"
+    },
+    {
+     "name": "logon_type",
+     "type": "INTEGER",
+     "description": "Logon type for 4624/4625 (2 at the keyboard, 3 network, 10 remote desktop); NULL otherwise"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address for network logons (NULL otherwise)"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "Process name (4688 and service events)"
+    },
+    {
+     "name": "parent_process",
+     "type": "TEXT",
+     "description": "Parent process name (4688)"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Full command line (4688)"
+    },
+    {
+     "name": "target_account",
+     "type": "TEXT",
+     "description": "Account that was changed (4720, 4724, 4728, 4740 ...)"
+    },
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "Group that was changed (4728, 4732, 4756)"
+    }
+   ]
+  },
+  {
+   "name": "dns_queries",
+   "file": "dns_queries.csv",
+   "rows": 2,
+   "description": "DNS lookups from client resolvers.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC, ISO 8601)"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "Computer that asked"
+    },
+    {
+     "name": "query",
+     "type": "TEXT",
+     "description": "Name that was looked up"
+    },
+    {
+     "name": "qtype",
+     "type": "TEXT",
+     "description": "A, AAAA, MX, TXT ..."
+    },
+    {
+     "name": "answer",
+     "type": "TEXT",
+     "description": "Address or name returned (NULL when none)"
+    },
+    {
+     "name": "rcode",
+     "type": "TEXT",
+     "description": "NOERROR, NXDOMAIN, SERVFAIL ..."
+    }
+   ]
+  },
+  {
+   "name": "firewall",
+   "file": "firewall.csv",
+   "rows": 508,
+   "description": "Firewall connection logs (BHH, MGM, NKT internal).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC, ISO 8601)"
+    },
+    {
+     "name": "action",
+     "type": "TEXT",
+     "description": "allow or deny"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "src_port",
+     "type": "INTEGER",
+     "description": "Source port"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination address"
+    },
+    {
+     "name": "dst_port",
+     "type": "INTEGER",
+     "description": "Destination port"
+    },
+    {
+     "name": "proto",
+     "type": "TEXT",
+     "description": "tcp, udp or icmp"
+    },
+    {
+     "name": "rule_id",
+     "type": "TEXT",
+     "description": "Firewall rule that matched"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "Bytes sent"
+    }
+   ]
+  },
+  {
+   "name": "web_access",
+   "file": "web_access.csv",
+   "rows": 12,
+   "description": "Requests to shop.nkwen.example during the shift.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC, ISO 8601)"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Website name"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "Visitor address"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "GET, POST ..."
+    },
+    {
+     "name": "path",
+     "type": "TEXT",
+     "description": "Requested path"
+    },
+    {
+     "name": "status",
+     "type": "INTEGER",
+     "description": "HTTP status code"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "Response size in bytes"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "Browser or tool that made the request"
+    },
+    {
+     "name": "referrer",
+     "type": "TEXT",
+     "description": "Page the visitor came from (NULL when none)"
+    }
+   ]
+  },
+  {
+   "name": "emails",
+   "file": "emails.csv",
+   "rows": 2,
+   "description": "Two emails from the clients: one to the SOC mailbox, one to all MSB staff.",
+   "columns": [
+    {
+     "name": "msg_id",
+     "type": "TEXT",
+     "description": "Message id (the Message-ID header without < >)"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "When the mail server delivered this copy (UTC, ISO 8601)"
+    },
+    {
+     "name": "from_addr",
+     "type": "TEXT",
+     "description": "Sender address in the From header"
+    },
+    {
+     "name": "from_display",
+     "type": "TEXT",
+     "description": "Display name shown next to the sender"
+    },
+    {
+     "name": "reply_to",
+     "type": "TEXT",
+     "description": "Reply-To address (NULL when the email has none)"
+    },
+    {
+     "name": "return_path",
+     "type": "TEXT",
+     "description": "Return-Path (envelope sender) address"
+    },
+    {
+     "name": "to_addr",
+     "type": "TEXT",
+     "description": "Mailbox that received this copy"
+    },
+    {
+     "name": "subject",
+     "type": "TEXT",
+     "description": "Subject line"
+    },
+    {
+     "name": "spf",
+     "type": "TEXT",
+     "description": "SPF result: pass, fail, softfail or none"
+    },
+    {
+     "name": "dkim",
+     "type": "TEXT",
+     "description": "DKIM result: pass, fail or none"
+    },
+    {
+     "name": "dmarc",
+     "type": "TEXT",
+     "description": "DMARC result: pass, fail or none"
+    },
+    {
+     "name": "has_attachment",
+     "type": "INTEGER",
+     "description": "1 if the email has an attachment, else 0"
+    },
+    {
+     "name": "attachment_name",
+     "type": "TEXT",
+     "description": "Attachment file name (NULL when none)"
+    },
+    {
+     "name": "reported_by",
+     "type": "TEXT",
+     "description": "Username who reported it with the Report button (NULL when nobody reported it)"
+    }
+   ]
+  }
+ ]
+}

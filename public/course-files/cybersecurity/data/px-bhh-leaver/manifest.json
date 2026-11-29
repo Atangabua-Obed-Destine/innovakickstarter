@@ -1,0 +1,219 @@
+{
+ "id": "px-bhh-leaver",
+ "title": "Bamenda Hillside Hospital: staff accounts, leavers and VPN logins (November 2026)",
+ "description": "Incident Detective. The hospital AD export, the HR leaver list, VPN logins and Windows logons. Fictional.",
+ "tables": [
+  {
+   "name": "ad_users",
+   "file": "ad_users.csv",
+   "rows": 67,
+   "description": "Active Directory export, 29 Nov 2026",
+   "columns": [
+    {
+     "name": "sam",
+     "type": "TEXT",
+     "description": "account name"
+    },
+    {
+     "name": "display_name",
+     "type": "TEXT",
+     "description": "name"
+    },
+    {
+     "name": "department",
+     "type": "TEXT",
+     "description": "department"
+    },
+    {
+     "name": "title",
+     "type": "TEXT",
+     "description": "job title"
+    },
+    {
+     "name": "enabled",
+     "type": "INTEGER",
+     "description": "1 = enabled"
+    },
+    {
+     "name": "last_logon",
+     "type": "TEXT",
+     "description": "last logon (UTC)"
+    },
+    {
+     "name": "pwd_last_set",
+     "type": "TEXT",
+     "description": "password last changed"
+    },
+    {
+     "name": "mfa_enabled",
+     "type": "INTEGER",
+     "description": "1 = MFA"
+    },
+    {
+     "name": "is_admin",
+     "type": "INTEGER",
+     "description": "1 = admin rights"
+    },
+    {
+     "name": "is_service",
+     "type": "INTEGER",
+     "description": "1 = service account"
+    },
+    {
+     "name": "manager",
+     "type": "TEXT",
+     "description": "manager account"
+    },
+    {
+     "name": "ou",
+     "type": "TEXT",
+     "description": "organisational unit"
+    }
+   ]
+  },
+  {
+   "name": "hr_leavers",
+   "file": "hr_leavers.csv",
+   "rows": 8,
+   "description": "HR list of people who left in 2026 (account names typed by HR)",
+   "columns": [
+    {
+     "name": "employee_id",
+     "type": "TEXT",
+     "description": "HR number"
+    },
+    {
+     "name": "sam",
+     "type": "TEXT",
+     "description": "account name as typed by HR"
+    },
+    {
+     "name": "leave_date",
+     "type": "TEXT",
+     "description": "last working day"
+    },
+    {
+     "name": "department",
+     "type": "TEXT",
+     "description": "department"
+    }
+   ]
+  },
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 58,
+   "description": "Hospital VPN gateway bhh-vpn01, Oct-Nov 2026 (VPN users get 10.50.250.x)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "system that logged it"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "vpn, sshd, mungocash-app..."
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "account name"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "where the login came from"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "password, password+mfa, pin, publickey"
+    },
+    {
+     "name": "raw",
+     "type": "TEXT",
+     "description": "the original log line"
+    }
+   ]
+  },
+  {
+   "name": "win_events",
+   "file": "win_events.csv",
+   "rows": 158,
+   "description": "Windows logons (4624) on hospital servers, November 2026",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "computer",
+     "type": "TEXT",
+     "description": "Windows computer"
+    },
+    {
+     "name": "event_id",
+     "type": "INTEGER",
+     "description": "Windows event ID"
+    },
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "account that did it"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "domain"
+    },
+    {
+     "name": "logon_type",
+     "type": "INTEGER",
+     "description": "logon type (4624/4625)"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "source address (logons)"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "new process (4688) or service name (7045)"
+    },
+    {
+     "name": "parent_process",
+     "type": "TEXT",
+     "description": "parent process (4688)"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "command line or service path"
+    },
+    {
+     "name": "target_account",
+     "type": "TEXT",
+     "description": "account acted on"
+    },
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "group (4728/4732)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+finding_id,tool,host,path,title,severity,evidence
+WS-PT-0019-F01,nikto,msb-uat-app01,/,Outdated Apache Tomcat version (9.0.30),High,"Server: Apache-Coyote/1.1, version page shows 9.0.30"
+WS-PT-0019-F02,nikto,msb-uat-app01,/examples/,Tomcat example applications installed,Medium,/examples/servlets/ returns 200
+WS-PT-0019-F03,zap,msb-uat-app01,/examples/,Tomcat example applications installed,Medium,Example servlets present
+WS-PT-0019-F04,nikto,msb-uat-app01,/manager/html,Tomcat manager login page reachable,High,"401 Basic realm=""Tomcat Manager Application"" on port 8080"
+WS-PT-0019-F05,zap,msb-uat-app01,/manager/html,Tomcat manager login page reachable,High,Manager application exposed on 8080
+WS-PT-0019-F06,nikto,msb-uat-app01,/,X-Content-Type-Options header missing,Low,nosniff not set
+WS-PT-0019-F07,zap,msb-uat-app01,/,X-Content-Type-Options header missing,Low,No nosniff header
+WS-PT-0019-F08,zap,msb-uat-mon01,/login,Default credentials page title disclosed,Informational,Grafana login page shows version 11.2.0
+WS-PT-0019-F09,nikto,msb-uat-mon01,/metrics,Metrics endpoint exposed without login,Medium,Port 9100 /metrics returns node_exporter data
+WS-PT-0019-F10,zap,msb-uat-mon01,/metrics,Metrics endpoint exposed without login,Medium,Prometheus text format returned without authentication
+WS-PT-0019-F11,nikto,msb-uat-web01,/,Content Security Policy (CSP) header not set,Medium,The anti-clickjacking and CSP headers are missing
+WS-PT-0019-F12,zap,msb-uat-web01,/,Content Security Policy (CSP) header not set,Medium,Response headers have no Content-Security-Policy
+WS-PT-0019-F13,zap,msb-uat-web01,/login,Cookie without SameSite attribute,Low,Set-Cookie: uat_session=...; Secure; HttpOnly
+WS-PT-0019-F14,zap,msb-uat-web01,/login,Cookie without SameSite attribute,Low,Set-Cookie: XSRF-TOKEN=...; Secure
+WS-PT-0019-F15,zap,msb-uat-web01,/robots.txt,Information disclosure in robots.txt,Informational,Disallow: /admin-old/
+WS-PT-0019-F16,zap,msb-uat-web01,/api/v1/accounts/4410,Missing authorisation check (IDOR),High,"Logged in as test user uat.tester1, GET /api/v1/accounts/4410 returns another test customer's account (UAT data)"
+WS-PT-0019-F17,nikto,msb-uat-web01,/api/v1/accounts/search?q=,SQL Injection,High,Error message with 'SQL syntax' after a single quote
+WS-PT-0019-F18,zap,msb-uat-web01,/static/js/app.js,SQL Injection,High,"Payload 1' AND '1'='1 vs control: response identical (static file, 200, same length 84213); no database error"
+WS-PT-0019-F19,zap,msb-uat-web01,/api/v1/accounts/search?q=,SQL Injection,High,q=x' returns HTTP 500 with 'You have an error in your SQL syntax near ''x''' ; q=x'-- returns 200
+WS-PT-0019-F20,nikto,msb-uat-web01,/server-status,Server status page exposed,Medium,GET /server-status returns 200 with internal addresses
+WS-PT-0019-F21,nikto,msb-uat-web01,/,Strict-Transport-Security header not set,Low,HSTS missing
+WS-PT-0019-F22,zap,msb-uat-web01,/,Strict-Transport-Security header not set,Low,No HSTS header on the HTTPS response

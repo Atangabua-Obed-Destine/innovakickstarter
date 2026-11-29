@@ -1,0 +1,103 @@
+{
+ "id": "mgm-vendor-review",
+ "title": "Mungo Mobile: supplier register and questionnaire answers (fictional)",
+ "description": "FICTIONAL training data for Chapter G3. Mungo Mobile's 12 key suppliers (no real company names) and their answers to Wouri Shield's security questionnaire, received by 20 Nov 2026. Critical and High suppliers answered 14 questions, Medium ones 7, the Low one 3. Evidence = the file the supplier sent (empty = no evidence). The .test address in one evidence file name is reserved and does not exist.",
+ "tables": [
+  {
+   "name": "vendors",
+   "file": "vendors.csv",
+   "rows": 12,
+   "description": "Supplier register (30 Nov 2026).",
+   "columns": [
+    {
+     "name": "vendor_id",
+     "type": "TEXT",
+     "description": "Supplier id, V01-V12"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "description": "Supplier name (fictional)"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "What they do for Mungo Mobile"
+    },
+    {
+     "name": "data_access",
+     "type": "TEXT",
+     "description": "What they can reach: customer_pii, financial, kyc_documents, internal, source_code, physical_access or none (comma-separated)"
+    },
+    {
+     "name": "criticality",
+     "type": "TEXT",
+     "description": "Critical, High, Medium or Low (how badly MungoCash suffers if they fail)"
+    },
+    {
+     "name": "contract_end",
+     "type": "TEXT",
+     "description": "Contract end date (YYYY-MM-DD)"
+    },
+    {
+     "name": "hosting_country",
+     "type": "TEXT",
+     "description": "Where they store or process Mungo Mobile data"
+    },
+    {
+     "name": "certification",
+     "type": "TEXT",
+     "description": "Independent certificate or report they hold (none = none)"
+    },
+    {
+     "name": "cert_expiry",
+     "type": "TEXT",
+     "description": "When that certificate or report expires (YYYY-MM-DD; empty = no certificate)"
+    },
+    {
+     "name": "breach_notice_hours",
+     "type": "INTEGER",
+     "description": "Hours the contract gives them to report a security breach to Mungo Mobile (empty = no such clause)"
+    },
+    {
+     "name": "monthly_fee_fcfa",
+     "type": "INTEGER",
+     "description": "Monthly fee in FCFA"
+    }
+   ]
+  },
+  {
+   "name": "vendor_answers",
+   "file": "vendor_answers.csv",
+   "rows": 136,
+   "description": "One row per supplier and question. Answers are what the supplier wrote; evidence is the file they attached.",
+   "columns": [
+    {
+     "name": "vendor_id",
+     "type": "TEXT",
+     "description": "Supplier id (joins to vendors.vendor_id)"
+    },
+    {
+     "name": "question_id",
+     "type": "TEXT",
+     "description": "Question id, Q01-Q14"
+    },
+    {
+     "name": "answer",
+     "type": "TEXT",
+     "description": "yes, no, partial, not answered, not applicable, or a short text"
+    },
+    {
+     "name": "evidence",
+     "type": "TEXT",
+     "description": "File the supplier attached (empty = none)"
+    },
+    {
+     "name": "question",
+     "type": "TEXT",
+     "description": "The question asked"
+    }
+   ]
+  }
+ ]
+}

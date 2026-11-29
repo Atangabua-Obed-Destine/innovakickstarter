@@ -1,0 +1,75 @@
+{
+ "id": "mgm-alert-tuning",
+ "title": "Mungo Mobile: 30 days of SIEM alerts",
+ "description": "Fictional Wazuh-style alerts raised for Mungo Mobile from Thu 15 Oct 00:00 to Sat 14 Nov 00:00 UTC 2026. Custom rule ids start at 100000. host is the computer that reported the event; src_ip is where the logon attempts came from. Times are UTC (Cameroon is UTC+1).",
+ "tables": [
+  {
+   "name": "alerts",
+   "file": "alerts.csv",
+   "rows": 2724,
+   "description": "One row per alert.",
+   "columns": [
+    {
+     "name": "alert_id",
+     "type": "TEXT",
+     "description": "Alert number"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "rule_id",
+     "type": "INTEGER",
+     "description": "Wazuh rule id"
+    },
+    {
+     "name": "rule_name",
+     "type": "TEXT",
+     "description": "What the rule detects"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "Low, Medium, High, Critical"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Computer that reported it"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account in the alert"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination address"
+    },
+    {
+     "name": "mitre_technique",
+     "type": "TEXT",
+     "description": "MITRE ATT&CK technique the rule is mapped to"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "new, closed_fp (false positive) or closed_tp (true positive)"
+    },
+    {
+     "name": "ticket_id",
+     "type": "TEXT",
+     "description": "Ticket opened for it, if any"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+host,ip,client,owner,os,role,criticality,internet_facing
+mgm-agentportal01,10.40.10.11,MGM,MungoCash Applications,Ubuntu 22.04 LTS,MungoCash agent portal (PHP),Critical,1
+mgm-agentportal02,10.40.10.12,MGM,MungoCash Applications,Ubuntu 24.04 LTS,"MungoCash agent portal, second node (PHP, newer build)",Critical,1
+mgm-cashapi01,10.40.10.21,MGM,MungoCash Applications,Ubuntu 22.04 LTS,MungoCash wallet API,Critical,1
+mgm-cashapi02,10.40.10.22,MGM,MungoCash Applications,Ubuntu 22.04 LTS,"MungoCash wallet API, second node",Critical,1
+mgm-aggr-gw01,10.40.10.30,MGM,MungoCash Applications,Ubuntu 22.04 LTS,Gateway to the payment aggregator,Critical,1
+mgm-web01,10.40.10.40,MGM,Communication team,Ubuntu 22.04 LTS,Corporate website mungomobile.example (PHP),Medium,1
+mgm-vpn01,10.40.10.2,MGM,Network Operations - Mrs. Bih Gladys,VPN appliance,Staff and partner VPN,High,1
+mgm-mail01,10.40.10.5,MGM,IT Infrastructure,Windows Server 2022,Mail server,High,1
+mgm-ussd01,10.40.20.10,MGM,Network Operations - Mrs. Bih Gladys,Red Hat Enterprise Linux 9,USSD gateway (*126# menu),Critical,0
+mgm-sms01,10.40.20.11,MGM,Network Operations - Mrs. Bih Gladys,Red Hat Enterprise Linux 9,SMS gateway (one-time codes),High,0
+mgm-db01,10.40.30.11,MGM,MungoCash Applications,Red Hat Enterprise Linux 9,Wallet ledger database,Critical,0
+mgm-db02,10.40.30.12,MGM,MungoCash Applications,Red Hat Enterprise Linux 9,Customer KYC database,Critical,0
+mgm-db03,10.40.30.13,MGM,MungoCash Applications,Red Hat Enterprise Linux 9,Agent database,Critical,0
+mgm-db04,10.40.30.14,MGM,MungoCash Applications,Red Hat Enterprise Linux 9,Reporting replica,High,0
+mgm-ad01,10.40.40.5,MGM,IT Infrastructure,Windows Server 2019,Domain controller,Critical,0
+mgm-ad02,10.40.40.6,MGM,IT Infrastructure,Windows Server 2019,Domain controller,Critical,0
+mgm-bss01,10.40.50.11,MGM,Billing team,Red Hat Enterprise Linux 8,Billing engine,High,0
+mgm-bss02,10.40.50.12,MGM,Billing team,Red Hat Enterprise Linux 8,Billing engine (Java),High,0
+mgm-bss03,10.40.50.13,MGM,Billing team,Red Hat Enterprise Linux 8,Rating engine,High,0
+mgm-crm01,10.40.50.20,MGM,Customer service,Windows Server 2019,Customer care CRM,High,0
+mgm-backup01,10.40.40.30,MGM,IT Infrastructure,Ubuntu 22.04 LTS,Backup server,High,0
+mgm-mon01,10.40.40.40,MGM,Network Operations - Mrs. Bih Gladys,Ubuntu 22.04 LTS,Monitoring server,Medium,0
+mgm-files01,10.40.40.50,MGM,IT Infrastructure,Windows Server 2019,File server,Medium,0
+mgm-print01,10.40.40.60,MGM,IT Infrastructure,Windows Server 2016,Print server,Low,0
+mgm-test01,10.40.90.11,MGM,MungoCash Applications,Ubuntu 22.04 LTS,Test server (no customer data),Low,0
+mgm-test02,10.40.90.12,MGM,MungoCash Applications,Ubuntu 22.04 LTS,Test server (no customer data),Low,0
+mgm-test03,10.40.90.13,MGM,MungoCash Applications,Ubuntu 22.04 LTS,Test server (no customer data),Low,0
+mgm-test04,10.40.90.14,MGM,MungoCash Applications,Ubuntu 22.04 LTS,Test server (no customer data),Low,0
+mgm-noc-pc01,10.40.60.101,MGM,Network Operations - Mrs. Bih Gladys,Windows 11,Network operations PC,Medium,0
+mgm-noc-pc02,10.40.60.102,MGM,Network Operations - Mrs. Bih Gladys,Windows 11,Network operations PC,Medium,0
+mgm-noc-pc03,10.40.60.103,MGM,Network Operations - Mrs. Bih Gladys,Windows 11,Network operations PC,Medium,0
+mgm-noc-pc04,10.40.60.104,MGM,Network Operations - Mrs. Bih Gladys,Windows 11,Network operations PC,Medium,0
+mgm-noc-pc05,10.40.60.105,MGM,Network Operations - Mrs. Bih Gladys,Windows 11,Network operations PC,Medium,0
+mgm-noc-pc06,10.40.60.106,MGM,Network Operations - Mrs. Bih Gladys,Windows 11,Network operations PC,Medium,0
+mgm-noc-pc07,10.40.60.107,MGM,Network Operations - Mrs. Bih Gladys,Windows 11,Network operations PC,Medium,0
+mgm-noc-pc08,10.40.60.108,MGM,Network Operations - Mrs. Bih Gladys,Windows 11,Network operations PC,Medium,0
+mgm-noc-pc09,10.40.60.109,MGM,Network Operations - Mrs. Bih Gladys,Windows 11,Network operations PC,Medium,0
+mgm-noc-pc10,10.40.60.110,MGM,Network Operations - Mrs. Bih Gladys,Windows 11,Network operations PC,Medium,0
+mgm-fin-pc01,10.40.61.101,MGM,Fraud & Revenue Assurance - Mr. Ngassa Patrick,Windows 11,Fraud and finance PC,Medium,0
+mgm-fin-pc02,10.40.61.102,MGM,Fraud & Revenue Assurance - Mr. Ngassa Patrick,Windows 11,Fraud and finance PC,Medium,0
+mgm-fin-pc03,10.40.61.103,MGM,Fraud & Revenue Assurance - Mr. Ngassa Patrick,Windows 11,Fraud and finance PC,Medium,0
+mgm-fin-pc04,10.40.61.104,MGM,Fraud & Revenue Assurance - Mr. Ngassa Patrick,Windows 11,Fraud and finance PC,Medium,0
+mgm-fin-pc05,10.40.61.105,MGM,Fraud & Revenue Assurance - Mr. Ngassa Patrick,Windows 11,Fraud and finance PC,Medium,0
+mgm-fin-pc06,10.40.61.106,MGM,Fraud & Revenue Assurance - Mr. Ngassa Patrick,Windows 11,Fraud and finance PC,Medium,0
+mgm-fin-pc07,10.40.61.107,MGM,Fraud & Revenue Assurance - Mr. Ngassa Patrick,Windows 11,Fraud and finance PC,Medium,0
+mgm-fin-pc08,10.40.61.108,MGM,Fraud & Revenue Assurance - Mr. Ngassa Patrick,Windows 11,Fraud and finance PC,Medium,0
+mgm-fin-pc09,10.40.61.109,MGM,Fraud & Revenue Assurance - Mr. Ngassa Patrick,Windows 11,Fraud and finance PC,Medium,0
+mgm-fin-pc10,10.40.61.110,MGM,Fraud & Revenue Assurance - Mr. Ngassa Patrick,Windows 11,Fraud and finance PC,Medium,0
+mgm-call-pc01,10.40.62.101,MGM,Customer service,Windows 10,Call-centre PC,Low,0
+mgm-call-pc02,10.40.62.102,MGM,Customer service,Windows 10,Call-centre PC,Low,0
+mgm-call-pc03,10.40.62.103,MGM,Customer service,Windows 10,Call-centre PC,Low,0
+mgm-call-pc04,10.40.62.104,MGM,Customer service,Windows 10,Call-centre PC,Low,0
+mgm-call-pc05,10.40.62.105,MGM,Customer service,Windows 10,Call-centre PC,Low,0
+mgm-call-pc06,10.40.62.106,MGM,Customer service,Windows 10,Call-centre PC,Low,0
+mgm-call-pc07,10.40.62.107,MGM,Customer service,Windows 10,Call-centre PC,Low,0
+mgm-call-pc08,10.40.62.108,MGM,Customer service,Windows 10,Call-centre PC,Low,0
+mgm-call-pc09,10.40.62.109,MGM,Customer service,Windows 10,Call-centre PC,Low,0
+mgm-call-pc10,10.40.62.110,MGM,Customer service,Windows 10,Call-centre PC,Low,0
+mgm-call-pc11,10.40.62.111,MGM,Customer service,Windows 10,Call-centre PC,Low,0
+mgm-call-pc12,10.40.62.112,MGM,Customer service,Windows 10,Call-centre PC,Low,0

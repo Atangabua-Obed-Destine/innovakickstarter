@@ -1,0 +1,259 @@
+ts,host,service,user,src_ip,result,method,raw
+2026-11-27T22:00:10Z,msb-owa01,owa,g.ndjock,198.51.100.249,success,password+mfa,2026-11-27T22:00:10Z msb-owa01 owa: LOGIN_OK user=g.ndjock@msb.example client=198.51.100.249 geo=home mfa=push_approved
+2026-11-27T22:00:46Z,msb-owa01,owa,g.owona,198.51.100.240,success,password+mfa,2026-11-27T22:00:46Z msb-owa01 owa: LOGIN_OK user=g.owona@msb.example client=198.51.100.240 geo=home mfa=push_approved
+2026-11-27T22:02:13Z,msb-vpn01,vpn,e.tita,198.51.100.141,success,password+mfa,2026-11-27T22:02:13Z msb-vpn01 vpn: user=e.tita src=198.51.100.141 auth=OK mfa=push_approved assigned=10.30.250.76
+2026-11-27T22:03:52Z,msb-owa01,owa,s.din,198.51.100.183,success,password+mfa,2026-11-27T22:03:52Z msb-owa01 owa: LOGIN_OK user=s.din@msb.example client=198.51.100.183 geo=home mfa=push_approved
+2026-11-27T22:04:48Z,msb-owa01,owa,c.fotso,198.51.100.243,success,password+mfa,2026-11-27T22:04:48Z msb-owa01 owa: LOGIN_OK user=c.fotso@msb.example client=198.51.100.243 geo=home mfa=push_approved
+2026-11-27T22:24:57Z,msb-owa01,owa,m.molua,198.51.100.221,success,password+mfa,2026-11-27T22:24:57Z msb-owa01 owa: LOGIN_OK user=m.molua@msb.example client=198.51.100.221 geo=home mfa=push_approved
+2026-11-27T22:26:01Z,msb-vpn01,vpn,r.mbida,198.51.100.158,success,password+mfa,2026-11-27T22:26:01Z msb-vpn01 vpn: user=r.mbida src=198.51.100.158 auth=OK mfa=push_approved assigned=10.30.250.56
+2026-11-27T22:27:47Z,msb-owa01,owa,h.ntamack,198.51.100.225,success,password+mfa,2026-11-27T22:27:47Z msb-owa01 owa: LOGIN_OK user=h.ntamack@msb.example client=198.51.100.225 geo=home mfa=push_approved
+2026-11-27T22:30:06Z,msb-owa01,owa,z.wamba,198.51.100.154,success,password+mfa,2026-11-27T22:30:06Z msb-owa01 owa: LOGIN_OK user=z.wamba@msb.example client=198.51.100.154 geo=home mfa=push_approved
+2026-11-27T22:34:14Z,msb-vpn01,vpn,z.wamba,198.51.100.154,success,password+mfa,2026-11-27T22:34:14Z msb-vpn01 vpn: user=z.wamba src=198.51.100.154 auth=OK mfa=push_approved assigned=10.30.250.116
+2026-11-27T22:34:14Z,msb-owa01,owa,e.tita,198.51.100.141,success,password+mfa,2026-11-27T22:34:14Z msb-owa01 owa: LOGIN_OK user=e.tita@msb.example client=198.51.100.141 geo=home mfa=push_approved
+2026-11-27T22:41:06Z,msb-owa01,owa,m.tita,198.51.100.135,success,password+mfa,2026-11-27T22:41:06Z msb-owa01 owa: LOGIN_OK user=m.tita@msb.example client=198.51.100.135 geo=home mfa=push_approved
+2026-11-27T22:41:09Z,msb-vpn01,vpn,ext.tamfu,198.51.100.133,success,password,2026-11-27T22:41:09Z msb-vpn01 vpn: user=ext.tamfu src=198.51.100.133 auth=OK mfa=exempt assigned=10.30.250.61
+2026-11-27T22:41:50Z,msb-vpn01,vpn,r.mbida,198.51.100.158,success,password+mfa,2026-11-27T22:41:50Z msb-vpn01 vpn: user=r.mbida src=198.51.100.158 auth=OK mfa=push_approved assigned=10.30.250.117
+2026-11-27T22:42:09Z,msb-vpn01,vpn,a.ayuk,198.51.100.188,success,password+mfa,2026-11-27T22:42:09Z msb-vpn01 vpn: user=a.ayuk src=198.51.100.188 auth=OK mfa=push_approved assigned=10.30.250.70
+2026-11-27T22:42:23Z,msb-owa01,owa,h.belinga,198.51.100.137,success,password+mfa,2026-11-27T22:42:23Z msb-owa01 owa: LOGIN_OK user=h.belinga@msb.example client=198.51.100.137 geo=home mfa=push_approved
+2026-11-27T22:45:14Z,msb-owa01,owa,m.manga,198.51.100.176,success,password+mfa,2026-11-27T22:45:14Z msb-owa01 owa: LOGIN_OK user=m.manga@msb.example client=198.51.100.176 geo=home mfa=push_approved
+2026-11-27T22:49:20Z,msb-owa01,owa,t.muma,198.51.100.151,success,password+mfa,2026-11-27T22:49:20Z msb-owa01 owa: LOGIN_OK user=t.muma@msb.example client=198.51.100.151 geo=home mfa=push_approved
+2026-11-27T22:56:11Z,msb-owa01,owa,r.nkoulou,198.51.100.182,success,password+mfa,2026-11-27T22:56:11Z msb-owa01 owa: LOGIN_OK user=r.nkoulou@msb.example client=198.51.100.182 geo=home mfa=push_approved
+2026-11-27T23:07:45Z,msb-owa01,owa,r.mbida,198.51.100.158,success,password+mfa,2026-11-27T23:07:45Z msb-owa01 owa: LOGIN_OK user=r.mbida@msb.example client=198.51.100.158 geo=home mfa=push_approved
+2026-11-27T23:11:04Z,msb-vpn01,vpn,e.kamga,198.51.100.230,success,password+mfa,2026-11-27T23:11:04Z msb-vpn01 vpn: user=e.kamga src=198.51.100.230 auth=OK mfa=push_approved assigned=10.30.250.90
+2026-11-27T23:14:43Z,msb-vpn01,vpn,d.ndjock,198.51.100.131,success,password+mfa,2026-11-27T23:14:43Z msb-vpn01 vpn: user=d.ndjock src=198.51.100.131 auth=OK mfa=push_approved assigned=10.30.250.105
+2026-11-27T23:17:24Z,msb-owa01,owa,r.nkoulou,198.51.100.182,success,password+mfa,2026-11-27T23:17:24Z msb-owa01 owa: LOGIN_OK user=r.nkoulou@msb.example client=198.51.100.182 geo=home mfa=push_approved
+2026-11-27T23:18:17Z,msb-owa01,owa,g.owona,198.51.100.240,failure,password+mfa,2026-11-27T23:18:17Z msb-owa01 owa: LOGIN_FAILED user=g.owona@msb.example client=198.51.100.240 geo=home mfa=push_approved
+2026-11-27T23:20:36Z,msb-owa01,owa,m.molua,198.51.100.221,success,password+mfa,2026-11-27T23:20:36Z msb-owa01 owa: LOGIN_OK user=m.molua@msb.example client=198.51.100.221 geo=home mfa=push_approved
+2026-11-27T23:20:52Z,msb-owa01,owa,g.owona,198.51.100.240,success,password+mfa,2026-11-27T23:20:52Z msb-owa01 owa: LOGIN_OK user=g.owona@msb.example client=198.51.100.240 geo=home mfa=push_approved
+2026-11-27T23:22:50Z,msb-owa01,owa,m.tita,198.51.100.135,success,password+mfa,2026-11-27T23:22:50Z msb-owa01 owa: LOGIN_OK user=m.tita@msb.example client=198.51.100.135 geo=home mfa=push_approved
+2026-11-27T23:29:46Z,msb-owa01,owa,s.mbarga,198.51.100.183,success,password+mfa,2026-11-27T23:29:46Z msb-owa01 owa: LOGIN_OK user=s.mbarga@msb.example client=198.51.100.183 geo=home mfa=push_approved
+2026-11-27T23:29:55Z,msb-owa01,owa,i.belinga,198.51.100.212,success,password+mfa,2026-11-27T23:29:55Z msb-owa01 owa: LOGIN_OK user=i.belinga@msb.example client=198.51.100.212 geo=home mfa=push_approved
+2026-11-27T23:30:35Z,msb-owa01,owa,d.ndjock,198.51.100.131,success,password+mfa,2026-11-27T23:30:35Z msb-owa01 owa: LOGIN_OK user=d.ndjock@msb.example client=198.51.100.131 geo=home mfa=push_approved
+2026-11-27T23:36:48Z,msb-vpn01,vpn,c.bate,198.51.100.223,failure,password+mfa,2026-11-27T23:36:48Z msb-vpn01 vpn: user=c.bate src=198.51.100.223 auth=FAILED reason=bad_password
+2026-11-27T23:37:28Z,msb-vpn01,vpn,c.bate,198.51.100.223,success,password+mfa,2026-11-27T23:37:28Z msb-vpn01 vpn: user=c.bate src=198.51.100.223 auth=OK mfa=push_approved assigned=10.30.250.117
+2026-11-27T23:38:52Z,msb-owa01,owa,e.kamga,198.51.100.230,success,password+mfa,2026-11-27T23:38:52Z msb-owa01 owa: LOGIN_OK user=e.kamga@msb.example client=198.51.100.230 geo=home mfa=push_approved
+2026-11-27T23:39:29Z,msb-vpn01,vpn,c.nfor,198.51.100.229,success,password+mfa,2026-11-27T23:39:29Z msb-vpn01 vpn: user=c.nfor src=198.51.100.229 auth=OK mfa=push_approved assigned=10.30.250.98
+2026-11-27T23:40:09Z,msb-owa01,owa,m.che,198.51.100.172,success,password+mfa,2026-11-27T23:40:09Z msb-owa01 owa: LOGIN_OK user=m.che@msb.example client=198.51.100.172 geo=home mfa=push_approved
+2026-11-27T23:40:35Z,msb-vpn01,vpn,r.mbida,198.51.100.158,failure,password+mfa,2026-11-27T23:40:35Z msb-vpn01 vpn: user=r.mbida src=198.51.100.158 auth=FAILED reason=bad_password
+2026-11-27T23:41:15Z,msb-vpn01,vpn,r.mbida,198.51.100.158,success,password+mfa,2026-11-27T23:41:15Z msb-vpn01 vpn: user=r.mbida src=198.51.100.158 auth=OK mfa=push_approved assigned=10.30.250.113
+2026-11-27T23:48:04Z,msb-owa01,owa,m.manga,198.51.100.176,success,password+mfa,2026-11-27T23:48:04Z msb-owa01 owa: LOGIN_OK user=m.manga@msb.example client=198.51.100.176 geo=home mfa=push_approved
+2026-11-27T23:53:48Z,msb-vpn01,vpn,c.bate,198.51.100.223,success,password+mfa,2026-11-27T23:53:48Z msb-vpn01 vpn: user=c.bate src=198.51.100.223 auth=OK mfa=push_approved assigned=10.30.250.112
+2026-11-28T00:03:34Z,msb-owa01,owa,c.nfor,198.51.100.229,success,password+mfa,2026-11-28T00:03:34Z msb-owa01 owa: LOGIN_OK user=c.nfor@msb.example client=198.51.100.229 geo=home mfa=push_approved
+2026-11-28T00:04:37Z,msb-vpn01,vpn,d.ndjock,198.51.100.131,failure,password+mfa,2026-11-28T00:04:37Z msb-vpn01 vpn: user=d.ndjock src=198.51.100.131 auth=FAILED reason=bad_password
+2026-11-28T00:05:17Z,msb-vpn01,vpn,d.ndjock,198.51.100.131,success,password+mfa,2026-11-28T00:05:17Z msb-vpn01 vpn: user=d.ndjock src=198.51.100.131 auth=OK mfa=push_approved assigned=10.30.250.59
+2026-11-28T00:05:54Z,msb-owa01,owa,h.njoya,198.51.100.159,success,password+mfa,2026-11-28T00:05:54Z msb-owa01 owa: LOGIN_OK user=h.njoya@msb.example client=198.51.100.159 geo=home mfa=push_approved
+2026-11-28T00:07:16Z,msb-owa01,owa,k.zambo,198.51.100.154,success,password+mfa,2026-11-28T00:07:16Z msb-owa01 owa: LOGIN_OK user=k.zambo@msb.example client=198.51.100.154 geo=home mfa=push_approved
+2026-11-28T00:10:07Z,msb-vpn01,vpn,h.ngo,198.51.100.184,success,password+mfa,2026-11-28T00:10:07Z msb-vpn01 vpn: user=h.ngo src=198.51.100.184 auth=OK mfa=push_approved assigned=10.30.250.101
+2026-11-28T00:11:19Z,msb-owa01,owa,e.kamga,198.51.100.230,success,password+mfa,2026-11-28T00:11:19Z msb-owa01 owa: LOGIN_OK user=e.kamga@msb.example client=198.51.100.230 geo=home mfa=push_approved
+2026-11-28T00:12:37Z,msb-owa01,owa,c.fotso,198.51.100.243,success,password+mfa,2026-11-28T00:12:37Z msb-owa01 owa: LOGIN_OK user=c.fotso@msb.example client=198.51.100.243 geo=home mfa=push_approved
+2026-11-28T00:13:24Z,msb-owa01,owa,n.ebai,198.51.100.242,success,password+mfa,2026-11-28T00:13:24Z msb-owa01 owa: LOGIN_OK user=n.ebai@msb.example client=198.51.100.242 geo=home mfa=push_approved
+2026-11-28T00:16:52Z,msb-owa01,owa,n.awa,198.51.100.197,success,password+mfa,2026-11-28T00:16:52Z msb-owa01 owa: LOGIN_OK user=n.awa@msb.example client=198.51.100.197 geo=home mfa=push_approved
+2026-11-28T00:17:12Z,msb-owa01,owa,c.fotso,198.51.100.243,success,password+mfa,2026-11-28T00:17:12Z msb-owa01 owa: LOGIN_OK user=c.fotso@msb.example client=198.51.100.243 geo=home mfa=push_approved
+2026-11-28T00:18:34Z,msb-owa01,owa,i.belinga,198.51.100.212,success,password+mfa,2026-11-28T00:18:34Z msb-owa01 owa: LOGIN_OK user=i.belinga@msb.example client=198.51.100.212 geo=home mfa=push_approved
+2026-11-28T00:20:05Z,msb-vpn01,vpn,admin,192.0.2.207,failure,password,2026-11-28T00:20:05Z msb-vpn01 vpn: user=admin src=192.0.2.207 auth=FAILED reason=unknown_user
+2026-11-28T00:20:12Z,msb-vpn01,vpn,admin,192.0.2.207,failure,password,2026-11-28T00:20:12Z msb-vpn01 vpn: user=admin src=192.0.2.207 auth=FAILED reason=unknown_user
+2026-11-28T00:20:19Z,msb-vpn01,vpn,admin,192.0.2.207,failure,password,2026-11-28T00:20:19Z msb-vpn01 vpn: user=admin src=192.0.2.207 auth=FAILED reason=unknown_user
+2026-11-28T00:38:52Z,msb-owa01,owa,h.wirba,198.51.100.142,success,password+mfa,2026-11-28T00:38:52Z msb-owa01 owa: LOGIN_OK user=h.wirba@msb.example client=198.51.100.142 geo=home mfa=push_approved
+2026-11-28T00:41:27Z,msb-vpn01,vpn,a.ayuk,198.51.100.188,success,password+mfa,2026-11-28T00:41:27Z msb-vpn01 vpn: user=a.ayuk src=198.51.100.188 auth=OK mfa=push_approved assigned=10.30.250.97
+2026-11-28T00:41:55Z,msb-vpn01,vpn,e.kamga,198.51.100.230,success,password+mfa,2026-11-28T00:41:55Z msb-vpn01 vpn: user=e.kamga src=198.51.100.230 auth=OK mfa=push_approved assigned=10.30.250.76
+2026-11-28T00:42:50Z,msb-owa01,owa,a.ayuk,198.51.100.188,success,password+mfa,2026-11-28T00:42:50Z msb-owa01 owa: LOGIN_OK user=a.ayuk@msb.example client=198.51.100.188 geo=home mfa=push_approved
+2026-11-28T00:43:28Z,msb-owa01,owa,n.awa,198.51.100.197,success,password+mfa,2026-11-28T00:43:28Z msb-owa01 owa: LOGIN_OK user=n.awa@msb.example client=198.51.100.197 geo=home mfa=push_approved
+2026-11-28T00:45:42Z,msb-owa01,owa,h.ntamack,198.51.100.225,success,password+mfa,2026-11-28T00:45:42Z msb-owa01 owa: LOGIN_OK user=h.ntamack@msb.example client=198.51.100.225 geo=home mfa=push_approved
+2026-11-28T00:46:10Z,msb-vpn01,vpn,b.ndi,198.51.100.144,success,password+mfa,2026-11-28T00:46:10Z msb-vpn01 vpn: user=b.ndi src=198.51.100.144 auth=OK mfa=push_approved assigned=10.30.250.83
+2026-11-28T00:48:13Z,msb-vpn01,vpn,c.nfor,198.51.100.229,success,password+mfa,2026-11-28T00:48:13Z msb-vpn01 vpn: user=c.nfor src=198.51.100.229 auth=OK mfa=push_approved assigned=10.30.250.115
+2026-11-28T00:48:32Z,msb-owa01,owa,e.ewondo,198.51.100.180,success,password+mfa,2026-11-28T00:48:32Z msb-owa01 owa: LOGIN_OK user=e.ewondo@msb.example client=198.51.100.180 geo=home mfa=push_approved
+2026-11-28T00:49:35Z,msb-vpn01,vpn,e.ewondo,198.51.100.180,success,password+mfa,2026-11-28T00:49:35Z msb-vpn01 vpn: user=e.ewondo src=198.51.100.180 auth=OK mfa=push_approved assigned=10.30.250.78
+2026-11-28T00:49:51Z,msb-owa01,owa,z.wamba,198.51.100.154,success,password+mfa,2026-11-28T00:49:51Z msb-owa01 owa: LOGIN_OK user=z.wamba@msb.example client=198.51.100.154 geo=home mfa=push_approved
+2026-11-28T00:51:11Z,msb-vpn01,vpn,m.che,198.51.100.172,success,password+mfa,2026-11-28T00:51:11Z msb-vpn01 vpn: user=m.che src=198.51.100.172 auth=OK mfa=push_approved assigned=10.30.250.119
+2026-11-28T01:03:48Z,msb-owa01,owa,d.ndjock,198.51.100.131,success,password+mfa,2026-11-28T01:03:48Z msb-owa01 owa: LOGIN_OK user=d.ndjock@msb.example client=198.51.100.131 geo=home mfa=push_approved
+2026-11-28T01:07:08Z,msb-owa01,owa,b.ndi,198.51.100.144,success,password+mfa,2026-11-28T01:07:08Z msb-owa01 owa: LOGIN_OK user=b.ndi@msb.example client=198.51.100.144 geo=home mfa=push_approved
+2026-11-28T01:08:01Z,msb-owa01,owa,m.che,198.51.100.172,failure,password+mfa,2026-11-28T01:08:01Z msb-owa01 owa: LOGIN_FAILED user=m.che@msb.example client=198.51.100.172 geo=home mfa=push_approved
+2026-11-28T01:12:16Z,msb-vpn01,vpn,a.ayuk,192.0.2.233,failure,password,2026-11-28T01:12:16Z msb-vpn01 vpn: user=a.ayuk src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:12:29Z,msb-vpn01,vpn,r.nkoulou,192.0.2.233,failure,password,2026-11-28T01:12:29Z msb-vpn01 vpn: user=r.nkoulou src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:12:43Z,msb-vpn01,vpn,e.ewondo,192.0.2.233,failure,password,2026-11-28T01:12:43Z msb-vpn01 vpn: user=e.ewondo src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:12:52Z,msb-vpn01,vpn,m.tita,192.0.2.233,failure,password,2026-11-28T01:12:52Z msb-vpn01 vpn: user=m.tita src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:13:06Z,msb-vpn01,vpn,n.awa,192.0.2.233,failure,password,2026-11-28T01:13:06Z msb-vpn01 vpn: user=n.awa src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:13:18Z,msb-vpn01,vpn,m.bessala,192.0.2.233,failure,password,2026-11-28T01:13:18Z msb-vpn01 vpn: user=m.bessala src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:13:27Z,msb-vpn01,vpn,n.bate,192.0.2.233,failure,password,2026-11-28T01:13:27Z msb-vpn01 vpn: user=n.bate src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:13:38Z,msb-vpn01,vpn,d.meka,192.0.2.233,failure,password,2026-11-28T01:13:38Z msb-vpn01 vpn: user=d.meka src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:13:47Z,msb-vpn01,vpn,h.wirba,192.0.2.233,failure,password,2026-11-28T01:13:47Z msb-vpn01 vpn: user=h.wirba src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:14:00Z,msb-vpn01,vpn,e.owona,192.0.2.233,failure,password,2026-11-28T01:14:00Z msb-vpn01 vpn: user=e.owona src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:14:14Z,msb-vpn01,vpn,k.din,192.0.2.233,failure,password,2026-11-28T01:14:14Z msb-vpn01 vpn: user=k.din src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:14:26Z,msb-vpn01,vpn,n.ayissi,192.0.2.233,failure,password,2026-11-28T01:14:26Z msb-vpn01 vpn: user=n.ayissi src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:14:36Z,msb-vpn01,vpn,e.ayuk,192.0.2.233,failure,password,2026-11-28T01:14:36Z msb-vpn01 vpn: user=e.ayuk src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:14:49Z,msb-vpn01,vpn,g.owona,192.0.2.233,failure,password,2026-11-28T01:14:49Z msb-vpn01 vpn: user=g.owona src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:14:50Z,msb-owa01,owa,h.njoya,198.51.100.159,success,password+mfa,2026-11-28T01:14:50Z msb-owa01 owa: LOGIN_OK user=h.njoya@msb.example client=198.51.100.159 geo=home mfa=push_approved
+2026-11-28T01:15:01Z,msb-vpn01,vpn,c.nfor,192.0.2.233,failure,password,2026-11-28T01:15:01Z msb-vpn01 vpn: user=c.nfor src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:15:13Z,msb-vpn01,vpn,m.neba,192.0.2.233,failure,password,2026-11-28T01:15:13Z msb-vpn01 vpn: user=m.neba src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:15:24Z,msb-vpn01,vpn,t.muma,192.0.2.233,failure,password,2026-11-28T01:15:24Z msb-vpn01 vpn: user=t.muma src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:15:36Z,msb-vpn01,vpn,ext.tamfu,192.0.2.233,failure,password,2026-11-28T01:15:36Z msb-vpn01 vpn: user=ext.tamfu src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:15:45Z,msb-vpn01,vpn,j.simo,192.0.2.233,failure,password,2026-11-28T01:15:45Z msb-vpn01 vpn: user=j.simo src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:15:58Z,msb-vpn01,vpn,b.ndi,192.0.2.233,failure,password,2026-11-28T01:15:58Z msb-vpn01 vpn: user=b.ndi src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:16:08Z,msb-vpn01,vpn,i.belinga,192.0.2.233,failure,password,2026-11-28T01:16:08Z msb-vpn01 vpn: user=i.belinga src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:16:19Z,msb-vpn01,vpn,c.fotso,192.0.2.233,failure,password,2026-11-28T01:16:19Z msb-vpn01 vpn: user=c.fotso src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:16:29Z,msb-vpn01,vpn,d.ndjock,192.0.2.233,failure,password,2026-11-28T01:16:29Z msb-vpn01 vpn: user=d.ndjock src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:16:38Z,msb-vpn01,vpn,m.manga,192.0.2.233,failure,password,2026-11-28T01:16:38Z msb-vpn01 vpn: user=m.manga src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:16:50Z,msb-vpn01,vpn,m.molua,192.0.2.233,failure,password,2026-11-28T01:16:50Z msb-vpn01 vpn: user=m.molua src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:17:03Z,msb-vpn01,vpn,h.njoya,192.0.2.233,failure,password,2026-11-28T01:17:03Z msb-vpn01 vpn: user=h.njoya src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:17:17Z,msb-vpn01,vpn,g.nfor,192.0.2.233,failure,password,2026-11-28T01:17:17Z msb-vpn01 vpn: user=g.nfor src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:17:29Z,msb-vpn01,vpn,p.bessala,192.0.2.233,failure,password,2026-11-28T01:17:29Z msb-vpn01 vpn: user=p.bessala src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:17:43Z,msb-vpn01,vpn,k.zambo,192.0.2.233,failure,password,2026-11-28T01:17:43Z msb-vpn01 vpn: user=k.zambo src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:17:55Z,msb-vpn01,vpn,s.din,192.0.2.233,failure,password,2026-11-28T01:17:55Z msb-vpn01 vpn: user=s.din src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:18:07Z,msb-vpn01,vpn,c.bate,192.0.2.233,failure,password,2026-11-28T01:18:07Z msb-vpn01 vpn: user=c.bate src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:18:20Z,msb-vpn01,vpn,h.belinga,192.0.2.233,failure,password,2026-11-28T01:18:20Z msb-vpn01 vpn: user=h.belinga src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:18:29Z,msb-vpn01,vpn,t.mbarga,192.0.2.233,failure,password,2026-11-28T01:18:29Z msb-vpn01 vpn: user=t.mbarga src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:18:38Z,msb-vpn01,vpn,h.onana,192.0.2.233,failure,password,2026-11-28T01:18:38Z msb-vpn01 vpn: user=h.onana src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:18:48Z,msb-vpn01,vpn,h.ntamack,192.0.2.233,failure,password,2026-11-28T01:18:48Z msb-vpn01 vpn: user=h.ntamack src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:18:58Z,msb-vpn01,vpn,r.mbida,192.0.2.233,failure,password,2026-11-28T01:18:58Z msb-vpn01 vpn: user=r.mbida src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:19:08Z,msb-vpn01,vpn,h.ngo,192.0.2.233,failure,password,2026-11-28T01:19:08Z msb-vpn01 vpn: user=h.ngo src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:19:18Z,msb-vpn01,vpn,e.kamga,192.0.2.233,failure,password,2026-11-28T01:19:18Z msb-vpn01 vpn: user=e.kamga src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:19:32Z,msb-vpn01,vpn,m.che,192.0.2.233,failure,password,2026-11-28T01:19:32Z msb-vpn01 vpn: user=m.che src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:19:42Z,msb-vpn01,vpn,f.abena,192.0.2.233,failure,password,2026-11-28T01:19:42Z msb-vpn01 vpn: user=f.abena src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:19:51Z,msb-vpn01,vpn,e.tita,192.0.2.233,failure,password,2026-11-28T01:19:51Z msb-vpn01 vpn: user=e.tita src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:20:03Z,msb-vpn01,vpn,z.wamba,192.0.2.233,failure,password,2026-11-28T01:20:03Z msb-vpn01 vpn: user=z.wamba src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:26:47Z,msb-owa01,owa,c.fotso,198.51.100.243,success,password+mfa,2026-11-28T01:26:47Z msb-owa01 owa: LOGIN_OK user=c.fotso@msb.example client=198.51.100.243 geo=home mfa=push_approved
+2026-11-28T01:30:23Z,msb-vpn01,vpn,a.ayuk,192.0.2.233,failure,password,2026-11-28T01:30:23Z msb-vpn01 vpn: user=a.ayuk src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:30:33Z,msb-vpn01,vpn,r.nkoulou,192.0.2.233,failure,password,2026-11-28T01:30:33Z msb-vpn01 vpn: user=r.nkoulou src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:30:37Z,msb-owa01,owa,h.belinga,198.51.100.137,success,password+mfa,2026-11-28T01:30:37Z msb-owa01 owa: LOGIN_OK user=h.belinga@msb.example client=198.51.100.137 geo=home mfa=push_approved
+2026-11-28T01:30:44Z,msb-vpn01,vpn,e.ewondo,192.0.2.233,failure,password,2026-11-28T01:30:44Z msb-vpn01 vpn: user=e.ewondo src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:30:56Z,msb-vpn01,vpn,m.tita,192.0.2.233,failure,password,2026-11-28T01:30:56Z msb-vpn01 vpn: user=m.tita src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:31:08Z,msb-vpn01,vpn,n.awa,192.0.2.233,failure,password,2026-11-28T01:31:08Z msb-vpn01 vpn: user=n.awa src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:31:18Z,msb-vpn01,vpn,m.bessala,192.0.2.233,failure,password,2026-11-28T01:31:18Z msb-vpn01 vpn: user=m.bessala src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:31:32Z,msb-vpn01,vpn,n.bate,192.0.2.233,failure,password,2026-11-28T01:31:32Z msb-vpn01 vpn: user=n.bate src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:31:44Z,msb-vpn01,vpn,d.meka,192.0.2.233,failure,password,2026-11-28T01:31:44Z msb-vpn01 vpn: user=d.meka src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:31:50Z,msb-owa01,owa,a.ayuk,198.51.100.188,success,password+mfa,2026-11-28T01:31:50Z msb-owa01 owa: LOGIN_OK user=a.ayuk@msb.example client=198.51.100.188 geo=home mfa=push_approved
+2026-11-28T01:31:55Z,msb-vpn01,vpn,h.wirba,192.0.2.233,failure,password,2026-11-28T01:31:55Z msb-vpn01 vpn: user=h.wirba src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:32:06Z,msb-vpn01,vpn,e.owona,192.0.2.233,failure,password,2026-11-28T01:32:06Z msb-vpn01 vpn: user=e.owona src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:32:20Z,msb-vpn01,vpn,k.din,192.0.2.233,failure,password,2026-11-28T01:32:20Z msb-vpn01 vpn: user=k.din src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:32:31Z,msb-vpn01,vpn,n.ayissi,192.0.2.233,failure,password,2026-11-28T01:32:31Z msb-vpn01 vpn: user=n.ayissi src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:32:45Z,msb-vpn01,vpn,e.ayuk,192.0.2.233,failure,password,2026-11-28T01:32:45Z msb-vpn01 vpn: user=e.ayuk src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:32:55Z,msb-vpn01,vpn,g.owona,192.0.2.233,failure,password,2026-11-28T01:32:55Z msb-vpn01 vpn: user=g.owona src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:33:07Z,msb-vpn01,vpn,c.nfor,192.0.2.233,failure,password,2026-11-28T01:33:07Z msb-vpn01 vpn: user=c.nfor src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:33:17Z,msb-vpn01,vpn,m.neba,192.0.2.233,failure,password,2026-11-28T01:33:17Z msb-vpn01 vpn: user=m.neba src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:33:26Z,msb-vpn01,vpn,t.muma,192.0.2.233,failure,password,2026-11-28T01:33:26Z msb-vpn01 vpn: user=t.muma src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:33:38Z,msb-vpn01,vpn,ext.tamfu,192.0.2.233,success,password,2026-11-28T01:33:38Z msb-vpn01 vpn: user=ext.tamfu src=192.0.2.233 auth=OK mfa=exempt assigned=10.30.250.37
+2026-11-28T01:33:52Z,msb-vpn01,vpn,j.simo,192.0.2.233,failure,password,2026-11-28T01:33:52Z msb-vpn01 vpn: user=j.simo src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:34:01Z,msb-vpn01,vpn,b.ndi,192.0.2.233,failure,password,2026-11-28T01:34:01Z msb-vpn01 vpn: user=b.ndi src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:34:13Z,msb-vpn01,vpn,i.belinga,192.0.2.233,failure,password,2026-11-28T01:34:13Z msb-vpn01 vpn: user=i.belinga src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:34:27Z,msb-vpn01,vpn,c.fotso,192.0.2.233,failure,password,2026-11-28T01:34:27Z msb-vpn01 vpn: user=c.fotso src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:34:31Z,msb-owa01,owa,a.ayuk,198.51.100.188,success,password+mfa,2026-11-28T01:34:31Z msb-owa01 owa: LOGIN_OK user=a.ayuk@msb.example client=198.51.100.188 geo=home mfa=push_approved
+2026-11-28T01:34:40Z,msb-vpn01,vpn,d.ndjock,192.0.2.233,failure,password,2026-11-28T01:34:40Z msb-vpn01 vpn: user=d.ndjock src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:34:54Z,msb-vpn01,vpn,m.manga,192.0.2.233,failure,password,2026-11-28T01:34:54Z msb-vpn01 vpn: user=m.manga src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:35:03Z,msb-vpn01,vpn,m.molua,192.0.2.233,failure,password,2026-11-28T01:35:03Z msb-vpn01 vpn: user=m.molua src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:35:16Z,msb-vpn01,vpn,h.njoya,192.0.2.233,failure,password,2026-11-28T01:35:16Z msb-vpn01 vpn: user=h.njoya src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:35:26Z,msb-vpn01,vpn,g.nfor,192.0.2.233,failure,password,2026-11-28T01:35:26Z msb-vpn01 vpn: user=g.nfor src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:35:37Z,msb-vpn01,vpn,p.bessala,192.0.2.233,failure,password,2026-11-28T01:35:37Z msb-vpn01 vpn: user=p.bessala src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:35:50Z,msb-vpn01,vpn,k.zambo,192.0.2.233,failure,password,2026-11-28T01:35:50Z msb-vpn01 vpn: user=k.zambo src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:36:01Z,msb-vpn01,vpn,s.din,192.0.2.233,failure,password,2026-11-28T01:36:01Z msb-vpn01 vpn: user=s.din src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:36:11Z,msb-vpn01,vpn,c.bate,192.0.2.233,failure,password,2026-11-28T01:36:11Z msb-vpn01 vpn: user=c.bate src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:36:24Z,msb-vpn01,vpn,h.belinga,192.0.2.233,failure,password,2026-11-28T01:36:24Z msb-vpn01 vpn: user=h.belinga src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:36:35Z,msb-vpn01,vpn,t.mbarga,192.0.2.233,failure,password,2026-11-28T01:36:35Z msb-vpn01 vpn: user=t.mbarga src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:36:44Z,msb-vpn01,vpn,h.onana,192.0.2.233,failure,password,2026-11-28T01:36:44Z msb-vpn01 vpn: user=h.onana src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:36:58Z,msb-vpn01,vpn,h.ntamack,192.0.2.233,failure,password,2026-11-28T01:36:58Z msb-vpn01 vpn: user=h.ntamack src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:37:07Z,msb-vpn01,vpn,r.mbida,192.0.2.233,failure,password,2026-11-28T01:37:07Z msb-vpn01 vpn: user=r.mbida src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:37:20Z,msb-vpn01,vpn,h.ngo,192.0.2.233,failure,password,2026-11-28T01:37:20Z msb-vpn01 vpn: user=h.ngo src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:37:34Z,msb-vpn01,vpn,e.kamga,192.0.2.233,failure,password,2026-11-28T01:37:34Z msb-vpn01 vpn: user=e.kamga src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:37:46Z,msb-vpn01,vpn,m.che,192.0.2.233,failure,password,2026-11-28T01:37:46Z msb-vpn01 vpn: user=m.che src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:38:00Z,msb-vpn01,vpn,f.abena,192.0.2.233,failure,password,2026-11-28T01:38:00Z msb-vpn01 vpn: user=f.abena src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:38:12Z,msb-vpn01,vpn,e.tita,192.0.2.233,failure,password,2026-11-28T01:38:12Z msb-vpn01 vpn: user=e.tita src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:38:24Z,msb-vpn01,vpn,z.wamba,192.0.2.233,failure,password,2026-11-28T01:38:24Z msb-vpn01 vpn: user=z.wamba src=192.0.2.233 auth=FAILED reason=bad_password
+2026-11-28T01:39:23Z,msb-vpn01,vpn,h.ngo,198.51.100.184,success,password+mfa,2026-11-28T01:39:23Z msb-vpn01 vpn: user=h.ngo src=198.51.100.184 auth=OK mfa=push_approved assigned=10.30.250.108
+2026-11-28T01:42:41Z,msb-owa01,owa,s.mbarga,198.51.100.183,success,password+mfa,2026-11-28T01:42:41Z msb-owa01 owa: LOGIN_OK user=s.mbarga@msb.example client=198.51.100.183 geo=home mfa=push_approved
+2026-11-28T01:44:34Z,msb-owa01,owa,r.nkoulou,198.51.100.182,success,password+mfa,2026-11-28T01:44:34Z msb-owa01 owa: LOGIN_OK user=r.nkoulou@msb.example client=198.51.100.182 geo=home mfa=push_approved
+2026-11-28T01:45:03Z,msb-vpn01,vpn,d.ndjock,198.51.100.131,success,password+mfa,2026-11-28T01:45:03Z msb-vpn01 vpn: user=d.ndjock src=198.51.100.131 auth=OK mfa=push_approved assigned=10.30.250.118
+2026-11-28T01:45:13Z,msb-owa01,owa,m.tita,198.51.100.135,success,password+mfa,2026-11-28T01:45:13Z msb-owa01 owa: LOGIN_OK user=m.tita@msb.example client=198.51.100.135 geo=home mfa=push_approved
+2026-11-28T01:50:56Z,msb-owa01,owa,g.owona,198.51.100.240,success,password+mfa,2026-11-28T01:50:56Z msb-owa01 owa: LOGIN_OK user=g.owona@msb.example client=198.51.100.240 geo=home mfa=push_approved
+2026-11-28T01:52:05Z,msb-owa01,owa,m.bessala,198.51.100.164,success,password+mfa,2026-11-28T01:52:05Z msb-owa01 owa: LOGIN_OK user=m.bessala@msb.example client=198.51.100.164 geo=home mfa=push_approved
+2026-11-28T01:53:08Z,msb-owa01,owa,n.awa,198.51.100.197,success,password+mfa,2026-11-28T01:53:08Z msb-owa01 owa: LOGIN_OK user=n.awa@msb.example client=198.51.100.197 geo=home mfa=push_approved
+2026-11-28T01:54:14Z,msb-owa01,owa,m.ngando,198.51.100.236,success,password+mfa,2026-11-28T01:54:14Z msb-owa01 owa: LOGIN_OK user=m.ngando@msb.example client=198.51.100.236 geo=home mfa=push_approved
+2026-11-28T01:58:07Z,msb-owa01,owa,g.owona,198.51.100.240,success,password+mfa,2026-11-28T01:58:07Z msb-owa01 owa: LOGIN_OK user=g.owona@msb.example client=198.51.100.240 geo=home mfa=push_approved
+2026-11-28T02:01:58Z,msb-vpn01,vpn,e.ayuk,198.51.100.211,success,password+mfa,2026-11-28T02:01:58Z msb-vpn01 vpn: user=e.ayuk src=198.51.100.211 auth=OK mfa=push_approved assigned=10.30.250.66
+2026-11-28T02:03:01Z,msb-owa01,owa,h.ngo,198.51.100.184,success,password+mfa,2026-11-28T02:03:01Z msb-owa01 owa: LOGIN_OK user=h.ngo@msb.example client=198.51.100.184 geo=home mfa=push_approved
+2026-11-28T02:03:17Z,msb-owa01,owa,j.simo,198.51.100.243,success,password+mfa,2026-11-28T02:03:17Z msb-owa01 owa: LOGIN_OK user=j.simo@msb.example client=198.51.100.243 geo=home mfa=push_approved
+2026-11-28T02:12:19Z,msb-owa01,owa,i.belinga,198.51.100.212,success,password+mfa,2026-11-28T02:12:19Z msb-owa01 owa: LOGIN_OK user=i.belinga@msb.example client=198.51.100.212 geo=home mfa=push_approved
+2026-11-28T02:18:12Z,msb-owa01,owa,m.molua,198.51.100.221,success,password+mfa,2026-11-28T02:18:12Z msb-owa01 owa: LOGIN_OK user=m.molua@msb.example client=198.51.100.221 geo=home mfa=push_approved
+2026-11-28T02:18:14Z,msb-owa01,owa,e.tita,198.51.100.141,success,password+mfa,2026-11-28T02:18:14Z msb-owa01 owa: LOGIN_OK user=e.tita@msb.example client=198.51.100.141 geo=home mfa=push_approved
+2026-11-28T02:18:30Z,msb-owa01,owa,f.njoya,198.51.100.176,success,password+mfa,2026-11-28T02:18:30Z msb-owa01 owa: LOGIN_OK user=f.njoya@msb.example client=198.51.100.176 geo=home mfa=push_approved
+2026-11-28T02:21:54Z,msb-owa01,owa,e.ewondo,198.51.100.180,failure,password+mfa,2026-11-28T02:21:54Z msb-owa01 owa: LOGIN_FAILED user=e.ewondo@msb.example client=198.51.100.180 geo=home mfa=push_approved
+2026-11-28T02:23:58Z,msb-owa01,owa,p.bessala,198.51.100.213,success,password+mfa,2026-11-28T02:23:58Z msb-owa01 owa: LOGIN_OK user=p.bessala@msb.example client=198.51.100.213 geo=home mfa=push_approved
+2026-11-28T02:27:26Z,msb-owa01,owa,c.nfor,198.51.100.229,success,password+mfa,2026-11-28T02:27:26Z msb-owa01 owa: LOGIN_OK user=c.nfor@msb.example client=198.51.100.229 geo=home mfa=push_approved
+2026-11-28T02:28:54Z,msb-owa01,owa,m.ngando,198.51.100.236,success,password+mfa,2026-11-28T02:28:54Z msb-owa01 owa: LOGIN_OK user=m.ngando@msb.example client=198.51.100.236 geo=home mfa=push_approved
+2026-11-28T02:31:30Z,msb-owa01,owa,n.ebai,198.51.100.242,success,password+mfa,2026-11-28T02:31:30Z msb-owa01 owa: LOGIN_OK user=n.ebai@msb.example client=198.51.100.242 geo=home mfa=push_approved
+2026-11-28T02:33:17Z,msb-owa01,owa,f.abena,198.51.100.214,failure,password+mfa,2026-11-28T02:33:17Z msb-owa01 owa: LOGIN_FAILED user=f.abena@msb.example client=198.51.100.214 geo=home mfa=push_approved
+2026-11-28T02:42:20Z,msb-owa01,owa,e.ayuk,198.51.100.211,success,password+mfa,2026-11-28T02:42:20Z msb-owa01 owa: LOGIN_OK user=e.ayuk@msb.example client=198.51.100.211 geo=home mfa=push_approved
+2026-11-28T02:46:54Z,msb-owa01,owa,n.ebai,198.51.100.242,success,password+mfa,2026-11-28T02:46:54Z msb-owa01 owa: LOGIN_OK user=n.ebai@msb.example client=198.51.100.242 geo=home mfa=push_approved
+2026-11-28T02:49:27Z,msb-owa01,owa,n.ayissi,198.51.100.145,success,password+mfa,2026-11-28T02:49:27Z msb-owa01 owa: LOGIN_OK user=n.ayissi@msb.example client=198.51.100.145 geo=home mfa=push_approved
+2026-11-28T02:51:47Z,msb-vpn01,vpn,e.ayuk,198.51.100.211,success,password+mfa,2026-11-28T02:51:47Z msb-vpn01 vpn: user=e.ayuk src=198.51.100.211 auth=OK mfa=push_approved assigned=10.30.250.87
+2026-11-28T02:52:05Z,msb-vpn01,vpn,c.nfor,198.51.100.229,success,password+mfa,2026-11-28T02:52:05Z msb-vpn01 vpn: user=c.nfor src=198.51.100.229 auth=OK mfa=push_approved assigned=10.30.250.53
+2026-11-28T02:54:01Z,msb-owa01,owa,l.kenne,198.51.100.191,success,password+mfa,2026-11-28T02:54:01Z msb-owa01 owa: LOGIN_OK user=l.kenne@msb.example client=198.51.100.191 geo=home mfa=push_approved
+2026-11-28T02:59:21Z,msb-vpn01,vpn,e.ayuk,198.51.100.211,success,password+mfa,2026-11-28T02:59:21Z msb-vpn01 vpn: user=e.ayuk src=198.51.100.211 auth=OK mfa=push_approved assigned=10.30.250.110
+2026-11-28T03:03:56Z,msb-vpn01,vpn,d.ndjock,198.51.100.131,success,password+mfa,2026-11-28T03:03:56Z msb-vpn01 vpn: user=d.ndjock src=198.51.100.131 auth=OK mfa=push_approved assigned=10.30.250.98
+2026-11-28T03:04:34Z,msb-owa01,owa,e.tita,198.51.100.141,success,password+mfa,2026-11-28T03:04:34Z msb-owa01 owa: LOGIN_OK user=e.tita@msb.example client=198.51.100.141 geo=home mfa=push_approved
+2026-11-28T03:06:54Z,msb-owa01,owa,g.owona,198.51.100.240,success,password+mfa,2026-11-28T03:06:54Z msb-owa01 owa: LOGIN_OK user=g.owona@msb.example client=198.51.100.240 geo=home mfa=push_approved
+2026-11-28T03:07:38Z,msb-owa01,owa,h.ngo,198.51.100.184,failure,password+mfa,2026-11-28T03:07:38Z msb-owa01 owa: LOGIN_FAILED user=h.ngo@msb.example client=198.51.100.184 geo=home mfa=push_approved
+2026-11-28T03:14:16Z,msb-owa01,owa,b.ndi,198.51.100.144,success,password+mfa,2026-11-28T03:14:16Z msb-owa01 owa: LOGIN_OK user=b.ndi@msb.example client=198.51.100.144 geo=home mfa=push_approved
+2026-11-28T03:15:43Z,msb-owa01,owa,e.tita,198.51.100.141,success,password+mfa,2026-11-28T03:15:43Z msb-owa01 owa: LOGIN_OK user=e.tita@msb.example client=198.51.100.141 geo=home mfa=push_approved
+2026-11-28T03:16:29Z,msb-vpn01,vpn,h.ngo,198.51.100.184,success,password+mfa,2026-11-28T03:16:29Z msb-vpn01 vpn: user=h.ngo src=198.51.100.184 auth=OK mfa=push_approved assigned=10.30.250.101
+2026-11-28T03:17:28Z,msb-owa01,owa,f.njoya,198.51.100.176,success,password+mfa,2026-11-28T03:17:28Z msb-owa01 owa: LOGIN_OK user=f.njoya@msb.example client=198.51.100.176 geo=home mfa=push_approved
+2026-11-28T03:20:08Z,msb-vpn01,vpn,d.ndjock,198.51.100.131,success,password+mfa,2026-11-28T03:20:08Z msb-vpn01 vpn: user=d.ndjock src=198.51.100.131 auth=OK mfa=push_approved assigned=10.30.250.59
+2026-11-28T03:21:42Z,msb-owa01,owa,d.ndjock,198.51.100.131,success,password+mfa,2026-11-28T03:21:42Z msb-owa01 owa: LOGIN_OK user=d.ndjock@msb.example client=198.51.100.131 geo=home mfa=push_approved
+2026-11-28T03:23:58Z,msb-owa01,owa,m.bessala,198.51.100.164,success,password+mfa,2026-11-28T03:23:58Z msb-owa01 owa: LOGIN_OK user=m.bessala@msb.example client=198.51.100.164 geo=home mfa=push_approved
+2026-11-28T03:27:43Z,msb-owa01,owa,c.bate,198.51.100.223,success,password+mfa,2026-11-28T03:27:43Z msb-owa01 owa: LOGIN_OK user=c.bate@msb.example client=198.51.100.223 geo=home mfa=push_approved
+2026-11-28T03:28:45Z,msb-owa01,owa,t.mbarga,198.51.100.173,success,password+mfa,2026-11-28T03:28:45Z msb-owa01 owa: LOGIN_OK user=t.mbarga@msb.example client=198.51.100.173 geo=home mfa=push_approved
+2026-11-28T03:29:08Z,msb-owa01,owa,e.kamga,198.51.100.230,success,password+mfa,2026-11-28T03:29:08Z msb-owa01 owa: LOGIN_OK user=e.kamga@msb.example client=198.51.100.230 geo=home mfa=push_approved
+2026-11-28T03:29:26Z,msb-vpn01,vpn,f.abena,198.51.100.214,success,password+mfa,2026-11-28T03:29:26Z msb-vpn01 vpn: user=f.abena src=198.51.100.214 auth=OK mfa=push_approved assigned=10.30.250.109
+2026-11-28T03:37:08Z,msb-vpn01,vpn,b.ndi,198.51.100.144,success,password+mfa,2026-11-28T03:37:08Z msb-vpn01 vpn: user=b.ndi src=198.51.100.144 auth=OK mfa=push_approved assigned=10.30.250.61
+2026-11-28T03:40:20Z,msb-owa01,owa,e.owona,198.51.100.179,success,password+mfa,2026-11-28T03:40:20Z msb-owa01 owa: LOGIN_OK user=e.owona@msb.example client=198.51.100.179 geo=home mfa=push_approved
+2026-11-28T03:41:13Z,msb-owa01,owa,i.belinga,198.51.100.212,success,password+mfa,2026-11-28T03:41:13Z msb-owa01 owa: LOGIN_OK user=i.belinga@msb.example client=198.51.100.212 geo=home mfa=push_approved
+2026-11-28T03:41:17Z,msb-owa01,owa,h.akono,198.51.100.219,success,password+mfa,2026-11-28T03:41:17Z msb-owa01 owa: LOGIN_OK user=h.akono@msb.example client=198.51.100.219 geo=home mfa=push_approved
+2026-11-28T03:45:41Z,msb-owa01,owa,h.ngo,198.51.100.184,failure,password+mfa,2026-11-28T03:45:41Z msb-owa01 owa: LOGIN_FAILED user=h.ngo@msb.example client=198.51.100.184 geo=home mfa=push_approved
+2026-11-28T03:47:16Z,msb-owa01,owa,n.bate,198.51.100.159,success,password+mfa,2026-11-28T03:47:16Z msb-owa01 owa: LOGIN_OK user=n.bate@msb.example client=198.51.100.159 geo=home mfa=push_approved
+2026-11-28T03:52:05Z,msb-owa01,owa,h.onana,198.51.100.175,success,password+mfa,2026-11-28T03:52:05Z msb-owa01 owa: LOGIN_OK user=h.onana@msb.example client=198.51.100.175 geo=home mfa=push_approved
+2026-11-28T03:52:14Z,msb-owa01,owa,s.din,198.51.100.183,success,password+mfa,2026-11-28T03:52:14Z msb-owa01 owa: LOGIN_OK user=s.din@msb.example client=198.51.100.183 geo=home mfa=push_approved
+2026-11-28T03:52:23Z,msb-owa01,owa,h.belinga,198.51.100.137,success,password+mfa,2026-11-28T03:52:23Z msb-owa01 owa: LOGIN_OK user=h.belinga@msb.example client=198.51.100.137 geo=home mfa=push_approved
+2026-11-28T03:55:06Z,msb-owa01,owa,h.onana,198.51.100.175,success,password+mfa,2026-11-28T03:55:06Z msb-owa01 owa: LOGIN_OK user=h.onana@msb.example client=198.51.100.175 geo=home mfa=push_approved
+2026-11-28T03:58:13Z,msb-owa01,owa,g.owona,198.51.100.240,success,password+mfa,2026-11-28T03:58:13Z msb-owa01 owa: LOGIN_OK user=g.owona@msb.example client=198.51.100.240 geo=home mfa=push_approved
+2026-11-28T03:59:10Z,msb-vpn01,vpn,p.ndongo,198.51.100.209,success,password+mfa,2026-11-28T03:59:10Z msb-vpn01 vpn: user=p.ndongo src=198.51.100.209 auth=OK mfa=push_approved assigned=10.30.250.70
+2026-11-28T04:00:00Z,msb-owa01,owa,n.bate,198.51.100.159,success,password+mfa,2026-11-28T04:00:00Z msb-owa01 owa: LOGIN_OK user=n.bate@msb.example client=198.51.100.159 geo=home mfa=push_approved
+2026-11-28T04:00:12Z,msb-owa01,owa,t.muma,198.51.100.151,success,password+mfa,2026-11-28T04:00:12Z msb-owa01 owa: LOGIN_OK user=t.muma@msb.example client=198.51.100.151 geo=home mfa=push_approved
+2026-11-28T04:00:59Z,msb-owa01,owa,i.belinga,198.51.100.212,success,password+mfa,2026-11-28T04:00:59Z msb-owa01 owa: LOGIN_OK user=i.belinga@msb.example client=198.51.100.212 geo=home mfa=push_approved
+2026-11-28T04:02:49Z,msb-owa01,owa,t.muma,198.51.100.151,success,password+mfa,2026-11-28T04:02:49Z msb-owa01 owa: LOGIN_OK user=t.muma@msb.example client=198.51.100.151 geo=home mfa=push_approved
+2026-11-28T04:04:02Z,msb-owa01,owa,m.molua,198.51.100.221,success,password+mfa,2026-11-28T04:04:02Z msb-owa01 owa: LOGIN_OK user=m.molua@msb.example client=198.51.100.221 geo=home mfa=push_approved
+2026-11-28T04:18:20Z,msb-owa01,owa,e.ayuk,198.51.100.211,success,password+mfa,2026-11-28T04:18:20Z msb-owa01 owa: LOGIN_OK user=e.ayuk@msb.example client=198.51.100.211 geo=home mfa=push_approved
+2026-11-28T04:20:07Z,msb-owa01,owa,n.ebai,198.51.100.242,success,password+mfa,2026-11-28T04:20:07Z msb-owa01 owa: LOGIN_OK user=n.ebai@msb.example client=198.51.100.242 geo=home mfa=push_approved
+2026-11-28T04:21:05Z,msb-owa01,owa,c.bate,198.51.100.223,success,password+mfa,2026-11-28T04:21:05Z msb-owa01 owa: LOGIN_OK user=c.bate@msb.example client=198.51.100.223 geo=home mfa=push_approved
+2026-11-28T04:32:11Z,msb-owa01,owa,l.kenne,198.51.100.191,success,password+mfa,2026-11-28T04:32:11Z msb-owa01 owa: LOGIN_OK user=l.kenne@msb.example client=198.51.100.191 geo=home mfa=push_approved
+2026-11-28T04:32:30Z,msb-vpn01,vpn,e.tita,198.51.100.141,success,password+mfa,2026-11-28T04:32:30Z msb-vpn01 vpn: user=e.tita src=198.51.100.141 auth=OK mfa=push_approved assigned=10.30.250.60
+2026-11-28T04:37:25Z,msb-owa01,owa,r.mbida,198.51.100.158,failure,password+mfa,2026-11-28T04:37:25Z msb-owa01 owa: LOGIN_FAILED user=r.mbida@msb.example client=198.51.100.158 geo=home mfa=push_approved
+2026-11-28T04:45:55Z,msb-vpn01,vpn,z.wamba,198.51.100.154,success,password+mfa,2026-11-28T04:45:55Z msb-vpn01 vpn: user=z.wamba src=198.51.100.154 auth=OK mfa=push_approved assigned=10.30.250.62
+2026-11-28T04:47:59Z,msb-vpn01,vpn,b.ndi,198.51.100.144,failure,password+mfa,2026-11-28T04:47:59Z msb-vpn01 vpn: user=b.ndi src=198.51.100.144 auth=FAILED reason=bad_password
+2026-11-28T04:48:02Z,msb-vpn01,vpn,c.fotso,198.51.100.243,success,password+mfa,2026-11-28T04:48:02Z msb-vpn01 vpn: user=c.fotso src=198.51.100.243 auth=OK mfa=push_approved assigned=10.30.250.100
+2026-11-28T04:48:39Z,msb-vpn01,vpn,b.ndi,198.51.100.144,success,password+mfa,2026-11-28T04:48:39Z msb-vpn01 vpn: user=b.ndi src=198.51.100.144 auth=OK mfa=push_approved assigned=10.30.250.105
+2026-11-28T04:50:12Z,msb-vpn01,vpn,e.ewondo,198.51.100.180,success,password+mfa,2026-11-28T04:50:12Z msb-vpn01 vpn: user=e.ewondo src=198.51.100.180 auth=OK mfa=push_approved assigned=10.30.250.63
+2026-11-28T04:51:24Z,msb-vpn01,vpn,a.ayuk,198.51.100.188,success,password+mfa,2026-11-28T04:51:24Z msb-vpn01 vpn: user=a.ayuk src=198.51.100.188 auth=OK mfa=push_approved assigned=10.30.250.106
+2026-11-28T04:59:53Z,msb-vpn01,vpn,m.che,198.51.100.172,success,password+mfa,2026-11-28T04:59:53Z msb-vpn01 vpn: user=m.che src=198.51.100.172 auth=OK mfa=push_approved assigned=10.30.250.112
+2026-11-28T05:00:13Z,msb-vpn01,vpn,c.bate,198.51.100.223,failure,password+mfa,2026-11-28T05:00:13Z msb-vpn01 vpn: user=c.bate src=198.51.100.223 auth=FAILED reason=bad_password
+2026-11-28T05:00:53Z,msb-vpn01,vpn,c.bate,198.51.100.223,success,password+mfa,2026-11-28T05:00:53Z msb-vpn01 vpn: user=c.bate src=198.51.100.223 auth=OK mfa=push_approved assigned=10.30.250.96
+2026-11-28T05:12:15Z,msb-vpn01,vpn,e.ayuk,198.51.100.211,success,password+mfa,2026-11-28T05:12:15Z msb-vpn01 vpn: user=e.ayuk src=198.51.100.211 auth=OK mfa=push_approved assigned=10.30.250.119
+2026-11-28T05:19:33Z,msb-vpn01,vpn,e.tita,198.51.100.141,success,password+mfa,2026-11-28T05:19:33Z msb-vpn01 vpn: user=e.tita src=198.51.100.141 auth=OK mfa=push_approved assigned=10.30.250.101
+2026-11-28T05:20:13Z,msb-owa01,owa,l.kenne,198.51.100.191,success,password+mfa,2026-11-28T05:20:13Z msb-owa01 owa: LOGIN_OK user=l.kenne@msb.example client=198.51.100.191 geo=home mfa=push_approved
+2026-11-28T05:21:31Z,msb-vpn01,vpn,e.tita,198.51.100.141,success,password+mfa,2026-11-28T05:21:31Z msb-vpn01 vpn: user=e.tita src=198.51.100.141 auth=OK mfa=push_approved assigned=10.30.250.57
+2026-11-28T05:26:04Z,msb-vpn01,vpn,e.kamga,198.51.100.230,success,password+mfa,2026-11-28T05:26:04Z msb-vpn01 vpn: user=e.kamga src=198.51.100.230 auth=OK mfa=push_approved assigned=10.30.250.55
+2026-11-28T05:26:08Z,msb-owa01,owa,m.tita,198.51.100.135,success,password+mfa,2026-11-28T05:26:08Z msb-owa01 owa: LOGIN_OK user=m.tita@msb.example client=198.51.100.135 geo=home mfa=push_approved
+2026-11-28T05:33:12Z,msb-owa01,owa,e.ayuk,198.51.100.211,success,password+mfa,2026-11-28T05:33:12Z msb-owa01 owa: LOGIN_OK user=e.ayuk@msb.example client=198.51.100.211 geo=home mfa=push_approved
+2026-11-28T05:34:55Z,msb-owa01,owa,d.meka,198.51.100.142,success,password+mfa,2026-11-28T05:34:55Z msb-owa01 owa: LOGIN_OK user=d.meka@msb.example client=198.51.100.142 geo=home mfa=push_approved
+2026-11-28T05:36:31Z,msb-owa01,owa,h.ntamack,198.51.100.225,success,password+mfa,2026-11-28T05:36:31Z msb-owa01 owa: LOGIN_OK user=h.ntamack@msb.example client=198.51.100.225 geo=home mfa=push_approved
+2026-11-28T05:40:42Z,msb-vpn01,vpn,e.ewondo,198.51.100.180,success,password+mfa,2026-11-28T05:40:42Z msb-vpn01 vpn: user=e.ewondo src=198.51.100.180 auth=OK mfa=push_approved assigned=10.30.250.73
+2026-11-28T05:42:57Z,msb-owa01,owa,f.abena,198.51.100.214,success,password+mfa,2026-11-28T05:42:57Z msb-owa01 owa: LOGIN_OK user=f.abena@msb.example client=198.51.100.214 geo=home mfa=push_approved
+2026-11-28T05:43:41Z,msb-owa01,owa,s.din,198.51.100.183,success,password+mfa,2026-11-28T05:43:41Z msb-owa01 owa: LOGIN_OK user=s.din@msb.example client=198.51.100.183 geo=home mfa=push_approved
+2026-11-28T05:43:50Z,msb-vpn01,vpn,r.mbida,198.51.100.158,failure,password+mfa,2026-11-28T05:43:50Z msb-vpn01 vpn: user=r.mbida src=198.51.100.158 auth=FAILED reason=bad_password
+2026-11-28T05:44:19Z,msb-owa01,owa,m.ngando,198.51.100.236,success,password+mfa,2026-11-28T05:44:19Z msb-owa01 owa: LOGIN_OK user=m.ngando@msb.example client=198.51.100.236 geo=home mfa=push_approved
+2026-11-28T05:44:30Z,msb-vpn01,vpn,r.mbida,198.51.100.158,success,password+mfa,2026-11-28T05:44:30Z msb-vpn01 vpn: user=r.mbida src=198.51.100.158 auth=OK mfa=push_approved assigned=10.30.250.69
+2026-11-28T05:44:49Z,msb-vpn01,vpn,h.ngo,198.51.100.184,success,password+mfa,2026-11-28T05:44:49Z msb-vpn01 vpn: user=h.ngo src=198.51.100.184 auth=OK mfa=push_approved assigned=10.30.250.119
+2026-11-28T05:47:34Z,msb-owa01,owa,e.owona,198.51.100.179,success,password+mfa,2026-11-28T05:47:34Z msb-owa01 owa: LOGIN_OK user=e.owona@msb.example client=198.51.100.179 geo=home mfa=push_approved
+2026-11-28T05:47:53Z,msb-owa01,owa,a.ayuk,198.51.100.188,success,password+mfa,2026-11-28T05:47:53Z msb-owa01 owa: LOGIN_OK user=a.ayuk@msb.example client=198.51.100.188 geo=home mfa=push_approved
+2026-11-28T05:48:23Z,msb-owa01,owa,g.ndjock,198.51.100.249,success,password+mfa,2026-11-28T05:48:23Z msb-owa01 owa: LOGIN_OK user=g.ndjock@msb.example client=198.51.100.249 geo=home mfa=push_approved
+2026-11-28T05:53:15Z,msb-owa01,owa,e.owona,198.51.100.179,success,password+mfa,2026-11-28T05:53:15Z msb-owa01 owa: LOGIN_OK user=e.owona@msb.example client=198.51.100.179 geo=home mfa=push_approved
+2026-11-28T05:53:23Z,msb-owa01,owa,c.fotso,198.51.100.243,success,password+mfa,2026-11-28T05:53:23Z msb-owa01 owa: LOGIN_OK user=c.fotso@msb.example client=198.51.100.243 geo=home mfa=push_approved
+2026-11-28T05:53:56Z,msb-owa01,owa,n.awa,198.51.100.197,success,password+mfa,2026-11-28T05:53:56Z msb-owa01 owa: LOGIN_OK user=n.awa@msb.example client=198.51.100.197 geo=home mfa=push_approved
+2026-11-28T05:56:16Z,msb-owa01,owa,k.zambo,198.51.100.154,success,password+mfa,2026-11-28T05:56:16Z msb-owa01 owa: LOGIN_OK user=k.zambo@msb.example client=198.51.100.154 geo=home mfa=push_approved

@@ -1,0 +1,98 @@
+{
+ "id": "mgm-network-lab",
+ "title": "Mungo Mobile: DNS log and IDS alerts (3 days)",
+ "description": "Fictional Mungo Mobile network data from Tue 10 Nov 00:00 to Fri 13 Nov 00:00 UTC 2026: every query to the internal resolver mgm-dns01 (10.40.1.53) and the alerts of two Suricata-style sensors. mgm-scan01 (10.40.40.70) is the vulnerability scanner; its weekly window is Tuesday 20:00-21:00 UTC. Times are UTC (Cameroon is UTC+1).",
+ "tables": [
+  {
+   "name": "dns_queries",
+   "file": "dns_queries.csv",
+   "rows": 9169,
+   "description": "DNS queries seen by the internal resolver.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "Internal machine that asked"
+    },
+    {
+     "name": "query",
+     "type": "TEXT",
+     "description": "Name asked for"
+    },
+    {
+     "name": "qtype",
+     "type": "TEXT",
+     "description": "Record type: A, AAAA, TXT..."
+    },
+    {
+     "name": "answer",
+     "type": "TEXT",
+     "description": "Answer returned"
+    },
+    {
+     "name": "rcode",
+     "type": "TEXT",
+     "description": "NOERROR or NXDOMAIN"
+    }
+   ]
+  },
+  {
+   "name": "ids_alerts",
+   "file": "ids_alerts.csv",
+   "rows": 1187,
+   "description": "Suricata-style IDS alerts from the edge sensor (internet side) and the core sensor (inside).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "sensor",
+     "type": "TEXT",
+     "description": "ids-mgm-edge or ids-mgm-core"
+    },
+    {
+     "name": "signature_id",
+     "type": "INTEGER",
+     "description": "Rule number"
+    },
+    {
+     "name": "signature",
+     "type": "TEXT",
+     "description": "What the rule matched"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "Low, Medium, High"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination"
+    },
+    {
+     "name": "dst_port",
+     "type": "INTEGER",
+     "description": "Destination port"
+    },
+    {
+     "name": "proto",
+     "type": "TEXT",
+     "description": "TCP, UDP or ICMP"
+    }
+   ]
+  }
+ ]
+}

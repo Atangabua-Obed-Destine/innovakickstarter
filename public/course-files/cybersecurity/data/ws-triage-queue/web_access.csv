@@ -1,0 +1,13 @@
+ts,host,client_ip,method,path,status,bytes,user_agent,referrer
+2026-11-18T03:40:00Z,shop.nkwen.example,203.0.113.190,GET,/products?id=1'%20OR%20'1'='1,403,548,sqlmap/1.8 (lab),
+2026-11-18T03:40:09Z,shop.nkwen.example,203.0.113.190,GET,"/products?id=1%20UNION%20SELECT%20username,password%20FROM%20users--",403,548,sqlmap/1.8 (lab),
+2026-11-18T03:40:18Z,shop.nkwen.example,203.0.113.190,GET,/search?q=%27%20OR%201=1--,403,548,sqlmap/1.8 (lab),
+2026-11-18T03:40:27Z,shop.nkwen.example,203.0.113.190,GET,/products?id=1'%20OR%20'1'='1,403,548,sqlmap/1.8 (lab),
+2026-11-18T03:40:36Z,shop.nkwen.example,203.0.113.190,GET,"/products?id=1%20UNION%20SELECT%20username,password%20FROM%20users--",403,548,sqlmap/1.8 (lab),
+2026-11-18T03:40:45Z,shop.nkwen.example,203.0.113.190,GET,/search?q=%27%20OR%201=1--,403,548,sqlmap/1.8 (lab),
+2026-11-18T03:40:54Z,shop.nkwen.example,203.0.113.190,GET,/products?id=1'%20OR%20'1'='1,403,548,sqlmap/1.8 (lab),
+2026-11-18T03:41:03Z,shop.nkwen.example,203.0.113.190,GET,"/products?id=1%20UNION%20SELECT%20username,password%20FROM%20users--",403,548,sqlmap/1.8 (lab),
+2026-11-18T03:41:12Z,shop.nkwen.example,203.0.113.190,GET,/search?q=%27%20OR%201=1--,403,548,sqlmap/1.8 (lab),
+2026-11-18T03:41:21Z,shop.nkwen.example,203.0.113.190,GET,/products?id=1'%20OR%20'1'='1,403,548,sqlmap/1.8 (lab),
+2026-11-18T03:41:30Z,shop.nkwen.example,203.0.113.190,GET,"/products?id=1%20UNION%20SELECT%20username,password%20FROM%20users--",403,548,sqlmap/1.8 (lab),
+2026-11-18T03:41:39Z,shop.nkwen.example,203.0.113.190,GET,/search?q=%27%20OR%201=1--,403,548,sqlmap/1.8 (lab),

@@ -1,0 +1,138 @@
+{
+ "id": "ws-soc-90d",
+ "title": "Wouri Shield Watch Floor: 90 days of tickets and alerts",
+ "description": "Fictional SOC data from Wouri Shield (24 Aug to 21 Nov 2026, exported 21 Nov 23:00 UTC). Five clients: NKT Nkwen Traders, MSB Mbengwi Savings Bank, MGM Mungo Mobile, BHH Bamenda Hillside Hospital, GHEF Grassfields Health & Education Foundation. All times are UTC; Cameroon is WAT (UTC+1). Shifts: day 07:00-19:00 WAT (06:00-18:00 UTC), night 19:00-07:00 WAT (18:00-06:00 UTC). External addresses are documentation ranges.",
+ "tables": [
+  {
+   "name": "tickets",
+   "file": "tickets.csv",
+   "rows": 1563,
+   "description": "One row per Watch Floor ticket. A ticket is opened by an analyst after one or more alerts, or after a client calls.",
+   "columns": [
+    {
+     "name": "ticket_id",
+     "type": "TEXT",
+     "description": "Ticket number, WS-SOC-2026-NNNN"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "NKT, MSB, MGM, BHH or GHEF"
+    },
+    {
+     "name": "opened",
+     "type": "TEXT",
+     "description": "When an analyst opened the ticket (UTC, ISO 8601)"
+    },
+    {
+     "name": "closed",
+     "type": "TEXT",
+     "description": "When the ticket was closed or handed to incident response (UTC). Empty = still open at export"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "Low, Medium, High or Critical (after triage)"
+    },
+    {
+     "name": "category",
+     "type": "TEXT",
+     "description": "phishing, brute_force, suspicious_login, malware, recon, fraud, policy_violation, data_exfiltration, client_reported"
+    },
+    {
+     "name": "analyst",
+     "type": "TEXT",
+     "description": "Analyst who closed the ticket (or owns it if still open)"
+    },
+    {
+     "name": "shift",
+     "type": "TEXT",
+     "description": "day or night: the shift on duty when the ticket was closed (or opened, if still open)"
+    },
+    {
+     "name": "verdict",
+     "type": "TEXT",
+     "description": "true_positive, false_positive or benign_true_positive (real but authorised). Empty if open"
+    },
+    {
+     "name": "escalated",
+     "type": "TEXT",
+     "description": "yes if handed to incident response / the client, else no. Empty if open"
+    },
+    {
+     "name": "sla_met",
+     "type": "TEXT",
+     "description": "yes if closed within the contract target for its severity (Critical 1 h, High 4 h, Medium 12 h, Low 24 h). Empty if open"
+    }
+   ]
+  },
+  {
+   "name": "alerts",
+   "file": "alerts.csv",
+   "rows": 4396,
+   "description": "Wazuh-style alerts (custom rule ids 100000+). status ticketed = linked to a ticket; auto_closed = closed by a tuning rule, nobody looked.",
+   "columns": [
+    {
+     "name": "alert_id",
+     "type": "INTEGER",
+     "description": "Alert number"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "When the alert fired (UTC, ISO 8601)"
+    },
+    {
+     "name": "rule_id",
+     "type": "INTEGER",
+     "description": "Wazuh custom rule id"
+    },
+    {
+     "name": "rule_name",
+     "type": "TEXT",
+     "description": "What the rule detects"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "Low, Medium, High or Critical (rule default)"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Client machine or service"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account involved"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination address"
+    },
+    {
+     "name": "mitre_technique",
+     "type": "TEXT",
+     "description": "MITRE ATT&CK technique id (v20), empty if none"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "ticketed or auto_closed"
+    },
+    {
+     "name": "ticket_id",
+     "type": "TEXT",
+     "description": "Ticket the alert belongs to, empty if none"
+    }
+   ]
+  }
+ ]
+}

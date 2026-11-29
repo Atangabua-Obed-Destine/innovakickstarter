@@ -1,0 +1,25 @@
+account,service,resource,region,public,encrypted,tags,owner
+111122223333,s3,ghef-registry-exports,af-south-1,0,1,data=beneficiary-registry;classification=restricted;encryption-enabled=2026-10-14,p.ewane
+111122223333,s3,ghef-field-photos,af-south-1,1,0,data=beneficiary-photos;programme=maternal-health;classification=restricted,field.bamenda
+111122223333,s3,ghef-website,af-south-1,1,1,purpose=static-website;data=public,p.ewane
+111122223333,s3,ghef-app-config,af-south-1,0,0,data=secrets;contains=db-credentials.json,p.ewane
+111122223333,s3,ghef-trail-logs,af-south-1,0,1,purpose=cloudtrail-logs,p.ewane
+111122223333,ebs-snapshot,snap-0b7e3c9a1d2f4e6a8,af-south-1,1,0,description=registry-db-copy-for-consultant;data=beneficiary-registry,p.ewane
+111122223333,ec2,i-0ghef0app01 (ghef-app01),af-south-1,1,0,role=registry-web-app;os=windows-server-2019;security-group=sg-0ghefapp,p.ewane
+111122223333,security-group,sg-0ghefapp,af-south-1,1,,"ingress=0.0.0.0/0;ports=443,3389",p.ewane
+111122223333,rds,ghef-registry-db,af-south-1,0,0,engine=mysql;data=beneficiary-registry;backup-retention-days=1,p.ewane
+111122223333,cloudtrail,trail/ghef-trail,af-south-1,0,1,multi-region=false;log-file-validation=false;data-events=ghef-registry-exports,p.ewane
+111122223333,iam-root,root (111122223333),global,0,,mfa=no;access-keys=0;email=shared-mailbox,p.ewane
+111122223333,iam-user,p.ewane,global,0,,console=yes;mfa=yes;access-keys=1;key-age-days=44,p.ewane
+111122223333,iam-user,j.manka,global,0,,console=yes;mfa=no;access-keys=0,j.manka
+111122223333,iam-user,field.bamenda,global,0,,console=yes;mfa=no;access-keys=0;shared-by=3-volunteers,field.bamenda
+111122223333,iam-user,ghef-sync,global,0,,console=no;access-keys=1;key-age-days=46;rotated=2026-10-13,p.ewane
+111122223333,iam-user,svc-backup,global,0,,console=no;access-keys=1;key-age-days=46;created-by=ghef-sync,unknown
+ghef.example,entra-setting,security-defaults,global,0,,state=disabled,p.ewane
+ghef.example,entra-setting,legacy-authentication,global,0,,"state=allowed;protocols=IMAP4,POP3,Authenticated SMTP",p.ewane
+ghef.example,sharepoint,sites/Beneficiary-Registry,global,1,1,sharing=anyone-with-the-link;data=beneficiary-registry,j.manka
+ghef.example,sharepoint,sites/Finance,global,0,1,sharing=organisation-only,a.fomba
+ghef.example,sharepoint,sites/Programmes,global,0,1,sharing=existing-guests,j.manka
+ghef.example,onedrive,onedrive/j.manka,global,0,1,sharing=organisation-only,j.manka
+ghef.example,exchange-inbox-rule,"j.manka: ""Sync""",global,0,,action=forward-all;to=ghef.reports@mailbox-relay.test;created=2026-11-24T21:12:40Z;created-from=203.0.113.221,j.manka
+ghef.example,exchange-inbox-rule,"a.fomba: ""Invoices""",global,0,,action=move-to-folder;folder=Invoices;created=2026-03-02,a.fomba

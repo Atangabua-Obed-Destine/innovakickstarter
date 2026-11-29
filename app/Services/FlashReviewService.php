@@ -25,11 +25,29 @@ class FlashReviewService
     public const INTERVALS = [1 => 1, 2 => 3, 3 => 7, 4 => 14, 5 => 30];
     public const XP_PER_CORRECT = 5;
 
-    /** The chapter the fellow is on: the first milestone whose required work isn't all approved. */
+    /**
+     * The chapters on this fellow's own route. On pathway tracks that is the shared chapters,
+     * their pathway and any minors (other pathways' chapters never count); otherwise all chapters.
+     * $withMinors = false gives the chapters that must be finished in order.
+     */
+    protected function route(User $fellow, Track $track, bool $withMinors = true): Collection
+    {
+        $all = TrackMilestone::where('track_id', $track->id)->where('is_active', true)->orderBy('sequence_order')
+            ->with(['curriculumActivities' => fn ($q) => $q->where('is_required', true)->where('is_active', true)->select('id', 'milestone_id')])->get();
+        $pathways = app(PathwayService::class);
+        if (!$pathways->hasPathways($track)) {
+            return $all;
+        }
+        $roles = $withMinors ? ['core', 'major', 'minor'] : ['core', 'major'];
+        $ids = $pathways->milestones($fellow, $track)->whereIn('pathway_role', $roles)->pluck('id')->flip();
+
+        return $all->filter(fn ($m) => isset($ids[$m->id]))->values();
+    }
+
+    /** The chapter the fellow is on: the first milestone on their route whose required work isn't all approved. */
     public function currentChapter(User $fellow, Track $track): int
     {
-        $milestones = TrackMilestone::where('track_id', $track->id)->where('is_active', true)->orderBy('sequence_order')
-            ->with(['curriculumActivities' => fn ($q) => $q->where('is_required', true)->where('is_active', true)->select('id', 'milestone_id')])->get();
+        $milestones = $this->route($fellow, $track, false);
         $done = FellowCurriculumProgress::where('fellow_id', $fellow->id)->where('status', CurriculumStatus::COMPLETED->value)->pluck('curriculum_activity_id')->flip();
 
         foreach ($milestones as $m) {
@@ -58,7 +76,9 @@ class FlashReviewService
         }
 
         $chapter = $this->currentChapter($fellow, $track);
-        $cards = FlashCard::where('track_id', $track->id)->where('is_active', true)->where('chapter', '<=', $chapter)
+        // Cards from chapters on the fellow's own route that they have reached (never another pathway's).
+        $reached = $this->route($fellow, $track)->filter(fn ($m) => (int) $m->sequence_order <= $chapter)->pluck('sequence_order')->map(fn ($n) => (int) $n)->all();
+        $cards = FlashCard::where('track_id', $track->id)->where('is_active', true)->whereIn('chapter', $reached ?: [0])
             ->whereNotIn('id', $answered->pluck('card_id'))->get()->keyBy('id');
         $reviews = FlashReview::where('fellow_id', $fellow->id)->whereIn('card_id', $cards->keys())->get()->keyBy('card_id');
 

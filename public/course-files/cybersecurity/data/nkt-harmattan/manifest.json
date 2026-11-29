@@ -1,0 +1,297 @@
+{
+ "id": "nkt-harmattan",
+ "title": "Operation Harmattan: exercise replay, Nkwen Traders practice environment (2 Dec 2026)",
+ "description": "EXERCISE DATA - fictional. Replay of the authorised purple-team exercise \"Operation Harmattan\" against the Nkwen Traders practice environment on Wednesday 2 December 2026, 00:00-23:59 UTC (Cameroon time is UTC+1). Web logs of shop.nkwen.example (nkt-web01, 10.20.10.11) and api.nkwen.example (nkt-api01, 10.20.10.12); shop, admin-panel and staff VPN logins (nkt-fw01, VPN pool 10.20.250.0/24); Windows Security events of the file server NKT-FILES01 (10.20.10.25) and the HQ PCs; the MungoCash Pay settlement report for merchant NKT-SHOP-0042; and the Watch Floor alerts. Customers use 198.51.100.128/25; 10.20.10.60 is the Watch Floor health check; the payment gateway calls back from 198.51.100.72. Not every event belongs to the exercise.",
+ "tables": [
+  {
+   "name": "web_access",
+   "file": "web_access.csv",
+   "rows": 3829,
+   "description": "nginx access logs of the shop and the Orders API (query strings included)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "shop.nkwen.example or api.nkwen.example"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "Client address"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "HTTP method"
+    },
+    {
+     "name": "path",
+     "type": "TEXT",
+     "description": "Path and query string"
+    },
+    {
+     "name": "status",
+     "type": "INTEGER",
+     "description": "HTTP status code"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "Response size in bytes"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "Client software"
+    },
+    {
+     "name": "referrer",
+     "type": "TEXT",
+     "description": "Previous page, if any"
+    }
+   ]
+  },
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 546,
+   "description": "Logins: shop customers (shop-web), the admin panel (shop-admin) and the staff SSL VPN on nkt-fw01 (vpn)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "nkt-web01 or nkt-fw01"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "shop-web, shop-admin or vpn"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account name"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "password (no system here uses MFA)"
+    },
+    {
+     "name": "raw",
+     "type": "TEXT",
+     "description": "Original log line (VPN lines show the assigned VPN address)"
+    }
+   ]
+  },
+  {
+   "name": "win_events",
+   "file": "win_events.csv",
+   "rows": 95,
+   "description": "Windows Security events: NKT-FILES01 (local accounts) and the four HQ PCs",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "computer",
+     "type": "TEXT",
+     "description": "Computer name"
+    },
+    {
+     "name": "event_id",
+     "type": "INTEGER",
+     "description": "4624 logon, 4625 failed logon, 4634 logoff, 4672 admin rights at logon, 4688 process, 4720 account created, 4732 added to a local group, 5140 share accessed"
+    },
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "Account that did it"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "Computer name for local accounts"
+    },
+    {
+     "name": "logon_type",
+     "type": "INTEGER",
+     "description": "2 at the keyboard, 3 over the network"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address (network logons)"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "Process (4688)"
+    },
+    {
+     "name": "parent_process",
+     "type": "TEXT",
+     "description": "Parent process (4688)"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Command line (4688) or share name (5140)"
+    },
+    {
+     "name": "target_account",
+     "type": "TEXT",
+     "description": "Account created or changed (4720, 4732)"
+    },
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "Group (4732)"
+    }
+   ]
+  },
+  {
+   "name": "momo_tx",
+   "file": "momo_tx.csv",
+   "rows": 139,
+   "description": "MungoCash Pay settlement report for merchant NKT-SHOP-0042: every real customer payment received",
+   "columns": [
+    {
+     "name": "tx_id",
+     "type": "TEXT",
+     "description": "Gateway transaction reference (MCP-########)"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC), ISO 8601"
+    },
+    {
+     "name": "msisdn_masked",
+     "type": "TEXT",
+     "description": "Paying wallet (masked)"
+    },
+    {
+     "name": "type",
+     "type": "TEXT",
+     "description": "merchant_payment"
+    },
+    {
+     "name": "amount_fcfa",
+     "type": "INTEGER",
+     "description": "Amount received in FCFA"
+    },
+    {
+     "name": "counterparty_masked",
+     "type": "TEXT",
+     "description": "Merchant code"
+    },
+    {
+     "name": "channel",
+     "type": "TEXT",
+     "description": "mtn_momo or orange_money"
+    },
+    {
+     "name": "agent_id",
+     "type": "TEXT",
+     "description": "Empty for merchant payments"
+    },
+    {
+     "name": "device_id",
+     "type": "TEXT",
+     "description": "Empty for merchant payments"
+    }
+   ]
+  },
+  {
+   "name": "alerts",
+   "file": "alerts.csv",
+   "rows": 14,
+   "description": "Watch Floor (Wazuh) alerts for Nkwen Traders that day",
+   "columns": [
+    {
+     "name": "alert_id",
+     "type": "TEXT",
+     "description": "Alert number"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "rule_id",
+     "type": "INTEGER",
+     "description": "Wazuh rule id"
+    },
+    {
+     "name": "rule_name",
+     "type": "TEXT",
+     "description": "Rule name"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "Low, Medium, High, Critical"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Host the alert is about"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account, if any"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "dst_ip",
+     "type": "TEXT",
+     "description": "Destination address"
+    },
+    {
+     "name": "mitre_technique",
+     "type": "TEXT",
+     "description": "ATT&CK technique id in the rule"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "new or auto_closed (Low alerts close automatically after 30 minutes)"
+    },
+    {
+     "name": "ticket_id",
+     "type": "TEXT",
+     "description": "Ticket, if any"
+    }
+   ]
+  }
+ ]
+}

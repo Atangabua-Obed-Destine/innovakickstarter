@@ -1,0 +1,366 @@
+{
+ "id": "mgm-hunt-14d",
+ "title": "Mungo Mobile: 14-day hunt and fraud dataset (9-22 Nov 2026)",
+ "description": "Fictional Mungo Mobile data for the D2 project, Monday 9 Nov 00:00 to Monday 23 Nov 00:00 UTC: corporate network logs (intel feed, DNS, Windows events, process snapshot, assets) and MungoCash data (transactions, SIM swaps, agents). Phone numbers are masked. All names, addresses and hashes are fictional.",
+ "tables": [
+  {
+   "name": "threat_intel",
+   "file": "threat_intel.csv",
+   "rows": 48,
+   "description": "Indicators from three fictional feeds. Hashes are fake.",
+   "columns": [
+    {
+     "name": "indicator",
+     "type": "TEXT",
+     "description": "Domain, IP address or SHA-256 hash"
+    },
+    {
+     "name": "type",
+     "type": "TEXT",
+     "description": "domain, ip or sha256"
+    },
+    {
+     "name": "source",
+     "type": "TEXT",
+     "description": "Which feed reported it"
+    },
+    {
+     "name": "first_seen",
+     "type": "TEXT",
+     "description": "When the source first saw it (UTC)"
+    },
+    {
+     "name": "confidence",
+     "type": "INTEGER",
+     "description": "0-100"
+    },
+    {
+     "name": "tlp",
+     "type": "TEXT",
+     "description": "Traffic Light Protocol label"
+    },
+    {
+     "name": "tags",
+     "type": "TEXT",
+     "description": "Labels, separated by ;"
+    }
+   ]
+  },
+  {
+   "name": "dns_queries",
+   "file": "dns_queries.csv",
+   "rows": 5562,
+   "description": "Internal resolver log (mgm-dns01, 10.40.1.53). Workstations 10.40.20.x; servers 10.40.10.x and 10.40.40.x (see assets). TXT answers are not stored.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "Machine that asked"
+    },
+    {
+     "name": "query",
+     "type": "TEXT",
+     "description": "Name asked for"
+    },
+    {
+     "name": "qtype",
+     "type": "TEXT",
+     "description": "A or TXT"
+    },
+    {
+     "name": "answer",
+     "type": "TEXT",
+     "description": "Address returned (empty for TXT)"
+    },
+    {
+     "name": "rcode",
+     "type": "TEXT",
+     "description": "NOERROR or NXDOMAIN"
+    }
+   ]
+  },
+  {
+   "name": "win_events",
+   "file": "win_events.csv",
+   "rows": 1149,
+   "description": "Windows security events from the workstations (weekdays).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "computer",
+     "type": "TEXT",
+     "description": "Computer"
+    },
+    {
+     "name": "event_id",
+     "type": "INTEGER",
+     "description": "4624 logon, 4625 failed logon, 4634 logoff, 4688 new process"
+    },
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "Account"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "Domain"
+    },
+    {
+     "name": "logon_type",
+     "type": "INTEGER",
+     "description": "2 keyboard, 3 network"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source of a network logon"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "Program"
+    },
+    {
+     "name": "parent_process",
+     "type": "TEXT",
+     "description": "Program that started it"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Command line"
+    },
+    {
+     "name": "target_account",
+     "type": "TEXT",
+     "description": "Account the event is about"
+    },
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "Group"
+    }
+   ]
+  },
+  {
+   "name": "processes",
+   "file": "processes.csv",
+   "rows": 242,
+   "description": "Running processes on every workstation at 2026-11-20T10:00:00Z (EDR snapshot). Hashes are fake.",
+   "columns": [
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Computer"
+    },
+    {
+     "name": "pid",
+     "type": "INTEGER",
+     "description": "Process ID"
+    },
+    {
+     "name": "ppid",
+     "type": "INTEGER",
+     "description": "Parent process ID"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "description": "Program"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Command line"
+    },
+    {
+     "name": "start_ts",
+     "type": "TEXT",
+     "description": "Start time (UTC)"
+    },
+    {
+     "name": "sha256",
+     "type": "TEXT",
+     "description": "File hash (fake)"
+    }
+   ]
+  },
+  {
+   "name": "assets",
+   "file": "assets.csv",
+   "rows": 31,
+   "description": "Machines in this dataset and their main user.",
+   "columns": [
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Computer"
+    },
+    {
+     "name": "ip",
+     "type": "TEXT",
+     "description": "Address"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "Client code"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "Main user"
+    },
+    {
+     "name": "os",
+     "type": "TEXT",
+     "description": "Operating system"
+    },
+    {
+     "name": "role",
+     "type": "TEXT",
+     "description": "Role"
+    },
+    {
+     "name": "criticality",
+     "type": "TEXT",
+     "description": "Low, Medium, High"
+    },
+    {
+     "name": "internet_facing",
+     "type": "INTEGER",
+     "description": "1 if reachable from the internet"
+    }
+   ]
+  },
+  {
+   "name": "momo_tx",
+   "file": "momo_tx.csv",
+   "rows": 3864,
+   "description": "MungoCash wallet events. Masked numbers: the last four digits are unique in this dataset.",
+   "columns": [
+    {
+     "name": "tx_id",
+     "type": "TEXT",
+     "description": "Transaction ID"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "msisdn_masked",
+     "type": "TEXT",
+     "description": "Wallet (masked)"
+    },
+    {
+     "name": "type",
+     "type": "TEXT",
+     "description": "cash_in, cash_out, p2p_send, bill_pay, airtime, pin_reset"
+    },
+    {
+     "name": "amount_fcfa",
+     "type": "INTEGER",
+     "description": "FCFA"
+    },
+    {
+     "name": "counterparty_masked",
+     "type": "TEXT",
+     "description": "Receiving wallet or biller"
+    },
+    {
+     "name": "channel",
+     "type": "TEXT",
+     "description": "app, ussd or agent"
+    },
+    {
+     "name": "agent_id",
+     "type": "TEXT",
+     "description": "Agent (cash_in/cash_out)"
+    },
+    {
+     "name": "device_id",
+     "type": "TEXT",
+     "description": "Phone used (app, pin_reset)"
+    }
+   ]
+  },
+  {
+   "name": "sim_swaps",
+   "file": "sim_swaps.csv",
+   "rows": 53,
+   "description": "Every SIM swap. support_portal swaps are approved by a Mungo Mobile support employee whose account is shown in verified_by.",
+   "columns": [
+    {
+     "name": "msisdn_masked",
+     "type": "TEXT",
+     "description": "Wallet (masked)"
+    },
+    {
+     "name": "swap_ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "channel",
+     "type": "TEXT",
+     "description": "shop, agent or support_portal"
+    },
+    {
+     "name": "agent_id",
+     "type": "TEXT",
+     "description": "Agent (agent channel)"
+    },
+    {
+     "name": "verified_by",
+     "type": "TEXT",
+     "description": "biometric, id_and_puk, id_photo_only, or support_override:<staff account> (approved by a support employee)"
+    }
+   ]
+  },
+  {
+   "name": "agents",
+   "file": "agents.csv",
+   "rows": 60,
+   "description": "MungoCash agents.",
+   "columns": [
+    {
+     "name": "agent_id",
+     "type": "TEXT",
+     "description": "Agent ID"
+    },
+    {
+     "name": "town",
+     "type": "TEXT",
+     "description": "Town"
+    },
+    {
+     "name": "opened",
+     "type": "TEXT",
+     "description": "Start date"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "active or suspended"
+    }
+   ]
+  }
+ ]
+}

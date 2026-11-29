@@ -1,0 +1,13 @@
+vendor_id,name,service,data_access,criticality,contract_end,hosting_country,certification,cert_expiry,breach_notice_hours,monthly_fee_fcfa
+V01,PayLink Central Africa Ltd.,"Payment aggregator: bank-to-wallet transfers, card top-ups and merchant payments (connects to mgm-aggr-gw01)","financial, customer_pii",Critical,2028-06-30,Cameroon,PCI DSS Attestation of Compliance,2026-03-31,,4500000
+V02,NimbusCloud Hosting S.A.,Cloud hosting for the reporting replica and offsite backup copies,"customer_pii, financial",Critical,2027-12-31,South Africa,ISO/IEC 27001,2027-09-30,24,3200000
+V03,Sahel SMS Gateway SARL,Bulk SMS and one-time codes (OTP) for MungoCash logins and transfers,customer_pii,Critical,2027-01-31,Cameroon,none,,72,1800000
+V04,KYC Verify Afrique,Checks customer ID documents and selfies at registration and SIM swap,"customer_pii, kyc_documents",High,2027-08-31,Cote d'Ivoire,none,,,2100000
+V05,AgentNet Distribution SARL,"Super-agent: recruits, trains and supplies cash to about 4,800 MungoCash agents","financial, customer_pii",Critical,2027-10-31,Cameroon,none,,,6000000
+V06,Douala Datacentre Services,"Colocation: racks, power and cooling for the main data centre",physical_access,High,2029-03-31,Cameroon,ISO/IEC 27001,2027-05-31,48,5400000
+V07,CallPro Outsourcing,Overflow call centre for customer care (evenings and weekends),customer_pii,High,2026-12-31,Cameroon,none,,,2700000
+V08,PrintSecure Cameroon,Prints SIM packs and agent marketing material,internal,Medium,2027-06-30,Cameroon,none,,,400000
+V09,FieldTech Maintenance,Maintains generators and air conditioning at the data centre and agencies,physical_access,Medium,2027-02-15,Cameroon,none,,,650000
+V10,Littoral Courier Express,Carries paper KYC forms from agents to head office,customer_pii,Medium,2027-09-30,Cameroon,none,,,300000
+V11,AppForge Studio,Builds and maintains the MungoCash agent app (source code access),"internal, source_code",High,2027-04-30,Cameroon,none,,,3900000
+V12,CleanOffice Services,Office cleaning at head office (Bonapriso),none,Low,2027-12-31,Cameroon,none,,,250000

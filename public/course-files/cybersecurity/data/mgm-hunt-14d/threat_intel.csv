@@ -1,0 +1,49 @@
+indicator,type,source,first_seen,confidence,tlp,tags
+64c7f4f7760ebc2fd127580e1a7cfeb93d280b3a994aa50d788a543c6e81c932,sha256,GoG-FinISAC (fictional partner feed),2026-08-11T00:00:00Z,70,TLP:GREEN,scam;sms
+203.0.113.186,ip,Wouri Shield internal,2026-08-14T00:00:00Z,90,TLP:GREEN,phishing
+secure-kyc-cm.test,domain,Wouri Shield internal,2026-08-15T00:00:00Z,60,TLP:GREEN,phishing
+192.0.2.182,ip,GoG-FinISAC (fictional partner feed),2026-08-15T00:00:00Z,40,TLP:CLEAR,malware;fictional-hash
+192.0.2.199,ip,OpenCommunity Feed (fictional),2026-08-16T00:00:00Z,70,TLP:AMBER,c2
+cm-promo.test,domain,Wouri Shield internal,2026-08-17T00:00:00Z,90,TLP:CLEAR,malware;fictional-hash
+cm-verify-cm.test,domain,GoG-FinISAC (fictional partner feed),2026-08-19T00:00:00Z,40,TLP:AMBER,c2
+968efbe7621567a7e3f53a5ed28196c06b04d21ca8a13d7eaac1acdb38fc0d64,sha256,GoG-FinISAC (fictional partner feed),2026-08-21T00:00:00Z,80,TLP:AMBER,malware;fictional-hash
+142392e159e2f31287e91243f1e93048a4a4dcd27daff18a2fc9ed8383b8d4eb,sha256,Wouri Shield internal,2026-08-24T00:00:00Z,70,TLP:AMBER,malware;fictional-hash
+192.0.2.190,ip,OpenCommunity Feed (fictional),2026-08-29T00:00:00Z,60,TLP:GREEN,scam;sms
+203.0.113.171,ip,OpenCommunity Feed (fictional),2026-08-31T00:00:00Z,40,TLP:CLEAR,phishing
+41814a24f3c6fa13d9d5d792bf40bfe897ef573e85ad62de5d9b55a0f179ff23,sha256,OpenCommunity Feed (fictional),2026-09-01T00:00:00Z,60,TLP:GREEN,malware;fictional-hash
+203.0.113.190,ip,Wouri Shield internal,2026-09-02T00:00:00Z,70,TLP:AMBER,scam;sms
+192.0.2.167,ip,GoG-FinISAC (fictional partner feed),2026-09-03T00:00:00Z,40,TLP:AMBER,c2
+cm-verify.test,domain,Wouri Shield internal,2026-09-11T00:00:00Z,80,TLP:AMBER,phishing
+9b200f2c55817ec9230090ca66840de1680eae318940062850203893dccce258,sha256,Wouri Shield internal,2026-09-12T00:00:00Z,70,TLP:AMBER,phishing
+momo-pay-online.test,domain,OpenCommunity Feed (fictional),2026-09-12T00:00:00Z,90,TLP:CLEAR,c2
+192.0.2.197,ip,Wouri Shield internal,2026-09-13T00:00:00Z,70,TLP:AMBER,malware;fictional-hash
+203.0.113.163,ip,GoG-FinISAC (fictional partner feed),2026-09-14T00:00:00Z,60,TLP:CLEAR,phishing
+cm-refund24.test,domain,GoG-FinISAC (fictional partner feed),2026-10-01T00:00:00Z,70,TLP:CLEAR,c2
+momo-pay24.test,domain,OpenCommunity Feed (fictional),2026-10-03T00:00:00Z,80,TLP:AMBER,scam;sms
+192.0.2.164,ip,OpenCommunity Feed (fictional),2026-10-06T00:00:00Z,70,TLP:AMBER,phishing
+02ee119dfb8ce0c64cf358a515f74dc33724b20a032ef55f7143f6b585539fe7,sha256,GoG-FinISAC (fictional partner feed),2026-10-08T00:00:00Z,60,TLP:GREEN,phishing
+f21e980e656200e9ef22e7012a8f09d02fcb612ecb2a16bbfc4a7d6d9971df13,sha256,Wouri Shield internal,2026-10-11T00:00:00Z,40,TLP:AMBER,malware;fictional-hash
+192.0.2.160,ip,Wouri Shield internal,2026-10-12T00:00:00Z,60,TLP:GREEN,phishing
+mungocash-promo.test,domain,OpenCommunity Feed (fictional),2026-10-13T00:00:00Z,80,TLP:CLEAR,phishing
+momo-reward-online.test,domain,GoG-FinISAC (fictional partner feed),2026-10-14T00:00:00Z,70,TLP:GREEN,phishing
+secure-kyc.test,domain,Wouri Shield internal,2026-10-14T00:00:00Z,80,TLP:CLEAR,c2
+69be8c74798fe6093299cf48e53da2d19bac8a9c4f68598a0c67462d4fc377f3,sha256,OpenCommunity Feed (fictional),2026-10-14T00:00:00Z,90,TLP:AMBER,c2
+203.0.113.193,ip,Wouri Shield internal,2026-10-14T00:00:00Z,60,TLP:AMBER,phishing
+cbad9bf17e98a11c0cad34f94fc133c37c11260c084c80a2a291d25f5bc9aaac,sha256,GoG-FinISAC (fictional partner feed),2026-10-15T00:00:00Z,60,TLP:CLEAR,malware;fictional-hash
+192.0.2.196,ip,OpenCommunity Feed (fictional),2026-10-22T00:00:00Z,70,TLP:GREEN,c2
+cm-bonus-cm.test,domain,OpenCommunity Feed (fictional),2026-10-22T00:00:00Z,90,TLP:AMBER,c2
+momo-refund-cm.test,domain,Wouri Shield internal,2026-10-23T00:00:00Z,40,TLP:GREEN,malware;fictional-hash
+secure-promo.test,domain,OpenCommunity Feed (fictional),2026-10-25T00:00:00Z,60,TLP:CLEAR,malware;fictional-hash
+cm-refund-cm.test,domain,Wouri Shield internal,2026-10-25T00:00:00Z,90,TLP:CLEAR,phishing
+19744aad2958c6e2cb4a5111b5f05e65bf6d00b46c4640d85793b4725e673695,sha256,GoG-FinISAC (fictional partner feed),2026-10-26T00:00:00Z,90,TLP:CLEAR,malware;fictional-hash
+192.0.2.193,ip,OpenCommunity Feed (fictional),2026-10-28T00:00:00Z,70,TLP:AMBER,c2
+192.0.2.172,ip,Wouri Shield internal,2026-10-29T00:00:00Z,70,TLP:AMBER,malware;fictional-hash
+agent-bonus-online.test,domain,Wouri Shield internal,2026-10-29T00:00:00Z,70,TLP:AMBER,c2
+203.0.113.167,ip,Wouri Shield internal,2026-10-31T00:00:00Z,40,TLP:CLEAR,scam;sms
+agent-promo.test,domain,GoG-FinISAC (fictional partner feed),2026-11-03T00:00:00Z,60,TLP:CLEAR,c2
+203.0.113.194,ip,GoG-FinISAC (fictional partner feed),2026-11-04T00:00:00Z,60,TLP:CLEAR,scam;sms
+mungocash-bonus24.test,domain,Wouri Shield internal,2026-11-04T00:00:00Z,60,TLP:GREEN,phishing
+d32f7514bcaab67c8da2058c1e37238502bcad4dd4a884ab47ab87524e27ad08,sha256,GoG-FinISAC (fictional partner feed),2026-11-07T00:00:00Z,70,TLP:CLEAR,scam;sms
+4bd4b3aa60b878ba262925efb083d78a56c9f1c2926b6319e80b4996825acfab,sha256,OpenCommunity Feed (fictional),2026-11-08T00:00:00Z,60,TLP:GREEN,c2
+mgc-agent-portal-login.test,domain,GoG-FinISAC (fictional partner feed),2026-11-13T16:00:00Z,85,TLP:AMBER,phishing;agent-portal-lure;mungocash
+192.0.2.171,ip,GoG-FinISAC (fictional partner feed),2026-11-13T16:00:00Z,70,TLP:AMBER,phishing-kit-host

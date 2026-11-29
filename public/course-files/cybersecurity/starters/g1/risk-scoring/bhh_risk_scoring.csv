@@ -1,0 +1,9 @@
+id,risk,likelihood,impact,score,level,breaks_appetite,response,reason
+R01,"Ransomware encrypts the EMR and the backups on the same network",,,,,,,
+R02,"Someone logs in to the lab results PC through remote desktop from the internet and changes results",,,,,,,
+R03,"Power cut longer than the UPS stops all servers",,,,,,,
+R04,"Infusion pump gateway reached from staff or guest Wi-Fi",,,,,,,
+R05,"Phishing email steals staff email passwords",,,,,,,
+R06,"The only IT officer is unavailable for two weeks",,,,,,,
+R07,"Lab results sent by WhatsApp and USB drives leak patient data",,,,,,,
+R08,"Pharmacy server (Windows Server 2016, out of support from January 2027) is compromised",,,,,,,

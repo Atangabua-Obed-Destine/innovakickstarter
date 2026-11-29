@@ -1,0 +1,101 @@
+host,pid,ppid,name,user,command_line,start_ts,sha256
+BHH-REC-01,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-26T06:02:11Z,c5844d496ba3b6d0eddd38ec441f6123378ff6ee0223c2c162191489dc2fcf80
+BHH-REC-01,92,4,Registry,NT AUTHORITY\SYSTEM,,2026-11-26T06:02:11Z,68f8a7dc6a3992a2f28caf39d17edcf7e48f6f5bf30556554b85977f2342ca3b
+BHH-REC-01,669,4,smss.exe,NT AUTHORITY\SYSTEM,\SystemRoot\System32\smss.exe,2026-11-26T06:02:12Z,4636b05462ec912ef4286f32cbbc31fc4e406d70aa825e969b0704fb940a75ee
+BHH-REC-01,793,604,csrss.exe,NT AUTHORITY\SYSTEM,"%SystemRoot%\system32\csrss.exe ObjectDirectory=\Windows SharedSection=1024,20480,768 Windows=On SubSystemType=Windows ServerDll=basesrv,1 ServerDll=winsrv:UserServerDllInitialization,3 ServerDll=sxssrv,4 ProfileControl=Off MaxRequestThreads=16",2026-11-26T06:02:14Z,454ce98dac4caab76eb4a988721e07559d9f08c136d7339000f774ecc3b1b93f
+BHH-REC-01,801,685,wininit.exe,NT AUTHORITY\SYSTEM,wininit.exe,2026-11-26T06:02:14Z,77cbc601f79e8f43315e7011ce868fdc201b8346589c308fe99b3ebabd732653
+BHH-REC-01,825,737,csrss.exe,NT AUTHORITY\SYSTEM,"%SystemRoot%\system32\csrss.exe ObjectDirectory=\Windows SharedSection=1024,20480,768 Windows=On SubSystemType=Windows ServerDll=basesrv,1 ServerDll=winsrv:UserServerDllInitialization,3 ServerDll=sxssrv,4 ProfileControl=Off MaxRequestThreads=16",2026-11-26T06:02:15Z,454ce98dac4caab76eb4a988721e07559d9f08c136d7339000f774ecc3b1b93f
+BHH-REC-01,841,781,winlogon.exe,NT AUTHORITY\SYSTEM,winlogon.exe,2026-11-26T06:02:15Z,493f8e0dde3df6f70473c0afa5bbbc77b522f26b6af2eaa614065b7dbc2e6aea
+BHH-REC-01,861,801,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\services.exe,2026-11-26T06:02:15Z,5481ca693a3de0e9fdcc077119fad488e321ef9650a59905c77b7a5aae2d79a7
+BHH-REC-01,869,801,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\lsass.exe,2026-11-26T06:02:15Z,dc92457f7c33a1e8ca791ac75712a6fe84deaa9809460f7b68eeb7ad61a27cad
+BHH-REC-01,905,801,fontdrvhost.exe,Font Driver Host\UMFD-0,"""fontdrvhost.exe""",2026-11-26T06:02:16Z,81c14f9a863b1fc0250b73f747a9f28d9582cb75d165bf2dcac282fc25d4fa4d
+BHH-REC-01,929,841,fontdrvhost.exe,Font Driver Host\UMFD-1,"""fontdrvhost.exe""",2026-11-26T06:02:17Z,81c14f9a863b1fc0250b73f747a9f28d9582cb75d165bf2dcac282fc25d4fa4d
+BHH-REC-01,945,841,dwm.exe,Window Manager\DWM-1,"""dwm.exe""",2026-11-26T06:02:18Z,345e7cdabd1158abf2bf71ae0c87b074b904413f3dbf5b0d65c8439d4286bf53
+BHH-REC-01,1037,861,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k DcomLaunch -p,2026-11-26T06:02:19Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1049,861,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k RPCSS -p,2026-11-26T06:02:21Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1141,861,svchost.exe,NT AUTHORITY\LOCAL SERVICE,C:\Windows\System32\svchost.exe -k LocalServiceNetworkRestricted -p,2026-11-26T06:02:23Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1265,861,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k netsvcs -p,2026-11-26T06:02:25Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1301,861,svchost.exe,NT AUTHORITY\LOCAL SERVICE,C:\Windows\System32\svchost.exe -k LocalService -p,2026-11-26T06:02:27Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1337,861,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p,2026-11-26T06:02:29Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1361,861,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p,2026-11-26T06:02:31Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1385,861,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k utcsvc -p,2026-11-26T06:02:33Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1401,861,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k appmodel -p,2026-11-26T06:02:35Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1449,861,svchost.exe,BHH\m.nfor,C:\Windows\System32\svchost.exe -k UnistackSvcGroup,2026-11-26T06:58:23Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1457,861,svchost.exe,NT AUTHORITY\LOCAL SERVICE,C:\Windows\System32\svchost.exe -k LocalServiceNoNetworkFirewall -p,2026-11-26T06:02:39Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1581,861,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k wsappx -p,2026-11-26T06:02:41Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1597,861,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k defragsvc,2026-11-26T06:02:43Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1605,861,svchost.exe,NT AUTHORITY\LOCAL SERVICE,C:\Windows\System32\svchost.exe -k WbioSvcGroup,2026-11-26T06:02:45Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-01,1629,861,spoolsv.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\spoolsv.exe,2026-11-26T06:02:51Z,6610b1f014670a4ff51f5e895fe1454656765819d6f56c7d82ae9f2ffd114c95
+BHH-REC-01,1753,861,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25100.9-0\MsMpEng.exe""",2026-11-26T06:02:55Z,94ce7e0634e60d5cdf700df135fa3ef5b9af061544640d4f0664132a0fd4d6f9
+BHH-REC-01,1789,861,NisSrv.exe,NT AUTHORITY\LOCAL SERVICE,"""C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25100.9-0\NisSrv.exe""",2026-11-26T06:03:13Z,896c61271490260a8b25ac208a7ea71e1233103606b8096d37647decdc3313a0
+BHH-REC-01,1809,861,SecurityHealthService.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\SecurityHealthService.exe,2026-11-26T06:03:01Z,dd1715a408c99c95e2c3e250e3f4e00a84a05eb57dfd10b4ea076b4271f6e3f6
+BHH-REC-01,1901,861,BHHEmrSync.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\BHH\EMR Client\BHHEmrSync.exe"" --service",2026-11-26T06:03:06Z,dd3effe48223d2f9c2314548d9c6dc4b5a57c9763bf7e98a82c89cfa4d5a71c0
+BHH-REC-01,1925,861,SearchIndexer.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\SearchIndexer.exe /Embedding,2026-11-26T06:03:41Z,453dcdf7f8b4acddcdbf369c991d0f7444d106a3199b9299b9803cc220cc6a03
+BHH-REC-01,1929,4033,explorer.exe,BHH\m.nfor,C:\Windows\Explorer.EXE,2026-11-26T06:58:05Z,6e97a058d3389417177beb03e4c46e335be20d2562df766e7fd812257160810b
+BHH-REC-01,1965,861,sihost.exe,BHH\m.nfor,sihost.exe,2026-11-26T06:58:03Z,14689c7c59a83a0074433c502f9c42df1f25afc0d923f41a05c6e019048c5fef
+BHH-REC-01,1985,861,taskhostw.exe,BHH\m.nfor,taskhostw.exe {222A245B-E637-4AE9-A93F-A59CA119A75E},2026-11-26T06:58:04Z,48e2d3321f4f17f4acd2b62675e5547690e81819ce040f9e407fd5361149da9c
+BHH-REC-01,1989,861,ctfmon.exe,BHH\m.nfor,"""ctfmon.exe""",2026-11-26T06:58:06Z,f9e59dbf59c26dc1c59579ea06999ca2876f3f841a8513c0490c6d8c1b5b8291
+BHH-REC-01,2001,861,RuntimeBroker.exe,BHH\m.nfor,C:\Windows\System32\RuntimeBroker.exe -Embedding,2026-11-26T06:58:08Z,c462ae0336f950e8c468a5e1d55bb3a043c3593f097296465d9001da69828764
+BHH-REC-01,2049,861,SearchHost.exe,BHH\m.nfor,"""C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe"" -ServerName:CortanaUI.AppX8z9r6jm96hw4bsbneegw0kyxx296wr9t.mca",2026-11-26T06:58:12Z,a3da2f31ca6b5cdcf03cd6c6074b3db03dfa2c4a51fefc0fcad245cf57d8ce5f
+BHH-REC-01,2073,1929,SecurityHealthSystray.exe,BHH\m.nfor,"""C:\Windows\System32\SecurityHealthSystray.exe""",2026-11-26T06:58:15Z,e2e21d88be8037341823ed36c366d823d92b0b6375e43fbe61f351bb906c2b3a
+BHH-REC-01,2085,1929,BHHEmrClient.exe,BHH\m.nfor,"""C:\Program Files\BHH\EMR Client\BHHEmrClient.exe""",2026-11-26T07:00:17Z,87621ea072da4e61991e6e3fd0c59f0c1627fd65bbdb6e52af8f5653e80af7f4
+BHH-REC-01,2097,1929,msedge.exe,BHH\m.nfor,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"" https://portal.bhh.example/",2026-11-26T07:01:03Z,b5c0e8cee7c8f8cd4e9568d8b09f80e32c2c051304326e73a5d7b5b4c5deac2e
+BHH-REC-01,2113,2097,msedge.exe,BHH\m.nfor,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"" --type=gpu-process",2026-11-26T07:01:12Z,b5c0e8cee7c8f8cd4e9568d8b09f80e32c2c051304326e73a5d7b5b4c5deac2e
+BHH-REC-01,2137,2097,msedge.exe,BHH\m.nfor,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"" --type=utility --utility-sub-type=network.mojom.NetworkService",2026-11-26T07:01:43Z,b5c0e8cee7c8f8cd4e9568d8b09f80e32c2c051304326e73a5d7b5b4c5deac2e
+BHH-REC-01,2185,2097,msedge.exe,BHH\m.nfor,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"" --type=renderer",2026-11-26T07:01:53Z,b5c0e8cee7c8f8cd4e9568d8b09f80e32c2c051304326e73a5d7b5b4c5deac2e
+BHH-REC-01,2209,2097,msedge.exe,BHH\m.nfor,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"" --type=renderer",2026-11-26T07:01:43Z,b5c0e8cee7c8f8cd4e9568d8b09f80e32c2c051304326e73a5d7b5b4c5deac2e
+BHH-REC-01,2245,1929,OUTLOOK.EXE,BHH\m.nfor,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-26T07:02:34Z,26ae491ff829e45f57ff35509e7a96bcfe0c53e2a0ff322f5e1ff9f9b8d6fd02
+BHH-REC-01,2369,1929,notepad.exe,BHH\m.nfor,"""C:\Windows\System32\notepad.exe"" C:\Users\m.nfor\Documents\appointments-today.txt",2026-11-26T07:38:03Z,f670b6d31d78e73b154180bdf3be69a39fc45f00da571a2faa7b5e62c11ab8b3
+BHH-REC-01,2493,1929,svchost.exe,BHH\m.nfor,"""C:\Users\Public\Libraries\svchost.exe"" -k netsvc",2026-11-26T06:58:17Z,7a77a234a8034f1203edff592f97b47160fd320023dfc57aa17d315a01a986d6
+BHH-REC-01,2541,2245,WINWORD.EXE,BHH\m.nfor,"""C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE"" /n ""C:\Users\m.nfor\Downloads\Facture_Labo_Novembre.docm""",2026-11-26T09:41:07Z,402c4db8a28a57c7e7c78853b1869ab77fd2bfb32687fa283d3ae270e793fc87
+BHH-REC-01,2577,2541,powershell.exe,BHH\m.nfor,powershell.exe -nop -w hidden -enc JAB1AD0AJwBoAHQAdABwADoALwAvAGIAaABoAC0AbABhAGIALQByAGUAcwB1AGwAdABzAC4AdABlAHMAdAAvAGEALgBwAHMAMQAnADsAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkALgBEAG8AdwBuAGwAbwBhAGQAUwB0AHIAaQBuAGcAKAAkAHUAKQAgAHwAIABJAEUAWAA=,2026-11-26T09:41:19Z,f23d651f063e77c38d3d3ed830e088e624187e788794f540358a96735f031bf3
+BHH-REC-01,2585,2577,conhost.exe,BHH\m.nfor,\??\C:\Windows\system32\conhost.exe 0xffffffff -ForceV1,2026-11-26T09:41:19Z,2df8215cc065d7573ec25c4103a7a890a5087c1b2eea7aa8e9245635b7ba306f
+BHH-REC-01,2677,9055,conhost.exe,BHH\m.nfor,\??\C:\Windows\system32\conhost.exe 0x4,2026-11-26T10:15:00Z,2df8215cc065d7573ec25c4103a7a890a5087c1b2eea7aa8e9245635b7ba306f
+BHH-REC-02,4,0,System,NT AUTHORITY\SYSTEM,,2026-11-26T06:05:40Z,c5844d496ba3b6d0eddd38ec441f6123378ff6ee0223c2c162191489dc2fcf80
+BHH-REC-02,92,4,Registry,NT AUTHORITY\SYSTEM,,2026-11-26T06:05:40Z,68f8a7dc6a3992a2f28caf39d17edcf7e48f6f5bf30556554b85977f2342ca3b
+BHH-REC-02,548,4,smss.exe,NT AUTHORITY\SYSTEM,\SystemRoot\System32\smss.exe,2026-11-26T06:05:41Z,4636b05462ec912ef4286f32cbbc31fc4e406d70aa825e969b0704fb940a75ee
+BHH-REC-02,672,617,csrss.exe,NT AUTHORITY\SYSTEM,"%SystemRoot%\system32\csrss.exe ObjectDirectory=\Windows SharedSection=1024,20480,768 Windows=On SubSystemType=Windows ServerDll=basesrv,1 ServerDll=winsrv:UserServerDllInitialization,3 ServerDll=sxssrv,4 ProfileControl=Off MaxRequestThreads=16",2026-11-26T06:05:43Z,454ce98dac4caab76eb4a988721e07559d9f08c136d7339000f774ecc3b1b93f
+BHH-REC-02,796,682,wininit.exe,NT AUTHORITY\SYSTEM,wininit.exe,2026-11-26T06:05:43Z,77cbc601f79e8f43315e7011ce868fdc201b8346589c308fe99b3ebabd732653
+BHH-REC-02,888,705,csrss.exe,NT AUTHORITY\SYSTEM,"%SystemRoot%\system32\csrss.exe ObjectDirectory=\Windows SharedSection=1024,20480,768 Windows=On SubSystemType=Windows ServerDll=basesrv,1 ServerDll=winsrv:UserServerDllInitialization,3 ServerDll=sxssrv,4 ProfileControl=Off MaxRequestThreads=16",2026-11-26T06:05:44Z,454ce98dac4caab76eb4a988721e07559d9f08c136d7339000f774ecc3b1b93f
+BHH-REC-02,980,725,winlogon.exe,NT AUTHORITY\SYSTEM,winlogon.exe,2026-11-26T06:05:44Z,493f8e0dde3df6f70473c0afa5bbbc77b522f26b6af2eaa614065b7dbc2e6aea
+BHH-REC-02,1072,796,services.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\services.exe,2026-11-26T06:05:44Z,5481ca693a3de0e9fdcc077119fad488e321ef9650a59905c77b7a5aae2d79a7
+BHH-REC-02,1080,796,lsass.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\lsass.exe,2026-11-26T06:05:44Z,dc92457f7c33a1e8ca791ac75712a6fe84deaa9809460f7b68eeb7ad61a27cad
+BHH-REC-02,1116,796,fontdrvhost.exe,Font Driver Host\UMFD-0,"""fontdrvhost.exe""",2026-11-26T06:05:45Z,81c14f9a863b1fc0250b73f747a9f28d9582cb75d165bf2dcac282fc25d4fa4d
+BHH-REC-02,1136,980,fontdrvhost.exe,Font Driver Host\UMFD-1,"""fontdrvhost.exe""",2026-11-26T06:05:46Z,81c14f9a863b1fc0250b73f747a9f28d9582cb75d165bf2dcac282fc25d4fa4d
+BHH-REC-02,1260,980,dwm.exe,Window Manager\DWM-1,"""dwm.exe""",2026-11-26T06:05:47Z,345e7cdabd1158abf2bf71ae0c87b074b904413f3dbf5b0d65c8439d4286bf53
+BHH-REC-02,1308,1072,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k DcomLaunch -p,2026-11-26T06:05:48Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1316,1072,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k RPCSS -p,2026-11-26T06:05:50Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1364,1072,svchost.exe,NT AUTHORITY\LOCAL SERVICE,C:\Windows\System32\svchost.exe -k LocalServiceNetworkRestricted -p,2026-11-26T06:05:52Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1400,1072,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k netsvcs -p,2026-11-26T06:05:54Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1524,1072,svchost.exe,NT AUTHORITY\LOCAL SERVICE,C:\Windows\System32\svchost.exe -k LocalService -p,2026-11-26T06:05:56Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1548,1072,svchost.exe,NT AUTHORITY\NETWORK SERVICE,C:\Windows\System32\svchost.exe -k NetworkService -p,2026-11-26T06:05:58Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1584,1072,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k LocalSystemNetworkRestricted -p,2026-11-26T06:06:00Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1708,1072,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k utcsvc -p,2026-11-26T06:06:02Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1716,1072,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k appmodel -p,2026-11-26T06:06:04Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1736,1072,svchost.exe,BHH\a.tamfu,C:\Windows\System32\svchost.exe -k UnistackSvcGroup,2026-11-26T07:05:10Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1756,1072,svchost.exe,NT AUTHORITY\LOCAL SERVICE,C:\Windows\System32\svchost.exe -k LocalServiceNoNetworkFirewall -p,2026-11-26T06:06:08Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1776,1072,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k wsappx -p,2026-11-26T06:06:10Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1788,1072,svchost.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\svchost.exe -k defragsvc,2026-11-26T06:06:12Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1812,1072,svchost.exe,NT AUTHORITY\LOCAL SERVICE,C:\Windows\System32\svchost.exe -k WbioSvcGroup,2026-11-26T06:06:14Z,3622d2c99fe85ffa5b2323939d649c58d65fa897eed572522d4081ee55628c8c
+BHH-REC-02,1832,1072,spoolsv.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\spoolsv.exe,2026-11-26T06:06:20Z,6610b1f014670a4ff51f5e895fe1454656765819d6f56c7d82ae9f2ffd114c95
+BHH-REC-02,1924,1072,MsMpEng.exe,NT AUTHORITY\SYSTEM,"""C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25100.9-0\MsMpEng.exe""",2026-11-26T06:06:24Z,94ce7e0634e60d5cdf700df135fa3ef5b9af061544640d4f0664132a0fd4d6f9
+BHH-REC-02,2048,1072,NisSrv.exe,NT AUTHORITY\LOCAL SERVICE,"""C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25100.9-0\NisSrv.exe""",2026-11-26T06:06:42Z,896c61271490260a8b25ac208a7ea71e1233103606b8096d37647decdc3313a0
+BHH-REC-02,2172,1072,SecurityHealthService.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\SecurityHealthService.exe,2026-11-26T06:06:30Z,dd1715a408c99c95e2c3e250e3f4e00a84a05eb57dfd10b4ea076b4271f6e3f6
+BHH-REC-02,2184,1072,BHHEmrSync.exe,NT AUTHORITY\SYSTEM,"""C:\Program Files\BHH\EMR Client\BHHEmrSync.exe"" --service",2026-11-26T06:06:35Z,dd3effe48223d2f9c2314548d9c6dc4b5a57c9763bf7e98a82c89cfa4d5a71c0
+BHH-REC-02,2200,1072,SearchIndexer.exe,NT AUTHORITY\SYSTEM,C:\Windows\System32\SearchIndexer.exe /Embedding,2026-11-26T06:07:10Z,453dcdf7f8b4acddcdbf369c991d0f7444d106a3199b9299b9803cc220cc6a03
+BHH-REC-02,2216,4044,explorer.exe,BHH\a.tamfu,C:\Windows\Explorer.EXE,2026-11-26T07:04:52Z,6e97a058d3389417177beb03e4c46e335be20d2562df766e7fd812257160810b
+BHH-REC-02,2308,1072,sihost.exe,BHH\a.tamfu,sihost.exe,2026-11-26T07:04:50Z,14689c7c59a83a0074433c502f9c42df1f25afc0d923f41a05c6e019048c5fef
+BHH-REC-02,2432,1072,taskhostw.exe,BHH\a.tamfu,taskhostw.exe {222A245B-E637-4AE9-A93F-A59CA119A75E},2026-11-26T07:04:51Z,48e2d3321f4f17f4acd2b62675e5547690e81819ce040f9e407fd5361149da9c
+BHH-REC-02,2524,1072,ctfmon.exe,BHH\a.tamfu,"""ctfmon.exe""",2026-11-26T07:04:53Z,f9e59dbf59c26dc1c59579ea06999ca2876f3f841a8513c0490c6d8c1b5b8291
+BHH-REC-02,2540,1072,RuntimeBroker.exe,BHH\a.tamfu,C:\Windows\System32\RuntimeBroker.exe -Embedding,2026-11-26T07:04:55Z,c462ae0336f950e8c468a5e1d55bb3a043c3593f097296465d9001da69828764
+BHH-REC-02,2576,1072,SearchHost.exe,BHH\a.tamfu,"""C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe"" -ServerName:CortanaUI.AppX8z9r6jm96hw4bsbneegw0kyxx296wr9t.mca",2026-11-26T07:04:59Z,a3da2f31ca6b5cdcf03cd6c6074b3db03dfa2c4a51fefc0fcad245cf57d8ce5f
+BHH-REC-02,2596,2216,SecurityHealthSystray.exe,BHH\a.tamfu,"""C:\Windows\System32\SecurityHealthSystray.exe""",2026-11-26T07:05:02Z,e2e21d88be8037341823ed36c366d823d92b0b6375e43fbe61f351bb906c2b3a
+BHH-REC-02,2600,2216,BHHEmrClient.exe,BHH\a.tamfu,"""C:\Program Files\BHH\EMR Client\BHHEmrClient.exe""",2026-11-26T07:07:04Z,87621ea072da4e61991e6e3fd0c59f0c1627fd65bbdb6e52af8f5653e80af7f4
+BHH-REC-02,2648,2216,msedge.exe,BHH\a.tamfu,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"" https://portal.bhh.example/",2026-11-26T07:07:50Z,b5c0e8cee7c8f8cd4e9568d8b09f80e32c2c051304326e73a5d7b5b4c5deac2e
+BHH-REC-02,2696,2648,msedge.exe,BHH\a.tamfu,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"" --type=gpu-process",2026-11-26T07:08:00Z,b5c0e8cee7c8f8cd4e9568d8b09f80e32c2c051304326e73a5d7b5b4c5deac2e
+BHH-REC-02,2732,2648,msedge.exe,BHH\a.tamfu,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"" --type=utility --utility-sub-type=network.mojom.NetworkService",2026-11-26T07:08:13Z,b5c0e8cee7c8f8cd4e9568d8b09f80e32c2c051304326e73a5d7b5b4c5deac2e
+BHH-REC-02,2824,2648,msedge.exe,BHH\a.tamfu,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"" --type=renderer",2026-11-26T07:08:39Z,b5c0e8cee7c8f8cd4e9568d8b09f80e32c2c051304326e73a5d7b5b4c5deac2e
+BHH-REC-02,2860,2648,msedge.exe,BHH\a.tamfu,"""C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"" --type=renderer",2026-11-26T07:08:31Z,b5c0e8cee7c8f8cd4e9568d8b09f80e32c2c051304326e73a5d7b5b4c5deac2e
+BHH-REC-02,2880,2216,OUTLOOK.EXE,BHH\a.tamfu,"""C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE""",2026-11-26T07:09:21Z,26ae491ff829e45f57ff35509e7a96bcfe0c53e2a0ff322f5e1ff9f9b8d6fd02
+BHH-REC-02,2888,2216,notepad.exe,BHH\a.tamfu,"""C:\Windows\System32\notepad.exe"" C:\Users\a.tamfu\Documents\appointments-today.txt",2026-11-26T07:44:50Z,f670b6d31d78e73b154180bdf3be69a39fc45f00da571a2faa7b5e62c11ab8b3
+BHH-REC-02,2924,9001,conhost.exe,BHH\a.tamfu,\??\C:\Windows\system32\conhost.exe 0x4,2026-11-26T10:15:00Z,2df8215cc065d7573ec25c4103a7a890a5087c1b2eea7aa8e9245635b7ba306f

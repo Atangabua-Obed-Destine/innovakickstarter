@@ -1,0 +1,38 @@
+host,ip,port,proto,state,service,version,script_output
+msb-uat-web01,10.30.60.11,22,tcp,open,ssh,OpenSSH 9.6p1 Ubuntu 3ubuntu13.5,ssh-hostkey: 256 ED25519
+msb-uat-web01,10.30.60.11,25,tcp,closed,smtp,,
+msb-uat-web01,10.30.60.11,80,tcp,open,http,nginx 1.24.0,http-title: 301 Moved Permanently -> https://uat.online.msb.example/
+msb-uat-web01,10.30.60.11,110,tcp,closed,pop3,,
+msb-uat-web01,10.30.60.11,443,tcp,open,https,nginx 1.24.0,ssl-cert: CN=uat.online.msb.example; valid until 2027-03-02
+msb-uat-web01,10.30.60.11,5432,tcp,closed,postgresql,,
+msb-uat-app01,10.30.60.12,22,tcp,open,ssh,OpenSSH 8.9p1 Ubuntu 3ubuntu0.10,
+msb-uat-app01,10.30.60.12,25,tcp,closed,smtp,,
+msb-uat-app01,10.30.60.12,110,tcp,closed,pop3,,
+msb-uat-app01,10.30.60.12,5432,tcp,closed,postgresql,,
+msb-uat-app01,10.30.60.12,8009,tcp,open,ajp13,Apache Jserv (Protocol v1.3),
+msb-uat-app01,10.30.60.12,8080,tcp,open,http,Apache Tomcat 9.0.30,"http-title: Apache Tomcat/9.0.30; /manager/html returns 401 Basic realm=""Tomcat Manager Application"""
+msb-uat-db01,10.30.60.20,22,tcp,filtered,ssh,,
+msb-uat-db01,10.30.60.20,25,tcp,closed,smtp,,
+msb-uat-db01,10.30.60.20,110,tcp,closed,pop3,,
+msb-uat-db01,10.30.60.20,3306,tcp,open,mysql,MySQL 5.7.30,mysql-info: Protocol 10; Version 5.7.30-log
+msb-uat-db01,10.30.60.20,5432,tcp,closed,postgresql,,
+msb-uat-ftp01,10.30.60.25,21,tcp,open,ftp,vsftpd 3.0.5,ftp-anon: Anonymous FTP login allowed (FTP code 230); drwxr-xr-x uploads
+msb-uat-ftp01,10.30.60.25,22,tcp,open,ssh,OpenSSH 9.6p1 Ubuntu 3ubuntu13.5,
+msb-uat-ftp01,10.30.60.25,23,tcp,open,telnet,Linux telnetd,banner: msb-uat-ftp01 login:
+msb-uat-ftp01,10.30.60.25,25,tcp,closed,smtp,,
+msb-uat-ftp01,10.30.60.25,110,tcp,closed,pop3,,
+msb-uat-ftp01,10.30.60.25,5432,tcp,closed,postgresql,,
+msb-uat-mon01,10.30.60.30,25,tcp,closed,smtp,,
+msb-uat-mon01,10.30.60.30,110,tcp,closed,pop3,,
+msb-uat-mon01,10.30.60.30,3000,tcp,open,http,Grafana 11.2.0,http-title: Grafana; /login
+msb-uat-mon01,10.30.60.30,5432,tcp,closed,postgresql,,
+msb-uat-mon01,10.30.60.30,9100,tcp,open,http,Prometheus node_exporter,http-title: Node Exporter
+msb-uat-file01,10.30.60.40,25,tcp,closed,smtp,,
+msb-uat-file01,10.30.60.40,110,tcp,closed,pop3,,
+msb-uat-file01,10.30.60.40,139,tcp,open,netbios-ssn,Microsoft Windows netbios-ssn,
+msb-uat-file01,10.30.60.40,445,tcp,open,microsoft-ds,Microsoft Windows Server 2019 microsoft-ds,smb2-security-mode: Message signing enabled but not required
+msb-uat-file01,10.30.60.40,3389,tcp,open,ms-wbt-server,Microsoft Terminal Services,rdp-ntlm-info: Product_Version 10.0.17763
+msb-uat-file01,10.30.60.40,5432,tcp,closed,postgresql,,
+msb-uat-old01,10.30.60.50,22,tcp,filtered,ssh,,
+msb-uat-old01,10.30.60.50,80,tcp,filtered,http,,
+msb-uat-old01,10.30.60.50,443,tcp,closed,https,,

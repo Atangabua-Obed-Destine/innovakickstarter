@@ -1,0 +1,22 @@
+# Indicators from ticket WS-SOC-2026-5701 (GHEF, reported phishing email, 25 Nov 2026).
+# One per line. Some are defanged ([.] and hxxp) so that nobody clicks them by mistake.
+
+203.0.113.221
+203.0.113[.]221
+ghef-payroll-update[.]test
+GHEF-PAYROLL-UPDATE.test
+10.60.1.44
+192.0.2.207
+m365-signin-ghef.test
+hxxps://m365-signin-ghef[.]test/login?session=abc
+cdn-assets-fast.test
+192.168.1.10
+   203.0.113.240   
+mailer-relay.test
+23ff465f72a7a70902f705b0231caf1ba1c1982d6bd512186c81cbd99661abcd
+4271e9d0ca48db985c2d3d6ddd79902abdd9ea45fc273dc190408ff1e610bcb1
+4271E9D0CA48DB985C2D3D6DDD79902ABDD9EA45FC273DC190408FF1E610BCB1
+grassfields-donate.test
+172.16.4.9
+192.0.2.230
+see attachment!!

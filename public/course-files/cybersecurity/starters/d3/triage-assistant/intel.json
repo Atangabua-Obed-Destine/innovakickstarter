@@ -1,0 +1,116 @@
+{
+ "_about": "Wouri Shield offline intel cache, exported 2026-11-24. FICTIONAL training data: documentation IP ranges, .test domains, made-up hashes.",
+ "indicators": {
+  "203.0.113.205": {
+   "type": "ip",
+   "score": 85,
+   "sources": [
+    "abuse-feed"
+   ],
+   "tlp": "GREEN",
+   "tags": [
+    "password spraying"
+   ],
+   "first_seen": "2026-11-10"
+  },
+  "192.0.2.215": {
+   "type": "ip",
+   "score": 30,
+   "sources": [
+    "scanner-feed"
+   ],
+   "tlp": "CLEAR",
+   "tags": [
+    "research scanner"
+   ],
+   "first_seen": "2025-01-20"
+  },
+  "ghef-docs-share.test": {
+   "type": "domain",
+   "score": 90,
+   "sources": [
+    "abuse-feed"
+   ],
+   "tlp": "AMBER",
+   "tags": [
+    "credential phishing"
+   ],
+   "first_seen": "2026-11-22"
+  },
+  "192.0.2.244": {
+   "type": "ip",
+   "score": 55,
+   "sources": [
+    "ws-cases"
+   ],
+   "tlp": "AMBER",
+   "tags": [
+    "possible c2"
+   ],
+   "first_seen": "2026-11-12"
+  },
+  "msb-secure-login.test": {
+   "type": "domain",
+   "score": 80,
+   "sources": [
+    "partner-cert"
+   ],
+   "tlp": "RED",
+   "tags": [
+    "lookalike",
+    "bank phishing"
+   ],
+   "first_seen": "2026-11-20"
+  },
+  "a81642ecc5b3ce0c9962d9576f2bc9e10e8f49feb8c5fb6fda67443c4795d589": {
+   "type": "sha256",
+   "score": 50,
+   "sources": [
+    "partner-sandbox"
+   ],
+   "tlp": "GREEN",
+   "tags": [
+    "dropper"
+   ],
+   "first_seen": "2026-11-18"
+  },
+  "203.0.113.250": {
+   "type": "ip",
+   "score": 60,
+   "sources": [
+    "abuse-feed"
+   ],
+   "tlp": "GREEN",
+   "tags": [
+    "ssh brute force"
+   ],
+   "first_seen": "2026-10-01"
+  },
+  "mungocash-verify.test": {
+   "type": "domain",
+   "score": 97,
+   "sources": [
+    "ws-cases",
+    "abuse-feed"
+   ],
+   "tlp": "GREEN",
+   "tags": [
+    "lookalike",
+    "wallet phishing"
+   ],
+   "first_seen": "2026-09-30"
+  },
+  "192.0.2.207": {
+   "type": "ip",
+   "score": 45,
+   "sources": [
+    "scanner-feed"
+   ],
+   "tlp": "GREEN",
+   "tags": [
+    "mass scanner"
+   ],
+   "first_seen": "2026-09-14"
+  }
+ }
+}

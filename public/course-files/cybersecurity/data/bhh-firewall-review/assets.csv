@@ -1,0 +1,19 @@
+host,ip,client,owner,os,role,criticality,internet_facing
+bhh-fw01,10.50.0.1,BHH,Che Divine (IT),Firewall appliance,The only firewall: internet edge and all internal traffic (public address 203.0.113.10),Critical,yes
+bhh-dns01,10.50.0.2,BHH,Che Divine (IT),Ubuntu 22.04,Internal DNS resolver,High,no
+bhh-dc01,10.50.0.5,BHH,Che Divine (IT),Windows Server 2019,Domain controller (domain BHH),Critical,no
+bhh-emr01,10.50.0.20,BHH,Dr. Achu Florence (Medical Director),Ubuntu 22.04,EMR (electronic medical records) application and database,Critical,no
+BHH-FS01,10.50.0.21,BHH,Che Divine (IT),Windows Server 2019,"File server: scanned records, HR and finance shares",High,no
+bhh-portal01,10.50.0.30,BHH,Che Divine (IT),Ubuntu 22.04,Patient portal portal.bhh.example (public address 203.0.113.12),High,yes
+bhh-pharm01,10.50.0.41,BHH,Chief pharmacist,Windows Server 2016,Pharmacy stock and dispensing,High,no
+bhh-backup01,10.50.0.50,BHH,Che Divine (IT),Ubuntu 22.04,Backup server (copies offsite every night),High,no
+bhh-pacs01,10.50.0.60,BHH,Radiology lead,Ubuntu 20.04,"Radiology image archive (PACS, DICOM)",High,no
+clinical-pcs,10.50.1.0/24,BHH,Nursing and reception,Windows 10 / 11,"Network of nurse-station, ward and reception PCs (BHH-WS-10 to BHH-WS-31)",Medium,no
+bhh-it-pc01,10.50.1.10,BHH,Che Divine (IT),Windows 11,IT officer PC (admin),High,no
+bhh-nvr01,10.50.2.10,BHH,Security office,Embedded Linux,CCTV video recorder,Medium,no
+bhh-lab-pc02,10.50.3.22,BHH,Laboratory manager,Windows 10,Laboratory results PC (connected to the lab analyser and the EMR),Critical,no
+bhh-prn-ward1,10.50.4.11,BHH,Che Divine (IT),Printer firmware,Ward 1 printer,Low,no
+bhh-prn-rec,10.50.4.12,BHH,Che Divine (IT),Printer firmware,Reception printer,Low,no
+bhh-infusion-gw,10.50.5.10,BHH,Biomedical engineering,Embedded (vendor),Infusion pump gateway (sends drug-library updates to pumps),Critical,no
+staff-wifi,10.50.20.0/24,BHH,Che Divine (IT),Network,"Staff Wi-Fi (nurses tablets, doctors phones)",Medium,no
+guest-wifi,10.50.100.0/24,BHH,Che Divine (IT),Network,Guest Wi-Fi for patients and visitors,Low,no

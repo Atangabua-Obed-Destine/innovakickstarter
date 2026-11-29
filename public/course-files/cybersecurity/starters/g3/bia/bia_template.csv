@@ -1,0 +1,9 @@
+process,owner,depends_on,mtpd,rto,rpo,recovery_strategy,recovery_order
+P1 Wallet transfers,,,,,,,
+P2 Agent cash-in and cash-out,,,,,,,
+P3 Bank-to-wallet and card top-up,,,,,,,
+P4 Registration and SIM swap checks,,,,,,,
+P5 Customer care,,,,,,,
+P6 Regulatory reporting,,,,,,,
+P7 Fraud monitoring,,,,,,,
+P8 Merchant payments,,,,,,,

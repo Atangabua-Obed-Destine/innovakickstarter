@@ -1,0 +1,4 @@
+Failed SSH logins by source IP (top 2) in sample_auth.log
+3 203.0.113.150
+2 192.0.2.140
+Total failed: 7

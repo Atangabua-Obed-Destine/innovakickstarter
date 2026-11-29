@@ -1,0 +1,17 @@
+host,ip,port,proto,state,service,version,script_output
+nkt-web01,10.20.10.11,22,tcp,open,ssh,OpenSSH 8.9p1 Ubuntu 3ubuntu0.7,ssh-hostkey: 3072 SHA256 (ED25519)
+nkt-web01,10.20.10.11,80,tcp,open,http,nginx 1.18.0 (Ubuntu),http-title: 301 Moved Permanently; redirect to https://shop.nkwen.example/
+nkt-web01,10.20.10.11,443,tcp,open,ssl/http,nginx 1.18.0 (Ubuntu),"http-server-header: nginx/1.18.0 (Ubuntu); http-security-headers: HSTS not set, CSP not set"
+nkt-api01,10.20.10.12,22,tcp,open,ssh,OpenSSH 8.9p1 Ubuntu 3ubuntu0.7,ssh-hostkey: 3072 SHA256 (ED25519)
+nkt-api01,10.20.10.12,443,tcp,open,ssl/http,nginx 1.18.0 (Ubuntu),http-server-header: nginx/1.18.0; x-powered-by: PHP/8.3.2; detailed stack traces returned on error
+nkt-db01,10.20.10.20,22,tcp,open,ssh,OpenSSH 8.9p1 Ubuntu 3ubuntu0.7,ssh-hostkey: 3072 SHA256 (ED25519)
+nkt-db01,10.20.10.20,3306,tcp,open,mysql,MySQL 8.0.36-0ubuntu0.22.04.1,"mysql-empty-password: account ""test"" has an empty password; reachable from branch networks"
+nkt-files01,10.20.10.25,135,tcp,open,msrpc,Microsoft Windows RPC,
+nkt-files01,10.20.10.25,139,tcp,open,netbios-ssn,Microsoft Windows netbios-ssn,
+nkt-files01,10.20.10.25,445,tcp,open,microsoft-ds,Windows Server 2019,smb-protocols: SMBv1 enabled; smb-security-mode: message signing not required
+nkt-files01,10.20.10.25,3389,tcp,open,ms-wbt-server,Microsoft Terminal Services,rdp-ntlm-info: Windows Server 2019; NLA not required
+nkt-pos01,10.20.10.30,22,tcp,open,ssh,OpenSSH 8.9p1 Ubuntu 3ubuntu0.7,ssh-hostkey: 3072 SHA256 (ED25519)
+nkt-pos01,10.20.10.30,8443,tcp,open,ssl/http,POS-Agent 2.1.4,http-title: Nkwen POS agent; vendor build 2.1.4 (known remote code execution in <= 2.2.0)
+nkt-dev01,10.20.10.50,22,tcp,open,ssh,OpenSSH 8.9p1 Ubuntu 3ubuntu0.7,ssh-hostkey: 3072 SHA256 (ED25519)
+nkt-dev01,10.20.10.50,3306,tcp,open,mysql,MySQL 8.0.36-0ubuntu0.22.04.1,mysql-info: reachable from branch networks
+nkt-dev01,10.20.10.50,8080,tcp,open,http,nginx 1.18.0 (Ubuntu),http-title: tshop.nkwen.example (staging); APP_DEBUG=true: Laravel debug page exposes stack traces and config

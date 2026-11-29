@@ -1,0 +1,50 @@
+{
+ "id": "nkt-web-scan",
+ "title": "Nkwen Traders practice shop: raw web scanner findings",
+ "description": "Fictional. Raw, un-triaged output from ZAP, Nikto and Burp against the Nkwen Traders practice shop tshop.nkwen.example. It contains duplicates, inconsistent severities and false positives on purpose. Triage it: de-duplicate, drop false positives, re-rate and prioritise.",
+ "tables": [
+  {
+   "name": "scanner_findings",
+   "file": "scanner_findings.csv",
+   "rows": 40,
+   "description": "40 raw findings, as the scanners printed them",
+   "columns": [
+    {
+     "name": "finding_id",
+     "type": "TEXT",
+     "description": "scanner finding id Fnnn"
+    },
+    {
+     "name": "tool",
+     "type": "TEXT",
+     "description": "scanner that reported it (ZAP, Nikto, Burp)"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "target host (the practice shop)"
+    },
+    {
+     "name": "path",
+     "type": "TEXT",
+     "description": "URL path tested"
+    },
+    {
+     "name": "title",
+     "type": "TEXT",
+     "description": "the scanner's title for the issue"
+    },
+    {
+     "name": "severity",
+     "type": "TEXT",
+     "description": "the severity the scanner assigned (raw; may be wrong)"
+    },
+    {
+     "name": "evidence",
+     "type": "TEXT",
+     "description": "what the scanner saw (use this to judge true vs false positive)"
+    }
+   ]
+  }
+ ]
+}

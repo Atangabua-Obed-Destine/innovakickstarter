@@ -1,0 +1,13 @@
+alert_id,ts,rule_id,rule_name,severity,host,user,src_ip,dst_ip,mitre_technique,status,ticket_id
+WZ-1118-0107,2026-11-18T00:13:00Z,100230,Regular outbound connections to a rare external address (beaconing),Critical,bhh-lab-pc02,,10.50.3.22,192.0.2.200,T1071.001,new,
+WZ-1118-0114,2026-11-18T00:14:31Z,100180,Malware detected by antivirus: EICAR-Test-File,Low,bhh-it-pc01,che.divine,,,T1204,new,
+WZ-1118-0121,2026-11-18T01:08:29Z,100111,Many failed logins then a success from the same source,High,nkt-web01,deploy,203.0.113.177,,T1110.001,new,
+WZ-1118-0128,2026-11-18T01:32:04Z,100200,New service installed on a server,Medium,msb-app02,adm.ekwalla,10.30.5.10,,T1543.003,new,
+WZ-1118-0135,2026-11-18T02:01:30Z,100240,Port scan from an internal host,Medium,nkt-web01,,10.20.10.70,,T1046,new,
+WZ-1118-0142,2026-11-18T02:13:09Z,100130,Windows Security audit log cleared,High,msb-akw-fs02,it.tmp,,,T1070.001,new,
+WZ-1118-0149,2026-11-18T03:12:40Z,100215,Webmail login without MFA from an address never seen for this user,High,msb-owa01,j.manga,203.0.113.201,,T1078,new,
+WZ-1118-0156,2026-11-18T03:41:50Z,100210,Web attack pattern: SQL injection in URL,Low,nkt-web01,,203.0.113.190,192.0.2.70,T1190,new,
+WZ-1118-0163,2026-11-18T05:22:50Z,100170,Impossible travel: one account from two towns within 30 minutes,Medium,msb-owa01,p.mbarga,198.51.100.10,,T1078,new,
+WZ-1118-0170,2026-11-18T06:41:10Z,100190,DNS lookup of a newly seen lookalike domain,Medium,mgm-fin-pc07,,10.40.61.107,192.0.2.150,T1566.002,new,
+WZ-1118-0177,2026-11-18T07:03:00Z,100220,Account lockout spike: more than 10 lockouts in 5 minutes,Medium,msb-dc01,,,,T1110.003,new,
+WZ-1118-0184,2026-11-18T07:48:15Z,100250,Office application started encoded PowerShell,High,ghef-yde-pc03,a.nkem,,,T1059.001,new,

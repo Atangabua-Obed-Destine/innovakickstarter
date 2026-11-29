@@ -1,0 +1,5 @@
+Wouri Shield - triage notes template (training file)
+Client: Bamenda Hillside Hospital (BHH)
+Computer: BHH-REC-01
+Rule: read-only. Get-* commands only. Never change, stop or delete anything.
+Hash this file with Get-FileHash and compare with your classmates: the same file gives the same hash.

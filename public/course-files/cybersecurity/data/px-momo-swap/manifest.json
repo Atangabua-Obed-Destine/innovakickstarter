@@ -1,0 +1,169 @@
+{
+ "id": "px-momo-swap",
+ "title": "MungoCash: one week of wallets, app logins and SIM swaps (20-26 Nov 2026)",
+ "description": "Incident Detective. MungoCash transactions, app logins, SIM swaps and agents for one week. Numbers are masked. Fictional.",
+ "tables": [
+  {
+   "name": "momo_tx",
+   "file": "momo_tx.csv",
+   "rows": 4253,
+   "description": "MungoCash transactions",
+   "columns": [
+    {
+     "name": "tx_id",
+     "type": "TEXT",
+     "description": "transaction id"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "msisdn_masked",
+     "type": "TEXT",
+     "description": "wallet (masked number)"
+    },
+    {
+     "name": "type",
+     "type": "TEXT",
+     "description": "cash_in, cash_out, p2p_send, merchant_pay, airtime"
+    },
+    {
+     "name": "amount_fcfa",
+     "type": "INTEGER",
+     "description": "amount in FCFA"
+    },
+    {
+     "name": "counterparty_masked",
+     "type": "TEXT",
+     "description": "other wallet (p2p_send)"
+    },
+    {
+     "name": "channel",
+     "type": "TEXT",
+     "description": "app, ussd, agent"
+    },
+    {
+     "name": "agent_id",
+     "type": "TEXT",
+     "description": "agent (cash_in / cash_out)"
+    },
+    {
+     "name": "device_id",
+     "type": "TEXT",
+     "description": "phone used (app)"
+    }
+   ]
+  },
+  {
+   "name": "sim_swaps",
+   "file": "sim_swaps.csv",
+   "rows": 29,
+   "description": "SIM swaps (a number moved to a new SIM card)",
+   "columns": [
+    {
+     "name": "msisdn_masked",
+     "type": "TEXT",
+     "description": "number swapped to a new SIM"
+    },
+    {
+     "name": "swap_ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "channel",
+     "type": "TEXT",
+     "description": "shop or agent"
+    },
+    {
+     "name": "agent_id",
+     "type": "TEXT",
+     "description": "agent who did it (agent channel)"
+    },
+    {
+     "name": "verified_by",
+     "type": "TEXT",
+     "description": "how the customer was checked"
+    }
+   ]
+  },
+  {
+   "name": "agents",
+   "file": "agents.csv",
+   "rows": 63,
+   "description": "MungoCash agents",
+   "columns": [
+    {
+     "name": "agent_id",
+     "type": "TEXT",
+     "description": "agent"
+    },
+    {
+     "name": "town",
+     "type": "TEXT",
+     "description": "town"
+    },
+    {
+     "name": "opened",
+     "type": "TEXT",
+     "description": "date opened"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "active or suspended"
+    }
+   ]
+  },
+  {
+   "name": "auth_log",
+   "file": "auth_log.csv",
+   "rows": 752,
+   "description": "MungoCash app logins (mgm-cashapi01)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "system that logged it"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "vpn, sshd, mungocash-app..."
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "account name"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "where the login came from"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "method",
+     "type": "TEXT",
+     "description": "password, password+mfa, pin, publickey"
+    },
+    {
+     "name": "raw",
+     "type": "TEXT",
+     "description": "the original log line"
+    }
+   ]
+  }
+ ]
+}

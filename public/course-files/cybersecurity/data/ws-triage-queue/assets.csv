@@ -1,0 +1,13 @@
+host,ip,client,owner,os,role,criticality,internet_facing
+msb-vpn-yde,198.51.100.10,MSB,MSB IT - Mr. Ekwalla Jean-Paul,VPN appliance,VPN concentrator in the Yaounde data centre: all staff VPN traffic leaves the bank from this public address,High,1
+msb-owa01,10.30.1.30,MSB,MSB IT,Windows Server 2022,Webmail (OWA) for all staff,High,1
+msb-jump01,10.30.5.10,MSB,MSB IT,Windows Server 2022,IT admin jump host. Patching runs from here every Wednesday 01:00-03:00 UTC,High,0
+msb-app02,10.30.5.42,MSB,MSB IT,Windows Server 2019,Loans application server,High,0
+msb-akw-fs02,10.30.5.60,MSB,MSB IT,Windows Server 2019,"File server, Akwa head office",High,0
+msb-dc01,10.30.5.5,MSB,MSB IT,Windows Server 2019,Domain controller corp.msb.example,Critical,0
+nkt-web01,10.20.10.11,NKT,Engineering - Mr. Asong Bertrand,Ubuntu 22.04 LTS,Online shop shop.nkwen.example,High,1
+nkt-scan01,10.20.10.70,NKT,Wouri Shield Watch Floor,Ubuntu 24.04 LTS,"Authorised vulnerability scanner run by Wouri Shield, weekly on Wednesdays from 02:00 UTC",Low,0
+mgm-fin-pc07,10.40.61.107,MGM,Fraud & Revenue Assurance - Mr. Ngassa Patrick,Windows 11,Fraud and finance PC,Medium,0
+bhh-it-pc01,10.50.1.10,BHH,IT - Mr. Che Divine,Windows 11,IT officer's PC,Medium,0
+bhh-lab-pc02,10.50.3.22,BHH,Laboratory,Windows 10,Laboratory results PC (connected to the lab analyser and the EMR),Critical,0
+ghef-yde-pc03,10.60.1.23,GHEF,Programme team - Ms. Manka'a Joy,Windows 11,"Programme officer PC, Bastos office",Medium,0

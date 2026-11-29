@@ -1,0 +1,252 @@
+{
+ "id": "mgm-hunt-lab",
+ "title": "Mungo Mobile: intel matches and a hidden beacon (23-25 Nov 2026)",
+ "description": "Fictional Mungo Mobile corporate logs, Monday 23 Nov 00:00 to Thursday 26 Nov 00:00 UTC: a threat-intel feed, the internal DNS resolver log (mgm-dns01, 10.40.1.53), Windows security events, a process snapshot and an asset list. All domains, addresses and hashes are fictional; hashes are fake.",
+ "tables": [
+  {
+   "name": "threat_intel",
+   "file": "threat_intel.csv",
+   "rows": 56,
+   "description": "Indicators from three fictional feeds Wouri Shield receives. confidence is 0-100 (how sure the source is). tlp is the Traffic Light Protocol label that says who you may share the indicator with. Hashes are fake.",
+   "columns": [
+    {
+     "name": "indicator",
+     "type": "TEXT",
+     "description": "The domain, IP address or SHA-256 hash"
+    },
+    {
+     "name": "type",
+     "type": "TEXT",
+     "description": "domain, ip or sha256"
+    },
+    {
+     "name": "source",
+     "type": "TEXT",
+     "description": "Which feed reported it"
+    },
+    {
+     "name": "first_seen",
+     "type": "TEXT",
+     "description": "When the source first saw it (UTC)"
+    },
+    {
+     "name": "confidence",
+     "type": "INTEGER",
+     "description": "0-100"
+    },
+    {
+     "name": "tlp",
+     "type": "TEXT",
+     "description": "TLP:CLEAR, TLP:GREEN, TLP:AMBER, TLP:AMBER+STRICT or TLP:RED"
+    },
+    {
+     "name": "tags",
+     "type": "TEXT",
+     "description": "Labels, separated by ;"
+    }
+   ]
+  },
+  {
+   "name": "dns_queries",
+   "file": "dns_queries.csv",
+   "rows": 8456,
+   "description": "Every name the internal resolver (mgm-dns01, 10.40.1.53) was asked for. Workstations are 10.40.20.x; servers are 10.40.10.x and 10.40.40.x (see assets).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC, ISO 8601)"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "Machine that asked (see assets)"
+    },
+    {
+     "name": "query",
+     "type": "TEXT",
+     "description": "Domain name asked for"
+    },
+    {
+     "name": "qtype",
+     "type": "TEXT",
+     "description": "Record type"
+    },
+    {
+     "name": "answer",
+     "type": "TEXT",
+     "description": "Address returned (empty if none)"
+    },
+    {
+     "name": "rcode",
+     "type": "TEXT",
+     "description": "NOERROR or NXDOMAIN"
+    }
+   ]
+  },
+  {
+   "name": "win_events",
+   "file": "win_events.csv",
+   "rows": 998,
+   "description": "Windows security events from the workstations and the file server mgm-files01: 4624 logon, 4625 failed logon, 4634 logoff, 4688 new process, 4698 scheduled task created.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "computer",
+     "type": "TEXT",
+     "description": "Computer that logged the event"
+    },
+    {
+     "name": "event_id",
+     "type": "INTEGER",
+     "description": "Windows event ID"
+    },
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "Account that did it"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "Account domain"
+    },
+    {
+     "name": "logon_type",
+     "type": "INTEGER",
+     "description": "2 keyboard, 3 network, 10 remote desktop (logon events only)"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source of a network logon"
+    },
+    {
+     "name": "process",
+     "type": "TEXT",
+     "description": "Program that ran or caused the event"
+    },
+    {
+     "name": "parent_process",
+     "type": "TEXT",
+     "description": "Program that started it (4688)"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Full command line; for 4698 the task name and action"
+    },
+    {
+     "name": "target_account",
+     "type": "TEXT",
+     "description": "Account the event is about (4625)"
+    },
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "Group (group events only)"
+    }
+   ]
+  },
+  {
+   "name": "processes",
+   "file": "processes.csv",
+   "rows": 400,
+   "description": "Snapshot of the running processes on every workstation at 2026-11-25T10:00:00Z (from the EDR agent). sha256 values are fake.",
+   "columns": [
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Computer"
+    },
+    {
+     "name": "pid",
+     "type": "INTEGER",
+     "description": "Process ID"
+    },
+    {
+     "name": "ppid",
+     "type": "INTEGER",
+     "description": "Parent process ID"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "description": "Program name"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "Account it runs as"
+    },
+    {
+     "name": "command_line",
+     "type": "TEXT",
+     "description": "Full command line"
+    },
+    {
+     "name": "start_ts",
+     "type": "TEXT",
+     "description": "When it started (UTC)"
+    },
+    {
+     "name": "sha256",
+     "type": "TEXT",
+     "description": "File hash (fake)"
+    }
+   ]
+  },
+  {
+   "name": "assets",
+   "file": "assets.csv",
+   "rows": 43,
+   "description": "Mungo Mobile machines in this dataset: use it to turn an IP into a computer name and owner.",
+   "columns": [
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Computer name"
+    },
+    {
+     "name": "ip",
+     "type": "TEXT",
+     "description": "Address"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "Client code"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "Main user"
+    },
+    {
+     "name": "os",
+     "type": "TEXT",
+     "description": "Operating system"
+    },
+    {
+     "name": "role",
+     "type": "TEXT",
+     "description": "What it does"
+    },
+    {
+     "name": "criticality",
+     "type": "TEXT",
+     "description": "Low, Medium, High"
+    },
+    {
+     "name": "internet_facing",
+     "type": "INTEGER",
+     "description": "1 if reachable from the internet"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+vendor_id,question_id,answer,evidence,question
+V01,Q01,yes,,Do you use multi-factor authentication (MFA) for all administrator and remote access?
+V01,Q02,yes,PayLink-encryption-standard-2025.pdf,Is Mungo Mobile data encrypted when stored (at rest)?
+V01,Q03,yes,tls-scan-api.paylink.test-2026-10.png,Is Mungo Mobile data encrypted in transit (TLS 1.2 or newer)?
+V01,Q04,yes,,Will you tell Mungo Mobile about a security incident within 24 hours of detecting it?
+V01,Q05,yes,PayLink-PCI-AOC-2025.pdf,Do you hold an independent certificate or audit report (for example ISO/IEC 27001 or a PCI DSS AOC)?
+V01,Q06,yes,,Do you scan for vulnerabilities and fix critical ones within 30 days?
+V01,Q07,RTO 8 hours; restore test: partial (database only),,What is your recovery time (RTO) for the service you give Mungo Mobile? Have you tested a restore in the last 6 months?
+V01,Q08,Cameroon,,In which country is Mungo Mobile data stored or processed?
+V01,Q09,yes: a hosting company in Douala,,Do you use subcontractors (fourth parties) who can access Mungo Mobile data?
+V01,Q10,yes,hr-screening-procedure.pdf,Do you check the background of staff who access Mungo Mobile data or sites?
+V01,Q11,partial,,Do your staff take security awareness training every year?
+V01,Q12,"yes: credential stuffing on our merchant portal, March 2025",incident-summary-2025-03.pdf,Have you had a security breach in the last 24 months?
+V01,Q13,"API through mgm-aggr-gw01 (shared key, IP allow list)",,"How do you connect to Mungo Mobile systems (API, VPN, on site, none)?"
+V01,Q14,partial,,"Do you have a business continuity plan, tested in the last 12 months?"
+V02,Q01,yes,nimbus-iam-policy.pdf,Do you use multi-factor authentication (MFA) for all administrator and remote access?
+V02,Q02,yes,nimbus-ISO27001-SoA-extract.pdf,Is Mungo Mobile data encrypted when stored (at rest)?
+V02,Q03,yes,nimbus-ISO27001-SoA-extract.pdf,Is Mungo Mobile data encrypted in transit (TLS 1.2 or newer)?
+V02,Q04,yes,nimbus-msa-clause-14.pdf,Will you tell Mungo Mobile about a security incident within 24 hours of detecting it?
+V02,Q05,yes,nimbus-ISO27001-certificate.pdf,Do you hold an independent certificate or audit report (for example ISO/IEC 27001 or a PCI DSS AOC)?
+V02,Q06,yes,nimbus-vuln-mgmt-summary-2026.pdf,Do you scan for vulnerabilities and fix critical ones within 30 days?
+V02,Q07,RTO 4 hours; restore tested August 2026,nimbus-dr-test-2026-08.pdf,What is your recovery time (RTO) for the service you give Mungo Mobile? Have you tested a restore in the last 6 months?
+V02,Q08,South Africa (Johannesburg region),nimbus-msa-annex-b.pdf,In which country is Mungo Mobile data stored or processed?
+V02,Q09,no,,Do you use subcontractors (fourth parties) who can access Mungo Mobile data?
+V02,Q10,yes,nimbus-ISO27001-SoA-extract.pdf,Do you check the background of staff who access Mungo Mobile data or sites?
+V02,Q11,yes,nimbus-training-report-2026.pdf,Do your staff take security awareness training every year?
+V02,Q12,no,,Have you had a security breach in the last 24 months?
+V02,Q13,VPN for Mungo Mobile admins; provider console with MFA,,"How do you connect to Mungo Mobile systems (API, VPN, on site, none)?"
+V02,Q14,yes,nimbus-bcp-test-2026.pdf,"Do you have a business continuity plan, tested in the last 12 months?"
+V03,Q01,no,,Do you use multi-factor authentication (MFA) for all administrator and remote access?
+V03,Q02,partial,,Is Mungo Mobile data encrypted when stored (at rest)?
+V03,Q03,yes,sahel-tls-report.pdf,Is Mungo Mobile data encrypted in transit (TLS 1.2 or newer)?
+V03,Q04,no,,Will you tell Mungo Mobile about a security incident within 24 hours of detecting it?
+V03,Q05,no,,Do you hold an independent certificate or audit report (for example ISO/IEC 27001 or a PCI DSS AOC)?
+V03,Q06,partial,,Do you scan for vulnerabilities and fix critical ones within 30 days?
+V03,Q07,RTO 2 hours (second SMS route); no restore test,,What is your recovery time (RTO) for the service you give Mungo Mobile? Have you tested a restore in the last 6 months?
+V03,Q08,Cameroon,,In which country is Mungo Mobile data stored or processed?
+V03,Q09,yes: international SMS route provider,,Do you use subcontractors (fourth parties) who can access Mungo Mobile data?
+V03,Q10,no,,Do you check the background of staff who access Mungo Mobile data or sites?
+V03,Q11,no,,Do your staff take security awareness training every year?
+V03,Q12,no,,Have you had a security breach in the last 24 months?
+V03,Q13,API (username and password),,"How do you connect to Mungo Mobile systems (API, VPN, on site, none)?"
+V03,Q14,no,,"Do you have a business continuity plan, tested in the last 12 months?"
+V04,Q01,not answered,,Do you use multi-factor authentication (MFA) for all administrator and remote access?
+V04,Q02,not answered,,Is Mungo Mobile data encrypted when stored (at rest)?
+V04,Q03,yes,,Is Mungo Mobile data encrypted in transit (TLS 1.2 or newer)?
+V04,Q04,not answered,,Will you tell Mungo Mobile about a security incident within 24 hours of detecting it?
+V04,Q05,not answered,,Do you hold an independent certificate or audit report (for example ISO/IEC 27001 or a PCI DSS AOC)?
+V04,Q06,not answered,,Do you scan for vulnerabilities and fix critical ones within 30 days?
+V04,Q07,not answered,,What is your recovery time (RTO) for the service you give Mungo Mobile? Have you tested a restore in the last 6 months?
+V04,Q08,Cote d'Ivoire,,In which country is Mungo Mobile data stored or processed?
+V04,Q09,not answered,,Do you use subcontractors (fourth parties) who can access Mungo Mobile data?
+V04,Q10,yes,,Do you check the background of staff who access Mungo Mobile data or sites?
+V04,Q11,not answered,,Do your staff take security awareness training every year?
+V04,Q12,not answered,,Have you had a security breach in the last 24 months?
+V04,Q13,API,,"How do you connect to Mungo Mobile systems (API, VPN, on site, none)?"
+V04,Q14,not answered,,"Do you have a business continuity plan, tested in the last 12 months?"
+V05,Q01,partial,,Do you use multi-factor authentication (MFA) for all administrator and remote access?
+V05,Q02,yes,,Is Mungo Mobile data encrypted when stored (at rest)?
+V05,Q03,yes,agentnet-tls-report.pdf,Is Mungo Mobile data encrypted in transit (TLS 1.2 or newer)?
+V05,Q04,yes,agentnet-incident-procedure.pdf,Will you tell Mungo Mobile about a security incident within 24 hours of detecting it?
+V05,Q05,no,,Do you hold an independent certificate or audit report (for example ISO/IEC 27001 or a PCI DSS AOC)?
+V05,Q06,partial,,Do you scan for vulnerabilities and fix critical ones within 30 days?
+V05,Q07,RTO 24 hours; no restore test,,What is your recovery time (RTO) for the service you give Mungo Mobile? Have you tested a restore in the last 6 months?
+V05,Q08,Cameroon,,In which country is Mungo Mobile data stored or processed?
+V05,Q09,yes: 46 sub-agents in 9 towns,sub-agent-list-2026.xlsx,Do you use subcontractors (fourth parties) who can access Mungo Mobile data?
+V05,Q10,partial,,Do you check the background of staff who access Mungo Mobile data or sites?
+V05,Q11,yes,agent-training-attendance-2026.xlsx,Do your staff take security awareness training every year?
+V05,Q12,"yes: agent float fraud by two staff, 2025",fraud-case-summary-2025.pdf,Have you had a security breach in the last 24 months?
+V05,Q13,Agent portal (mgm-agentportal01) with passwords,,"How do you connect to Mungo Mobile systems (API, VPN, on site, none)?"
+V05,Q14,yes,,"Do you have a business continuity plan, tested in the last 12 months?"
+V06,Q01,yes,ddc-access-policy.pdf,Do you use multi-factor authentication (MFA) for all administrator and remote access?
+V06,Q02,not applicable: physical access only,,Is Mungo Mobile data encrypted when stored (at rest)?
+V06,Q03,not applicable: physical access only,,Is Mungo Mobile data encrypted in transit (TLS 1.2 or newer)?
+V06,Q04,yes,ddc-contract-clause-11.pdf,Will you tell Mungo Mobile about a security incident within 24 hours of detecting it?
+V06,Q05,yes,ddc-ISO27001-certificate.pdf,Do you hold an independent certificate or audit report (for example ISO/IEC 27001 or a PCI DSS AOC)?
+V06,Q06,yes,ddc-bms-patch-report.pdf,Do you scan for vulnerabilities and fix critical ones within 30 days?
+V06,Q07,"Power: two generators, 72 hours of fuel; tested monthly",generator-test-log-2026-10.pdf,What is your recovery time (RTO) for the service you give Mungo Mobile? Have you tested a restore in the last 6 months?
+V06,Q08,"Cameroon (Douala, Bonaberi)",,In which country is Mungo Mobile data stored or processed?
+V06,Q09,yes: security guards company,guard-contract.pdf,Do you use subcontractors (fourth parties) who can access Mungo Mobile data?
+V06,Q10,yes,ddc-screening.pdf,Do you check the background of staff who access Mungo Mobile data or sites?
+V06,Q11,yes,ddc-training-2026.pdf,Do your staff take security awareness training every year?
+V06,Q12,no,,Have you had a security breach in the last 24 months?
+V06,Q13,on site (escorted),,"How do you connect to Mungo Mobile systems (API, VPN, on site, none)?"
+V06,Q14,yes,ddc-bcp-test-2026.pdf,"Do you have a business continuity plan, tested in the last 12 months?"
+V07,Q01,partial,,Do you use multi-factor authentication (MFA) for all administrator and remote access?
+V07,Q02,no,,Is Mungo Mobile data encrypted when stored (at rest)?
+V07,Q03,yes,,Is Mungo Mobile data encrypted in transit (TLS 1.2 or newer)?
+V07,Q04,no,,Will you tell Mungo Mobile about a security incident within 24 hours of detecting it?
+V07,Q05,no,,Do you hold an independent certificate or audit report (for example ISO/IEC 27001 or a PCI DSS AOC)?
+V07,Q06,no,,Do you scan for vulnerabilities and fix critical ones within 30 days?
+V07,Q07,RTO 48 hours; no test,,What is your recovery time (RTO) for the service you give Mungo Mobile? Have you tested a restore in the last 6 months?
+V07,Q08,Cameroon,,In which country is Mungo Mobile data stored or processed?
+V07,Q09,no,,Do you use subcontractors (fourth parties) who can access Mungo Mobile data?
+V07,Q10,partial,,Do you check the background of staff who access Mungo Mobile data or sites?
+V07,Q11,yes,callpro-training-sheet.pdf,Do your staff take security awareness training every year?
+V07,Q12,no,,Have you had a security breach in the last 24 months?
+V07,Q13,CRM web access (mgm-crm01) with shared logins per shift,,"How do you connect to Mungo Mobile systems (API, VPN, on site, none)?"
+V07,Q14,no,,"Do you have a business continuity plan, tested in the last 12 months?"
+V08,Q01,no,,Do you use multi-factor authentication (MFA) for all administrator and remote access?
+V08,Q04,no,,Will you tell Mungo Mobile about a security incident within 24 hours of detecting it?
+V08,Q08,Cameroon,,In which country is Mungo Mobile data stored or processed?
+V08,Q10,no,,Do you check the background of staff who access Mungo Mobile data or sites?
+V08,Q11,no,,Do your staff take security awareness training every year?
+V08,Q12,no,,Have you had a security breach in the last 24 months?
+V08,Q13,none,,"How do you connect to Mungo Mobile systems (API, VPN, on site, none)?"
+V09,Q01,no,,Do you use multi-factor authentication (MFA) for all administrator and remote access?
+V09,Q04,no,,Will you tell Mungo Mobile about a security incident within 24 hours of detecting it?
+V09,Q08,Cameroon,,In which country is Mungo Mobile data stored or processed?
+V09,Q10,yes,fieldtech-staff-list.pdf,Do you check the background of staff who access Mungo Mobile data or sites?
+V09,Q11,no,,Do your staff take security awareness training every year?
+V09,Q12,no,,Have you had a security breach in the last 24 months?
+V09,Q13,on site; remote access to the generator controller over 3G,,"How do you connect to Mungo Mobile systems (API, VPN, on site, none)?"
+V10,Q01,no,,Do you use multi-factor authentication (MFA) for all administrator and remote access?
+V10,Q04,yes,,Will you tell Mungo Mobile about a security incident within 24 hours of detecting it?
+V10,Q08,Cameroon,,In which country is Mungo Mobile data stored or processed?
+V10,Q10,yes,,Do you check the background of staff who access Mungo Mobile data or sites?
+V10,Q11,no,,Do your staff take security awareness training every year?
+V10,Q12,yes: one bag of forms lost in 2025,,Have you had a security breach in the last 24 months?
+V10,Q13,none,,"How do you connect to Mungo Mobile systems (API, VPN, on site, none)?"
+V11,Q01,partial,code-repo-mfa-screenshot.png,Do you use multi-factor authentication (MFA) for all administrator and remote access?
+V11,Q02,yes,,Is Mungo Mobile data encrypted when stored (at rest)?
+V11,Q03,yes,appforge-tls.pdf,Is Mungo Mobile data encrypted in transit (TLS 1.2 or newer)?
+V11,Q04,yes,,Will you tell Mungo Mobile about a security incident within 24 hours of detecting it?
+V11,Q05,no,,Do you hold an independent certificate or audit report (for example ISO/IEC 27001 or a PCI DSS AOC)?
+V11,Q06,partial,,Do you scan for vulnerabilities and fix critical ones within 30 days?
+V11,Q07,RTO 72 hours; code in two repositories,,What is your recovery time (RTO) for the service you give Mungo Mobile? Have you tested a restore in the last 6 months?
+V11,Q08,Cameroon,,In which country is Mungo Mobile data stored or processed?
+V11,Q09,yes: two freelance developers,,Do you use subcontractors (fourth parties) who can access Mungo Mobile data?
+V11,Q10,no,,Do you check the background of staff who access Mungo Mobile data or sites?
+V11,Q11,no,,Do your staff take security awareness training every year?
+V11,Q12,no,,Have you had a security breach in the last 24 months?
+V11,Q13,VPN to the test servers; deploys to production by email to Mungo Mobile IT,,"How do you connect to Mungo Mobile systems (API, VPN, on site, none)?"
+V11,Q14,no,,"Do you have a business continuity plan, tested in the last 12 months?"
+V12,Q08,Cameroon,,In which country is Mungo Mobile data stored or processed?
+V12,Q10,yes,,Do you check the background of staff who access Mungo Mobile data or sites?
+V12,Q13,on site (office hours),,"How do you connect to Mungo Mobile systems (API, VPN, on site, none)?"

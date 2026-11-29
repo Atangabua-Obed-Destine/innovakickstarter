@@ -1,0 +1,426 @@
+ts,user,app,src_ip,country,result,mfa,client
+2026-11-16T06:02:57Z,reception@wourishield.example,Microsoft 365 portal,198.51.100.160,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T06:15:44Z,z.bih@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T06:21:12Z,v.kum@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T06:22:28Z,a.ayuk@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T06:39:28Z,w.lum@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T06:48:51Z,j.fon@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T06:55:10Z,l.neba@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T06:58:01Z,s.mbah@wourishield.example,OneDrive,198.51.100.195,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T07:05:52Z,l.neba@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T07:09:34Z,y.tita@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T07:09:40Z,s.mbah@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T07:10:18Z,f.awah@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T07:26:41Z,p.ngwa@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T07:28:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-16T07:30:17Z,h.mbu@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T07:36:46Z,o.asaba@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T07:37:47Z,i.ewane@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T07:40:20Z,z.bih@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T07:42:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-16T07:42:58Z,k.aurelie@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T07:46:44Z,i.ewane@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T07:49:58Z,w.lum@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T07:54:45Z,k.aurelie@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T08:00:54Z,d.nkeng@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T08:04:17Z,m.ngobassong@wourishield.example,Microsoft 365 portal,198.51.100.163,CM,success,single_factor,Browser
+2026-11-16T08:17:30Z,c.tabi@wourishield.example,Microsoft Teams,198.51.100.159,CM,success,mfa,Browser
+2026-11-16T08:22:34Z,b.etoundi@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T08:26:41Z,l.neba@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T08:49:29Z,z.bih@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T08:55:05Z,h.mbu@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T08:58:00Z,n.che@wourishield.example,Office 365 Exchange Online,198.51.100.235,CM,success,single_factor,Exchange ActiveSync
+2026-11-16T09:06:01Z,m.ngobassong@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T09:44:24Z,w.lum@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T09:44:36Z,reception@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T09:58:46Z,c.tabi@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T09:59:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-16T10:28:58Z,f.awah@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T10:35:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-16T10:39:20Z,e.fru@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T10:39:46Z,b.etoundi@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T10:40:51Z,p.ngwa@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T10:41:23Z,o.asaba@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T10:46:01Z,c.tabi@wourishield.example,SharePoint Online,198.51.100.130,CM,success,mfa,Browser
+2026-11-16T10:56:03Z,o.asaba@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T11:19:06Z,g.ndi@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T11:30:21Z,v.kum@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T11:32:30Z,k.aurelie@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T11:42:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-16T11:42:09Z,j.fon@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T11:47:35Z,g.ndi@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T11:48:31Z,t.atem@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T11:54:17Z,n.che@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T12:06:07Z,a.ayuk@wourishield.example,SharePoint Online,198.51.100.175,CM,success,mfa,Browser
+2026-11-16T12:28:49Z,v.kum@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T12:36:14Z,h.mbu@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T12:57:12Z,e.fru@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T13:07:13Z,o.asaba@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T13:08:06Z,k.aurelie@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T13:11:58Z,z.bih@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T13:18:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-16T13:22:01Z,reception@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T13:22:59Z,p.ngwa@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T13:32:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-16T13:42:28Z,i.ewane@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T13:44:04Z,t.atem@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T14:03:53Z,o.asaba@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T14:31:22Z,v.kum@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T14:34:38Z,r.suh@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T14:52:52Z,j.fon@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T14:54:04Z,w.lum@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T14:56:49Z,k.aurelie@wourishield.example,Office 365 Exchange Online,198.51.100.219,CM,success,single_factor,Browser
+2026-11-16T15:14:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-16T15:25:38Z,m.ngobassong@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T15:45:58Z,a.ayuk@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T15:52:05Z,i.ewane@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T16:05:56Z,s.mbah@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T16:18:01Z,c.tabi@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T16:26:00Z,r.suh@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T16:27:52Z,m.ngobassong@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T16:35:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-16T16:44:43Z,p.ngwa@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T17:05:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-16T17:05:10Z,a.ayuk@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T17:13:31Z,i.ewane@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T17:21:27Z,t.atem@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T17:31:14Z,s.mbah@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T17:35:29Z,t.atem@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T17:44:37Z,d.nkeng@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-16T17:48:37Z,w.lum@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T17:48:43Z,g.ndi@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-16T17:52:39Z,y.tita@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-16T18:08:42Z,f.awah@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-16T18:43:56Z,n.che@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T06:03:13Z,o.asaba@wourishield.example,Microsoft 365 portal,198.51.100.236,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-17T06:28:38Z,d.nkeng@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T06:39:33Z,e.fru@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T06:55:00Z,r.suh@wourishield.example,SharePoint Online,198.51.100.224,CM,success,mfa,Browser
+2026-11-17T06:59:06Z,b.etoundi@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T07:00:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-17T07:03:30Z,a.ayuk@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T07:13:27Z,m.ngobassong@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T07:14:53Z,j.fon@wourishield.example,Office 365 Exchange Online,198.51.100.187,CM,success,mfa,Browser
+2026-11-17T07:22:28Z,p.ngwa@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-17T07:37:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-17T07:50:45Z,k.aurelie@wourishield.example,Microsoft 365 portal,198.51.100.163,CM,success,single_factor,Browser
+2026-11-17T08:06:21Z,h.mbu@wourishield.example,Microsoft 365 portal,198.51.100.203,CM,success,single_factor,Browser
+2026-11-17T08:07:32Z,y.tita@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-17T08:11:03Z,d.nkeng@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T08:16:00Z,d.nkeng@wourishield.example,OneDrive,198.51.100.230,FR,success,mfa,Browser
+2026-11-17T08:18:50Z,t.atem@wourishield.example,SharePoint Online,198.51.100.242,CM,success,mfa,Browser
+2026-11-17T08:28:00Z,n.che@wourishield.example,Office 365 Exchange Online,198.51.100.134,CM,success,single_factor,Exchange ActiveSync
+2026-11-17T08:43:09Z,k.aurelie@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T08:48:38Z,v.kum@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T08:48:41Z,a.ayuk@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T09:07:32Z,v.kum@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T09:17:52Z,o.asaba@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-17T09:19:24Z,k.aurelie@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T09:19:34Z,l.neba@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T09:27:54Z,v.kum@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T09:30:58Z,g.ndi@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T09:31:32Z,d.nkeng@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T09:41:29Z,i.ewane@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T09:53:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-17T09:59:04Z,s.mbah@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T10:10:16Z,v.kum@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T10:18:07Z,j.fon@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T10:24:13Z,f.awah@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T10:27:16Z,j.fon@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-17T10:35:08Z,y.tita@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T10:40:00Z,d.nkeng@wourishield.example,Microsoft Teams,198.51.100.230,FR,success,mfa,Browser
+2026-11-17T10:42:58Z,j.fon@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-17T10:47:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-17T10:48:27Z,c.tabi@wourishield.example,Office 365 Exchange Online,198.51.100.229,CM,success,single_factor,Browser
+2026-11-17T10:55:57Z,w.lum@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T11:02:17Z,e.fru@wourishield.example,OneDrive,198.51.100.179,CM,success,single_factor,Browser
+2026-11-17T11:24:02Z,e.fru@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T11:25:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-17T11:36:01Z,b.etoundi@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T11:43:43Z,r.suh@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T12:02:40Z,reception@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T12:09:50Z,reception@wourishield.example,Office 365 Exchange Online,198.51.100.167,CM,success,single_factor,Browser
+2026-11-17T12:25:28Z,z.bih@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T12:28:12Z,w.lum@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T12:48:40Z,j.fon@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T13:03:48Z,h.mbu@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T13:04:46Z,w.lum@wourishield.example,OneDrive,198.51.100.163,CM,success,single_factor,Browser
+2026-11-17T13:06:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-17T13:16:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-17T13:23:14Z,h.mbu@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T13:34:56Z,n.che@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T13:36:11Z,e.fru@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T13:40:24Z,o.asaba@wourishield.example,Office 365 Exchange Online,198.51.100.243,CM,success,single_factor,Browser
+2026-11-17T13:44:18Z,e.fru@wourishield.example,Microsoft Teams,198.51.100.168,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-17T13:48:52Z,l.neba@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T13:58:14Z,k.aurelie@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T14:00:05Z,m.ngobassong@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T14:01:35Z,s.mbah@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T14:05:31Z,w.lum@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T14:06:27Z,c.tabi@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-17T14:21:58Z,m.ngobassong@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T14:23:10Z,y.tita@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T14:32:34Z,f.awah@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T14:46:34Z,a.ayuk@wourishield.example,SharePoint Online,198.51.100.212,CM,success,single_factor,Browser
+2026-11-17T14:48:22Z,r.suh@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T14:55:47Z,o.asaba@wourishield.example,Microsoft Teams,198.51.100.180,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T15:09:07Z,h.mbu@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-17T15:09:23Z,d.nkeng@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T15:14:38Z,n.che@wourishield.example,OneDrive,198.51.100.147,CM,success,single_factor,Browser
+2026-11-17T15:20:18Z,p.ngwa@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T15:30:07Z,o.asaba@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T15:35:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-17T15:38:02Z,s.mbah@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T15:41:44Z,t.atem@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T15:59:39Z,t.atem@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T16:06:06Z,a.ayuk@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T16:07:43Z,t.atem@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T16:15:29Z,a.ayuk@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T16:26:15Z,m.ngobassong@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T16:53:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-17T16:53:58Z,r.suh@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-17T17:04:05Z,l.neba@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-17T17:07:31Z,g.ndi@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T17:12:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-17T17:27:43Z,f.awah@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T17:28:00Z,d.nkeng@wourishield.example,Microsoft Teams,198.51.100.230,FR,success,mfa,Browser
+2026-11-17T17:33:53Z,f.awah@wourishield.example,OneDrive,198.51.100.176,CM,success,mfa,Browser
+2026-11-17T17:35:43Z,b.etoundi@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T17:39:41Z,t.atem@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T18:02:31Z,z.bih@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T18:04:09Z,d.nkeng@wourishield.example,OneDrive,198.51.100.161,CM,success,mfa,Browser
+2026-11-17T18:11:14Z,reception@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-17T18:12:40Z,c.tabi@wourishield.example,OneDrive,198.51.100.173,CM,success,mfa,Browser
+2026-11-17T18:14:35Z,y.tita@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T18:24:56Z,g.ndi@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T18:25:27Z,l.neba@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-17T18:49:54Z,s.mbah@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T18:50:08Z,f.awah@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-17T18:50:24Z,i.ewane@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-17T18:54:01Z,s.mbah@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T02:10:00Z,g.ndi@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:11:04Z,j.fon@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:11:56Z,n.che@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:12:36Z,o.asaba@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:13:09Z,e.fru@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:14:04Z,l.neba@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:15:14Z,i.ewane@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:15:47Z,s.mbah@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:16:56Z,w.lum@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:17:40Z,b.etoundi@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:18:25Z,c.tabi@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:19:12Z,t.atem@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:19:58Z,m.ngobassong@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,success,single_factor,Authenticated SMTP
+2026-11-18T02:20:41Z,h.mbu@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:21:39Z,p.ngwa@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:22:15Z,r.suh@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:22:55Z,z.bih@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:24:04Z,reception@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:25:12Z,v.kum@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:26:03Z,f.awah@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:26:36Z,d.nkeng@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:27:45Z,k.aurelie@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:28:27Z,a.ayuk@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T02:29:37Z,y.tita@wourishield.example,Office 365 Exchange Online,203.0.113.190,NL,failure,single_factor,Authenticated SMTP
+2026-11-18T06:02:17Z,j.fon@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T06:08:49Z,h.mbu@wourishield.example,Microsoft 365 portal,198.51.100.170,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T06:29:24Z,d.nkeng@wourishield.example,Microsoft Teams,198.51.100.234,CM,success,single_factor,Browser
+2026-11-18T06:29:29Z,b.etoundi@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T06:36:27Z,k.aurelie@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T06:44:31Z,w.lum@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T06:46:55Z,l.neba@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T06:48:46Z,a.ayuk@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T07:03:07Z,c.tabi@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T07:06:45Z,n.che@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T07:25:02Z,t.atem@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T07:31:14Z,g.ndi@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T07:38:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-18T07:40:17Z,m.ngobassong@wourishield.example,OneDrive,198.51.100.222,CM,success,single_factor,Browser
+2026-11-18T07:42:31Z,b.etoundi@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T07:48:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-18T08:13:04Z,d.nkeng@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T08:15:00Z,n.che@wourishield.example,Office 365 Exchange Online,198.51.100.214,CM,success,single_factor,Exchange ActiveSync
+2026-11-18T08:19:21Z,v.kum@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T08:34:03Z,y.tita@wourishield.example,Office 365 Exchange Online,198.51.100.133,CM,success,mfa,Browser
+2026-11-18T08:46:35Z,s.mbah@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T08:49:11Z,c.tabi@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T09:40:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T09:44:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-18T09:45:43Z,b.etoundi@wourishield.example,SharePoint Online,198.51.100.250,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T09:51:17Z,l.neba@wourishield.example,OneDrive,198.51.100.227,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T09:52:56Z,z.bih@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T09:58:55Z,v.kum@wourishield.example,Microsoft Teams,198.51.100.244,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T10:03:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-18T10:07:23Z,s.mbah@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T10:12:00Z,d.nkeng@wourishield.example,Microsoft 365 portal,198.51.100.230,FR,success,mfa,Browser
+2026-11-18T10:19:54Z,c.tabi@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T10:22:52Z,o.asaba@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T10:24:04Z,g.ndi@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T10:26:46Z,m.ngobassong@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T10:29:47Z,w.lum@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T10:34:11Z,t.atem@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T10:36:13Z,b.etoundi@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T10:54:58Z,y.tita@wourishield.example,Microsoft Teams,198.51.100.202,CM,success,mfa,Browser
+2026-11-18T11:11:52Z,a.ayuk@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T11:32:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-18T11:58:27Z,k.aurelie@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T12:25:39Z,b.etoundi@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T12:41:20Z,n.che@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T12:49:41Z,y.tita@wourishield.example,Office 365 Exchange Online,198.51.100.221,CM,success,mfa,Browser
+2026-11-18T12:50:36Z,p.ngwa@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T12:54:21Z,t.atem@wourishield.example,SharePoint Online,198.51.100.227,CM,success,single_factor,Browser
+2026-11-18T12:57:42Z,d.nkeng@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T13:03:59Z,i.ewane@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T13:15:36Z,p.ngwa@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T13:15:43Z,p.ngwa@wourishield.example,Office 365 Exchange Online,198.51.100.246,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T13:18:57Z,f.awah@wourishield.example,Office 365 Exchange Online,198.51.100.140,CM,success,single_factor,Browser
+2026-11-18T13:42:16Z,v.kum@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T13:48:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-18T13:49:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-18T13:56:45Z,j.fon@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T14:12:38Z,j.fon@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T14:18:58Z,t.atem@wourishield.example,OneDrive,198.51.100.186,CM,success,single_factor,Browser
+2026-11-18T14:26:10Z,z.bih@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T14:26:58Z,a.ayuk@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T14:30:08Z,reception@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T14:54:43Z,i.ewane@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T15:13:31Z,k.aurelie@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T15:19:50Z,k.aurelie@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T15:20:26Z,reception@wourishield.example,SharePoint Online,198.51.100.171,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T15:58:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-18T16:09:05Z,y.tita@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T16:11:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-18T16:19:00Z,d.nkeng@wourishield.example,Microsoft Teams,198.51.100.230,FR,success,mfa,Browser
+2026-11-18T16:28:30Z,l.neba@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T16:37:40Z,y.tita@wourishield.example,Microsoft 365 portal,198.51.100.159,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T16:50:14Z,v.kum@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T17:09:59Z,h.mbu@wourishield.example,OneDrive,198.51.100.174,CM,success,mfa,Browser
+2026-11-18T17:15:20Z,a.ayuk@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T17:20:30Z,z.bih@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T17:22:51Z,h.mbu@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T17:23:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-18T17:24:11Z,l.neba@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T17:25:07Z,c.tabi@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T17:29:54Z,w.lum@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T17:33:59Z,k.aurelie@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T17:38:41Z,v.kum@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T17:48:04Z,i.ewane@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T17:48:06Z,f.awah@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T17:58:37Z,e.fru@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T17:58:41Z,r.suh@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T18:02:00Z,d.nkeng@wourishield.example,Office 365 Exchange Online,198.51.100.230,FR,success,mfa,Browser
+2026-11-18T18:05:18Z,n.che@wourishield.example,Microsoft Teams,198.51.100.177,CM,success,single_factor,Browser
+2026-11-18T18:11:15Z,d.nkeng@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T18:11:26Z,p.ngwa@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T18:11:54Z,e.fru@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-18T18:17:49Z,e.fru@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T18:20:29Z,d.nkeng@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-18T18:28:17Z,m.ngobassong@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T18:39:05Z,r.suh@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T18:41:37Z,z.bih@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-18T18:47:39Z,o.asaba@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-18T18:57:13Z,o.asaba@wourishield.example,Office 365 Exchange Online,198.51.100.171,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T06:01:45Z,v.kum@wourishield.example,Microsoft Teams,198.51.100.139,CM,success,single_factor,Browser
+2026-11-19T06:10:21Z,n.che@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T06:18:47Z,f.awah@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T06:21:45Z,e.fru@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T06:25:30Z,t.atem@wourishield.example,Microsoft 365 portal,198.51.100.215,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T06:32:39Z,d.nkeng@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T06:33:22Z,d.nkeng@wourishield.example,Microsoft Teams,198.51.100.151,CM,success,mfa,Browser
+2026-11-19T06:37:01Z,v.kum@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T06:39:55Z,f.awah@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T06:41:58Z,r.suh@wourishield.example,SharePoint Online,198.51.100.213,CM,success,single_factor,Browser
+2026-11-19T06:46:14Z,b.etoundi@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T06:52:17Z,reception@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T06:53:52Z,n.che@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T06:55:38Z,i.ewane@wourishield.example,OneDrive,198.51.100.215,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T06:57:30Z,o.asaba@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T07:16:51Z,j.fon@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T07:18:05Z,reception@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T07:22:26Z,g.ndi@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T07:29:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-19T07:31:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-19T07:43:33Z,w.lum@wourishield.example,SharePoint Online,198.51.100.168,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T07:51:04Z,v.kum@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T08:03:08Z,s.mbah@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T08:10:14Z,v.kum@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T08:28:19Z,h.mbu@wourishield.example,Microsoft 365 portal,198.51.100.177,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T08:31:53Z,p.ngwa@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T08:33:55Z,t.atem@wourishield.example,OneDrive,198.51.100.181,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T08:36:03Z,o.asaba@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T08:39:21Z,reception@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T08:41:00Z,n.che@wourishield.example,Office 365 Exchange Online,198.51.100.138,CM,success,single_factor,Exchange ActiveSync
+2026-11-19T08:47:18Z,y.tita@wourishield.example,OneDrive,198.51.100.238,CM,success,mfa,Browser
+2026-11-19T08:50:05Z,a.ayuk@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T09:06:20Z,w.lum@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T09:43:35Z,a.ayuk@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T09:44:51Z,l.neba@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T09:49:05Z,j.fon@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T09:54:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-19T10:02:06Z,r.suh@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T10:03:14Z,l.neba@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T10:17:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-19T10:47:21Z,e.fru@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T11:08:51Z,w.lum@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T11:12:48Z,j.fon@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T11:15:50Z,reception@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T11:23:26Z,m.ngobassong@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T11:40:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-19T11:46:33Z,c.tabi@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T11:49:21Z,s.mbah@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T12:00:04Z,c.tabi@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T12:02:43Z,b.etoundi@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T12:19:17Z,w.lum@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T12:36:33Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T12:46:16Z,s.mbah@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T12:52:55Z,n.che@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T12:57:34Z,e.fru@wourishield.example,Microsoft Teams,198.51.100.192,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T13:13:19Z,a.ayuk@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T13:19:51Z,g.ndi@wourishield.example,Office 365 Exchange Online,198.51.100.150,CM,success,mfa,Browser
+2026-11-19T13:26:50Z,n.che@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T13:28:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-19T13:32:41Z,l.neba@wourishield.example,SharePoint Online,198.51.100.201,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T13:52:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-19T13:53:16Z,l.neba@wourishield.example,OneDrive,198.51.100.246,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T13:58:22Z,z.bih@wourishield.example,Microsoft 365 portal,198.51.100.223,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T14:04:45Z,v.kum@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T14:12:48Z,z.bih@wourishield.example,Microsoft 365 portal,198.51.100.215,CM,success,mfa,Browser
+2026-11-19T14:20:35Z,o.asaba@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T14:29:31Z,e.fru@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T14:35:38Z,l.neba@wourishield.example,Office 365 Exchange Online,198.51.100.235,CM,success,single_factor,Browser
+2026-11-19T14:44:20Z,n.che@wourishield.example,Microsoft Teams,198.51.100.214,CM,success,single_factor,Browser
+2026-11-19T14:55:29Z,c.tabi@wourishield.example,SharePoint Online,198.51.100.200,CM,success,single_factor,Browser
+2026-11-19T15:19:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-19T15:32:17Z,h.mbu@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T15:34:59Z,f.awah@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T15:35:40Z,k.aurelie@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T15:42:15Z,g.ndi@wourishield.example,SharePoint Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T15:44:19Z,b.etoundi@wourishield.example,Microsoft 365 portal,198.51.100.194,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T15:52:36Z,e.fru@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T15:55:55Z,p.ngwa@wourishield.example,OneDrive,198.51.100.158,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T15:55:55Z,w.lum@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T15:57:29Z,g.ndi@wourishield.example,SharePoint Online,198.51.100.139,CM,success,mfa,Browser
+2026-11-19T15:57:45Z,c.tabi@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients
+2026-11-19T15:59:50Z,y.tita@wourishield.example,Microsoft 365 portal,198.51.100.240,CM,success,single_factor,Browser
+2026-11-19T16:04:52Z,t.atem@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T16:28:00Z,reception@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,IMAP4
+2026-11-19T16:28:37Z,o.asaba@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T16:47:35Z,a.ayuk@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T16:58:11Z,c.tabi@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T16:59:03Z,j.fon@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T17:04:06Z,k.aurelie@wourishield.example,OneDrive,198.51.100.200,CM,success,single_factor,Browser
+2026-11-19T17:10:00Z,scanner.printer@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,single_factor,Authenticated SMTP
+2026-11-19T17:11:55Z,s.mbah@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T17:31:43Z,p.ngwa@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T17:32:38Z,r.suh@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T18:09:07Z,i.ewane@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T18:11:25Z,s.mbah@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T18:20:18Z,j.fon@wourishield.example,Microsoft 365 portal,198.51.100.150,CM,success,single_factor,Browser
+2026-11-19T18:35:23Z,y.tita@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T18:36:39Z,r.suh@wourishield.example,Office 365 Exchange Online,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T18:39:49Z,h.mbu@wourishield.example,Microsoft 365 portal,192.0.2.10,CM,success,mfa,Browser
+2026-11-19T18:42:22Z,m.ngobassong@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T18:43:03Z,o.asaba@wourishield.example,Microsoft Teams,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T18:45:45Z,m.ngobassong@wourishield.example,SharePoint Online,192.0.2.10,CM,success,single_factor,Browser
+2026-11-19T18:46:19Z,k.aurelie@wourishield.example,OneDrive,192.0.2.10,CM,success,mfa,Mobile Apps and Desktop clients
+2026-11-19T18:48:59Z,a.ayuk@wourishield.example,OneDrive,192.0.2.10,CM,success,single_factor,Mobile Apps and Desktop clients

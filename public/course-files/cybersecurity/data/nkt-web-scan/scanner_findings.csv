@@ -1,0 +1,41 @@
+finding_id,tool,host,path,title,severity,evidence
+F001,ZAP,tshop.nkwen.example,/rest/products/search?q=,SQL Injection,High,"q=apple' triggered SQLITE error 'near ""apple"": syntax error' in the JSON response"
+F002,Burp,tshop.nkwen.example,/rest/products/search?q=,SQL injection (error-based),Critical,appending a single quote returns a database error; UNION SELECT returns extra rows
+F003,Burp,tshop.nkwen.example,/rest/user/login,SQL injection in login form,Critical,email=' OR 1=1-- logs in as the first user without a valid password
+F004,ZAP,tshop.nkwen.example,/api/v1/orders/1,Insecure Direct Object Reference,Medium,changing the order id from 1 to 2 returns another customer's order without an error
+F005,Burp,tshop.nkwen.example,/api/v1/orders/2,Broken access control (IDOR),High,a basket token for user 17 can read /api/v1/orders/2 belonging to user 4
+F006,Burp,tshop.nkwen.example,/#/administration,Broken access control: admin panel,High,the administration view loads for a normal user; the role is only checked in the browser
+F007,ZAP,tshop.nkwen.example,/search?q=,Cross Site Scripting (Reflected),High,q=<script>alert(1)</script> is written back into the page unencoded and runs
+F008,Nikto,tshop.nkwen.example,/search?q=,XSS: query string reflected without encoding,Medium,the search term is echoed inside the HTML with no output encoding
+F009,ZAP,tshop.nkwen.example,/rest/products/9/reviews,Cross Site Scripting (Persistent),High,a review body of <img src=x onerror=alert(1)> runs for every visitor who opens the product
+F010,Nikto,tshop.nkwen.example,/backup/.env.bak,Backup file with secrets exposed,High,"HTTP 200: file contains APP_KEY, DB_PASSWORD and a MoMo API secret in clear text"
+F011,ZAP,tshop.nkwen.example,/backup/.env.bak,Information disclosure: credentials in file,Medium,HTTP 200: database and payment secrets returned in the body
+F012,Nikto,tshop.nkwen.example,/uploads/,Directory indexing enabled,Medium,HTTP 200: the folder lists uploaded invoices and ID scans
+F013,ZAP,tshop.nkwen.example,/uploads/,Directory browsing,Low,server returns an auto-generated index of /uploads/
+F014,ZAP,tshop.nkwen.example,/api/v1/orders,Application error disclosure,Medium,a malformed request returns a full Laravel stack trace with file paths (APP_DEBUG=true)
+F015,Burp,tshop.nkwen.example,/api/v1/orders,Verbose error messages,Low,500 response includes framework version and absolute server paths
+F016,Burp,tshop.nkwen.example,/rest/user/login,No brute-force protection,Medium,"200 login attempts in 60s all accepted; no lockout, no CAPTCHA, no delay"
+F017,Nikto,tshop.nkwen.example,/#/login,Default credentials accepted,High,admin@juice-sh.op / admin123 logs in to an administrator account
+F018,ZAP,tshop.nkwen.example,/,Strict-Transport-Security header not set,Low,no HSTS header on the HTTPS response
+F019,Nikto,tshop.nkwen.example,/,Missing HSTS header,Low,Strict-Transport-Security is absent
+F020,ZAP,tshop.nkwen.example,/,Content-Security-Policy header not set,Low,no CSP header; inline scripts allowed
+F021,Nikto,tshop.nkwen.example,/,X-Frame-Options not present,Low,page can be framed (clickjacking)
+F022,ZAP,tshop.nkwen.example,/,Cookie without HttpOnly flag,Low,the session cookie is readable by JavaScript
+F023,ZAP,tshop.nkwen.example,/,Cookie without Secure flag,Low,the session cookie can be sent over plain HTTP
+F024,Nikto,tshop.nkwen.example,/,Server banner discloses version,Low,Server: nginx/1.18.0 (Ubuntu)
+F025,ZAP,tshop.nkwen.example,/,Web server version disclosed in header,Informational,the Server header names nginx 1.18.0
+F026,ZAP,tshop.nkwen.example,/main.js,Vulnerable JS library (jQuery 1.12.4),Medium,jQuery 1.12.4 is loaded; it has known XSS issues
+F027,ZAP,tshop.nkwen.example,/assets/logo.png,Mixed content over HTTP,Low,an image is loaded over http:// on an https:// page
+F028,Nikto,tshop.nkwen.example,/#/register,Password field autocomplete enabled,Low,the password input allows browser autocomplete
+F029,Nikto,tshop.nkwen.example,/products?category=drinks,Possible SQL Injection,High,"a single quote was sent; response was HTTP 200, identical page, no DB error; category is a fixed server-side list"
+F030,ZAP,tshop.nkwen.example,/,Log4Shell (CVE-2021-44228) remote code execution,Critical,"JNDI string in User-Agent accepted with 200; the app is PHP on nginx, no Java or Log4j present"
+F031,Nikto,tshop.nkwen.example,/index.php.bak,Backup file found,Medium,requested /index.php.bak and /config.php.bak: both returned HTTP 404 Not Found
+F032,Nikto,tshop.nkwen.example,/cgi-bin/,Shellshock (CVE-2014-6271) may be present,High,no CGI endpoint exists; /cgi-bin/ returns 404; the app uses no bash CGI
+F033,ZAP,tshop.nkwen.example,/,Private IP address disclosed,Medium,"the number 10.20.10.50 appears in a code comment; it is an internal note, not reachable from outside"
+F034,Nikto,tshop.nkwen.example,/robots.txt,Interesting file: robots.txt,Low,robots.txt lists /ftp and /assets; this is expected and not a vulnerability by itself
+F035,ZAP,tshop.nkwen.example,/favicon.ico,Cross-Domain misconfiguration,Low,a static icon is served with a wildcard CORS header; no data or action is exposed
+F036,Nikto,tshop.nkwen.example,/,Outdated Apache detected,Medium,"banner says Apache 2.2.3; but the Server header is nginx 1.18.0: signature mismatch, wrong fingerprint"
+F037,Burp,tshop.nkwen.example,/rest/products/search?q=,Remote file inclusion,High,q=http://evil.test/x was reflected as text only; no file was fetched or included
+F038,ZAP,tshop.nkwen.example,/,Timestamp disclosure (Unix),Low,a number that looks like a Unix timestamp appears in a response; it is a product id
+F039,Nikto,tshop.nkwen.example,/admin,Admin login page found,Low,"/admin returns 404; the real admin view is a client-side route, already covered by the access-control finding"
+F040,ZAP,tshop.nkwen.example,/,Vulnerable JS library (jQuery 1.12.4),Medium,duplicate heuristic match on the same main.js already reported

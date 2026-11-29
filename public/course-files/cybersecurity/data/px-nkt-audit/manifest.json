@@ -1,0 +1,222 @@
+{
+ "id": "px-nkt-audit",
+ "title": "Nkwen Traders: change and access audit evidence (1 Sep - 30 Nov 2026)",
+ "description": "Incident Detective (GRC). The change register, AD export, HR leavers, application roles and the control self-assessment Nkwen sent us. Fictional.",
+ "tables": [
+  {
+   "name": "change_tickets",
+   "file": "change_tickets.csv",
+   "rows": 84,
+   "description": "Change register for production systems, 1 Sep - 30 Nov 2026",
+   "columns": [
+    {
+     "name": "change_id",
+     "type": "TEXT",
+     "description": "change ticket"
+    },
+    {
+     "name": "system",
+     "type": "TEXT",
+     "description": "system changed"
+    },
+    {
+     "name": "requested_by",
+     "type": "TEXT",
+     "description": "who asked"
+    },
+    {
+     "name": "approved_by",
+     "type": "TEXT",
+     "description": "who approved (empty = nobody)"
+    },
+    {
+     "name": "implemented_by",
+     "type": "TEXT",
+     "description": "who made the change"
+    },
+    {
+     "name": "date",
+     "type": "TEXT",
+     "description": "date implemented"
+    },
+    {
+     "name": "emergency",
+     "type": "INTEGER",
+     "description": "1 = emergency change"
+    }
+   ]
+  },
+  {
+   "name": "ad_users",
+   "file": "ad_users.csv",
+   "rows": 23,
+   "description": "Active Directory export, 29 Nov 2026",
+   "columns": [
+    {
+     "name": "sam",
+     "type": "TEXT",
+     "description": "account name"
+    },
+    {
+     "name": "display_name",
+     "type": "TEXT",
+     "description": "name"
+    },
+    {
+     "name": "department",
+     "type": "TEXT",
+     "description": "department"
+    },
+    {
+     "name": "title",
+     "type": "TEXT",
+     "description": "job title"
+    },
+    {
+     "name": "enabled",
+     "type": "INTEGER",
+     "description": "1 = enabled"
+    },
+    {
+     "name": "last_logon",
+     "type": "TEXT",
+     "description": "last logon (UTC)"
+    },
+    {
+     "name": "pwd_last_set",
+     "type": "TEXT",
+     "description": "password last changed"
+    },
+    {
+     "name": "mfa_enabled",
+     "type": "INTEGER",
+     "description": "1 = MFA"
+    },
+    {
+     "name": "is_admin",
+     "type": "INTEGER",
+     "description": "1 = admin rights"
+    },
+    {
+     "name": "is_service",
+     "type": "INTEGER",
+     "description": "1 = service account"
+    },
+    {
+     "name": "manager",
+     "type": "TEXT",
+     "description": "manager account"
+    },
+    {
+     "name": "ou",
+     "type": "TEXT",
+     "description": "organisational unit"
+    }
+   ]
+  },
+  {
+   "name": "hr_leavers",
+   "file": "hr_leavers.csv",
+   "rows": 3,
+   "description": "HR leavers since 1 Sep 2026",
+   "columns": [
+    {
+     "name": "employee_id",
+     "type": "TEXT",
+     "description": "HR number"
+    },
+    {
+     "name": "sam",
+     "type": "TEXT",
+     "description": "account name as typed by HR"
+    },
+    {
+     "name": "leave_date",
+     "type": "TEXT",
+     "description": "last working day"
+    },
+    {
+     "name": "department",
+     "type": "TEXT",
+     "description": "department"
+    }
+   ]
+  },
+  {
+   "name": "app_roles",
+   "file": "app_roles.csv",
+   "rows": 32,
+   "description": "Roles inside business applications (these accounts are not managed by AD)",
+   "columns": [
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "application account"
+    },
+    {
+     "name": "application",
+     "type": "TEXT",
+     "description": "application"
+    },
+    {
+     "name": "role",
+     "type": "TEXT",
+     "description": "role"
+    },
+    {
+     "name": "granted",
+     "type": "TEXT",
+     "description": "date granted"
+    },
+    {
+     "name": "granted_by",
+     "type": "TEXT",
+     "description": "who granted it"
+    }
+   ]
+  },
+  {
+   "name": "controls",
+   "file": "controls.csv",
+   "rows": 20,
+   "description": "Nkwen's own control self-assessment (subset of ISO/IEC 27001:2022 Annex A; titles in our words)",
+   "columns": [
+    {
+     "name": "control_id",
+     "type": "TEXT",
+     "description": "control"
+    },
+    {
+     "name": "framework",
+     "type": "TEXT",
+     "description": "framework"
+    },
+    {
+     "name": "theme",
+     "type": "TEXT",
+     "description": "theme"
+    },
+    {
+     "name": "title_paraphrase",
+     "type": "TEXT",
+     "description": "what the control asks (our own words)"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "owner"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "implemented, partial, missing"
+    },
+    {
+     "name": "evidence_ref",
+     "type": "TEXT",
+     "description": "evidence document (empty = none)"
+    }
+   ]
+  }
+ ]
+}

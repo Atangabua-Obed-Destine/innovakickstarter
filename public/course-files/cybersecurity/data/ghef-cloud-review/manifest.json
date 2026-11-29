@@ -1,0 +1,179 @@
+{
+ "id": "ghef-cloud-review",
+ "title": "Grassfields Foundation cloud review: AWS and Microsoft 365, November 2026",
+ "description": "FICTIONAL training data. The Grassfields Health & Education Foundation (GHEF): AWS account 111122223333 (an AWS documentation example id) and the Microsoft 365 tenant ghef.example. cloud_resources and iam_policies are a snapshot taken on 28 Nov 2026; cloudtrail and entra_signins cover 1-28 Nov 2026 (UTC; Cameroon is UTC+1). GHEF offices: Yaounde (Bastos) 203.0.113.70, Bamenda field office 203.0.113.75. Key ids are AWS documentation examples, not real keys.",
+ "tables": [
+  {
+   "name": "cloud_resources",
+   "file": "cloud_resources.csv",
+   "rows": 24,
+   "description": "GHEF cloud inventory (AWS and Microsoft 365), 28 Nov 2026",
+   "columns": [
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "AWS account id or Microsoft tenant"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "Resource type"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "Name or id"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "Region or global"
+    },
+    {
+     "name": "public",
+     "type": "INTEGER",
+     "description": "1 = reachable or readable by anyone on the internet"
+    },
+    {
+     "name": "encrypted",
+     "type": "INTEGER",
+     "description": "1 = encrypted at rest, 0 = not, empty = not applicable"
+    },
+    {
+     "name": "tags",
+     "type": "TEXT",
+     "description": "key=value pairs separated by ;"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "Person or account responsible"
+    }
+   ]
+  },
+  {
+   "name": "iam_policies",
+   "file": "iam_policies.csv",
+   "rows": 10,
+   "description": "IAM identity policies and S3 bucket policies (JSON)",
+   "columns": [
+    {
+     "name": "principal",
+     "type": "TEXT",
+     "description": "user/..., group/..., role/... or bucket/..."
+    },
+    {
+     "name": "policy_name",
+     "type": "TEXT",
+     "description": "Policy name"
+    },
+    {
+     "name": "document_json",
+     "type": "TEXT",
+     "description": "Policy document (JSON)"
+    }
+   ]
+  },
+  {
+   "name": "cloudtrail",
+   "file": "cloudtrail.csv",
+   "rows": 500,
+   "description": "AWS CloudTrail, 1-28 Nov 2026 (management events, plus S3 data events for ghef-registry-exports and ghef-field-photos)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "eventTime (UTC)"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "user_identity",
+     "type": "TEXT",
+     "description": "Root, IAMUser/<name> or AssumedRole/<role>/<session>"
+    },
+    {
+     "name": "event_source",
+     "type": "TEXT",
+     "description": "AWS service that received the call"
+    },
+    {
+     "name": "event_name",
+     "type": "TEXT",
+     "description": "API action"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "sourceIPAddress"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "Console browser, AWS CLI or SDK"
+    },
+    {
+     "name": "error_code",
+     "type": "TEXT",
+     "description": "Empty if the call worked"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "Main resource; for ConsoleLogin, whether MFA was used"
+    }
+   ]
+  },
+  {
+   "name": "entra_signins",
+   "file": "entra_signins.csv",
+   "rows": 1070,
+   "description": "Microsoft Entra ID sign-in logs for ghef.example, 1-28 Nov 2026",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time (UTC)"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "User principal name"
+    },
+    {
+     "name": "app",
+     "type": "TEXT",
+     "description": "Application"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source address"
+    },
+    {
+     "name": "country",
+     "type": "TEXT",
+     "description": "Country code from the address (CM = Cameroon)"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success or failure"
+    },
+    {
+     "name": "mfa",
+     "type": "TEXT",
+     "description": "mfa or single_factor"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "Browser, Mobile Apps and Desktop clients, IMAP4, ..."
+    }
+   ]
+  }
+ ]
+}

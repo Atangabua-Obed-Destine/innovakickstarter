@@ -1,0 +1,29 @@
+# Rule 2: brute force on one account. Fill in every TODO.
+title: TODO
+name: vpn_failed_logon
+id: TODO
+status: experimental
+logsource:
+  product: mungomobile
+  service: vpn
+detection:
+  selection:
+    result: TODO
+  condition: selection
+level: informational
+---
+title: TODO
+correlation:
+  type: event_count
+  rules:
+    - vpn_failed_logon
+  group-by:
+    - TODO
+    - TODO
+  timespan: TODO
+  condition:
+    gte: TODO
+level: TODO
+tags:
+  - attack.TODO
+  - attack.tTODO

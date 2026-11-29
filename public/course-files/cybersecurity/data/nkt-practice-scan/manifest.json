@@ -1,0 +1,55 @@
+{
+ "id": "nkt-practice-scan",
+ "title": "Nkwen Traders practice range: Nmap scan results",
+ "description": "Fictional. Authorised Nmap scan (Wouri Shield engagement WS-PT-2026-0001) of the Nkwen Traders practice range, an isolated mirror of the HQ server segment 10.20.10.0/24. One row per open port. All addresses and names are reserved for documentation.",
+ "tables": [
+  {
+   "name": "nmap_results",
+   "file": "nmap_results.csv",
+   "rows": 16,
+   "description": "one row per open port found on the six in-scope hosts",
+   "columns": [
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "short hostname"
+    },
+    {
+     "name": "ip",
+     "type": "TEXT",
+     "description": "IPv4 address (reserved 10.20.10.0/24 practice range)"
+    },
+    {
+     "name": "port",
+     "type": "INTEGER",
+     "description": "TCP/UDP port number"
+    },
+    {
+     "name": "proto",
+     "type": "TEXT",
+     "description": "tcp or udp"
+    },
+    {
+     "name": "state",
+     "type": "TEXT",
+     "description": "open, closed or filtered"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "service name Nmap guessed"
+    },
+    {
+     "name": "version",
+     "type": "TEXT",
+     "description": "service and version banner (-sV)"
+    },
+    {
+     "name": "script_output",
+     "type": "TEXT",
+     "description": "notes from -sC default scripts (empty if none)"
+    }
+   ]
+  }
+ ]
+}

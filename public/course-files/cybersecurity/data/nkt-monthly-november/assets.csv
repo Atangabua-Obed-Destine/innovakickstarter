@@ -1,0 +1,20 @@
+host,ip,client,owner,os,role,criticality,internet_facing
+nkt-fw01,10.20.10.1,NKT,IT support - HQ Bamenda,Firewall appliance,Firewall and staff VPN gateway,High,1
+nkt-web01,10.20.10.11,NKT,Engineering - Mr. Asong Bertrand,Ubuntu 22.04 LTS,"Online shop shop.nkwen.example (Laravel, PHP 8.3)",High,1
+nkt-api01,10.20.10.12,NKT,Engineering - Mr. Asong Bertrand,Ubuntu 22.04 LTS,"Orders API api.nkwen.example (Laravel, PHP 8.3)",Critical,1
+nkt-mail01,10.20.10.13,NKT,IT support - HQ Bamenda,Ubuntu 22.04 LTS,Mail server mail.nkwen.example,High,1
+nkt-db01,10.20.10.20,NKT,Engineering - Mr. Asong Bertrand,Ubuntu 22.04 LTS,"MySQL 8.0: orders, customers, stock",Critical,0
+nkt-files01,10.20.10.25,NKT,IT support - HQ Bamenda,Windows Server 2019,File server (finance and HR shares),Medium,0
+nkt-pos01,10.20.10.30,NKT,IT support - HQ Bamenda,Ubuntu 22.04 LTS,Central point-of-sale server for all branches,Critical,0
+nkt-bi01,10.20.10.35,NKT,Analytics - Mrs. Ngum Esther,Ubuntu 22.04 LTS,Analytics and dashboards server,Medium,0
+nkt-backup01,10.20.10.40,NKT,IT support - HQ Bamenda,Ubuntu 22.04 LTS,Backup server (nightly copies of db01 and files01),High,0
+nkt-dev01,10.20.10.50,NKT,Engineering - Mr. Asong Bertrand,Ubuntu 22.04 LTS,Test and staging server (no real customer data),Low,0
+nkt-nkw-pos1,10.20.1.10,NKT,Nkwen branch - Mrs. Enow Patience,Windows 10 IoT,"Till, Nkwen branch",High,0
+nkt-ml4-pos1,10.20.2.10,NKT,Mile 4 branch - Mr. Tanyi Godlove,Windows 10 IoT,"Till, Mile 4 branch",High,0
+nkt-cav-pos1,10.20.3.10,NKT,Commercial Avenue branch - Mrs. Fon Lydia,Windows 10 IoT,"Till, Commercial Avenue branch",High,0
+nkt-baf-pos1,10.20.4.10,NKT,Bafoussam branch - Mr. Kenfack Roland,Windows 10 IoT,"Till, Bafoussam Centre branch",High,0
+nkt-hq-pc01,10.20.10.101,NKT,IT support - HQ Bamenda,Windows 11,"Office PC, finance",Medium,0
+nkt-hq-pc02,10.20.10.102,NKT,IT support - HQ Bamenda,Windows 11,"Office PC, HR",Medium,0
+nkt-hq-pc03,10.20.10.103,NKT,IT support - HQ Bamenda,Windows 11,"Office PC, purchasing",Low,0
+nkt-hq-pc04,10.20.10.104,NKT,IT support - HQ Bamenda,Windows 11,"Office PC, reception",Low,0
+nkt-wifi01,10.20.100.2,NKT,IT support - HQ Bamenda,Wi-Fi controller firmware,Guest Wi-Fi controller,Low,0

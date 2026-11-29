@@ -1,0 +1,11 @@
+asset,location,owner,notes
+Online shop (shop.nkwen.example) - nkt-web01,HQ server corner,Asong Bertrand,Laravel; admin page at /admin
+Orders API (api.nkwen.example) - nkt-api01,HQ server corner,Asong Bertrand,Tills send every sale here
+Database nkt-db01 (orders and loyalty customers),HQ server corner,Ngum Esther,About 41000 customers: names and phones
+Tills (2-3 per branch),Branches,Branch managers,Windows 10 IoT with the POS agent (BAF till 2 is an Ubuntu pilot)
+Central POS server nkt-pos01,HQ server corner,IT support - HQ,All branch tills connect to it; vendor support tool installed in 2025
+File server nkt-files01,HQ server corner,IT support - HQ,HR files; supplier price lists
+Backup server nkt-backup01 + a USB disk,HQ server corner,IT support - HQ,Nightly copies; weekly USB copy of the file server
+Email (mail.nkwen.example),Hosted,Asong Bertrand,
+Office PCs,HQ and branches,Branch managers,About 30 PCs; Windows 10 and 11
+Branch internet boxes,Branches,ISP,Installed by the internet provider

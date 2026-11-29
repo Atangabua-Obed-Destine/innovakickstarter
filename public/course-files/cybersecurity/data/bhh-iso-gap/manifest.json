@@ -1,0 +1,136 @@
+{
+ "id": "bhh-iso-gap",
+ "title": "Bamenda Hillside Hospital: ISO/IEC 27001:2022 gap assessment (fictional)",
+ "description": "FICTIONAL training data. Wouri Shield's site visit to Bamenda Hillside Hospital (BHH) on 23-24 Nov 2026: the 93 Annex A controls of ISO/IEC 27001:2022 (titles paraphrased in plain English, not the standard's text) with the hospital's status, Wouri Shield's cross-framework map, and the hospital asset list. Evidence references: INT = interview note, DOC = document, OBS = what the assessor saw on the walkthrough (see the G1 case pack).",
+ "tables": [
+  {
+   "name": "controls",
+   "file": "controls.csv",
+   "rows": 93,
+   "description": "One row per Annex A control, with BHH's status on 24 Nov 2026.",
+   "columns": [
+    {
+     "name": "control_id",
+     "type": "TEXT",
+     "description": "Annex A control number, e.g. 5.15 (theme 5 = Organizational, 6 = People, 7 = Physical, 8 = Technological)"
+    },
+    {
+     "name": "framework",
+     "type": "TEXT",
+     "description": "Always ISO/IEC 27001:2022 Annex A"
+    },
+    {
+     "name": "theme",
+     "type": "TEXT",
+     "description": "Organizational, People, Physical or Technological"
+    },
+    {
+     "name": "title_paraphrase",
+     "type": "TEXT",
+     "description": "What the control asks for, in plain words (paraphrased; read the standard for the official wording)"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "Who at BHH is responsible (empty = nobody)"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "implemented, partial, missing or not_applicable"
+    },
+    {
+     "name": "evidence_ref",
+     "type": "TEXT",
+     "description": "Where the assessor saw it: INT-xx interview, DOC-xx document, OBS-xx observation (empty = none)"
+    },
+    {
+     "name": "assessor_note",
+     "type": "TEXT",
+     "description": "What the assessor found"
+    }
+   ]
+  },
+  {
+   "name": "control_map",
+   "file": "control_map.csv",
+   "rows": 32,
+   "description": "Wouri Shield's working map: one ISO control and its closest match in three other frameworks. Built from the published informative references; mappings are judgement calls. Empty = no close match.",
+   "columns": [
+    {
+     "name": "iso_control",
+     "type": "TEXT",
+     "description": "ISO/IEC 27001:2022 Annex A control (joins to controls.control_id)"
+    },
+    {
+     "name": "csf_subcategory",
+     "type": "TEXT",
+     "description": "NIST CSF 2.0 subcategory, e.g. PR.AA-05 (function.category-number)"
+    },
+    {
+     "name": "cis_safeguard",
+     "type": "TEXT",
+     "description": "CIS Controls v8.1 safeguard, e.g. 6.2 (empty = no close match)"
+    },
+    {
+     "name": "pci_requirement",
+     "type": "TEXT",
+     "description": "PCI DSS v4.0.1 requirement, e.g. 7.2.4 (empty = no close match)"
+    },
+    {
+     "name": "topic",
+     "type": "TEXT",
+     "description": "Short topic name"
+    }
+   ]
+  },
+  {
+   "name": "assets",
+   "file": "assets.csv",
+   "rows": 18,
+   "description": "BHH asset list (same as the Chapter 2 firewall review).",
+   "columns": [
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Host name"
+    },
+    {
+     "name": "ip",
+     "type": "TEXT",
+     "description": "Internal IP address or network"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "Client code (BHH)"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "Who owns it"
+    },
+    {
+     "name": "os",
+     "type": "TEXT",
+     "description": "Operating system"
+    },
+    {
+     "name": "role",
+     "type": "TEXT",
+     "description": "What it does"
+    },
+    {
+     "name": "criticality",
+     "type": "TEXT",
+     "description": "Critical, High, Medium or Low"
+    },
+    {
+     "name": "internet_facing",
+     "type": "TEXT",
+     "description": "yes or no"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "id": "nkt-monthly-november",
+ "title": "Nkwen Traders, November 2026: scan results and reported emails",
+ "description": "Fictional. Wouri Shield's monthly vulnerability scan of Nkwen Traders (scan NKT-2026-11, run on 23 November 2026), the asset list, and every email Nkwen staff reported as suspicious in November. CVE-2026-109618 and CVE-2026-109619 (PHP2Shell) carry their real public scores (NVD CVSS v3.1, CISA KEV, FIRST EPSS on 28 Nov 2026). CVE ids with the year 2099 are fictional and their scores are invented for the lab.",
+ "tables": [
+  {
+   "name": "assets",
+   "file": "assets.csv",
+   "rows": 19,
+   "description": "Nkwen Traders hosts (19 rows).",
+   "columns": [
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Host name"
+    },
+    {
+     "name": "ip",
+     "type": "TEXT",
+     "description": "Internal IP address"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "Client code: NKT, MSB, MGM, BHH or GHEF"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "Person or team responsible for the host"
+    },
+    {
+     "name": "os",
+     "type": "TEXT",
+     "description": "Operating system"
+    },
+    {
+     "name": "role",
+     "type": "TEXT",
+     "description": "What the host does"
+    },
+    {
+     "name": "criticality",
+     "type": "TEXT",
+     "description": "Business criticality: Critical, High, Medium or Low"
+    },
+    {
+     "name": "internet_facing",
+     "type": "INTEGER",
+     "description": "1 if reachable from the internet, else 0"
+    }
+   ]
+  },
+  {
+   "name": "vulns",
+   "file": "vulns.csv",
+   "rows": 65,
+   "description": "Findings of scan NKT-2026-11. status = open (still there), fixed (fixed and confirmed in November) or risk_accepted (the client accepted the risk in writing).",
+   "columns": [
+    {
+     "name": "scan_id",
+     "type": "TEXT",
+     "description": "Which scan found it"
+    },
+    {
+     "name": "host",
+     "type": "TEXT",
+     "description": "Host name (joins to assets.host)"
+    },
+    {
+     "name": "ip",
+     "type": "TEXT",
+     "description": "Internal IP address of the host"
+    },
+    {
+     "name": "port",
+     "type": "INTEGER",
+     "description": "Port of the affected service (0 = found on the host, not on one port)"
+    },
+    {
+     "name": "cve",
+     "type": "TEXT",
+     "description": "CVE id (NULL for configuration findings). Ids with the year 2099 are fictional lab ids"
+    },
+    {
+     "name": "title",
+     "type": "TEXT",
+     "description": "Short finding title"
+    },
+    {
+     "name": "cvss",
+     "type": "REAL",
+     "description": "CVSS v3.1 base score as the scanner shows it (0-10)"
+    },
+    {
+     "name": "epss",
+     "type": "REAL",
+     "description": "EPSS probability of exploitation in the next 30 days (0-1)"
+    },
+    {
+     "name": "kev",
+     "type": "INTEGER",
+     "description": "1 if the CVE is in the CISA Known Exploited Vulnerabilities catalogue, else 0"
+    },
+    {
+     "name": "first_seen",
+     "type": "TEXT",
+     "description": "Date the finding was first seen (YYYY-MM-DD)"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "open, fixed or risk_accepted"
+    }
+   ]
+  },
+  {
+   "name": "emails",
+   "file": "emails.csv",
+   "rows": 40,
+   "description": "Emails reported by Nkwen staff in November 2026, one row per report.",
+   "columns": [
+    {
+     "name": "msg_id",
+     "type": "TEXT",
+     "description": "Message id (the Message-ID header without < >)"
+    },
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "When the mail server delivered this copy (UTC, ISO 8601)"
+    },
+    {
+     "name": "from_addr",
+     "type": "TEXT",
+     "description": "Sender address in the From header"
+    },
+    {
+     "name": "from_display",
+     "type": "TEXT",
+     "description": "Display name shown next to the sender"
+    },
+    {
+     "name": "reply_to",
+     "type": "TEXT",
+     "description": "Reply-To address (NULL when the email has none)"
+    },
+    {
+     "name": "return_path",
+     "type": "TEXT",
+     "description": "Return-Path (envelope sender) address"
+    },
+    {
+     "name": "to_addr",
+     "type": "TEXT",
+     "description": "Mailbox that received this copy"
+    },
+    {
+     "name": "subject",
+     "type": "TEXT",
+     "description": "Subject line"
+    },
+    {
+     "name": "spf",
+     "type": "TEXT",
+     "description": "SPF result: pass, fail, softfail or none"
+    },
+    {
+     "name": "dkim",
+     "type": "TEXT",
+     "description": "DKIM result: pass, fail or none"
+    },
+    {
+     "name": "dmarc",
+     "type": "TEXT",
+     "description": "DMARC result: pass, fail or none"
+    },
+    {
+     "name": "has_attachment",
+     "type": "INTEGER",
+     "description": "1 if the email has an attachment, else 0"
+    },
+    {
+     "name": "attachment_name",
+     "type": "TEXT",
+     "description": "Attachment file name (NULL when none)"
+    },
+    {
+     "name": "reported_by",
+     "type": "TEXT",
+     "description": "Username who reported it with the Report button (NULL when nobody reported it)"
+    }
+   ]
+  },
+  {
+   "name": "email_urls",
+   "file": "email_urls.csv",
+   "rows": 37,
+   "description": "Links found in the reported emails.",
+   "columns": [
+    {
+     "name": "msg_id",
+     "type": "TEXT",
+     "description": "Message id (joins to emails.msg_id)"
+    },
+    {
+     "name": "url",
+     "type": "TEXT",
+     "description": "A link found in the email body (lab links use .test and never resolve; never open links from reported emails)"
+    },
+    {
+     "name": "domain",
+     "type": "TEXT",
+     "description": "The domain part of the link"
+    }
+   ]
+  }
+ ]
+}
