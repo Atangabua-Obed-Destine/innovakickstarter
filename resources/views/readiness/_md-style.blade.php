@@ -6,7 +6,7 @@
     .readiness-md p { margin: .6rem 0; }
     .readiness-md ul, .readiness-md ol { margin: .5rem 0 .5rem 1.3rem; } .readiness-md ul { list-style: disc; } .readiness-md ol { list-style: decimal; }
     .readiness-md li { margin: .25rem 0; }
-    .readiness-md img { max-width: 100%; border-radius: .6rem; border: 1px solid rgba(255,255,255,.1); margin: .6rem 0; }
+    .readiness-md img { display: block; max-width: 100%; max-height: 70vh; width: auto; border-radius: .6rem; border: 1px solid rgba(255,255,255,.1); margin: .6rem 0; }
     .readiness-md table { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .9rem; display: block; overflow-x: auto; }
     .readiness-md th, .readiness-md td { border: 1px solid rgba(255,255,255,.12); padding: .4rem .6rem; text-align: left; }
     .readiness-md th { color: #fff; background: rgba(255,255,255,.05); }

@@ -92,7 +92,7 @@ class ImportReadinessProgramme extends Command
                 $moduleIds = [];
                 $byKey = [];
                 foreach (array_values($r['modules'] ?? []) as $mi => $m) {
-                    $body = $m['body'] ?? (isset($m['body_file']) ? (string) file_get_contents("{$dir}/lessons/{$m['body_file']}") : null);
+                    $body = $m['body'] ?? (isset($m['body_file']) ? (string) file_get_contents($this->lessonPath($dir, $m['body_file'])) : null);
                     $module = Module::updateOrCreate(['role_id' => $role->id, 'key' => $m['key']], [
                         'title' => $m['title'], 'summary' => $m['summary'] ?? null, 'body' => $body, 'video_url' => $m['video_url'] ?? null,
                         'minutes' => $m['minutes'] ?? null, 'pass_mark' => $m['pass_mark'] ?? 80, 'sort' => $mi, 'is_active' => true,
@@ -178,6 +178,17 @@ class ImportReadinessProgramme extends Command
         return self::SUCCESS;
     }
 
+    /** A lesson file, written as "name.md" or "lessons/name.md". */
+    private function lessonPath(string $dir, string $file): string
+    {
+        $file = ltrim(str_replace(chr(92), '/', $file), '/');
+        if (str_contains($file, '..')) {
+            return "{$dir}/lessons/__invalid__";
+        }
+
+        return str_starts_with($file, 'lessons/') ? "{$dir}/{$file}" : "{$dir}/lessons/{$file}";
+    }
+
     private function validateData(array $data, string $dir): void
     {
         $keys = fn (array $rows, string $where) => collect($rows)->pluck('key')->duplicates()->each(fn ($k) => $this->errors[] = "Duplicate key '{$k}' in {$where}");
@@ -196,10 +207,10 @@ class ImportReadinessProgramme extends Command
                     $this->errors[] = "{$where}: a lesson needs key and title.";
                     continue;
                 }
-                if (isset($m['body_file']) && !is_file("{$dir}/lessons/{$m['body_file']}")) {
-                    $this->errors[] = "{$where}/{$m['key']}: missing lessons/{$m['body_file']}";
+                if (isset($m['body_file']) && !is_file($this->lessonPath($dir, $m['body_file']))) {
+                    $this->errors[] = "{$where}/{$m['key']}: missing lesson file {$m['body_file']}";
                 }
-                $body = $m['body'] ?? (isset($m['body_file']) && is_file("{$dir}/lessons/{$m['body_file']}") ? file_get_contents("{$dir}/lessons/{$m['body_file']}") : '');
+                $body = $m['body'] ?? (isset($m['body_file']) && is_file($this->lessonPath($dir, $m['body_file'])) ? file_get_contents($this->lessonPath($dir, $m['body_file'])) : '');
                 preg_match_all('/\]\(asset:([^)]+)\)/', (string) $body, $am);
                 foreach ($am[1] as $asset) {
                     if (!is_file("{$dir}/assets/{$asset}")) {
