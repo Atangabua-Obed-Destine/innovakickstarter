@@ -48,7 +48,7 @@ class ReadinessAdminController extends Controller
 
         return view('admin.readiness.show', [
             'programme' => $programme, 'members' => $members, 'testers' => $testers,
-            'roles' => $programme->roles()->withCount(['modules', 'checklist'])->get(),
+            'roles' => $programme->roles()->where('is_active', true)->withCount(['modules', 'checklist'])->with(['modules' => fn ($q) => $q->withCount('questions')])->get(),
             'apps' => $programme->apps()->withCount('tasks')->get(),
             'components' => $programme->components()->get(), 'milestones' => $programme->milestones()->get(),
             'readiness' => $members->mapWithKeys(fn ($m) => [$m->id => $this->service->memberReadiness($m)]),

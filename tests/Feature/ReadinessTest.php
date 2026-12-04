@@ -421,7 +421,7 @@ class ReadinessTest extends TestCase
         }
         $this->actingAs($staff->user)->get(route('readiness.home'))->assertOk()->assertSee('Your role');
         $this->actingAs($this->admin)->get(route('admin.readiness.index'))->assertOk()->assertSee('E-Ride launch readiness');
-        $this->get(route('admin.readiness.show', $p))->assertOk();
+        $this->get(route('admin.readiness.show', $p))->assertOk()->assertSee(route('readiness.module', [$p, Module::where('key', 'zones')->first()]), false);
         $this->put(route('admin.readiness.update', $p), [
             'name' => 'E-Ride launch readiness', 'client_name' => 'E-RIDE', 'status' => 'active',
             'exit' => ['max_open_s1' => 0, 'max_open_s2' => 1, 'min_ready_percent' => 80, 's3_need_workaround' => '1'],

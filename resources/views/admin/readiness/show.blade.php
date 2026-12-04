@@ -88,7 +88,17 @@
             <p class="text-white font-semibold">Roles</p>
             <p class="text-dark-400 text-xs">Lessons, questions and checklists are imported from the private content file: <code>php artisan readiness:import {{ $programme->slug }}</code></p>
             <div class="mt-3 space-y-1">
-                @forelse($roles as $r)<p class="text-dark-200 text-sm">{{ $r->name }} <span class="text-dark-500">· {{ $r->modules_count }} lessons · {{ $r->checklist_count }} checklist items</span></p>@empty<p class="text-dark-400 text-sm">No roles imported yet.</p>@endforelse
+                @forelse($roles as $r)
+                    <details class="py-1">
+                        <summary class="text-dark-200 text-sm cursor-pointer">{{ $r->name }} <span class="text-dark-500">· {{ $r->modules_count }} lessons · {{ $r->checklist_count }} checklist items</span></summary>
+                        <div class="mt-1 mb-2 ml-4 space-y-1">
+                            @foreach($r->modules as $i => $mod)
+                                <a href="{{ route('readiness.module', [$programme, $mod]) }}" class="block text-primary-400 hover:text-primary-300 text-sm">{{ $i + 1 }}. {{ $mod->title }} <span class="text-dark-500">· {{ $mod->questions_count }} questions</span></a>
+                            @endforeach
+                        </div>
+                    </details>
+                @empty<p class="text-dark-400 text-sm">No roles imported yet.</p>@endforelse
+                <p class="text-dark-500 text-xs mt-2">Open any lesson to review it as it appears to trainees (as admin you can read every role without changing your own).</p>
             </div>
             <p class="text-dark-400 text-xs mt-3">{{ $components->count() }} system parts and {{ $milestones->count() }} milestones — their status is kept up to date on the <a class="text-primary-400" href="{{ route('readiness.overview', $programme) }}">Overview</a>.</p>
         </div>
