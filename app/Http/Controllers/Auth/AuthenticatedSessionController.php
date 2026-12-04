@@ -92,6 +92,7 @@ class AuthenticatedSessionController extends Controller
             UserRole::ADMIN => 'admin.dashboard',
             UserRole::MENTOR => 'mentor.dashboard',
             UserRole::RECRUITER => 'recruiter.dashboard',
+            UserRole::CLIENT => 'readiness.home',
             default => 'dashboard',
         };
 

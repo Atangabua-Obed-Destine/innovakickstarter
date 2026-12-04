@@ -65,7 +65,7 @@
     >
         <!-- Sidebar Header -->
         <div class="sidebar-header">
-            <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
+            <a href="{{ auth()->user()->hasRole('client') ? route('readiness.home') : route('dashboard') }}" class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-600 to-accent-600 flex items-center justify-center">
                     <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
@@ -123,7 +123,7 @@
 
         <!-- Page Title -->
         <div class="flex items-center gap-4">
-            <h2 class="text-lg font-semibold text-dark-100">{{ $header ?? 'Dashboard' }}</h2>
+            <h2 class="text-lg font-semibold text-dark-100">{{ $header ?? (request()->routeIs('readiness.*') ? 'Readiness programme' : (request()->routeIs('admin.readiness.*') ? 'Client readiness' : 'Dashboard')) }}</h2>
         </div>
 
         <!-- Right Side -->

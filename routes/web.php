@@ -396,6 +396,45 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
+    | Client readiness programmes (e.g. the E-Ride launch). Open to members of the
+    | programme (client accounts, fellows who test) and to admins.
+    |--------------------------------------------------------------------------
+    */
+    Route::prefix('readiness')->name('readiness.')->controller(\App\Http\Controllers\ReadinessController::class)->group(function () {
+        Route::get('/', 'home')->name('home');
+        Route::get('/password', 'passwordForm')->name('password');
+        Route::post('/password', 'updatePassword')->middleware('throttle:10,1')->name('password.update');
+        Route::get('/{programme}/overview', 'overview')->name('overview');
+        Route::post('/{programme}/components/{component}', 'updateComponent')->name('components.update');
+        Route::post('/{programme}/milestones/{milestone}', 'updateMilestone')->name('milestones.update');
+        Route::get('/{programme}/modules/{module}', 'module')->name('module');
+        Route::post('/{programme}/modules/{module}/read', 'read')->name('module.read');
+        Route::post('/{programme}/modules/{module}/quiz', 'quiz')->middleware('throttle:30,1')->name('module.quiz');
+        Route::post('/{programme}/checklist/{item}', 'check')->middleware('throttle:30,1')->name('check');
+        Route::get('/{programme}/review', 'review')->name('review');
+        Route::post('/{programme}/checks/{check}/review', 'reviewCheck')->name('check.review');
+        Route::get('/{programme}/testing', 'testing')->name('testing');
+        Route::post('/{programme}/testing/{app}/join', 'join')->name('testing.join');
+        Route::post('/{programme}/testing/{app}/leave', 'leave')->name('testing.leave');
+        Route::post('/{programme}/testing/tasks/{task}', 'run')->middleware('throttle:30,1')->name('testing.run');
+        Route::post('/{programme}/payments', 'payment')->middleware('throttle:20,1')->name('payments.store');
+        Route::get('/{programme}/payments', 'payments')->name('payments');
+        Route::post('/{programme}/payments/{payment}/refund', 'refund')->name('payments.refund');
+        Route::get('/{programme}/reports', 'reports')->name('reports.index');
+        Route::get('/{programme}/reports/new', 'createReport')->name('reports.create');
+        Route::post('/{programme}/reports', 'storeReport')->middleware('throttle:20,1')->name('reports.store');
+        Route::get('/{programme}/reports/{report}', 'showReport')->name('reports.show');
+        Route::post('/{programme}/reports/{report}', 'updateReport')->middleware('throttle:30,1')->name('reports.update');
+        Route::get('/{programme}/dashboard', 'dashboard')->name('dashboard');
+        Route::get('/{programme}/sign-off', 'signoff')->name('signoff');
+        Route::post('/{programme}/sign-off', 'sign')->name('sign');
+        Route::get('/{programme}/results.pdf', 'results')->name('results');
+        Route::get('/{programme}/file/{path}', 'file')->where('path', '.*')->name('file');
+        Route::get('/{programme}/asset/{path}', 'asset')->where('path', '.*')->name('asset');
+    });
+
+    /*
+    |--------------------------------------------------------------------------
     | Admin Routes
     |--------------------------------------------------------------------------
     */
@@ -405,6 +444,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/', fn () => redirect()->route('admin.dashboard'));
         
         Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
+
+        // Client readiness programmes (E-Ride launch etc.)
+        Route::prefix('readiness')->name('readiness.')->controller(\App\Http\Controllers\Admin\ReadinessAdminController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{programme}', 'show')->name('show');
+            Route::put('/{programme}', 'update')->name('update');
+            Route::post('/{programme}/members', 'addMember')->name('members.store');
+            Route::put('/{programme}/members/{member}', 'updateMember')->name('members.update');
+            Route::post('/{programme}/members/{member}/password', 'resetPassword')->name('members.password');
+            Route::post('/{programme}/testers/{tester}/confirm', 'confirmTester')->name('testers.confirm');
+            Route::put('/{programme}/apps/{app}', 'updateApp')->name('apps.update');
+        });
         
         // User & Role Management
         Route::resource('users', \App\Http\Controllers\Admin\UserController::class);

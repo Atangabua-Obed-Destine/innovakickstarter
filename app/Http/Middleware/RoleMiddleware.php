@@ -38,6 +38,11 @@ class RoleMiddleware
             }
         }
 
+        // Client programme members only use their readiness programme: send them there instead of an error.
+        if ($user->hasRole('client') && $request->isMethod('GET')) {
+            return redirect()->route('readiness.home');
+        }
+
         // User doesn't have required role
         abort(403, 'You do not have permission to access this resource.');
     }

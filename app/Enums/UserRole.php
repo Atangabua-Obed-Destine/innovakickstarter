@@ -17,6 +17,7 @@ enum UserRole: string
     case ADMIN = 'admin';
     case MENTOR = 'mentor';
     case RECRUITER = 'recruiter';
+    case CLIENT = 'client'; // client staff in a readiness programme (e.g. E-Ride); never part of fellow features
 
     /**
      * Get human-readable label for the role
@@ -28,6 +29,7 @@ enum UserRole: string
             self::ADMIN => 'Administrator',
             self::MENTOR => 'Mentor',
             self::RECRUITER => 'Recruiter',
+            self::CLIENT => 'Client programme member',
         };
     }
 
@@ -41,6 +43,7 @@ enum UserRole: string
             self::ADMIN => 'Platform administrator with full system access',
             self::MENTOR => 'Industry professional conducting mock interviews and providing guidance',
             self::RECRUITER => 'Talent acquisition professional hiring fellows',
+            self::CLIENT => 'Client staff training and testing in a readiness programme',
         };
     }
 
@@ -54,6 +57,7 @@ enum UserRole: string
             self::ADMIN => 'red',
             self::MENTOR => 'blue',
             self::RECRUITER => 'teal',
+            self::CLIENT => 'amber',
         };
     }
 
@@ -67,6 +71,7 @@ enum UserRole: string
             self::ADMIN => 'admin.dashboard',
             self::MENTOR => 'mentor.dashboard',
             self::RECRUITER => 'recruiter.dashboard',
+            self::CLIENT => 'readiness.home',
         };
     }
 
