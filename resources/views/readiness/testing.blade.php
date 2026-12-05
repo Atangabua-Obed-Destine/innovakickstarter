@@ -70,15 +70,15 @@
                     </div>
                     <div class="overflow-x-auto mt-2">
                         <table class="w-full text-sm">
-                            <thead><tr class="text-dark-400 text-left"><th class="py-1 pr-3">Tester</th><th class="pr-3">Google account</th><th class="pr-3">Days</th><th class="pr-3">Tasks</th><th class="pr-3">Last activity</th><th>Play list</th></tr></thead>
+                            <thead><tr class="text-dark-400 text-left"><th class="py-1 pr-4">Tester</th><th class="pr-4">Google account</th><th class="pr-4">Days</th><th class="pr-4">Tasks</th><th class="pr-4">Last activity</th><th>Play list</th></tr></thead>
                             <tbody>
                             @foreach($s['rows'] as $r)
                                 <tr class="border-t border-dark-700">
-                                    <td class="py-2 pr-3 text-white">{{ $r['tester']->member->user->name }}</td>
-                                    <td class="pr-3 text-dark-300">{{ $r['tester']->member->play_email ?: '—' }}</td>
-                                    <td class="pr-3 {{ $r['days'] >= $app->required_days ? 'text-green-400' : 'text-dark-200' }}">{{ $r['tester']->left_on ? 'left ' . $r['tester']->left_on->format('j M') : $r['days'] }}</td>
-                                    <td class="pr-3 text-dark-200">{{ $r['runs'] }}</td>
-                                    <td class="pr-3 {{ $r['quiet'] ? 'text-amber-300' : 'text-dark-300' }}">{{ $r['last']?->format('D j M') ?? 'none' }}{{ $r['quiet'] ? ' · quiet' : '' }}</td>
+                                    <td class="py-2 pr-4 text-white">{{ $r['tester']->member->user->name }}</td>
+                                    <td class="pr-4 text-dark-300">{{ $r['tester']->member->play_email ?: '—' }}</td>
+                                    <td class="pr-4 {{ $r['days'] >= $app->required_days ? 'text-green-400' : 'text-dark-200' }}">{{ $r['tester']->left_on ? 'left ' . $r['tester']->left_on->format('j M') : $r['days'] }}</td>
+                                    <td class="pr-4 text-dark-200">{{ $r['runs'] }}</td>
+                                    <td class="pr-4 {{ $r['quiet'] ? 'text-amber-300' : 'text-dark-300' }}">{{ $r['last']?->format('D j M') ?? 'none' }}{{ $r['quiet'] ? ' · quiet' : '' }}</td>
                                     <td>
                                         @if(auth()->user()->role === \App\Enums\UserRole::ADMIN)
                                             <form method="POST" action="{{ route('admin.readiness.testers.confirm', [$programme, $r['tester']]) }}">@csrf
@@ -110,7 +110,7 @@
                 @php $case = $r['case']; $last = $r['last']; @endphp
                 <div x-data="{ open: false }" class="rounded-lg bg-dark-800">
                     <button type="button" class="w-full text-left p-3 flex flex-wrap items-center justify-between gap-2" @click="open = !open">
-                        <span class="text-sm text-white"><span class="text-dark-400">{{ strtoupper($case->key) }}</span> {{ $case->title }}</span>
+                        <span class="text-sm text-white">@unless(Str::startsWith(Str::upper($case->title), Str::upper($case->key)))<span class="text-dark-400">{{ strtoupper($case->key) }}</span> @endunless{{ $case->title }}</span>
                         <span class="text-xs {{ $last?->result === 'pass' ? 'text-green-400' : ($last ? 'text-red-300' : 'text-dark-500') }}">
                             {{ $last ? (\App\Models\Readiness\TestRun::RESULTS[$last->result] ?? $last->result) . ' · ' . $last->member->user->name . ' · ' . $last->ran_on->format('j M') : 'Not run yet' }}
                             @if($case->severity) · if it fails: {{ strtoupper($case->severity) }}@endif
@@ -143,17 +143,17 @@
                 <input name="payer_phone" class="{{ $input }}" required maxlength="30" placeholder="Phone that paid (for the refund)">
                 <input name="paid_on" type="date" value="{{ now()->toDateString() }}" max="{{ now()->toDateString() }}" class="{{ $input }}" required>
                 <input name="note" class="{{ $input }} sm:col-span-2" maxlength="1000" placeholder="Note (optional)">
-                <div class="sm:col-span-3"><button class="btn btn-primary text-sm">Log payment</button></div>
+                <div><button class="btn btn-primary text-sm">Log payment</button></div>
             </form>
             @if($payments->isNotEmpty())
                 <div class="overflow-x-auto mt-4">
                     <table class="w-full text-sm">
-                        <thead><tr class="text-dark-400 text-left"><th class="py-1 pr-3">Date</th><th class="pr-3">App</th><th class="pr-3">Trip/order</th><th class="pr-3">Fapshi ref</th><th class="pr-3">Amount</th><th>Refund</th></tr></thead>
+                        <thead><tr class="text-dark-400 text-left"><th class="py-1 pr-4">Date</th><th class="pr-4">App</th><th class="pr-4">Trip/order</th><th class="pr-4">Fapshi ref</th><th class="pr-4">Amount</th><th>Refund</th></tr></thead>
                         <tbody>
                         @foreach($payments as $p)
                             <tr class="border-t border-dark-700 text-dark-200">
-                                <td class="py-2 pr-3">{{ $p->paid_on->format('j M') }}</td><td class="pr-3">{{ $p->app?->name ?? '—' }}</td><td class="pr-3">{{ $p->trip_ref }}</td><td class="pr-3">{{ $p->provider_ref }}</td>
-                                <td class="pr-3">{{ number_format($p->amount) }}</td>
+                                <td class="py-2 pr-4">{{ $p->paid_on->format('j M') }}</td><td class="pr-4">{{ $p->app?->name ?? '—' }}</td><td class="pr-4">{{ $p->trip_ref }}</td><td class="pr-4">{{ $p->provider_ref }}</td>
+                                <td class="pr-4">{{ number_format($p->amount) }}</td>
                                 <td class="{{ $p->refund_status === 'refunded' ? 'text-green-400' : 'text-amber-300' }}">{{ ['pending' => 'Pending', 'refunded' => 'Refunded', 'not_needed' => 'Not needed'][$p->refund_status] }}</td>
                             </tr>
                         @endforeach

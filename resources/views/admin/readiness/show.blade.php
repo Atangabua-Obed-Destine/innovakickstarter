@@ -42,7 +42,7 @@ Please change your password after logging in (menu: Change password)."; @endphp
     @if($problems = session('add_problems'))
         <div class="card p-4" style="border-color: rgba(239,68,68,.4)">
             <p class="text-red-300 font-semibold text-sm">Lines not added. Fix them in the box below and add again:</p>
-            <ul class="mt-1 text-red-200 text-sm list-disc pl-5">@foreach($problems as $pr)<li>{{ $pr }}</li>@endforeach</ul>
+            <ul class="mt-1 text-red-300 text-sm list-disc pl-4">@foreach($problems as $pr)<li>{{ $pr }}</li>@endforeach</ul>
         </div>
     @endif
 
@@ -104,17 +104,17 @@ Please change your password after logging in (menu: Change password)."; @endphp
 
         <div class="card p-4 overflow-x-auto">
             <table class="w-full text-sm">
-                <thead><tr class="text-dark-400 text-left"><th class="py-1 pr-3">Person</th><th class="pr-3">Role · organisation</th><th class="pr-3">Progress</th><th class="pr-3">Flags</th><th></th></tr></thead>
+                <thead><tr class="text-dark-400 text-left"><th class="py-1 pr-4">Person</th><th class="pr-4">Role · organisation</th><th class="pr-4">Progress</th><th class="pr-4">Flags</th><th></th></tr></thead>
                 @forelse($members as $m)
                     @php $rd = $readiness[$m->id]; @endphp
                     <tbody x-data="{ edit: false }">
-                    <tr class="border-t border-dark-700 align-top {{ $m->status === 'removed' ? 'opacity-50' : '' }}">
-                        <td class="py-2 pr-3"><p class="text-white">{{ $m->user->name }}</p><p class="text-dark-500 text-xs">{{ $m->user->email }} · {{ $m->user->role->label() }}</p>@if($m->play_email)<p class="text-dark-500 text-xs">Play: {{ $m->play_email }}</p>@endif</td>
-                        <td class="pr-3 text-dark-200">{{ $m->role?->name ?? '—' }}<p class="text-dark-500 text-xs">{{ $m->organisation }}</p></td>
-                        <td class="pr-3">@if($m->role_id)<span class="{{ $rd['ready'] ? 'text-green-400' : 'text-dark-200' }}">{{ $rd['ready'] ? '✅ ready' : $rd['percent'] . '%' }}</span>@else<span class="text-dark-500">—</span>@endif
+                    <tr style="vertical-align: top" class="border-t border-dark-700 {{ $m->status === 'removed' ? 'opacity-50' : '' }}">
+                        <td class="py-2 pr-4"><p class="text-white">{{ $m->user->name }}</p><p class="text-dark-500 text-xs">{{ $m->user->email }} · {{ $m->user->role->label() }}</p>@if($m->play_email)<p class="text-dark-500 text-xs">Play: {{ $m->play_email }}</p>@endif</td>
+                        <td class="pr-4 text-dark-200">{{ $m->role?->name ?? '—' }}<p class="text-dark-500 text-xs">{{ $m->organisation }}</p></td>
+                        <td class="pr-4">@if($m->role_id)<span class="{{ $rd['ready'] ? 'text-green-400' : 'text-dark-200' }}">{{ $rd['ready'] ? '✅ ready' : $rd['percent'] . '%' }}</span>@else<span class="text-dark-500">—</span>@endif
                             @foreach($testers->get($m->id, collect()) as $t)<p class="text-dark-500 text-xs">{{ $apps->firstWhere('id', $t->app_id)?->name }}: day {{ $t->daysIn() }}{{ $t->confirmed_at ? ' ✅' : '' }}</p>@endforeach
                         </td>
-                        <td class="pr-3 text-xs text-dark-300">{{ collect($flags)->filter(fn ($l, $f) => $m->$f)->implode(', ') ?: '—' }}</td>
+                        <td class="pr-4 text-xs text-dark-300">{{ collect($flags)->filter(fn ($l, $f) => $m->$f)->implode(', ') ?: '—' }}</td>
                         <td class="text-right"><button type="button" class="text-primary-400 text-xs" @click="edit = !edit">Edit</button></td>
                     </tr>
                     <tr x-show="edit" x-cloak class="bg-dark-800">

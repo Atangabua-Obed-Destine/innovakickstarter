@@ -13,17 +13,17 @@
 
     <div class="card p-4 overflow-x-auto">
         <table class="w-full text-sm">
-            <thead><tr class="text-dark-400 text-left"><th class="py-1 pr-3">Date</th><th class="pr-3">Tester</th><th class="pr-3">Phone</th><th class="pr-3">App</th><th class="pr-3">Trip/order</th><th class="pr-3">Fapshi ref</th><th class="pr-3">Amount</th><th>Refund</th></tr></thead>
+            <thead><tr class="text-dark-400 text-left"><th class="py-1 pr-4">Date</th><th class="pr-4">Tester</th><th class="pr-4">Phone</th><th class="pr-4">App</th><th class="pr-4">Trip/order</th><th class="pr-4">Fapshi ref</th><th class="pr-4">Amount</th><th>Refund</th></tr></thead>
             <tbody>
             @forelse($payments as $p)
                 <tr class="border-t border-dark-700 text-dark-200">
-                    <td class="py-2 pr-3">{{ $p->paid_on->format('j M') }}</td>
-                    <td class="pr-3">{{ $p->member->user->name }}</td>
-                    <td class="pr-3">{{ $p->payer_phone }}</td>
-                    <td class="pr-3">{{ $p->app?->name ?? '—' }}</td>
-                    <td class="pr-3">{{ $p->trip_ref }}</td>
-                    <td class="pr-3">{{ $p->provider_ref }}</td>
-                    <td class="pr-3">{{ number_format($p->amount) }}</td>
+                    <td class="py-2 pr-4">{{ $p->paid_on->format('j M') }}</td>
+                    <td class="pr-4">{{ $p->member->user->name }}</td>
+                    <td class="pr-4">{{ $p->payer_phone }}</td>
+                    <td class="pr-4">{{ $p->app?->name ?? '—' }}</td>
+                    <td class="pr-4">{{ $p->trip_ref }}</td>
+                    <td class="pr-4">{{ $p->provider_ref }}</td>
+                    <td class="pr-4">{{ number_format($p->amount) }}</td>
                     <td>
                         @if($canSettle)
                             <form method="POST" action="{{ route('readiness.payments.refund', [$programme, $p]) }}" class="flex flex-wrap gap-1 items-center">

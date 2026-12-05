@@ -6,7 +6,7 @@
     use App\Models\Readiness\Milestone;
     $h = $o['headline'];
     $small = 'bg-dark-800 border border-dark-600 rounded-lg px-2 py-1 text-white text-xs focus:border-primary-500';
-    $statusStyle = ['planned' => 'bg-dark-700 text-dark-300', 'in_progress' => 'bg-primary-500/15 text-primary-300', 'testing' => 'bg-amber-500/15 text-amber-300', 'ready' => 'bg-green-500/10 text-green-400', 'live' => 'bg-green-500/10 text-green-400', 'done' => 'bg-green-500/10 text-green-400', 'at_risk' => 'bg-red-500/15 text-red-300'];
+    $statusStyle = ['planned' => 'bg-dark-700 text-dark-300', 'in_progress' => 'bg-primary-500/20 text-primary-300', 'testing' => 'bg-amber-500/20 text-amber-300', 'ready' => 'bg-green-500/10 text-green-400', 'live' => 'bg-green-500/10 text-green-400', 'done' => 'bg-green-500/10 text-green-400', 'at_risk' => 'bg-red-500/20 text-red-300'];
     $kindIcon = ['app' => '📱', 'portal' => '🖥️', 'service' => '⚙️'];
     $names = $o['components']->mapWithKeys(fn ($c) => [$c['component']->key => $c['component']->name]);
 @endphp
@@ -60,8 +60,8 @@
                         @if($c->status_note)<p class="text-dark-300 text-xs mt-2">📝 {{ $c->status_note }}</p>@endif
                         <div class="flex flex-wrap gap-2 mt-3 text-xs">
                             @if($row['test'] && $row['test']['app']->is_play)<span class="px-2 py-1 rounded-lg {{ $row['test']['met'] ? 'bg-green-500/10 text-green-400' : 'bg-dark-700 text-dark-300' }}">Play test: {{ $row['test']['complete'] }}/{{ $row['test']['app']->required_testers }} testers through</span>
-                            @elseif($row['test'])<span class="px-2 py-1 rounded-lg {{ $row['test']['met'] ? 'bg-green-500/10 text-green-400' : ($row['test']['failed'] ? 'bg-amber-500/15 text-amber-300' : 'bg-dark-700 text-dark-300') }}">Test cases: {{ $row['test']['passed'] }}/{{ $row['test']['total'] }} passed</span>@endif
-                            <a href="{{ route('readiness.reports.index', [$programme, 'component' => $c->id, 'state' => 'open']) }}" class="px-2 py-1 rounded-lg {{ $row['s1s2'] ? 'bg-red-500/15 text-red-300' : ($row['open'] ? 'bg-amber-500/15 text-amber-300' : 'bg-dark-700 text-dark-300') }}">{{ $row['open'] }} open {{ Str::plural('problem', $row['open']) }}{{ $row['s1s2'] ? " ({$row['s1s2']} serious)" : '' }}</a>
+                            @elseif($row['test'])<span class="px-2 py-1 rounded-lg {{ $row['test']['met'] ? 'bg-green-500/10 text-green-400' : ($row['test']['failed'] ? 'bg-amber-500/20 text-amber-300' : 'bg-dark-700 text-dark-300') }}">Test cases: {{ $row['test']['passed'] }}/{{ $row['test']['total'] }} passed</span>@endif
+                            <a href="{{ route('readiness.reports.index', [$programme, 'component' => $c->id, 'state' => 'open']) }}" class="px-2 py-1 rounded-lg {{ $row['s1s2'] ? 'bg-red-500/20 text-red-300' : ($row['open'] ? 'bg-amber-500/20 text-amber-300' : 'bg-dark-700 text-dark-300') }}">{{ $row['open'] }} open {{ Str::plural('problem', $row['open']) }}{{ $row['s1s2'] ? " ({$row['s1s2']} serious)" : '' }}</a>
                             @if($row['changes'])<span class="px-2 py-1 rounded-lg bg-dark-700 text-dark-300">{{ $row['changes'] }} change {{ Str::plural('request', $row['changes']) }}</span>@endif
                             <a href="{{ route('readiness.reports.create', [$programme, 'type' => 'feedback', 'component' => $c->id]) }}" class="px-2 py-1 rounded-lg bg-dark-700 text-primary-300">💬 Give input</a>
                         </div>

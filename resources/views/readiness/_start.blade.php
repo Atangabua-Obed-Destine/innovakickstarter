@@ -30,7 +30,7 @@
         <ol class="mt-4 space-y-3">
             @foreach($steps as $i => [$icon, $title, $text, $url, $link])
                 <li class="flex gap-3">
-                    <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary-500/15 text-primary-300 text-sm font-bold flex items-center justify-center">{{ $i + 1 }}</span>
+                    <span class="flex-shrink-0 w-7 h-7 rounded-full bg-primary-500/20 text-primary-300 text-sm font-bold flex items-center justify-center">{{ $i + 1 }}</span>
                     <div>
                         <p class="text-white text-sm font-medium">{{ $icon }} {{ $title }}</p>
                         <p class="text-dark-400 text-sm">{{ $text }} <a href="{{ $url }}" class="text-primary-400 hover:underline whitespace-nowrap">{{ $link }} →</a></p>

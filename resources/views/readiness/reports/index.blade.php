@@ -4,7 +4,7 @@
 @php
     use App\Models\Readiness\Report;
     $input = 'bg-dark-800 border border-dark-600 rounded-lg px-3 py-2 text-white text-sm focus:border-primary-500';
-    $sevColor = ['s1' => 'bg-red-500/15 text-red-300', 's2' => 'bg-amber-500/15 text-amber-300', 's3' => 'bg-dark-700 text-dark-200', 's4' => 'bg-dark-700 text-dark-400'];
+    $sevColor = ['s1' => 'bg-red-500/20 text-red-300', 's2' => 'bg-amber-500/20 text-amber-300', 's3' => 'bg-dark-700 text-dark-200', 's4' => 'bg-dark-700 text-dark-400'];
 @endphp
 <div class="space-y-5">
     @include('readiness._header', ['tab' => 'reports'])
@@ -33,8 +33,8 @@
                 <div class="flex flex-wrap items-center gap-2">
                     @if($r->severity)<span class="px-2 py-1 rounded-lg text-xs {{ $sevColor[$r->severity] }}">{{ Report::SEVERITIES[$r->severity] }}</span>@endif
                     @if($r->priority)<span class="px-2 py-1 rounded-lg text-xs bg-dark-700 text-dark-200">{{ ucfirst($r->priority) }}</span>@endif
-                    <span class="px-2 py-1 rounded-lg text-xs {{ $r->isOpen() ? 'bg-primary-500/15 text-primary-300' : 'bg-green-500/10 text-green-400' }}">{{ $r->statusLabel() }}</span>
-                    @if($r->isOverdue())<span class="px-2 py-1 rounded-lg text-xs bg-red-500/15 text-red-300">overdue</span>@endif
+                    <span class="px-2 py-1 rounded-lg text-xs {{ $r->isOpen() ? 'bg-primary-500/20 text-primary-300' : 'bg-green-500/10 text-green-400' }}">{{ $r->statusLabel() }}</span>
+                    @if($r->isOverdue())<span class="px-2 py-1 rounded-lg text-xs bg-red-500/20 text-red-300">overdue</span>@endif
                 </div>
             </a>
         @empty
