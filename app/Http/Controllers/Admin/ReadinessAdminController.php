@@ -53,6 +53,7 @@ class ReadinessAdminController extends Controller
             'components' => $programme->components()->get(), 'milestones' => $programme->milestones()->get(),
             'readiness' => $members->mapWithKeys(fn ($m) => [$m->id => $this->service->memberReadiness($m)]),
             'exit' => $programme->setting('exit'), 'sla' => $programme->setting('sla_days'), 'pay' => $programme->setting('payments'),
+            'setup' => $this->service->setupStatus($programme),
         ]);
     }
 
@@ -65,7 +66,7 @@ class ReadinessAdminController extends Controller
             'exit.min_ready_percent' => 'required|integer|min:0|max:100',
             'sla.s1' => 'nullable|integer|min:1|max:60', 'sla.s2' => 'nullable|integer|min:1|max:60', 'sla.s3' => 'nullable|integer|min:1|max:90', 'sla.incident_report' => 'required|integer|min:1|max:30',
             'pay.min' => 'required|integer|min:1', 'pay.max' => 'required|integer|gte:pay.min', 'pay.max_per_tester' => 'required|integer|gte:pay.max',
-            'areas' => 'nullable|string|max:2000',
+            'areas' => 'nullable|string|max:2000', 'help_contact' => 'nullable|string|max:300',
         ]);
         $settings = $programme->settings ?? [];
         $settings['exit'] = [
@@ -76,6 +77,7 @@ class ReadinessAdminController extends Controller
         ];
         $settings['sla_days'] = ['s1' => $data['sla']['s1'] ?? null, 's2' => $data['sla']['s2'] ?? null, 's3' => $data['sla']['s3'] ?? null, 's4' => null, 'incident_report' => (int) $data['sla']['incident_report']];
         $settings['payments'] = array_map('intval', $data['pay']);
+        $settings['help_contact'] = trim((string) ($data['help_contact'] ?? ''));
         $settings['areas'] = array_values(array_filter(array_map('trim', preg_split('/\r?\n/', (string) ($data['areas'] ?? '')))));
         $programme->update(collect($data)->only(['name', 'client_name', 'description', 'status', 'launch_target_on'])->all() + ['settings' => $settings]);
 
@@ -90,25 +92,11 @@ class ReadinessAdminController extends Controller
             'organisation' => 'nullable|string|max:120', 'role_id' => ['nullable', Rule::exists('readiness_roles', 'id')->where('programme_id', $programme->id)],
             'play_email' => 'nullable|email|max:255',
         ]);
-        $email = Str::lower(trim($data['email']));
-        $user = User::whereRaw('LOWER(email) = ?', [$email])->first();
-        $password = null;
-        if (!$user) {
-            $password = $this->temporaryPassword();
-            $user = User::create(['name' => $data['name'], 'email' => $email, 'phone' => $data['phone'] ?? null, 'password' => Hash::make($password),
-                'role' => UserRole::CLIENT, 'is_active' => true, 'is_public' => false]);
-            $user->forceFill(['email_verified_at' => now()])->save();
-            $user->assignRole('client');
+        $flags = collect(Member::FLAGS)->mapWithKeys(fn ($f) => [$f => $request->boolean($f)])->all();
+        [$user, $password, $error] = $this->enrol($programme, $data, $flags);
+        if ($error) {
+            return back()->withErrors(['email' => $error]);
         }
-        if (Member::where('programme_id', $programme->id)->where('user_id', $user->id)->exists()) {
-            return back()->withErrors(['email' => "{$user->name} is already in this programme."]);
-        }
-        Member::create([
-            'programme_id' => $programme->id, 'user_id' => $user->id, 'role_id' => $data['role_id'] ?? null, 'organisation' => $data['organisation'] ?? null,
-            'play_email' => $data['play_email'] ?? null, 'is_tester' => $request->boolean('is_tester'), 'is_trainer' => $request->boolean('is_trainer'),
-            'is_signatory' => $request->boolean('is_signatory'), 'is_finance' => $request->boolean('is_finance'), 'is_stakeholder' => $request->boolean('is_stakeholder'), 'status' => 'active',
-        ]);
-
         if ($password) {
             // Shown once so the admin can send it (e.g. on WhatsApp). The person should change it after logging in.
             return back()->with('success', "Account created for {$user->name}.")->with('credentials', [
@@ -117,6 +105,89 @@ class ReadinessAdminController extends Controller
         }
 
         return back()->with('success', "{$user->name} (existing " . $user->role->label() . ' account) added to the programme.');
+    }
+
+    /**
+     * Add many people at once: one person per line, "Name, email, phone, organisation, role key, flags, Play email".
+     * Flags are words separated by spaces (tester trainer signatory finance stakeholder). Empty fields are fine.
+     */
+    public function addMany(Request $request, Programme $programme): RedirectResponse
+    {
+        $request->validate(['people' => 'required|string|max:50000']);
+        $roles = $programme->roles()->where('is_active', true)->get()->keyBy(fn ($r) => Str::lower($r->key));
+        $lines = array_values(array_filter(array_map('trim', preg_split('/\r?\n/', $request->input('people')))));
+        if (count($lines) > 200) {
+            return back()->withErrors(['people' => 'At most 200 people at a time.'])->withInput();
+        }
+        $created = []; $added = []; $problems = [];
+        foreach ($lines as $n => $line) {
+            if (str_starts_with($line, '#') || preg_match('/^name\s*[,;\t]\s*email/i', $line)) {
+                continue; // comments and a pasted header row
+            }
+            $cols = array_map('trim', str_getcsv(str_contains($line, "\t") ? str_replace("\t", ',', $line) : str_replace(';', ',', $line)));
+            [$name, $email, $phone, $org, $roleKey, $flagWords, $playEmail] = array_pad($cols, 7, '');
+            $row = 'Line ' . ($n + 1) . ($name !== '' ? " ({$name})" : '');
+            if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $problems[] = "{$row}: a name and a valid email are needed."; continue;
+            }
+            if ($playEmail !== '' && !filter_var($playEmail, FILTER_VALIDATE_EMAIL)) {
+                $problems[] = "{$row}: the Play email is not valid."; continue;
+            }
+            $role = null;
+            if ($roleKey !== '') {
+                $role = $roles->get(Str::lower($roleKey));
+                if (!$role) {
+                    $problems[] = "{$row}: unknown role \"{$roleKey}\". Use one of: " . $roles->keys()->implode(', ') . '.'; continue;
+                }
+            }
+            $words = preg_split('/[\s|\/]+/', Str::lower($flagWords), -1, PREG_SPLIT_NO_EMPTY);
+            $unknown = array_diff($words, array_map(fn ($f) => substr($f, 3), Member::FLAGS));
+            if ($unknown) {
+                $problems[] = "{$row}: unknown flag \"" . implode(' ', $unknown) . '". Use: tester trainer signatory finance stakeholder.'; continue;
+            }
+            $flags = collect(Member::FLAGS)->mapWithKeys(fn ($f) => [$f => in_array(substr($f, 3), $words, true)])->all();
+            [$user, $password, $error] = $this->enrol($programme, [
+                'name' => Str::limit($name, 120, ''), 'email' => $email, 'phone' => Str::limit($phone, 30, '') ?: null,
+                'organisation' => Str::limit($org, 120, '') ?: null, 'role_id' => $role?->id, 'play_email' => $playEmail ?: null,
+            ], $flags);
+            if ($error) {
+                $problems[] = "{$row}: {$error}"; continue;
+            }
+            if ($password) {
+                $created[] = ['name' => $user->name, 'email' => $user->email, 'password' => $password];
+            } else {
+                $added[] = $user->name;
+            }
+        }
+        $summary = count($created) . ' new ' . Str::plural('account', count($created)) . ', ' . count($added) . ' existing ' . Str::plural('account', count($added)) . ' added'
+            . ($problems ? ', ' . count($problems) . ' ' . Str::plural('line', count($problems)) . ' skipped' : '') . '.';
+
+        return back()->with('success', $summary)->with('credentials_many', ['url' => route('login'), 'people' => $created])
+            ->with('add_problems', $problems)->withInput($problems ? ['people' => $request->input('people')] : []);
+    }
+
+    /** Create (or reuse) the account and add it to the programme. Returns [user, temporary password or null, error or null]. */
+    private function enrol(Programme $programme, array $data, array $flags): array
+    {
+        $email = Str::lower(trim($data['email']));
+        $user = User::whereRaw('LOWER(email) = ?', [$email])->first();
+        if ($user && Member::where('programme_id', $programme->id)->where('user_id', $user->id)->exists()) {
+            return [$user, null, "{$user->name} is already in this programme."];
+        }
+        $password = null;
+        if (!$user) {
+            $password = $this->temporaryPassword();
+            $user = User::create(['name' => $data['name'], 'email' => $email, 'phone' => $data['phone'] ?? null, 'password' => Hash::make($password),
+                'role' => UserRole::CLIENT, 'is_active' => true, 'is_public' => false]);
+            $user->forceFill(['email_verified_at' => now()])->save();
+            $user->assignRole('client');
+        }
+        Member::create([
+            'programme_id' => $programme->id, 'user_id' => $user->id, 'role_id' => $data['role_id'] ?? null, 'organisation' => $data['organisation'] ?? null,
+            'play_email' => $data['play_email'] ?? null, 'status' => 'active',
+        ] + $flags);
+
+        return [$user, $password, null];
     }
 
     public function updateMember(Request $request, Programme $programme, Member $member): RedirectResponse

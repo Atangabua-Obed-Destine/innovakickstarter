@@ -18,6 +18,8 @@
         <a href="{{ route('readiness.review', $programme) }}" class="block p-4 rounded-xl border bg-amber-500/10 border-amber-500/30 text-amber-300">✅ {{ $toReview }} checklist {{ Str::plural('item', $toReview) }} waiting for you to confirm →</a>
     @endif
 
+    @include('readiness._start')
+
     {{-- Quick report buttons: always visible --}}
     <div class="card p-5">
         <p class="text-white font-semibold">Something wrong, or an idea?</p>
@@ -49,7 +51,7 @@
             <div class="mt-3 h-2 rounded-full bg-dark-700 overflow-hidden"><div class="h-2 bg-primary-500" style="width: {{ $readiness['percent'] }}%"></div></div>
         </div>
 
-        <div class="card p-5">
+        <div class="card p-5" id="lessons">
             <h2 class="text-white font-semibold">📘 Lessons</h2>
             <div class="mt-3 divide-y divide-dark-700">
                 @forelse($modules as $i => $row)

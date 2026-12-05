@@ -452,6 +452,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/{programme}', 'show')->name('show');
             Route::put('/{programme}', 'update')->name('update');
             Route::post('/{programme}/members', 'addMember')->name('members.store');
+            Route::post('/{programme}/members/many', 'addMany')->name('members.many');
             Route::put('/{programme}/members/{member}', 'updateMember')->name('members.update');
             Route::post('/{programme}/members/{member}/password', 'resetPassword')->name('members.password');
             Route::post('/{programme}/testers/{tester}/confirm', 'confirmTester')->name('testers.confirm');

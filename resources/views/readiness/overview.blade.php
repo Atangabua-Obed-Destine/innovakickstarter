@@ -13,6 +13,9 @@
 <div class="space-y-5">
     @include('readiness._header', ['tab' => 'overview'])
     @if($programme->description)<p class="text-dark-300">{{ $programme->description }}</p>@endif
+    @if($member && !$member->role_id && !$member->is_tester)
+        @include('readiness._start')
+    @endif
 
     {{-- Headline --}}
     <div class="grid gap-3 grid-cols-2 lg:grid-cols-5">

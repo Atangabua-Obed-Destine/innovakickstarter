@@ -181,6 +181,73 @@ class ReadinessTest extends TestCase
         $this->assertSame(UserRole::FELLOW, $fellow->fresh()->role);
     }
 
+    public function test_add_many_people_and_setup_checklist_and_start_guide(): void
+    {
+        $fellow = User::factory()->create(['role' => 'fellow']);
+        $fellow->assignRole('fellow');
+        $people = "Name, email, phone, organisation, role, flags, Play email
+"
+            . "# a comment line
+"
+            . "Ama Admin, Ama.Admin@example.test, +237600000001, E-RIDE, eride-admin, stakeholder signatory,
+"
+            . "Tom Tester	tom@example.test		I-NNOVA		tester	tom.t@gmail.com
+"
+            . "{$fellow->name}, {$fellow->email}, , I-NNOVA, , tester trainer,
+"
+            . "Bad Role, bad@example.test, , , no-such-role, ,
+"
+            . "Bad Flag, flag@example.test, , , , boss,
+"
+            . "No Email, not-an-email, , , , ,
+";
+        $res = $this->actingAs($this->admin)->post(route('admin.readiness.members.many', $this->programme), ['people' => $people]);
+        $res->assertSessionHas('success', '2 new accounts, 1 existing account added, 3 lines skipped.');
+        $this->assertCount(2, session('credentials_many')['people']);
+        $this->assertCount(3, session('add_problems'));
+        $this->assertStringContainsString('unknown role', session('add_problems')[0]);
+
+        $ama = Member::whereHas('user', fn ($q) => $q->where('email', 'ama.admin@example.test'))->firstOrFail();
+        $this->assertSame($this->role()->id, $ama->role_id);
+        $this->assertTrue($ama->is_stakeholder && $ama->is_signatory && !$ama->is_tester);
+        $this->assertSame(UserRole::CLIENT, $ama->user->role);
+        $tom = Member::whereHas('user', fn ($q) => $q->where('email', 'tom@example.test'))->firstOrFail();
+        $this->assertTrue($tom->is_tester);
+        $this->assertSame('tom.t@gmail.com', $tom->play_email);
+        $this->assertSame(UserRole::FELLOW, $fellow->fresh()->role);
+
+        // Adding the same people again adds nobody twice.
+        $this->actingAs($this->admin)->post(route('admin.readiness.members.many', $this->programme), ['people' => "Ama Admin, ama.admin@example.test"])
+            ->assertSessionHas('success', '0 new accounts, 0 existing accounts added, 1 line skipped.');
+
+        // The setup checklist shows what is still missing.
+        $setup = app(ReadinessService::class)->setupStatus($this->programme);
+        $rows = collect($setup['rows'])->keyBy('label');
+        $this->assertTrue($rows['Programme is active']['ok']);
+        $this->assertFalse($rows['Help contact for people who are stuck']['ok']);
+        $this->assertFalse($rows['Milestone dates']['ok']);
+        $this->assertFalse($rows['Play opt-in link: E-Ride (customer app)']['ok']);
+        $this->assertTrue($rows['Testers with a Google (Play) email']['ok'] === false);
+        $this->assertTrue($rows['Someone in every role']['ok']);
+        $this->assertTrue($rows['Signatory for E-RIDE']['ok']);
+        $this->assertTrue($rows['At least one trainer']['ok']);
+        $this->assertFalse($rows['Finance person for test payments']['ok']);
+        $this->assertSame('1 of 2', $rows['Lessons with pictures']['detail']);
+        $this->actingAs($this->admin)->get(route('admin.readiness.show', $this->programme))->assertOk()->assertSee('Setup checklist')->assertSee('Add many people at once');
+
+        // The help contact is saved and shown on each person's start guide.
+        $this->actingAs($this->admin)->put(route('admin.readiness.update', $this->programme), [
+            'name' => $this->programme->name, 'client_name' => 'E-RIDE', 'status' => 'active', 'help_contact' => 'Test lead, WhatsApp +237 600 000 000',
+            'exit' => ['max_open_s1' => 0, 'max_open_s2' => 0, 'min_ready_percent' => 100], 'sla' => ['s1' => 1, 's2' => 3, 's3' => 10, 'incident_report' => 5],
+            'pay' => ['min' => 100, 'max' => 500, 'max_per_tester' => 2000],
+        ])->assertSessionHas('success');
+        $this->actingAs($ama->user)->get(route('readiness.home'))->assertOk()
+            ->assertSee('Start here')->assertSee('Change your temporary password')->assertSee('Read your lessons in order')
+            ->assertSee('Follow progress')->assertSee('Test lead, WhatsApp +237 600 000 000')->assertDontSee('Join the app test');
+        $this->actingAs($tom->user)->get(route('readiness.home'))->assertOk()->assertSee('Join the app test')->assertSee('tom.t@gmail.com');
+        $this->actingAs($fellow)->get(route('readiness.home'))->assertOk()->assertDontSee('Change your temporary password');
+    }
+
     public function test_people_only_see_their_own_programme(): void
     {
         $other = Programme::create(['slug' => 'other', 'name' => 'Other', 'client_name' => 'Other Co', 'status' => 'active']);

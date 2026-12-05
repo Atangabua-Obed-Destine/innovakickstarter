@@ -11,6 +11,9 @@ class Member extends Model
 {
     protected $table = 'readiness_members';
 
+    /** The yes/no flags a member can have (the admin form and the bulk add use these). */
+    public const FLAGS = ['is_tester', 'is_trainer', 'is_signatory', 'is_finance', 'is_stakeholder'];
+
     protected $fillable = ['programme_id','user_id','role_id','organisation','is_trainer','is_tester','is_signatory','is_finance','is_stakeholder','play_email','status'];
 
     protected function casts(): array

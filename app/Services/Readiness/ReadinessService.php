@@ -7,6 +7,7 @@ use App\Models\Readiness\AppTester;
 use App\Models\Readiness\Check;
 use App\Models\Readiness\ChecklistItem;
 use App\Models\Readiness\Member;
+use App\Models\Readiness\Milestone;
 use App\Models\Readiness\Module;
 use App\Models\Readiness\ModuleProgress;
 use App\Models\Readiness\Programme;
@@ -523,6 +524,52 @@ class ReadinessService
             'open_reports' => Report::where('programme_id', $programme->id)->whereNotIn('status', Report::DONE)->orderBy('type')->orderBy('number')->get()
                 ->map(fn ($r) => ['code' => $r->code(), 'title' => $r->title, 'severity' => $r->severity, 'priority' => $r->priority, 'status' => $r->statusLabel()])->all(),
         ];
+    }
+
+    /**
+     * What the admin still has to set up before people can start without getting lost.
+     * Each row: label, ok, detail (what is there now) and hint (what to do).
+     */
+    public function setupStatus(Programme $programme): array
+    {
+        $members = Member::with('user')->where('programme_id', $programme->id)->where('status', 'active')->get();
+        $roles = $programme->roles()->where('is_active', true)->get();
+        $emptyRoles = $roles->filter(fn ($r) => !$members->contains('role_id', $r->id));
+        $play = $programme->apps()->where('is_play', true)->get();
+        $milestones = $programme->milestones()->get();
+        $agreed = $milestones->firstWhere('key', 'exit-criteria-agreed');
+        $modules = Module::whereIn('role_id', $roles->pluck('id'))->where('is_active', true)->get(['id', 'body']);
+        $withPictures = $modules->filter(fn ($m) => str_contains((string) $m->body, '](asset:'))->count();
+        $clientSigners = $members->filter(fn ($m) => $m->is_signatory && $m->user?->role === UserRole::CLIENT)->count();
+        $playTesters = $members->filter(fn ($m) => $m->is_tester && $m->play_email)->count();
+        $needTesters = (int) $play->max('required_testers');
+        $rows = [];
+        $add = function (string $label, bool $ok, string $detail, string $hint) use (&$rows) {
+            $rows[] = compact('label', 'ok', 'detail', 'hint');
+        };
+
+        $add('Programme is active', $programme->status === 'active', Programme::STATUSES[$programme->status] ?? $programme->status, 'Settings tab: set the status to Active so people can open it.');
+        $add('Help contact for people who are stuck', trim((string) $programme->setting('help_contact', '')) !== '', $programme->setting('help_contact') ?: 'not set', 'Settings tab: a name and WhatsApp number everyone sees on their start page.');
+        if ($agreed) {
+            $add('Rules agreed in writing with ' . $programme->client_name, $agreed->status === 'done', Milestone::STATUSES[$agreed->status] ?? $agreed->status, 'Agree the exit criteria, fix deadlines and payment limits (Settings tab), then mark the milestone done on the Overview.');
+        }
+        $add('Launch date', (bool) $programme->launch_target_on, $programme->launch_target_on?->format('j M Y') ?? 'not set', 'Settings tab: the target date for commercial launch.');
+        $undated = $milestones->whereNull('due_on')->count();
+        $add('Milestone dates', $milestones->isNotEmpty() && $undated === 0, $milestones->count() - $undated . ' of ' . $milestones->count() . ' have a date', 'Overview page: give each milestone a due date.');
+        foreach ($play as $app) {
+            $add("Play opt-in link: {$app->name}", (bool) $app->play_test_url, $app->play_test_url ? 'set' : 'missing', 'Play Console, closed testing: copy the "Join on the web" link and paste it in Roles & apps.');
+        }
+        if ($play->isNotEmpty()) {
+            $add('Testers with a Google (Play) email', $playTesters >= $needTesters, "{$playTesters} of at least {$needTesters}", 'Add people with the Tester flag and their Gmail. Add every Gmail to the tester list in Play Console too. Plan a few spare testers.');
+        }
+        $add('Someone in every role', $emptyRoles->isEmpty(), $emptyRoles->isEmpty() ? 'all ' . $roles->count() . ' roles' : $emptyRoles->count() . ' empty: ' . $emptyRoles->pluck('name')->implode(', '), 'People tab: give each person the role they will do after launch. A role not launching yet is signed off as an exception.');
+        $add('At least one trainer', $members->contains('is_trainer', true), $members->where('is_trainer', true)->count() . ' trainer(s)', 'Trainers confirm checklists and triage reports (admins can too).');
+        $add("Signatory for {$programme->client_name}", $clientSigners > 0, "{$clientSigners} signatory", "The person who signs the results for {$programme->client_name} (a client account with the Signatory flag).");
+        $add('Finance person for test payments', $members->contains('is_finance', true), $members->where('is_finance', true)->count() . ' finance', 'Settles and refunds the small test payments.');
+        $add("{$programme->client_name} stakeholder following progress", $members->contains(fn ($m) => $m->is_stakeholder && $m->user?->role === UserRole::CLIENT), $members->where('is_stakeholder', true)->count() . ' stakeholder(s)', 'Managers who follow the overview, dashboard and reports.');
+        $add('Lessons with pictures', $modules->isNotEmpty() && $withPictures === $modules->count(), "{$withPictures} of {$modules->count()}", 'Screenshots come with the content file (assets folder); re-import to add them.');
+
+        return ['rows' => $rows, 'done' => collect($rows)->where('ok', true)->count(), 'total' => count($rows)];
     }
 
     // ---------------------------------------------------------------- helpers

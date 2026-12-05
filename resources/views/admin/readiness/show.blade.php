@@ -18,6 +18,52 @@
         </div>
     @endif
 
+    @if($many = session('credentials_many'))
+        @if(count($many['people']))
+            <div class="card p-5" style="border-color: rgba(245,158,11,.5)">
+                <p class="text-amber-300 font-semibold">🔑 Login details for {{ count($many['people']) }} new {{ Str::plural('account', count($many['people'])) }}: shown only once</p>
+                <p class="text-dark-400 text-xs">Copy each message and send it to that person (e.g. on WhatsApp). If you lose one, use "Reset password" on the person's row.</p>
+                <div class="mt-3 space-y-2">
+                    @foreach($many['people'] as $c)
+                        @php $msg = "Hello {$c['name']}, your account for the {$programme->name} is ready.
+Login: {$many['url']}
+Email: {$c['email']}
+Temporary password: {$c['password']}
+Please change your password after logging in (menu: Change password)."; @endphp
+                        <div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg bg-dark-800" x-data="{ copied: false }">
+                            <span class="text-dark-200 text-sm">{{ $c['name'] }} <span class="text-dark-500">· {{ $c['email'] }}</span></span>
+                            <button type="button" class="btn btn-secondary text-xs" @click="navigator.clipboard.writeText(@js($msg)); copied = true" x-text="copied ? 'Copied ✓' : 'Copy message'"></button>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+    @endif
+    @if($problems = session('add_problems'))
+        <div class="card p-4" style="border-color: rgba(239,68,68,.4)">
+            <p class="text-red-300 font-semibold text-sm">Lines not added. Fix them in the box below and add again:</p>
+            <ul class="mt-1 text-red-200 text-sm list-disc pl-5">@foreach($problems as $pr)<li>{{ $pr }}</li>@endforeach</ul>
+        </div>
+    @endif
+
+    {{-- What is still missing before people can start --}}
+    <details class="card p-5" @if($setup['done'] < $setup['total']) open @endif>
+        <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+            <span class="text-white font-semibold">🧭 Setup checklist: {{ $setup['done'] }} of {{ $setup['total'] }} in place</span>
+            <span class="text-dark-400 text-xs">So nobody starts lost</span>
+        </summary>
+        <div class="mt-3 divide-y divide-dark-700">
+            @foreach($setup['rows'] as $row)
+                <div class="py-2 flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                        <p class="text-sm {{ $row['ok'] ? 'text-dark-200' : 'text-white' }}">{{ $row['ok'] ? '✅' : '⬜' }} {{ $row['label'] }} <span class="text-dark-500">· {{ $row['detail'] }}</span></p>
+                        @unless($row['ok'])<p class="text-dark-400 text-xs mt-0.5 pl-6">{{ $row['hint'] }}</p>@endunless
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </details>
+
     <div class="flex flex-wrap gap-2">
         @foreach(['people' => '👥 People (' . $members->where('status', 'active')->count() . ')', 'content' => '📘 Roles & apps', 'settings' => '⚙️ Settings & exit criteria'] as $k => $l)
             <button type="button" @click="tab = '{{ $k }}'" :class="tab === '{{ $k }}' ? 'bg-primary-600 text-white' : 'bg-dark-700 text-dark-300 hover:bg-dark-600'" class="px-4 py-2 rounded-lg text-sm font-medium">{{ $l }}</button>
@@ -42,6 +88,19 @@
             <p class="text-dark-500 text-xs">Stakeholder: follows the overview, readiness dashboard and all reports, and can give input. Trainer: confirms checklists and triages reports. Signatory: signs the results for their organisation. Finance: settles test payments.</p>
             <button class="btn btn-primary text-sm">Add</button>
         </form>
+
+        <details class="card p-5" @if(session('add_problems')) open @endif>
+            <summary class="cursor-pointer text-white font-semibold">Add many people at once</summary>
+            <form method="POST" action="{{ route('admin.readiness.members.many', $programme) }}" class="space-y-3 mt-3">
+                @csrf
+                <p class="text-dark-400 text-xs">One person per line, fields separated by commas (or paste rows from a spreadsheet):<br>
+                    <span class="text-dark-200 font-mono">Name, email, phone, organisation, role, flags, Play email</span><br>
+                    Flags are words separated by spaces: <span class="font-mono">tester trainer signatory finance stakeholder</span>. Leave a field empty if it does not apply. Lines starting with # are ignored.</p>
+                <p class="text-dark-500 text-xs">Role keys: @foreach($roles as $r)<span class="font-mono text-dark-300">{{ $r->key }}</span> ({{ $r->name }})@if(!$loop->last), @endif @endforeach</p>
+                <textarea name="people" rows="8" class="{{ $input }} font-mono" maxlength="50000" placeholder="Jane Doe, jane@example.com, +237 6xx xxx xxx, E-RIDE, eride-admin, stakeholder signatory,&#10;John Tester, john@example.com, , I-NNOVA fellows, , tester, john.tester@gmail.com">{{ old('people') }}</textarea>
+                <button class="btn btn-primary text-sm">Add everyone</button>
+            </form>
+        </details>
 
         <div class="card p-4 overflow-x-auto">
             <table class="w-full text-sm">
@@ -129,6 +188,7 @@
             </label>
             <label class="text-dark-300 text-sm">Launch target<input name="launch_target_on" type="date" value="{{ $programme->launch_target_on?->toDateString() }}" class="{{ $input }} mt-1"></label>
             <label class="text-dark-300 text-sm sm:col-span-2">Description<textarea name="description" rows="2" class="{{ $input }} mt-1">{{ $programme->description }}</textarea></label>
+            <label class="text-dark-300 text-sm sm:col-span-2">Help contact (everyone sees it on their start page)<input name="help_contact" value="{{ $programme->setting('help_contact') }}" maxlength="300" class="{{ $input }} mt-1" placeholder="e.g. Test lead: name, WhatsApp +237 6xx xx xx xx (8am to 6pm)"></label>
         </div>
         <div>
             <p class="text-white font-semibold">Exit criteria (agree these in writing with the client before testing starts)</p>
