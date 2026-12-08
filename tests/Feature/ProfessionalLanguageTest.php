@@ -234,6 +234,9 @@ class ProfessionalLanguageTest extends TestCase
         $chapter(7, ['backend', 'fullstack']);
         [, $react] = $chapter(10, ['frontend', 'fullstack']);
         $chapter(17, null);
+        // A minor from another pathway (taken after the core): on the route, reachable, never blocking.
+        [$mobile] = $chapter(13, ['mobile']);
+        FellowTrack::where('fellow_id', $dev->id)->update(['minors' => [(string) $mobile->id]]);
         FellowCurriculumProgress::create(['fellow_id' => $dev->id, 'curriculum_activity_id' => $core->id, 'status' => CurriculumStatus::COMPLETED, 'started_at' => now()->subDays(3), 'completed_at' => now()->subDay(), 'attempt_number' => 1]);
         // Real Software Engineering words: unit 10 is React (Frontend), unit 7 is Laravel (Backend).
         foreach (['component', 'prop', 'JSX', 'useState', 'useEffect', 'hook', 're-render', 'component tree', 'key prop', 'controlled input', 'framework', 'npm'] as $i => $word) {
@@ -245,7 +248,8 @@ class ProfessionalLanguageTest extends TestCase
 
         $language = app(LanguageService::class);
         $route = $language->route($dev, $se);
-        $this->assertSame([1, 10, 17], $route->keys()->all(), 'Backend-only chapters are not on a Frontend route');
+        $this->assertSame([1, 10, 13, 17], $route->keys()->all(), 'Backend-only chapters are not on a Frontend route; the minor is');
+        $this->assertTrue($language->reachable($dev, $se, 13), 'a minor opens once the core is complete');
         $this->assertSame(2, $route[10]['label'], 'the React chapter comes straight after the core for this fellow');
         $this->assertTrue($language->reachable($dev, $se, 10));
         $this->assertFalse($language->reachable($dev, $se, 7));

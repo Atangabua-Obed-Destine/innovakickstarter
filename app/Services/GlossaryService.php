@@ -17,6 +17,11 @@ class GlossaryService
 {
     /** Everyday words that are also technical terms: shown only in the chapter that teaches them, never underlined. */
     public const EVERYDAY = ['mean', 'table', 'cell', 'filter', 'spread', 'sample', 'index', 'mode', 'trend', 'legend', 'range', 'list', 'row', 'column', 'chart', 'bug', 'function', 'loop', 'string', 'query', 'metric', 'dimension', 'argument', 'method', 'commit', 'insight', 'caveat', 'bins', 'grain', 'axis',
+        // Software Engineering and Cybersecurity workplace words that are also plain English (Speak like a pro, 2026-12-08).
+        'automation', 'blocker', 'certification', 'debrief', 'evidence', 'exclusion', 'pivot', 'portfolio', 'priority', 'recovery', 'recruiter',
+        'redaction', 'script', 'timeline', 'timestamp', 'verdict', 'threshold', 'stacking', 'bottleneck', 'collaborator', 'container', 'demo',
+        'estimate', 'feedback', 'hook', 'impact', 'module', 'nit', 'onboarding', 'render', 'retry', 'walkthrough', 'the ask', 'due date',
+        'quick win', 'status update', 'decision point', 'watch list', 'write-up', 'action owner',
         // Professional and workplace words that are also plain English: taught in their chapter, never underlined elsewhere.
         'baseline', 'noise', 'proportion', 'anomaly', 'figure', 'audience', 'assumption', 'recommendation', 'deadline', 'scope', 'requirements', 'ticket', 'handover', 'caption', 'finding', 'observation', 'segment', 'driver', 'limitation', 'appendix', 'refresh', 'schema', 'deliverable', 'stand-up'];
 

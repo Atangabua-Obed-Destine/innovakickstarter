@@ -1,0 +1,800 @@
+{
+ "track": "cybersecurity",
+ "title": "Speak like a security professional",
+ "intro": "Trusted security professionals are not the ones who sound the most alarming or use the most acronyms. They say the severity and status first, use the precise word (\"credential stuffing\", not \"some hacking\"), give evidence others can check, separate what they know from what they suspect, explain risk to a director in business words, and always say the next action. In security, how you say it decides whether people act. You will practise exactly that, chapter by chapter, until it is how you naturally talk about your work.",
+ "coach_for": "junior security analysts (SOC, GRC and penetration testing)",
+ "speaker": "a junior security analyst at Wouri Shield",
+ "standard": [
+  {
+   "key": "correct",
+   "label": "Accurate",
+   "question": "Is it technically right, and does it separate fact from suspicion?",
+   "what_it_means": "What you say matches the evidence: security terms are used correctly, you separate what you know from what you suspect, and you never say \"contained\", \"clean\" or \"secure\" without having checked.",
+   "levels": {
+    "1": "Wrong, or states guesses as facts.",
+    "2": "Mostly right, with a misused term or an unchecked claim.",
+    "3": "Correct, and facts are kept apart from suspicions.",
+    "4": "Correct and precise, and says exactly how each fact was established."
+   }
+  },
+  {
+   "key": "answer_first",
+   "label": "Point first",
+   "question": "Does the listener get the severity, status or decision in the first sentence?",
+   "what_it_means": "Start with what matters most: how serious it is, where things stand, or the decision you need. Then give the details.",
+   "levels": {
+    "1": "The point is missing or buried at the end.",
+    "2": "The point is there, but after a long story.",
+    "3": "The severity, status or ask comes first.",
+    "4": "First sentence gives severity and status; everything after supports it, in order."
+   }
+  },
+  {
+   "key": "words",
+   "label": "Right words",
+   "question": "Are the security words precise and used correctly?",
+   "what_it_means": "Use the precise word (true positive, lateral movement, compensating control, out of scope) instead of \"something weird\" or \"a hack\", and explain a term when the listener may not know it.",
+   "levels": {
+    "1": "Vague words (\"something suspicious\", \"a hack\") or misused terms.",
+    "2": "Some right terms, mixed with vague words or a misused one.",
+    "3": "The right terms, used correctly.",
+    "4": "Precise terms, used naturally, explained when the listener needs it."
+   }
+  },
+  {
+   "key": "listener",
+   "label": "Fits the listener",
+   "question": "Is it said the way this person needs to hear it?",
+   "what_it_means": "Analysts get technical detail; a client's manager or director gets the business impact, the risk and the decision they must make, in plain and calm words; a recruiter gets the problem, your part and the result.",
+   "levels": {
+    "1": "Wrong level: acronyms for a director, or vague for an analyst; or alarming.",
+    "2": "Partly adapted, but the listener would still be lost, bored or scared.",
+    "3": "The level, detail and tone fit the listener.",
+    "4": "Fits the listener exactly, calm, and answers what they care about most."
+   }
+  },
+  {
+   "key": "evidence",
+   "label": "Evidence others can check",
+   "question": "Could someone check or act on what you said?",
+   "what_it_means": "Name the evidence: times with the time zone, hosts, accounts, log sources, event IDs, CVE and CVSS, the control or legal requirement, so others can check it and act.",
+   "levels": {
+    "1": "Nothing anyone could check.",
+    "2": "One or two details, but the key ones are missing.",
+    "3": "The important evidence is there: what, where, when, and how you know.",
+    "4": "Exactly the evidence someone needs to verify or act, and nothing extra."
+   }
+  },
+  {
+   "key": "honest_next",
+   "label": "Confidence and next action",
+   "question": "Do they say how sure they are, what is unknown, and what happens next?",
+   "what_it_means": "Say your confidence and why, what is not known yet, the risk if nothing is done, and the next action with an owner and a time.",
+   "levels": {
+    "1": "No confidence level and no next action, or hides bad news.",
+    "2": "A next step or a limit, but vague.",
+    "3": "Clear confidence and limits, and a clear next action.",
+    "4": "Honest confidence, the unknowns and the risk, and a concrete next action with owner and time."
+   }
+  }
+ ],
+ "rating_labels": {
+  "1": "Not yet",
+  "2": "Getting there",
+  "3": "Professional",
+  "4": "Strong"
+ },
+ "guide": {
+  "title": "How security professionals talk",
+  "sections": [
+   {
+    "heading": "1. Severity and status first",
+    "body": "In security, people decide fast: wake someone up, or not? Start with how serious it is and where things stand. Then give the details.",
+    "weak": "So I was looking at the SIEM this morning and I saw some logins, and then I checked the IPs, and some of them looked strange, and I think maybe there is a problem with one account?",
+    "strong": "Medium severity, contained: one bank staff account was logged into from abroad at 06:10 WAT. I've disabled the account and the user is safe. Here's what we know."
+   },
+   {
+    "heading": "2. Separate what you know from what you suspect",
+    "body": "Trust is your most important tool. Say clearly what the evidence shows, what you suspect, and how sure you are. \"I don't know yet\" is a professional answer when it's followed by how you'll find out.",
+    "weak": "The hacker came from Russia and stole the customer data.",
+    "strong": "We know the logins came from an IP address registered abroad. We don't know who was behind it, and so far we've seen no sign that customer data was taken. I'll confirm by checking the database logs before noon."
+   },
+   {
+    "heading": "3. Use the precise word, and explain it when needed",
+    "body": "Precise words save time and prevent mistakes: \"true positive\", \"lateral movement\", \"out of scope\". With people who are not in security, use the plain meaning, or say the term and explain it in a few words.",
+    "weak": "Something weird happened with the passwords, it's like a hack thing.",
+    "strong": "It's credential stuffing: someone is trying stolen passwords from other websites on our login page. Accounts with MFA are safe; two accounts without it were tried."
+   },
+   {
+    "heading": "4. Give evidence others can check",
+    "body": "Every claim should come with what makes it checkable: the time and time zone, the host, the account, the log source, the event ID, the CVE, the control. Others must be able to verify you and act without asking you again.",
+    "weak": "There were a lot of failed logins on the server yesterday.",
+    "strong": "Between 22:00 and 22:40 UTC there were 1,200 failed logins on SRV-FILE-02 (Windows event 4625), all from 203.0.113.45, then one success for the account svc-print."
+   },
+   {
+    "heading": "5. Talk to the person in front of you, calmly",
+    "body": "The same finding is told three ways. To an analyst: the technical detail. To a client's director: the business impact, the risk and the decision. To a recruiter: the problem, your part and the result. Never be alarming: calm words get faster action.",
+    "weak": "To a hospital director: \"Your EHR server has a critical CVE with CVSS 9.8, it's RCE, unauthenticated, you're totally exposed!\"",
+    "strong": "To a hospital director: \"One server that holds patient records has a serious weakness that attackers are using elsewhere right now. Your IT team can fix it tonight in about an hour. I recommend we do it before the weekend.\""
+   },
+   {
+    "heading": "6. Say the risk, the decision and the next action",
+    "body": "Managers need to decide. Say what happens if nothing is done, what you recommend, who should act, and when you'll update them. If a risk is accepted, say who accepted it.",
+    "weak": "There are many vulnerabilities, you should fix them.",
+    "strong": "Three of the 40 findings matter most because attackers are using them now. If they stay open, the payment system could be taken offline. I recommend patching them this week; your IT lead agreed to Thursday night, and I'll confirm on Friday morning."
+   },
+   {
+    "heading": "7. Stay inside your authority, and say no professionally",
+    "body": "Security work depends on permission. If you're asked to do something outside your written authorisation or scope, say no politely, explain why, and offer the legal way to get it done.",
+    "weak": "OK, I'll quickly scan their server, it's no problem.",
+    "strong": "I can't scan that server: it isn't in our signed scope, and testing without written permission is illegal under Cameroon's cybercrime law. If you'd like it tested, I'll ask Mrs. Etoundi to add it to the statement of work."
+   }
+  ],
+  "habits": [
+   "Always give times with a time zone (UTC or WAT). Half of all incident confusion is about time.",
+   "Defang links and addresses in messages (hxxps://example[.]com) so nobody clicks them by mistake.",
+   "Never share secrets, passwords or full card numbers in tickets, chats or reports; say \"redacted\".",
+   "Describe the problem, never blame the user: \"the email was very convincing\", not \"the stupid user clicked\".",
+   "Cut filler: \"basically\", \"like\", \"kind of\". A short pause is better than \"umm\"."
+  ]
+ },
+ "moments": [
+  {
+   "chapter": 1,
+   "key": "say_no_scope",
+   "title": "Say no to an out-of-scope request",
+   "situation": "On a call, the IT officer of Nkwen Traders says: \"While you're here, can you quickly scan our supplier's server too? I'll send you the address.\" The supplier is not a Wouri Shield client.",
+   "audience": "The client's IT officer: friendly, not a security specialist, wants help.",
+   "task": "Refuse politely and firmly, explain why in plain words (permission, scope, the law), and offer the right way to get it done.",
+   "structure": [
+    "The answer: you can't do it",
+    "Why, in one or two plain reasons",
+    "What you can do instead",
+    "The next step and who does it"
+   ],
+   "seconds": [
+    35,
+    80
+   ],
+   "terms": [
+    "authorisation",
+    "scope",
+    "rules of engagement",
+    "Law No. 2010/012",
+    "risk"
+   ],
+   "tips": [
+    "Say no in the first sentence, kindly.",
+    "Give the reason in plain words: permission and the law.",
+    "Always offer the legal path."
+   ],
+   "weak": "Hmm, OK, maybe I can try, but it's not really allowed I think. Send me the address and I'll see what I can do quickly.",
+   "strong": "I'm sorry, I can't scan your supplier's server. We only test systems we have written permission for, and testing anyone else's system is illegal under Cameroon's cybercrime law, even with good intentions. What I can do is check how your systems connect to that supplier. If you want the supplier tested, they would need to sign an authorisation with us. I'll ask Mrs. Etoundi to send you the form today."
+  },
+  {
+   "chapter": 2,
+   "key": "firewall_finding",
+   "title": "Explain a risky firewall rule to the client",
+   "situation": "In your firewall review, one rule worries you. The client's IT manager asks: \"Which rule, and why does it matter? It's been there for years with no problem.\"",
+   "audience": "The client's IT manager: knows networks a little, busy, a bit defensive about \"his\" firewall.",
+   "task": "Explain one risky rule from your network review: what it allows, why it is risky (with evidence), what you recommend, and how to change it safely.",
+   "structure": [
+    "The rule and the risk in one sentence",
+    "Evidence: what you saw",
+    "Your recommendation",
+    "How to change it safely"
+   ],
+   "seconds": [
+    45,
+    100
+   ],
+   "terms": [
+    "firewall",
+    "port",
+    "segmentation",
+    "port scan",
+    "HTTPS"
+   ],
+   "tips": [
+    "Respect the person: \"no problem so far\" is luck, but say it kindly.",
+    "Use evidence, not fear.",
+    "A safe change plan makes yes easy."
+   ],
+   "weak": "Your firewall is very bad, there's an open port, anybody can hack you. You must close everything now.",
+   "strong": "Rule 22 is the one: it lets anyone on the internet reach port 9090 on your monitoring server, and the dashboard there has no login. I checked it from outside with your permission: it shows your server names and internal addresses, which is a map for an attacker, and internet scanners look for exactly that port. I recommend removing the rule and reaching the dashboard only from the office network or the VPN. To change it safely, we'd check with your IT team that nobody uses it from outside, then remove rule 22 in your Saturday maintenance window and test that the dashboard still works inside."
+  },
+  {
+   "chapter": 3,
+   "key": "script_handover",
+   "title": "Hand your script over to a teammate",
+   "situation": "You're going on leave. Mr. Fru Emmanuel will run your failed-login report script next week and asks: \"What do I need to know so I don't break it?\"",
+   "audience": "Mr. Fru Emmanuel, Senior SOC Analyst: technical, wants the facts fast.",
+   "task": "Hand over your script: what it does, how to run it, what goes in and comes out, how you checked it is right, and its limits.",
+   "structure": [
+    "What it does, in one sentence",
+    "How to run it: input and output",
+    "How you know it's right",
+    "Limits and what to watch"
+   ],
+   "seconds": [
+    45,
+    100
+   ],
+   "terms": [
+    "Python",
+    "regular expression",
+    "log",
+    "UTC",
+    "least privilege"
+   ],
+   "tips": [
+    "Say the exact command and the file it reads.",
+    "Proof: how you checked the numbers by hand.",
+    "Limits prevent wrong reports."
+   ],
+   "weak": "It's a Python script, you just run it, it does the report. It works fine, there are no problems.",
+   "strong": "The script reads a day of Linux authentication logs and lists failed logins per account and per source address, with a summary at the top. You run python3 failed_logins.py with the log file as the argument, and it writes a CSV and a short text summary. I checked it by counting one hour of failures by hand: the numbers matched. Two limits: the times in the log are UTC, so add one hour for WAT in the client's version, and the regular expression only knows the SSH message format, so other services aren't counted. It only needs read access to the log, nothing more."
+  },
+  {
+   "chapter": 4,
+   "key": "escalate_access",
+   "title": "Escalate a risky account finding",
+   "situation": "During an access review at Mbengwi Savings Bank, you find something that lets ordinary helpdesk staff take over the most powerful accounts. You call the bank's IT manager.",
+   "audience": "The bank's IT manager: technical enough, responsible, will need to tell his boss.",
+   "task": "Escalate a finding like one from your access review: say the severity first, what you found, what it means, what you recommend right now, and what you'll do next. Use made-up details, not the course's real ones.",
+   "structure": [
+    "Severity and the ask, first",
+    "What you found, with evidence",
+    "What it could mean (and what you don't know)",
+    "Immediate action and next step"
+   ],
+   "seconds": [
+    40,
+    100
+   ],
+   "terms": [
+    "Active Directory",
+    "access review",
+    "least privilege",
+    "MFA",
+    "Group Policy"
+   ],
+   "tips": [
+    "Lead with urgency and the action you need.",
+    "Separate fact (it was used) from suspicion (by whom).",
+    "Agree who does what, now."
+   ],
+   "weak": "Hi, during the review I saw some permissions that are maybe a bit strange with the helpdesk group. Maybe you can look at it when you have time?",
+   "strong": "This is urgent: I recommend removing one permission today. In Active Directory, the helpdesk group can reset the password of any account, including the domain administrators. So anyone in that group, or anyone who steals a helpdesk login, could become an administrator in a minute. That breaks least privilege. We have no sign it has been misused, but I haven't checked the logs yet. Could your team limit the helpdesk to ordinary staff accounts this afternoon? I'll check the last 90 days of password resets on admin accounts and call you back by 16:00."
+  },
+  {
+   "chapter": 5,
+   "key": "monthly_report",
+   "title": "Present the monthly vulnerability report to a director",
+   "situation": "Each month you present the threat and vulnerability report to a client's director. She has ten minutes and says: \"Just tell me: are we OK, and what do you need from me?\"",
+   "audience": "The client's director: not technical, decides budget and priorities.",
+   "task": "Present this month's report: the overall picture in one sentence, the one or two things that really matter and why, your recommendation, and the decision you need from her.",
+   "structure": [
+    "The overall picture",
+    "What matters most, in business terms",
+    "Your recommendation",
+    "The decision you need"
+   ],
+   "seconds": [
+    50,
+    110
+   ],
+   "terms": [
+    "vulnerability",
+    "patch",
+    "phishing",
+    "CVSS",
+    "KEV",
+    "remediation"
+   ],
+   "tips": [
+    "Answer her question first: OK or not.",
+    "Choose one or two items, not forty.",
+    "End with a clear ask she can say yes to."
+   ],
+   "weak": "This month we found 47 vulnerabilities, 12 critical, 20 high, CVSS 9.8, and the phishing click rate was 14 percent, and there are many CVEs in the appendix...",
+   "strong": "Overall we're slightly better than last month, but one problem needs your decision. Your email server has a weakness attackers are using right now around the world; your team can fix it in one evening, but it needs a two-hour outage. Second, fewer staff clicked our test phishing email this month, so the training is working. I recommend the email server fix this Saturday night. Can I tell your IT lead you approve the outage?"
+  },
+  {
+   "chapter": 6,
+   "key": "incident_update",
+   "title": "Give an incident status update",
+   "situation": "A phishing incident is under way at a client. Every hour, you give their manager a short status update by phone.",
+   "audience": "The client's manager: worried, not technical, must report to their own boss.",
+   "task": "Give one hourly update: the current status, what we know and don't know, what has been done, what happens next, and when the next update is. Use made-up details.",
+   "structure": [
+    "Status in one sentence",
+    "What we know, and what we don't know yet",
+    "What we've done",
+    "Next steps and next update time"
+   ],
+   "seconds": [
+    40,
+    100
+   ],
+   "terms": [
+    "incident",
+    "phishing",
+    "containment",
+    "true positive",
+    "eradication"
+   ],
+   "tips": [
+    "Same order every update: people learn where to listen.",
+    "Say what you don't know yet; it builds trust.",
+    "Always give the time of the next update."
+   ],
+   "weak": "We are still working on it. It's complicated, there are many logs. We will tell you when we finish.",
+   "strong": "Status at 11:00: the incident is contained. We know three staff received the phishing email and one entered her password; we reset it and signed her out everywhere within 20 minutes. We haven't seen the attacker use the account since. We don't know yet whether the same email reached other departments; we're searching all mailboxes now. Next, we'll remove the email from every inbox and block the sender. Next update at 12:00, or sooner if anything changes."
+  },
+  {
+   "chapter": 7,
+   "key": "detection_handover",
+   "title": "Explain a new detection to the watch floor",
+   "situation": "You've written a new detection for MungoCash's staff admin portal. Before it goes live, the SOC analysts on shift ask: \"What will it catch, and what do we do when it fires?\"",
+   "audience": "SOC analysts: technical, will be the ones woken up by it.",
+   "task": "Present your detection: what attacker behaviour it catches (with the ATT&CK technique), how you tested it, the false positives to expect, and what the analyst should do when it fires.",
+   "structure": [
+    "What it catches, in one sentence",
+    "How you tested it",
+    "Expected false positives",
+    "What to do when it fires"
+   ],
+   "seconds": [
+    50,
+    110
+   ],
+   "terms": [
+    "Sigma",
+    "tactic",
+    "detection rule",
+    "tuning",
+    "false positive",
+    "true positive"
+   ],
+   "tips": [
+    "Speak to the people who will handle it at 3 a.m.",
+    "Give test evidence, not hope.",
+    "Be honest about noise: it's what analysts fear most."
+   ],
+   "weak": "I made a Sigma rule for the admin portal. It's very good, it will detect the attackers. You will see it in the SIEM.",
+   "strong": "This rule catches one pattern: a staff account signing in to the admin portal from a country it has never used, outside working hours. That's the Initial Access tactic with valid accounts in ATT&CK. I tested it on 60 days of logs: it fired three times, all false positives, staff on trips who were already on the travel list, so I now exclude anyone on that list. When it fires, check the travel list first; if they're not on it, disable the session and call the person on their registered number, using the runbook."
+  },
+  {
+   "chapter": 8,
+   "key": "hunt_briefing",
+   "title": "Brief the client after a threat hunt",
+   "situation": "You finished a threat hunt at Mungo Mobile. Their security manager joins a call: \"So, are we compromised or not?\"",
+   "audience": "Mungo Mobile's security manager: technical, accountable to the board.",
+   "task": "Brief him on your hunt: the answer first, what you looked for and why, what you found and how confident you are, what remains unknown, and your recommended actions. Use made-up details.",
+   "structure": [
+    "The answer and your confidence",
+    "What you hunted for, and why",
+    "What you found",
+    "Unknowns and recommended actions"
+   ],
+   "seconds": [
+    60,
+    120
+   ],
+   "terms": [
+    "threat hunting",
+    "threat intelligence",
+    "privilege escalation",
+    "dwell time",
+    "playbook"
+   ],
+   "tips": [
+    "Answer \"are we compromised?\" honestly, with a confidence level.",
+    "Say what you did NOT look at.",
+    "Turn findings into actions with owners."
+   ],
+   "weak": "We hunted a lot and we found some suspicious things, but it's probably OK. You should improve your security.",
+   "strong": "Short answer: we found one compromised server, and we're fairly confident it's the only one. Threat intelligence warned of an attack group using stolen VPN accounts against telecoms, so we hunted for VPN logins followed by new admin rights. One server matched: a contractor's account gained admin rights there two weeks ago, so the attacker's dwell time is about fourteen days. We saw no movement to other servers, but we only have 30 days of logs. I recommend isolating that server today, resetting all contractor accounts, and running our incident playbook. I'll send the full report tomorrow."
+  },
+  {
+   "chapter": 9,
+   "key": "shift_handover",
+   "title": "Hand over your shift",
+   "situation": "It's 18:00 at Wouri Shield's SOC. The night-shift analyst arrives, and you have five minutes to hand over before you leave.",
+   "audience": "The night-shift analyst: technical, will be alone until morning.",
+   "task": "Give a shift handover: open incidents and their status, anything to watch, pending actions with owners and times, and any automation or tool problems.",
+   "structure": [
+    "The headline: quiet or busy, anything urgent",
+    "Open incidents and status",
+    "What to watch and pending actions",
+    "Tool or automation issues"
+   ],
+   "seconds": [
+    45,
+    110
+   ],
+   "terms": [
+    "SOAR",
+    "enrichment",
+    "MTTR",
+    "escalate",
+    "defanging"
+   ],
+   "tips": [
+    "Headline first: what would wake them up?",
+    "For every open item: status, next action, who and when.",
+    "Mention broken tools: they change how the night works."
+   ],
+   "weak": "It was a normal day, some alerts, nothing special. There is one ticket open, you can check it. Bye!",
+   "strong": "Mostly quiet, one thing to watch. Open: ticket 2291, a possible phishing campaign against the hospital: we blocked the sender and are waiting for their IT to confirm nobody clicked; if they call, escalate to Emmanuel. Watch: the bank's VPN alerts; their new firewall is noisy, so check the source before you escalate. Pending: the weekly report for Nkwen is drafted, I'll send it at 9:00. Tool issue: the SOAR enrichment for IP reputation is down since 16:00, so look addresses up by hand, and defang any link you paste in tickets."
+  },
+  {
+   "chapter": 10,
+   "key": "risk_owner",
+   "title": "Explain a risk to the person who owns it",
+   "situation": "Your risk register shows a high risk in the bank's loans department. You meet the Head of Loans, who must decide what to do about it.",
+   "audience": "The Head of Loans at Mbengwi Savings Bank: senior, not technical, protective of her team's time.",
+   "task": "Explain one risk from your register in business terms: what could happen, how likely and how bad, what the bank's risk appetite says, the options (reduce, transfer, accept), and the decision you need from her.",
+   "structure": [
+    "The risk in one business sentence",
+    "How likely and how bad",
+    "The options and your recommendation",
+    "The decision and who signs it"
+   ],
+   "seconds": [
+    50,
+    120
+   ],
+   "terms": [
+    "risk register",
+    "inherent risk",
+    "risk appetite",
+    "gap assessment",
+    "Annex A"
+   ],
+   "tips": [
+    "She owns the risk: you advise, she decides.",
+    "Talk money, customers and regulators, not tools.",
+    "If she accepts the risk, it must be written down and signed."
+   ],
+   "weak": "According to ISO 27001 Annex A control 5.15 there is a gap in your access control and the inherent risk score is 20, so it's red.",
+   "strong": "One risk in your department is above what the board said it will accept: loan officers share a single login to the scoring system, so if a fraudulent loan is approved, nobody can tell who did it. That's likely to happen eventually, and the cost could be large losses and questions from the regulator. You have three options: give each officer their own login, which IT says takes two weeks; add a manager's approval for large loans; or accept the risk in writing. I recommend individual logins. Can we agree on that today, so I can record you as the owner of the action?"
+  },
+  {
+   "chapter": 11,
+   "key": "audit_finding",
+   "title": "Present an audit finding at the closing meeting",
+   "situation": "At the closing meeting of a data-protection audit, you present one finding to a clinic's management. The administrator pushes back: \"We've always done it this way, and nothing bad has happened.\"",
+   "audience": "The clinic's management team: not technical, a little defensive.",
+   "task": "Present one audit finding: what you observed and the evidence, which requirement it fails (law or standard), why it matters to patients and the hospital, your recommendation, and answer the pushback calmly. Use made-up details.",
+   "structure": [
+    "The finding in one sentence",
+    "Evidence and the requirement",
+    "Why it matters",
+    "Recommendation, and a calm answer to the pushback"
+   ],
+   "seconds": [
+    60,
+    130
+   ],
+   "terms": [
+    "audit",
+    "personal data",
+    "Law No. 2024/017",
+    "data breach",
+    "compliance"
+   ],
+   "tips": [
+    "Findings are about processes, never about people.",
+    "Quote the requirement in plain words.",
+    "Answer pushback with facts and respect, then offer an option."
+   ],
+   "weak": "You are not compliant. You are breaking the law and you can get a big fine. You need to fix everything.",
+   "strong": "Our main finding: the visitors' book at reception is open on the counter, so each visitor can read the names, ID numbers and reasons for visit of everyone before them. We saw it on both days of the audit. Cameroon's 2024 data-protection law requires appropriate protection of personal data, and health reasons are especially sensitive. It matters because a visitor could learn that a neighbour is being treated here, which would be a data breach. I understand nothing bad has been reported; the risk is that you would rarely hear about it. We recommend single sign-in slips that the receptionist files away; it costs almost nothing."
+  },
+  {
+   "chapter": 12,
+   "key": "continuity_brief",
+   "title": "Explain the continuity plan to the people who will use it",
+   "situation": "You've written a continuity plan for the Grassfields Health & Education Foundation. Before the tabletop exercise, the director asks you to explain it to her team in two minutes.",
+   "audience": "The NGO's director and staff: not technical, care about keeping their programmes running.",
+   "task": "Explain the plan: what it protects, how long each key service can be down and how much data could be lost (in plain words), what each person does in the first hour, and how you'll test it.",
+   "structure": [
+    "What the plan is for, in one sentence",
+    "Which services come back first, and how fast",
+    "What each person does first",
+    "How we'll test it"
+   ],
+   "seconds": [
+    50,
+    120
+   ],
+   "terms": [
+    "business continuity",
+    "business impact analysis",
+    "RTO",
+    "RPO",
+    "tabletop exercise"
+   ],
+   "tips": [
+    "Translate RTO and RPO into hours and \"work you might have to redo\".",
+    "Give people actions, not theory.",
+    "Say how and when it will be tested."
+   ],
+   "weak": "The BCP defines the RTO and RPO for each process based on the BIA, and the DR site is in the cloud. Please read the 40-page document.",
+   "strong": "This plan keeps our most important work going if our main system goes down. The business impact analysis showed that the donor payments system matters most: we must have it back within one working day, and at worst we'd re-enter one day of work, because it's backed up every night. In the first hour, the finance officer calls our IT provider, programme staff switch to the paper forms in the green folder, and I tell the director what's happening. Next Thursday we'll practise it in a one-hour tabletop exercise: no computers, just this scenario."
+  },
+  {
+   "chapter": 13,
+   "key": "kickoff_scope",
+   "title": "Confirm scope and rules at the kickoff call",
+   "situation": "A penetration test for Nkwen Traders starts next week. At the kickoff call, their IT officer is on the line with Mrs. Etoundi Brigitte.",
+   "audience": "The client's IT officer: semi-technical, nervous that testing will break the shop's systems.",
+   "task": "Lead the scope part of the call: confirm what is in and out of scope, the dates and times, what you will and won't do, the stop conditions, and who to call if something goes wrong.",
+   "structure": [
+    "The purpose of the test, in one sentence",
+    "In scope and out of scope",
+    "When, and what you won't do",
+    "Stop conditions and emergency contacts"
+   ],
+   "seconds": [
+    50,
+    120
+   ],
+   "terms": [
+    "rules of engagement",
+    "statement of work",
+    "stop conditions",
+    "OSINT",
+    "active recon"
+   ],
+   "tips": [
+    "Read the scope back: agreement prevents disasters.",
+    "Reassure with specifics, not promises.",
+    "Name the emergency contact on both sides."
+   ],
+   "weak": "We will test everything and try to hack you, don't worry, we are professionals. If there's a problem, call us.",
+   "strong": "The goal is to find the weaknesses an outsider could use against your website and online shop before a real attacker does. In scope: the shop website and its login, as listed in the statement of work. Out of scope: the till systems in the branches and your payment provider. We'll test from Monday to Wednesday, 8:00 to 17:00 WAT, and we won't try denial-of-service attacks or touch real customer data. If the shop slows down or anything looks wrong, either side can stop the test straight away; that's one of the stop conditions in the rules of engagement. Our emergency contact is Mrs. Etoundi; yours is you. Is all of that correct?"
+  },
+  {
+   "chapter": 14,
+   "key": "finding_to_developer",
+   "title": "Explain a web finding to the developer who must fix it",
+   "situation": "During an authorised test of a client's supplier portal, you found a serious access-control problem. The developer who built it joins a call, slightly defensive: \"Show me. I'm sure it's fine.\"",
+   "audience": "The client's developer: technical, proud of their work.",
+   "task": "Explain one finding like those in your findings log: what the weakness is, where it is, what an attacker could do (impact), how you confirmed it (at a high level, without an attack recipe), and how to fix it. Use made-up details.",
+   "structure": [
+    "The finding and its impact, in one sentence",
+    "Where it is, and how you confirmed it",
+    "The fix",
+    "How you'll retest"
+   ],
+   "seconds": [
+    50,
+    120
+   ],
+   "terms": [
+    "broken access control",
+    "IDOR",
+    "OWASP Top 10",
+    "parameterised queries",
+    "output encoding"
+   ],
+   "tips": [
+    "Respect the developer: talk about the code, never their skill.",
+    "Impact first: it's what makes people care.",
+    "Offer to retest; it turns a finding into teamwork."
+   ],
+   "weak": "Your portal is very insecure, I hacked it easily. Anybody can download other suppliers' delivery notes, it's a basic mistake.",
+   "strong": "The main finding: a logged-in supplier can download other suppliers' delivery notes, which show their customers, prices and delivery addresses. It's an access-control weakness, called an IDOR, part of the top category in the OWASP Top 10. It's on the delivery-note page: it checks that you're logged in, but not that the note is yours. I confirmed it with the two test accounts you gave us, and I didn't open any real supplier's notes. The fix is an ownership check in the server code: before returning a note, confirm it was issued to the supplier who is asking. When it's deployed, I'll retest within a day."
+  },
+  {
+   "chapter": 15,
+   "key": "pentest_debrief",
+   "title": "Debrief a penetration test to the client's leadership",
+   "situation": "The penetration test report is delivered. Nkwen Traders' managing director and IT officer join a 15-minute debrief and ask: \"How bad is it, and what do we do first?\"",
+   "audience": "The managing director (not technical) and the IT officer.",
+   "task": "Give the executive debrief: the overall risk in one sentence, the top findings in business terms, what to fix first and why, anything positive, and the retest plan. Use made-up details.",
+   "structure": [
+    "Overall risk, in one sentence",
+    "Top findings, in business terms",
+    "What to fix first, and what's good",
+    "Retest plan"
+   ],
+   "seconds": [
+    60,
+    130
+   ],
+   "terms": [
+    "retest",
+    "default credentials",
+    "CVSS",
+    "remediation",
+    "risk"
+   ],
+   "tips": [
+    "The director wants risk and priorities, not techniques.",
+    "Say something good: it's true and it builds trust.",
+    "A date for the retest makes action real."
+   ],
+   "weak": "We found 23 findings, 4 critical CVSS 9+, SQLi, XSS, default creds, outdated TLS, here is the 60-page report, please read it.",
+   "strong": "Overall risk is high, but the most important fixes are quick. Two findings matter most: an admin page still uses the password it came with, so an attacker could change prices or read customer details; and an old version of the website software has a weakness that attackers are already using elsewhere. Both can be fixed this week. The good news: payments are handled safely by your provider, and we couldn't reach the branch systems. I recommend fixing those two first, then the medium findings within a month. We'll retest the top two at no cost once your team says they're done."
+  },
+  {
+   "chapter": 16,
+   "key": "cloud_misconfig",
+   "title": "Explain a cloud misconfiguration to a small organisation",
+   "situation": "In your cloud review for the Grassfields Health & Education Foundation, you found a forgotten server. Their director, who manages a small budget, asks what it means.",
+   "audience": "The NGO's director: not technical, careful with money, worried about donors.",
+   "task": "Explain the finding: what is exposed and since when (if known), why it matters, who is responsible for what in the cloud, the urgent fix, and any low-cost improvements. Use made-up details.",
+   "structure": [
+    "What's exposed, and how urgent",
+    "Why it matters",
+    "Who is responsible (cloud provider vs you)",
+    "The fix now, and cheap next steps"
+   ],
+   "seconds": [
+    50,
+    120
+   ],
+   "terms": [
+    "shared responsibility model",
+    "IaaS",
+    "IAM",
+    "CloudTrail"
+   ],
+   "tips": [
+    "Urgent things first, calmly.",
+    "Explain shared responsibility in one plain sentence.",
+    "Small organisation: show the fixes that cost nothing."
+   ],
+   "weak": "Your EC2 instance from 2025 is still running with an outdated admin panel exposed to 0.0.0.0/0, it's a critical misconfiguration, it's a disaster.",
+   "strong": "One thing is urgent: a test server left over from last year's website project is still running, and its admin page is open to the internet with an old version that attackers know how to break into. Your IT volunteer can switch it off today in five minutes; nobody uses it. The cloud company keeps its data centres secure, but what you switch on and who can reach it is your responsibility; that's how every cloud service works. After that, two free habits: a monthly check that switches off servers nobody uses, and a spending alert, so a forgotten server also shows up on the bill. I'll confirm this week whether anyone outside used that admin page."
+  },
+  {
+   "chapter": 17,
+   "key": "exec_briefing",
+   "title": "Brief the executives during Operation Harmattan",
+   "situation": "Operation Harmattan, the purple-team squad exercise, is under way. Mrs. Etoundi Brigitte asks your squad for a two-minute briefing for the client's executives.",
+   "audience": "The client's executives: not technical, must make decisions now.",
+   "task": "Give the executive briefing: the situation and impact, what has been done, the decisions they must make, the risks of each option, and when the next briefing is. Use details from the exercise only if they are not secret, or made-up ones.",
+   "structure": [
+    "Situation and business impact",
+    "What we've done",
+    "Decisions needed, with options and risks",
+    "Next briefing time"
+   ],
+   "seconds": [
+    60,
+    130
+   ],
+   "terms": [
+    "incident commander",
+    "containment",
+    "ransomware",
+    "extortion",
+    "lessons learned"
+   ],
+   "tips": [
+    "Executives decide: give them options with the risk of each.",
+    "No acronyms; say what it means for customers and money.",
+    "Agree who speaks for the company outside."
+   ],
+   "weak": "The attackers used lateral movement and dumped LSASS, we saw beaconing to the C2, and we are doing containment and eradication of the IOCs.",
+   "strong": "Situation: attackers have locked part of the finance systems and are demanding payment. Customer services and mobile money still work. We've cut the affected servers off the network and restored backups are being checked. You need to decide two things. First, whether to pay: we recommend not, because the backups are good and paying gives no guarantee. Second, whether to tell customers today: we recommend a short holding statement now, before rumours start. Next briefing at 15:00."
+  },
+  {
+   "chapter": 18,
+   "key": "interview_investigation",
+   "title": "\"Tell me about an investigation you're proud of\"",
+   "situation": "A real interview for a SOC analyst job. The hiring manager says: \"Tell me about an investigation or security project you're proud of. What did you do, and what would you do differently?\"",
+   "audience": "A hiring manager: technical, has read your CV, judging how you think and communicate.",
+   "task": "Answer about your best piece of work from the track: the situation and the risk, your part, one decision and why, the result and how you know, and what you'd do differently.",
+   "structure": [
+    "Situation: what happened and the risk",
+    "Task and action: your part and one decision",
+    "Result: with evidence",
+    "What you'd do differently"
+   ],
+   "seconds": [
+    75,
+    150
+   ],
+   "terms": [
+    "STAR",
+    "incident response",
+    "SIEM",
+    "false positive",
+    "threat hunting"
+   ],
+   "tips": [
+    "Say \"I\" for your part, \"we\" for the team's.",
+    "One decision with a clear reason beats a list of tools.",
+    "Never share real client secrets; describe safely."
+   ],
+   "weak": "I did a lot of labs and I know Splunk, Wireshark, Nmap, Burp and Python. I'm passionate about cybersecurity and I'm a fast learner.",
+   "strong": "I'm proudest of a phishing investigation for a mobile-money company, in a realistic training exercise. Staff had received a convincing email, and the risk was stolen logins to the payment system. I led the search in the SIEM: I found who received it, who clicked and who entered a password. My key decision was to reset that one user's password and end her sessions before finishing the full search, because a live attacker could move money within minutes. The result: the account was locked within 20 minutes and we found no attacker activity after that. Next time, I'd write the search as a saved query from the start, so the next analyst could rerun it in seconds."
+  }
+ ],
+ "capabilities": [
+  {
+   "chapter": 1,
+   "title": "You can refuse out-of-scope work professionally and offer the legal path"
+  },
+  {
+   "chapter": 2,
+   "title": "You can explain a network risk to a client and propose a safe change"
+  },
+  {
+   "chapter": 3,
+   "title": "You can hand over a security tool clearly, with its limits"
+  },
+  {
+   "chapter": 4,
+   "title": "You can escalate an urgent identity finding and agree actions"
+  },
+  {
+   "chapter": 5,
+   "title": "You can present vulnerability risk to a director and get a decision"
+  },
+  {
+   "chapter": 6,
+   "title": "You can give calm, structured incident status updates"
+  },
+  {
+   "chapter": 7,
+   "title": "You can explain a detection to the analysts who will handle it"
+  },
+  {
+   "chapter": 8,
+   "title": "You can brief a client after a hunt, with honest confidence"
+  },
+  {
+   "chapter": 9,
+   "title": "You can hand over a SOC shift so nothing is lost"
+  },
+  {
+   "chapter": 10,
+   "title": "You can explain a risk to its owner and get a decision"
+  },
+  {
+   "chapter": 11,
+   "title": "You can present an audit finding and handle pushback"
+  },
+  {
+   "chapter": 12,
+   "title": "You can explain a continuity plan to the people who will use it"
+  },
+  {
+   "chapter": 13,
+   "title": "You can lead the scope part of a penetration test kickoff"
+  },
+  {
+   "chapter": 14,
+   "title": "You can explain a web finding to the developer who must fix it"
+  },
+  {
+   "chapter": 15,
+   "title": "You can debrief a penetration test to leadership"
+  },
+  {
+   "chapter": 16,
+   "title": "You can explain a cloud misconfiguration to a small organisation"
+  },
+  {
+   "chapter": 17,
+   "title": "You can brief executives during an incident and frame decisions"
+  },
+  {
+   "chapter": 18,
+   "title": "You can tell the story of your best investigation in an interview"
+  }
+ ],
+ "check": {
+  "questions": 10,
+  "pass_percent": 80,
+  "own_percent": 70
+ },
+ "example_note": "The names, times, addresses and results in these examples are made up to show how to speak. Use the real details from your own work, and never share a client's secrets."
+}
