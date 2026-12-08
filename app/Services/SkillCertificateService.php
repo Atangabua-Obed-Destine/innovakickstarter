@@ -24,6 +24,10 @@ class SkillCertificateService
             if ($skill['total'] === 0 || $skill['completed'] < $skill['total']) {
                 continue;
             }
+            // Communication is a quality line (reviewers' scores), so it needs a strong average, not just completion.
+            if ($skill['key'] === 'communication' && $skill['percent'] < 70) {
+                continue;
+            }
             $certificate = SkillCertificate::firstOrCreate(
                 ['fellow_id' => $fellow->id, 'track_id' => $track->id, 'skill_key' => $skill['key']],
                 ['skill_label' => $skill['label'], 'activities_completed' => $skill['completed'], 'points_earned' => $skill['earned'], 'issued_at' => now()]

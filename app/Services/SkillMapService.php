@@ -22,9 +22,6 @@ class SkillMapService
     public function forFellow(User $fellow, Track $track): array
     {
         $skills = TrackExperience::for($track)?->skills() ?? [];
-        if ($skills === []) {
-            return [];
-        }
 
         $activities = TrackCurriculumActivity::where('track_id', $track->id)
             ->where('is_active', true)
@@ -36,7 +33,7 @@ class SkillMapService
             ->where('status', CurriculumStatus::COMPLETED->value)
             ->pluck('points_awarded', 'curriculum_activity_id');
 
-        return array_map(function (array $skill) use ($activities, $done) {
+        $map = array_map(function (array $skill) use ($activities, $done) {
             $tagged = $activities->filter(fn ($a) => in_array($skill['key'], (array) $a->skills, true));
             $required = $tagged->where('is_required', true);
             $available = (int) $required->sum('points');
@@ -53,5 +50,26 @@ class SkillMapService
                 'total' => $required->count(),
             ];
         }, $skills);
+
+        // Professional communication: the reviewers' "Communication" scores on approved chapter projects (reviewed work only).
+        if (app(Language\LanguageService::class)->content($track)) {
+            $reviewed = app(Language\LanguageService::class)->reviewedCommunication($fellow, $track);
+            if ($reviewed['total'] > 0) {
+                $earned = (int) collect($reviewed['scores'])->sum('score');
+                $available = $reviewed['total'] * 100;
+                $map[] = [
+                    'key' => 'communication',
+                    'label' => 'Professional communication',
+                    'description' => 'How clearly you explain your work: point first, the right words, numbers with context, honest limits and a next step. Scored by reviewers on every chapter project.',
+                    'earned' => $earned,
+                    'available' => $available,
+                    'percent' => (int) min(100, round(100 * $earned / $available)),
+                    'completed' => count($reviewed['scores']),
+                    'total' => $reviewed['total'],
+                ];
+            }
+        }
+
+        return $map;
     }
 }

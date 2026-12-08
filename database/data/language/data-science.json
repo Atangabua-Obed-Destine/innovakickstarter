@@ -1,0 +1,449 @@
+{
+  "track": "data-science",
+  "title": "Speak like a data professional",
+  "intro": "Strong analysts are not the ones who know the most words. They are the ones who use the right word at the right moment, say the main point first, give numbers with context, are honest about what they do not know, and always say what happens next. You will practise exactly that, chapter by chapter, until it is how you naturally talk about your work.",
+  "standard": [
+    {
+      "key": "correct",
+      "label": "Right",
+      "question": "Is it true?",
+      "what_it_means": "Facts, numbers and methods are correct. You only claim what your work shows.",
+      "levels": {
+        "1": "Wrong facts or numbers, or claims the work does not show.",
+        "2": "Mostly right, with one real error or a confused idea.",
+        "3": "Correct, with at most a small slip.",
+        "4": "Correct and precise: the exact method, the exact number, the exact limit."
+      }
+    },
+    {
+      "key": "answer_first",
+      "label": "Point first",
+      "question": "Do they hear the main point in the first sentence?",
+      "what_it_means": "Start with the answer or the main point, then give the support. Do not make the listener wait for it.",
+      "levels": {
+        "1": "No clear point, or it is buried at the end.",
+        "2": "The point is there but comes late or is mixed with details.",
+        "3": "Opens with the point, then supports it in a clear order.",
+        "4": "One-sentence point first, then a tight structure the listener can follow without effort."
+      }
+    },
+    {
+      "key": "words",
+      "label": "Right words",
+      "question": "Are the field's words used correctly?",
+      "what_it_means": "Use the words of the field correctly (median, merge, missing value, KPI...) and explain any word this listener may not know.",
+      "levels": {
+        "1": "Avoids the field's words or misuses them.",
+        "2": "Uses some terms, with a misuse or unexplained jargon.",
+        "3": "Uses the right terms correctly for this listener.",
+        "4": "Precise words, each one doing work, and quick plain explanations where needed."
+      }
+    },
+    {
+      "key": "listener",
+      "label": "Fits the listener",
+      "question": "Is it pitched for who is listening?",
+      "what_it_means": "A manager needs the meaning and the decision; a teammate needs the method and the detail. Choose what to say for them.",
+      "levels": {
+        "1": "Ignores who is listening (code details to a director, or vague to a teammate).",
+        "2": "Partly adapted; some parts are too technical or too vague for them.",
+        "3": "The level of detail fits this listener.",
+        "4": "Clearly built for this listener: what they care about comes first and nothing wastes their time."
+      }
+    },
+    {
+      "key": "numbers",
+      "label": "Numbers with context",
+      "question": "Does every number mean something?",
+      "what_it_means": "A number needs a unit, a period and a comparison: 'down 12% on March', '35 of 500 rows', 'twice the median'.",
+      "levels": {
+        "1": "No numbers, or numbers with no unit, period or comparison.",
+        "2": "Some numbers, but the listener cannot tell if they are big or small.",
+        "3": "Key numbers have units and a comparison.",
+        "4": "Few, well-chosen numbers, each with context, rounded so they are easy to remember."
+      }
+    },
+    {
+      "key": "honest_next",
+      "label": "Limits and next step",
+      "question": "Do they say what is uncertain and what happens next?",
+      "what_it_means": "Say what the data cannot tell you, then end with a recommendation, a request or the next step.",
+      "levels": {
+        "1": "Overclaims, or stops without a next step.",
+        "2": "Mentions a limit or a next step, but vaguely.",
+        "3": "States the main limit and a clear next step.",
+        "4": "The right caveat in one sentence and a specific, owned next step or recommendation."
+      }
+    }
+  ],
+  "rating_labels": {
+    "1": "Not yet",
+    "2": "Getting there",
+    "3": "Professional",
+    "4": "Strong"
+  },
+  "guide": {
+    "title": "How data professionals talk",
+    "sections": [
+      {
+        "heading": "1. Say the point first",
+        "body": "Busy people decide in the first ten seconds whether to keep listening. Start with the answer, then the reasons.",
+        "weak": "So I opened the file, and then I looked at the columns, and there were some problems, and after cleaning I made some charts, and it seems maybe one branch is doing better?",
+        "strong": "Our newest branch grew fastest this quarter: sales are up about 18% on last quarter. Here is how I checked it."
+      },
+      {
+        "heading": "2. Give every number a context",
+        "body": "A number alone means nothing. Give the unit, the period and something to compare it with.",
+        "weak": "Sales were 3.2 million.",
+        "strong": "Sales were 3.2 million FCFA in June, about 10% below May."
+      },
+      {
+        "heading": "3. Use the right word, and explain it when needed",
+        "body": "The field's words make you precise and show you belong. Use them correctly. With a manager, add a few plain words after a technical one.",
+        "weak": "The average is kind of off because of some weird big ones.",
+        "strong": "I used the median, the middle value, because a few very large wholesale orders pull the mean up."
+      },
+      {
+        "heading": "4. Talk to the person in front of you",
+        "body": "A teammate wants your method. A manager wants what it means and what to do. Same work, different words.",
+        "weak": "To the director: I did a left join on Branch, then a groupby with sum and a lambda...",
+        "strong": "To the director: I combined the sales with the branch list and added up each branch's sales. Two branches are behind target."
+      },
+      {
+        "heading": "5. Be honest about limits",
+        "body": "Professionals say what the data cannot show. It makes people trust the rest of what you say.",
+        "weak": "Mobile money customers spend more, so mobile money makes people spend more.",
+        "strong": "Mobile money customers spend more on average, but that does not prove mobile money causes it: they may simply be bigger buyers."
+      },
+      {
+        "heading": "6. End with what happens next",
+        "body": "Finish with a recommendation, a request or your next step, so the conversation leads somewhere.",
+        "weak": "So yeah, that's what I found.",
+        "strong": "I recommend we check Bafoussam's stock levels this week. I will send the branch breakdown by Friday."
+      },
+      {
+        "heading": "7. When you are stuck or unsure",
+        "body": "Saying 'I don't know yet' the right way is a professional skill. Say what you know, what you do not, and when you will know.",
+        "weak": "I don't know.",
+        "strong": "I don't know yet. The May file is missing two weeks for Nkwen. I have asked the branch for them and will confirm by Thursday."
+      }
+    ],
+    "habits": [
+      "Cut filler: 'so', 'like', 'basically', 'kind of'. A short pause is better than 'umm'.",
+      "Round numbers when you speak: 'about 18%', not '17.94%'.",
+      "Name the source: 'in the June sales file', 'from the branch table'.",
+      "Say 'I' for your work and 'we' for the team's decisions. Never blame others; describe the problem and the fix."
+    ]
+  },
+  "moments": [
+    {
+      "chapter": 1,
+      "key": "standup",
+      "title": "Your first stand-up",
+      "situation": "Every morning the Nkwen Traders analytics team has a 10-minute stand-up. Mrs. Ngum Esther, Head of Analytics, asks each person for a quick update.",
+      "audience": "Your team: Mrs. Ngum Esther and the other analysts.",
+      "task": "Give your stand-up update about your first days: what you did yesterday, what you will do today, and anything blocking you. Use your real work from Chapter 1.",
+      "structure": [
+        "Yesterday: what you finished",
+        "Today: what you will do",
+        "Blocked: what is stopping you, or 'nothing blocking me'"
+      ],
+      "seconds": [
+        40,
+        90
+      ],
+      "terms": [
+        "dataset",
+        "raw data",
+        "notebook",
+        "repository",
+        "commit",
+        "blocker",
+        "stakeholder"
+      ],
+      "tips": [
+        "Keep it short: stand-ups are fast. 3 or 4 sentences is enough.",
+        "Name concrete things: the file, the notebook, the number of rows.",
+        "If something blocks you, say exactly what and who can help."
+      ],
+      "weak": "Hello everyone. So yesterday I was doing many things, I was looking at the data and setting up some stuff. Today I will continue. I think there is no problem, maybe the GitHub, I don't know, but it's okay.",
+      "strong": "Yesterday I set up Colab and my GitHub repository, and made my first commit with the Chapter 1 notebook. Today I'm exploring the raw sales dataset: 500 rows, and I've already seen some category spellings that don't match. One blocker: I can't push to the team repository yet. Could someone give me access after the stand-up?"
+    },
+    {
+      "chapter": 2,
+      "key": "code_walkthrough",
+      "title": "Walk a teammate through your code",
+      "situation": "Before your weekly sales calculator goes to the shop supervisors, Mr. Tabe Kingsley, Senior Data Analyst, reviews your code with you.",
+      "audience": "Mr. Tabe Kingsley, a senior analyst who reads Python every day.",
+      "task": "Explain your sales calculator: what the main function does, what goes in and what comes out, one edge case you handled, and one thing you would improve.",
+      "structure": [
+        "What it does, in one sentence",
+        "Inputs and output",
+        "One edge case and how you handled it",
+        "One improvement you would make next"
+      ],
+      "seconds": [
+        60,
+        120
+      ],
+      "terms": [
+        "function",
+        "parameter",
+        "argument",
+        "return value",
+        "dictionary",
+        "loop",
+        "edge case",
+        "exception"
+      ],
+      "tips": [
+        "With a technical listener, be precise: name the function and its parameters.",
+        "An edge case is the unusual input that could break your code (an empty file, a missing price).",
+        "Saying what you would improve shows maturity, not weakness."
+      ],
+      "weak": "So my code, it works. I made a function and it calculates everything, the totals and all. I used loops and dictionaries. I tested it and it's good, there's no errors.",
+      "strong": "The main function, weekly_totals, takes the list of sales rows as its one parameter and returns a dictionary of total sales per product. It loops through the rows once and adds each sale to that product's total. One edge case: a row with an empty price. Instead of crashing, it skips the row, counts it, and prints a warning. Next I'd move the file reading into its own function so we can test the calculation without a file."
+    },
+    {
+      "chapter": 3,
+      "key": "explain_number",
+      "title": "Explain a number to a manager",
+      "situation": "A branch manager stops you in the corridor: \"The report says our average sale is about 25,000 FCFA. But most of my customers spend much less. Is the report wrong?\"",
+      "audience": "A branch manager who knows the shop very well but has never studied statistics.",
+      "task": "Explain, in plain words, why the average looks high, which number better describes a typical sale, and what that means for the branch. Use the idea from your Chapter 3 work.",
+      "structure": [
+        "Direct answer: the report is right, but...",
+        "Why: what pulls the average up",
+        "The better number for a typical sale",
+        "What it means for them"
+      ],
+      "seconds": [
+        60,
+        120
+      ],
+      "terms": [
+        "mean",
+        "median",
+        "outlier",
+        "skewed",
+        "spread",
+        "typical"
+      ],
+      "tips": [
+        "Answer the manager's actual question first.",
+        "Explain 'median' in a few plain words the first time you say it.",
+        "Use their world: big wholesale orders, normal shoppers."
+      ],
+      "weak": "The mean is affected by the distribution, which is right-skewed with a high standard deviation, so the central tendency is better measured by the median, which is more robust to outliers.",
+      "strong": "The report isn't wrong, but the average hides something. A few very large wholesale orders pull the average up. If we line up all the sales from smallest to largest, the one in the middle, the median, is closer to 8,000 FCFA. That's what a typical customer spends. So for planning everyday stock and staff, I'd use the median, and track the big wholesale orders separately."
+    },
+    {
+      "chapter": 4,
+      "key": "method_walkthrough",
+      "title": "Explain how you got the numbers",
+      "situation": "Mrs. Ngum Esther wants to put your branch performance table in the directors' pack. Before she does, she asks: \"Walk me through how you built it, so I can trust it.\"",
+      "audience": "Mrs. Ngum Esther, Head of Analytics: technical, careful, short on time.",
+      "task": "Explain the steps of your Chapter 4 analysis: which tables, how you combined and grouped them, and how you checked the result is right.",
+      "structure": [
+        "The result in one sentence",
+        "The steps, in order",
+        "How you checked it",
+        "Anything she should know before using it"
+      ],
+      "seconds": [
+        60,
+        120
+      ],
+      "terms": [
+        "DataFrame",
+        "merge",
+        "left join",
+        "groupby",
+        "aggregate",
+        "filter",
+        "sanity check"
+      ],
+      "tips": [
+        "Number your steps out loud: first, then, finally.",
+        "The check is what makes it trustworthy: say how the totals match.",
+        "Mention one thing she should be careful about."
+      ],
+      "weak": "I used pandas. I did merge and groupby and then I got the table. I think it's correct because the code ran without errors.",
+      "strong": "The table shows each branch's monthly revenue and average sale. First I loaded the sales and the branch list as two DataFrames. I merged them with a left join on Branch, so every sale kept its row even if a branch was missing from the list. Then I grouped by branch and month and summed the sales. To check it, I compared the grand total with the total of the raw file: they match exactly. One thing to know: one branch opened partway through the period, so its first months aren't comparable with the others yet."
+    },
+    {
+      "chapter": 5,
+      "key": "data_problem",
+      "title": "Report a data problem",
+      "situation": "While cleaning the branch reports you found real problems in the data. The operations manager needs to know, because the branches produce these files every week.",
+      "audience": "The operations manager: not technical, responsible for how branches record sales.",
+      "task": "Tell them what was wrong in the data, how many rows it affected, what you did about it, what it changes in the numbers, and what the branches should do differently.",
+      "structure": [
+        "The problem in one sentence",
+        "How big it is (rows, %)",
+        "What you did and why",
+        "What it changes",
+        "The fix at the source"
+      ],
+      "seconds": [
+        60,
+        120
+      ],
+      "terms": [
+        "data quality",
+        "duplicate",
+        "missing value",
+        "inconsistent formatting",
+        "data cleaning",
+        "source"
+      ],
+      "tips": [
+        "Give the size: '40 of 3,400 rows' is clearer than 'some rows'.",
+        "Describe the problem, never blame people.",
+        "End with one simple change the branches can make."
+      ],
+      "weak": "The data was very bad, the branches don't enter things correctly, there were many errors everywhere. I cleaned everything so now it's fine.",
+      "strong": "The weekly files have three data quality problems, and they change the totals. About 50 sales were entered twice, which overstated revenue by roughly 3%: I removed the duplicates. Around 20 rows had a missing quantity: I left them out of the totals and listed them for checking. And branch names are typed differently, like 'Mile4' and 'Mile 4': I standardised them. The fix at the source is simple: if the branches pick the name and the product from a list instead of typing them, most of this disappears."
+    },
+    {
+      "chapter": 6,
+      "key": "present_chart",
+      "title": "Present one chart",
+      "situation": "At the monthly meeting, the managing director gives you 90 seconds to present the one chart that matters most from your visual story.",
+      "audience": "The managing director: decides budgets, has 90 seconds, does not read code.",
+      "task": "Present your best chart: say the takeaway first, tell them where to look, explain what it means for the business, and end with what you recommend.",
+      "structure": [
+        "The takeaway (the chart's title, said out loud)",
+        "Where to look on the chart",
+        "What it means for the business",
+        "Your recommendation"
+      ],
+      "seconds": [
+        50,
+        100
+      ],
+      "terms": [
+        "takeaway",
+        "trend",
+        "axis",
+        "annotation",
+        "comparison",
+        "audience"
+      ],
+      "tips": [
+        "Your first sentence is the chart's takeaway title.",
+        "Guide their eyes: 'look at the orange line', 'the tall bar on the left'.",
+        "One chart, one message."
+      ],
+      "weak": "So this is a line chart. On the x-axis we have months, on the y-axis we have revenue in FCFA. There are four lines for the four branches. As you can see there are some ups and downs.",
+      "strong": "Our newest branch is now growing faster than any other. Look at the orange line: it starts lowest, then climbs every month, while the three older branches, in grey, stay flat. The gap with the next branch has closed to about 5%. That branch is the only one with a delivery service. We can't be sure that's the cause yet, but I recommend testing delivery at one older branch next month and comparing."
+    },
+    {
+      "chapter": 7,
+      "key": "answer_with_data",
+      "title": "Answer a manager's question with SQL and a dashboard",
+      "situation": "The finance lead messages you: \"Which branch had the highest average sale last quarter, and can I see it myself without asking you every time?\"",
+      "audience": "The finance lead: comfortable with numbers and spreadsheets, does not write SQL.",
+      "task": "Give the answer, explain in plain words how the query got it (what it counts and what it compares), say exactly how the number is defined, and show them how to find it on your dashboard.",
+      "structure": [
+        "The answer",
+        "How the number is defined",
+        "How the query gets it, in plain words",
+        "How to see it on the dashboard"
+      ],
+      "seconds": [
+        60,
+        120
+      ],
+      "terms": [
+        "query",
+        "JOIN",
+        "GROUP BY",
+        "KPI",
+        "metric",
+        "filter",
+        "dashboard"
+      ],
+      "tips": [
+        "Define the metric exactly: what is counted and over what period.",
+        "Explain the query as steps a person could follow, not as code.",
+        "Make them independent: tell them which filter to use."
+      ],
+      "weak": "I wrote a query with SELECT, JOIN, GROUP BY and AVG and the answer is [Branch]. It's on the dashboard.",
+      "strong": "[Branch] had the highest average sale last quarter, about 21,000 FCFA per transaction, roughly 15% above the company average. The metric is total sales divided by the number of transactions, April to June. The query joins each sale to its branch, groups the sales by branch, and calculates that average for each one. You can check it yourself any time: open the Branch Performance dashboard, set the date filter to the quarter you want, and look at the 'Average sale' column."
+    },
+    {
+      "chapter": 8,
+      "key": "executive_brief",
+      "title": "Brief the managing director",
+      "situation": "Your EDA capstone is done. The managing director gives you two minutes before a board meeting: \"What did you find, and what should we do?\"",
+      "audience": "The managing director: senior, decisive, wants the bottom line.",
+      "task": "Give an executive briefing of your EDA: the bottom line first, your three most important findings with numbers, the main limitation, and your recommendation with next steps.",
+      "structure": [
+        "Bottom line in one sentence",
+        "Three findings, each with a number",
+        "The main limitation",
+        "Recommendation and next steps"
+      ],
+      "seconds": [
+        80,
+        150
+      ],
+      "terms": [
+        "insight",
+        "finding",
+        "recommendation",
+        "caveat",
+        "executive summary",
+        "next steps"
+      ],
+      "tips": [
+        "If they only hear your first sentence, they should know what to do.",
+        "Three findings, not ten. Number them.",
+        "Say the limitation plainly, then the recommendation anyway."
+      ],
+      "weak": "So I did an EDA on the dataset. First I cleaned the data, there were missing values and duplicates. Then I did univariate analysis and bivariate analysis with many charts, histograms, scatter plots, and a heatmap of correlations. There are many interesting patterns.",
+      "strong": "Bottom line: our growth is coming from two branches and from mobile money, and we should invest there. Three findings. One: two branches bring about 70% of revenue. Two: mobile money sales grew about 40% in six months while cash fell. Three: Saturday sales are about 30% higher than weekdays, but staffing is the same every day. The main limitation: we only have six months, so we can't see seasons yet. My recommendation: add Saturday staff at the two strongest branches next month, and push mobile money at the others. I'll track both and report back in eight weeks."
+    }
+  ],
+  "capabilities": [
+    {
+      "chapter": 1,
+      "title": "You can follow and speak in a data team's stand-up"
+    },
+    {
+      "chapter": 2,
+      "title": "You can talk through your code in a code review"
+    },
+    {
+      "chapter": 3,
+      "title": "You can explain a number honestly to a manager"
+    },
+    {
+      "chapter": 4,
+      "title": "You can walk a lead through how you built an analysis"
+    },
+    {
+      "chapter": 5,
+      "title": "You can report data problems and their fixes"
+    },
+    {
+      "chapter": 6,
+      "title": "You can present a chart that makes its point"
+    },
+    {
+      "chapter": 7,
+      "title": "You can answer a manager's data question and make them self-serve"
+    },
+    {
+      "chapter": 8,
+      "title": "You can brief a director on an end-to-end analysis"
+    }
+  ],
+  "check": {
+    "questions": 10,
+    "pass_percent": 80,
+    "own_percent": 70
+  },
+  "example_note": "The numbers in the examples are made up to show how to speak. Use the real numbers from your own work."
+}

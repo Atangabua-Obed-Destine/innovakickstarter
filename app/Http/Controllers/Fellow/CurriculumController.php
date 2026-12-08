@@ -276,6 +276,10 @@ class CurriculumController extends Controller
     public function keyWords()
     {
         $track = Auth::user()->primaryTrack?->track;
+        // The word bank now lives in "Speak like a pro" (meaning, when to use, how a professional says it, progress).
+        if ($track && is_file(database_path("data/language/{$track->slug}.json"))) {
+            return redirect()->route('language.words');
+        }
         $terms = app(\App\Services\GlossaryService::class)->terms($track);
         $chapters = $track ? $track->milestones()->where('is_active', true)->orderBy('sequence_order')->pluck('title')->values() : collect();
 
@@ -363,10 +367,33 @@ class CurriculumController extends Controller
         }
 
         $progress->load(['curriculumActivity.milestone', 'curriculumActivity.track']);
+        if ($blocked = $this->languageGate($progress)) {
+            return $blocked;
+        }
         $evidenceTypes = $progress->curriculumActivity->evidence_requirements ?? [];
         $lab = $this->labForSubmit($progress);
 
         return view('fellow.curriculum.submit', compact('progress', 'evidenceTypes', 'lab'));
+    }
+
+    /**
+     * Chapter projects need the chapter's key-word check passed and its spoken
+     * moment done first (tracks with professional-language content only).
+     * Returns a redirect back to the lesson when something is missing.
+     */
+    protected function languageGate(FellowCurriculumProgress $progress): ?\Illuminate\Http\RedirectResponse
+    {
+        $gate = app(\App\Services\Language\LanguageService::class)->gate($progress->fellow ?? Auth::user(), $progress->curriculumActivity);
+        if (!$gate || $gate['ok']) {
+            return null;
+        }
+        $missing = array_values(array_filter([
+            $gate['check_passed'] ? null : "pass the Chapter {$gate['chapter']} key-word check",
+            $gate['spoken'] ? null : 'record your spoken moment "' . ($gate['moment']['title'] ?? 'for this chapter') . '"',
+        ]));
+
+        return redirect()->route('curriculum.activity.show', $progress->curriculumActivity)
+            ->with('error', 'Before you submit this chapter project, ' . implode(' and ', $missing) . '. You will find both in the "Speak like a pro" card on this page.');
     }
 
     /** Lab results and the terminal session key for the submit page (null when the activity has no lab). */
@@ -396,6 +423,10 @@ class CurriculumController extends Controller
 
         if ($progress->fellow_id !== $fellow->id) {
             abort(403);
+        }
+
+        if ($blocked = $this->languageGate($progress)) {
+            return $blocked;
         }
 
         $validated = $request->validate([

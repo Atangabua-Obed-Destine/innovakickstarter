@@ -138,6 +138,8 @@
                 <p class="mb-4 text-amber-300 text-sm">This project now needs a Show &amp; Tell video, but this submission has none (it was sent before the rule, or by another route).</p>
                 @endif
 
+                @include('admin.curriculum.reviews._communication', ['progress' => $progress])
+
                 @if($progress->evidence_url)
                 <div class="mb-4">
                     <p class="text-dark-500 text-xs font-medium uppercase tracking-wider mb-1">URL</p>

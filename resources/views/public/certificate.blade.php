@@ -33,7 +33,7 @@
             <p class="name">{{ $certificate->fellow->name }}</p>
             <p class="muted">has completed and passed every reviewed activity for the skill</p>
             <p class="skill" style="margin-top: 8px;">{{ $certificate->skill_label }}</p>
-            <p class="muted" style="margin-top: 4px;">{{ $certificate->track?->name }} track · {{ $certificate->activities_completed }} activities approved by the I-NNOVA team</p>
+            <p class="muted" style="margin-top: 4px;">{{ $certificate->track?->name }} track · @if($certificate->skill_key === 'communication'){{ $certificate->activities_completed }} chapter projects scored on communication by the I-NNOVA team, average {{ $certificate->activities_completed ? round($certificate->points_earned / $certificate->activities_completed) : 0 }}/100 @else{{ $certificate->activities_completed }} activities approved by the I-NNOVA team @endif</p>
             <div class="seal" aria-hidden="true">{{ $experience?->emblem() ?? '🎓' }}</div>
             <p class="muted" style="margin-top: 18px;">Issued {{ $certificate->issued_at->format('j F Y') }} · Certificate ID <strong>{{ $certificate->code() }}</strong></p>
             <p class="muted" style="font-size: 12px;">Verify at {{ route('certificates.show', $certificate) }}</p>

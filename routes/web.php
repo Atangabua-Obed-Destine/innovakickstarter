@@ -312,6 +312,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/daily-review', [\App\Http\Controllers\Fellow\FlashReviewController::class, 'index'])->name('flash-review.index');
         Route::post('/daily-review/{card}/answer', [\App\Http\Controllers\Fellow\FlashReviewController::class, 'answer'])->name('flash-review.answer')->middleware('throttle:30,1');
 
+        // Speak like a pro: professional language (words, checks, spoken workplace moments, growth)
+        Route::prefix('speak')->name('language.')->controller(\App\Http\Controllers\Fellow\LanguageController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/guide', 'guide')->name('guide');
+            Route::get('/words', 'words')->name('words');
+            Route::get('/practice', 'practice')->name('practice');
+            Route::post('/practice/{question}', 'answer')->name('practice.answer')->middleware('throttle:40,1,words');
+            Route::get('/check/{chapter}', 'check')->name('check')->whereNumber('chapter');
+            Route::post('/checks/{check}', 'submitCheck')->name('check.submit')->middleware('throttle:20,1,checks');
+            Route::get('/checks/{check}', 'checkResult')->name('check.result');
+            Route::get('/moment/{chapter}', 'moment')->name('moment')->whereNumber('chapter');
+            Route::post('/moment/{chapter}/transcribe', 'transcribe')->name('transcribe')->whereNumber('chapter')->middleware('throttle:12,1,speak-audio');
+            Route::post('/moment/{chapter}', 'rate')->name('rate')->whereNumber('chapter')->middleware('throttle:8,1,speak');
+        });
+
         // Practice Lab (self-checking challenges; XP is separate from Career Capital)
         Route::get('/practice', [\App\Http\Controllers\Fellow\PracticeController::class, 'index'])->name('practice.index');
         Route::get('/practice/{challenge}', [\App\Http\Controllers\Fellow\PracticeController::class, 'show'])->name('practice.show');

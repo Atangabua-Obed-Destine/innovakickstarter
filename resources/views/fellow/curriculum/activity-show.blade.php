@@ -502,6 +502,12 @@
     </div>
     @endif
 
+    {{-- SPEAK LIKE A PRO (chapter projects: key-word check + spoken moment before submitting) --}}
+    @php $speakGate = $progress ? app(\App\Services\Language\LanguageService::class)->gate(auth()->user(), $activity) : null; @endphp
+    @if($speakGate)
+        @include('partials.lesson.speak-gate', ['gate' => $speakGate, 'settings' => app(\App\Services\Language\LanguageService::class)->settings($activity->track)])
+    @endif
+
     {{-- SHOW & TELL VIDEO (chapter projects) --}}
     @if($activity->requires_video)
     <div class="card p-6" id="show-tell" style="border-color: rgba(239,68,68,.3);">

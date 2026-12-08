@@ -123,7 +123,7 @@
 
         <!-- Page Title -->
         <div class="flex items-center gap-4">
-            <h2 class="text-lg font-semibold text-dark-100">{{ $header ?? (request()->routeIs('readiness.*') ? 'Readiness programme' : (request()->routeIs('admin.readiness.*') ? 'Client readiness' : 'Dashboard')) }}</h2>
+            <h2 class="text-lg font-semibold text-dark-100 whitespace-nowrap">{{ $header ?? (request()->routeIs('language.*') ? 'Speak like a pro' : (request()->routeIs('readiness.*') ? 'Readiness programme' : (request()->routeIs('admin.readiness.*') ? 'Client readiness' : 'Dashboard'))) }}</h2>
         </div>
 
         <!-- Right Side -->

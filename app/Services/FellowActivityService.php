@@ -16,7 +16,7 @@ use Throwable;
 class FellowActivityService
 {
     /** Practising and reviewing. */
-    public const PRACTICE = ['review', 'quick_check', 'practice', 'detective', 'typing', 'explain', 'base_camp'];
+    public const PRACTICE = ['review', 'quick_check', 'practice', 'detective', 'typing', 'explain', 'base_camp', 'words', 'speak'];
 
     /** Moving through the curriculum. */
     public const PROGRESS = ['step', 'start', 'submit', 'interview'];

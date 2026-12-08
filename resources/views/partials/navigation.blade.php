@@ -59,6 +59,14 @@
             <span>Practice Lab</span>
         </a>
 
+        <a href="{{ route('language.index') }}"
+           class="nav-link {{ str_starts_with($currentRoute, 'language') ? 'nav-link-active' : '' }}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM19 11a7 7 0 01-14 0M12 18v3m-4 0h8"/>
+            </svg>
+            <span>Speak like a pro</span>
+        </a>
+
         <a href="{{ route('career.index') }}"
            class="nav-link {{ str_starts_with($currentRoute, 'career') ? 'nav-link-active' : '' }}">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

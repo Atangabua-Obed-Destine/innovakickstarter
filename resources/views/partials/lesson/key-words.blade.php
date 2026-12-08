@@ -2,7 +2,8 @@
      Expects $glossary (GlossaryService::forActivity). --}}
 @php
     $kwShown = 10;
-    $kwData = collect($glossary)->map(fn ($t) => ['k' => $t['key'], 't' => $t['term'], 'd' => $t['definition'], 'e' => $t['example'], 'n' => $t['new']])->values();
+    $kwData = collect($glossary)->map(fn ($t) => ['k' => $t['key'], 't' => $t['term'], 'd' => $t['definition'], 'e' => $t['example'], 'n' => $t['new'], 'u' => $t['use_when'] ?? '', 'p' => $t['pro_says'] ?? ''])->values();
+    $kwPractice = \Illuminate\Support\Facades\Route::has('language.practice') && isset($activity) && app(\App\Services\Language\LanguageService::class)->enabled($activity->track);
     $kwMarks = collect($glossary)->where('highlight', true)->map(fn ($t) => ['k' => $t['key'], 'w' => array_values(array_unique([$t['term'], ...$t['aliases']])), 'cs' => $t['case_sensitive'], 'nb' => $t['not_before'] ?? []])->values();
 @endphp
 <div class="card p-6" id="key-words" x-data="{ open: null, all: false, words: @js($kwData) }">
@@ -11,7 +12,10 @@
             <h3 class="text-white font-semibold text-lg">📚 Key words in this lesson</h3>
             <p class="text-dark-400 text-sm mt-1">Tap a word to see what it means. <span class="kw-dot"></span> marks words that are new in this chapter. In the lesson below, <span class="gl-term" style="cursor: default;">underlined words</span> can be tapped too.</p>
         </div>
-        <a href="{{ route('curriculum.key-words') }}" class="text-primary-400 hover:text-primary-300 text-sm">All key words →</a>
+        <div class="flex flex-wrap gap-3">
+            @if($kwPractice)<a href="{{ route('language.practice') }}" class="text-primary-400 hover:text-primary-300 text-sm">🔤 Practise words</a>@endif
+            <a href="{{ route('curriculum.key-words') }}" class="text-primary-400 hover:text-primary-300 text-sm">All key words →</a>
+        </div>
     </div>
     <div class="flex flex-wrap gap-2 mt-4">
         <template x-for="(w, i) in words" :key="w.k">
@@ -27,6 +31,8 @@
         <div x-show="open === w.k" x-cloak class="kw-def">
             <p><b class="text-white" x-text="w.t"></b>: <span x-text="w.d"></span></p>
             <p class="text-dark-400 mt-1" x-show="w.e"><span class="text-primary-300">Example:</span> <span x-text="w.e"></span></p>
+            <p class="text-dark-400 mt-1" x-show="w.u"><span class="text-primary-300">When to use it:</span> <span x-text="w.u.replace(/^Use it when\s*/i, '')"></span></p>
+            <p class="text-dark-300 mt-1" x-show="w.p"><span class="text-primary-300">A professional says:</span> <span x-text="'“' + w.p + '”'"></span></p>
             <button type="button" class="kw-ask" @click="$dispatch('mentor-ask', { message: 'Explain the word &quot;' + w.t + '&quot; in very simple English, with a small example from the Nkwen Traders data. Then ask me one quick question to check I understood.' })">🧩 Still unclear? Ask the mentor</button>
         </div>
     </template>
@@ -113,6 +119,7 @@
         pop.innerHTML = '';
         const p1 = document.createElement('p'); const b = document.createElement('b'); b.textContent = w.t; p1.append(b, ': ' + w.d); pop.append(p1);
         if (w.e) { const p2 = document.createElement('p'); p2.className = 'gl-ex'; const s = document.createElement('span'); s.textContent = 'Example: '; p2.append(s, w.e); pop.append(p2); }
+        if (w.p) { const p3 = document.createElement('p'); p3.className = 'gl-ex'; const s = document.createElement('span'); s.textContent = 'A professional says: '; p3.append(s, '“' + w.p + '”'); pop.append(p3); }
         const ask = document.createElement('button'); ask.type = 'button'; ask.textContent = '🧩 Still unclear? Ask the mentor';
         ask.onclick = () => { window.dispatchEvent(new CustomEvent('mentor-ask', { detail: { message: 'Explain the word "' + w.t + '" in very simple English, with a small example from the Nkwen Traders data. Then ask me one quick question to check I understood.' } })); hide(); };
         pop.append(ask);

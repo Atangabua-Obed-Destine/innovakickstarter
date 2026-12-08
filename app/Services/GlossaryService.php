@@ -16,9 +16,11 @@ use Illuminate\Support\Facades\Cache;
 class GlossaryService
 {
     /** Everyday words that are also technical terms: shown only in the chapter that teaches them, never underlined. */
-    public const EVERYDAY = ['mean', 'table', 'cell', 'filter', 'spread', 'sample', 'index', 'mode', 'trend', 'legend', 'range', 'list', 'row', 'column', 'chart', 'bug', 'function', 'loop', 'string', 'query', 'metric', 'dimension', 'argument', 'method', 'commit', 'insight', 'caveat', 'bins', 'grain', 'axis'];
+    public const EVERYDAY = ['mean', 'table', 'cell', 'filter', 'spread', 'sample', 'index', 'mode', 'trend', 'legend', 'range', 'list', 'row', 'column', 'chart', 'bug', 'function', 'loop', 'string', 'query', 'metric', 'dimension', 'argument', 'method', 'commit', 'insight', 'caveat', 'bins', 'grain', 'axis',
+        // Professional and workplace words that are also plain English: taught in their chapter, never underlined elsewhere.
+        'baseline', 'noise', 'proportion', 'anomaly', 'figure', 'audience', 'assumption', 'recommendation', 'deadline', 'scope', 'requirements', 'ticket', 'handover', 'caption', 'finding', 'observation', 'segment', 'driver', 'limitation', 'appendix', 'refresh', 'schema', 'deliverable', 'stand-up'];
 
-    /** @return array<int, array{key: string, term: string, aliases: string[], definition: string, example: string, chapter: int, case_sensitive: bool}> */
+    /** @return array<int, array{key: string, term: string, aliases: string[], definition: string, example: string, chapter: int, case_sensitive: bool, not_before: string[], use_when: string, pro_says: string, mistake: string, not_to_confuse: array, kind: string, adverts: int}> */
     public function terms(?Track $track): array
     {
         $file = $track ? database_path("data/glossary/{$track->slug}.json") : null;
@@ -41,8 +43,28 @@ class GlossaryService
                     'case_sensitive' => (bool) ($t['case_sensitive'] ?? false),
                     // Words that, right after the term, mean it is NOT the term (e.g. "log" in "log in").
                     'not_before' => array_values(array_filter((array) ($t['not_before'] ?? []), 'is_string')),
+                    // Professional use: when to reach for the word, how a working professional says it, the usual mistake.
+                    'use_when' => (string) ($t['use_when'] ?? ''),
+                    'pro_says' => (string) ($t['pro_says'] ?? ''),
+                    'mistake' => (string) ($t['mistake'] ?? ''),
+                    'not_to_confuse' => array_values(array_filter((array) ($t['not_to_confuse'] ?? []), fn ($c) => is_array($c) && is_string($c['term'] ?? null) && is_string($c['difference'] ?? null))),
+                    'kind' => in_array($t['kind'] ?? null, ['technical', 'workplace', 'industry'], true) ? $t['kind'] : 'technical',
+                    // How many of the track's real job adverts use the word (from the Job Market research).
+                    'adverts' => (int) ($t['adverts'] ?? 0),
                 ])->unique('key')->values()->all();
         });
+    }
+
+    /** How many real job adverts the 'adverts' counts were measured against (0 when unknown). */
+    public function advertsTotal(?Track $track): int
+    {
+        $file = $track ? database_path("data/glossary/{$track->slug}.json") : null;
+        if (!$file || !is_file($file)) {
+            return 0;
+        }
+
+        return (int) Cache::remember("glossary-adverts:{$track->slug}:" . filemtime($file), now()->addDay(),
+            fn () => (int) (json_decode((string) file_get_contents($file), true)['adverts_total'] ?? 0));
     }
 
     /** The chapter number (1-based) of an activity in its track. */
