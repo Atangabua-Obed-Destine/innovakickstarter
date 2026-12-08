@@ -10,9 +10,11 @@ use App\Models\Language\LanguageSpeech;
 use App\Models\Language\LanguageWord;
 use App\Models\Track;
 use App\Models\TrackCurriculumActivity;
+use App\Models\TrackMilestone;
 use App\Models\User;
 use App\Services\FlashReviewService;
 use App\Services\GlossaryService;
+use App\Services\PathwayService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
@@ -68,15 +70,87 @@ class LanguageService
         return collect($this->content($track)['moments'] ?? [])->firstWhere('chapter', $chapter);
     }
 
-    public function reachedChapter(User $fellow, Track $track): int
+    // ------------------------------------------------------------------ chapters ("units")
+
+    /*
+     * Language data names a chapter by its UNIT: the `chapter` of questions, checks, speeches and
+     * moments, and a term's `seq` (or `chapter`). Without pathways the unit is the chapter number.
+     * On pathway tracks it is the milestone's sequence order, because "chapter 7" is a different
+     * chapter on each pathway; fellows still see their own chapter number (the label).
+     */
+
+    /** @var array<string, Collection> */
+    protected array $routes = [];
+
+    /**
+     * The chapters on the fellow's own route (core, their pathway and minors), keyed by unit.
+     *
+     * @return Collection<int, array{unit: int, label: int, title: string, reached: bool}>
+     */
+    public function route(User $fellow, Track $track): Collection
     {
-        return max(1, $this->flash->currentChapter($fellow, $track));
+        return $this->routes[$fellow->id . ':' . $track->id] ??= $this->buildRoute($fellow, $track);
     }
 
-    /** Glossary terms keyed by term key. */
+    protected function buildRoute(User $fellow, Track $track): Collection
+    {
+        $pathways = app(PathwayService::class);
+        $all = TrackMilestone::where('track_id', $track->id)->where('is_active', true)->orderBy('sequence_order')->get();
+        $current = max(1, $this->flash->currentChapter($fellow, $track));
+        if (!$pathways->hasPathways($track)) {
+            return $all->values()->map(fn ($m, $i) => ['unit' => $i + 1, 'label' => $i + 1, 'title' => (string) $m->title, 'reached' => (int) $m->sequence_order <= $current])
+                ->keyBy('unit');
+        }
+        $major = $pathways->major($fellow, $track);
+
+        return $pathways->milestones($fellow, $track)->map(fn ($m) => [
+            'unit' => (int) $m->sequence_order,
+            'label' => $pathways->chapterNumber($m, $all, $major),
+            'title' => (string) $m->title,
+            'reached' => $m->pathway_role === 'minor' ? $pathways->isUnlocked($fellow, $m) : (int) $m->sequence_order <= $current,
+        ])->keyBy('unit');
+    }
+
+    /** Has the fellow reached this chapter on their own route? */
+    public function reachable(User $fellow, Track $track, int $unit): bool
+    {
+        return (bool) ($this->route($fellow, $track)->get($unit)['reached'] ?? false);
+    }
+
+    /** @return int[] the units the fellow has reached */
+    public function reachedUnits(User $fellow, Track $track): array
+    {
+        return $this->route($fellow, $track)->where('reached', true)->keys()->map(fn ($u) => (int) $u)->all();
+    }
+
+    /** The chapter number the fellow sees for a unit. */
+    public function label(User $fellow, Track $track, int $unit): int
+    {
+        return (int) ($this->route($fellow, $track)->get($unit)['label'] ?? $unit);
+    }
+
+    /** The unit of an activity's chapter. */
+    public function unitOf(TrackCurriculumActivity $activity): int
+    {
+        return $activity->milestone && app(PathwayService::class)->hasPathways($activity->track)
+            ? (int) $activity->milestone->sequence_order
+            : $this->glossary->chapterOf($activity);
+    }
+
+    /** Glossary terms keyed by term key, each with its 'unit' and all its 'units' (a word can be taught on two pathways). */
     public function terms(Track $track): Collection
     {
-        return collect($this->glossary->terms($track))->keyBy('key');
+        return collect($this->glossary->terms($track))->map(function ($t) {
+            $unit = $t['seq'] ?? $t['chapter'];
+
+            return $t + ['unit' => $unit, 'units' => array_values(array_unique([$unit, ...($t['also'] ?? [])]))];
+        })->keyBy('key');
+    }
+
+    /** Does the word belong to one of these units? */
+    public static function inUnits(array $term, array $units): bool
+    {
+        return (bool) array_intersect($term['units'] ?? [$term['unit']], $units);
     }
 
     /** Term keys that have at least one question (only these can be practised and owned). */
@@ -108,8 +182,8 @@ class LanguageService
      */
     public function dailyWords(User $fellow, Track $track): Collection
     {
-        $reached = $this->reachedChapter($fellow, $track);
-        $terms = $this->terms($track)->filter(fn ($t) => $t['chapter'] <= $reached && $this->practisable($track)->contains($t['key']));
+        $reached = $this->reachedUnits($fellow, $track);
+        $terms = $this->terms($track)->filter(fn ($t) => self::inUnits($t, $reached) && $this->practisable($track)->contains($t['key']));
         $words = $this->words($fellow, $track);
         $today = now()->toDateString();
         $doneToday = $words->filter(fn ($w) => $w->last_practised_on?->toDateString() === $today)->count();
@@ -119,8 +193,8 @@ class LanguageService
         }
 
         $due = $terms->filter(fn ($t) => ($w = $words->get($t['key'])) && $w->due_on && $w->due_on->toDateString() <= $today && $w->last_practised_on?->toDateString() !== $today)
-            ->sortBy(fn ($t) => [$words[$t['key']]->due_on->timestamp, $t['chapter']]);
-        $new = $terms->reject(fn ($t) => $words->has($t['key']))->sortBy(fn ($t) => [$t['chapter'], $t['adverts'] > 0 ? 0 : 1]);
+            ->sortBy(fn ($t) => [$words[$t['key']]->due_on->timestamp, $t['unit']]);
+        $new = $terms->reject(fn ($t) => $words->has($t['key']))->sortBy(fn ($t) => [$t['unit'], $t['adverts'] > 0 ? 0 : 1]);
         $pick = $due->concat($new)->take($left);
 
         return $pick->map(function ($t) use ($track, $words) {
@@ -325,7 +399,7 @@ class LanguageService
             return null;
         }
         $track = $activity->track;
-        $chapter = $this->glossary->chapterOf($activity);
+        $chapter = $this->unitOf($activity);
         $moment = $this->moment($track, $chapter);
         $hasCheck = LanguageQuestion::where('track_id', $track->id)->where('chapter', $chapter)->where('is_active', true)->count() >= (int) $this->settings($track)['questions'];
         if (!$moment && !$hasCheck) {
@@ -335,7 +409,7 @@ class LanguageService
         $checkOk = !$hasCheck || (bool) $best?->passed;
         $spoken = !$moment || LanguageSpeech::where('fellow_id', $fellow->id)->where('track_id', $track->id)->where('chapter', $chapter)->exists();
 
-        return ['chapter' => $chapter, 'has_check' => $hasCheck, 'check_passed' => $checkOk, 'best_percent' => $best?->percent(), 'spoken' => $spoken, 'ok' => $checkOk && $spoken, 'moment' => $moment];
+        return ['chapter' => $chapter, 'label' => $this->label($fellow, $track, $chapter), 'has_check' => $hasCheck, 'check_passed' => $checkOk, 'best_percent' => $best?->percent(), 'spoken' => $spoken, 'ok' => $checkOk && $spoken, 'moment' => $moment];
     }
 
     // ------------------------------------------------------------------ growth
@@ -352,7 +426,9 @@ class LanguageService
         $terms = $this->terms($track);
         $practisable = $this->practisable($track);
         $words = $this->words($fellow, $track);
-        $reached = $this->reachedChapter($fellow, $track);
+        $route = $this->route($fellow, $track);
+        // Only the words of the fellow's own chapters count (other pathways' words never do).
+        $terms = $terms->filter(fn ($t) => self::inUnits($t, $route->keys()->all()));
         $owned = $words->filter(fn ($w) => $w->owned_at && $terms->has($w->term_key));
         $learning = $words->filter(fn ($w) => !$w->owned_at && $terms->has($w->term_key) && ($w->times_right + $w->times_wrong) > 0);
 
@@ -372,8 +448,9 @@ class LanguageService
         $latest = $speeches->count() > 1 ? $speeches->last() : null;
         $standard = collect($content['standard'] ?? []);
 
-        $chapters = collect(range(1, max(1, (int) $terms->max('chapter'))))->map(function ($ch) use ($fellow, $track, $terms, $practisable, $owned, $speeches, $settings, $content, $reached) {
-            $chapterTerms = $terms->where('chapter', $ch)->filter(fn ($t) => $practisable->contains($t['key']));
+        $chapters = $route->values()->map(function ($r) use ($fellow, $track, $terms, $practisable, $owned, $speeches, $settings, $content) {
+            $ch = $r['unit'];
+            $chapterTerms = $terms->filter(fn ($t) => in_array($ch, $t['units'], true) && $practisable->contains($t['key']));
             $ownedHere = $chapterTerms->filter(fn ($t) => $owned->has($t['key']))->count();
             $best = $this->bestCheck($fellow, $track, $ch);
             $spoken = $speeches->where('chapter', $ch);
@@ -382,7 +459,9 @@ class LanguageService
 
             return [
                 'chapter' => $ch,
-                'reached' => $ch <= $reached,
+                'label' => $r['label'],
+                'title' => $r['title'],
+                'reached' => $r['reached'],
                 'words' => $chapterTerms->count(),
                 'owned' => $ownedHere,
                 'own_percent' => $ownPercent,

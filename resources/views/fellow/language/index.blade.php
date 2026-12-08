@@ -71,8 +71,8 @@
         @foreach($g['chapters'] as $c)
             <div class="sp-row" style="{{ $c['reached'] ? '' : 'opacity: .55;' }}">
                 <div>
-                    <p class="sp-label">Chapter {{ $c['chapter'] }}</p>
-                    <p class="text-white font-medium">{{ $c['unlocked'] ? '🏅' : ($c['reached'] ? '🎯' : '🔒') }} {{ $c['capability'] ?? 'Chapter ' . $c['chapter'] }}</p>
+                    <p class="sp-label">Chapter {{ $c['label'] }}</p>
+                    <p class="text-white font-medium">{{ $c['unlocked'] ? '🏅' : ($c['reached'] ? '🎯' : '🔒') }} {{ $c['capability'] ?? $c['title'] }}</p>
                     @if($c['unlocked'])<span class="sp-pill sp-pill-ok mt-1">Unlocked</span>@endif
                 </div>
                 <div>

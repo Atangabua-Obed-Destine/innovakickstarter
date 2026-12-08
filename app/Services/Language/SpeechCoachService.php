@@ -33,19 +33,19 @@ class SpeechCoachService
         $content = $this->language->content($track) ?? [];
         $standard = collect($content['standard'] ?? []);
         $terms = $this->language->terms($track);
-        $reached = $this->language->reachedChapter($fellow, $track);
-        // Words the fellow has met so far: the coach only credits these.
-        $known = $terms->filter(fn ($t) => $t['chapter'] <= max($reached, (int) $moment['chapter']))->pluck('term')->all();
+        $reached = [...$this->language->reachedUnits($fellow, $track), (int) $moment['chapter']];
+        // Words the fellow has met so far on their own route: the coach only credits these.
+        $known = $terms->filter(fn ($t) => LanguageService::inUnits($t, $reached))->pluck('term')->all();
 
         $rubric = $standard->map(fn ($d) => "- {$d['key']} ({$d['label']}): {$d['what_it_means']} Levels: 1 = {$d['levels']['1']} 2 = {$d['levels']['2']} 3 = {$d['levels']['3']} 4 = {$d['levels']['4']}")->implode("\n");
         $system = implode("\n", [
-            'You are an experienced, kind and honest communication coach for junior data analysts. You rate how a fellow SPOKE in a realistic workplace moment.',
+            'You are an experienced, kind and honest communication coach for ' . ($content['coach_for'] ?? 'junior data analysts') . '. You rate how a fellow SPOKE in a realistic workplace moment.',
             'Rate each part of the standard from 1 to 4. Be honest: a 4 is rare and means a strong professional would say it that way. Judge for the audience given. Do not reward length or jargon.',
             'If the transcript is off-topic, empty or nonsense, rate 1 everywhere and say so kindly.',
             'Spoken answers come from speech-to-text: ignore small transcription errors and punctuation. Fillers (um, uh) are fine to mention only if they get in the way.',
             "The standard:\n" . $rubric,
             'Reply with JSON only, simple English:',
-            '{"scores": {"correct": 1-4, "answer_first": 1-4, "words": 1-4, "listener": 1-4, "numbers": 1-4, "honest_next": 1-4},',
+            '{"scores": {' . $standard->map(fn ($d) => '"' . $d['key'] . '": 1-4')->implode(', ') . '},',
             ' "summary": "one encouraging, honest sentence",',
             ' "strengths": ["max 2 specific things they did well, quoting their words"],',
             ' "fixes": [{"part": "<standard key>", "advice": "max 2 concrete fixes, most important first"}],',

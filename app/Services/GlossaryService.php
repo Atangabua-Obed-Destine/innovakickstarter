@@ -40,6 +40,10 @@ class GlossaryService
                     'definition' => $t['definition'],
                     'example' => (string) ($t['example'] ?? ''),
                     'chapter' => (int) ($t['chapter'] ?? 1),
+                    // Pathway tracks: the exact chapter (milestone sequence order), since chapter 7 differs per pathway.
+                    'seq' => isset($t['seq']) ? (int) $t['seq'] : null,
+                    // ...and other pathways' chapters that teach the same word.
+                    'also' => array_values(array_map('intval', array_filter((array) ($t['also'] ?? []), 'is_numeric'))),
                     'case_sensitive' => (bool) ($t['case_sensitive'] ?? false),
                     // Words that, right after the term, mean it is NOT the term (e.g. "log" in "log in").
                     'not_before' => array_values(array_filter((array) ($t['not_before'] ?? []), 'is_string')),

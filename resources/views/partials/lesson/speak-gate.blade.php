@@ -3,7 +3,7 @@
 <div class="card p-6" id="speak-gate" style="border-color: {{ $gate['ok'] ? 'rgba(16,185,129,.35)' : 'rgba(245,158,11,.4)' }};">
     <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-            <h3 class="text-white font-semibold text-lg">🎙️ Speak like a pro: Chapter {{ $gate['chapter'] }}</h3>
+            <h3 class="text-white font-semibold text-lg">🎙️ Speak like a pro: Chapter {{ $gate['label'] ?? $gate['chapter'] }}</h3>
             <p class="text-dark-400 text-sm mt-1">Before you submit this chapter project, show you can use the chapter's words and talk about the work like a professional. Do these early: they make your project and your video much easier.</p>
         </div>
         <a href="{{ route('language.index') }}" class="text-primary-400 hover:text-primary-300 text-sm">Your growth →</a>

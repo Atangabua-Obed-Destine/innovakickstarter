@@ -4,7 +4,7 @@
 @include('fellow.language._styles')
 @php
     $data = $terms->map(fn ($t) => [
-        'k' => $t['key'], 't' => $t['term'], 'c' => $t['chapter'], 'd' => $t['definition'], 'e' => $t['example'],
+        'k' => $t['key'], 't' => $t['term'], 'c' => $t['unit'], 'd' => $t['definition'], 'e' => $t['example'],
         'u' => $t['use_when'], 'p' => $t['pro_says'], 'm' => $t['mistake'], 'n' => $t['not_to_confuse'], 'kind' => $t['kind'],
         'a' => $t['adverts'], 's' => $t['state'],
     ])->values();
@@ -31,8 +31,8 @@
         <input type="search" x-model="q" class="sp-text" placeholder="Search a word or its meaning...">
         <div class="sp-tabs">
             <button type="button" class="sp-tab" :class="ch === 0 && 'is-on'" @click="ch = 0">All chapters</button>
-            @foreach($chapters as $i => $title)
-                <button type="button" class="sp-tab" :class="ch === {{ $i + 1 }} && 'is-on'" @click="ch = {{ $i + 1 }}" title="{{ $title }}">Ch {{ $i + 1 }}{{ $i + 1 > $reached ? ' 🔒' : '' }}</button>
+            @foreach($chapters as $c)
+                <button type="button" class="sp-tab" :class="ch === {{ $c['unit'] }} && 'is-on'" @click="ch = {{ $c['unit'] }}" title="{{ $c['title'] }}">Ch {{ $c['label'] }}{{ $c['reached'] ? '' : ' 🔒' }}</button>
             @endforeach
         </div>
         <div class="sp-tabs">

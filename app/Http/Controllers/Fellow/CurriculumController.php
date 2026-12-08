@@ -388,7 +388,7 @@ class CurriculumController extends Controller
             return null;
         }
         $missing = array_values(array_filter([
-            $gate['check_passed'] ? null : "pass the Chapter {$gate['chapter']} key-word check",
+            $gate['check_passed'] ? null : "pass the Chapter {$gate['label']} key-word check",
             $gate['spoken'] ? null : 'record your spoken moment "' . ($gate['moment']['title'] ?? 'for this chapter') . '"',
         ]));
 

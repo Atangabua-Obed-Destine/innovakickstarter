@@ -8,7 +8,7 @@
 @endphp
 @if($commIndex !== false && $content)
     @php
-        $chapter = app(\App\Services\GlossaryService::class)->chapterOf($activity);
+        $chapter = $language->unitOf($activity);
         $speeches = \App\Models\Language\LanguageSpeech::where('fellow_id', $progress->fellow_id)->where('track_id', $activity->track_id)->where('chapter', $chapter)->orderBy('id')->get();
         $labels = $content['rating_labels'] ?? [];
         $check = $language->bestCheck($progress->fellow, $activity->track, $chapter);
@@ -22,7 +22,7 @@
             @endforeach
         </ul>
         <div class="mt-3 text-sm text-dark-300">
-            <p><b class="text-white">Key-word check, chapter {{ $chapter }}:</b> {{ $check ? $check->percent() . '%' . ($check->passed ? ' (passed)' : ' (not passed)') : 'not taken' }}</p>
+            <p><b class="text-white">Key-word check, chapter {{ $progress->fellow ? $language->label($progress->fellow, $activity->track, $chapter) : $chapter }}:</b> {{ $check ? $check->percent() . '%' . ($check->passed ? ' (passed)' : ' (not passed)') : 'not taken' }}</p>
             @if($speeches->isEmpty())
                 <p class="mt-1"><b class="text-white">Spoken moment:</b> none yet.</p>
             @else

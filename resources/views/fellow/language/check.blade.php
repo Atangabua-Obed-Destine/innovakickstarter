@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', "Chapter {$chapter} key-word check")
+@section('title', "Chapter {$label} key-word check")
 @section('content')
 @include('fellow.language._styles')
 @php
@@ -9,7 +9,7 @@
 <div class="max-w-2xl mx-auto space-y-5" x-data="{ picks: {}, get done() { return Object.keys(this.picks).length } }">
     <div>
         <a href="{{ route('language.index') }}" class="text-primary-400 text-sm">← Speak like a pro</a>
-        <h1 class="text-2xl font-bold text-white mt-1">✅ Chapter {{ $chapter }} key-word check</h1>
+        <h1 class="text-2xl font-bold text-white mt-1">✅ Chapter {{ $label }} key-word check</h1>
         <p class="text-dark-400 mt-1">{{ $check->total }} questions on this chapter's words: what they mean, how to use them, when to choose them, and how to say things professionally. You need {{ $need }} right ({{ $settings['pass_percent'] }}%). You can retake it as often as you like, with different questions each time.</p>
         @if($best)
             <p class="mt-2"><span class="sp-pill {{ $best->passed ? 'sp-pill-ok' : 'sp-pill-todo' }}">Your best so far: {{ $best->percent() }}%{{ $best->passed ? ' · passed' : '' }}</span></p>

@@ -14,7 +14,7 @@
         labels: @js($labels), past: @js($pastJson) })">
     <div>
         <a href="{{ route('language.index') }}" class="text-primary-400 text-sm">← Speak like a pro</a>
-        <p class="sp-label mt-2">Chapter {{ $moment['chapter'] }} · workplace moment</p>
+        <p class="sp-label mt-2">Chapter {{ $label }} · workplace moment</p>
         <h1 class="text-2xl font-bold text-white">🎙️ {{ $moment['title'] }}</h1>
     </div>
 

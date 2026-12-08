@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', "Chapter {$check->chapter} key-word check")
+@section('title', "Chapter {$label} key-word check")
 @section('content')
 @include('fellow.language._styles')
 @php
@@ -9,7 +9,7 @@
 <div class="max-w-2xl mx-auto space-y-5">
     <div>
         <a href="{{ route('language.index') }}" class="text-primary-400 text-sm">← Speak like a pro</a>
-        <h1 class="text-2xl font-bold text-white mt-1">Chapter {{ $check->chapter }} key-word check</h1>
+        <h1 class="text-2xl font-bold text-white mt-1">Chapter {{ $label }} key-word check</h1>
     </div>
 
     <div class="sp-card {{ $check->passed ? 'sp-card-accent' : '' }} text-center space-y-2">

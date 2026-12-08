@@ -213,4 +213,61 @@ class ProfessionalLanguageTest extends TestCase
         $this->assertSame(1, LanguageQuestion::where('is_active', true)->count());
         $this->assertSame(1, LanguageQuestion::where('key', 'ds-c1-900')->value('answer_index'));
     }
+
+    /** Pathway tracks: each pathway chapter has its own words, check and moment; fellows see their own chapter numbers. */
+    public function test_pathway_chapters_follow_the_fellows_own_route(): void
+    {
+        $se = Track::create(['name' => 'Software Engineering', 'slug' => 'software-engineering', 'category' => 'technical', 'description' => 'S.', 'is_active' => true,
+            'experience' => ['pathways' => [['key' => 'backend', 'title' => 'Backend'], ['key' => 'frontend', 'title' => 'Frontend'], ['key' => 'fullstack', 'title' => 'Full-stack']]]]);
+        $dev = User::factory()->create(['role' => 'fellow']);
+        $dev->assignRole('fellow');
+        FellowTrack::create(['fellow_id' => $dev->id, 'track_id' => $se->id, 'status' => 'approved', 'is_primary' => true, 'score' => 0, 'tier' => 'rookie', 'started_at' => now(), 'pathway' => 'frontend']);
+        $chapter = function (int $seq, ?array $pathways) use ($se) {
+            $m = TrackMilestone::create(['track_id' => $se->id, 'title' => "Chapter seq {$seq}", 'description' => 'C.', 'sequence_order' => $seq, 'is_active' => true, 'pathways' => $pathways]);
+            $a = TrackCurriculumActivity::create(['track_id' => $se->id, 'milestone_id' => $m->id, 'title' => "Project {$seq}", 'description' => 'P.', 'instructions' => 'Build it.',
+                'type' => 'project', 'career_capital_category' => 'technical', 'points' => 50, 'is_active' => true, 'is_required' => true, 'sequence_order' => 1, 'requires_video' => true,
+                'evidence_requirements' => ['url'], 'evaluation_rubric' => [['criterion' => 'Work', 'weight' => 85, 'description' => 'W.'], ['criterion' => 'Communication', 'weight' => 15, 'description' => 'C.']]]);
+
+            return [$m, $a];
+        };
+        [, $core] = $chapter(1, null);
+        $chapter(7, ['backend', 'fullstack']);
+        [, $react] = $chapter(10, ['frontend', 'fullstack']);
+        $chapter(17, null);
+        FellowCurriculumProgress::create(['fellow_id' => $dev->id, 'curriculum_activity_id' => $core->id, 'status' => CurriculumStatus::COMPLETED, 'started_at' => now()->subDays(3), 'completed_at' => now()->subDay(), 'attempt_number' => 1]);
+        // Real Software Engineering words: unit 10 is React (Frontend), unit 7 is Laravel (Backend).
+        foreach (['component', 'prop', 'JSX', 'useState', 'useEffect', 'hook', 're-render', 'component tree', 'key prop', 'controlled input', 'framework', 'npm'] as $i => $word) {
+            LanguageQuestion::create(['track_id' => $se->id, 'key' => 'se-u10-' . $i, 'chapter' => 10, 'term_key' => Str::slug($word), 'type' => LanguageQuestion::TYPES[$i % 5],
+                'question' => "About **{$word}**?", 'options' => ['Right', 'Wrong A', 'Wrong B', 'Wrong C'], 'answer_index' => 0, 'explanation' => 'Because.']);
+        }
+        LanguageQuestion::create(['track_id' => $se->id, 'key' => 'se-u07-0', 'chapter' => 7, 'term_key' => 'composer', 'type' => 'meaning',
+            'question' => 'About Composer?', 'options' => ['Right', 'Wrong A', 'Wrong B', 'Wrong C'], 'answer_index' => 0, 'explanation' => 'Because.']);
+
+        $language = app(LanguageService::class);
+        $route = $language->route($dev, $se);
+        $this->assertSame([1, 10, 17], $route->keys()->all(), 'Backend-only chapters are not on a Frontend route');
+        $this->assertSame(2, $route[10]['label'], 'the React chapter comes straight after the core for this fellow');
+        $this->assertTrue($language->reachable($dev, $se, 10));
+        $this->assertFalse($language->reachable($dev, $se, 7));
+        $this->assertFalse($language->reachable($dev, $se, 17));
+
+        // Daily words come from the fellow's own pathway only.
+        $daily = $language->dailyWords($dev, $se)->pluck('term.term');
+        $this->assertCount(5, $daily);
+        $this->assertNotContains('Composer', $daily->all());
+
+        $this->actingAs($dev);
+        $this->get(route('language.check', 10))->assertOk()->assertSee('Chapter 2 key-word check');
+        $this->get(route('language.check', 7))->assertRedirect(route('language.index'));
+        $this->get(route('language.moment', 10))->assertOk()->assertSee('Explain how you split the shop into components')->assertSee('Chapter 2');
+        $this->get(route('language.words'))->assertOk()->assertSee('useState')->assertDontSee('Composer');
+        $this->get(route('language.index'))->assertOk()->assertSee('Explain how you split the shop into components')->assertDontSee('Hand your API over to the frontend team');
+
+        // The React project's gate asks for unit 10's check and moment, labelled with the fellow's chapter number.
+        $gate = $language->gate($dev, $react);
+        $this->assertSame(10, $gate['chapter']);
+        $this->assertSame(2, $gate['label']);
+        $this->assertFalse($gate['ok']);
+        $this->assertSame('component_design', $gate['moment']['key']);
+    }
 }

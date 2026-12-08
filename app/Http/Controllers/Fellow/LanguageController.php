@@ -37,8 +37,11 @@ class LanguageController extends Controller
     protected function reachable(Request $request, Track $track, int $chapter): void
     {
         abort_if($chapter < 1, 404);
-        if ($chapter > $this->language->reachedChapter($request->user(), $track)) {
-            abort(redirect()->route('language.index')->with('warning', "Chapter {$chapter} opens when you reach it in your curriculum."));
+        if (!$this->language->reachable($request->user(), $track, $chapter)) {
+            $route = $this->language->route($request->user(), $track);
+            abort(redirect()->route('language.index')->with('warning', $route->has($chapter)
+                ? 'Chapter ' . $route[$chapter]['label'] . ' opens when you reach it in your curriculum.'
+                : 'That chapter is not on your route.'));
         }
     }
 
@@ -75,12 +78,16 @@ class LanguageController extends Controller
         $enabled = $this->language->enabled($track);
         $words = $enabled ? $this->language->words($request->user(), $track) : collect();
         $practisable = $enabled ? $this->language->practisable($track) : collect();
-        $terms = $this->language->terms($track)->values()->map(fn ($t) => $t + ['state' => $practisable->contains($t['key']) ? LanguageService::state($words->get($t['key'])) : null]);
-        $chapters = $track->milestones()->where('is_active', true)->orderBy('sequence_order')->pluck('title')->values();
+        // The chapters on the fellow's own route (on pathway tracks, other pathways' chapters are left out).
+        $chapters = $this->language->route($request->user(), $track);
+        $units = $chapters->keys()->all();
+        $terms = $this->language->terms($track)->filter(fn ($t) => LanguageService::inUnits($t, $units))->values()
+            // Shown under the first of its chapters that is on the fellow's route.
+            ->map(fn ($t) => array_merge($t, ['unit' => collect($t['units'])->first(fn ($u) => in_array($u, $units, true)),
+                'state' => $practisable->contains($t['key']) ? LanguageService::state($words->get($t['key'])) : null]));
 
         return view('fellow.language.words', [
-            'track' => $track, 'terms' => $terms, 'chapters' => $chapters, 'enabled' => $enabled,
-            'reached' => $this->language->reachedChapter($request->user(), $track),
+            'track' => $track, 'terms' => $terms, 'chapters' => $chapters->values(), 'enabled' => $enabled,
             'advertsTotal' => app(\App\Services\GlossaryService::class)->advertsTotal($track),
         ]);
     }
@@ -125,11 +132,11 @@ class LanguageController extends Controller
         $this->reachable($request, $track, $chapter);
         $check = $this->language->startCheck($request->user(), $track, $chapter);
         if (!$check) {
-            return redirect()->route('language.index')->with('warning', "Chapter {$chapter} has no key-word check yet.");
+            return redirect()->route('language.index')->with('warning', 'Chapter ' . $this->language->label($request->user(), $track, $chapter) . ' has no key-word check yet.');
         }
 
         return view('fellow.language.check', [
-            'track' => $track, 'chapter' => $chapter, 'check' => $check, 'settings' => $this->language->settings($track),
+            'track' => $track, 'chapter' => $chapter, 'label' => $this->language->label($request->user(), $track, $chapter), 'check' => $check, 'settings' => $this->language->settings($track),
             'questions' => $this->language->checkQuestions($check)->map(fn ($q) => [
                 'id' => $q->id, 'type' => $q->type,
                 'question_html' => (string) LessonMarkdown::render($q->question),
@@ -155,7 +162,7 @@ class LanguageController extends Controller
         $terms = $this->language->terms($track);
 
         return view('fellow.language.check-result', [
-            'track' => $track, 'check' => $check, 'settings' => $this->language->settings($track),
+            'track' => $track, 'check' => $check, 'label' => $this->language->label($request->user(), $track, (int) $check->chapter), 'settings' => $this->language->settings($track),
             'questions' => $this->language->checkQuestions($check)->map(fn ($q) => [
                 'term' => $terms[$q->term_key]['term'] ?? $q->term_key,
                 'type' => $q->type,
@@ -180,7 +187,7 @@ class LanguageController extends Controller
         $past = LanguageSpeech::where('fellow_id', $request->user()->id)->where('track_id', $track->id)->where('chapter', $chapter)->latest('id')->take(10)->get();
 
         return view('fellow.language.moment', [
-            'track' => $track, 'moment' => $moment, 'content' => $content, 'past' => $past,
+            'track' => $track, 'moment' => $moment, 'content' => $content, 'past' => $past, 'label' => $this->language->label($request->user(), $track, $chapter),
             'terms' => $this->language->terms($track)->filter(fn ($t) => in_array(mb_strtolower($t['term']), array_map('mb_strtolower', (array) ($moment['terms'] ?? [])), true))->values(),
             'canTranscribe' => app(WhisperTranscriber::class)->available(),
         ]);
@@ -190,14 +197,14 @@ class LanguageController extends Controller
     {
         $track = $this->track($request);
         $moment = $this->language->moment($track, $chapter);
-        abort_unless($moment && $chapter <= $this->language->reachedChapter($request->user(), $track), 404);
+        abort_unless($moment && $this->language->reachable($request->user(), $track, $chapter), 404);
         $request->validate([
             'audio' => ['required', 'file', 'max:' . (WhisperTranscriber::MAX_BYTES / 1024),
                 'mimetypes:audio/webm,video/webm,audio/ogg,video/ogg,application/ogg,audio/mp4,video/mp4,audio/x-m4a,audio/m4a,audio/aac,audio/wav,audio/x-wav,audio/wave,audio/vnd.wave,audio/mpeg'],
             'duration_seconds' => ['nullable', 'numeric', 'min:0', 'max:' . (WhisperTranscriber::MAX_SECONDS + 5)],
         ]);
         try {
-            $prompt = 'Umm, so, this is a spoken update by a junior data analyst at Nkwen Traders: ' . implode(', ', array_slice((array) ($moment['terms'] ?? []), 0, 10)) . '.';
+            $prompt = 'Umm, so, this is a spoken update by ' . ($this->language->content($track)['speaker'] ?? 'a junior data analyst at Nkwen Traders') . ': ' . implode(', ', array_slice((array) ($moment['terms'] ?? []), 0, 10)) . '.';
             $result = $whisper->transcribe($request->file('audio'), $prompt);
         } catch (\Throwable $e) {
             Log::warning('Speaking practice transcription failed', ['error' => mb_substr($e->getMessage(), 0, 160)]);
@@ -214,7 +221,7 @@ class LanguageController extends Controller
     {
         $track = $this->track($request);
         $moment = $this->language->moment($track, $chapter);
-        abort_unless($moment && $chapter <= $this->language->reachedChapter($request->user(), $track), 404);
+        abort_unless($moment && $this->language->reachable($request->user(), $track, $chapter), 404);
         $data = $request->validate([
             'transcript' => ['required', 'string', 'min:40', 'max:6000'],
             'mode' => ['required', 'in:voice,typed'],

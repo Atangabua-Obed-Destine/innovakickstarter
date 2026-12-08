@@ -1,0 +1,814 @@
+{
+ "track": "software-engineering",
+ "title": "Speak like a software engineer",
+ "intro": "Strong engineers are not the ones who use the most jargon. They say the status first, use the precise word (\"the endpoint returns 409\", not \"it fails\"), give details others can check, change how they talk for an engineer, a shop manager or a recruiter, never claim more than they tested, and always say what happens next. You will practise exactly that, chapter by chapter, until it is how you naturally talk about your work.",
+ "coach_for": "junior software engineers",
+ "speaker": "a junior software engineer at Nkwen Traders",
+ "standard": [
+  {
+   "key": "correct",
+   "label": "Accurate",
+   "question": "Is it technically right?",
+   "what_it_means": "What you say about the code is true: you describe what it really does, use terms correctly, and never claim something works that you have not checked.",
+   "levels": {
+    "1": "Wrong, or claims things work without any check.",
+    "2": "Mostly right, with a wrong term or an unchecked claim.",
+    "3": "Correct, and claims match what was tested.",
+    "4": "Correct and precise, and says exactly how it was checked."
+   }
+  },
+  {
+   "key": "answer_first",
+   "label": "Point first",
+   "question": "Does the listener get the status or answer in the first sentence?",
+   "what_it_means": "Start with the status, answer or decision (done, not done, blocked, what you recommend), then give the details.",
+   "levels": {
+    "1": "The point is missing or buried at the end.",
+    "2": "The point is there, but after a long story.",
+    "3": "The status or answer comes first.",
+    "4": "First sentence gives the status; everything after supports it, in order."
+   }
+  },
+  {
+   "key": "words",
+   "label": "Right words",
+   "question": "Are the engineering words precise and used correctly?",
+   "what_it_means": "Use the precise word for the thing (status code, endpoint, branch, component, test) instead of \"stuff\" or \"it doesn't work\", and explain a term when the listener may not know it.",
+   "levels": {
+    "1": "Vague words (\"stuff\", \"the thing\", \"it's not working\") or misused terms.",
+    "2": "Some right terms, mixed with vague words or a misused one.",
+    "3": "The right terms, used correctly.",
+    "4": "Precise terms, used naturally, explained when the listener needs it."
+   }
+  },
+  {
+   "key": "listener",
+   "label": "Fits the listener",
+   "question": "Is it said the way this person needs to hear it?",
+   "what_it_means": "Engineers get technical detail; a shop manager gets the effect on their work in plain words; a recruiter gets the problem, your part and the result.",
+   "levels": {
+    "1": "Wrong level: jargon for a manager, or vague for an engineer.",
+    "2": "Partly adapted, but the listener would still be lost or bored.",
+    "3": "The level and detail fit the listener.",
+    "4": "Fits the listener exactly and answers what they care about most."
+   }
+  },
+  {
+   "key": "evidence",
+   "label": "Specific and checkable",
+   "question": "Could someone check what you said?",
+   "what_it_means": "Name the file, endpoint, error message, steps to reproduce, test result or measured number, so others can check it or act on it.",
+   "levels": {
+    "1": "Nothing anyone could check.",
+    "2": "One or two details, but the key ones are missing.",
+    "3": "The important details are there: what, where, and how you know.",
+    "4": "Exactly the details someone needs to check or reproduce it, and nothing extra."
+   }
+  },
+  {
+   "key": "honest_next",
+   "label": "Limits and next step",
+   "question": "Do they say what is not done, the trade-off, and what happens next?",
+   "what_it_means": "Say what is not finished or not known, the trade-off you chose, the risk, and the next step (with who and when if possible).",
+   "levels": {
+    "1": "No limits and no next step, or hides a known problem.",
+    "2": "A next step or a limit, but vague.",
+    "3": "Clear limits or trade-off, and a clear next step.",
+    "4": "Honest limits, the trade-off and its reason, and a concrete next step."
+   }
+  }
+ ],
+ "rating_labels": {
+  "1": "Not yet",
+  "2": "Getting there",
+  "3": "Professional",
+  "4": "Strong"
+ },
+ "guide": {
+  "title": "How software engineers talk",
+  "sections": [
+   {
+    "heading": "1. Say the status first",
+    "body": "Your team lead hears ten updates a day. Start with where things stand: done, not done, blocked, or what you recommend. Then give the details that support it.",
+    "weak": "So I started with the form, then I had a problem with the dates, then I looked online, and I changed some things, and now I think it's maybe almost working?",
+    "strong": "The branch report is done except one bug: Sunday sales are missing. I know why, and I'll have it fixed and tested by this afternoon."
+   },
+   {
+    "heading": "2. Be specific and checkable",
+    "body": "\"It doesn't work\" gives nobody anything to act on. Say what you did, what you expected, what happened instead, and the exact error, file, endpoint or test. Give numbers with their unit.",
+    "weak": "The API is broken, the orders don't go.",
+    "strong": "POST /orders returns 500 when the basket has more than one item. Steps: add Rice 50kg and sugar, press Pay. Expected 201; got 500 with \"Undefined index: qty\" in the log."
+   },
+   {
+    "heading": "3. Use the precise word, and explain it when needed",
+    "body": "Precise words save time: \"the endpoint returns 422\", \"the test is flaky\", \"there's a merge conflict in basket.js\". With people who are not engineers, use the plain meaning, or say the term and explain it in a few words.",
+    "weak": "The thing with the stuff from the server, it does the error sometimes.",
+    "strong": "When the price list is still loading, the page shows an error for a second. It's a loading-state bug: we show the error before the request has finished."
+   },
+   {
+    "heading": "4. Talk to the person in front of you",
+    "body": "The same fix is told three ways. To an engineer: the cause and the change. To a shop manager: what changes for their staff and customers. To a recruiter: the problem, your part and the result.",
+    "weak": "To a branch manager: \"I added a lockForUpdate inside the DB transaction so the race condition can't decrement stock twice.\"",
+    "strong": "To a branch manager: \"Two branches can no longer sell the same last bag of rice. If stock runs out, the second cashier sees a clear 'not enough stock' message straight away.\""
+   },
+   {
+    "heading": "5. Never claim more than you checked",
+    "body": "\"It works\" and \"it's bug-free\" are promises you cannot keep. Say what you checked and how: the tests that pass, the phone you tried, the cases you did not test yet.",
+    "weak": "It's finished and it works perfectly, there are no bugs.",
+    "strong": "All 18 tests pass and I tried the full order on a 360px phone. I haven't tested a slow 3G network yet; that's next."
+   },
+   {
+    "heading": "6. Name the trade-off and the next step",
+    "body": "Every engineering choice costs something. Say what you chose, what you gave up and why. End with what happens next, with who and when if you can.",
+    "weak": "I used local storage because it's good.",
+    "strong": "I kept the basket in local storage so it survives a refresh without a login. The trade-off: it doesn't follow the customer to another phone. If head office wants that, we'll need accounts; I'd suggest it for the next sprint."
+   },
+   {
+    "heading": "7. When you are stuck, ask a good question",
+    "body": "Asking for help is normal; asking well is a skill. Say what you are trying to do, what you tried, the exact error, and the smallest example that shows the problem. Ask early: an hour stuck is a signal, a day is a cost.",
+    "weak": "Nadine, my code is not working, can you help me?",
+    "strong": "Nadine, I'm stuck on the branch filter: when I pick Mile 4, the list is empty. I logged the request and the URL is /products?branch=mile%204, so I think the space is the problem. I tried trim() with no change. Could you look at it for five minutes?"
+   }
+  ],
+  "habits": [
+   "Read error messages out loud exactly. \"It says 422, 'quantity must be at least 1'\" beats \"some error\".",
+   "In code review, ask, don't order: \"Could we name this totalFcfa?\" Mark small points as \"nit:\". Praise what is good, too.",
+   "Write commit messages and pull request titles that say what changed: \"Show 'Out of stock' when quantity is 0\", not \"update\" or \"fix stuff\".",
+   "Say \"I\" for your work and \"we\" for the team's decisions. Describe the problem and the fix; never blame a person.",
+   "Cut filler: \"basically\", \"like\", \"kind of\". A short pause is better than \"umm\"."
+  ]
+ },
+ "moments": [
+  {
+   "chapter": 1,
+   "key": "standup",
+   "title": "Your first stand-up",
+   "situation": "Every morning the Nkwen Traders engineering team has a 10-minute stand-up. Mr. Asong Bertrand, Head of Engineering, asks each person for a quick update.",
+   "audience": "Your team: Mr. Asong Bertrand, Ms. Lum Nadine and the other engineers.",
+   "task": "Give your stand-up update about your first days: what you did yesterday, what you will do today, and anything blocking you. Use your real work from Chapter 1.",
+   "structure": [
+    "Yesterday: what you finished",
+    "Today: what you will do",
+    "Blocked: what is stopping you, or 'nothing blocking me'"
+   ],
+   "seconds": [
+    40,
+    90
+   ],
+   "terms": [
+    "repository",
+    "commit",
+    "terminal",
+    "Node.js",
+    "bug",
+    "stand-up",
+    "blocker"
+   ],
+   "tips": [
+    "Stand-ups are fast: 3 or 4 sentences.",
+    "Name concrete things: the file, the command, the program.",
+    "If something blocks you, say exactly what and who can help."
+   ],
+   "weak": "Good morning. So yesterday I was doing the setup and many things, it was a bit difficult. Today I will continue with the program. I think there is no problem, maybe Git, I don't know.",
+   "strong": "Yesterday I installed VS Code and Node.js, created my GitHub repository and made my first commit. Today I'm writing the checks for Restock Alerts and testing them against the sample stock list. One blocker: git push asks for a password that doesn't work. Could someone show me how to set up a token after the stand-up?"
+  },
+  {
+   "chapter": 2,
+   "key": "ask_for_help",
+   "title": "Ask a senior for help with a bug",
+   "situation": "One of your tests has failed for an hour and you cannot see why. Ms. Lum Nadine, Senior Software Engineer, says: \"Sure, tell me what's going on.\"",
+   "audience": "Ms. Lum Nadine: an experienced engineer with ten minutes to spare.",
+   "task": "Explain a real bug you met in Chapter 2 (or one you could meet): what you were trying to do, what you expected, what happened, what you tried, and your best guess. Then ask for exactly the help you need.",
+   "structure": [
+    "What you are trying to do",
+    "Expected vs actual, with the exact error or value",
+    "What you tried",
+    "Your guess and your question"
+   ],
+   "seconds": [
+    45,
+    100
+   ],
+   "terms": [
+    "function",
+    "unit test",
+    "stack trace",
+    "breakpoint",
+    "debugging",
+    "edge case",
+    "array"
+   ],
+   "tips": [
+    "Quote the exact error or value: it is the most useful thing you can say.",
+    "Say what you already tried, so she doesn't suggest it again.",
+    "End with a clear question."
+   ],
+   "weak": "Nadine, my code doesn't work. The test is red and I don't know why. I tried many things. Can you fix it?",
+   "strong": "I'm writing the weekly branch report function. My unit test expects seven days, but the array has six: Sunday is missing. I set a breakpoint in the loop and the last date never runs, so I think my end condition is off by one. I tried changing < to <= and then Monday appears twice. Could you look at the loop with me?"
+  },
+  {
+   "chapter": 3,
+   "key": "design_for_manager",
+   "title": "Explain your website choices to a branch manager",
+   "situation": "Mr. Kenfack, manager of the Bafoussam branch, looks at the new website on his phone and asks: \"It looks simple. Why did you build it like this?\"",
+   "audience": "Mr. Kenfack: not technical, cares about his customers and their phone data.",
+   "task": "Explain two or three choices in your Chapter 3 website and what each one means for customers. Use plain words; use a technical term only if you explain it.",
+   "structure": [
+    "The main point: who the site is built for",
+    "Two or three choices and what they do for customers",
+    "How you checked it",
+    "What could come next"
+   ],
+   "seconds": [
+    45,
+    100
+   ],
+   "terms": [
+    "responsive design",
+    "mobile-first",
+    "accessibility",
+    "alt text",
+    "Lighthouse",
+    "screen reader"
+   ],
+   "tips": [
+    "Talk about customers, not code.",
+    "If you say a technical word, explain it in a few words.",
+    "One measured number makes it believable."
+   ],
+   "weak": "I used semantic HTML and Flexbox and media queries with mobile-first breakpoints, and the ARIA is fine, and Lighthouse is green, so it's very good.",
+   "strong": "It's built for customers on cheap phones with costly data. It loads fast because the pictures are small, and the layout fits a small screen first, then grows on a computer. Customers who are blind can use it too: every picture has a short description their phone reads out. I checked it with Google's Lighthouse tool and it scored 96 for accessibility. Next, I'd like to test it with a few of your customers."
+  },
+  {
+   "chapter": 4,
+   "key": "feature_demo",
+   "title": "Demo a feature to the person who asked for it",
+   "situation": "Mrs. Enow Patience, manager of the Nkwen branch, asked for a catalogue where customers can search and build a basket. She has five minutes before the shop opens.",
+   "audience": "Mrs. Enow Patience: not technical, wants to know what customers can do now.",
+   "task": "Demo your Chapter 4 catalogue as if she is watching: what a customer can do, one rule that protects the shop, what is not done yet, and what you need from her.",
+   "structure": [
+    "What a customer can do now",
+    "Show it in steps",
+    "One rule that protects the shop",
+    "What's not done, and your question"
+   ],
+   "seconds": [
+    50,
+    110
+   ],
+   "terms": [
+    "user story",
+    "state",
+    "event",
+    "localStorage",
+    "edge case"
+   ],
+   "tips": [
+    "Narrate actions: \"I type 'rice', and the list filters straight away.\"",
+    "One rule is enough: explain why it matters to her.",
+    "End with a question she can answer."
+   ],
+   "weak": "So this is the catalogue. I made the DOM with createElement and there is an event listener on the input. The basket is in localStorage. That's it, it's finished.",
+   "strong": "Customers can now find a product, see if it's in stock at Nkwen, and build a basket before they come in. Watch: I type 'rice', and only rice products stay. I add two bags, and the total updates in FCFA. If I try to add more than the shop has, the basket stops me, so nobody is promised stock we don't have. The basket is still there if the customer closes the page. It's not live yet: orders still go by phone. Which products should appear first?"
+  },
+  {
+   "chapter": 5,
+   "key": "explain_error",
+   "title": "Explain an error to a colleague who isn't technical",
+   "situation": "A cashier at Mile 4 calls: \"A customer tried to order online and the page said the order was refused. Is the website broken?\"",
+   "audience": "A cashier: not technical, has a customer waiting.",
+   "task": "Explain, in plain words, what the website does when it sends an order and what the different answers from head office's system mean (accepted, wrong details, not enough stock). Tell her what to do now.",
+   "structure": [
+    "Answer her question first: broken or not",
+    "What the message means, in plain words",
+    "What she can do now",
+    "What you will check"
+   ],
+   "seconds": [
+    40,
+    90
+   ],
+   "terms": [
+    "API",
+    "HTTP request",
+    "status code",
+    "409",
+    "422",
+    "error state"
+   ],
+   "tips": [
+    "Answer \"is it broken?\" in the first sentence.",
+    "Translate codes into what happened: \"not enough stock\", not \"409\".",
+    "Give her one action she can take right now."
+   ],
+   "weak": "No, it's not broken, it's a 409 from the API because of the POST, it's a conflict status code. Or maybe a 422. You need to check the request body.",
+   "strong": "The website isn't broken: it refused the order on purpose. When the site sends an order, head office's system checks it. This message means there wasn't enough stock at that branch for the quantity asked. The customer can order fewer, or pick another branch that has it. I'll check the stock numbers for Mile 4 to make sure they're right and call you back in ten minutes."
+  },
+  {
+   "chapter": 6,
+   "key": "pr_walkthrough",
+   "title": "Walk a teammate through your pull request",
+   "situation": "Your partner opens your pull request and says on a call: \"Before I review it, walk me through it.\"",
+   "audience": "Your partner: an engineer who knows the repository but not your change.",
+   "task": "Explain your Chapter 6 pull request: what it changes and why, how you tested it, anything you are unsure about, and what you want their review to focus on.",
+   "structure": [
+    "What the change does, in one sentence",
+    "Why it is needed",
+    "How you tested it",
+    "Where you want their eyes"
+   ],
+   "seconds": [
+    45,
+    100
+   ],
+   "terms": [
+    "pull request",
+    "feature branch",
+    "merge conflict",
+    "code review",
+    "commit",
+    "branch protection"
+   ],
+   "tips": [
+    "One sentence summary first, like a good PR title.",
+    "Mention the tests you added.",
+    "Point the reviewer to the part you are least sure about."
+   ],
+   "weak": "OK so I did a lot of changes in many files, it's the feature. There was a conflict but I fixed it. You can look at everything.",
+   "strong": "This pull request adds the branch filter to the team site: pick a branch and only its products show. We need it because staff at each branch only care about their own stock. I added four tests, including an empty branch. While rebasing I had a merge conflict in products.js with your sorting change; I kept both, and your sort test still passes. Please look hardest at how I read the branch from the URL; I'm not sure it's the cleanest way."
+  },
+  {
+   "chapter": 7,
+   "key": "api_walkthrough",
+   "title": "Hand your API over to the frontend team",
+   "situation": "The frontend engineers will build the shop on your Products API. Ms. Lum Nadine sets up a short call: \"Tell them what they need to use it.\"",
+   "audience": "Frontend engineers: technical, but they have not seen your code.",
+   "task": "Present your Products API to the people who will use it: the base URL, the main endpoints, what a response looks like, the errors they must handle, how you tested it, and what is not done.",
+   "structure": [
+    "What the API gives them and where it lives",
+    "Main endpoints and the response shape",
+    "Errors they must handle",
+    "How you tested it, and limits"
+   ],
+   "seconds": [
+    60,
+    120
+   ],
+   "terms": [
+    "endpoint",
+    "route",
+    "controller",
+    "validation",
+    "middleware",
+    "feature test",
+    "status code"
+   ],
+   "tips": [
+    "Think like the user of your API: what do they need first?",
+    "Say the error codes they must handle and when they happen.",
+    "Be honest about limits such as a free host that sleeps."
+   ],
+   "weak": "I made the API with Laravel, there are routes and controllers, it's all working. You can just call it, it returns JSON.",
+   "strong": "The Products API is live and the contract checker passes all its checks. GET /products returns a list of products with id, name, price in FCFA and stock by branch; you can filter with ?branch= and ?search=. Creating or changing a product needs the staff token, and bad input returns 422 with a message for each field. Every endpoint has feature tests. One limit: the free host sleeps, so the first request after a quiet hour can take up to a minute. Please show a loading state for that."
+  },
+  {
+   "chapter": 8,
+   "key": "integrity_decision",
+   "title": "Explain how your API protects the stock",
+   "situation": "Mr. Asong Bertrand remembers the day two branches promised the last bag of rice to two customers. He asks you: \"How do you know that can't happen with your Orders API?\"",
+   "audience": "Mr. Asong Bertrand, Head of Engineering: technical, wants proof, not promises.",
+   "task": "Explain how your Orders & Inventory API keeps stock correct when two orders arrive at the same time, and when an order is retried. Say how you proved it, and any limit.",
+   "structure": [
+    "The answer: what is guaranteed",
+    "How it works, step by step",
+    "How you proved it",
+    "What is still a risk"
+   ],
+   "seconds": [
+    60,
+    120
+   ],
+   "terms": [
+    "database transaction",
+    "race condition",
+    "lockForUpdate",
+    "rollback",
+    "409",
+    "foreign key"
+   ],
+   "tips": [
+    "Start with the guarantee in one sentence.",
+    "Explain the mechanism in plain steps before naming it.",
+    "Proof means a test or a reproduced scenario."
+   ],
+   "weak": "I used transactions so it's safe now. It can't happen anymore, I'm sure.",
+   "strong": "Two orders can no longer take the same last bag. Each order reads and reduces stock inside one database transaction, and the stock rows are locked while it runs, so a second order waits instead of reading old numbers. If there isn't enough stock, the whole order rolls back and the API returns 409, so nothing is half-saved. I proved it with a feature test that sends two orders for the last bag: one gets 201, the other 409, and stock never goes below zero. The risk left: we only tested it on one server."
+  },
+  {
+   "chapter": 9,
+   "key": "security_briefing",
+   "title": "Brief your lead on security before going live",
+   "situation": "Before the staff API goes live, Mr. Asong Bertrand holds a security review: \"Who can do what, how do we know a payment is real, and what worries you?\"",
+   "audience": "Mr. Asong Bertrand: technical, responsible for the company's money and data.",
+   "task": "Brief him on your Secure Multi-Role Staff API: how staff log in, what each role can and cannot do, how a mobile-money payment is confirmed, how you tested it, and the risks you still see.",
+   "structure": [
+    "Overall: ready or not, in one sentence",
+    "Login and roles",
+    "How payments are confirmed",
+    "Tests, and the risks left"
+   ],
+   "seconds": [
+    60,
+    130
+   ],
+   "terms": [
+    "authentication",
+    "authorization",
+    "401",
+    "403",
+    "bcrypt",
+    "signature",
+    "rate limiting",
+    "policy"
+   ],
+   "tips": [
+    "Separate who you are (401) from what you may do (403).",
+    "Never say \"it's 100% secure\": say what you checked.",
+    "Name the biggest remaining risk and what you'd do about it."
+   ],
+   "weak": "It's secure now, I added login and JWT and the passwords are encrypted. Payments work. No problem.",
+   "strong": "It's ready for a pilot, with one risk I'd like us to decide on. Staff log in with a token; passwords are hashed with bcrypt, never stored. A cashier can only sell at her own branch: anything else returns 403, and no token returns 401. An order is marked paid only when the mobile-money callback has a valid signature; I tested a fake callback and it's refused. Login is rate-limited. The risk: tokens don't expire yet. I'd set them to expire after a working day before the full launch."
+  },
+  {
+   "chapter": 10,
+   "key": "component_design",
+   "title": "Explain how you split the shop into components",
+   "situation": "Ms. Lum Nadine reviews your React shop: \"Walk me through your components. Why did you split it like this, and where does the state live?\"",
+   "audience": "Ms. Lum Nadine: senior engineer, wants to see you think, not just code.",
+   "task": "Explain the component structure of your React shop: the main components, which one owns the state and why, how data flows down and changes come back up, and one thing you would change.",
+   "structure": [
+    "The structure in one sentence",
+    "The main components and their jobs",
+    "Where the state lives, and why",
+    "One thing you'd change"
+   ],
+   "seconds": [
+    50,
+    120
+   ],
+   "terms": [
+    "component",
+    "prop",
+    "state",
+    "useState",
+    "JSX",
+    "re-render"
+   ],
+   "tips": [
+    "Describe the tree from the top down.",
+    "Give the reason for each decision: \"because both the list and the basket need it\".",
+    "Naming a weakness shows judgement."
+   ],
+   "weak": "I have many components, like ProductCard and Basket and others. I used useState everywhere. React is good for that.",
+   "strong": "The shop is one App component with three children: the filters, the product list and the basket. The basket items live as state in App, because both the list (to show 'in basket') and the basket need them; they get the data as props and send changes back up through functions like addToBasket. Search text lives in the filters, because nobody else needs it. One thing I'd change: App passes props three levels down to the quantity buttons; if it grows, I'd move the basket into a context."
+  },
+  {
+   "chapter": 11,
+   "key": "bug_report_fix",
+   "title": "Report a bug you found and fixed",
+   "situation": "During testing, the checkout showed the wrong total for a few minutes on the preview link. You fixed it. Mr. Asong Bertrand asks for a short summary in the team call.",
+   "audience": "Mr. Asong Bertrand and the team: technical, want the facts and the lesson.",
+   "task": "Report a real or realistic bug like an incident: what happened and who was affected, the cause, the fix, how you know it is fixed, and what stops it from happening again.",
+   "structure": [
+    "What happened and the impact",
+    "The cause",
+    "The fix and how you checked it",
+    "How we prevent it next time"
+   ],
+   "seconds": [
+    50,
+    120
+   ],
+   "terms": [
+    "TypeScript",
+    "type checker",
+    "union type",
+    "useEffect",
+    "reducer",
+    "single-page app"
+   ],
+   "tips": [
+    "Facts first, no blame: \"the code did X\", not \"someone did X\".",
+    "Say how you confirmed the fix.",
+    "The prevention step is the most valuable part."
+   ],
+   "weak": "There was a small bug but it's fixed now, it was a mistake in the code. Sorry. It's working.",
+   "strong": "For about ten minutes on the preview link, the checkout showed totals without the delivery fee. No real customers were affected. The cause: the API returns the fee as a string, and we added it to a number, so '500' was joined as text and then dropped. I fixed it by converting the API data in one place, and gave the order a type, so TypeScript now flags any total that isn't a number. A new test covers it. To prevent it, all API responses will go through the same typed function."
+  },
+  {
+   "chapter": 12,
+   "key": "quality_report",
+   "title": "Prove the shop is ready, with numbers",
+   "situation": "Before the radio advert, Mr. Asong Bertrand asks: \"Is the shop ready for thousands of people on cheap phones? I don't want 'it feels fast'.\"",
+   "audience": "Mr. Asong Bertrand: technical, decides whether to launch.",
+   "task": "Report the quality of your production shop with measured numbers: performance, accessibility, tests and CI, what you changed to get there, what is still weak, and your recommendation.",
+   "structure": [
+    "Your recommendation first",
+    "The numbers, before and after",
+    "What you changed",
+    "What is still weak, and next steps"
+   ],
+   "seconds": [
+    60,
+    120
+   ],
+   "terms": [
+    "Lighthouse",
+    "Core Web Vitals",
+    "CI",
+    "accessibility",
+    "preview deploy",
+    "GitHub Actions"
+   ],
+   "tips": [
+    "Lead with go or no-go.",
+    "Give before-and-after numbers with their units.",
+    "Say how you measured: device, network, tool."
+   ],
+   "weak": "Yes it's ready, it's very fast now and everything is tested. I optimised a lot.",
+   "strong": "I recommend we launch. On a mid-range phone over slow 3G, Lighthouse Performance went from 58 to 92 and Accessibility is 97. The biggest win was loading product images only when they scroll into view, which cut the first page from 2.1 MB to 400 KB. All 40 tests run in CI on every pull request, and each one gets a preview link. Still weak: the checkout page scores 85 because of the payment script. I'll try loading it only on that page next week."
+  },
+  {
+   "chapter": 13,
+   "key": "layout_fix",
+   "title": "Explain a layout problem you fixed on a real phone",
+   "situation": "On Ms. Bih Doris's small phone, the order screen of the reps' app was cut off. You fixed it. Ms. Lum Nadine asks: \"What was wrong, and how do you know it's fixed on every phone?\"",
+   "audience": "Ms. Lum Nadine: senior engineer who knows Flutter.",
+   "task": "Explain a real or realistic layout or state problem from your app: what the user saw, why it happened, how you fixed it, and how you checked it on small and large screens.",
+   "structure": [
+    "What the user saw, on which device",
+    "Why it happened",
+    "The fix",
+    "How you checked it"
+   ],
+   "seconds": [
+    45,
+    110
+   ],
+   "terms": [
+    "widget",
+    "StatefulWidget",
+    "setState",
+    "widget test",
+    "Future"
+   ],
+   "tips": [
+    "Name the device and screen width.",
+    "Explain the cause in one sentence before the fix.",
+    "Say how you checked: emulator sizes, real phone, test."
+   ],
+   "weak": "The screen was broken on her phone so I changed some widgets and now it's OK.",
+   "strong": "On a 360-pixel phone the order screen overflowed: the Send button was pushed off the bottom and Flutter showed the yellow-and-black stripes. The form was a Column with a fixed-height image above it, so on small screens there was no room. I made the form scroll and let the image shrink. I checked it on a 360-pixel emulator, on a large tablet size and on Doris's real phone, and added a widget test that builds the screen at 360 pixels wide."
+  },
+  {
+   "chapter": 14,
+   "key": "offline_explain",
+   "title": "Explain offline orders to the sales team",
+   "situation": "After the lost and doubled orders, the sales reps are worried. Ms. Bih Doris asks: \"If the network drops when I press Send, what happens to my order now?\"",
+   "audience": "Ms. Bih Doris and the other reps: not technical, on the road all day.",
+   "task": "Explain how your app now handles orders with no network: what the rep sees, what the app does when the signal returns, why an order can never arrive twice, and what the rep should still do.",
+   "structure": [
+    "The reassurance, in one sentence",
+    "What you see when there's no network",
+    "What happens when the signal returns",
+    "What you still need to do"
+   ],
+   "seconds": [
+    45,
+    100
+   ],
+   "terms": [
+    "offline-first",
+    "sync",
+    "idempotent"
+   ],
+   "tips": [
+    "Speak from the rep's side: what she sees and does.",
+    "Explain the safety idea without jargon.",
+    "Give her one simple thing to check."
+   ],
+   "weak": "The app is offline-first now with an outbox and an Idempotency-Key, so the sync is idempotent. No duplicates.",
+   "strong": "Your orders are safe now, even with no network. When you press Send with no signal, the order is saved on your phone and shows 'Waiting to send'. As soon as the signal returns, the app sends it by itself. Each order carries its own number, so if it's sent twice, head office recognises it and keeps only one: Tamfu & Sons will never get 20 bags instead of 10 again. One thing to do: before you end your day, check that no order still says 'Waiting to send'."
+  },
+  {
+   "chapter": 15,
+   "key": "release_update",
+   "title": "Announce a release",
+   "situation": "Version 1.1 of the reps' app is ready. Mr. Asong Bertrand asks you to announce it at the Monday meeting with the reps and branch managers.",
+   "audience": "Sales reps, branch managers and Mr. Asong: mostly not technical.",
+   "task": "Announce your release: what is new for the reps, how to install or update it, what permissions it will ask for and why, known issues, and how to report a problem.",
+   "structure": [
+    "What's new, in one sentence",
+    "How to install or update",
+    "Permissions and why",
+    "Known issues and how to report problems"
+   ],
+   "seconds": [
+    50,
+    110
+   ],
+   "terms": [
+    "APK",
+    "permissions",
+    "signing",
+    "app bundle"
+   ],
+   "tips": [
+    "Lead with the benefit for reps.",
+    "Explain each permission by what it's for.",
+    "Known issues build trust: name them."
+   ],
+   "weak": "Version 1.1 is out, it has many new features and improvements. Download the APK and install it. It should work fine.",
+   "strong": "Version 1.1 lets you take payment by mobile money and photograph receipts right in the app. To install it, open the link I'll send on WhatsApp and tap Update; your saved orders stay. The app will ask for the camera, only for receipt photos, and for notifications, only for reminders about unsent orders. One known issue: on very old Android phones the receipt photo can take a few seconds. If anything goes wrong, use 'Report a problem' in the menu, or call me."
+  },
+  {
+   "chapter": 16,
+   "key": "architecture_walkthrough",
+   "title": "Walk a new teammate through the whole app",
+   "situation": "A new engineer joins the team on Monday and will work on Nkwen Online Orders. Ms. Lum Nadine asks you to give them a 2-minute tour of how the app fits together.",
+   "audience": "A new engineer: technical, new to this app.",
+   "task": "Explain the architecture of your full app: the main parts and how a customer's order travels through them, how they are connected safely, how it is tested and deployed, and where a newcomer should start.",
+   "structure": [
+    "The app in one sentence",
+    "How an order travels through the parts",
+    "How it's connected, tested and deployed",
+    "Where to start"
+   ],
+   "seconds": [
+    60,
+    130
+   ],
+   "terms": [
+    "CORS",
+    "environment variable",
+    "E2E",
+    "Playwright",
+    "TLS",
+    "preflight"
+   ],
+   "tips": [
+    "Follow one request from click to database and back.",
+    "Mention configuration a newcomer will trip over.",
+    "End with a concrete first task."
+   ],
+   "weak": "It's React and Laravel and MySQL. The frontend calls the backend. Everything is on GitHub, you can read the code.",
+   "strong": "Nkwen Online Orders is a React shop that talks to a Laravel API with a MySQL database, both live. When a customer orders, the shop sends POST /orders to the API; the API checks stock in a transaction and answers 201, 422 or 409, and the shop shows the result. The API only accepts calls from the shop's domain, which is set with CORS, and each side reads its URLs and secrets from environment variables, never from the code. Playwright tests the full journey in a real browser on every pull request. Start with the README, then run the E2E tests locally."
+  },
+  {
+   "chapter": 17,
+   "key": "sprint_review",
+   "title": "Present your part at the sprint review",
+   "situation": "End of sprint one. Your squad shows the Nkwen orders platform to Mr. Asong Bertrand. Each member presents their own part, then the squad holds a short retrospective.",
+   "audience": "Mr. Asong Bertrand (acting as product owner) and your squad.",
+   "task": "Present your part of the sprint: the user stories you delivered and how they meet the acceptance criteria, what was not finished and why, how it was tested, and one honest point for the retrospective.",
+   "structure": [
+    "What you delivered, by user story",
+    "How you know it's done",
+    "What's not done, and why",
+    "One retrospective point"
+   ],
+   "seconds": [
+    60,
+    130
+   ],
+   "terms": [
+    "sprint",
+    "user story",
+    "acceptance criteria",
+    "definition of done",
+    "contract test",
+    "retrospective",
+    "backlog"
+   ],
+   "tips": [
+    "Talk in user stories, not files.",
+    "\"Done\" means it meets the definition of done, not \"I wrote code\".",
+    "A good retro point is specific and kind."
+   ],
+   "weak": "I did the backend part, it's mostly done, there are some small things left. The sprint was good, the team was nice.",
+   "strong": "I delivered two of my three user stories. Branch managers can now see their branch's orders, filtered by status; it meets all four acceptance criteria and passes the contract tests in CI. Reps' orders now show up on the dashboard within a minute. Not done: the CSV export. I underestimated the date filters, so I've moved it to the backlog for sprint two. For the retro: we agreed the API contract on day one, and that saved us; next sprint I'd like us to review pull requests within a day, because two of mine waited three days."
+  },
+  {
+   "chapter": 18,
+   "key": "interview_project",
+   "title": "\"Tell me about a project you're proud of\"",
+   "situation": "A real interview. The hiring manager at a software company says: \"Tell me about a project you're proud of. What was your part, and what would you do differently?\"",
+   "audience": "A hiring manager: technical, has read your CV, judging how you think and communicate.",
+   "task": "Answer about your best project from the track: the problem and who it was for, your part, one technical decision and its trade-off, the result and how you know, and what you would do differently.",
+   "structure": [
+    "Situation: the problem and who had it",
+    "Task and action: your part and one decision",
+    "Result: with evidence",
+    "What you'd do differently"
+   ],
+   "seconds": [
+    75,
+    150
+   ],
+   "terms": [
+    "STAR",
+    "trade-off",
+    "system design",
+    "API",
+    "code review"
+   ],
+   "tips": [
+    "Say \"I\" for your part, \"we\" for the team's.",
+    "One decision with a clear trade-off beats a list of tools.",
+    "Have a number or proof for the result."
+   ],
+   "weak": "I did a lot of projects at Innova. I built a website and an API and an app with React and Laravel and Flutter. I learned a lot and I'm a fast learner and team player.",
+   "strong": "I'm proudest of the orders API for a retail company with five branches. Two branches were selling the same last items, which cost them customers. I designed and built the Orders and Inventory API in Laravel and MySQL. The key decision was to take stock inside a database transaction with row locks: it's slower under heavy load, but the shop said a wrong sale was worse than a short wait. A test with two orders for the last item proves only one succeeds, and the API passes an automatic contract check live. Next time, I'd add monitoring from day one: we found one slow query only after users reported it."
+  }
+ ],
+ "capabilities": [
+  {
+   "chapter": 1,
+   "title": "You can give a clear stand-up update in an engineering team"
+  },
+  {
+   "chapter": 2,
+   "title": "You can ask a senior for help with a bug the professional way"
+  },
+  {
+   "chapter": 3,
+   "title": "You can explain technical choices to someone who isn't technical"
+  },
+  {
+   "chapter": 4,
+   "title": "You can demo a feature to the person who asked for it"
+  },
+  {
+   "chapter": 5,
+   "title": "You can explain an error and what to do about it, in plain words"
+  },
+  {
+   "chapter": 6,
+   "title": "You can walk a teammate through your pull request"
+  },
+  {
+   "chapter": 7,
+   "title": "You can hand an API over to the engineers who will use it"
+  },
+  {
+   "chapter": 8,
+   "title": "You can explain and prove how your system keeps data correct"
+  },
+  {
+   "chapter": 9,
+   "title": "You can brief a lead on security, honestly, before going live"
+  },
+  {
+   "chapter": 10,
+   "title": "You can explain your component design and where state lives"
+  },
+  {
+   "chapter": 11,
+   "title": "You can report a bug like an incident: impact, cause, fix, prevention"
+  },
+  {
+   "chapter": 12,
+   "title": "You can prove quality with measured numbers and recommend a decision"
+  },
+  {
+   "chapter": 13,
+   "title": "You can explain a mobile layout fix and how you checked it"
+  },
+  {
+   "chapter": 14,
+   "title": "You can explain a technical safety idea to people on the road"
+  },
+  {
+   "chapter": 15,
+   "title": "You can announce a release clearly to users and managers"
+  },
+  {
+   "chapter": 16,
+   "title": "You can walk a new teammate through a whole system"
+  },
+  {
+   "chapter": 17,
+   "title": "You can present your sprint work and give an honest retrospective point"
+  },
+  {
+   "chapter": 18,
+   "title": "You can tell the story of your best project in an interview"
+  }
+ ],
+ "check": {
+  "questions": 10,
+  "pass_percent": 80,
+  "own_percent": 70
+ },
+ "example_note": "The names, numbers and results in these examples are made up to show how to speak. Use the real details from your own work."
+}
