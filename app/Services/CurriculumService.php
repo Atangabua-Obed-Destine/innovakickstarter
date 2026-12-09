@@ -1011,7 +1011,10 @@ class CurriculumService
         return [
             'track' => $track,
             'completion_rate' => $this->curriculumRepository->getTrackCompletionRate($track),
-            'active_fellows' => (clone $rows)->where('p.updated_at', '>=', now()->subDays(14))->distinct()->count('p.fellow_id'),
+            // Fellows on this track with a real learning day in the last 14 days (progress rows also change when content is republished).
+            'active_fellows' => \App\Models\FellowActivityDay::where('day', '>=', now()->subDays(14)->toDateString())
+                ->whereIn('fellow_id', \App\Models\FellowTrack::where('track_id', $track->id)->where('status', 'approved')->select('fellow_id'))
+                ->distinct()->count('fellow_id'),
             'avg_completion_time' => round((float) $avgDays, 1),
             'completed_count' => $count([CurriculumStatus::COMPLETED]),
             'in_progress_count' => $count([CurriculumStatus::IN_PROGRESS]),
