@@ -24,6 +24,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'active.track' => \App\Http\Middleware\ResolveActiveTrack::class,
             'internship.approved' => \App\Http\Middleware\EnsureInternshipApproved::class,
         ]);
+        // Sign out switched-off and suspended accounts at once, not only at their next sign-in.
+        $middleware->web(append: [\App\Http\Middleware\EnsureAccountUsable::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

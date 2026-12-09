@@ -667,7 +667,7 @@
              class="relative bg-dark-800 border border-dark-700 rounded-xl shadow-xl max-w-lg w-full p-6">
             <h3 class="text-lg font-semibold text-white mb-1">Update Employment Outcome</h3>
             <p class="text-dark-400 text-sm mb-4" x-text="fellowName"></p>
-            <form :action="'{{ route('admin.programs.update-outcome', [$program, '']) }}/' + fellowId" method="POST">
+            <form :action="'{{ route('admin.programs.update-outcome', [$program, '__FELLOW__']) }}'.replace('__FELLOW__', fellowId)" method="POST">
                 @csrf
                 @method('PUT')
                 <div class="space-y-4">

@@ -788,6 +788,14 @@
                 <a href="{{ route('standing.show') }}" class="btn btn-primary whitespace-nowrap">See what to do</a>
             </div>
         @endif
+        @php $teamHold = app(\App\Services\SanctionService::class)->activeHold($user); @endphp
+        @if($teamHold)
+            <div class="p-5 rounded-xl border bg-orange-500/10 border-orange-500/30">
+                <p class="text-orange-300 font-semibold">⏸️ The team has put your progress on hold{{ $teamHold->ends_at ? ' until ' . $teamHold->ends_at->format('j M Y') : '' }}</p>
+                <p class="text-dark-300 text-sm mt-1">Reason: {{ $teamHold->reason }}</p>
+                <p class="text-dark-400 text-sm mt-1">You can still read lessons, review and ask for help, but starting and submitting work waits until the hold ends. Talk to the team through 🙋 Ask a human.</p>
+            </div>
+        @endif
         <a href="{{ route('standing.show') }}" class="card p-5 block hover:border-primary-500/40">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <div>

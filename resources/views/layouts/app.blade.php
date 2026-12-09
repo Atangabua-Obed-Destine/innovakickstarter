@@ -131,17 +131,21 @@
             <!-- Global Track Switcher (Fellow only) -->
             @include('partials.track-switcher')
 
-            <!-- Search -->
-            <div class="hidden md:block relative">
-                <input 
-                    type="text" 
-                    placeholder="Search..." 
-                    class="w-64 pl-10 pr-4 py-2 bg-dark-800 border border-dark-700 rounded-lg text-sm text-dark-100 placeholder-dark-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                >
-                <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-dark-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                </svg>
-            </div>
+            <!-- Search (admins: find a fellow) -->
+            @if(auth()->user()->hasRole('admin'))
+                <form method="GET" action="{{ route('admin.fellows.index') }}" class="hidden md:block relative">
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ request()->routeIs('admin.fellows.index') ? request('search') : '' }}"
+                        placeholder="Find a fellow..."
+                        class="w-64 pl-10 pr-4 py-2 bg-dark-800 border border-dark-700 rounded-lg text-sm text-dark-100 placeholder-dark-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    >
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-dark-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </form>
+            @endif
 
             <!-- Notifications -->
             <div class="relative" x-data="{ showNotifications: false }" @click.away="showNotifications = false">
@@ -193,11 +197,9 @@
                             </div>
                         @endforelse
                     </div>
-                    @if(auth()->user()->notifications()->count() > 5 && Route::has('notifications.index'))
-                        <div class="px-4 py-2 border-t border-dark-700 text-center">
-                            <a href="{{ route('notifications.index') }}" class="text-xs text-primary-400 hover:text-primary-300 font-medium">View all notifications</a>
-                        </div>
-                    @endif
+                    <div class="px-4 py-2 border-t border-dark-700 text-center">
+                        <a href="{{ route('notifications.index') }}" class="text-xs text-primary-400 hover:text-primary-300 font-medium">View all notifications</a>
+                    </div>
                 </div>
             </div>
 
@@ -269,6 +271,9 @@
     
     <!-- Canvas Confetti CDN -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Pop-up messages from the team -->
+    @include('partials.announcement-modal')
 
     <!-- Additional Scripts -->
     @stack('scripts')

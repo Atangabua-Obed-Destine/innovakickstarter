@@ -60,6 +60,12 @@
             <a href="{{ route('standing.show') }}" class="btn-primary text-sm">What to do</a>
         </div>
     @endif
+    @php $teamHold = app(\App\Services\SanctionService::class)->activeHold(auth()->user()); @endphp
+    @if($teamHold)
+        <div class="p-4 rounded-xl border bg-orange-500/10 border-orange-500/30">
+            <p class="text-orange-300 text-sm"><strong>⏸️ Progress on hold by the team{{ $teamHold->ends_at ? ' until ' . $teamHold->ends_at->format('j M Y') : '' }}.</strong> Reason: {{ $teamHold->reason }} You can read lessons, review and ask for help, but starting and submitting activities waits until the hold ends.</p>
+        </div>
+    @endif
     @if($baseGaps && !$orientationRequired)
         <a href="{{ route($baseGaps === ['skills check'] ? 'base-camp.check' : 'base-camp.index') }}" class="ch0 flex flex-wrap items-center gap-3 hover:border-primary-400">
             <span class="text-2xl">⛺</span>

@@ -218,7 +218,7 @@ class AccountabilityService
             ->count();
 
         $totalReviews = AccountabilityPair::where('track_id', $track->id)
-            ->sum('reviews_completed');
+            ->sum('reviews_exchanged');
 
         $enrolledFellows = FellowTrack::where('track_id', $track->id)->count();
 

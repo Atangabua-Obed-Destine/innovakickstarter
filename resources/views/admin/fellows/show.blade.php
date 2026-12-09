@@ -3,499 +3,492 @@
 @section('title', 'Fellow: ' . $fellow->name)
 
 @section('content')
-<div class="space-y-6" x-data="fellowManager()">
-    <!-- Page Header -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+@php
+    $flagStyle = [
+        'red' => 'border-red-500/40 bg-red-500/10 text-red-300',
+        'orange' => 'border-orange-500/40 bg-orange-500/10 text-orange-300',
+        'amber' => 'border-amber-500/40 bg-amber-500/10 text-amber-300',
+        'blue' => 'border-blue-500/40 bg-blue-500/10 text-blue-300',
+    ];
+    $chapters = collect($o['chapters']);
+    $current = $chapters->firstWhere('state', 'current');
+    $required = $chapters->whereIn('role', [null, 'core', 'major']);
+    $doneTotal = $required->sum('done');
+    $reqTotal = $required->sum('total');
+    $lastWeek = $o['weeks']->first();
+    $statusBadge = fn ($s) => match ($s?->value ?? $s) {
+        'completed', 'approved', 'paid', 'present', 'met' => 'badge-success',
+        'submitted', 'peer_review', 'under_review', 'pending', 'in_progress', 'scheduled', 'partially_paid', 'late' => 'badge-primary',
+        'rejected', 'overdue', 'absent', 'no_show', 'cancelled', 'changes_requested', 'needs_revision' => 'badge-danger',
+        default => 'badge-warning',
+    };
+    $tabs = ['learning' => '📚 Learning', 'practice' => '🏋️ Practice', 'weeks' => '📏 Weekly bar & attendance', 'interviews' => '🎤 Interviews & projects', 'money' => '💰 Fees', 'messages' => '💬 Messages & sanctions', 'history' => '🕓 Score history'];
+@endphp
+
+<div class="space-y-6" x-data="{ tab: (location.hash || '#learning').slice(1), modal: null, level: 'warning' }" x-init="$watch('tab', t => history.replaceState(null, '', '#' + t))">
+
+    {{-- Header --}}
+    <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
         <div>
             <nav class="text-sm text-dark-400 mb-2">
-                <a href="{{ route('admin.dashboard') }}" class="hover:text-white">Admin</a>
-                <span class="mx-2">›</span>
-                <a href="{{ route('admin.fellows.index') }}" class="hover:text-white">Fellows</a>
-                <span class="mx-2">›</span>
-                <span class="text-dark-300">{{ $fellow->name }}</span>
+                <a href="{{ route('admin.fellows.index') }}" class="hover:text-white">Fellows</a> <span class="mx-1">›</span> <span class="text-dark-300">{{ $fellow->name }}</span>
             </nav>
-            <h1 class="text-2xl font-bold text-white">Fellow Profile</h1>
+            <div class="flex flex-wrap items-center gap-3">
+                <h1 class="text-2xl font-bold text-white">{{ $fellow->name }}</h1>
+                @if(!$fellow->is_active)
+                    <span class="badge badge-danger">Switched off</span>
+                @elseif($fellow->suspended_at)
+                    <span class="badge badge-danger">Suspended</span>
+                @else
+                    <span class="badge badge-success">Active</span>
+                @endif
+            </div>
+            <p class="text-dark-400 text-sm mt-1">
+                {{ $fellow->email }}@if($fellow->phone) · <a href="tel:{{ $fellow->phone }}" class="hover:text-white">{{ $fellow->phone }}</a> · <a href="https://wa.me/{{ preg_replace('/\D/', '', $fellow->phone) }}" target="_blank" rel="noopener" class="text-green-400 hover:text-green-300">WhatsApp</a>@endif
+            </p>
         </div>
-        <div class="flex gap-2">
-            <form action="{{ route('admin.fellows.toggle-status', $fellow) }}" method="POST" class="inline">
+        <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary" @click="modal = 'message'">💬 Message</button>
+            <button type="button" class="btn btn-secondary" @click="modal = 'note'">📝 Note / follow-up</button>
+            <button type="button" class="btn btn-secondary" @click="modal = 'sanction'">⚖️ Sanction</button>
+            <form action="{{ route('admin.fellows.impersonate', $fellow) }}" method="POST">
                 @csrf
-                <button type="submit" class="btn {{ $fellow->is_active ? 'btn-outline text-amber-400 border-amber-400 hover:bg-amber-400/10' : 'btn-primary' }}">
-                    @if($fellow->is_active)
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
-                        </svg>
-                        Deactivate
-                    @else
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        Activate
-                    @endif
-                </button>
+                <button type="submit" class="btn btn-ghost" title="See the platform exactly as this fellow sees it">👁️ Sign in as</button>
             </form>
-            <form action="{{ route('admin.fellows.impersonate', $fellow) }}" method="POST" class="inline">
-                @csrf
-                <button type="submit" class="btn btn-outline border-blue-500 text-blue-400 hover:bg-blue-500/10" title="Impersonate Fellow">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                    </svg>
-                    Impersonate
-                </button>
-            </form>
-            <a href="{{ route('admin.fellows.index') }}" class="btn btn-outline">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                </svg>
-                Back
-            </a>
+            @if($fellow->is_active)
+                <button type="button" class="btn btn-ghost text-red-400" @click="modal = 'off'">Switch off</button>
+            @else
+                <form action="{{ route('admin.fellows.toggle-status', $fellow) }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-ghost text-green-400">Switch back on</button>
+                </form>
+            @endif
         </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Main Content -->
-        <div class="lg:col-span-2 space-y-6">
-            <!-- Profile Header Card -->
-            <div class="card p-6">
-                <div class="flex items-start gap-6">
-                    <!-- Avatar -->
-                    <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-primary-500 to-blue-600 flex items-center justify-center text-3xl font-bold text-white shadow-lg">
-                        {{ strtoupper(substr($fellow->name, 0, 2)) }}
+    {{-- What needs attention --}}
+    @if($o['flags'])
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            @foreach($o['flags'] as [$color, $title, $detail])
+                <div class="rounded-lg border px-4 py-2 text-sm {{ $flagStyle[$color] ?? $flagStyle['blue'] }}">
+                    <span class="font-semibold">{{ $title }}</span>@if($detail)<span class="text-dark-300"> · {{ $detail }}</span>@endif
+                </div>
+            @endforeach
+        </div>
+    @else
+        <div class="rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-2 text-sm text-green-300">Nothing needs attention right now.</div>
+    @endif
+
+    {{-- Summary --}}
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="card p-4">
+            <p class="text-dark-400 text-xs uppercase tracking-wider">Where they are</p>
+            <p class="text-white font-semibold mt-1">{{ $current ? 'Chapter ' . $current['label'] : ($chapters->isEmpty() ? 'Not started' : 'All chapters done') }}</p>
+            <p class="text-dark-400 text-xs mt-1 truncate" title="{{ $current['title'] ?? '' }}">{{ $current['title'] ?? ($o['track']?->name ?? 'No track') }}</p>
+        </div>
+        <div class="card p-4">
+            <p class="text-dark-400 text-xs uppercase tracking-wider">Required lessons done</p>
+            <p class="text-white font-semibold mt-1">{{ $doneTotal }} / {{ $reqTotal }}</p>
+            <div class="h-2 bg-dark-700 rounded-full mt-2 overflow-hidden"><div class="h-full bg-primary-500" style="width: {{ $reqTotal ? round($doneTotal / $reqTotal * 100) : 0 }}%"></div></div>
+        </div>
+        <div class="card p-4">
+            <p class="text-dark-400 text-xs uppercase tracking-wider">Last active</p>
+            @php $quiet = $o['last_active'] ? (int) $o['last_active']->copy()->startOfDay()->diffInDays(today()) : null; @endphp
+            <p class="font-semibold mt-1 {{ $quiet === null || $quiet >= 7 ? 'text-red-400' : ($quiet >= 3 ? 'text-amber-400' : 'text-green-400') }}">
+                {{ $quiet === null ? 'No activity recorded' : ($quiet === 0 ? 'Today' : ($quiet === 1 ? 'Yesterday' : $quiet . ' days ago')) }}
+            </p>
+            <p class="text-dark-400 text-xs mt-1">Signed in {{ $fellow->last_login_at ? $fellow->last_login_at->diffForHumans() : 'never' }}</p>
+        </div>
+        <div class="card p-4">
+            <p class="text-dark-400 text-xs uppercase tracking-wider">Weekly bar, last week</p>
+            @if($lastWeek)
+                <p class="font-semibold mt-1 {{ $lastWeek->met ? 'text-green-400' : 'text-red-400' }}">{{ $lastWeek->met ? 'Met' : ($lastWeek->exempt ? 'Excused' : 'Missed') }}</p>
+                <p class="text-dark-400 text-xs mt-1">{{ !$lastWeek->met && $lastWeek->consecutive_misses ? $lastWeek->consecutive_misses . ' in a row' : 'Week of ' . $lastWeek->week_start->format('j M') }}</p>
+            @else
+                <p class="text-dark-300 font-semibold mt-1">Not evaluated yet</p>
+            @endif
+        </div>
+    </div>
+
+    {{-- Activity over the last 8 weeks --}}
+    <div class="card p-4">
+        <div class="flex items-center justify-between mb-3">
+            <p class="text-dark-300 text-sm font-medium">Days active, last 8 weeks</p>
+            <p class="text-dark-500 text-xs">{{ collect($o['days'])->where('count', '>', 0)->count() }} active {{ Str::plural('day', collect($o['days'])->where('count', '>', 0)->count()) }}</p>
+        </div>
+        <div class="flex flex-wrap gap-1">
+            @foreach($o['days'] as $d)
+                <div class="w-4 h-4 rounded-sm {{ $d['count'] === 0 ? 'bg-dark-700' : ($d['count'] < 5 ? 'bg-primary-800' : ($d['count'] < 15 ? 'bg-primary-600' : 'bg-primary-400')) }}"
+                     title="{{ $d['date']->format('D j M') }}: {{ $d['count'] ? collect($d['kinds'])->map(fn ($n, $k) => str_replace('_', ' ', $k) . ' ' . $n)->implode(', ') : 'nothing' }}"></div>
+            @endforeach
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        <div class="xl:col-span-2 space-y-4">
+            {{-- Tabs --}}
+            <div class="flex flex-wrap gap-1 border-b border-dark-700">
+                @foreach($tabs as $key => $label)
+                    <button type="button" @click="tab = '{{ $key }}'" class="px-3 py-2 text-sm rounded-t-lg"
+                            :class="tab === '{{ $key }}' ? 'bg-dark-800 text-white border border-b-0 border-dark-700' : 'text-dark-400 hover:text-white'">{{ $label }}</button>
+                @endforeach
+            </div>
+
+            {{-- Learning --}}
+            <div x-show="tab === 'learning'" class="space-y-4">
+                <div class="card p-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                        <h3 class="text-white font-semibold">Chapters on their route</h3>
+                        <p class="text-dark-400 text-sm">{{ $o['track']?->name ?? 'No track' }}@if($o['pathway']) · {{ $o['pathway'] }}@endif</p>
                     </div>
-
-                    <div class="flex-1">
-                        <div class="flex items-center gap-3 mb-2">
-                            <h2 class="text-2xl font-bold text-white">{{ $fellow->name }}</h2>
-                            <span class="badge {{ $fellow->is_active ? 'bg-green-600/20 text-green-400 border-green-500/30' : 'bg-red-600/20 text-red-400 border-red-500/30' }}">
-                                {{ $fellow->is_active ? 'Active' : 'Inactive' }}
-                            </span>
-                        </div>
-                        <p class="text-dark-400 mb-3">{{ $fellow->email }}</p>
-                        
-                        @php
-                            $primaryTrack = $fellow->fellowTracks->firstWhere('is_primary', true);
-                        @endphp
-
-                        @if($primaryTrack)
-                            <div class="flex items-center gap-4">
-                                <div class="flex items-center gap-2">
-                                    <svg class="w-4 h-4 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
-                                    </svg>
-                                    <span class="text-dark-200">{{ $primaryTrack->track->name ?? 'No Track' }}</span>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-2xl font-bold text-primary-400">{{ number_format($primaryTrack->score ?? 0, 1) }}%</span>
-                                    <span class="badge bg-{{ $primaryTrack->tier_enum->color() }}-600/20 text-{{ $primaryTrack->tier_enum->color() }}-400 border-{{ $primaryTrack->tier_enum->color() }}-500/30">
-                                        {{ ucfirst($primaryTrack->tier ?? 'Rookie') }}
-                                    </span>
-                                </div>
+                    @forelse($o['chapters'] as $c)
+                        <div class="py-2 border-b border-dark-700/60 last:border-0">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <p class="text-sm {{ $c['state'] === 'current' ? 'text-white font-semibold' : 'text-dark-200' }}">
+                                    {{ $c['label'] }}. {{ $c['title'] }}
+                                    @if($c['role'] === 'minor')<span class="badge badge-primary ml-1">minor</span>@endif
+                                    @if($c['state'] === 'current')<span class="badge badge-warning ml-1">current</span>@endif
+                                </p>
+                                <p class="text-xs text-dark-400">
+                                    {{ $c['done'] }}/{{ $c['total'] }} done
+                                    @if($c['waiting']) · <span class="text-purple-400">{{ $c['waiting'] }} waiting review</span>@endif
+                                    @if($c['returned']) · <span class="text-red-400">{{ $c['returned'] }} sent back</span>@endif
+                                    @if($c['last']) · {{ \Illuminate\Support\Carbon::parse($c['last'])->diffForHumans() }}@endif
+                                </p>
                             </div>
+                            <div class="h-1.5 bg-dark-700 rounded-full mt-1.5 overflow-hidden">
+                                <div class="h-full {{ $c['state'] === 'done' ? 'bg-green-500' : 'bg-primary-500' }}" style="width: {{ $c['total'] ? round($c['done'] / $c['total'] * 100) : 0 }}%"></div>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-dark-400 text-sm">No curriculum on their track yet.</p>
+                    @endforelse
+                </div>
+
+                <div class="card p-5">
+                    <h3 class="text-white font-semibold mb-3">Latest lesson work</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="text-dark-400 text-left"><tr><th class="py-2 pr-3 font-medium">Lesson</th><th class="py-2 pr-3 font-medium">Status</th><th class="py-2 pr-3 font-medium">Updated</th><th class="py-2 font-medium"></th></tr></thead>
+                            <tbody class="divide-y divide-dark-700/60">
+                                @forelse($o['work'] as $p)
+                                    <tr>
+                                        <td class="py-2 pr-3 text-dark-200">{{ $p->curriculumActivity?->title ?? 'Lesson' }}<p class="text-dark-500 text-xs">{{ $p->curriculumActivity?->milestone?->title }}</p></td>
+                                        <td class="py-2 pr-3"><span class="badge {{ $statusBadge($p->status) }}">{{ $p->status?->label() ?? $p->status }}</span>@if($p->score_awarded !== null)<span class="text-dark-400 text-xs ml-1">{{ $p->score_awarded }}%</span>@endif</td>
+                                        <td class="py-2 pr-3 text-dark-400 text-xs">{{ $p->updated_at->diffForHumans() }}</td>
+                                        <td class="py-2 text-right">@if($p->submitted_at)<a href="{{ route('admin.curriculum.reviews.show', $p) }}" class="text-primary-400 hover:text-primary-300 text-xs">{{ in_array($p->status?->value, ['submitted', 'peer_review', 'under_review'], true) ? 'Review →' : 'Open →' }}</a>@endif</td>
+                                    </tr>
+                                @empty
+                                    <tr><td colspan="4" class="py-4 text-dark-400">No lesson started yet.</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Practice --}}
+            <div x-show="tab === 'practice'" x-cloak class="space-y-4">
+                @php $pr = $o['practice']; @endphp
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    <div class="card p-4"><p class="text-dark-400 text-xs">⌨️ Typing best</p><p class="text-white font-semibold">{{ $pr['typing_best'] ? round($pr['typing_best']->wpm) . ' wpm · ' . round($pr['typing_best']->accuracy) . '%' : '—' }}</p><p class="text-dark-500 text-xs">{{ $pr['typing_sessions'] }} sessions{{ $pr['typing_last'] ? ', last ' . \Illuminate\Support\Carbon::parse($pr['typing_last'])->diffForHumans() : '' }}</p></div>
+                    <div class="card p-4"><p class="text-dark-400 text-xs">🧪 Practice Lab</p><p class="text-white font-semibold">{{ $pr['practice_total'] }} answers</p><p class="text-dark-500 text-xs">{{ $pr['practice_total'] ? round($pr['practice_right'] / $pr['practice_total'] * 100) . '% right' : 'not used yet' }}{{ $pr['practice_last'] ? ', last ' . \Illuminate\Support\Carbon::parse($pr['practice_last'])->diffForHumans() : '' }}</p></div>
+                    <div class="card p-4"><p class="text-dark-400 text-xs">🔁 Review cards, 30 days</p><p class="text-white font-semibold">{{ $pr['flash_30'] }} answers</p><p class="text-dark-500 text-xs">{{ $pr['flash_30'] ? round($pr['flash_right_30'] / $pr['flash_30'] * 100) . '% right' : '—' }}</p></div>
+                    <div class="card p-4"><p class="text-dark-400 text-xs">🗣️ Speak like a pro</p><p class="text-white font-semibold">{{ count($pr['speak_checks_passed']) }} chapter {{ Str::plural('check', count($pr['speak_checks_passed'])) }} passed</p><p class="text-dark-500 text-xs">{{ $pr['speak_checks_failed'] }} failed attempts · {{ $pr['speeches'] }} spoken{{ $pr['speech_avg'] ? ', avg ' . number_format($pr['speech_avg'], 1) . '/5' : '' }}</p></div>
+                    <div class="card p-4"><p class="text-dark-400 text-xs">🕵️ Data detective</p><p class="text-white font-semibold">{{ $pr['detective'] }} answers</p></div>
+                    <div class="card p-4"><p class="text-dark-400 text-xs">🤖 AI mentor, 30 days</p><p class="text-white font-semibold">{{ $pr['mentor_30'] }} questions</p></div>
+                </div>
+                <div class="card p-5">
+                    <h3 class="text-white font-semibold mb-3">Base Camp</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        @foreach($pr['base_camp'] as $area)
+                            <div class="flex items-center justify-between rounded-lg bg-dark-800 px-3 py-2 text-sm">
+                                <span class="text-dark-200">{{ $area['icon'] }} {{ $area['title'] }}</span>
+                                <span class="{{ $area['ready'] ? 'text-green-400' : ($area['checked'] ? 'text-amber-400' : 'text-dark-500') }}">{{ $area['ready'] ? 'Ready ✓' : ($area['best'] ?? 'Not checked') }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+                <div class="card p-5">
+                    <h3 class="text-white font-semibold mb-1">What they asked the AI mentor recently</h3>
+                    <p class="text-dark-500 text-xs mb-3">Shows where they struggle. Their questions only, newest first.</p>
+                    @forelse($pr['mentor_recent'] as $m)
+                        <div class="py-2 border-b border-dark-700/60 last:border-0 text-sm"><span class="text-dark-500 text-xs">{{ $m->created_at->diffForHumans() }}</span><p class="text-dark-200">{{ Str::limit($m->content, 220) }}</p></div>
+                    @empty
+                        <p class="text-dark-400 text-sm">No questions yet.</p>
+                    @endforelse
+                </div>
+            </div>
+
+            {{-- Weekly bar & attendance --}}
+            <div x-show="tab === 'weeks'" x-cloak class="space-y-4">
+                <div class="card p-5">
+                    <div class="flex items-center justify-between mb-3"><h3 class="text-white font-semibold">Weekly bar</h3><a href="{{ route('admin.support.index', ['tab' => 'standing']) }}" class="text-primary-400 text-xs">Excuse a week on Support →</a></div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="text-dark-400 text-left"><tr><th class="py-2 pr-3 font-medium">Week of</th><th class="py-2 pr-3 font-medium">Active days</th><th class="py-2 pr-3 font-medium">Practice days</th><th class="py-2 pr-3 font-medium">Progress</th><th class="py-2 pr-3 font-medium">Result</th><th class="py-2 font-medium">Penalty</th></tr></thead>
+                            <tbody class="divide-y divide-dark-700/60">
+                                @forelse($o['weeks'] as $w)
+                                    <tr>
+                                        <td class="py-2 pr-3 text-dark-200">{{ $w->week_start->format('j M') }}</td>
+                                        <td class="py-2 pr-3 text-dark-300">{{ $w->active_days }}</td>
+                                        <td class="py-2 pr-3 text-dark-300">{{ $w->practice_days }}</td>
+                                        <td class="py-2 pr-3 text-dark-300">{{ $w->progress_actions }}</td>
+                                        <td class="py-2 pr-3">@if($w->exempt)<span class="badge badge-primary" title="{{ $w->exempt_reason }}">Excused</span>@elseif($w->met)<span class="badge badge-success">Met</span>@else<span class="badge badge-danger">Missed{{ $w->consecutive_misses > 1 ? ' ×' . $w->consecutive_misses : '' }}</span>@endif</td>
+                                        <td class="py-2 text-dark-300 text-xs">{{ $w->fee ? number_format($w->fee->amount_total) . ' ' . $w->fee->currency . ' (' . str_replace('_', ' ', $w->fee->status) . ')' : '—' }}</td>
+                                    </tr>
+                                @empty
+                                    <tr><td colspan="6" class="py-4 text-dark-400">No week evaluated yet.</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card p-5">
+                    <h3 class="text-white font-semibold mb-3">Attendance</h3>
+                    @if($o['attendance']['total'])
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            @foreach($o['attendance']['counts'] as $st => $n)<span class="badge {{ $statusBadge($st) }}">{{ ucfirst(str_replace('_', ' ', $st)) }}: {{ $n }}</span>@endforeach
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            @foreach($o['attendance']['recent'] as $r)
+                                <span class="text-xs rounded px-2 py-1 bg-dark-800 {{ $r->status === 'present' ? 'text-green-400' : ($r->status === 'absent' ? 'text-red-400' : 'text-amber-400') }}">{{ $r->session?->date ? \Illuminate\Support\Carbon::parse($r->session->date)->format('j M') : '?' }} · {{ $r->status }}</span>
+                            @endforeach
+                        </div>
+                    @else
+                        <p class="text-dark-400 text-sm">No attendance sessions recorded.</p>
+                    @endif
+                </div>
+            </div>
+
+            {{-- Interviews & projects --}}
+            <div x-show="tab === 'interviews'" x-cloak class="space-y-4">
+                <div class="card p-5">
+                    <h3 class="text-white font-semibold mb-3">Mock interviews</h3>
+                    @forelse($o['interviews'] as $iv)
+                        <div class="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-dark-700/60 last:border-0 text-sm">
+                            <div><p class="text-dark-200">{{ $iv->type?->label() ?? 'Interview' }}@if($iv->is_practice) <span class="text-dark-500 text-xs">(practice)</span>@endif</p><p class="text-dark-500 text-xs">{{ $iv->created_at->format('j M Y') }} · {{ $iv->status?->label() ?? '' }}@if($iv->integrity_level) · integrity: {{ $iv->integrity_level }}@endif</p></div>
+                            <div class="flex items-center gap-3">
+                                @if($iv->overall_score !== null)<span class="font-semibold {{ $iv->overall_score >= 70 ? 'text-green-400' : ($iv->overall_score >= 50 ? 'text-amber-400' : 'text-red-400') }}">{{ round($iv->overall_score) }}%</span>@endif
+                                <a href="{{ route('admin.interviews.show', $iv) }}" class="text-primary-400 text-xs">Open →</a>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-dark-400 text-sm">No interviews yet.</p>
+                    @endforelse
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="card p-5">
+                        <h3 class="text-white font-semibold mb-3">Presentations</h3>
+                        @forelse($o['presentations'] as $pz)
+                            <div class="flex justify-between gap-2 py-1.5 text-sm"><a href="{{ route('admin.presentations.show', $pz) }}" class="text-dark-200 hover:text-primary-400 truncate">{{ $pz->title }}</a><span class="badge {{ $statusBadge($pz->status) }}">{{ $pz->statusLabel() }}</span></div>
+                        @empty
+                            <p class="text-dark-400 text-sm">None.</p>
+                        @endforelse
+                    </div>
+                    <div class="card p-5">
+                        <h3 class="text-white font-semibold mb-3">Employer briefs</h3>
+                        @forelse($o['briefs'] as $b)
+                            <div class="flex justify-between gap-2 py-1.5 text-sm"><a href="{{ route('admin.briefs.show', $b->brief_id) }}" class="text-dark-200 hover:text-primary-400">{{ $b->created_at->format('j M') }} submission</a><span class="badge {{ $statusBadge($b->status) }}">{{ str_replace('_', ' ', $b->status) }}</span></div>
+                        @empty
+                            <p class="text-dark-400 text-sm">None.</p>
+                        @endforelse
+                    </div>
+                </div>
+            </div>
+
+            {{-- Money --}}
+            <div x-show="tab === 'money'" x-cloak class="card p-5">
+                <div class="flex items-center justify-between mb-3"><h3 class="text-white font-semibold">Fees</h3><a href="{{ route('admin.fees.create') }}" class="text-primary-400 text-xs">Assign a fee →</a></div>
+                @forelse($o['fees'] as $fee)
+                    <div class="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-dark-700/60 last:border-0 text-sm">
+                        <div><a href="{{ route('admin.fees.show', $fee) }}" class="text-dark-200 hover:text-primary-400">{{ $fee->title }}</a><p class="text-dark-500 text-xs">{{ number_format($fee->amount_paid) }} of {{ number_format($fee->amount_total) }} {{ $fee->currency }} paid{{ $fee->final_due_date ? ' · due ' . $fee->final_due_date->format('j M Y') : '' }}</p></div>
+                        <span class="badge {{ $statusBadge($fee->status) }}">{{ str_replace('_', ' ', $fee->status) }}</span>
+                    </div>
+                @empty
+                    <p class="text-dark-400 text-sm">No fees.</p>
+                @endforelse
+            </div>
+
+            {{-- Messages & sanctions --}}
+            <div x-show="tab === 'messages'" x-cloak class="space-y-4">
+                <div class="card p-5">
+                    <div class="flex items-center justify-between mb-3"><h3 class="text-white font-semibold">Sanctions</h3><button type="button" class="btn btn-secondary text-xs" @click="modal = 'sanction'">⚖️ New sanction</button></div>
+                    @forelse($o['sanctions'] as $s)
+                        @php $m = $s->meta(); $ack = $s->announcement?->recipients->firstWhere('user_id', $fellow->id); @endphp
+                        <div class="py-3 border-b border-dark-700/60 last:border-0 text-sm" x-data="{ lifting: false }">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <p class="text-white">{{ $m['icon'] }} {{ $m['label'] }}
+                                    @if($s->lifted_at)<span class="badge badge-success ml-1">lifted</span>@elseif(!$s->isInForce())<span class="badge badge-primary ml-1">ended</span>@elseif($s->level !== 'warning')<span class="badge badge-danger ml-1">in force</span>@endif
+                                </p>
+                                <p class="text-dark-500 text-xs">{{ $s->created_at->format('j M Y') }} by {{ $s->issuer?->name ?? 'team' }}{{ $s->ends_at ? ' · until ' . $s->ends_at->format('j M Y') : '' }}</p>
+                            </div>
+                            <p class="text-dark-300 mt-1">{{ $s->reason }}</p>
+                            @if($ack)<p class="text-xs mt-1 {{ $ack->acknowledged_at ? 'text-green-400' : 'text-amber-400' }}">{{ $ack->acknowledged_at ? 'Acknowledged ' . $ack->acknowledged_at->diffForHumans() : ($ack->seen_at ? 'Seen, not yet acknowledged' : 'Not seen yet') }}</p>@endif
+                            @if($s->lifted_at)<p class="text-dark-500 text-xs mt-1">Lifted {{ $s->lifted_at->format('j M Y') }} by {{ $s->lifter?->name ?? 'team' }}: {{ $s->lift_reason }}</p>@endif
+                            @if(!$s->lifted_at && $s->isInForce())
+                                <button type="button" class="text-primary-400 text-xs mt-1" @click="lifting = !lifting">{{ $s->level === 'warning' ? 'Withdraw this warning' : 'Lift' }}</button>
+                                <form x-show="lifting" x-cloak method="POST" action="{{ route('admin.sanctions.lift', $s) }}" class="mt-2 flex gap-2">
+                                    @csrf
+                                    <input name="lift_reason" required minlength="5" class="form-input text-sm flex-1" placeholder="Why? (recorded)">
+                                    <button class="btn btn-secondary text-xs">Confirm</button>
+                                </form>
+                            @endif
+                        </div>
+                    @empty
+                        <p class="text-dark-400 text-sm">No sanctions. Good.</p>
+                    @endforelse
+                </div>
+                <div class="card p-5">
+                    <div class="flex items-center justify-between mb-3"><h3 class="text-white font-semibold">Messages from the team</h3><button type="button" class="btn btn-secondary text-xs" @click="modal = 'message'">💬 New message</button></div>
+                    @forelse($o['messages'] as $r)
+                        <div class="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-dark-700/60 last:border-0 text-sm">
+                            <div><a href="{{ route('admin.follow-up.message', $r->announcement_id) }}" class="text-dark-200 hover:text-primary-400">{{ $r->announcement?->title }}</a><p class="text-dark-500 text-xs">{{ $r->created_at->format('j M Y') }} · {{ $r->announcement?->audience === 'fellow' ? 'to them only' : 'to ' . $r->announcement?->audience_label }} · from {{ $r->announcement?->sender?->name ?? 'team' }}</p></div>
+                            <span class="text-xs {{ $r->acknowledged_at ? 'text-green-400' : ($r->seen_at ? 'text-amber-400' : 'text-dark-500') }}">{{ $r->acknowledged_at ? '✓ Read ' . $r->acknowledged_at->diffForHumans() : ($r->seen_at ? 'Seen, not confirmed' : 'Not seen yet') }}</span>
+                        </div>
+                    @empty
+                        <p class="text-dark-400 text-sm">No messages sent yet.</p>
+                    @endforelse
+                </div>
+                <div class="card p-5">
+                    <div class="flex items-center justify-between mb-3"><h3 class="text-white font-semibold">Help requests</h3><a href="{{ route('admin.support.index', ['tab' => 'help']) }}" class="text-primary-400 text-xs">Answer on Support →</a></div>
+                    @forelse($o['help'] as $h)
+                        <div class="py-2 border-b border-dark-700/60 last:border-0 text-sm">
+                            <p class="text-dark-200">{{ Str::limit($h->question, 200) }}</p>
+                            <p class="text-xs {{ $h->status === 'open' ? 'text-amber-400' : 'text-dark-500' }}">{{ $h->created_at->diffForHumans() }}{{ $h->activity ? ' · ' . $h->activity->title : '' }} · {{ $h->status }}</p>
+                        </div>
+                    @empty
+                        <p class="text-dark-400 text-sm">No help requests.</p>
+                    @endforelse
+                </div>
+            </div>
+
+            {{-- Score history --}}
+            <div x-show="tab === 'history'" x-cloak class="card p-5">
+                <h3 class="text-white font-semibold mb-3">Recorded changes</h3>
+                @forelse($auditLogs as $log)
+                    <div class="py-2 border-b border-dark-700/60 last:border-0 text-sm">
+                        <div class="flex justify-between gap-2"><span class="text-dark-200">{{ str_replace('_', ' ', $log->action) }}</span><span class="text-dark-500 text-xs">{{ $log->created_at->diffForHumans() }}</span></div>
+                        <p class="text-dark-400">{{ Str::limit($log->justification, 160) }}</p>
+                        @if($log->admin)<p class="text-dark-500 text-xs">by {{ $log->admin->name }}</p>@endif
+                    </div>
+                @empty
+                    <p class="text-dark-400 text-sm">Nothing recorded.</p>
+                @endforelse
+            </div>
+        </div>
+
+        {{-- Sidebar: notes and facts --}}
+        <div class="space-y-4">
+            <div class="card p-5">
+                <div class="flex items-center justify-between mb-3"><h3 class="text-white font-semibold">📝 Notes & follow-ups</h3><button type="button" class="text-primary-400 text-xs" @click="modal = 'note'">+ Add</button></div>
+                <p class="text-dark-500 text-xs mb-3">Private to the team. A note with a date shows on the Follow-up page that day.</p>
+                @forelse($o['notes'] as $n)
+                    <div class="py-2 border-b border-dark-700/60 last:border-0 text-sm" x-data="{ closing: false }">
+                        <p class="text-dark-200 whitespace-pre-line">{{ $n->body }}</p>
+                        <p class="text-dark-500 text-xs mt-1">{{ $n->author?->name ?? 'team' }} · {{ $n->created_at->format('j M Y') }}</p>
+                        @if($n->follow_up_on)
+                            @if($n->follow_up_done_at)
+                                <p class="text-green-400 text-xs mt-1">✓ Followed up {{ $n->follow_up_done_at->format('j M') }}{{ $n->doneBy ? ' by ' . $n->doneBy->name : '' }}</p>
+                            @else
+                                <p class="text-xs mt-1 {{ $n->isOverdue() ? 'text-red-400' : 'text-amber-400' }}">⏰ Follow up {{ $n->follow_up_on->isToday() ? 'today' : $n->follow_up_on->format('D j M') }}{{ $n->isOverdue() ? ' (overdue)' : '' }}
+                                    · <button type="button" class="text-primary-400" @click="closing = !closing">Mark done</button></p>
+                                <form x-show="closing" x-cloak method="POST" action="{{ route('admin.notes.done', $n) }}" class="mt-2 space-y-2">
+                                    @csrf
+                                    <input name="outcome" class="form-input text-sm" placeholder="What happened? (optional, saved as a note)">
+                                    <button class="btn btn-secondary text-xs">Done</button>
+                                </form>
+                            @endif
+                        @endif
+                        @if($n->author_id === auth()->id())
+                            <form method="POST" action="{{ route('admin.notes.destroy', $n) }}" onsubmit="return confirm('Delete this note?')" class="inline">
+                                @csrf @method('DELETE')
+                                <button class="text-dark-500 hover:text-red-400 text-xs">Delete</button>
+                            </form>
                         @endif
                     </div>
-
-                    <!-- Quick Stats -->
-                    <div class="text-right space-y-1">
-                        <p class="text-dark-500 text-sm">Joined</p>
-                        <p class="text-dark-200">{{ $fellow->created_at->format('M j, Y') }}</p>
-                        <p class="text-dark-500 text-sm mt-3">Last Active</p>
-                        <p class="text-dark-200">{{ $fellow->last_login_at ? $fellow->last_login_at->diffForHumans() : 'Never' }}</p>
-                    </div>
-                </div>
+                @empty
+                    <p class="text-dark-400 text-sm">No notes yet.</p>
+                @endforelse
             </div>
 
-            @if($fellow->internshipProfile)
-                @php
-                    $ip = $fellow->internshipProfile;
-                    $ipStyles = [
-                        'pending'        => ['label' => 'Pending Review', 'class' => 'bg-amber-600/20 text-amber-400 border-amber-500/30'],
-                        'needs_revision' => ['label' => 'Needs Revision', 'class' => 'bg-orange-600/20 text-orange-400 border-orange-500/30'],
-                        'approved'       => ['label' => 'Approved',       'class' => 'bg-green-600/20 text-green-400 border-green-500/30'],
-                        'rejected'       => ['label' => 'Rejected',       'class' => 'bg-red-600/20 text-red-400 border-red-500/30'],
-                        'active'         => ['label' => 'Active',         'class' => 'bg-blue-600/20 text-blue-400 border-blue-500/30'],
-                        'completed'      => ['label' => 'Completed',      'class' => 'bg-primary-600/20 text-primary-400 border-primary-500/30'],
-                        'withdrawn'      => ['label' => 'Withdrawn',      'class' => 'bg-dark-600/40 text-dark-300 border-dark-500/30'],
-                    ];
-                    $ips = $ipStyles[$ip->status] ?? ['label' => ucfirst($ip->status), 'class' => 'bg-dark-700 text-dark-300'];
-                @endphp
-                <div class="card p-6">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-lg font-semibold text-white flex items-center gap-2">
-                            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                            </svg>
-                            Internship Profile
-                            <span class="badge {{ $ips['class'] }}">{{ $ips['label'] }}</span>
-                        </h3>
-                        <a href="{{ route('admin.internships.show', $ip) }}" class="text-primary-400 hover:text-primary-300 text-sm">Open review →</a>
-                    </div>
-                    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
-                        <div>
-                            <dt class="text-dark-500 text-xs uppercase tracking-wide">Type</dt>
-                            <dd class="text-dark-200">{{ ucfirst($ip->type) }}</dd>
-                        </div>
-                        <div>
-                            <dt class="text-dark-500 text-xs uppercase tracking-wide">Institution</dt>
-                            <dd class="text-dark-200">{{ $ip->institution_name }}</dd>
-                        </div>
-                        <div>
-                            <dt class="text-dark-500 text-xs uppercase tracking-wide">Supervisor</dt>
-                            <dd class="text-dark-200">{{ $ip->supervisor_name }}<br><span class="text-dark-500 text-xs">{{ $ip->supervisor_email }}</span></dd>
-                        </div>
-                        <div>
-                            <dt class="text-dark-500 text-xs uppercase tracking-wide">Duration</dt>
-                            <dd class="text-dark-200">{{ $ip->duration_label }}</dd>
-                        </div>
-                    </dl>
-                    @if($ip->approved_start_date && $ip->approved_end_date)
-                        @php
-                            $progress = $ip->progress_percent ?? 0;
-                            $bar = $ip->is_expired ? 'from-dark-500 to-dark-600'
-                                 : ($progress >= 80 ? 'from-amber-500 to-red-500'
-                                 : 'from-primary-500 to-teal-500');
-                        @endphp
-                        <div class="mt-4 pt-4 border-t border-dark-700">
-                            <div class="flex justify-between text-xs text-dark-400 mb-1">
-                                <span>{{ $ip->approved_start_date->format('M j, Y') }}</span>
-                                <span>{{ $ip->approved_end_date->format('M j, Y') }}</span>
-                            </div>
-                            <div class="h-2 bg-dark-800 rounded-full overflow-hidden">
-                                <div class="h-full bg-gradient-to-r {{ $bar }}" style="width: {{ $progress }}%"></div>
-                            </div>
-                            <p class="text-[11px] text-dark-500 mt-1">
-                                {{ $ip->days_elapsed ?? 0 }}/{{ $ip->total_days ?? 0 }} days
-                                @if($ip->is_expired)
-                                    · ended {{ $ip->approved_end_date->diffForHumans() }}
-                                @else
-                                    · {{ $ip->days_remaining ?? 0 }} days remaining
-                                @endif
-                            </p>
-                        </div>
-                    @endif
-                    @if($ip->reviewed_at)
-                        <p class="mt-4 text-xs text-dark-500">Last reviewed by {{ $ip->reviewer?->name ?? 'admin' }} on {{ $ip->reviewed_at->format('M j, Y H:i') }}</p>
-                    @endif
-                </div>
-            @endif
-
-            <!-- Career Capital Breakdown by Track -->
-            <div class="card p-6">
-                <h3 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-                    <svg class="w-5 h-5 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                    </svg>
-                    Career Capital by Track
-                </h3>
-
-                @if($fellow->fellowTracks->isNotEmpty())
-                    <div class="space-y-4">
-                        @foreach($fellow->fellowTracks as $fellowTrack)
-                            <div class="p-4 bg-dark-800 rounded-lg {{ $fellowTrack->is_primary ? 'ring-2 ring-primary-500' : '' }}">
-                                <div class="flex items-center justify-between mb-3">
-                                    <div class="flex items-center gap-3">
-                                        <span class="text-lg font-medium text-dark-200">{{ $fellowTrack->track->name ?? 'Unknown Track' }}</span>
-                                        @if($fellowTrack->is_primary)
-                                            <span class="badge bg-primary-600/20 text-primary-400 border-primary-500/30 text-xs">Primary</span>
-                                        @endif
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-xl font-bold text-white">{{ number_format($fellowTrack->score ?? 0, 1) }}%</span>
-                                        <span class="badge badge-{{ $fellowTrack->tier ?? 'rookie' }}">{{ ucfirst($fellowTrack->tier ?? 'Rookie') }}</span>
-                                    </div>
-                                </div>
-                                
-                                <!-- Progress Bar -->
-                                <div class="h-3 bg-dark-700 rounded-full overflow-hidden mb-3">
-                                    <div class="h-full bg-gradient-to-r from-primary-600 to-blue-500 rounded-full transition-all duration-500"
-                                         style="width: {{ min($fellowTrack->score ?? 0, 100) }}%"></div>
-                                </div>
-
-                                <!-- Category Breakdown -->
-                                @if($fellowTrack->category_scores)
-                                    <div class="grid grid-cols-5 gap-2">
-                                        @foreach($fellowTrack->category_scores as $category => $score)
-                                            <div class="text-center">
-                                                <div class="text-xs text-dark-500 mb-1">{{ ucfirst($category) }}</div>
-                                                <div class="text-sm font-medium text-dark-200">{{ $score }}%</div>
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                @endif
-                            </div>
-                        @endforeach
-                    </div>
-                @else
-                    <div class="text-center py-8 text-dark-500">
-                        <svg class="w-12 h-12 mx-auto mb-3 text-dark-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                        </svg>
-                        <p>No tracks enrolled yet</p>
-                    </div>
+            <div class="card p-5 text-sm space-y-2">
+                <h3 class="text-white font-semibold mb-1">About</h3>
+                <p class="text-dark-400">Track: <span class="text-dark-200">{{ $o['track']?->name ?? '—' }}</span></p>
+                @if($o['pathway'])<p class="text-dark-400">Pathway: <span class="text-dark-200">{{ $o['pathway'] }}</span></p>@endif
+                <p class="text-dark-400">Career Capital: <span class="text-dark-200">{{ number_format(min($o['enrolment']?->score ?? 0, 100), 1) }}% · {{ ucfirst($o['enrolment']?->tier ?? 'rookie') }}</span></p>
+                <p class="text-dark-400">Cohort: <span class="text-dark-200">{{ $fellow->cohorts->pluck('name')->implode(', ') ?: '—' }}</span></p>
+                <p class="text-dark-400">Program: <span class="text-dark-200">{{ $fellow->currentProgram?->name ?? '—' }}</span></p>
+                <p class="text-dark-400">Support buddy: <span class="text-dark-200">{{ $o['buddy']?->name ?? '—' }}</span></p>
+                @if($fellow->internshipProfile)
+                    <p class="text-dark-400">Internship: <a href="{{ route('admin.internships.show', $fellow->internshipProfile) }}" class="text-primary-400">{{ str_replace('_', ' ', $fellow->internshipProfile->status) }}</a>
+                        @if($fellow->internshipProfile->approved_end_date)<span class="text-dark-500 text-xs">(ends {{ $fellow->internshipProfile->approved_end_date->format('j M Y') }})</span>@endif</p>
                 @endif
-            </div>
-
-            <!-- Recent Activities -->
-            <div class="card p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <h3 class="text-lg font-semibold text-white flex items-center gap-2">
-                        <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
-                        </svg>
-                        Recent Activities
-                    </h3>
-                    <a href="{{ route('admin.activities.queue') }}?fellow_id={{ $fellow->id }}" class="text-primary-400 hover:text-primary-300 text-sm">
-                        View All →
-                    </a>
-                </div>
-
-                @if($fellow->activities->isNotEmpty())
-                    <div class="space-y-3">
-                        @foreach($fellow->activities as $activity)
-                            <div class="flex items-center gap-4 p-3 bg-dark-800 rounded-lg">
-                                <div class="w-10 h-10 rounded-lg flex items-center justify-center text-lg
-                                    @if($activity->status === 'approved') bg-green-600/20 text-green-400
-                                    @elseif($activity->status === 'pending') bg-amber-600/20 text-amber-400
-                                    @else bg-red-600/20 text-red-400
-                                    @endif">
-                                    {{ $activity->type?->icon() ?? '📝' }}
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <p class="font-medium text-dark-200 truncate">{{ $activity->title }}</p>
-                                    <p class="text-sm text-dark-500">{{ $activity->type?->label() ?? 'Activity' }} • {{ $activity->created_at->diffForHumans() }}</p>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    @if($activity->points_earned > 0)
-                                        <span class="text-green-400 font-medium">+{{ $activity->points_earned }} pts</span>
-                                    @endif
-                                    <span class="badge 
-                                        @if($activity->status === 'approved') bg-green-600/20 text-green-400 border-green-500/30
-                                        @elseif($activity->status === 'pending') bg-amber-600/20 text-amber-400 border-amber-500/30
-                                        @else bg-red-600/20 text-red-400 border-red-500/30
-                                        @endif">
-                                        {{ ucfirst($activity->status) }}
-                                    </span>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                @else
-                    <div class="text-center py-8 text-dark-500">
-                        <p>No activities submitted yet</p>
-                    </div>
-                @endif
-            </div>
-
-            <!-- Interview Sessions -->
-            <div class="card p-6">
-                <h3 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/>
-                    </svg>
-                    Interview Sessions
-                </h3>
-
-                @if($fellow->interviewSessions->isNotEmpty())
-                    <div class="space-y-3">
-                        @foreach($fellow->interviewSessions as $interview)
-                            <div class="flex items-center gap-4 p-3 bg-dark-800 rounded-lg">
-                                <div class="w-10 h-10 rounded-lg flex items-center justify-center
-                                    @if($interview->mode->value === 'ai') bg-purple-600/20 text-purple-400
-                                    @else bg-blue-600/20 text-blue-400
-                                    @endif">
-                                    @if($interview->mode->value === 'ai')
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                                        </svg>
-                                    @else
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                                        </svg>
-                                    @endif
-                                </div>
-                                <div class="flex-1">
-                                    <p class="font-medium text-dark-200">{{ $interview->type->label() }}</p>
-                                    <p class="text-sm text-dark-500">{{ ucfirst($interview->mode->value) }} • {{ $interview->created_at->format('M j, Y') }}</p>
-                                </div>
-                                @if($interview->score)
-                                    <div class="text-right">
-                                        <span class="text-lg font-bold {{ $interview->score >= 70 ? 'text-green-400' : ($interview->score >= 50 ? 'text-amber-400' : 'text-red-400') }}">
-                                            {{ $interview->score }}%
-                                        </span>
-                                    </div>
-                                @endif
-                            </div>
-                        @endforeach
-                    </div>
-                @else
-                    <div class="text-center py-8 text-dark-500">
-                        <p>No interviews completed yet</p>
-                    </div>
-                @endif
-            </div>
-        </div>
-
-        <!-- Sidebar -->
-        <div class="space-y-6">
-            <!-- Quick Actions -->
-            <div class="card p-6">
-                <h3 class="text-lg font-semibold text-white mb-4">Quick Actions</h3>
-                <div class="space-y-3">
-                    <button @click="showScoreModal = true" class="btn btn-outline w-full justify-start">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                        </svg>
-                        Adjust Score Manually
-                    </button>
-                    <button class="btn btn-outline w-full justify-start">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                        </svg>
-                        Send Email
-                    </button>
-                    <button class="btn btn-outline w-full justify-start">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        </svg>
-                        Reset Password
-                    </button>
-                </div>
-            </div>
-
-            <!-- Weekly Progress -->
-            <div class="card p-6">
-                <h3 class="text-lg font-semibold text-white mb-4">Weekly Progress</h3>
-                
-                @if($fellow->weeklyProgress->isNotEmpty())
-                    <div class="space-y-4">
-                        @foreach($fellow->weeklyProgress->take(4) as $week)
-                            <div class="p-3 bg-dark-800 rounded-lg">
-                                <div class="flex items-center justify-between mb-2">
-                                    <span class="text-sm text-dark-400">Week of {{ $week->week_start->format('M j') }}</span>
-                                    @if($week->all_pillars_completed)
-                                        <span class="badge bg-green-600/20 text-green-400">Complete</span>
-                                    @else
-                                        <span class="badge bg-amber-600/20 text-amber-400">Incomplete</span>
-                                    @endif
-                                </div>
-                                <div class="grid grid-cols-4 gap-2 text-center">
-                                    <div class="text-xl {{ $week->build_completed ? 'text-green-400' : 'text-dark-600' }}">
-                                        {{ $week->build_completed ? '✓' : '○' }}
-                                        <div class="text-[10px] text-dark-500">Build</div>
-                                    </div>
-                                    <div class="text-xl {{ $week->brand_completed ? 'text-green-400' : 'text-dark-600' }}">
-                                        {{ $week->brand_completed ? '✓' : '○' }}
-                                        <div class="text-[10px] text-dark-500">Brand</div>
-                                    </div>
-                                    <div class="text-xl {{ $week->interview_completed ? 'text-green-400' : 'text-dark-600' }}">
-                                        {{ $week->interview_completed ? '✓' : '○' }}
-                                        <div class="text-[10px] text-dark-500">Interview</div>
-                                    </div>
-                                    <div class="text-xl {{ $week->collaborate_completed ? 'text-green-400' : 'text-dark-600' }}">
-                                        {{ $week->collaborate_completed ? '✓' : '○' }}
-                                        <div class="text-[10px] text-dark-500">Collab</div>
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                @else
-                    <div class="text-center py-6 text-dark-500">
-                        <p>No weekly progress data</p>
-                    </div>
-                @endif
-            </div>
-
-            <!-- Audit Log -->
-            <div class="card p-6">
-                <h3 class="text-lg font-semibold text-white mb-4">Recent Changes</h3>
-                
-                @if($auditLogs->isNotEmpty())
-                    <div class="space-y-3">
-                        @foreach($auditLogs->take(5) as $log)
-                            <div class="p-3 bg-dark-800 rounded-lg text-sm">
-                                <div class="flex items-center justify-between mb-1">
-                                    <span class="font-medium text-dark-200">{{ $log->action }}</span>
-                                    <span class="text-dark-500">{{ $log->created_at->diffForHumans() }}</span>
-                                </div>
-                                <p class="text-dark-400">{{ Str::limit($log->justification, 80) }}</p>
-                                @if($log->admin)
-                                    <p class="text-dark-500 text-xs mt-1">by {{ $log->admin->name }}</p>
-                                @endif
-                            </div>
-                        @endforeach
-                    </div>
-                @else
-                    <div class="text-center py-6 text-dark-500">
-                        <p>No audit history</p>
-                    </div>
-                @endif
+                <p class="text-dark-400">Joined: <span class="text-dark-200">{{ $fellow->created_at->format('j M Y') }}</span></p>
+                @if($fellow->location)<p class="text-dark-400">Location: <span class="text-dark-200">{{ $fellow->location }}</span></p>@endif
+                @if($fellow->github_url)<p class="text-dark-400">GitHub: <a href="{{ $fellow->github_url }}" target="_blank" rel="noopener" class="text-primary-400 break-all">{{ $fellow->github_url }}</a></p>@endif
             </div>
         </div>
     </div>
 
-    <!-- Score Adjustment Modal -->
-    <div x-show="showScoreModal" 
-         x-cloak
-         class="fixed inset-0 z-50 overflow-y-auto"
-         @keydown.escape.window="showScoreModal = false">
-        <div class="flex min-h-screen items-center justify-center p-4">
-            <div class="fixed inset-0 bg-black/60" @click="showScoreModal = false"></div>
-            
-            <div class="relative bg-dark-800 rounded-2xl shadow-xl max-w-lg w-full p-6 border border-dark-700">
-                <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-xl font-semibold text-white">Adjust Career Capital Score</h3>
-                    <button @click="showScoreModal = false" class="text-dark-400 hover:text-white">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                </div>
+    {{-- Modals --}}
+    <div x-show="modal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" @keydown.escape.window="modal = null">
+        <div class="absolute inset-0 bg-black/70" @click="modal = null"></div>
 
-                <form action="#" method="POST" class="space-y-4">
-                    @csrf
-                    <div>
-                        <label class="form-label">Select Track</label>
-                        <select name="track_id" class="form-input">
-                            @foreach($fellow->fellowTracks as $ft)
-                                <option value="{{ $ft->track_id }}">{{ $ft->track->name ?? 'Unknown' }} (Current: {{ number_format($ft->score ?? 0, 1) }}%)</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="form-label">New Score (%)</label>
-                        <input type="number" name="new_score" class="form-input" min="0" max="100" step="0.1" required>
-                    </div>
-
-                    <div>
-                        <label class="form-label">Justification (Required)</label>
-                        <textarea name="justification" rows="3" class="form-input" minlength="10" required
-                                  placeholder="Explain why this adjustment is being made..."></textarea>
-                        <p class="text-xs text-dark-500 mt-1">This will be logged in the audit trail</p>
-                    </div>
-
-                    <div class="flex gap-3 pt-4">
-                        <button type="button" @click="showScoreModal = false" class="btn btn-outline flex-1">
-                            Cancel
-                        </button>
-                        <button type="submit" class="btn btn-primary flex-1">
-                            Apply Adjustment
-                        </button>
-                    </div>
-                </form>
+        {{-- Message --}}
+        <form x-show="modal === 'message'" method="POST" action="{{ route('admin.follow-up.send') }}" class="relative w-full max-w-lg bg-dark-800 border border-dark-700 rounded-2xl p-6 space-y-3">
+            @csrf
+            <input type="hidden" name="audience" value="fellow"><input type="hidden" name="audience_id" value="{{ $fellow->id }}">
+            <h3 class="text-white text-lg font-semibold">💬 Message {{ $fellow->name }}</h3>
+            <p class="text-dark-400 text-sm">It pops up on their next page and stays until they press "I've read this". You will see when they read it.</p>
+            <div><label class="form-label">Title</label><input name="title" required maxlength="160" class="form-input" placeholder="e.g. Let's get you back on track"></div>
+            <div><label class="form-label">Message</label><textarea name="body" required minlength="10" rows="5" class="form-input" placeholder="Write it as you would say it to them."></textarea></div>
+            <div class="grid grid-cols-2 gap-2">
+                <div><label class="form-label">Link (optional)</label><input name="action_url" type="url" class="form-input" placeholder="{{ url('/curriculum') }}"></div>
+                <div><label class="form-label">Button text</label><input name="action_label" maxlength="60" class="form-input" placeholder="Open my curriculum"></div>
             </div>
-        </div>
+            <div class="flex justify-end gap-2 pt-2"><button type="button" class="btn btn-ghost" @click="modal = null">Cancel</button><button class="btn btn-primary">Send</button></div>
+        </form>
+
+        {{-- Note --}}
+        <form x-show="modal === 'note'" method="POST" action="{{ route('admin.fellows.notes.store', $fellow) }}" class="relative w-full max-w-lg bg-dark-800 border border-dark-700 rounded-2xl p-6 space-y-3">
+            @csrf
+            <h3 class="text-white text-lg font-semibold">📝 Note about {{ $fellow->name }}</h3>
+            <p class="text-dark-400 text-sm">Only the team sees notes. Add a date to be reminded to follow up.</p>
+            <div><label class="form-label">Note</label><textarea name="body" required rows="4" class="form-input" placeholder="e.g. Called her: no internet at home this week, will use the library on Thursday."></textarea></div>
+            <div><label class="form-label">Follow up on (optional)</label><input type="date" name="follow_up_on" min="{{ today()->toDateString() }}" class="form-input"></div>
+            <div class="flex justify-end gap-2 pt-2"><button type="button" class="btn btn-ghost" @click="modal = null">Cancel</button><button class="btn btn-primary">Save note</button></div>
+        </form>
+
+        {{-- Sanction --}}
+        <form x-show="modal === 'sanction'" method="POST" action="{{ route('admin.fellows.sanctions.store', $fellow) }}" class="relative w-full max-w-lg bg-dark-800 border border-dark-700 rounded-2xl p-6 space-y-3 max-h-[90vh] overflow-y-auto">
+            @csrf
+            <h3 class="text-white text-lg font-semibold">⚖️ Sanction {{ $fellow->name }}</h3>
+            <p class="text-dark-400 text-sm">Every step is recorded with your name and reason, the fellow is told why, and it can be lifted later.</p>
+            <div class="space-y-2">
+                @foreach($levels as $key => $l)
+                    <label class="flex gap-3 rounded-lg border border-dark-700 p-3 cursor-pointer" :class="level === '{{ $key }}' ? 'border-primary-500 bg-primary-500/10' : ''">
+                        <input type="radio" name="level" value="{{ $key }}" x-model="level" class="mt-1">
+                        <span><span class="text-white font-medium">{{ $l['icon'] }} {{ $l['label'] }}</span><span class="block text-dark-400 text-xs mt-0.5">{{ $l['effect'] }}</span></span>
+                    </label>
+                @endforeach
+            </div>
+            <div><label class="form-label">Reason (the fellow sees this)</label><textarea name="reason" required minlength="15" rows="3" class="form-input" placeholder="e.g. Submitted a classmate's notebook as your own for Chapter 3."></textarea></div>
+            <div x-show="level === 'hold' || level === 'suspension'">
+                <label class="form-label">Until <span x-text="level === 'suspension' ? '(required)' : '(optional: empty means until lifted)'"></span></label>
+                <input type="date" name="ends_on" min="{{ today()->addDay()->toDateString() }}" class="form-input" :required="level === 'suspension'">
+            </div>
+            <div class="flex justify-end gap-2 pt-2"><button type="button" class="btn btn-ghost" @click="modal = null">Cancel</button><button class="btn btn-primary">Apply</button></div>
+        </form>
+
+        {{-- Switch off --}}
+        <form x-show="modal === 'off'" method="POST" action="{{ route('admin.fellows.toggle-status', $fellow) }}" class="relative w-full max-w-lg bg-dark-800 border border-dark-700 rounded-2xl p-6 space-y-3">
+            @csrf
+            <h3 class="text-white text-lg font-semibold">Switch off {{ $fellow->name }}'s account</h3>
+            <p class="text-dark-400 text-sm">They are signed out at once and cannot sign in. This is recorded as a removal and can be undone with "Switch back on". For a time-limited break, use a suspension instead.</p>
+            <div><label class="form-label">Reason (recorded, and shown to them at sign-in)</label><textarea name="reason" required minlength="15" rows="3" class="form-input"></textarea></div>
+            <div class="flex justify-end gap-2 pt-2"><button type="button" class="btn btn-ghost" @click="modal = null">Cancel</button><button class="btn btn-primary">Switch off</button></div>
+        </form>
     </div>
 </div>
-
-@push('scripts')
-<script>
-function fellowManager() {
-    return {
-        showScoreModal: false
-    }
-}
-</script>
-@endpush
 @endsection

@@ -82,6 +82,18 @@ class ProgramFellow extends Pivot
         self::STATUS_REMOVED,
     ];
 
+    /** @return array<string, string> status => label (the admin program page shows these). */
+    public static function getStatuses(): array
+    {
+        return array_combine(self::STATUSES, array_map('ucfirst', self::STATUSES));
+    }
+
+    /** @return array<string, string> employment status => label (also used to validate the alumni outcome form). */
+    public static function getEmploymentStatuses(): array
+    {
+        return array_combine(self::EMPLOYMENT_STATUSES, array_map(fn ($s) => ucfirst(str_replace('_', ' ', $s)), self::EMPLOYMENT_STATUSES));
+    }
+
     // Active statuses (for counting)
     public const ACTIVE_STATUSES = [
         self::STATUS_ENROLLED,

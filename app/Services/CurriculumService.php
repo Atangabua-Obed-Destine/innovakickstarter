@@ -970,31 +970,58 @@ class CurriculumService
      */
     public function getAdminCurriculumAnalytics(Track $track): array
     {
-        $milestones = $this->curriculumRepository->getMilestonesForTrack($track);
-        $overdue = $this->curriculumRepository->getOverdueProgress($track);
-        $completionRate = $this->curriculumRepository->getTrackCompletionRate($track);
-        $rankings = $this->curriculumRepository->getCurriculumRankings($track);
-        $streakLeaderboard = $this->curriculumRepository->getStreakLeaderboard($track);
-        $recentCompletions = $this->curriculumRepository->getRecentCompletions(10);
+        // Everything is limited to this track's active lessons (the old version mixed in every track's completions
+        // and handed the page shapes it could not read).
+        $rows = DB::table('fellow_curriculum_progress as p')
+            ->join('track_curriculum_activities as a', 'a.id', '=', 'p.curriculum_activity_id')
+            ->where('a.track_id', $track->id)->where('a.is_active', true)
+            ->whereNull('p.deleted_at')->whereNull('a.deleted_at');
 
-        // Per-milestone stats
-        $milestoneStats = $milestones->map(function ($milestone) {
-            return [
-                'milestone' => $milestone,
-                'avg_completion_time' => $this->curriculumRepository->getAverageCompletionTime($milestone->id),
-                'activity_count' => $milestone->curriculumActivities->count(),
-            ];
-        });
+        $byStatus = (clone $rows)->selectRaw('p.status, COUNT(*) as n')->groupBy('p.status')->pluck('n', 'status');
+        $count = fn (array $statuses) => (int) collect($statuses)->sum(fn ($s) => $byStatus[$s->value] ?? 0);
+        $overdue = $this->curriculumRepository->getOverdueProgress($track);
+
+        $avgDays = (clone $rows)->where('p.status', CurriculumStatus::COMPLETED->value)
+            ->whereNotNull('p.started_at')->whereNotNull('p.completed_at')
+            ->selectRaw('AVG(TIMESTAMPDIFF(HOUR, p.started_at, p.completed_at)) / 24 as d')->value('d');
+
+        // Per chapter: fellows who finished every required lesson vs fellows who started it.
+        $milestoneStats = TrackMilestone::where('track_id', $track->id)->where('is_active', true)->orderBy('sequence_order')->get()
+            ->map(function (TrackMilestone $m) {
+                $required = TrackCurriculumActivity::where('milestone_id', $m->id)->where('is_active', true)->where('is_required', true)->pluck('id');
+                $base = DB::table('fellow_curriculum_progress')->whereIn('curriculum_activity_id', $required)->whereNull('deleted_at');
+                $started = (clone $base)->whereNotIn('status', [CurriculumStatus::LOCKED->value, CurriculumStatus::AVAILABLE->value])->distinct()->count('fellow_id');
+                $finished = $required->isEmpty() ? 0 : (clone $base)->where('status', CurriculumStatus::COMPLETED->value)
+                    ->selectRaw('fellow_id')->groupBy('fellow_id')->havingRaw('COUNT(DISTINCT curriculum_activity_id) >= ?', [$required->count()])->get()->count();
+
+                return ['icon' => $m->badge_icon ?: '🏁', 'title' => $m->title, 'completed' => $finished, 'total' => $started];
+            })->filter(fn ($s) => $s['total'] > 0 || $s['completed'] > 0)->values()->all();
+
+        $rankings = (clone $rows)->where('p.status', CurriculumStatus::COMPLETED->value)
+            ->join('users as u', 'u.id', '=', 'p.fellow_id')
+            ->selectRaw('u.name, COUNT(*) as completed, COALESCE(SUM(p.points_awarded), 0) as points')
+            ->groupBy('p.fellow_id', 'u.name')->orderByDesc('completed')->orderByDesc('points')->limit(10)->get()
+            ->map(fn ($r) => ['name' => $r->name, 'completed' => (int) $r->completed, 'points' => (int) $r->points])->all();
+
+        $recent = (clone $rows)->where('p.status', CurriculumStatus::COMPLETED->value)->whereNotNull('p.completed_at')
+            ->join('users as u', 'u.id', '=', 'p.fellow_id')
+            ->orderByDesc('p.completed_at')->limit(8)->get(['a.title', 'u.name', 'p.completed_at', 'p.points_awarded'])
+            ->map(fn ($r) => ['activity' => $r->title, 'fellow' => $r->name, 'completed_at' => \Illuminate\Support\Carbon::parse($r->completed_at)->diffForHumans(), 'points' => (int) $r->points_awarded])->all();
 
         return [
             'track' => $track,
-            'milestones' => $milestoneStats,
+            'completion_rate' => $this->curriculumRepository->getTrackCompletionRate($track),
+            'active_fellows' => (clone $rows)->where('p.updated_at', '>=', now()->subDays(14))->distinct()->count('p.fellow_id'),
+            'avg_completion_time' => round((float) $avgDays, 1),
+            'completed_count' => $count([CurriculumStatus::COMPLETED]),
+            'in_progress_count' => $count([CurriculumStatus::IN_PROGRESS]),
+            'pending_review_count' => $count([CurriculumStatus::SUBMITTED, CurriculumStatus::PEER_REVIEW, CurriculumStatus::UNDER_REVIEW]),
+            'available_count' => $count([CurriculumStatus::AVAILABLE]),
+            'locked_count' => $count([CurriculumStatus::LOCKED]),
             'overdue_count' => $overdue->count(),
-            'overdue_items' => $overdue->take(20),
-            'completion_rate' => $completionRate,
+            'milestone_stats' => $milestoneStats,
             'rankings' => $rankings,
-            'streak_leaderboard' => $streakLeaderboard,
-            'recent_completions' => $recentCompletions,
+            'recent_completions' => $recent,
         ];
     }
 

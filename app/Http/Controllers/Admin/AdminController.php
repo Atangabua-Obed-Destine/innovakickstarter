@@ -425,43 +425,55 @@ class AdminController extends Controller
      */
     public function fellows(Request $request): View
     {
-        $query = User::role('fellow')->with(['primaryTrack.track', 'internshipProfile']);
+        $done = \App\Enums\CurriculumStatus::COMPLETED->value;
+        $waiting = [\App\Enums\CurriculumStatus::SUBMITTED->value, \App\Enums\CurriculumStatus::PEER_REVIEW->value, \App\Enums\CurriculumStatus::UNDER_REVIEW->value];
+        $query = User::role('fellow')->with(['primaryTrack.track', 'internshipProfile'])
+            ->withCount([
+                'curriculumProgress as lessons_done' => fn ($q) => $q->where('status', $done),
+                'curriculumProgress as lessons_waiting' => fn ($q) => $q->whereIn('status', $waiting),
+            ])
+            ->addSelect([
+                'last_active_day' => \App\Models\FellowActivityDay::selectRaw('MAX(day)')->whereColumn('fellow_id', 'users.id'),
+                'last_bar_met' => \App\Models\WeeklyStanding::select('met')->whereColumn('fellow_id', 'users.id')->orderByDesc('week_start')->limit(1),
+                'hold_count' => \App\Models\FellowSanction::selectRaw('COUNT(*)')->whereColumn('fellow_id', 'users.id')->where('level', \App\Models\FellowSanction::HOLD)
+                    ->whereNull('lifted_at')->where(fn ($w) => $w->whereNull('ends_at')->orWhere('ends_at', '>', now())),
+                'warning_count' => \App\Models\FellowSanction::selectRaw('COUNT(*)')->whereColumn('fellow_id', 'users.id')->where('level', \App\Models\FellowSanction::WARNING)
+                    ->whereNull('lifted_at')->where('created_at', '>=', now()->subDays(90)),
+                'follow_ups_due' => \App\Models\FellowNote::selectRaw('COUNT(*)')->whereColumn('fellow_id', 'users.id')->whereNull('follow_up_done_at')->whereDate('follow_up_on', '<=', today()),
+            ]);
 
-        // Search
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('name', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
-            });
+            $query->where(fn ($q) => $q->where('name', 'like', "%{$search}%")->orWhere('email', 'like', "%{$search}%")->orWhere('phone', 'like', "%{$search}%"));
         }
-
-        // Filter by tier
-        if ($request->filled('tier')) {
-            $query->whereHas('primaryTrack', fn($q) => 
-                $q->where('tier', $request->tier)
-            );
-        }
-
-        // Filter by track
         if ($request->filled('track_id')) {
-            $query->whereHas('fellowTracks', fn($q) => 
-                $q->where('track_id', $request->track_id)
-            );
+            $query->whereHas('fellowTracks', fn ($q) => $q->where('track_id', $request->track_id));
         }
-
-        // Filter by status
-        if ($request->filled('status')) {
-            $query->where('is_active', $request->status === 'active');
-        }
-
-        $fellows = $query->orderByDesc('created_at')->paginate(20);
-        $tracks = Track::where('is_active', true)->get();
+        match ($request->input('status')) {
+            'active' => $query->where('is_active', true)->whereNull('suspended_at'),
+            'inactive' => $query->where('is_active', false),
+            'suspended' => $query->whereNotNull('suspended_at'),
+            'hold' => $query->whereExists(fn ($q) => $q->from('fellow_sanctions')->whereColumn('fellow_sanctions.fellow_id', 'users.id')->where('level', \App\Models\FellowSanction::HOLD)
+                ->whereNull('lifted_at')->where(fn ($w) => $w->whereNull('ends_at')->orWhere('ends_at', '>', now()))),
+            'warned' => $query->whereExists(fn ($q) => $q->from('fellow_sanctions')->whereColumn('fellow_sanctions.fellow_id', 'users.id')->where('level', \App\Models\FellowSanction::WARNING)
+                ->whereNull('lifted_at')->where('created_at', '>=', now()->subDays(90))),
+            'follow_up' => $query->whereExists(fn ($q) => $q->from('fellow_notes')->whereColumn('fellow_notes.fellow_id', 'users.id')->whereNull('follow_up_done_at')
+                ->whereNotNull('follow_up_on')->whereDate('follow_up_on', '<=', today())),
+            'quiet' => $query->whereNotExists(fn ($q) => $q->from('fellow_activity_days')->whereColumn('fellow_activity_days.fellow_id', 'users.id')
+                ->where('day', '>=', now()->subDays(7)->toDateString())),
+            default => null,
+        };
+        match ($request->input('sort')) {
+            'name' => $query->orderBy('name'),
+            'active' => $query->orderByRaw('last_active_day IS NULL')->orderByDesc('last_active_day'),
+            'lessons' => $query->orderByDesc('lessons_done'),
+            default => $query->orderByDesc('created_at'),
+        };
 
         return view('admin.fellows.index', [
-            'fellows' => $fellows,
-            'tracks' => $tracks,
-            'filters' => $request->only(['search', 'tier', 'track_id', 'status']),
+            'fellows' => $query->paginate(25)->withQueryString(),
+            'tracks' => Track::where('is_active', true)->orderBy('name')->get(),
+            'filters' => $request->only(['search', 'track_id', 'status', 'sort']),
         ]);
     }
 
@@ -474,33 +486,44 @@ class AdminController extends Controller
             abort(404);
         }
 
-        $user->load([
-            'fellowTracks.track',
-            'activities' => fn($q) => $q->with('track')->latest()->limit(10),
-            'interviewSessions' => fn($q) => $q->latest()->limit(5),
-            'weeklyProgress' => fn($q) => $q->latest()->limit(8),
-            'internshipProfile.reviewer',
-        ]);
-
-        $auditLogs = $this->auditService->getForUser($user, 20);
+        $user->load(['fellowTracks.track', 'internshipProfile.reviewer', 'cohorts', 'currentProgram']);
 
         return view('admin.fellows.show', [
             'fellow' => $user,
-            'auditLogs' => $auditLogs,
+            'o' => app(\App\Services\FellowOverviewService::class)->build($user),
+            'auditLogs' => $this->auditService->getForUser($user, 20),
+            'levels' => \App\Models\FellowSanction::LEVELS,
         ]);
     }
 
     /**
      * Toggle fellow active status.
      */
-    public function toggleFellowStatus(User $user): RedirectResponse
+    public function toggleFellowStatus(Request $request, User $user): RedirectResponse
     {
-        $user->update(['is_active' => !$user->is_active]);
+        abort_unless($user->hasRole('fellow'), 404);
+        $sanctions = app(\App\Services\SanctionService::class);
 
-        $status = $user->is_active ? 'activated' : 'deactivated';
+        if ($user->is_active) {
+            // Switching an account off is the "removal" step of the sanctions ladder: recorded with a reason, and the fellow is signed out at once.
+            $data = $request->validate(['reason' => ['required', 'string', 'min:15', 'max:2000']]);
+            $sanctions->issue($user, \App\Models\FellowSanction::REMOVAL, $data['reason'], null, $request->user());
 
-        return redirect()->back()
-            ->with('success', "Fellow {$status} successfully.");
+            return redirect()->back()->with('success', "{$user->name}'s account is switched off and they were signed out.");
+        }
+
+        $open = \App\Models\FellowSanction::where('fellow_id', $user->id)->where('level', \App\Models\FellowSanction::REMOVAL)->whereNull('lifted_at')->get();
+        $reason = $request->input('reason') ?: 'Account switched back on';
+        foreach ($open as $s) {
+            $sanctions->lift($s, $request->user(), $reason);
+        }
+        if (!$user->fresh()->is_active) {
+            // Switched off before the sanctions ladder existed: nothing to lift, just switch it back on.
+            $user->forceFill(['is_active' => true])->save();
+            $this->auditService->log('fellow_reactivated', $request->user(), $user, $reason, ['fellow_id' => $user->id]);
+        }
+
+        return redirect()->back()->with('success', "{$user->name}'s account is switched back on.");
     }
 
     /**
@@ -875,7 +898,7 @@ class AdminController extends Controller
         $stats = [
             'total_interviews' => $user->conductedInterviews()->count(),
             'completed_interviews' => $user->conductedInterviews()->where('status', 'completed')->count(),
-            'average_rating' => $user->conductedInterviews()->whereNotNull('mentor_rating')->avg('mentor_rating') ?? 0,
+            'average_rating' => $user->conductedInterviews()->whereNotNull('interviewer_rating')->avg('interviewer_rating') ?? 0,
             'upcoming_interviews' => $user->conductedInterviews()->where('status', 'scheduled')->where('scheduled_at', '>', now())->count(),
         ];
 
@@ -1982,7 +2005,8 @@ class AdminController extends Controller
         // Get track distribution of fellows
         $trackDistribution = DB::table('program_fellows')
             ->join('users', 'program_fellows.fellow_id', '=', 'users.id')
-            ->join('tracks', 'users.track_id', '=', 'tracks.id')
+            ->join('fellow_tracks', fn ($j) => $j->on('fellow_tracks.fellow_id', '=', 'users.id')->where('fellow_tracks.is_primary', true))
+            ->join('tracks', 'fellow_tracks.track_id', '=', 'tracks.id')
             ->where('program_fellows.program_id', $program->id)
             ->select('tracks.name', DB::raw('count(*) as count'))
             ->groupBy('tracks.id', 'tracks.name')

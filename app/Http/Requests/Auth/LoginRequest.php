@@ -67,12 +67,11 @@ class LoginRequest extends FormRequest
 
         // Check if user is active
         $user = Auth::user();
-        if (!$user->is_active) {
+        $blocked = app(\App\Services\SanctionService::class)->blockedMessage($user);
+        if ($blocked !== null) {
             Auth::logout();
-            
-            throw ValidationException::withMessages([
-                'email' => 'Your account has been deactivated. Please contact support.',
-            ]);
+
+            throw ValidationException::withMessages(['email' => $blocked]);
         }
 
         RateLimiter::clear($this->throttleKey());

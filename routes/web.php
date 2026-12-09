@@ -120,14 +120,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
         if (session()->has('impersonate_original_id')) {
             $originalId = session()->pull('impersonate_original_id');
             $admin = \App\Models\User::find($originalId);
-            
+            $viewed = auth()->user();
+
             if ($admin) {
                 auth()->login($admin);
-                return redirect()->route('admin.fellows.index')->with('success', 'Left impersonation successfully.');
+                // Back to the fellow's page the admin came from.
+                return ($viewed && $viewed->hasRole('fellow')
+                    ? redirect()->route('admin.fellows.show', $viewed)
+                    : redirect()->route('admin.fellows.index'))->with('success', 'Left impersonation successfully.');
             }
         }
         return redirect()->route('dashboard');
     })->name('leave-impersonation');
+
+    // Notifications (the bell shows the latest five) and pop-up messages from the team
+    Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/read-all', [\App\Http\Controllers\NotificationController::class, 'readAll'])->name('notifications.mark-all-read');
+    Route::post('/messages/{recipient}/acknowledge', [\App\Http\Controllers\AnnouncementController::class, 'acknowledge'])->name('announcements.acknowledge')->middleware('throttle:60,1');
 
     /*
     |--------------------------------------------------------------------------
@@ -300,7 +309,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Employer mini-briefs
         Route::get('/briefs', [\App\Http\Controllers\Fellow\BriefController::class, 'index'])->name('briefs.index');
         Route::get('/briefs/{brief}', [\App\Http\Controllers\Fellow\BriefController::class, 'show'])->name('briefs.show');
-        Route::post('/briefs/{brief}', [\App\Http\Controllers\Fellow\BriefController::class, 'submit'])->name('briefs.submit')->middleware('throttle:10,1');
+        Route::post('/briefs/{brief}', [\App\Http\Controllers\Fellow\BriefController::class, 'submit'])->name('briefs.submit')->middleware(['throttle:10,1', \App\Http\Middleware\EnsureNoPenaltyHold::class]);
 
         // Data Detective weekly cases
         Route::get('/detective', [\App\Http\Controllers\Fellow\DetectiveController::class, 'index'])->name('detective.index');
@@ -336,7 +345,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Presentations (demos, workshops, talks) reviewed by the I-NNOVA team
         Route::get('/presentations', [\App\Http\Controllers\Fellow\PresentationController::class, 'index'])->name('presentations.index');
         Route::get('/presentations/create', [\App\Http\Controllers\Fellow\PresentationController::class, 'create'])->name('presentations.create');
-        Route::post('/presentations', [\App\Http\Controllers\Fellow\PresentationController::class, 'store'])->name('presentations.store')->middleware('throttle:10,1');
+        Route::post('/presentations', [\App\Http\Controllers\Fellow\PresentationController::class, 'store'])->name('presentations.store')->middleware(['throttle:10,1', \App\Http\Middleware\EnsureNoPenaltyHold::class]);
         Route::get('/presentations/{presentation}', [\App\Http\Controllers\Fellow\PresentationController::class, 'show'])->name('presentations.show');
         Route::get('/presentations/{presentation}/edit', [\App\Http\Controllers\Fellow\PresentationController::class, 'edit'])->name('presentations.edit');
         Route::put('/presentations/{presentation}', [\App\Http\Controllers\Fellow\PresentationController::class, 'update'])->name('presentations.update');
@@ -475,7 +484,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         });
         
         // User & Role Management
-        Route::resource('users', \App\Http\Controllers\Admin\UserController::class);
+        Route::resource('users', \App\Http\Controllers\Admin\UserController::class)->except(['show']);
         Route::resource('roles', \App\Http\Controllers\Admin\RoleController::class)->only(['index', 'edit', 'update']);
         
         // Activity Queue
@@ -501,6 +510,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
         })->name('fellows.impersonate');
         
         Route::post('/fellows/{user}/toggle-status', [AdminController::class, 'toggleFellowStatus'])->name('fellows.toggle-status');
+
+        // Following fellows up: notes and follow-ups, pop-up messages with read receipts, sanctions
+        Route::controller(\App\Http\Controllers\Admin\FollowUpController::class)->group(function () {
+            Route::get('/follow-up', 'index')->name('follow-up.index');
+            Route::post('/follow-up/messages', 'sendMessage')->name('follow-up.send')->middleware('throttle:20,1');
+            Route::get('/follow-up/messages/{announcement}', 'message')->name('follow-up.message');
+            Route::post('/fellows/{user}/notes', 'storeNote')->name('fellows.notes.store');
+            Route::post('/notes/{note}/done', 'doneNote')->name('notes.done');
+            Route::delete('/notes/{note}', 'destroyNote')->name('notes.destroy');
+            Route::post('/fellows/{user}/sanctions', 'issueSanction')->name('fellows.sanctions.store');
+            Route::post('/sanctions/{sanction}/lift', 'liftSanction')->name('sanctions.lift');
+        });
 
         // Internship Profile Review
         Route::get('/internships', [\App\Http\Controllers\Admin\InternshipController::class, 'index'])->name('internships.index');
