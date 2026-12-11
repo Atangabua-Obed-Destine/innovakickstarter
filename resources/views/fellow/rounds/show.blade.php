@@ -32,8 +32,9 @@
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
             <a href="{{ route('rounds.index') }}" class="text-dark-400 text-sm hover:text-white">← Kickstart Rounds</a>
+            <a href="{{ route('rounds.guide') }}" class="text-primary-400 text-sm hover:underline ml-3">📘 Guide</a>
             <h1 class="text-2xl font-bold text-white mt-1">🏁 {{ $round->title }}</h1>
-            <p class="text-dark-400 text-sm mt-1">{{ $round->track->name }} · {{ $round->localStart()->format('l j F Y, H:i') }}–{{ $round->endsAt()->timezone($tz)->format('H:i') }} WAT
+            <p class="text-dark-400 text-sm mt-1">{{ $round->track->name }} · @if($round->is_warmup) practice, never ranked @else {{ $round->localStart()->format('l j F Y, H:i') }}–{{ $round->endsAt()->timezone($tz)->format('H:i') }} WAT @endif
                 · <span class="{{ $state === 'live' ? 'text-red-400 font-semibold' : '' }}">{{ $round->stateLabel() }}</span></p>
         </div>
         @if($countTo)
@@ -106,10 +107,16 @@
                     @if($ranked && $solvedAll && !$practiceMode) <span class="text-green-400">✓</span> @endif
                 </button>
             @endforeach
-            <button type="button" class="kr-tab" :class="tab === 'board' && 'on'" @click="tab = 'board'; history.replaceState(null, '', '#board')">🏆 Scoreboard</button>
+@unless($round->is_warmup)
+                        <button type="button" class="kr-tab" :class="tab === 'board' && 'on'" @click="tab = 'board'; history.replaceState(null, '', '#board')">🏆 Scoreboard</button>
+            @endunless
         </div>
 
-        @if($practiceMode)
+        @if($round->is_warmup)
+            <div class="kr-card text-sm text-dark-300">🧪 <strong class="text-white">Warm-up.</strong> Nothing here is ranked: take your time and try the whole flow, exactly like in a real round.
+                Write your code against the sample → <strong class="text-white">download</strong> an input (a short timer starts) → <strong class="text-white">run</strong> your code on it → <strong class="text-white">upload</strong> your output and your code.
+                Stuck? The solution is under the problem. <a href="{{ route('rounds.guide') }}" class="text-primary-400 hover:underline">Read the guide</a>.</div>
+        @elseif($practiceMode)
             <p class="text-dark-400 text-sm">🧪 Practice mode: the round is over. Downloads and uploads here don't change the ranking, and small inputs show their verdict straight away.</p>
         @endif
 
@@ -131,10 +138,14 @@
                             <div><p class="form-label">Sample output</p><pre class="kr-pre">{{ $p->sample_output }}</pre></div>
                         </div>
                     @endif
-                    @if($practiceMode && $p->analysis)
+                    @if($practiceMode && ($p->analysis || $p->solution))
                         <details class="kr-set">
                             <summary class="cursor-pointer text-white font-semibold">💡 Solution and analysis</summary>
-                            <div class="lesson-md kr-statement mt-3">{{ \App\Support\LessonMarkdown::render($p->analysis) }}</div>
+                            @if($p->analysis)<div class="lesson-md kr-statement mt-3">{{ \App\Support\LessonMarkdown::render($p->analysis) }}</div>@endif
+                            @if($p->solution)
+                                <p class="form-label mt-4">Full reference solution ({{ $p->solution_file }}){{ $p->solutionCommand() ? ' · run: ' . $p->solutionCommand() : '' }}</p>
+                                <pre class="kr-pre">{{ $p->solution }}</pre>
+                            @endif
                         </details>
                     @endif
                 </div>
@@ -178,6 +189,13 @@
                                     <div class="mt-3">
                                         <button type="button" class="btn btn-primary w-full" @click="start()" :disabled="busy">⬇ Download {{ strtolower($set->label()) }} input</button>
                                         <p class="text-dark-400 text-xs mt-2">{{ $set->isLarge() && !$practiceMode ? 'One large input only. ' : '' }}Have your code ready first: the timer starts when you download.</p>
+                                        <details class="mt-2 text-xs text-dark-400"><summary class="cursor-pointer text-primary-400">What happens when I download?</summary>
+                                            <ol class="list-decimal ml-4 mt-1 space-y-1">
+                                                <li>You get your own {{ strtolower($set->label()) }} input (a .{{ $p->input_extension }} file) and a {{ $set->minutes }}-minute timer starts.</li>
+                                                <li>Run your code on it at once, e.g. <code>{{ $p->input_extension === 'csv' ? 'pd.read_csv(\'the-file.csv\')' : 'node solution.js the-file.txt > output.txt' }}</code>.</li>
+                                                <li>Upload the output and the code you ran, here, before the timer ends.</li>
+                                                <li>{{ $set->isLarge() ? ($practiceMode ? 'The verdict comes at once.' : 'Large inputs are judged when the round ends: test your code on edge cases first.') : 'The verdict comes at once. Wrong? Fix your code and download a new input.' }}</li>
+                                            </ol></details>
                                     </div>
                                 </template>
                                 <template x-if="open">
@@ -199,6 +217,7 @@
                                                 <label class="form-label">The code you ran (required)</label>
                                                 <input type="file" name="source" required class="form-input text-sm">
                                             </div>
+                                            <p class="text-dark-500 text-xs">Upload the <strong class="text-dark-300">output</strong> your code printed for <em>this</em> input (not the input itself), and the {{ $p->input_extension === 'csv' ? 'notebook or script' : 'code file' }} you ran.</p>
                                             <button class="btn btn-primary w-full">Submit</button>
                                         </form>
                                         <p x-show="left <= 0 && !graceLeft()" class="text-red-300 text-sm">Time is up for this input. Reload the page to download a new one.</p>
@@ -212,6 +231,7 @@
             </div>
         @endforeach
 
+        @unless($round->is_warmup)
         <div x-show="tab === 'board'" x-cloak class="kr-card" x-data="{ div: 'all' }">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 class="text-white font-semibold text-lg">🏆 Scoreboard</h2>
@@ -248,6 +268,7 @@
             </div>
             <p class="text-dark-500 text-xs mt-3">Each cell: small / large. ✓ solved · ✗ wrong (small: number of wrong tries) · ? waiting for the end. Time = when the last point was scored + 4 minutes per wrong small try.</p>
         </div>
+        @endunless
     @elseif($state === 'live' && !$ranked)
         <p class="text-dark-400 text-sm">Register above to see the problems.</p>
     @endif

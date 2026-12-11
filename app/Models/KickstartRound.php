@@ -18,7 +18,7 @@ class KickstartRound extends Model
 
     public const TIMEZONE = 'Africa/Douala'; // WAT, shown to fellows
 
-    protected $fillable = ['track_id', 'slug', 'number', 'title', 'intro', 'starts_at', 'duration_minutes', 'rookie_max_chapter', 'published_at', 'finalized_at'];
+    protected $fillable = ['track_id', 'slug', 'number', 'is_warmup', 'title', 'intro', 'starts_at', 'duration_minutes', 'rookie_max_chapter', 'published_at', 'finalized_at'];
 
     protected function casts(): array
     {
@@ -27,6 +27,7 @@ class KickstartRound extends Model
             'published_at' => 'datetime',
             'finalized_at' => 'datetime',
             'number' => 'integer',
+            'is_warmup' => 'boolean',
             'duration_minutes' => 'integer',
             'rookie_max_chapter' => 'integer',
         ];
@@ -52,6 +53,11 @@ class KickstartRound extends Model
         return $this->hasMany(KickstartEntry::class, 'round_id');
     }
 
+    public function scopeRanked($query)
+    {
+        return $query->where('is_warmup', false);
+    }
+
     public function scopePublished($query)
     {
         return $query->whereNotNull('published_at');
@@ -67,6 +73,9 @@ class KickstartRound extends Model
         $now ??= now();
         if (!$this->published_at) {
             return 'draft';
+        }
+        if ($this->is_warmup) {
+            return 'ended'; // a warm-up is always open for practice, never ranked
         }
         if ($now->lt($this->starts_at)) {
             return 'upcoming';
@@ -110,6 +119,10 @@ class KickstartRound extends Model
 
     public function stateLabel(): string
     {
+        if ($this->is_warmup) {
+            return $this->published_at ? 'Warm-up · always open' : 'Draft (warm-up)';
+        }
+
         return ['draft' => 'Draft', 'upcoming' => 'Upcoming', 'live' => 'Live now', 'ended' => 'Finished'][$this->state()];
     }
 }

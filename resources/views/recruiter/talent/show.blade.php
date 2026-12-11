@@ -191,6 +191,8 @@
                 @endif
             </div>
 
+            @include('partials.kickstart.results', ['kickstart' => $kickstart, 'style' => 'recruiter'])
+
             <!-- Projects from Activities -->
             <div class="card p-6">
                 <h2 class="text-lg font-semibold text-white mb-4">Projects</h2>

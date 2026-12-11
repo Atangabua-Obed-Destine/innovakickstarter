@@ -153,6 +153,7 @@ class RecruiterController extends Controller
             'primaryTrack' => $primaryTrack,
             'isShortlisted' => $isShortlisted,
             'similarTalent' => $similarTalent,
+            'kickstart' => app(\App\Services\KickstartService::class)->publicResults($user),
         ]);
     }
 

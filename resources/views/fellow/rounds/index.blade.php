@@ -45,8 +45,21 @@
         </div>
     @endforeach
 
+    <div class="grid md:grid-cols-2 gap-4">
+        <a href="{{ route('rounds.guide') }}" class="kr-card block hover:border-primary-500/50">
+            <p class="text-white font-semibold">📘 Read the guide</p>
+            <p class="text-dark-300 text-sm mt-1">Why rounds matter (Google used them to find people to interview), how to get verified for employers, and exactly what to do on the day.</p>
+        </a>
+        @if($warmup)
+            <a href="{{ route('rounds.show', $warmup) }}" class="kr-card block hover:border-primary-500/50">
+                <p class="text-white font-semibold">🧪 Try the warm-up</p>
+                <p class="text-dark-300 text-sm mt-1">One easy problem, always open, never ranked: learn to download, run and upload before it counts.</p>
+            </a>
+        @endif
+    </div>
+
     @if(!$live && $upcoming->isEmpty())
-        <div class="kr-card text-dark-300 text-sm">No round is scheduled right now. The team announces each round about two weeks before. Meanwhile, the past rounds below are open for practice.</div>
+        <div class="kr-card text-dark-300 text-sm">No round is scheduled right now. The team announces each round about two weeks before. Meanwhile, try the warm-up, read the guide, and practise on past rounds.</div>
     @endif
 
     <div class="kr-card">
@@ -59,6 +72,7 @@
             <div class="kr-step"><b>5</b><p><span class="text-white">Solving the small input unlocks the large one.</span> It is bigger and has the hard cases. You get one large input; it is judged when the round ends.</p></div>
             <div class="kr-step"><b>6</b><p><span class="text-white">Rank:</span> most points first; on a tie, the earlier finish (plus penalty minutes) wins. After the round, solutions are published and the problems stay open for practice.</p></div>
         </div>
+        <p class="text-sm mt-4"><a href="{{ route('rounds.guide') }}" class="text-primary-400 hover:underline">The full guide, with an example →</a></p>
         <p class="text-dark-400 text-xs mt-4">Fair play: no AI tools during the round (the AI mentor is off while you compete), no sharing code or answers until it ends. Your code is compared with everyone's, and top fellows explain their solutions in a short interview before they are verified.</p>
     </div>
 

@@ -20,7 +20,11 @@ use Illuminate\Support\Facades\Storage;
  *                              rookie_max_chapter, problems[letter, title, statement, sample_input, sample_output,
  *                              input_extension, analysis, sets[kind, points, minutes, tolerance]]
  *   inputs/<letter>/<kind>/NNN.in  and  NNN.out   one pair per variant
+ *   solutions/<letter>.<ext>   optional reference solution (admins see it; fellows after the round)
+ *   "warmup": true             in round.json: an always-open practice round, never ranked
  *
+ * The date and length are taken from round.json only when the round is created: after that the
+ * admin sets them on the round's page, and a re-import keeps them.
  * Inputs are copied into private storage; expected outputs are stored encrypted. A new round is
  * imported as a draft: an admin publishes it from the Rounds page. Inputs of a round that already
  * has ranked attempts are never replaced.
@@ -106,11 +110,12 @@ class ImportKickstartRound extends Command
             $round = $existing ?? new KickstartRound(['slug' => $data['slug']]);
             $round->fill([
                 'track_id' => $track->id,
+                'is_warmup' => (bool) ($data['warmup'] ?? false),
                 'number' => (int) ($data['number'] ?? 1),
                 'title' => $data['title'],
                 'intro' => $data['intro'] ?? null,
             ]);
-            if (!$locked) {
+            if (!$existing) {
                 $round->fill([
                     'starts_at' => Carbon::parse($data['starts_at'])->utc(),
                     'duration_minutes' => (int) ($data['duration_minutes'] ?? 180),
@@ -124,7 +129,7 @@ class ImportKickstartRound extends Command
                     'title' => $p['title'], 'statement' => $p['statement'], 'sample_input' => $p['sample_input'] ?? null,
                     'sample_output' => $p['sample_output'] ?? null, 'input_extension' => $p['input_extension'] ?? 'txt',
                     'analysis' => $p['analysis'] ?? null, 'sort' => $sort,
-                ]);
+                ] + $this->solution($dir, $p['letter']));
                 if ($locked) {
                     continue;
                 }
@@ -150,5 +155,13 @@ class ImportKickstartRound extends Command
         $this->info(($existing ? 'Updated' : 'Imported') . " {$data['slug']}" . ($existing?->published_at ? ' (published).' : ' as a draft: publish it from Admin → Rounds.'));
 
         return self::SUCCESS;
+    }
+
+    /** solutions/<letter>.<ext>, if the package has one. */
+    protected function solution(string $dir, string $letter): array
+    {
+        $file = collect(glob("{$dir}/solutions/{$letter}.*") ?: [])->first(fn ($f) => is_file($f));
+
+        return $file ? ['solution' => (string) file_get_contents($file), 'solution_file' => basename($file)] : [];
     }
 }

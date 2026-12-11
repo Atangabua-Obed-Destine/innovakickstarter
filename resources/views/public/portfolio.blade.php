@@ -113,6 +113,8 @@
             </div>
         @endif
 
+        @include('partials.kickstart.results', ['kickstart' => $kickstart, 'style' => 'portfolio'])
+
         @if($briefs->isNotEmpty())
             <div class="pf-section">
                 <h2>💼 Employer challenges</h2>

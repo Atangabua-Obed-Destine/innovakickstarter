@@ -288,6 +288,32 @@ class KickstartService
         return true;
     }
 
+    /**
+     * Where an output first differs from the expected answer (null if it matches): for admins checking
+     * an output or a fellow's appeal. Line numbers count non-empty lines, from 1.
+     *
+     * @return array{line: int, expected: ?string, got: ?string, reason: string}|null
+     */
+    public function firstDifference(string $expected, string $output, ?float $tolerance): ?array
+    {
+        $a = $this->lines($expected);
+        $b = $this->lines($output);
+        for ($i = 0; $i < max(count($a), count($b)); $i++) {
+            $want = $a[$i] ?? null;
+            $got = $b[$i] ?? null;
+            if ($want === null || $got === null) {
+                return ['line' => $i + 1, 'expected' => $want, 'got' => $got,
+                    'reason' => $want === null ? 'The output has more lines than the answer (' . count($b) . ' vs ' . count($a) . ').' : 'The output stops early: ' . count($b) . ' lines instead of ' . count($a) . '.'];
+            }
+            if (!$this->matches($want, $got, $tolerance)) {
+                return ['line' => $i + 1, 'expected' => $want, 'got' => $got,
+                    'reason' => $tolerance ? "Different (numbers may differ by up to {$tolerance})." : 'Different.'];
+            }
+        }
+
+        return null;
+    }
+
     protected function lines(string $text): array
     {
         $text = preg_replace('/^\xEF\xBB\xBF/', '', $text) ?? $text;
@@ -398,8 +424,8 @@ class KickstartService
     /** Judge, rank, check for copying, award badges and tell the fellows. Safe to run more than once. */
     public function finalize(KickstartRound $round, bool $force = false): bool
     {
-        // Wait a minute after the end: uploads within the grace period still count.
-        if (!$round->hasEnded() || now()->lt($round->endsAt()->addMinute()) || ($round->finalized_at && !$force)) {
+        // Wait a minute after the end: uploads within the grace period still count. A warm-up is never ranked.
+        if ($round->is_warmup || !$round->hasEnded() || now()->lt($round->endsAt()->addMinute()) || ($round->finalized_at && !$force)) {
             return false;
         }
 
@@ -491,6 +517,23 @@ class KickstartService
                 'metadata' => ['kickstart_round_id' => $round->id, 'division' => $e->division, 'rank' => $r['division_rank']],
             ]);
         }
+    }
+
+    /**
+     * What employers see: verified top-3 placings, and how many ranked rounds the fellow scored in.
+     *
+     * @return array{placings: Collection<int, KickstartEntry>, rounds: int}
+     */
+    public function publicResults(User $fellow): array
+    {
+        $entries = KickstartEntry::where('fellow_id', $fellow->id)->whereIn('division', ['rookie', 'open'])->whereNull('disqualified_at')
+            ->where('score', '>', 0)->whereHas('round', fn ($q) => $q->where('is_warmup', false)->whereNotNull('finalized_at'))
+            ->with('round.track')->get();
+
+        return [
+            'placings' => $entries->filter(fn ($e) => $e->verified_at && $e->rank && $e->rank <= 3)->sortByDesc(fn ($e) => $e->round->starts_at)->values(),
+            'rounds' => $entries->count(),
+        ];
     }
 
     /** A fellow in a live ranked round may not use the AI mentor. */

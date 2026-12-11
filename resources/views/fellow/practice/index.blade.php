@@ -47,13 +47,14 @@
     </div>
 
     @php
-        $nextRound = \App\Models\KickstartRound::published()->where('track_id', $track->id)->get()->filter(fn ($r) => !$r->hasEnded())->sortBy('starts_at')->first();
-        $pastRounds = \App\Models\KickstartRound::published()->where('track_id', $track->id)->get()->filter(fn ($r) => $r->hasEnded())->count();
+        $nextRound = \App\Models\KickstartRound::published()->ranked()->where('track_id', $track->id)->get()->filter(fn ($r) => !$r->hasEnded())->sortBy('starts_at')->first();
+        $pastRounds = \App\Models\KickstartRound::published()->ranked()->where('track_id', $track->id)->get()->filter(fn ($r) => $r->hasEnded())->count();
+        $hasWarmup = \App\Models\KickstartRound::published()->where('track_id', $track->id)->where('is_warmup', true)->exists();
     @endphp
-    @if($nextRound || $pastRounds)
+    @if($nextRound || $pastRounds || $hasWarmup)
         <a href="{{ route('rounds.index') }}" class="pl-item">
             <span class="text-white">🏁 <span class="font-semibold">Kickstart Rounds</span>
-                <span class="text-dark-300 text-sm">· {{ $nextRound ? ($nextRound->isLive() ? 'live now!' : 'next round ' . $nextRound->localStart()->format('D j M, H:i') . ' WAT') : $pastRounds . ' past ' . \Illuminate\Support\Str::plural('round', $pastRounds) . ' to practise, with solutions' }}</span></span>
+                <span class="text-dark-300 text-sm">· {{ $nextRound ? ($nextRound->isLive() ? 'live now!' : 'next round ' . $nextRound->localStart()->format('D j M, H:i') . ' WAT') : ($pastRounds ? $pastRounds . ' past ' . \Illuminate\Support\Str::plural('round', $pastRounds) . ' to practise, with solutions' : 'try the warm-up and read the guide') }}</span></span>
             <span class="text-primary-400 text-sm">Open →</span>
         </a>
     @endif

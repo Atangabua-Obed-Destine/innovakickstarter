@@ -344,4 +344,147 @@ class KickstartRoundsTest extends TestCase
 
         $this->actingAs($this->ada)->get(route('admin.rounds.index'))->assertForbidden();
     }
+
+    // ── Guide, warm-up, solutions, admin tools, employers ───────────────
+
+    protected function writePackage(array $extra = [], ?string $solution = "print('ref')\n"): string
+    {
+        $dir = sys_get_temp_dir() . '/ks_pkg_' . uniqid();
+        foreach (['small', 'large'] as $kind) {
+            mkdir("{$dir}/inputs/A/{$kind}", 0777, true);
+            file_put_contents("{$dir}/inputs/A/{$kind}/001.in", "1\n4 5\n");
+            file_put_contents("{$dir}/inputs/A/{$kind}/001.out", "Case #1: 9\n");
+        }
+        if ($solution !== null) {
+            mkdir("{$dir}/solutions");
+            file_put_contents("{$dir}/solutions/A.py", $solution);
+            file_put_contents("{$dir}/solutions/package.json", '{}');
+        }
+        file_put_contents("{$dir}/round.json", json_encode($extra + [
+            'slug' => 'se-pkg-' . uniqid(), 'track' => 'software-engineering', 'number' => 1, 'title' => 'Round One', 'starts_at' => '2027-01-02T10:00:00+01:00',
+            'problems' => [['letter' => 'A', 'title' => 'Sum', 'statement' => 'Add.', 'sample_input' => "1\n1 1\n", 'sample_output' => 'Case #1: 2', 'analysis' => 'Loop.',
+                'sets' => [['kind' => 'small', 'points' => 5, 'minutes' => 4], ['kind' => 'large', 'points' => 9, 'minutes' => 8]]]],
+        ]));
+
+        return $dir;
+    }
+
+    public function test_import_reads_the_reference_solution_and_a_reimport_keeps_the_admin_date(): void
+    {
+        $dir = $this->writePackage(['slug' => 'se-sol']);
+        $this->artisan('kickstart:import', ['dir' => $dir])->assertSuccessful();
+        $round = KickstartRound::where('slug', 'se-sol')->firstOrFail();
+        $problem = $round->problems()->first();
+        $this->assertSame(["print('ref')\n", 'A.py', 'py'], [$problem->solution, $problem->solution_file, $problem->solutionLanguage()]);
+        $this->assertSame('python A.py input.txt > output.txt', $problem->solutionCommand());
+        $this->assertArrayNotHasKey('solution', $problem->toArray(), 'hidden from serialisation');
+
+        $round->update(['starts_at' => now()->addDays(40)->startOfMinute(), 'duration_minutes' => 120]);
+        $this->artisan('kickstart:import', ['dir' => $dir])->assertSuccessful();
+        $this->assertSame([now()->addDays(40)->startOfMinute()->toDateTimeString(), 120], [$round->fresh()->starts_at->toDateTimeString(), $round->fresh()->duration_minutes]);
+    }
+
+    public function test_reference_solution_is_for_admins_and_opens_to_fellows_after_the_round(): void
+    {
+        $this->round->problems()->first()->update(['solution' => "SECRET-REFERENCE-CODE\n", 'solution_file' => 'A.js']);
+        $this->register($this->ada);
+
+        $this->hasNot($this->actingAs($this->ada)->get(route('rounds.show', $this->round))->assertOk(), 'SECRET-REFERENCE-CODE');
+        $this->has($this->actingAs($this->admin)->get(route('admin.rounds.show', $this->round))->assertOk(), 'SECRET-REFERENCE-CODE', 'Reference solution', 'Inputs and answers', 'Check an output', 'Running this round');
+
+        $this->travel(4)->hours();
+        $this->has($this->actingAs($this->ada)->get(route('rounds.show', $this->round))->assertOk(), 'SECRET-REFERENCE-CODE', 'node A.js input.txt > output.txt');
+    }
+
+    public function test_a_warmup_is_always_open_practice_and_never_ranked(): void
+    {
+        $dir = $this->writePackage(['slug' => 'se-warmup', 'warmup' => true, 'number' => 0, 'title' => 'Warm-up round', 'starts_at' => '2026-01-01T10:00:00+01:00']);
+        $this->artisan('kickstart:import', ['dir' => $dir])->assertSuccessful();
+        $warmup = KickstartRound::where('slug', 'se-warmup')->firstOrFail();
+        $this->assertTrue($warmup->is_warmup);
+        $this->assertSame('draft', $warmup->state());
+        $this->actingAs($this->ada)->get(route('rounds.show', $warmup))->assertNotFound();
+
+        // Published although its date is in the past; no date, no announcement.
+        $this->actingAs($this->admin)->post(route('admin.rounds.publish', $warmup))->assertSessionHas('success', fn ($m) => str_contains($m, 'warm-up is open'));
+        $warmup->refresh();
+        $this->assertSame('ended', $warmup->state());
+        $this->assertSame('Warm-up · always open', $warmup->stateLabel());
+
+        $page = $this->actingAs($this->ada)->get(route('rounds.show', $warmup))->assertOk();
+        $this->has($page, 'Warm-up.', 'Nothing here is ranked', 'What happens when I download?');
+        $this->hasNot($page, '🏆 Scoreboard', 'Register for');
+        $this->has($this->actingAs($this->ada)->get(route('rounds.index'))->assertOk(), 'Try the warm-up', 'Read the guide');
+
+        // The whole flow works, as practice.
+        $set = $warmup->problems()->first()->testSets()->where('kind', 'small')->first();
+        $res = $this->actingAs($this->ada)->postJson(route('rounds.start', [$warmup, $set]))->assertOk();
+        $attempt = KickstartAttempt::findOrFail($res->json('attempt'));
+        $this->assertTrue($attempt->is_practice);
+        $this->submit($this->ada, $attempt, "Case #1: 9\n")->assertSessionHas('success', fn ($m) => str_contains($m, 'Correct'));
+
+        $this->assertFalse(app(KickstartService::class)->finalize($warmup->fresh(), true), 'never ranked');
+        $this->assertSame(0, FellowBadge::count());
+        $this->assertSame(0, Notification::where('type', 'kickstart_results')->count());
+    }
+
+    public function test_the_guide_explains_why_rounds_matter_for_each_track(): void
+    {
+        $se = $this->actingAs($this->ada)->get(route('rounds.guide'))->assertOk();
+        $this->has($se, 'Why rounds matter', 'Google used them to find brilliant people', 'How to become one of them', 'Get verified', 'Case #', 'node solution.js', 'How you are ranked', 'Fair play');
+
+        $ds = Track::create(['name' => 'Data Science', 'slug' => 'data-science', 'category' => 'technical', 'description' => 'D.', 'is_active' => true]);
+        $analyst = $this->makeFellow('Data Fellow', $ds);
+        $this->has($this->actingAs($analyst)->get(route('rounds.guide'))->assertOk(), 'pd.read_csv', 'Google Colab', 'Q1:');
+    }
+
+    public function test_admins_download_inputs_and_answers_check_outputs_and_read_attempts(): void
+    {
+        $input = KickstartInput::where('test_set_id', $this->small->id)->orderBy('variant')->firstOrFail(); // 1 + 2
+
+        $this->actingAs($this->ada)->get(route('admin.rounds.input', [$input, 'answer']))->assertForbidden();
+        $this->actingAs($this->admin)->get(route('admin.rounds.input', [$input, 'input']))->assertOk()->assertSee("1\n1 2", false);
+        $this->actingAs($this->admin)->get(route('admin.rounds.input', [$input, 'answer']))->assertOk()->assertSee('Case #1: 3');
+
+        $this->post(route('admin.rounds.check', $this->round), ['input_id' => $input->id, 'output_text' => "case #1: 3\n"])
+            ->assertSessionHas('check', fn ($c) => $c['correct'] === true);
+        $this->post(route('admin.rounds.check', $this->round), ['input_id' => $input->id, 'output_text' => "Case #1: 4\n"])
+            ->assertSessionHas('check', fn ($c) => $c['correct'] === false && $c['diff']['line'] === 1 && $c['diff']['got'] === 'Case #1: 4');
+
+        $this->register($this->ada);
+        [$attempt, $in] = $this->startSet($this->ada, $this->small);
+        $this->submit($this->ada, $attempt, 'Case #1: 999', "// MY-OWN-CODE\n");
+        $page = $this->actingAs($this->admin)->get(route('admin.rounds.attempt', $attempt))->assertOk();
+        $this->has($page, 'Case #1: 999', $this->answerFor($in), 'MY-OWN-CODE', 'First difference: line 1', 'Ada Lovelace');
+        $this->has($this->get(route('admin.rounds.show', $this->round)), route('admin.rounds.attempt', $attempt));
+    }
+
+    public function test_first_difference(): void
+    {
+        $s = app(KickstartService::class);
+        $this->assertNull($s->firstDifference("Q1: 1.00\nQ2: Nkwen", "Q1: 1.004\nQ2: Nkwen\n", 0.01));
+        $this->assertSame(2, $s->firstDifference("Q1: 1\nQ2: Nkwen", "Q1: 1\nQ2: nkwen", 0.01)['line']);
+        $this->assertStringContainsString('stops early', $s->firstDifference("A\nB", 'A', null)['reason']);
+        $this->assertStringContainsString('more lines', $s->firstDifference('A', "A\nB", null)['reason']);
+    }
+
+    public function test_employers_see_verified_placings(): void
+    {
+        $this->register($this->ada);
+        [$a, $in] = $this->startSet($this->ada, $this->small);
+        $this->submit($this->ada, $a, $this->answerFor($in));
+        $this->travel(4)->hours();
+        app(KickstartService::class)->finalize($this->round->fresh());
+        $entry = KickstartEntry::where('fellow_id', $this->ada->id)->firstOrFail();
+
+        $results = app(KickstartService::class)->publicResults($this->ada);
+        $this->assertSame([1, 0], [$results['rounds'], $results['placings']->count()], 'top 3 shows only once verified');
+
+        $this->actingAs($this->admin)->post(route('admin.rounds.verify', $entry), ['note' => 'Explained the loop and the edge cases on a call.']);
+        $results = app(KickstartService::class)->publicResults($this->ada);
+        $this->assertSame(1, $results['placings']->count());
+
+        $this->ada->forceFill(['is_public' => true])->save();
+        $this->has($this->get(route('public.profile.show', $this->ada))->assertOk(), 'Kickstart Rounds', '#1 in the Rookie division', '✓ Verified', 'Scored in 1 ranked round');
+    }
 }

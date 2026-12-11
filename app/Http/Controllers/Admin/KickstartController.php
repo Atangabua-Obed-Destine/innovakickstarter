@@ -39,6 +39,8 @@ class KickstartController extends Controller
         return view('admin.rounds.show', [
             'round' => $round,
             'variants' => $variants,
+            'inputs' => KickstartInput::whereIn('test_set_id', $round->problems->flatMap->testSets->pluck('id'))
+                ->orderBy('variant')->get(['id', 'test_set_id', 'variant'])->groupBy('test_set_id'),
             'standings' => $this->rounds->standings($round, true),
             'disqualified' => $round->entries()->whereNotNull('disqualified_at')->with('fellow:id,name')->get(),
             'flags' => $flags,
@@ -75,18 +77,20 @@ class KickstartController extends Controller
         if ($round->problems->isEmpty() || $missing->isNotEmpty()) {
             return back()->with('error', 'Every test set needs inputs before the round can be published.');
         }
-        if ($round->starts_at->isPast()) {
+        if (!$round->is_warmup && $round->starts_at->isPast()) {
             return back()->with('error', 'Set a start time in the future first.');
         }
         $round->update(['published_at' => now()]);
         app(AuditService::class)->log('kickstart.published', auth()->user(), $round, 'Round published');
 
-        return back()->with('success', 'Published: fellows of the track can see the round and register. Use "Announce" to tell them.');
+        return back()->with('success', $round->is_warmup
+            ? 'Published: the warm-up is open to every fellow of the track for practice.'
+            : 'Published: fellows of the track can see the round and register. Use "Announce" to tell them.');
     }
 
     public function unpublish(KickstartRound $round)
     {
-        if ($round->entries()->exists() || $round->state() !== 'upcoming') {
+        if (!$round->is_warmup && ($round->entries()->exists() || $round->state() !== 'upcoming')) {
             return back()->with('error', 'Fellows have registered or the round has started: it can no longer be unpublished. Move its start time instead.');
         }
         $round->update(['published_at' => null]);
@@ -147,6 +151,64 @@ class KickstartController extends Controller
         $this->rounds->finalize($entry->round, true);
 
         return back()->with('success', $entry->fellow->name . ' is back in the ranking.');
+    }
+
+    /** Download one input of a test set, or its expected answer. */
+    public function inputFile(KickstartInput $input, string $what)
+    {
+        abort_unless(in_array($what, ['input', 'answer'], true), 404);
+        $input->load('testSet.problem.round');
+        $p = $input->testSet->problem;
+        $name = "{$p->round->slug}-{$p->letter}-{$input->testSet->kind}-" . str_pad((string) $input->variant, 3, '0', STR_PAD_LEFT);
+        if ($what === 'answer') {
+            return response((string) $input->expected, 200, ['Content-Type' => 'text/plain; charset=utf-8',
+                'Content-Disposition' => 'attachment; filename="' . $name . '-answer.txt"']);
+        }
+        $data = Storage::disk('local')->get($input->path);
+        abort_if($data === null, 404);
+
+        return response($data, 200, ['Content-Type' => 'text/plain; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="' . $name . '.' . $p->input_extension . '"']);
+    }
+
+    /** Check an output against one input's answer, the way the judge does, and show the first difference. */
+    public function check(Request $request, KickstartRound $round)
+    {
+        $data = $request->validate([
+            'input_id' => ['required', 'string'],
+            'output_text' => ['nullable', 'string', 'max:' . KickstartService::MAX_OUTPUT_BYTES],
+            'output_file' => ['nullable', 'file', 'max:' . (int) (KickstartService::MAX_OUTPUT_BYTES / 1024)],
+        ]);
+        $input = KickstartInput::with('testSet.problem')->findOrFail($data['input_id']);
+        abort_unless($input->testSet->problem->round_id === $round->id, 404);
+        $output = $request->hasFile('output_file') ? (string) file_get_contents($request->file('output_file')->getRealPath()) : (string) ($data['output_text'] ?? '');
+        if (trim($output) === '') {
+            return back()->with('error', 'Paste an output or choose a file to check.');
+        }
+        $diff = $this->rounds->firstDifference((string) $input->expected, $output, $input->testSet->tolerance);
+
+        return redirect(route('admin.rounds.show', $round) . '#problem-' . $input->testSet->problem->letter)->with('check', [
+            'problem' => $input->testSet->problem->letter, 'label' => $input->testSet->label() . ' input #' . $input->variant,
+            'correct' => $diff === null, 'diff' => $diff,
+        ]);
+    }
+
+    /** One attempt in full: the input the fellow got, their output, the answer, where they differ, and their code. */
+    public function attempt(KickstartAttempt $attempt)
+    {
+        $attempt->load('entry.fellow', 'entry.round.track', 'testSet.problem');
+        $input = KickstartInput::find($attempt->input_id);
+        $expected = (string) ($input?->expected ?? '');
+
+        return view('admin.rounds.attempt', [
+            'attempt' => $attempt,
+            'round' => $attempt->entry->round,
+            'problem' => $attempt->testSet->problem,
+            'input' => $input,
+            'expected' => $expected,
+            'diff' => $attempt->output !== null ? $this->rounds->firstDifference($expected, (string) $attempt->output, $attempt->testSet->tolerance) : null,
+            'code' => $attempt->source_path ? (string) Storage::disk('local')->get($attempt->source_path) : null,
+        ]);
     }
 
     public function source(KickstartAttempt $attempt)

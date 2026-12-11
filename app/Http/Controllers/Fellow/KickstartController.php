@@ -34,7 +34,23 @@ class KickstartController extends Controller
             'entries' => $entries,
             'live' => $rounds->first(fn ($r) => $r->isLive()),
             'upcoming' => $rounds->filter(fn ($r) => $r->state() === 'upcoming')->sortBy('starts_at')->values(),
-            'past' => $rounds->filter(fn ($r) => $r->hasEnded())->values(),
+            'past' => $rounds->filter(fn ($r) => $r->hasEnded() && !$r->is_warmup)->values(),
+            'warmup' => $rounds->firstWhere('is_warmup', true),
+        ]);
+    }
+
+    /** How rounds work, why they matter, and how to prepare: written for the fellow's track. */
+    public function guide(Request $request)
+    {
+        $track = $request->attributes->get('activeTrack')?->track ?? $request->user()->primaryTrack?->track;
+        abort_unless($track, 404);
+        $rounds = $this->rounds->roundsFor($track->id);
+
+        return view('fellow.rounds.guide', [
+            'track' => $track,
+            'isData' => $track->slug === 'data-science',
+            'warmup' => $rounds->firstWhere('is_warmup', true),
+            'next' => $rounds->reject(fn ($r) => $r->is_warmup || $r->hasEnded())->sortBy('starts_at')->first(),
         ]);
     }
 

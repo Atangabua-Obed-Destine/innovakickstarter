@@ -340,9 +340,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/moment/{chapter}', 'rate')->name('rate')->whereNumber('chapter')->middleware('throttle:8,1,speak');
         });
 
-        // IKS Kickstart Rounds: monthly ranked rounds (download your input, upload output + code before the timer ends)
+        // IKS Kickstart Rounds: ranked rounds on any day (download your input, upload output + code before the timer ends)
         Route::prefix('rounds')->name('rounds.')->controller(\App\Http\Controllers\Fellow\KickstartController::class)->group(function () {
             Route::get('/', 'index')->name('index');
+            Route::get('/guide', 'guide')->name('guide');
             Route::get('/attempts/{attempt}/input', 'download')->name('download');
             Route::post('/attempts/{attempt}/submit', 'submit')->name('submit')->middleware('throttle:30,1');
             Route::get('/{round}', 'show')->name('show');
@@ -534,6 +535,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/entries/{entry}/disqualify', 'disqualify')->name('disqualify');
             Route::post('/entries/{entry}/reinstate', 'reinstate')->name('reinstate');
             Route::get('/attempts/{attempt}/source', 'source')->name('source');
+            Route::get('/attempts/{attempt}', 'attempt')->name('attempt');
+            Route::get('/inputs/{input}/{what}', 'inputFile')->name('input')->whereIn('what', ['input', 'answer']);
+            Route::post('/{round}/check', 'check')->name('check');
             Route::get('/{round}', 'show')->name('show');
             Route::put('/{round}', 'update')->name('update');
             Route::post('/{round}/publish', 'publish')->name('publish');
