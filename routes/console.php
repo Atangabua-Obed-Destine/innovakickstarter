@@ -36,3 +36,6 @@ Schedule::command('support:nudge')->dailyAt('08:30')->withoutOverlapping();
 
 // Mock interviews left open (30 min idle or 2 h after start) are cancelled as abandoned: never scored or counted
 Schedule::command('interviews:expire')->everyTenMinutes()->withoutOverlapping();
+
+// Kickstart Rounds: after a round ends, judge large inputs, rank, check copying, award badges, notify
+Schedule::command('kickstart:finalize')->everyFiveMinutes()->withoutOverlapping();

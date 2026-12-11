@@ -46,6 +46,18 @@
         </a>
     </div>
 
+    @php
+        $nextRound = \App\Models\KickstartRound::published()->where('track_id', $track->id)->get()->filter(fn ($r) => !$r->hasEnded())->sortBy('starts_at')->first();
+        $pastRounds = \App\Models\KickstartRound::published()->where('track_id', $track->id)->get()->filter(fn ($r) => $r->hasEnded())->count();
+    @endphp
+    @if($nextRound || $pastRounds)
+        <a href="{{ route('rounds.index') }}" class="pl-item">
+            <span class="text-white">🏁 <span class="font-semibold">Kickstart Rounds</span>
+                <span class="text-dark-300 text-sm">· {{ $nextRound ? ($nextRound->isLive() ? 'live now!' : 'next round ' . $nextRound->localStart()->format('D j M, H:i') . ' WAT') : $pastRounds . ' past ' . \Illuminate\Support\Str::plural('round', $pastRounds) . ' to practise, with solutions' }}</span></span>
+            <span class="text-primary-400 text-sm">Open →</span>
+        </a>
+    @endif
+
     @if($daily)
         <div class="pl-daily">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

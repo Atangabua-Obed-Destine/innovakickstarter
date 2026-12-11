@@ -59,6 +59,19 @@
             <span>Practice Lab</span>
         </a>
 
+        @php
+            $roundTrackIds = $user->fellowTracks()->where('status', 'approved')->pluck('track_id');
+            $roundsLive = \App\Models\KickstartRound::published()->whereIn('track_id', $roundTrackIds)->where('starts_at', '<=', now())->get()->contains(fn ($r) => $r->isLive());
+        @endphp
+        <a href="{{ route('rounds.index') }}"
+           class="nav-link {{ str_starts_with($currentRoute, 'rounds.') ? 'nav-link-active' : '' }}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21V4m0 0h12l-2 4 2 4H3"/>
+            </svg>
+            <span>Kickstart Rounds</span>
+            @if($roundsLive)<span class="ml-auto badge badge-danger">LIVE</span>@endif
+        </a>
+
         <a href="{{ route('language.index') }}"
            class="nav-link {{ str_starts_with($currentRoute, 'language') ? 'nav-link-active' : '' }}">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -410,6 +423,12 @@
             @if($followUpsDue > 0)
                 <span class="ml-auto badge badge-warning">{{ $followUpsDue }}</span>
             @endif
+        </a>
+
+        <a href="{{ route('admin.rounds.index') }}"
+           class="nav-link {{ str_starts_with($currentRoute, 'admin.rounds') ? 'nav-link-active' : '' }}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21V4m0 0h12l-2 4 2 4H3"/></svg>
+            <span>Kickstart Rounds</span>
         </a>
 
         <a href="{{ route('admin.readiness.index') }}"

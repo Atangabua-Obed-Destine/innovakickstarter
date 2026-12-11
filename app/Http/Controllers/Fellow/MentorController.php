@@ -41,6 +41,9 @@ class MentorController extends Controller
     public function ask(Request $request)
     {
         $request->validate(['message' => ['required', 'string', 'min:2', 'max:1500']]);
+        if ($live = app(\App\Services\KickstartService::class)->inLiveRound($request->user())) {
+            return response()->json(['ok' => false, 'error' => "The AI mentor is off while you compete in {$live->title}. It comes back when the round ends. Good luck!"], 422);
+        }
         [$track, $type, $id] = $this->context($request);
 
         $result = $this->mentor->ask($request->user(), $track, trim($request->input('message')), $type, $id);

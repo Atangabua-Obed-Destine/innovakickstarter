@@ -336,6 +336,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/moment/{chapter}', 'rate')->name('rate')->whereNumber('chapter')->middleware('throttle:8,1,speak');
         });
 
+        // IKS Kickstart Rounds: monthly ranked rounds (download your input, upload output + code before the timer ends)
+        Route::prefix('rounds')->name('rounds.')->controller(\App\Http\Controllers\Fellow\KickstartController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/attempts/{attempt}/input', 'download')->name('download');
+            Route::post('/attempts/{attempt}/submit', 'submit')->name('submit')->middleware('throttle:30,1');
+            Route::get('/{round}', 'show')->name('show');
+            Route::post('/{round}/register', 'register')->name('register')->middleware('throttle:10,1');
+            Route::get('/{round}/sample/{problem}', 'sample')->name('sample');
+            Route::post('/{round}/sets/{set}/start', 'start')->name('start')->middleware('throttle:30,1');
+        });
+
         // Practice Lab (self-checking challenges; XP is separate from Career Capital)
         Route::get('/practice', [\App\Http\Controllers\Fellow\PracticeController::class, 'index'])->name('practice.index');
         Route::get('/practice/{challenge}', [\App\Http\Controllers\Fellow\PracticeController::class, 'show'])->name('practice.show');
@@ -512,6 +523,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/fellows/{user}/toggle-status', [AdminController::class, 'toggleFellowStatus'])->name('fellows.toggle-status');
 
         // Following fellows up: notes and follow-ups, pop-up messages with read receipts, sanctions
+        Route::prefix('rounds')->name('rounds.')->controller(\App\Http\Controllers\Admin\KickstartController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/entries/{entry}/verify', 'verify')->name('verify');
+            Route::post('/entries/{entry}/unverify', 'unverify')->name('unverify');
+            Route::post('/entries/{entry}/disqualify', 'disqualify')->name('disqualify');
+            Route::post('/entries/{entry}/reinstate', 'reinstate')->name('reinstate');
+            Route::get('/attempts/{attempt}/source', 'source')->name('source');
+            Route::get('/{round}', 'show')->name('show');
+            Route::put('/{round}', 'update')->name('update');
+            Route::post('/{round}/publish', 'publish')->name('publish');
+            Route::post('/{round}/unpublish', 'unpublish')->name('unpublish');
+            Route::post('/{round}/announce', 'announce')->name('announce');
+            Route::post('/{round}/finalize', 'finalize')->name('finalize');
+        });
+
         Route::controller(\App\Http\Controllers\Admin\FollowUpController::class)->group(function () {
             Route::get('/follow-up', 'index')->name('follow-up.index');
             Route::post('/follow-up/messages', 'sendMessage')->name('follow-up.send')->middleware('throttle:20,1');
