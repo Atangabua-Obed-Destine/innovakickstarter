@@ -96,6 +96,18 @@ class KickstartRound extends Model
         return $this->starts_at->copy()->timezone(self::TIMEZONE);
     }
 
+    /** "3 hours", "90 minutes", "2 h 30 min". */
+    public function durationLabel(): string
+    {
+        $h = intdiv((int) $this->duration_minutes, 60);
+        $m = (int) $this->duration_minutes % 60;
+        if ($h === 0) {
+            return "{$m} minutes";
+        }
+
+        return $m === 0 ? $h . ' ' . ($h === 1 ? 'hour' : 'hours') : "{$h} h {$m} min";
+    }
+
     public function stateLabel(): string
     {
         return ['draft' => 'Draft', 'upcoming' => 'Upcoming', 'live' => 'Live now', 'ended' => 'Finished'][$this->state()];

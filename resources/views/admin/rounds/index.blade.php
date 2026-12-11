@@ -6,7 +6,7 @@
 <div class="space-y-6">
     <div>
         <h1 class="text-2xl font-bold text-white">🏁 Kickstart Rounds</h1>
-        <p class="text-dark-400">Monthly ranked rounds per track. Rounds are imported from private packages with <code class="text-dark-300">php artisan kickstart:import &lt;folder&gt;</code> as drafts.
+        <p class="text-dark-400">Ranked rounds per track, on any day you choose: set each round's date, time and length on its page. Rounds are imported from private packages with <code class="text-dark-300">php artisan kickstart:import &lt;folder&gt;</code> as drafts.
             Open one to check its problems, set the time, publish and announce it. Results are finalised automatically a few minutes after the end.</p>
     </div>
 

@@ -15,7 +15,7 @@
 <div class="max-w-5xl mx-auto space-y-6">
     <div>
         <h1 class="text-2xl font-bold text-white">🏁 Kickstart Rounds</h1>
-        <p class="text-dark-400 mt-1">A ranked round once a month for the {{ $track->name }} track: 3 hours, 4 problems (A to D), from easy to hard.
+        <p class="text-dark-400 mt-1">Ranked rounds for the {{ $track->name }} track, announced here with their date and time: 4 problems (A to D), from easy to hard, usually in 3 hours.
             You solve on your own computer, in the language and tools you like. The top fellows of each division win a badge, and the best get verified for employers.</p>
     </div>
 
@@ -33,7 +33,7 @@
                 <div>
                     <span class="tx-chip">Next round</span>
                     <p class="text-white font-semibold text-xl mt-2">{{ $r->title }}</p>
-                    <p class="text-dark-300 text-sm">{{ $r->localStart()->format('l j F Y, H:i') }} WAT · {{ intdiv($r->duration_minutes, 60) }} hours ·
+                    <p class="text-dark-300 text-sm">{{ $r->localStart()->format('l j F Y, H:i') }} WAT · {{ $r->durationLabel() }} ·
                         starts in <span class="text-white font-semibold" x-text="Math.floor(left/86400) + 'd ' + Math.floor(left%86400/3600) + 'h ' + Math.floor(left%3600/60) + 'm'"></span></p>
                 </div>
                 @if(isset($entries[$r->id]))
