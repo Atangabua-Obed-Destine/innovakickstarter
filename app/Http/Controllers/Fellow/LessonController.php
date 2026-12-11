@@ -68,7 +68,7 @@ class LessonController extends Controller
     public function precheck(Request $request, FellowCurriculumProgress $progress, PreSubmitCheckService $checker)
     {
         abort_unless($progress->fellow_id === $request->user()->id, 403);
-        abort_unless($progress->status->canSubmit(), 422);
+        abort_unless($progress->status->canSubmit() || $progress->status === \App\Enums\CurriculumStatus::COMPLETED, 422);
         $data = $request->validate([
             'url' => ['nullable', 'string', 'max:500'],
             'text' => ['nullable', 'string', 'max:5000'],

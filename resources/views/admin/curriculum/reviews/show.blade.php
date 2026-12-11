@@ -168,7 +168,7 @@
                                 $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
                                 $isImage = in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp']);
                                 $isPdf = $ext === 'pdf';
-                                $url = Storage::url($file);
+                                $url = route('admin.curriculum.evidence.file', ['progress', $progress->id, $loop->index]);
                             @endphp
 
                             @if($isImage || $isPdf)

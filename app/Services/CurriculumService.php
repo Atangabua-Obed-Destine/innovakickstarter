@@ -664,6 +664,124 @@ class CurriculumService
         });
     }
 
+    // ==========================================
+    // UPDATES TO APPROVED WORK
+    // ==========================================
+
+    /**
+     * Send a new version of approved work for review. The approved version and its points stay
+     * until a reviewer accepts the update.
+     */
+    public function submitUpdate(User $fellow, FellowCurriculumProgress $progress, array $data): \App\Models\CurriculumSubmissionUpdate
+    {
+        if ($progress->fellow_id !== $fellow->id) {
+            throw new \Exception('You can only update your own work.');
+        }
+        if ($progress->status !== CurriculumStatus::COMPLETED) {
+            throw new \Exception('Only approved work can be updated. Use Submit or Resubmit for this activity.');
+        }
+        if ($progress->pendingUpdate()) {
+            throw new \Exception('Your previous update is still waiting for review.');
+        }
+        $activity = $progress->curriculumActivity;
+        if ($activity->requiresInterviewSession()) {
+            throw new \Exception('Mock interview activities are completed by the interview itself and cannot be updated.');
+        }
+        if ($activity->requires_video && empty($data['video']['id'])) {
+            throw new \Exception('This project needs your Show & Tell video: publish it on YouTube as Public and paste the link.');
+        }
+
+        // Keep what the lab recorded, and the terminal history if the fellow attached it again.
+        $lab = (array) ($progress->evidence['lab'] ?? []);
+        if (!empty($data['terminal_history'])) {
+            $lab['terminal_history'] = array_values($data['terminal_history']);
+            $lab['terminal_attached_at'] = now()->toIso8601String();
+        }
+        unset($data['terminal_history']);
+        if ($lab) {
+            $data['lab'] = $lab;
+        }
+        $notes = $data['reflection'] ?? null;
+        unset($data['reflection']);
+
+        $update = \App\Models\CurriculumSubmissionUpdate::create([
+            'progress_id' => $progress->id,
+            'fellow_id' => $fellow->id,
+            'evidence' => $data,
+            'submission_notes' => $notes,
+            'status' => \App\Models\CurriculumSubmissionUpdate::PENDING,
+            'submitted_at' => now(),
+            'previous_evidence' => $progress->evidence,
+            'previous_notes' => $progress->submission_notes,
+            'previous_score' => $progress->score_awarded,
+            'previous_points' => $progress->points_awarded,
+            'previous_review_notes' => $progress->review_notes,
+        ]);
+        app(FellowActivityService::class)->record($fellow, 'submit');
+
+        return $update;
+    }
+
+    /**
+     * Accept or decline an update. Accepted: the new version replaces the approved one and the score
+     * and points are updated (an update can raise them, never lower them). Declined: nothing changes.
+     */
+    public function reviewUpdate(User $reviewer, \App\Models\CurriculumSubmissionUpdate $update, string $decision, array $data = []): \App\Models\CurriculumSubmissionUpdate
+    {
+        if (!$update->isPending()) {
+            throw new \Exception('This update was already reviewed.');
+        }
+        $progress = $update->progress()->with(['curriculumActivity.track', 'fellow'])->firstOrFail();
+        $activity = $progress->curriculumActivity;
+        if ($decision === 'accept' && $progress->status !== CurriculumStatus::COMPLETED) {
+            throw new \Exception('The original review was undone, so this work is no longer approved. Review the submission first, then the update.');
+        }
+
+        return DB::transaction(function () use ($reviewer, $update, $decision, $data, $progress, $activity) {
+            $feedback = trim((string) ($data['feedback'] ?? ''));
+            $notify = app(NotificationService::class);
+
+            if ($decision === 'accept') {
+                $points = min((int) ($data['points'] ?? $activity->points), (int) $activity->points);
+                if ($progress->late_penalty_applied) {
+                    $points = (int) round($points * (1 - ($activity->late_penalty_percent / 100)));
+                }
+                $rubric = (array) ($data['rubric_scores'] ?? []);
+                $score = $progress->rubricScore($rubric);
+                $points = max($points, (int) $progress->points_awarded);
+                $score = max($score, (int) $progress->score_awarded);
+
+                $progress->update([
+                    'evidence' => $update->evidence,
+                    'submission_notes' => $update->submission_notes,
+                    'score_awarded' => $score,
+                    'points_awarded' => $points,
+                    'rubric_scores' => $rubric ?: $progress->rubric_scores,
+                    'review_notes' => $feedback !== '' ? $feedback : $progress->review_notes,
+                    'reviewer_id' => $reviewer->id,
+                    'reviewed_at' => now(),
+                ]);
+                $update->update(['status' => \App\Models\CurriculumSubmissionUpdate::ACCEPTED, 'reviewer_id' => $reviewer->id, 'review_notes' => $feedback ?: null,
+                    'reviewed_at' => now(), 'rubric_scores' => $rubric ?: null, 'score_awarded' => $score, 'points_awarded' => $points]);
+                if ($activity->track) {
+                    $this->recalculateCareerCapital($progress->fellow, $activity->track);
+                }
+                $gain = $points - (int) $update->previous_points;
+                $notify->send($progress->fellow, \App\Models\Notification::TYPE_ACTIVITY_APPROVED, 'Update accepted: ' . $activity->title,
+                    'Your updated work replaces the earlier version' . ($gain > 0 ? " and earned {$gain} more points" : '') . ". Score: {$score}/100, {$points} points.",
+                    ['progress_id' => $progress->id], route('curriculum.activity.show', $activity), 'See feedback');
+            } else {
+                $update->update(['status' => \App\Models\CurriculumSubmissionUpdate::DECLINED, 'reviewer_id' => $reviewer->id,
+                    'review_notes' => $feedback ?: null, 'reviewed_at' => now()]);
+                $notify->send($progress->fellow, \App\Models\Notification::TYPE_ACTIVITY_NEEDS_REVISION, 'Update not accepted: ' . $activity->title,
+                    'Your approved work and points stay as they were. ' . ($feedback !== '' ? 'Reviewer: ' . \Illuminate\Support\Str::limit($feedback, 200) : 'You can send another update.'),
+                    ['progress_id' => $progress->id], route('curriculum.activity.show', $activity), 'See feedback');
+            }
+
+            return $update->fresh();
+        });
+    }
+
     /**
      * Undo a review decision.
      */

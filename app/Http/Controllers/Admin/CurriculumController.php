@@ -436,7 +436,52 @@ class CurriculumController extends Controller
 
         $pendingReviews = $this->curriculumService->getReviews(20, $track, $statusFilter);
 
-        return view('admin.curriculum.reviews.index', compact('pendingReviews', 'tracks', 'track', 'statusFilter'));
+        // Updates to approved work wait in their own list (oldest first).
+        $updates = \App\Models\CurriculumSubmissionUpdate::pending()->with(['fellow:id,name', 'progress.curriculumActivity.track'])
+            ->when($track, fn ($q) => $q->whereHas('progress.curriculumActivity', fn ($a) => $a->where('track_id', $track->id)))
+            ->orderBy('submitted_at')->get();
+
+        return view('admin.curriculum.reviews.index', compact('pendingReviews', 'tracks', 'track', 'statusFilter', 'updates'));
+    }
+
+    /**
+     * Review an update to approved work.
+     * GET /admin/curriculum/updates/{update}
+     */
+    public function updateShow(\App\Models\CurriculumSubmissionUpdate $update)
+    {
+        $update->load(['fellow', 'reviewer', 'progress.curriculumActivity.milestone', 'progress.curriculumActivity.track', 'progress.reviewer']);
+
+        return view('admin.curriculum.updates.show', ['update' => $update, 'progress' => $update->progress, 'activity' => $update->progress->curriculumActivity]);
+    }
+
+    /**
+     * Accept or decline an update to approved work.
+     * POST /admin/curriculum/updates/{update}
+     */
+    public function updateProcess(Request $request, \App\Models\CurriculumSubmissionUpdate $update)
+    {
+        $max = (int) ($update->progress->curriculumActivity->points ?? 0);
+        $data = $request->validate([
+            'decision' => 'required|in:accept,decline',
+            'points' => 'required_if:decision,accept|nullable|integer|min:0|max:' . $max,
+            'feedback' => 'required_if:decision,decline|nullable|string|max:2000',
+            'rubric_scores' => 'nullable|array',
+            'rubric_scores.*' => 'integer|min:0|max:100',
+        ], [
+            'points.max' => "This activity is worth {$max} points; you can't award more.",
+            'feedback.required_if' => 'Tell the fellow why the update is not accepted, so they know what to change.',
+        ]);
+
+        try {
+            $update = $this->curriculumService->reviewUpdate(Auth::user(), $update, $data['decision'], $data);
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
+
+        return redirect()->route('admin.curriculum.reviews')->with('success', $update->status === 'accepted'
+            ? "Update accepted: {$update->fellow->name} now has {$update->points_awarded} points ({$update->score_awarded}/100) for this activity."
+            : 'Update declined: the approved work stays as it was, and the fellow sees your feedback.');
     }
 
     /**

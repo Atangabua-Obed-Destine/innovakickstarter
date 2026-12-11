@@ -17,7 +17,7 @@
     </div>
     @endif
 @else
-<div class="card p-6" x-data="apiContract('{{ route('curriculum.contract-check', $progress) }}', '{{ csrf_token() }}', @js(old('api_base_url', '')))">
+<div class="card p-6" x-data="apiContract('{{ route('curriculum.contract-check', $progress) }}', '{{ csrf_token() }}', @js(old('api_base_url', $progress->evidence['contract']['base'] ?? '')))">
     <h3 class="text-white font-semibold mb-1">🔌 Your deployed API <span class="text-red-400">*</span></h3>
     <p class="text-dark-400 text-sm mb-3">IKS will call your live API and check that it behaves as this project's contract says ({{ count($progress->curriculumActivity->api_contract['checks'] ?? []) }} checks). Any language is fine: Laravel, Node, Django, Spring... Run the check as often as you like before you submit; it runs once more when you submit.</p>
     <div class="flex gap-2">

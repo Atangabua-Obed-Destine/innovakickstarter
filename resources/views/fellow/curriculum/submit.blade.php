@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Submit — ' . $progress->curriculumActivity->title)
+@section('title', ($isUpdate ? 'Update — ' : 'Submit — ') . $progress->curriculumActivity->title)
 
 @section('content')
 <div class="max-w-3xl mx-auto space-y-6">
@@ -13,9 +13,9 @@
                 {{ Str::limit($progress->curriculumActivity->title, 30) }}
             </a>
             <span>/</span>
-            <span class="text-primary-400">Submit</span>
+            <span class="text-primary-400">{{ $isUpdate ? 'Update' : 'Submit' }}</span>
         </div>
-        <h1 class="text-2xl font-bold text-white">Submit: {{ $progress->curriculumActivity->title }}</h1>
+        <h1 class="text-2xl font-bold text-white">{{ $isUpdate ? 'Update' : 'Submit' }}: {{ $progress->curriculumActivity->title }}</h1>
         <p class="text-dark-400 mt-1">
             {{ $progress->curriculumActivity->milestone->title ?? '' }}
             · {{ $progress->curriculumActivity->type?->label() ?? '' }}
@@ -34,8 +34,24 @@
     <div class="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400">{{ session('error') }}</div>
     @endif
 
+    @if($isUpdate)
+    <div class="p-4 rounded-xl border border-primary-500/30 bg-primary-500/10 text-sm text-dark-200 space-y-1">
+        <p class="text-white font-medium">✏️ You are sending an updated version of approved work.</p>
+        <p>Your current work stays approved with its {{ $progress->points_awarded }} points ({{ $progress->score_awarded }}/100) until a reviewer looks at the update. If they accept it, the new version replaces the old one and your score and points can go up (never down). If not, nothing changes and you'll see why.</p>
+        <p class="text-dark-400">The form starts with what you sent last time: change what you improved.</p>
+    </div>
+    @if($progress->review_notes)
+    <div class="p-4 rounded-xl bg-dark-800 border border-dark-700 text-sm">
+        <p class="text-green-400 text-xs font-medium mb-1">The reviewer's feedback on your approved work</p>
+        <p class="text-dark-300">{!! nl2br(e($progress->review_notes)) !!}</p>
+    </div>
+    @endif
+    @elseif($current && $progress->status?->value === 'rejected')
+    <div class="p-4 rounded-xl bg-dark-800 border border-dark-700 text-sm text-dark-300">The form starts with what you sent last time. Fix what the reviewer asked for, then resubmit.</div>
+    @endif
+
     <!-- Deadline Warning -->
-    @if($progress->deadline_at)
+    @if($progress->deadline_at && !$isUpdate)
     <div class="p-4 rounded-lg border
         {{ $progress->isPastDeadline ? 'bg-red-500/10 border-red-500/30' : 'bg-dark-800 border-dark-700' }}">
         <div class="flex items-center gap-2">
@@ -62,7 +78,7 @@
         @if(empty($evidenceTypes) || in_array('url', $evidenceTypes) || in_array('github_repo', $evidenceTypes) || in_array('github_commit', $evidenceTypes))
         <div class="card p-6">
             <h3 class="text-white font-semibold mb-3">🔗 Link / URL</h3>
-            <input type="url" name="evidence_url" value="{{ old('evidence_url') }}"
+            <input type="url" name="evidence_url" value="{{ old('evidence_url', $current?->evidence_url) }}"
                    placeholder="https://github.com/your-repo or project URL"
                    class="w-full bg-dark-800 border border-dark-600 rounded-lg px-4 py-2.5 text-white placeholder-dark-500 focus:border-primary-500 focus:ring-1 focus:ring-primary-500">
             <p class="text-dark-500 text-xs mt-1">GitHub repo, deployed project, or relevant link</p>
@@ -87,7 +103,7 @@
                 </ul>
             </details>
             <textarea name="evidence_text" id="evidence_text" rows="8" placeholder="Describe your work, approach, and what you learned..."
-                      class="w-full bg-dark-800 border border-dark-600 rounded-lg px-4 py-2.5 text-white placeholder-dark-500 focus:border-primary-500 focus:ring-1 focus:ring-primary-500">{{ old('evidence_text') }}</textarea>
+                      class="w-full bg-dark-800 border border-dark-600 rounded-lg px-4 py-2.5 text-white placeholder-dark-500 focus:border-primary-500 focus:ring-1 focus:ring-primary-500">{{ old('evidence_text', $current?->evidence_text) }}</textarea>
             <p class="text-dark-500 text-xs mt-1">Explain your approach, challenges faced, and key learnings (max 5000 chars)</p>
         </div>
         @endif
@@ -106,6 +122,19 @@
                 </label>
             </div>
             <div id="file-list" class="mt-3 space-y-1"></div>
+            @if($current && count((array) $current->evidence_files))
+                <label class="flex items-start gap-3 mt-4 text-sm text-dark-300">
+                    <input type="checkbox" name="keep_files" value="1" {{ old('keep_files', '1') ? 'checked' : '' }} class="mt-1 accent-primary-500">
+                    <span>Keep the files I sent last time
+                        <span class="block text-dark-500 text-xs">
+                            @foreach((array) $current->evidence_files as $i => $f)
+                                <a href="{{ route('curriculum.evidence.file', ['progress', $current->id, $i]) }}" target="_blank" class="text-primary-400 hover:underline">{{ \Illuminate\Support\Str::limit(basename($f), 40) }}</a>@if(!$loop->last), @endif
+                            @endforeach
+                            · new uploads are added to them (5 files at most).
+                        </span>
+                    </span>
+                </label>
+            @endif
         </div>
         @endif
 
@@ -143,11 +172,11 @@
 
         {{-- Show & Tell video (public YouTube link) --}}
         @if($progress->curriculumActivity->requires_video)
-        <div class="card p-6" id="show-tell" style="border-color: rgba(239,68,68,.35);" x-data="showTell('{{ route('curriculum.video-check', $progress) }}', '{{ csrf_token() }}', @js(old('video_url', '')))" x-init="if (url) check()">
+        <div class="card p-6" id="show-tell" style="border-color: rgba(239,68,68,.35);" x-data="showTell('{{ route('curriculum.video-check', $progress) }}', '{{ csrf_token() }}', @js(old('video_url', $current?->show_tell_video['watch'] ?? '')))" x-init="if (url) check()">
             <h3 class="text-white font-semibold mb-1">🎬 Show &amp; Tell video <span class="text-red-400">*</span></h3>
             <p class="text-dark-400 text-sm mb-4">This is a chapter project, so explain it on video: record your screen and your voice, publish it <b class="text-white">Public</b> on your own YouTube channel, then paste the link. There are no video uploads on the IKS portal.</p>
 
-            <details class="mb-4 rounded-lg bg-dark-800/60 p-4" {{ old('video_url') ? '' : 'open' }}>
+            <details class="mb-4 rounded-lg bg-dark-800/60 p-4" {{ old('video_url', $current?->show_tell_video['watch'] ?? null) ? '' : 'open' }}>
                 <summary class="cursor-pointer text-white font-medium">How to make and publish your video</summary>
                 <div class="mt-4">@include('partials.lesson.show-tell-guide', ['activity' => $progress->curriculumActivity])</div>
             </details>
@@ -185,7 +214,7 @@
             <h3 class="text-white font-semibold mb-3">💭 Reflection</h3>
             <textarea name="reflection" rows="4"
                       placeholder="What did you learn? What would you do differently? How does this connect to your career goals?"
-                      class="w-full bg-dark-800 border border-dark-600 rounded-lg px-4 py-2.5 text-white placeholder-dark-500 focus:border-primary-500 focus:ring-1 focus:ring-primary-500">{{ old('reflection') }}</textarea>
+                      class="w-full bg-dark-800 border border-dark-600 rounded-lg px-4 py-2.5 text-white placeholder-dark-500 focus:border-primary-500 focus:ring-1 focus:ring-primary-500">{{ old('reflection', $current?->submission_notes) }}</textarea>
             <p class="text-dark-500 text-xs mt-1">A short reflection helps reviewers understand your growth</p>
         </div>
 
@@ -269,7 +298,7 @@
         <!-- Submit -->
         <div class="flex items-center gap-3">
             <a href="{{ route('curriculum.activity.show', $progress->curriculumActivity) }}" class="btn-secondary">Cancel</a>
-            <button type="submit" class="btn-primary">🚀 Submit for Review</button>
+            <button type="submit" class="btn-primary">{{ $isUpdate ? '✏️ Send my update for review' : '🚀 Submit for Review' }}</button>
         </div>
     </form>
 </div>

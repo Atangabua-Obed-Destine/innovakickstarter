@@ -11,6 +11,13 @@
     $isLocked = $statusValue === 'locked';
     $isWaiting = in_array($statusValue, ['submitted', 'peer_review', 'under_review']);
 
+    // What the fellow submitted, and updates to approved work.
+    $hasSubmission = $progress && is_array($progress->evidence) && $progress->evidence !== [] && in_array($statusValue, ['submitted', 'peer_review', 'under_review', 'completed', 'rejected', 'overdue'], true);
+    $updates = $progress ? $progress->submissionUpdates()->with('reviewer:id,name')->get() : collect();
+    $pendingUpdate = $updates->firstWhere('status', 'pending');
+    $lastReviewedUpdate = $updates->first(fn ($u) => $u->status !== 'pending');
+    $canUpdate = $isCompleted && !$activity->requiresInterviewSession();
+
     // Interview activity detection
     $isInterviewActivity = $activity->requiresInterviewSession();
     $interviewConfig = $activity->interview_config ?? [];
@@ -164,6 +171,28 @@
                     <p class="text-dark-300 text-sm">{!! nl2br(e($progress->review_notes)) !!}</p>
                 </div>
                 @endif
+
+                @if($canUpdate)
+                <div class="mt-4 p-4 rounded-lg text-left border border-dark-700 bg-dark-800/40">
+                    @if($pendingUpdate)
+                        <p class="text-purple-300 font-medium">⏳ Your update is waiting for review</p>
+                        <p class="text-dark-400 text-sm mt-1">Sent {{ $pendingUpdate->submitted_at->diffForHumans() }}. Your approved work and your {{ $progress->points_awarded }} points stay as they are until a reviewer looks at it.</p>
+                    @else
+                        @if($lastReviewedUpdate && $lastReviewedUpdate->status === 'declined')
+                            <div class="mb-3 p-3 rounded-lg bg-amber-500/10 border border-amber-500/20">
+                                <p class="text-amber-300 text-sm font-medium">Your last update was not accepted ({{ $lastReviewedUpdate->reviewed_at?->diffForHumans() }}). Your approved work stayed as it was.</p>
+                                @if($lastReviewedUpdate->review_notes)<p class="text-dark-300 text-sm mt-1">{!! nl2br(e($lastReviewedUpdate->review_notes)) !!}</p>@endif
+                            </div>
+                        @elseif($lastReviewedUpdate && $lastReviewedUpdate->status === 'accepted')
+                            <p class="text-green-400 text-sm mb-3">✓ Your update was accepted {{ $lastReviewedUpdate->reviewed_at?->diffForHumans() }}{{ $lastReviewedUpdate->points_awarded > (int) $lastReviewedUpdate->previous_points ? ': +' . ($lastReviewedUpdate->points_awarded - (int) $lastReviewedUpdate->previous_points) . ' points' : '' }}.</p>
+                        @endif
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <p class="text-dark-300 text-sm max-w-xl">Acted on the feedback, or improved your work since? Send an <b class="text-white">updated version</b>. Your approved work and points stay until a reviewer accepts it; an accepted update can raise your score and points, never lower them.</p>
+                            <a href="{{ route('curriculum.submit.form', $progress) }}" class="btn-secondary whitespace-nowrap">✏️ Update my work</a>
+                        </div>
+                    @endif
+                </div>
+                @endif
             </div>
 
             {{-- SUBMITTED / WAITING FOR REVIEW --}}
@@ -294,6 +323,63 @@
             @endif
         </div>
     </div>
+
+    {{-- ============================================= --}}
+    {{-- WHAT YOU SUBMITTED (and updates to approved work) --}}
+    {{-- ============================================= --}}
+    @if($hasSubmission)
+    <div class="card p-6" id="my-submission">
+        <details {{ $isCompleted && !$pendingUpdate ? '' : 'open' }}>
+            <summary class="cursor-pointer flex flex-wrap items-center justify-between gap-2">
+                <span class="text-white font-semibold">📄 What you submitted{{ $isCompleted ? ' (approved version)' : '' }}</span>
+                <span class="text-dark-500 text-xs">
+                    @if($progress->submitted_at) Sent {{ $progress->submitted_at->format('M j, Y H:i') }} @endif
+                    @if(($progress->attempt_number ?? 1) > 1) · attempt {{ $progress->attempt_number }} @endif
+                </span>
+            </summary>
+            <div class="mt-4">
+                @include('partials.curriculum.submission', ['submission' => $progress, 'activity' => $activity, 'kind' => 'progress', 'fileId' => $progress->id])
+            </div>
+        </details>
+
+        @if($pendingUpdate)
+        <div class="mt-5 pt-5 border-t border-dark-700">
+            <p class="text-purple-300 font-semibold">🆕 Your update (waiting for review)</p>
+            <p class="text-dark-500 text-xs mb-3">Sent {{ $pendingUpdate->submitted_at->format('M j, Y H:i') }}</p>
+            @include('partials.curriculum.submission', ['submission' => $pendingUpdate, 'activity' => $activity, 'kind' => 'update', 'fileId' => $pendingUpdate->id])
+        </div>
+        @endif
+
+        @php $history = $updates->where('status', '!=', 'pending'); @endphp
+        @if($history->isNotEmpty())
+        <details class="mt-5 pt-5 border-t border-dark-700">
+            <summary class="cursor-pointer text-dark-300 text-sm">🕘 Update history ({{ $history->count() }})</summary>
+            <div class="mt-3 space-y-4">
+                @foreach($history as $u)
+                    <div class="p-3 rounded-lg bg-dark-800/50">
+                        <p class="text-sm {{ $u->status === 'accepted' ? 'text-green-400' : 'text-amber-300' }}">
+                            {{ $u->status === 'accepted' ? '✓ Accepted' : '✗ Not accepted' }} · sent {{ $u->submitted_at->format('M j, Y') }}, reviewed {{ $u->reviewed_at?->format('M j, Y') }}
+                            @if($u->status === 'accepted') · {{ (int) $u->previous_points }} → {{ $u->points_awarded }} points @endif
+                        </p>
+                        @if($u->review_notes)<p class="text-dark-300 text-sm mt-1">{!! nl2br(e($u->review_notes)) !!}</p>@endif
+                        <details class="mt-2">
+                            <summary class="cursor-pointer text-xs text-primary-400">{{ $u->status === 'accepted' ? 'See the version it replaced' : 'See the update you sent' }}</summary>
+                            <div class="mt-3">
+                                @if($u->status === 'accepted')
+                                    @php $before = new \App\Models\CurriculumSubmissionUpdate(['evidence' => $u->previous_evidence ?? [], 'submission_notes' => $u->previous_notes]); @endphp
+                                    @include('partials.curriculum.submission', ['submission' => $before, 'activity' => $activity, 'kind' => 'update', 'fileId' => $u->id, 'previous' => true])
+                                @else
+                                    @include('partials.curriculum.submission', ['submission' => $u, 'activity' => $activity, 'kind' => 'update', 'fileId' => $u->id])
+                                @endif
+                            </div>
+                        </details>
+                    </div>
+                @endforeach
+            </div>
+        </details>
+        @endif
+    </div>
+    @endif
 
     {{-- ============================================= --}}
     {{-- INTERVIEW DETAILS (for mock_interview activities) --}}

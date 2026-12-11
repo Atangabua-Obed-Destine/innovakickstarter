@@ -256,6 +256,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/activities/{activity}/explain', [\App\Http\Controllers\Fellow\ExplainBackController::class, 'store'])->name('activity.explain')->middleware('throttle:6,1');
             Route::post('/activities/{activity}/feedback', [\App\Http\Controllers\Fellow\LessonFeedbackController::class, 'store'])->name('activity.feedback')->middleware('throttle:20,1');
 
+            // Files attached to the fellow's own submissions
+            Route::get('/submissions/{kind}/{id}/files/{index}', [\App\Http\Controllers\SubmissionFileController::class, 'show'])->name('evidence.file')
+                ->where(['kind' => 'progress|update', 'index' => '[0-4]']);
+
             // Submission
             Route::get('/progress/{progress}/submit', [FellowCurriculumController::class, 'submitForm'])->name('submit.form')->middleware(\App\Http\Middleware\EnsureNoPenaltyHold::class);
             Route::post('/progress/{progress}/submit', [FellowCurriculumController::class, 'submit'])->name('submit')->middleware(\App\Http\Middleware\EnsureNoPenaltyHold::class);
@@ -725,6 +729,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         });
         Route::get('/curriculum/lesson-feedback', [\App\Http\Controllers\Admin\LessonFeedbackController::class, 'index'])->name('curriculum.lesson-feedback');
         Route::get('/curriculum/reviews', [AdminCurriculumController::class, 'reviewQueue'])->name('curriculum.reviews');
+        Route::get('/curriculum/updates/{update}', [AdminCurriculumController::class, 'updateShow'])->name('curriculum.updates.show');
+        Route::post('/curriculum/updates/{update}', [AdminCurriculumController::class, 'updateProcess'])->name('curriculum.updates.process');
+        Route::get('/curriculum/submissions/{kind}/{id}/files/{index}', [\App\Http\Controllers\SubmissionFileController::class, 'show'])->name('curriculum.evidence.file')
+            ->where(['kind' => 'progress|update', 'index' => '[0-4]']);
         Route::get('/curriculum/reviews/{progress}', [AdminCurriculumController::class, 'reviewShow'])->name('curriculum.reviews.show');
         Route::post('/curriculum/reviews/{progress}', [AdminCurriculumController::class, 'reviewProcess'])->name('curriculum.reviews.process');
         Route::post('/curriculum/reviews/{progress}/undo', [AdminCurriculumController::class, 'undoReview'])->name('curriculum.reviews.undo');

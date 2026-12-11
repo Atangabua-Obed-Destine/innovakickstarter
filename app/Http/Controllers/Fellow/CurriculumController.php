@@ -370,10 +370,22 @@ class CurriculumController extends Controller
         if ($blocked = $this->languageGate($progress)) {
             return $blocked;
         }
+        // Approved work can be improved: the new version goes for review as an update.
+        $isUpdate = $progress->status === \App\Enums\CurriculumStatus::COMPLETED;
+        if ($isUpdate && $progress->curriculumActivity->requiresInterviewSession()) {
+            return redirect()->route('curriculum.activity.show', $progress->curriculumActivity)
+                ->with('info', 'Mock interview activities are completed by the interview itself and cannot be updated.');
+        }
+        if ($isUpdate && $progress->pendingUpdate()) {
+            return redirect()->route('curriculum.activity.show', $progress->curriculumActivity)
+                ->with('info', 'Your update is already waiting for review. You can send another one after it is reviewed.');
+        }
         $evidenceTypes = $progress->curriculumActivity->evidence_requirements ?? [];
         $lab = $this->labForSubmit($progress);
+        // The fellow's last submission, to start from (an update, or a resubmission after "revision needed").
+        $current = is_array($progress->evidence) && $progress->evidence ? $progress : null;
 
-        return view('fellow.curriculum.submit', compact('progress', 'evidenceTypes', 'lab'));
+        return view('fellow.curriculum.submit', compact('progress', 'evidenceTypes', 'lab', 'isUpdate', 'current'));
     }
 
     /**
@@ -439,6 +451,7 @@ class CurriculumController extends Controller
             'ai_used_how' => 'required_if:ai_used,yes|nullable|string|max:1000',
             'attach_terminal' => 'nullable|boolean',
             'terminal_history' => 'nullable|string|max:600000',
+            'keep_files' => 'nullable|boolean',
         ], [
             'ai_used.required' => 'Tell us whether you used AI tools for this submission.',
             'ai_used_how.required_if' => 'Briefly describe how you used AI tools.',
@@ -491,6 +504,11 @@ class CurriculumController extends Controller
             }
         }
 
+        // Keep the files of the last submission (update or resubmission) and add the new ones.
+        if (!empty($validated['keep_files'])) {
+            $uploadedFiles = array_slice(array_values(array_unique(array_merge((array) $progress->evidence_files, $uploadedFiles))), 0, 5);
+        }
+
         $data = [
             'evidence_url' => $validated['evidence_url'] ?? null,
             'evidence_text' => $validated['evidence_text'] ?? null,
@@ -510,6 +528,21 @@ class CurriculumController extends Controller
         // Browser labs: the commands typed in the lab terminal, only if the fellow chose to attach them.
         if (!empty($validated['attach_terminal']) && ($this->labForSubmit($progress)['terminalKey'] ?? null)) {
             $data['terminal_history'] = \App\Services\LabCheckService::cleanHistory($validated['terminal_history'] ?? '[]');
+        }
+
+        // Approved work: send the new version as an update; the approved one and its points stay meanwhile.
+        if ($progress->status === \App\Enums\CurriculumStatus::COMPLETED) {
+            try {
+                $update = $this->curriculumService->submitUpdate($fellow, $progress, $data);
+            } catch (\Exception $e) {
+                return redirect()->back()->with('error', $e->getMessage())->withInput();
+            }
+            if ($contractResult) {
+                \App\Jobs\RunApiContractCheck::dispatch($progress->id, $contractResult['base'], (string) \Illuminate\Support\Str::uuid(), true, $update->id);
+            }
+
+            return redirect()->route('curriculum.activity.show', $progress->curriculumActivity)
+                ->with('success', 'Update sent for review. Your approved work and points stay as they are until a reviewer accepts it.');
         }
 
         try {

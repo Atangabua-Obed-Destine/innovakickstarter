@@ -23,7 +23,8 @@ class RunApiContractCheck implements ShouldQueue
     public int $tries = 1;
     public int $timeout = 480;
 
-    public function __construct(public string $progressId, public string $url, public string $token, public bool $forSubmission = false) {}
+    /** $updateId: the check belongs to an update of approved work, so its result goes into the update, not the approved version. */
+    public function __construct(public string $progressId, public string $url, public string $token, public bool $forSubmission = false, public ?string $updateId = null) {}
 
     public static function cacheKey(string $token): string
     {
@@ -37,9 +38,17 @@ class RunApiContractCheck implements ShouldQueue
         $result = is_array($contract) ? $contracts->run($contract, $this->url) : ['ok' => false, 'error' => 'This activity has no API checks.'];
         Cache::put(self::cacheKey($this->token), $result, now()->addHour());
 
-        if ($this->forSubmission && $progress) {
+        $stored = $result['ok'] ? $result : ['ok' => false, 'base' => $this->url, 'error' => $result['error'] ?? 'The check could not run.', 'checked_at' => now()->toIso8601String()];
+        if ($this->updateId) {
+            $update = \App\Models\CurriculumSubmissionUpdate::find($this->updateId);
+            if ($update) {
+                $evidence = (array) $update->evidence;
+                $evidence['contract'] = $stored;
+                $update->forceFill(['evidence' => $evidence])->save();
+            }
+        } elseif ($this->forSubmission && $progress) {
             $evidence = (array) $progress->evidence;
-            $evidence['contract'] = $result['ok'] ? $result : ['ok' => false, 'base' => $this->url, 'error' => $result['error'] ?? 'The check could not run.', 'checked_at' => now()->toIso8601String()];
+            $evidence['contract'] = $stored;
             $progress->forceFill(['evidence' => $evidence])->save();
         }
     }

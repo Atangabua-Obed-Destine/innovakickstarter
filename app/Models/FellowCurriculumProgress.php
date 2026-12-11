@@ -173,6 +173,17 @@ class FellowCurriculumProgress extends Model
         return $this->hasMany(AiReview::class, 'progress_id');
     }
 
+    /** New versions of this work sent after it was approved (newest first). */
+    public function submissionUpdates(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(CurriculumSubmissionUpdate::class, 'progress_id')->latest('submitted_at');
+    }
+
+    public function pendingUpdate(): ?CurriculumSubmissionUpdate
+    {
+        return $this->submissionUpdates()->where('status', CurriculumSubmissionUpdate::PENDING)->first();
+    }
+
     /**
      * Whether the fellow said they used AI tools, and how.
      */
@@ -619,6 +630,12 @@ class FellowCurriculumProgress extends Model
         }
 
         return $this;
+    }
+
+    /** The weighted score (0-100) for a set of rubric scores. */
+    public function rubricScore(array $scores): int
+    {
+        return $this->calculateRubricScore($scores, $this->curriculumActivity?->evaluation_rubric);
     }
 
     /**

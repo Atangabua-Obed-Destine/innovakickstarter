@@ -34,6 +34,29 @@
     </div>
     @endif
 
+    @if($statusFilter === 'pending' && $updates->isNotEmpty())
+    <div class="card p-0 overflow-hidden border border-primary-500/30">
+        <div class="px-6 py-4 border-b border-dark-700">
+            <h2 class="text-white font-semibold">✏️ Updates to approved work ({{ $updates->count() }})</h2>
+            <p class="text-dark-400 text-sm">Fellows improved work that was already approved. Their approved version and points stay until you accept an update; an accepted update can raise the points, never lower them.</p>
+        </div>
+        <table class="w-full">
+            <tbody class="divide-y divide-dark-700">
+                @foreach($updates as $u)
+                <tr class="hover:bg-dark-800/50 transition">
+                    <td class="px-6 py-3 text-white text-sm font-medium">{{ $u->fellow->name ?? 'Unknown' }}</td>
+                    <td class="px-6 py-3 text-dark-300 text-sm">{{ $u->progress->curriculumActivity->title ?? '—' }}</td>
+                    <td class="px-6 py-3 text-dark-400 text-sm">{{ $u->progress->curriculumActivity->track->name ?? '' }}</td>
+                    <td class="px-6 py-3 text-dark-400 text-sm">now {{ (int) $u->previous_points }}/{{ $u->progress->curriculumActivity->points ?? 0 }} pts</td>
+                    <td class="px-6 py-3 text-dark-400 text-sm">{{ $u->submitted_at->diffForHumans() }}</td>
+                    <td class="px-6 py-3 text-right"><a href="{{ route('admin.curriculum.updates.show', $u) }}" class="btn-primary text-sm">Review update</a></td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+    @endif
+
     @if($pendingReviews->count() > 0)
     <div class="card overflow-hidden">
         <table class="w-full">
