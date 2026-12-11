@@ -196,6 +196,12 @@ class SubmissionUpdatesTest extends TestCase
         $other->assignRole('fellow');
         $this->actingAs($other)->get($url)->assertForbidden();
         $this->actingAs($this->fellow)->get(route('curriculum.evidence.file', ['progress', $this->progress->id, 3]))->assertNotFound();
+
+        // Files from before uploads moved to the bucket are on the public disk.
+        Storage::fake('public');
+        Storage::disk('public')->put('curriculum-evidence/old.pdf', 'old');
+        $this->progress->update(['evidence' => ['evidence_files' => ['curriculum-evidence/old.pdf']]]);
+        $this->actingAs($this->fellow)->get($url)->assertOk();
     }
 
     public function test_mock_interview_activities_cannot_be_updated(): void

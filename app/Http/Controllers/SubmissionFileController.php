@@ -26,8 +26,14 @@ class SubmissionFileController extends Controller
             : (array) $submission->evidence_files;
         $files = array_values($files);
         $path = $files[$index] ?? null;
-        abort_unless(is_string($path) && $path !== '' && Storage::exists($path), 404);
+        abort_unless(is_string($path) && $path !== '', 404);
 
-        return Storage::response($path, basename($path));
+        // Older files were saved on the server's public disk, before uploads moved to the default (bucket) disk.
+        foreach (array_unique([config('filesystems.default'), 'public']) as $disk) {
+            if (Storage::disk($disk)->exists($path)) {
+                return Storage::disk($disk)->response($path, basename($path));
+            }
+        }
+        abort(404);
     }
 }
