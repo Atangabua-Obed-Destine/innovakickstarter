@@ -1,6 +1,11 @@
-{{-- AI review panel. Expects $progress, $aiReview (nullable), $aiEnabled, $aiVisible, $pending. --}}
+{{-- AI review panel. Expects $progress, $aiReview (nullable), $aiEnabled, $aiVisible, $pending.
+     For an update to approved work, also $update (the run/reveal buttons then act on the update). --}}
 @php
     $r = $aiReview;
+    $update = $update ?? null;
+    $runUrl = $update ? route('admin.curriculum.updates.ai-run', $update) : route('admin.curriculum.reviews.ai-run', $progress->id);
+    $revealUrl = $update ? route('admin.curriculum.updates.ai-reveal', $update) : route('admin.curriculum.reviews.ai-reveal', $progress->id);
+    $what = $update ? 'update' : 'submission';
     $modeLabel = $r ? (\App\Models\AiReview::MODES[$r->mode] ?? $r->mode) : null;
     $scoreClass = fn ($score) => $score >= 75 ? 'bg-green-500' : ($score >= 50 ? 'bg-amber-500' : 'bg-red-500');
 @endphp
@@ -13,7 +18,7 @@
             @endif
         </h3>
         @if($aiEnabled && $pending)
-            <form method="POST" action="{{ route('admin.curriculum.reviews.ai-run', $progress->id) }}"
+            <form method="POST" action="{{ $runUrl }}"
                   onsubmit="this.querySelector('button').disabled = true; this.querySelector('button').textContent = 'Reviewing… (up to a minute)';">
                 @csrf
                 <button type="submit" class="text-xs px-3 py-1.5 rounded-lg bg-dark-700 hover:bg-dark-600 text-dark-200 border border-dark-600">
@@ -25,14 +30,14 @@
 
     @if(!$r)
         <p class="text-dark-400 text-sm">
-            {{ $aiEnabled ? 'This submission has not been reviewed by the AI yet. Reviews run in the background after submission.' : 'AI review is off for this activity.' }}
+            {{ $aiEnabled ? "This {$what} has not been reviewed by the AI yet. Reviews run in the background after it is sent." : 'AI review is off for this activity.' }}
         </p>
     @elseif(in_array($r->status, ['queued', 'running'], true))
         <p class="text-dark-400 text-sm">The AI review is {{ $r->status === 'queued' ? 'waiting in the queue' : 'running' }}. Refresh in a minute, or run it now.</p>
     @elseif(!$aiVisible)
         <div class="rounded-lg bg-dark-800 p-4 text-sm">
-            <p class="text-dark-200">The AI has reviewed this submission. Its verdict stays hidden until you decide, so we can measure honestly how often it agrees with human reviewers.</p>
-            <form method="POST" action="{{ route('admin.curriculum.reviews.ai-reveal', $progress->id) }}" class="mt-3"
+            <p class="text-dark-200">The AI has reviewed this {{ $what }}. Its verdict stays hidden until you decide, so we can measure honestly how often it agrees with human reviewers.</p>
+            <form method="POST" action="{{ $revealUrl }}" class="mt-3"
                   onsubmit="return confirm('Show the AI verdict now? This review will then be left out of the agreement statistics.')">
                 @csrf
                 <button type="submit" class="text-xs text-primary-400 hover:text-primary-300">Show the AI verdict anyway</button>
@@ -47,7 +52,7 @@
             @endif
             @php $activityPoints = (int) ($progress->curriculumActivity->points ?? 0); $suggested = $r->suggestedPoints($activityPoints); @endphp
             @if($suggested !== null)
-                <span class="px-2 py-0.5 rounded bg-dark-700 text-dark-200 text-sm" title="{{ $r->recommended_decision === \App\Models\AiReview::DECISION_REVISE ? 'Sent back to redo: no points this attempt.' : 'In proportion to the AI score; you decide.' }}">
+                <span class="px-2 py-0.5 rounded bg-dark-700 text-dark-200 text-sm" title="{{ $r->recommended_decision === \App\Models\AiReview::DECISION_REVISE ? ($update ? 'Decline: the approved version and its points stay.' : 'Sent back to redo: no points this attempt.') : 'In proportion to the AI score; you decide.' }}">
                     Suggested points: <strong class="text-white">{{ $suggested }}</strong> / {{ $activityPoints }}{{ $r->recommended_decision === \App\Models\AiReview::DECISION_ESCALATE ? ' (your call)' : '' }}
                 </span>
             @endif
@@ -63,7 +68,7 @@
 
         @if($r->status === 'failed')
             <div class="mb-4 rounded-lg bg-red-500/10 border border-red-500/30 p-3 text-sm text-red-300">
-                The AI review did not complete, so this submission needs a human. {{ \Illuminate\Support\Str::limit($r->error, 300) }}
+                The AI review did not complete, so this {{ $what }} needs a human. {{ \Illuminate\Support\Str::limit($r->error, 300) }}
             </div>
         @endif
 

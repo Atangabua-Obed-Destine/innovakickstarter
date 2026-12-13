@@ -71,12 +71,13 @@ class SimilarityChecker
      *
      * @param  string[]  $repos  owner/repo of submitted GitHub repositories
      */
-    public function check(FellowCurriculumProgress $progress, string $fellowText, string $activityPrompt, array $repos, float $threshold): array
+    public function check(FellowCurriculumProgress $progress, string $fellowText, string $activityPrompt, array $repos, float $threshold, bool $store = true): array
     {
         $promptShingles = array_flip($this->shingles($activityPrompt));
         $hashes = array_values(array_filter($this->shingles($fellowText), fn ($h) => !isset($promptShingles[$h])));
 
-        SubmissionFingerprint::updateOrCreate(
+        // An update not yet accepted is compared with others but doesn't replace the approved version's fingerprint.
+        if ($store) SubmissionFingerprint::updateOrCreate(
             ['progress_id' => $progress->id, 'attempt_number' => (int) ($progress->attempt_number ?: 1), 'kind' => 'text'],
             [
                 'curriculum_activity_id' => $progress->curriculum_activity_id,

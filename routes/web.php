@@ -744,6 +744,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // AI review of submissions
         Route::post('/curriculum/reviews/{progress}/ai-review', [\App\Http\Controllers\Admin\AiReviewController::class, 'run'])->name('curriculum.reviews.ai-run');
         Route::post('/curriculum/reviews/{progress}/ai-review/reveal', [\App\Http\Controllers\Admin\AiReviewController::class, 'reveal'])->name('curriculum.reviews.ai-reveal');
+        Route::post('/curriculum/updates/{update}/ai-review', [\App\Http\Controllers\Admin\AiReviewController::class, 'runUpdate'])->name('curriculum.updates.ai-run');
+        Route::post('/curriculum/updates/{update}/ai-review/reveal', [\App\Http\Controllers\Admin\AiReviewController::class, 'revealUpdate'])->name('curriculum.updates.ai-reveal');
 
         // Employer mini-briefs
         Route::get('/briefs', [\App\Http\Controllers\Admin\BriefController::class, 'index'])->name('briefs.index');

@@ -167,7 +167,7 @@ class FellowInterviewContext
     protected function githubSummary(FellowCurriculumProgress $progress, string $link, User $fellow): ?array
     {
         // The AI review already read the repository for this submission: reuse it.
-        $stored = AiReview::where('progress_id', $progress->id)->whereNotNull('evidence')->latest()->value('evidence');
+        $stored = AiReview::where('progress_id', $progress->id)->whereNull('update_id')->whereNotNull('evidence')->latest()->value('evidence');
         $repo = is_array($stored) ? collect($stored['github'] ?? [])->firstWhere('ok', true) : null;
 
         if (!$repo) {

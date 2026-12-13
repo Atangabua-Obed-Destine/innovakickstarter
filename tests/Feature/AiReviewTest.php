@@ -478,4 +478,77 @@ class AiReviewTest extends TestCase
         $this->assertStringContainsString('df.dropna()', $text);
         $this->assertStringContainsString('[chart/image output]', $text);
     }
+
+    // ── Updates to approved work ────────────────────────────────────────
+
+    /** A submission approved with 6/10 and feedback, reviewed by the AI once already. */
+    protected function approvedProgress(): FellowCurriculumProgress
+    {
+        $progress = $this->submit($this->progressFor($this->fellow), ['evidence_url' => 'https://example.com/v1', 'evidence_text' => self::GOOD_TEXT]);
+        $progress->update(['status' => CurriculumStatus::COMPLETED, 'completed_at' => now(), 'score_awarded' => 60, 'points_awarded' => 6,
+            'review_notes' => 'Good start. Add a screenshot of the tablet layout at 768px.', 'reviewer_id' => $this->admin->id, 'reviewed_at' => now()]);
+
+        return $progress->fresh();
+    }
+
+    public function test_an_update_to_approved_work_gets_its_own_ai_review(): void
+    {
+        $this->fakeHttp(['api.openai.com/*' => Http::response($this->openAiAnswer([90, 88]))]);
+        $progress = $this->approvedProgress();
+        $original = AiReview::sole();
+        $fingerprints = SubmissionFingerprint::where('progress_id', $progress->id)->value('hashes');
+
+        $update = app(CurriculumService::class)->submitUpdate($this->fellow, $progress, [
+            'evidence_url' => 'https://example.com/v2',
+            'evidence_text' => self::GOOD_TEXT . ' At 768px the grid shows two columns; the screenshot is in the repository README.',
+            'reflection' => 'Added the tablet screenshot the reviewer asked for.',
+            'ai_assistance' => ['used' => false, 'how' => null],
+        ]);
+
+        $review = AiReview::where('update_id', $update->id)->sole();
+        $this->assertSame(AiReview::STATUS_COMPLETED, $review->status);
+        $this->assertSame($progress->id, $review->progress_id);
+        $this->assertSame('https://example.com/v2', $review->evidence['submission']['url'], 'the update was read, not the approved version');
+        $this->assertSame('Accept the update', $review->decision_label);
+
+        // The AI was told it is an update, with the earlier feedback.
+        Http::assertSent(fn ($request) => str_contains($request->url(), 'api.openai.com')
+            && str_contains($request->body(), 'THIS IS AN UPDATE TO WORK ALREADY APPROVED')
+            && str_contains($request->body(), 'Add a screenshot of the tablet layout at 768px'));
+
+        // The submission itself, its review and its fingerprint are untouched.
+        $this->assertSame('https://example.com/v1', $progress->fresh()->evidence_url);
+        $this->assertSame($original->id, app(AiReviewService::class)->currentFor($progress->fresh())->id);
+        $this->assertSame($fingerprints, SubmissionFingerprint::where('progress_id', $progress->id)->value('hashes'));
+
+        // Shadow mode: hidden until the reviewer decides or reveals it.
+        $page = $this->actingAs($this->admin)->get(route('admin.curriculum.updates.show', $update))->assertOk();
+        $page->assertSee('AI Review')->assertSee('Its verdict stays hidden')->assertDontSee('Accept the update');
+        $this->post(route('admin.curriculum.updates.ai-reveal', $update))->assertRedirect();
+        $this->get(route('admin.curriculum.updates.show', $update))->assertSee('AI recommends: Accept the update')->assertSee('Fill in the AI draft', false);
+
+        // The decision is recorded next to the AI review.
+        $this->post(route('admin.curriculum.updates.process', $update), ['decision' => 'accept', 'points' => 9, 'rubric_scores' => [90, 88]])->assertRedirect();
+        $this->assertSame('approve', $review->fresh()->human_decision);
+        $this->assertNull($original->fresh()->human_decision);
+    }
+
+    public function test_an_admin_can_run_the_ai_review_of_an_update(): void
+    {
+        $this->fakeHttp(['api.openai.com/*' => Http::response($this->openAiAnswer([40, 45]))]);
+        $progress = $this->approvedProgress();
+        AdminSetting::set('ai_review_mode', AiReview::MODE_OFF);
+        $update = app(CurriculumService::class)->submitUpdate($this->fellow, $progress, ['evidence_url' => 'https://example.com/v2', 'evidence_text' => self::GOOD_TEXT,
+            'reflection' => null, 'ai_assistance' => ['used' => false, 'how' => null]]);
+        $this->assertSame(0, AiReview::whereNotNull('update_id')->count(), 'off: nothing queued');
+
+        AdminSetting::set('ai_review_mode', AiReview::MODE_ASSIST);
+        $this->actingAs($this->admin)->post(route('admin.curriculum.updates.ai-run', $update))->assertSessionHas('success');
+        $review = AiReview::where('update_id', $update->id)->sole();
+        $this->assertSame(AiReview::DECISION_REVISE, $review->recommended_decision);
+        $this->get(route('admin.curriculum.updates.show', $update))->assertSee('Decline (keep the approved version)');
+
+        $this->post(route('admin.curriculum.updates.process', $update), ['decision' => 'decline', 'feedback' => 'The tablet screenshot is still missing.']);
+        $this->assertSame('reject', $review->fresh()->human_decision);
+    }
 }

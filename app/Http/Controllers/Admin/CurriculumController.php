@@ -452,7 +452,17 @@ class CurriculumController extends Controller
     {
         $update->load(['fellow', 'reviewer', 'progress.curriculumActivity.milestone', 'progress.curriculumActivity.track', 'progress.reviewer']);
 
-        return view('admin.curriculum.updates.show', ['update' => $update, 'progress' => $update->progress, 'activity' => $update->progress->curriculumActivity]);
+        // AI review of the update: same shadow-mode rule as submissions (hidden until you decide, unless assist mode).
+        $aiService = app(\App\Services\AiReview\AiReviewService::class);
+        $aiReview = $aiService->currentForUpdate($update);
+        $pending = $update->isPending();
+        $aiVisible = $aiReview && (!$pending || $aiReview->mode === \App\Models\AiReview::MODE_ASSIST
+            || $aiReview->revealed_before_decision || $aiReview->status === \App\Models\AiReview::STATUS_FAILED);
+
+        return view('admin.curriculum.updates.show', [
+            'update' => $update, 'progress' => $update->progress, 'activity' => $update->progress->curriculumActivity,
+            'aiReview' => $aiReview, 'aiEnabled' => $aiService->shouldReview($update->progress), 'aiVisible' => $aiVisible, 'pending' => $pending,
+        ]);
     }
 
     /**

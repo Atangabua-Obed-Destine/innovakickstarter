@@ -119,7 +119,7 @@
                         @forelse($recent as $review)
                             <tr>
                                 <td class="py-3 px-6">
-                                    <a href="{{ route('admin.curriculum.reviews.show', $review->progress_id) }}" class="text-white hover:text-primary-400">{{ $review->curriculumActivity?->title ?? 'Activity' }}</a>
+                                    <a href="{{ $review->update_id ? route('admin.curriculum.updates.show', $review->update_id) : route('admin.curriculum.reviews.show', $review->progress_id) }}" class="text-white hover:text-primary-400">{{ $review->curriculumActivity?->title ?? 'Activity' }}</a>@if($review->update_id) <span class="text-xs text-primary-300">✏️ update</span>@endif
                                     <span class="block text-dark-500 text-xs">{{ $review->fellow?->name }} · attempt {{ $review->attempt_number }} · {{ $review->created_at->diffForHumans() }}</span>
                                 </td>
                                 <td class="py-3 px-4">

@@ -61,6 +61,8 @@
     </div>
     @endif
 
+    @include('admin.curriculum.reviews._ai_review', ['update' => $update])
+
     @if($update->isPending())
     <div class="card p-6">
         <h3 class="text-white font-semibold mb-4">Your review</h3>
@@ -84,6 +86,13 @@
                 </div>
                 @endforeach
             </div>
+            @endif
+
+            @if($aiVisible && $aiReview?->isCompleted())
+                <button type="button" onclick="applyAiDraft()"
+                        class="w-full px-3 py-2 rounded-lg text-sm bg-primary-500/10 text-primary-300 border border-primary-500/30 hover:bg-primary-500/20">
+                    🤖 Fill in the AI draft (scores, points, feedback) · AI suggests: {{ $aiReview->decision_label }}
+                </button>
             @endif
 
             <div>
@@ -116,4 +125,22 @@
     </div>
     @endif
 </div>
+@if($aiVisible && $aiReview?->isCompleted())
+@push('scripts')
+<script>
+    function applyAiDraft() {
+        const scores = @json(collect($aiReview->criteria)->pluck('score')->values());
+        scores.forEach((score, i) => {
+            const input = document.querySelector(`input[name="rubric_scores[${i}]"]`);
+            if (input) { input.value = score; input.dispatchEvent(new Event('input')); }
+        });
+        const points = document.getElementById('points');
+        const suggested = @json($aiReview->suggestedPoints($maxPoints));
+        if (points && suggested !== null) { points.value = suggested; }
+        const text = document.getElementById('feedback');
+        if (text && !text.value.trim()) { text.value = @json($aiReview->feedback_for_fellow ?? ''); }
+    }
+</script>
+@endpush
+@endif
 @endsection

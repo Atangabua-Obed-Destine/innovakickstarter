@@ -719,6 +719,13 @@ class CurriculumService
         ]);
         app(FellowActivityService::class)->record($fellow, 'submit');
 
+        try {
+            app(\App\Services\AiReview\AiReviewService::class)->queueForUpdate($update);
+        } catch (\Throwable $e) {
+            // Never block an update because the AI review could not be queued.
+            \Illuminate\Support\Facades\Log::warning('AI review of update not queued', ['update' => $update->id, 'error' => $e->getMessage()]);
+        }
+
         return $update;
     }
 
@@ -777,6 +784,13 @@ class CurriculumService
                     'Your approved work and points stay as they were. ' . ($feedback !== '' ? 'Reviewer: ' . \Illuminate\Support\Str::limit($feedback, 200) : 'You can send another update.'),
                     ['progress_id' => $progress->id], route('curriculum.activity.show', $activity), 'See feedback');
             }
+
+            \App\Models\AiReview::where('update_id', $update->id)->latest()->first()?->update([
+                'human_decision' => $decision === 'accept' ? 'approve' : 'reject',
+                'human_reviewer_id' => $reviewer->id,
+                'human_score' => $decision === 'accept' ? $update->fresh()->score_awarded : null,
+                'human_decided_at' => now(),
+            ]);
 
             return $update->fresh();
         });

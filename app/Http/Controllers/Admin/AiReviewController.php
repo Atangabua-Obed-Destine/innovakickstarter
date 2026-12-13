@@ -129,6 +129,33 @@ class AiReviewController extends Controller
         return back();
     }
 
+    /** Run (or re-run) the AI review of an update to approved work now. */
+    public function runUpdate(\App\Models\CurriculumSubmissionUpdate $update): RedirectResponse
+    {
+        $progress = $update->progress()->with('curriculumActivity')->firstOrFail();
+        if (!$this->service->shouldReview($progress)) {
+            return back()->with('error', 'AI review is off for this activity.');
+        }
+
+        $review = $this->service->queueForUpdate($update, sync: true);
+
+        return back()->with(
+            $review?->isCompleted() ? 'success' : 'error',
+            $review?->isCompleted() ? 'AI review completed.' : 'The AI review did not complete: ' . ($review?->error ?? 'unknown error')
+        );
+    }
+
+    /** Show the AI verdict on an update before deciding (left out of the agreement statistics). */
+    public function revealUpdate(\App\Models\CurriculumSubmissionUpdate $update): RedirectResponse
+    {
+        $review = $this->service->currentForUpdate($update);
+        if ($review && !$review->human_decision) {
+            $review->update(['revealed_before_decision' => true]);
+        }
+
+        return back();
+    }
+
     /**
      * Agreement statistics for a set of reviews.
      */

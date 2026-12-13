@@ -151,6 +151,13 @@ PROMPT;
             . ($s['minutes_from_start_to_submit'] !== null ? " ({$s['minutes_from_start_to_submit']} minutes later)" : '');
         $ai = $s['ai_assistance'];
         $lines[] = 'AI tools disclosed: ' . ($ai === null ? 'not answered' : (($ai['used'] ?? false) ? 'yes: ' . ($ai['how'] ?? '') : 'no'));
+        if (!empty($s['update_of_approved_work'])) {
+            $u = $s['update_of_approved_work'];
+            $lines[] = "\n=== THIS IS AN UPDATE TO WORK ALREADY APPROVED ===";
+            $lines[] = "An earlier version was approved with {$u['previous_score']}/100 ({$u['previous_points']} of {$u['points_available']} points). The fellow sent this improved version.";
+            $lines[] = 'Score THIS version on its own against the rubric. In notes_for_reviewer, say whether it addresses the earlier feedback and whether it is better than what was approved.';
+            $lines[] = 'Earlier reviewer feedback: ' . (trim($u['previous_feedback']) !== '' ? trim($u['previous_feedback']) : '(none)');
+        }
 
         $lines[] = "\n<submission>";
         $lines[] = 'Link: ' . ($s['url'] ?? '(none)');

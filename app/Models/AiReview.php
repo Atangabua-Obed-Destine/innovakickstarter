@@ -38,7 +38,7 @@ class AiReview extends Model
     public const DECISION_ESCALATE = 'escalate';
 
     protected $fillable = [
-        'progress_id', 'curriculum_activity_id', 'fellow_id', 'attempt_number',
+        'progress_id', 'update_id', 'curriculum_activity_id', 'fellow_id', 'attempt_number',
         'status', 'mode', 'model', 'prompt_version',
         'evidence', 'checks', 'integrity', 'criteria', 'weighted_score', 'confidence',
         'flags', 'requirements_met', 'missing_requirements', 'authenticity_concern',
@@ -68,6 +68,12 @@ class AiReview extends Model
     public function progress(): BelongsTo
     {
         return $this->belongsTo(FellowCurriculumProgress::class, 'progress_id');
+    }
+
+    /** Set when this reviews an update to approved work rather than the submission. */
+    public function submissionUpdate(): BelongsTo
+    {
+        return $this->belongsTo(CurriculumSubmissionUpdate::class, 'update_id');
     }
 
     public function curriculumActivity(): BelongsTo
@@ -107,6 +113,15 @@ class AiReview extends Model
 
     public function getDecisionLabelAttribute(): string
     {
+        if ($this->update_id) {
+            return match ($this->recommended_decision) {
+                self::DECISION_APPROVE => 'Accept the update',
+                self::DECISION_REVISE => 'Decline (keep the approved version)',
+                self::DECISION_ESCALATE => 'Needs a human',
+                default => '—',
+            };
+        }
+
         return match ($this->recommended_decision) {
             self::DECISION_APPROVE => 'Approve',
             self::DECISION_REVISE => 'Reject (send back to redo)',

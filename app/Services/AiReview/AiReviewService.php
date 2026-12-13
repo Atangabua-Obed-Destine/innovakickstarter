@@ -6,6 +6,7 @@ use App\Enums\CurriculumStatus;
 use App\Jobs\RunAiReview;
 use App\Models\AdminSetting;
 use App\Models\AiReview;
+use App\Models\CurriculumSubmissionUpdate;
 use App\Models\FellowCurriculumProgress;
 use App\Models\TrackCurriculumActivity;
 use App\Models\User;
@@ -60,7 +61,7 @@ class AiReviewService
         }
 
         $attempt = (int) ($progress->attempt_number ?: 1);
-        $review = AiReview::where('progress_id', $progress->id)->where('attempt_number', $attempt)->latest()->first();
+        $review = AiReview::where('progress_id', $progress->id)->whereNull('update_id')->where('attempt_number', $attempt)->latest()->first();
 
         if ($review && in_array($review->status, [AiReview::STATUS_QUEUED, AiReview::STATUS_RUNNING], true) && !$sync) {
             return $review;
@@ -88,7 +89,49 @@ class AiReviewService
     }
 
     /**
-     * Review one submission attempt end to end.
+     * Create the review record for an update to approved work and queue it. Same rules as a
+     * submission; it reads the update's evidence and knows the earlier feedback.
+     */
+    public function queueForUpdate(CurriculumSubmissionUpdate $update, bool $sync = false): ?AiReview
+    {
+        $progress = $update->progress()->with('curriculumActivity')->first();
+        if (!$progress || !$this->shouldReview($progress)) {
+            return null;
+        }
+
+        $review = AiReview::where('update_id', $update->id)->latest()->first();
+        if ($review && in_array($review->status, [AiReview::STATUS_QUEUED, AiReview::STATUS_RUNNING], true) && !$sync) {
+            return $review;
+        }
+
+        $attributes = [
+            'curriculum_activity_id' => $progress->curriculum_activity_id,
+            'fellow_id' => $progress->fellow_id,
+            'status' => AiReview::STATUS_QUEUED,
+            'mode' => $this->modeFor($progress->curriculumActivity),
+            'error' => null,
+        ];
+        $review = $review
+            ? tap($review)->update($attributes)
+            : AiReview::create($attributes + ['progress_id' => $progress->id, 'update_id' => $update->id, 'attempt_number' => (int) ($progress->attempt_number ?: 1)]);
+
+        if ($sync) {
+            return $this->run($review);
+        }
+
+        RunAiReview::dispatch($review->id)->afterCommit();
+
+        return $review;
+    }
+
+    /** The AI review of an update to approved work. */
+    public function currentForUpdate(CurriculumSubmissionUpdate $update): ?AiReview
+    {
+        return AiReview::where('update_id', $update->id)->latest()->first();
+    }
+
+    /**
+     * Review one submission attempt (or an update to approved work) end to end.
      */
     public function run(AiReview $review): AiReview
     {
@@ -103,6 +146,20 @@ class AiReviewService
 
         $review->update(['status' => AiReview::STATUS_RUNNING, 'model' => $this->grader->model(), 'prompt_version' => AiGrader::PROMPT_VERSION]);
 
+        // An update is reviewed on its own evidence: an unsaved copy of the submission carrying the update.
+        $update = $review->update_id ? CurriculumSubmissionUpdate::find($review->update_id) : null;
+        if ($review->update_id && !$update) {
+            $review->update(['status' => AiReview::STATUS_SKIPPED, 'error' => 'The update no longer exists.']);
+
+            return $review;
+        }
+        if ($update) {
+            $progress = clone $progress;
+            $progress->evidence = $update->evidence;
+            $progress->submission_notes = $update->submission_notes;
+            $progress->submitted_at = $update->submitted_at;
+        }
+
         $package = null;
         $checks = ['failures' => [], 'notes' => []];
         $integrity = [];
@@ -112,8 +169,17 @@ class AiReviewService
 
         try {
             $package = $this->collector->collect($progress);
+            if ($update) {
+                $package['submission']['update_of_approved_work'] = [
+                    'previous_score' => (int) $update->previous_score,
+                    'previous_points' => (int) $update->previous_points,
+                    'points_available' => (int) $progress->curriculumActivity->points,
+                    'previous_feedback' => (string) $update->previous_review_notes,
+                    'fellow_note' => (string) $update->submission_notes,
+                ];
+            }
             $checks = $this->hardChecks($package);
-            $integrity = $this->integrity($progress, $package);
+            $integrity = $this->integrity($progress, $package, store: !$update);
 
             if (!$this->grader->isConfigured()) {
                 throw new \RuntimeException('No AI provider key is set (Admin → Integrations).');
@@ -229,7 +295,7 @@ class AiReviewService
     /**
      * Copying between fellows, where the GitHub work came from, and timing.
      */
-    public function integrity(FellowCurriculumProgress $progress, array $package): array
+    public function integrity(FellowCurriculumProgress $progress, array $package, bool $store = true): array
     {
         $s = $package['submission'];
         $a = $package['activity'];
@@ -243,7 +309,7 @@ class AiReviewService
         $repos = array_values(array_filter(array_map(fn ($g) => ($g['ok'] ?? false) ? ($g['repo'] ?? null) : null, $package['github'])));
 
         $threshold = ((float) AdminSetting::get('ai_review_similarity_threshold', 50)) / 100;
-        $similarity = $this->similarity->check($progress, $ownText, $prompt, $repos, $threshold);
+        $similarity = $this->similarity->check($progress, $ownText, $prompt, $repos, $threshold, $store);
 
         $provenance = [];
         foreach ($package['github'] as $repo) {
@@ -305,6 +371,7 @@ class AiReviewService
     public function recordHumanDecision(string $progressId, int $attempt, User $reviewer, string $decision, ?int $score): void
     {
         AiReview::where('progress_id', $progressId)
+            ->whereNull('update_id')
             ->where('attempt_number', $attempt)
             ->latest()
             ->first()
@@ -322,6 +389,7 @@ class AiReviewService
     public function currentFor(FellowCurriculumProgress $progress): ?AiReview
     {
         return AiReview::where('progress_id', $progress->id)
+            ->whereNull('update_id')
             ->orderByDesc('attempt_number')
             ->latest()
             ->first();
