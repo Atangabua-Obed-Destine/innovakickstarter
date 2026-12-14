@@ -71,7 +71,11 @@
                     <div class="flex gap-2">
                         <a href="{{ route('fees.show', $fee) }}" class="btn btn-outline flex-1 justify-center text-sm py-2">View Details</a>
                         @if($fee->balance > 0 && $fee->status !== \App\Models\Fee::STATUS_WAIVED)
-                            <a href="{{ route('fees.upload', $fee) }}" class="btn btn-primary flex-1 justify-center text-sm py-2">Upload Receipt</a>
+                            @if($payOnline ??= app(\App\Services\Payment\FapshiClient::class)->blocker() === null)
+                                <a href="{{ route('fees.show', $fee) }}" class="btn btn-primary flex-1 justify-center text-sm py-2">Pay with Mobile Money</a>
+                            @else
+                                <a href="{{ route('fees.upload', $fee) }}" class="btn btn-primary flex-1 justify-center text-sm py-2">Upload Receipt</a>
+                            @endif
                         @endif
                     </div>
                 </div>

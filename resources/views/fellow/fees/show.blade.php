@@ -22,13 +22,47 @@
             </div>
             
             @if($fee->balance > 0 && $fee->status !== \App\Models\Fee::STATUS_WAIVED)
-                <a href="{{ route('fees.upload', $fee) }}" class="btn btn-primary">
+                <a href="{{ route('fees.upload', $fee) }}" class="btn {{ ($online['available'] ?? false) ? 'btn-outline' : 'btn-primary' }}">
                     <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                     Upload Receipt
                 </a>
             @endif
         </div>
     </div>
+
+    @if(($online['available'] ?? false))
+        <div class="card p-5 border border-primary-500/30">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-semibold text-white">Pay now with Mobile Money</h2>
+                    <p class="text-dark-300 text-sm mt-1">
+                        MTN Mobile Money or Orange Money. You will pay
+                        <strong class="text-white">{{ number_format($online['charge']) }} FCFA</strong>@if($online['surcharge'] > 0)
+                            ({{ number_format($online['fee_amount']) }} FCFA + {{ number_format($online['surcharge']) }} FCFA payment commission)@endif.
+                        The payment is confirmed automatically, usually within a minute; no receipt upload needed.
+                        @if($fee->billable_type === \App\Models\WeeklyStanding::class) Paying clears the penalty hold. @endif
+                    </p>
+                    @if($online['sandbox'])
+                        <p class="text-amber-400 text-xs mt-1">Test mode: no real money moves.</p>
+                    @endif
+                </div>
+                <form method="POST" action="{{ route('fees.online.pay', $fee) }}" x-data="{ busy: false }" @submit="busy = true" class="shrink-0">
+                    @csrf
+                    <button type="submit" class="btn btn-primary" :disabled="busy">
+                        <span x-show="!busy">Pay {{ number_format($online['charge']) }} FCFA</span>
+                        <span x-show="busy" style="display:none">Opening the payment page…</span>
+                    </button>
+                </form>
+            </div>
+            @if($openLink)
+                <p class="text-dark-400 text-xs mt-3">
+                    You started a payment {{ $openLink->created_at->diffForHumans() }}.
+                    <a href="{{ route('fees.online.return', $openLink) }}" class="text-primary-400 hover:underline">Check if it went through</a>
+                    before paying again.
+                </p>
+            @endif
+        </div>
+    @endif
 
     @if(session('success'))
         <div class="bg-green-500/10 border border-green-500/30 rounded-lg p-4 text-green-400">

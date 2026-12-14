@@ -9,12 +9,19 @@
             <h1 class="text-2xl font-bold text-white">Fee Reports</h1>
             <p class="text-dark-400">Manage and track all fellow fees, payments, and balances.</p>
         </div>
-        <a href="{{ route('admin.fees.create') }}" class="btn btn-primary">
-            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-            </svg>
-            Assign New Fee
-        </a>
+        <div class="flex flex-wrap gap-2">
+            @php $flagged = \App\Models\FapshiTransaction::whereIn('status', \App\Models\FapshiTransaction::NEEDS_ATTENTION_STATUSES)->count(); @endphp
+            <a href="{{ route('admin.fees.online') }}" class="btn btn-outline">
+                Online payments
+                @if($flagged)<span class="ml-2 px-1.5 rounded-full bg-amber-500/20 text-amber-300 text-xs">{{ $flagged }}</span>@endif
+            </a>
+            <a href="{{ route('admin.fees.create') }}" class="btn btn-primary">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                Assign New Fee
+            </a>
+        </div>
     </div>
 
     @if(session('success'))

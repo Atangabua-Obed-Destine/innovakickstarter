@@ -230,6 +230,62 @@ class IntegrationSettings
                 ],
             ],
         ],
+        'fapshi' => [
+            'title' => 'Fapshi (Mobile Money)',
+            'used_for' => 'Fellows pay fees and penalties online with MTN Mobile Money or Orange Money. Payments are confirmed automatically and clear a penalty hold at once.',
+            'fields' => [
+                'fapshi_enabled' => [
+                    'label' => 'Online payment',
+                    'config' => 'fapshi.enabled',
+                    'env' => 'FAPSHI_ENABLED',
+                    'options' => ['0' => 'Off (receipt upload only)', '1' => 'On (fellows see "Pay with Mobile Money")'],
+                    'rules' => 'in:0,1',
+                    'help' => 'Test with the keys first. Turn on only when the test passes.',
+                ],
+                'fapshi_environment' => [
+                    'label' => 'Environment',
+                    'config' => 'fapshi.environment',
+                    'env' => 'FAPSHI_ENV',
+                    'options' => ['sandbox' => 'Sandbox (test money)', 'live' => 'Live (real money)'],
+                    'rules' => 'in:sandbox,live',
+                    'help' => 'Sandbox keys start with FAK_TEST_. Live keys need a verified (KYC) Fapshi account.',
+                ],
+                'fapshi_api_user' => [
+                    'label' => 'API user',
+                    'config' => 'fapshi.api_user',
+                    'env' => 'FAPSHI_API_USER',
+                    'rules' => 'string|max:100|regex:/^[A-Za-z0-9_\-]+$/',
+                    'placeholder' => 'apiuser of the Fapshi service',
+                    'help' => 'Fapshi dashboard → your service → API keys.',
+                ],
+                'fapshi_api_key' => [
+                    'label' => 'API key',
+                    'config' => 'fapshi.api_key',
+                    'env' => 'FAPSHI_API_KEY',
+                    'secret' => true,
+                    'rules' => 'string|max:200',
+                    'placeholder' => 'FAK_TEST_... or FAK_...',
+                    'help' => 'A live key is shown only once in Fapshi. Generating a new one revokes the old.',
+                ],
+                'fapshi_webhook_secret' => [
+                    'label' => 'Webhook secret',
+                    'config' => 'fapshi.webhook_secret',
+                    'env' => 'FAPSHI_WEBHOOK_SECRET',
+                    'secret' => true,
+                    'rules' => 'string|min:16|max:200',
+                    'placeholder' => 'A long random string you also enter in Fapshi',
+                    'help' => 'Enter the same secret and the webhook address shown below in the Fapshi dashboard. Without it, payments are still confirmed, only up to 5 minutes later.',
+                ],
+                'fapshi_surcharge_percent' => [
+                    'label' => 'Commission passed to the payer (%)',
+                    'config' => 'fapshi.surcharge_percent',
+                    'env' => 'FAPSHI_SURCHARGE_PERCENT',
+                    'rules' => 'numeric|min:0|max:20',
+                    'placeholder' => '0',
+                    'help' => '0 = the platform absorbs Fapshi\'s commission. Otherwise this percentage is added to what the fellow pays, rounded up. The fee is always credited in full.',
+                ],
+            ],
+        ],
     ];
 
     /** Config values as loaded from .env / config files, before any override. */

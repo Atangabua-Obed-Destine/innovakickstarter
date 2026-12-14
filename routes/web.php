@@ -44,6 +44,8 @@ Route::get('/certificates/{certificate}', function (\App\Models\SkillCertificate
 
     return view('public.certificate', ['certificate' => $certificate, 'experience' => \App\Support\TrackExperience::for($certificate->track)]);
 })->name('certificates.show');
+// Fapshi webhook: no session, no CSRF (exempted in bootstrap/app.php); checked by x-wh-secret.
+Route::post('/payments/fapshi/webhook', [\App\Http\Controllers\Payment\FapshiController::class, 'webhook'])->name('payments.fapshi.webhook')->middleware('throttle:120,1');
 Route::get('/receipt/verify/{uuid}', [AdminFeeController::class, 'publicVerify'])->name('receipt.verify');
 
 // Public Internship Attestation Verification (no auth needed; QR code target)
@@ -373,6 +375,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/fees/{fee}/upload', [FellowFeeController::class, 'uploadForm'])->name('fees.upload');
         Route::post('/fees/{fee}/upload', [FellowFeeController::class, 'uploadStore'])->name('fees.upload.store');
         Route::get('/fees/payments/{payment}/receipt', [FellowFeeController::class, 'downloadReceipt'])->name('fees.receipt');
+        // Online Mobile Money payment (Fapshi)
+        Route::post('/fees/{fee}/pay-online', [\App\Http\Controllers\Payment\FapshiController::class, 'initiate'])->name('fees.online.pay')->middleware('throttle:10,1');
+        Route::get('/fees/online/return/{transaction}', [\App\Http\Controllers\Payment\FapshiController::class, 'return'])->name('fees.online.return')->middleware('throttle:20,1');
 
         // Attendance Tracking
         Route::get('/attendance', [\App\Http\Controllers\Fellow\AttendanceController::class, 'index'])->name('attendance.index');
@@ -581,6 +586,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Fee Reports
         Route::get('/fees', [AdminFeeController::class, 'index'])->name('fees.index');
+        Route::get('/fees/online', [\App\Http\Controllers\Admin\OnlinePaymentController::class, 'index'])->name('fees.online');
+        Route::post('/fees/online/{transaction}/check', [\App\Http\Controllers\Admin\OnlinePaymentController::class, 'check'])->name('fees.online.check')->middleware('throttle:20,1');
         Route::get('/fees/create', [AdminFeeController::class, 'create'])->name('fees.create');
         Route::post('/fees', [AdminFeeController::class, 'store'])->name('fees.store');
         Route::get('/fees/{fee}', [AdminFeeController::class, 'show'])->name('fees.show');
@@ -773,9 +780,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Integrations: API keys and tokens for OpenAI, GitHub and email
         Route::get('/integrations', [\App\Http\Controllers\Admin\IntegrationController::class, 'index'])->name('integrations.index');
         Route::post('/integrations/{group}', [\App\Http\Controllers\Admin\IntegrationController::class, 'update'])
-            ->whereIn('group', ['openai', 'github', 'mail'])->name('integrations.update');
+            ->whereIn('group', ['openai', 'github', 'mail', 'fapshi'])->name('integrations.update');
         Route::post('/integrations/{group}/test', [\App\Http\Controllers\Admin\IntegrationController::class, 'test'])
-            ->whereIn('group', ['openai', 'github', 'mail'])->middleware('throttle:20,1')->name('integrations.test');
+            ->whereIn('group', ['openai', 'github', 'mail', 'fapshi'])->middleware('throttle:20,1')->name('integrations.test');
 
         // Content Management (CMS)
         Route::get('/content', [ContentController::class, 'index'])->name('content.index');

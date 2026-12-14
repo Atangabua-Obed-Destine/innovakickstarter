@@ -65,7 +65,15 @@
     @if($penalties->isNotEmpty())
         <div class="card p-6 border border-red-500/30">
             <h2 class="text-white font-semibold text-lg">⛔ Penalty to settle</h2>
-            <p class="text-dark-300 text-sm mt-1">Pay through the Fees page (Mobile Money or bank, then upload the receipt). If you had a serious reason (illness, no internet, family), contact the team: they can waive it.</p>
+            @php $payOnline = app(\App\Services\Payment\FapshiClient::class)->blocker() === null; @endphp
+            <p class="text-dark-300 text-sm mt-1">
+                @if($payOnline)
+                    Tap <strong class="text-white">Pay now</strong>, then pay with MTN Mobile Money or Orange Money: it is confirmed automatically and the hold is lifted within minutes. You can still upload a receipt instead.
+                @else
+                    Pay through the Fees page (Mobile Money or bank, then upload the receipt).
+                @endif
+                If you had a serious reason (illness, no internet, family), contact the team: they can waive it.
+            </p>
             <div class="space-y-2 mt-4">
                 @foreach($penalties as $p)
                     <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-lg bg-dark-800">

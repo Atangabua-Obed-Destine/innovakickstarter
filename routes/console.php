@@ -39,3 +39,6 @@ Schedule::command('interviews:expire')->everyTenMinutes()->withoutOverlapping();
 
 // Kickstart Rounds: after a round ends, judge large inputs, rank, check copying, award badges, notify
 Schedule::command('kickstart:finalize')->everyFiveMinutes()->withoutOverlapping();
+
+// Online fee payments (Fapshi): confirm payments whose one-shot webhook never arrived
+Schedule::command('fapshi:reconcile')->everyFiveMinutes()->withoutOverlapping();

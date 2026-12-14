@@ -24,7 +24,57 @@ class IntegrationTester
             'openai' => $this->openai($values),
             'github' => $this->github($values),
             'mail' => $this->mail($values, (string) ($options['to'] ?? '')),
+            'fapshi' => $this->fapshi($values),
         };
+    }
+
+    /**
+     * Fapshi: GET /balance with the keys in the form. Read-only and free; it
+     * names the service the keys belong to. 400 "Invalid apiuser/apikey"
+     * means bad keys, 403 means this server's IP is not whitelisted.
+     */
+    public function fapshi(array $v): array
+    {
+        $env = ($v['fapshi_environment'] ?? 'sandbox') === 'live' ? 'live' : 'sandbox';
+        $user = $v['fapshi_api_user'] ?? null;
+        $key = $v['fapshi_api_key'] ?? null;
+        if (blank($user) || blank($key)) {
+            return $this->result('error', 'Enter the API user and the API key of your Fapshi service, then test again.');
+        }
+
+        $keyEnv = str_starts_with((string) $key, 'FAK_TEST_') ? 'sandbox' : 'live';
+        if ($keyEnv !== $env) {
+            return $this->result('error', "This is a {$keyEnv} key but the environment is {$env}. Choose " . ucfirst($keyEnv) . ' or paste the matching key.');
+        }
+
+        try {
+            $response = Http::timeout(15)->acceptJson()
+                ->withHeaders(['apiuser' => $user, 'apikey' => $key])
+                ->get(\App\Services\Payment\FapshiClient::hostFor($env) . '/balance');
+        } catch (ConnectionException $e) {
+            return $this->result('error', 'Could not reach Fapshi: ' . $e->getMessage());
+        }
+
+        if ($response->status() === 403) {
+            return $this->result('error', "Fapshi refused this server (HTTP 403). Add this server's IP address to the service's IP whitelist in the Fapshi dashboard, or remove the whitelist.");
+        }
+        if (!$response->successful()) {
+            return $this->result('error', 'Fapshi did not accept these keys (HTTP ' . $response->status() . '): ' . \Illuminate\Support\Str::limit((string) $response->json('message', $response->body()), 150));
+        }
+
+        $details = [
+            'Service: ' . ($response->json('service') ?? 'unnamed'),
+            'Balance: ' . number_format((float) $response->json('balance', 0)) . ' ' . ($response->json('currency') ?? 'XAF'),
+            'Environment: ' . $env,
+        ];
+        if (blank($v['fapshi_webhook_secret'] ?? null)) {
+            return $this->result('warning', 'The keys work. No webhook secret yet: payments will be confirmed by the 5-minute check and when the fellow comes back, not instantly.', $details);
+        }
+        if (($v['fapshi_enabled'] ?? '0') !== '1') {
+            return $this->result('ok', 'The keys work. Set "Online payment" to On and save to show fellows the Mobile Money button.', $details);
+        }
+
+        return $this->result('ok', 'The keys work' . ($env === 'sandbox' ? ' (sandbox: no real money moves).' : ': fellows can pay with real Mobile Money.'), $details);
     }
 
     /**

@@ -58,7 +58,14 @@ class FeeController extends Controller
 
         $fee->load(['installments', 'payments.verifier']);
 
-        return view('fellow.fees.show', compact('fee'));
+        $online = app(\App\Services\Payment\FeeGatewayPayment::class)->quote($fee);
+        $openLink = \App\Models\FapshiTransaction::where('fee_id', $fee->id)
+            ->whereIn('status', \App\Models\FapshiTransaction::OPEN_STATUSES)
+            ->whereNotNull('trans_id')
+            ->where('created_at', '>', now()->subDay())
+            ->latest('id')->first();
+
+        return view('fellow.fees.show', compact('fee', 'online', 'openLink'));
     }
 
     /**

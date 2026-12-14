@@ -136,6 +136,53 @@ class FeeService
         });
     }
 
+    /**
+     * Record a payment confirmed by the online gateway (no admin involved,
+     * so verified_by stays null). Must run inside the caller's transaction
+     * with the fee locked. Spreads the amount over unpaid installments in
+     * order, so installment plans stay correct.
+     */
+    public function recordOnlinePayment(Fee $fee, float $amount, array $data): FeePayment
+    {
+        $payment = FeePayment::create([
+            'fee_id'         => $fee->id,
+            'installment_id' => null,
+            'fellow_id'      => $fee->fellow_id,
+            'amount'         => $amount,
+            'method'         => $data['method'] ?? FeePayment::METHOD_MOBILE_MONEY,
+            'payment_date'   => $data['payment_date'] ?? now(),
+            'source'         => FeePayment::SOURCE_ONLINE,
+            'reference'      => $data['reference'] ?? null,
+            'notes'          => $data['notes'] ?? null,
+            'status'         => FeePayment::STATUS_VERIFIED,
+            'receipt_number' => $this->generateReceiptNumber(),
+            'verified_at'    => now(),
+        ]);
+
+        $left = $amount;
+        $installments = FeeInstallment::where('fee_id', $fee->id)
+            ->where('status', '!=', FeeInstallment::STATUS_PAID)
+            ->orderBy('sequence')
+            ->get();
+        foreach ($installments as $installment) {
+            $portion = min($left, (float) $installment->amount_due - (float) $installment->amount_paid);
+            if ($portion <= 0) {
+                continue;
+            }
+            $this->allocatePaymentToFee($fee, $portion, $installment->id);
+            $left -= $portion;
+            if ($left <= 0.00001) {
+                break;
+            }
+        }
+        if ($installments->isEmpty() || $left > 0.00001) {
+            // No plan (or money beyond it): fee-level totals only.
+            $this->allocatePaymentToFee($fee, $left, null);
+        }
+
+        return $payment;
+    }
+
     // ==========================================
     // PAYMENT RECEIPT UPLOAD (FELLOW)
     // ==========================================

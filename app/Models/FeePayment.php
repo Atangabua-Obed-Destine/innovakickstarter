@@ -52,12 +52,16 @@ class FeePayment extends Model
     /** Source constants */
     public const SOURCE_ADMIN = 'admin_entry';
     public const SOURCE_FELLOW = 'fellow_upload';
+    /** Paid online through Fapshi and confirmed by the gateway, not by a person. */
+    public const SOURCE_ONLINE = 'online';
 
     /** Payment method constants */
     public const METHOD_CASH = 'cash';
     public const METHOD_MTN_MOMO = 'mtn_momo';
     public const METHOD_ORANGE_MONEY = 'orange_money';
     public const METHOD_BANK_TRANSFER = 'bank_transfer';
+    /** Online, when Fapshi does not say which operator. */
+    public const METHOD_MOBILE_MONEY = 'mobile_money';
 
     protected $fillable = [
         'verify_uuid',
@@ -175,6 +179,7 @@ class FeePayment extends Model
             self::METHOD_MTN_MOMO      => 'MTN Mobile Money',
             self::METHOD_ORANGE_MONEY  => 'Orange Money',
             self::METHOD_BANK_TRANSFER => 'Bank Transfer',
+            self::METHOD_MOBILE_MONEY  => 'Mobile Money',
             default                    => ucfirst(str_replace('_', ' ', $this->method)),
         };
     }
@@ -213,6 +218,7 @@ class FeePayment extends Model
         return match ($this->source) {
             self::SOURCE_ADMIN  => 'Admin Entry',
             self::SOURCE_FELLOW => 'Fellow Upload',
+            self::SOURCE_ONLINE => 'Paid online (Fapshi)',
             default             => ucfirst($this->source),
         };
     }

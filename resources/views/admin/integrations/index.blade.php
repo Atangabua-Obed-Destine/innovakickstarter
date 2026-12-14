@@ -100,6 +100,13 @@
                     @endforeach
                 </div>
 
+                @if($group === 'fapshi')
+                    <div class="rounded-lg bg-dark-800/60 border border-dark-700 p-3 text-xs text-dark-300 space-y-1">
+                        <p>Webhook URL to enter in Fapshi: <code class="text-dark-100 select-all">{{ route('payments.fapshi.webhook') }}</code></p>
+                        <p>Fellows' payments are listed on <a href="{{ route('admin.fees.online') }}" class="text-primary-400 hover:underline">Fee Reports → Online payments</a>.</p>
+                    </div>
+                @endif
+
                 @if($group === 'mail')
                     <div class="pt-1">
                         <label for="f-test-to" class="text-dark-200 text-sm font-medium">Send the test email to</label>
