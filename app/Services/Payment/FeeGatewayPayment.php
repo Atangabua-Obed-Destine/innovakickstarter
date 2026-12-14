@@ -38,6 +38,7 @@ class FeeGatewayPayment
         $base = (int) ceil(max(0, (float) $fee->balance));
         $surcharge = (int) ceil($base * $this->client->surchargePercent() / 100);
         $blocker = $this->client->blocker();
+        $gatewayOn = $blocker === null;
 
         if ($blocker === null) {
             $blocker = match (true) {
@@ -50,6 +51,8 @@ class FeeGatewayPayment
         return [
             'available' => $blocker === null,
             'blocker' => $blocker,
+            // Online payment works in general but not for this fee: worth telling the fellow why.
+            'gateway_on' => $gatewayOn,
             'fee_amount' => $base,
             'surcharge' => $surcharge,
             'charge' => $base + $surcharge,

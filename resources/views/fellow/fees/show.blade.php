@@ -30,6 +30,12 @@
         </div>
     </div>
 
+    @if(!($online['available'] ?? false) && ($online['gateway_on'] ?? false) && $fee->balance > 0 && $fee->status !== \App\Models\Fee::STATUS_WAIVED)
+        <div class="card p-4 text-sm text-dark-300">
+            Mobile Money is not available for this fee: {{ $online['blocker'] }}
+        </div>
+    @endif
+
     @if(($online['available'] ?? false))
         <div class="card p-5 border border-primary-500/30">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">

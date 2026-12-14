@@ -96,6 +96,15 @@ class FapshiPaymentTest extends TestCase
         $this->assertSame(0, FapshiTransaction::count());
     }
 
+    public function test_a_fee_under_the_fapshi_minimum_explains_why(): void
+    {
+        $small = $this->penaltyFor($this->fellow, 50);
+
+        $this->actingAs($this->fellow)->get(route('fees.show', $small))->assertOk()
+            ->assertDontSee('Pay now with Mobile Money')
+            ->assertSee('Online payment needs at least 100 FCFA');
+    }
+
     public function test_a_live_site_with_a_test_key_is_blocked(): void
     {
         config(['fapshi.environment' => 'live']);
