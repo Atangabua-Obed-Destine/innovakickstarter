@@ -193,6 +193,17 @@ class PathwayTest extends TestCase
         $this->assertSame(2, $p->chapterNumber($this->m['front']->fresh(), null, 'frontend'));
     }
 
+    public function test_curriculum_page_labels_chapters_by_the_fellows_route(): void
+    {
+        // A frontend fellow: core M1, their frontend chapter M2 (not its track order 3), team chapter M5.
+        $u = $this->fellow('frontend');
+        $html = $this->actingAs($u)->get(route('curriculum.index'))->assertOk()->getContent();
+        $label = fn (string $code) => preg_match('#>M(\d+)</span>\s*<h3[^>]*>\s*' . preg_quote("Chapter {$code}", '#') . '\s*</h3>#', $html, $mm) ? (int) $mm[1] : null;
+        $this->assertSame(1, $label('core'));
+        $this->assertSame(2, $label('front'));
+        $this->assertSame(5, $label('team'));
+    }
+
     public function test_choosing_a_pathway_with_minor_and_stack(): void
     {
         $u = $this->fellow();

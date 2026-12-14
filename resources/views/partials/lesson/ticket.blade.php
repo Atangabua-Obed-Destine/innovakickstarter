@@ -26,7 +26,7 @@
         <span class="text-dark-400">This is how real teams hand out work.</span>
     </div>
     <div class="p-5">
-        <p class="text-dark-200 text-sm">At work, tasks are rarely 100% clear. Good analysts ask the stakeholder short, specific questions <em>before</em> building: who will use this, what decision it supports, what "done" looks like. Practise it here.</p>
+        <p class="text-dark-200 text-sm">At work, tasks are rarely 100% clear. Strong professionals ask the stakeholder short, specific questions <em>before</em> building: who will use this, what decision it supports, what "done" looks like. Practise it here.</p>
         <div class="flex flex-col gap-2 mt-3" x-show="messages.length">
             <template x-for="(m, i) in messages" :key="i">
                 <div class="tk-msg" :class="m.role === 'user' ? 'tk-me' : 'tk-them'">

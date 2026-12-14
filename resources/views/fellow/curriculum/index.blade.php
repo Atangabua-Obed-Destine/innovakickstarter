@@ -272,7 +272,7 @@
                 </div>
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-dark-400 text-sm font-mono">M{{ $milestone->sequence_order }}</span>
+                        <span class="text-dark-400 text-sm font-mono">M{{ $pathwayInfo['chapter_numbers'][$milestone->id] ?? $milestone->sequence_order }}</span>
                         <h3 class="text-lg font-semibold text-white">{{ $milestone->title }}</h3>
                         @if($isComplete)
                             <span class="px-2 py-0.5 bg-green-500/20 text-green-400 text-xs rounded-full">Complete</span>

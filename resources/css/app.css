@@ -528,6 +528,25 @@ body {
     color: #f1f5f9;
 }
 
+/* Buttons written without the .btn base (class="btn-secondary") still get its shape.
+   In the components layer, so utilities such as px-3 py-1.5 on a button still win. */
+@layer components {
+    .btn-primary, .btn-secondary, .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.25rem;
+        font-weight: 500;
+        border-radius: 0.5rem;
+        transition: all 0.2s ease;
+    }
+    .btn-primary:disabled, .btn-secondary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
 /* ==========================================================================
    BADGES
    ========================================================================== */
