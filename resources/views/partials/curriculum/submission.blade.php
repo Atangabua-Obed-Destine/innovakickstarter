@@ -14,8 +14,9 @@
     $fileUrl = fn ($i) => route($admin ? 'admin.curriculum.evidence.file' : 'curriculum.evidence.file', [$kind, $fileId, $i]) . ($previous ? '?previous=1' : '');
     $ai = $submission->ai_assistance;
     $contract = $submission->evidence['contract'] ?? null;
+    $unity = $submission->evidence['unity'] ?? null;
     $lab = $submission->evidence['lab'] ?? null;
-    $nothing = !$submission->evidence_url && !$submission->evidence_text && !$files && !$submission->show_tell_video && !$contract;
+    $nothing = !$submission->evidence_url && !$submission->evidence_text && !$files && !$submission->show_tell_video && !$contract && !$unity;
 @endphp
 <div class="space-y-4 text-sm">
     @if($submission->evidence_url)
@@ -29,6 +30,13 @@
         <div>
             <p class="text-dark-500 text-xs font-medium uppercase tracking-wider mb-1">Show &amp; Tell video</p>
             <div style="max-width: 520px;">@include('partials.lesson.show-tell-video', ['video' => $submission->show_tell_video, 'reviewer' => $admin])</div>
+        </div>
+    @endif
+
+    @if($unity)
+        <div>
+            <p class="text-dark-500 text-xs font-medium uppercase tracking-wider mb-1">Unity project</p>
+            @include('partials.lesson.unity-check', ['result' => $unity])
         </div>
     @endif
 

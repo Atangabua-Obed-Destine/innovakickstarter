@@ -75,13 +75,15 @@
 
         <!-- Evidence Sections -->
         {{-- URL --}}
-        @if(empty($evidenceTypes) || in_array('url', $evidenceTypes) || in_array('github_repo', $evidenceTypes) || in_array('github_commit', $evidenceTypes))
+        @php $unityOn = app(\App\Services\UnityProjectCheckService::class)->isUnity($progress->curriculumActivity->build_check); @endphp
+        @if($unityOn || empty($evidenceTypes) || in_array('url', $evidenceTypes) || in_array('github_repo', $evidenceTypes) || in_array('github_commit', $evidenceTypes))
         <div class="card p-6">
             <h3 class="text-white font-semibold mb-3">🔗 Link / URL</h3>
             <input type="url" name="evidence_url" value="{{ old('evidence_url', $current?->evidence_url) }}"
                    placeholder="https://github.com/your-repo or project URL"
                    class="w-full bg-dark-800 border border-dark-600 rounded-lg px-4 py-2.5 text-white placeholder-dark-500 focus:border-primary-500 focus:ring-1 focus:ring-primary-500">
-            <p class="text-dark-500 text-xs mt-1">GitHub repo, deployed project, or relevant link</p>
+            <p class="text-dark-500 text-xs mt-1">{{ $unityOn ? 'Your public GitHub repository (the Unity project)' : 'GitHub repo, deployed project, or relevant link' }}</p>
+            @error('evidence_url')<p class="text-red-400 text-xs mt-1">{{ $message }}</p>@enderror
         </div>
         @endif
 
@@ -163,6 +165,11 @@
                 </div>
             @endif
         </div>
+        @endif
+
+        {{-- Game pathway: Unity project check --}}
+        @if($unityOn)
+            @include('partials.lesson.unity-check', ['progress' => $progress])
         @endif
 
         {{-- Backend projects: API contract check --}}

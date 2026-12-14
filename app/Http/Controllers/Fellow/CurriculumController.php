@@ -504,6 +504,25 @@ class CurriculumController extends Controller
             }
         }
 
+        // Game pathway: the Unity project is checked (GitHub repository, and the itch.io page when asked) after submitting.
+        $unityCheck = null;
+        $buildCheck = $progress->curriculumActivity->build_check;
+        $unityService = app(\App\Services\UnityProjectCheckService::class);
+        if ($unityService->isUnity($buildCheck)) {
+            $repo = $unityService->validateRepoUrl($validated['evidence_url'] ?? null);
+            if (!$repo['ok']) {
+                return redirect()->back()->withErrors(['evidence_url' => $repo['error']])->withInput();
+            }
+            $unityCheck = ['repo' => $repo['repo'], 'itch' => null];
+            if (!empty($buildCheck['itch'])) {
+                $itch = $unityService->validateItchUrl($request->input('itch_url'));
+                if (!$itch['ok']) {
+                    return redirect()->back()->withErrors(['itch_url' => $itch['error']])->withInput();
+                }
+                $unityCheck['itch'] = $itch['url'];
+            }
+        }
+
         // Keep the files of the last submission (update or resubmission) and add the new ones.
         if (!empty($validated['keep_files'])) {
             $uploadedFiles = array_slice(array_values(array_unique(array_merge((array) $progress->evidence_files, $uploadedFiles))), 0, 5);
@@ -525,6 +544,9 @@ class CurriculumController extends Controller
         if ($contractResult) {
             $data['contract'] = ['ok' => true, 'pending' => true, 'base' => $contractResult['base']];
         }
+        if ($unityCheck) {
+            $data['unity'] = ['ok' => true, 'pending' => true] + $unityCheck;
+        }
         // Browser labs: the commands typed in the lab terminal, only if the fellow chose to attach them.
         if (!empty($validated['attach_terminal']) && ($this->labForSubmit($progress)['terminalKey'] ?? null)) {
             $data['terminal_history'] = \App\Services\LabCheckService::cleanHistory($validated['terminal_history'] ?? '[]');
@@ -540,6 +562,9 @@ class CurriculumController extends Controller
             if ($contractResult) {
                 \App\Jobs\RunApiContractCheck::dispatch($progress->id, $contractResult['base'], (string) \Illuminate\Support\Str::uuid(), true, $update->id);
             }
+            if ($unityCheck) {
+                \App\Jobs\RunUnityProjectCheck::dispatch($progress->id, $unityCheck['repo'], $unityCheck['itch'], $update->id);
+            }
 
             return redirect()->route('curriculum.activity.show', $progress->curriculumActivity)
                 ->with('success', 'Update sent for review. Your approved work and points stay as they are until a reviewer accepts it.');
@@ -549,6 +574,9 @@ class CurriculumController extends Controller
             $this->curriculumService->submitActivity($fellow, $progress->id, $data);
             if ($contractResult) {
                 \App\Jobs\RunApiContractCheck::dispatch($progress->id, $contractResult['base'], (string) \Illuminate\Support\Str::uuid(), true);
+            }
+            if ($unityCheck) {
+                \App\Jobs\RunUnityProjectCheck::dispatch($progress->id, $unityCheck['repo'], $unityCheck['itch']);
             }
 
             return redirect()

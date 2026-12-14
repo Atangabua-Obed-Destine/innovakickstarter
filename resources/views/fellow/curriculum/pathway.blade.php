@@ -55,6 +55,7 @@
                     <p class="text-sm mt-3"><span class="text-dark-400">You build with:</span> <b class="text-white">{{ $d['stack'] ?? '' }}</b></p>
                     @if(!empty($d['alternatives']))<p class="text-dark-400 text-xs mt-1">Also allowed: {{ implode(', ', $d['alternatives']) }}</p>@endif
                     @if(!empty($d['demand']))<p class="text-emerald-300 text-xs mt-2">📈 {{ $d['demand'] }}</p>@endif
+                    @if(!empty($d['requirements']))<p class="text-amber-300 text-xs mt-2">💻 {{ $d['requirements'] }}</p>@endif
                     <ul class="mt-3 space-y-1 text-sm text-dark-200">
                         @foreach($byPathway[$d['key']] as $c)
                             <li>📘 {{ $c->title }}</li>

@@ -113,6 +113,18 @@ class LessonController extends Controller
         return response()->json(['ok' => true, 'pending' => true, 'poll' => route('curriculum.contract-check.result', [$progress, $token])]);
     }
 
+    /** Game pathway: check the Unity project (GitHub repository, itch.io page) before submitting. */
+    public function unityCheck(Request $request, FellowCurriculumProgress $progress, \App\Services\UnityProjectCheckService $checks)
+    {
+        abort_unless($progress->fellow_id === $request->user()->id, 403);
+        $config = $progress->curriculumActivity?->build_check;
+        abort_unless($checks->isUnity($config), 404);
+        $data = $request->validate(['repo' => ['nullable', 'string', 'max:500'], 'itch' => ['nullable', 'string', 'max:300']]);
+        $result = $checks->run($config, $data['repo'] ?? null, $data['itch'] ?? null);
+
+        return response()->json($result, $result['ok'] ? 200 : 422);
+    }
+
     /**
      * Browser labs: check one lab answer (a flag, or a value found in the logs). The reply only
      * says found or not yet; attempts and the time found are kept on the progress evidence.

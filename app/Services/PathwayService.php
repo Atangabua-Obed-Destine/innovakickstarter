@@ -17,7 +17,7 @@ use Illuminate\Support\Collection;
  *
  * Definitions live in tracks.experience.pathways:
  *   [{"key": "backend", "title": "Backend", "icon": "🛠️", "stack": "PHP + Laravel + MySQL",
- *     "alternatives": ["Node/Express", ...], "summary": "...", "demand": "..."}]
+ *     "alternatives": ["Node/Express", ...], "summary": "...", "demand": "...", "requirements"?: "laptop needs..."}]
  * Chapters (milestones) carry `pathways` (null = everyone). Activities may also carry
  * `pathways` for role-specific work inside a shared chapter.
  *

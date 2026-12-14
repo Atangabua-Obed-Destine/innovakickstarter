@@ -71,6 +71,13 @@ class EvidenceCollector
                     'passed' => $evidence['contract']['passed'], 'total' => $evidence['contract']['total'],
                     'failed' => array_values(array_map(fn ($r) => $r['name'] . ': ' . $r['message'], array_filter($evidence['contract']['results'], fn ($r) => !$r['ok']))),
                 ] : null,
+                // Game pathway: the automatic Unity project check (repository structure, version, tests, itch.io build).
+                'unity_project_check' => !empty($evidence['unity']['results']) ? [
+                    'repo' => $evidence['unity']['repo'] ?? null, 'itch' => $evidence['unity']['itch'] ?? null,
+                    'unity_version' => $evidence['unity']['unity_version'] ?? null,
+                    'passed' => $evidence['unity']['passed'], 'total' => $evidence['unity']['total'],
+                    'failed' => array_values(array_map(fn ($r) => $r['name'] . ': ' . $r['message'], array_filter($evidence['unity']['results'], fn ($r) => !$r['ok']))),
+                ] : null,
                 'show_tell_video' => !empty($evidence['video']['url']) ? ['url' => $evidence['video']['url'], 'title' => $evidence['video']['title'] ?? null] : null,
                 // Browser labs: which lab questions the server confirmed (never the answers) and the terminal commands typed.
                 'lab' => $this->lab($activity, $evidence['lab'] ?? null),

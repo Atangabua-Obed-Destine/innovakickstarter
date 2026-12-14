@@ -250,6 +250,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/progress/{progress}/contract-check', [\App\Http\Controllers\Fellow\LessonController::class, 'contractCheck'])->name('contract-check')->middleware('throttle:6,1,contract-check');
             Route::post('/progress/{progress}/lab-answer', [\App\Http\Controllers\Fellow\LessonController::class, 'labAnswer'])->name('lab-answer')->middleware('throttle:20,1,lab-answer');
             Route::get('/progress/{progress}/contract-check/{token}', [\App\Http\Controllers\Fellow\LessonController::class, 'contractResult'])->name('contract-check.result')->middleware('throttle:60,1,contract-poll')->where('token', '[0-9a-f-]{36}');
+            Route::post('/progress/{progress}/unity-check', [\App\Http\Controllers\Fellow\LessonController::class, 'unityCheck'])->name('unity-check')->middleware('throttle:6,1,unity-check');
 
             // Activity interactions
             Route::get('/activities/{activity}', [FellowCurriculumController::class, 'showActivity'])->name('activity.show');

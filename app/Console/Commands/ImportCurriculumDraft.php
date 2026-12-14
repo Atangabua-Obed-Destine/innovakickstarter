@@ -156,6 +156,7 @@ class ImportCurriculumDraft extends Command
                         'interview_config' => $a['interview_config'] ?? null,
                         'pathways' => array_key_exists('pathways', $a) ? ($a['pathways'] ?: null) : $activity->pathways,
                         'api_contract' => array_key_exists('api_contract', $a) ? ($a['api_contract'] ?: null) : $activity->api_contract,
+                        'build_check' => array_key_exists('build_check', $a) ? ($a['build_check'] ?: null) : $activity->build_check,
                         'lab' => array_key_exists('lab', $a) ? ($a['lab'] ? array_intersect_key((array) $a['lab'], array_flip(['type', 'scenario', 'dataset'])) : null) : $activity->lab,
                         'lab_checks' => array_key_exists('lab_checks', $a) ? LabCheckService::build((array) ($a['lab_checks'] ?: []), $activity->lab_checks) : $activity->lab_checks,
                         'lab_required' => array_key_exists('lab_required', $a) ? (bool) $a['lab_required'] : (bool) $activity->lab_required,
