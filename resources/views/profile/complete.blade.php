@@ -61,7 +61,7 @@
                                 name="headline"
                                 value="{{ old('headline', $user->headline) }}"
                                 placeholder="e.g., Full-Stack Developer | React & Node.js"
-                                class="input w-full @error('headline') border-red-500 @enderror"
+                                class="form-input w-full @error('headline') border-red-500 @enderror"
                                 required
                             >
                             @error('headline')
@@ -80,7 +80,7 @@
                                 name="bio"
                                 rows="4"
                                 placeholder="Tell us about yourself, your experience, and what you're passionate about..."
-                                class="input w-full @error('bio') border-red-500 @enderror"
+                                class="form-input w-full @error('bio') border-red-500 @enderror"
                                 required
                             >{{ old('bio', $user->bio) }}</textarea>
                             <p class="mt-1 text-xs text-dark-500">Minimum 50 characters</p>
@@ -100,7 +100,7 @@
                                 name="location"
                                 value="{{ old('location', $user->location) }}"
                                 placeholder="e.g., Yaoundé, Cameroon"
-                                class="input w-full @error('location') border-red-500 @enderror"
+                                class="form-input w-full @error('location') border-red-500 @enderror"
                                 required
                             >
                             @error('location')
@@ -127,7 +127,7 @@
                             <select
                                 id="track_id"
                                 name="track_id"
-                                class="input w-full @error('track_id') border-red-500 @enderror"
+                                class="form-input w-full @error('track_id') border-red-500 @enderror"
                                 required
                             >
                                 <option value="" class="bg-dark-800 text-white">Select your career track</option>
@@ -153,7 +153,7 @@
                                 name="linkedin_url"
                                 value="{{ old('linkedin_url', $user->linkedin_url) }}"
                                 placeholder="https://linkedin.com/in/yourprofile"
-                                class="input w-full @error('linkedin_url') border-red-500 @enderror"
+                                class="form-input w-full @error('linkedin_url') border-red-500 @enderror"
                                 required
                             >
                             @error('linkedin_url')
@@ -172,7 +172,7 @@
                                 name="github_url"
                                 value="{{ old('github_url', $user->github_url) }}"
                                 placeholder="https://github.com/yourusername"
-                                class="input w-full @error('github_url') border-red-500 @enderror"
+                                class="form-input w-full @error('github_url') border-red-500 @enderror"
                             >
                             @error('github_url')
                                 <p class="mt-1 text-sm text-red-500">{{ $message }}</p>
@@ -190,7 +190,7 @@
                                         type="text"
                                         id="skills_input"
                                         placeholder="Type a skill and press Enter or Add"
-                                        class="input flex-1"
+                                        class="form-input flex-1"
                                         @keydown.enter.prevent="
                                             if ($el.value.trim() && skills.length < 20 && !skills.includes($el.value.trim())) {
                                                 skills.push($el.value.trim());
@@ -264,7 +264,7 @@
                                 name="company_name"
                                 value="{{ old('company_name') }}"
                                 placeholder="e.g., TechCorp International"
-                                class="input w-full @error('company_name') border-red-500 @enderror"
+                                class="form-input w-full @error('company_name') border-red-500 @enderror"
                                 required
                             >
                             @error('company_name')
@@ -282,7 +282,7 @@
                                 name="company_description"
                                 rows="3"
                                 placeholder="Brief description of your company..."
-                                class="input w-full @error('company_description') border-red-500 @enderror"
+                                class="form-input w-full @error('company_description') border-red-500 @enderror"
                                 required
                             >{{ old('company_description') }}</textarea>
                             @error('company_description')
@@ -309,7 +309,7 @@
                             <select
                                 id="availability"
                                 name="availability"
-                                class="input w-full"
+                                class="form-input w-full"
                             >
                                 <option value="immediate" class="bg-dark-800 text-white" {{ old('availability') == 'immediate' ? 'selected' : '' }}>Immediately</option>
                                 <option value="2_weeks" class="bg-dark-800 text-white" {{ old('availability') == '2_weeks' ? 'selected' : '' }}>In 2 weeks</option>
