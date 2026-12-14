@@ -1039,9 +1039,11 @@ class CurriculumService
                 'core_complete' => $pathways->coreComplete($fellow, $track),
                 'other_chapters' => $all->filter(fn ($m) => $m->pathway_role === null)->values(),
             ];
-            // The chapter number the fellow sees (7, 8, 9 on every pathway), not the order in the whole track.
+            // The chapter number the fellow sees on their own route (7, 8, 9 on every pathway), not the
+            // order in the whole track. Minor chapters are extras outside the route: labelled, not numbered.
             $active = $all->where('is_active', true)->values();
-            $pathwayInfo['chapter_numbers'] = $milestones->mapWithKeys(fn ($m) => [$m->id => $pathways->chapterNumber($m, $active, $pathwayInfo['major'])])->all();
+            $pathwayInfo['chapter_numbers'] = $milestones->mapWithKeys(fn ($m) => [$m->id => $m->pathway_role === 'minor' ? null
+                : $pathways->chapterNumber($m, $active, $pathwayInfo['major'])])->all();
         }
         $progress = $this->curriculumRepository->getFellowProgress($fellow, $track);
         $stats = $this->curriculumRepository->getFellowCurriculumStats($fellow, $track);

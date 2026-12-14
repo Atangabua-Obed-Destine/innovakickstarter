@@ -272,7 +272,11 @@
                 </div>
                 <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-dark-400 text-sm font-mono">M{{ $pathwayInfo['chapter_numbers'][$milestone->id] ?? $milestone->sequence_order }}</span>
+                        @if(($milestone->pathway_role ?? null) === 'minor')
+                            <span class="px-2 py-0.5 rounded-full text-xs" style="background: rgba(56,189,248,.12); color: #7dd3fc;" title="A chapter from another pathway that you added. It counts for your Career Capital and never blocks your route.">Minor</span>
+                        @else
+                            <span class="text-dark-400 text-sm font-mono">M{{ $pathwayInfo['chapter_numbers'][$milestone->id] ?? $milestone->sequence_order }}</span>
+                        @endif
                         <h3 class="text-lg font-semibold text-white">{{ $milestone->title }}</h3>
                         @if($isComplete)
                             <span class="px-2 py-0.5 bg-green-500/20 text-green-400 text-xs rounded-full">Complete</span>

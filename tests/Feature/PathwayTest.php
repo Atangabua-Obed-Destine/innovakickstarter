@@ -202,6 +202,13 @@ class PathwayTest extends TestCase
         $this->assertSame(1, $label('core'));
         $this->assertSame(2, $label('front'));
         $this->assertSame(5, $label('team'));
+
+        // A minor is outside the route: labelled "Minor", not given a number that repeats one on the route.
+        $v = $this->fellow('frontend', ['back']);
+        $html = $this->actingAs($v)->get(route('curriculum.index'))->assertOk()->getContent();
+        $this->assertSame(2, $label('front'));
+        $this->assertNull($label('back'));
+        $this->assertMatchesRegularExpression('#>Minor</span>\s*<h3[^>]*>\s*Chapter back\s*</h3>#', $html);
     }
 
     public function test_choosing_a_pathway_with_minor_and_stack(): void
