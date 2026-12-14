@@ -25,12 +25,16 @@
                 <div class="lesson-md text-white mt-2" style="font-size: 1rem;" x-html="item().question_html"></div>
                 <div class="space-y-2 mt-4">
                     <template x-for="(opt, n) in item().options_html" :key="n">
-                        <button type="button" class="sp-opt" :disabled="!!result || busy" @click="answer(n)"
-                                :class="result ? (n === result.answer_index ? 'is-right' : (n === picked ? 'is-wrong' : '')) : ''">
+                        <button type="button" class="sp-opt" :disabled="!!result || busy" @click="picked = n" :aria-pressed="picked === n"
+                                :class="result ? (n === result.answer_index ? 'is-right' : (n === picked ? 'is-wrong' : '')) : (n === picked ? 'is-picked' : '')">
                             <span class="text-dark-400 text-sm" x-text="String.fromCharCode(65 + n) + '.'"></span>
                             <span class="lesson-md text-sm" x-html="opt"></span>
                         </button>
                     </template>
+                </div>
+                <div class="mt-4" x-show="!result">
+                    <button type="button" class="btn btn-primary" :disabled="picked === null || busy" @click="answer()"
+                            x-text="busy ? 'Checking…' : (picked === null ? 'Choose an answer' : 'Check answer')"></button>
                 </div>
                 <p class="text-amber-300 text-sm mt-3" x-show="error" x-text="error"></p>
 
@@ -76,15 +80,17 @@ function wordPractice(items) {
         labels: @json($typeLabels),
         item() { return this.items[this.i]; },
         days(d) { if (!d) return 'a few days'; const n = Math.round((new Date(d) - new Date(new Date().toDateString())) / 864e5); return n <= 1 ? '1 day' : n + ' days'; },
-        async answer(n) {
-            if (this.result || this.busy) return;
-            this.busy = true; this.picked = n; this.error = '';
+        // A tap only selects (it can be changed); "Check answer" submits it.
+        async answer() {
+            const n = this.picked;
+            if (n === null || this.result || this.busy) return;
+            this.busy = true; this.error = '';
             try {
                 const r = await fetch(this.item().url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' }, body: JSON.stringify({ option: n }) });
                 const d = await r.json();
                 if (!r.ok) throw new Error(d.message || 'Try again.');
                 this.result = d; if (d.correct) this.right++; if (d.became_owned) this.owned++;
-            } catch (e) { this.error = e.message || 'No connection. Try again.'; this.picked = null; }
+            } catch (e) { this.error = e.message || 'No connection. Try again.'; }
             this.busy = false;
         },
         next() { this.i++; this.result = null; this.picked = null; window.scrollTo({ top: 0, behavior: 'smooth' }); },
