@@ -33,9 +33,15 @@ class SkillMapService
             ->where('status', CurriculumStatus::COMPLETED->value)
             ->pluck('points_awarded', 'curriculum_activity_id');
 
-        $map = array_map(function (array $skill) use ($activities, $done) {
+        // Pathway tracks: the target is the fellow's own route (before choosing: the route with the most of this skill).
+        $routes = app(PathwayService::class)->routes($fellow, $track);
+
+        $map = array_map(function (array $skill) use ($activities, $done, $routes) {
             $tagged = $activities->filter(fn ($a) => in_array($skill['key'], (array) $a->skills, true));
             $required = $tagged->where('is_required', true);
+            if ($routes->isNotEmpty()) {
+                $required = $routes->map(fn ($ids) => $required->filter(fn ($a) => $ids->has($a->id)))->sortByDesc(fn ($set) => $set->sum('points'))->first();
+            }
             $available = (int) $required->sum('points');
             $earned = (int) $tagged->sum(fn ($a) => (int) ($done[$a->id] ?? 0));
 

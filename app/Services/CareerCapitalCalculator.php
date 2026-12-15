@@ -195,7 +195,7 @@ class CareerCapitalCalculator
         $activities = $this->approvedActivities($fellow, $track, $types);
 
         $earned = $activities->sum('points_earned') + $this->curriculumPoints($fellow, $track, $types);
-        $score = $this->calculateHardScaledScore($earned, $this->expectedPoints($track, $types, 'technical'));
+        $score = $this->calculateHardScaledScore($earned, $this->expectedPoints($fellow, $track, $types, 'technical'));
 
         // Variety bonus
         if ($activities->pluck('type')->unique()->count() >= 3) {
@@ -216,7 +216,7 @@ class CareerCapitalCalculator
         $types = ActivityType::getValuesByCategory(CareerCapitalCategory::INTERVIEW);
         $activities = $this->approvedActivities($fellow, $track, $types);
         $earned = $activities->sum('points_earned') + $this->curriculumPoints($fellow, $track, $types);
-        $activityScore = $this->calculateHardScaledScore($earned, $this->expectedPoints($track, $types, 'interview'));
+        $activityScore = $this->calculateHardScaledScore($earned, $this->expectedPoints($fellow, $track, $types, 'interview'));
 
         return round(min(self::MAX_SCORE, $sessionScore + $activityScore), 3);
     }
@@ -279,7 +279,7 @@ class CareerCapitalCalculator
         $activities = $this->approvedActivities($fellow, $track, $types);
 
         $earned = $activities->sum('points_earned') + $this->curriculumPoints($fellow, $track, $types);
-        $score = $this->calculateHardScaledScore($earned, $this->expectedPoints($track, $types, 'portfolio'));
+        $score = $this->calculateHardScaledScore($earned, $this->expectedPoints($fellow, $track, $types, 'portfolio'));
 
         // Projects with proof links
         if ($activities->where('type', 'project')->filter(fn ($a) => !empty($a->proof_url))->isNotEmpty()) {
@@ -303,7 +303,7 @@ class CareerCapitalCalculator
         $activities = $this->approvedActivities($fellow, $track, $types);
 
         $earned = $activities->sum('points_earned') + $this->curriculumPoints($fellow, $track, $types);
-        $score = $this->calculateHardScaledScore($earned, $this->expectedPoints($track, $types, 'collaboration'));
+        $score = $this->calculateHardScaledScore($earned, $this->expectedPoints($fellow, $track, $types, 'collaboration'));
 
         // Mentoring is highly valued
         if ($activities->where('type', 'mentoring')->isNotEmpty()) {
@@ -322,7 +322,7 @@ class CareerCapitalCalculator
         $activities = $this->approvedActivities($fellow, $track, $types);
 
         $earned = $activities->sum('points_earned') + $this->curriculumPoints($fellow, $track, $types);
-        $score = $this->calculateHardScaledScore($earned, $this->expectedPoints($track, $types, 'learning'));
+        $score = $this->calculateHardScaledScore($earned, $this->expectedPoints($fellow, $track, $types, 'learning'));
 
         // Consistent recent activity (any type) in the last 30 days
         $recentActivities = $fellow->activities()
@@ -366,22 +366,26 @@ class CareerCapitalCalculator
     }
 
     /**
-     * Points the track's active curriculum offers for the given types.
+     * Points the fellow's curriculum offers for the given types. On pathway tracks only the fellow's
+     * own route counts (the largest one until they choose), never the other pathways' chapters.
      */
-    protected function curriculumPointsAvailable(Track $track, array $types): float
+    protected function curriculumPointsAvailable(User $fellow, Track $track, array $types): float
     {
-        return (float) TrackCurriculumActivity::where('track_id', $track->id)
+        $points = TrackCurriculumActivity::where('track_id', $track->id)
             ->where('is_active', true)
             ->whereIn('type', $types)
-            ->sum('points');
+            ->pluck('points', 'id');
+        $routes = app(PathwayService::class)->routes($fellow, $track);
+
+        return (float) ($routes->isEmpty() ? $points->sum() : $routes->map(fn ($ids) => $points->intersectByKeys($ids)->sum())->max());
     }
 
     /**
      * Curriculum size for a category: the curriculum's points, with a floor.
      */
-    protected function expectedPoints(Track $track, array $types, string $category): float
+    protected function expectedPoints(User $fellow, Track $track, array $types, string $category): float
     {
-        return max($this->curriculumPointsAvailable($track, $types), (float) self::MIN_CURRICULUM_POINTS[$category]);
+        return max($this->curriculumPointsAvailable($fellow, $track, $types), (float) self::MIN_CURRICULUM_POINTS[$category]);
     }
 
     /**

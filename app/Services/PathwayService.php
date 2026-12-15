@@ -143,6 +143,30 @@ class PathwayService
     }
 
     /**
+     * The activity ids a fellow's work is measured against, one set per possible route: shared chapters
+     * plus one pathway (role-specific work included). One set when the fellow has chosen; one per pathway
+     * before that, so callers take the largest and nothing drops when the fellow chooses. Minors are
+     * extras: they can earn points but never make the target bigger. Empty for tracks without pathways.
+     *
+     * @return Collection<string, Collection> pathway key => ids as keys
+     */
+    public function routes(User $fellow, Track $track): Collection
+    {
+        $keys = collect($this->definitions($track))->pluck('key');
+        if ($keys->isEmpty()) {
+            return collect();
+        }
+        $major = $this->major($fellow, $track);
+        $tags = TrackMilestone::where('track_id', $track->id)->where('is_active', true)->get(['id', 'pathways'])->keyBy('id');
+        $activities = TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)->get(['id', 'milestone_id', 'pathways']);
+        $on = fn (?array $t, string $key) => !$t || in_array($key, $t, true);
+
+        return ($major ? collect([$major]) : $keys)->mapWithKeys(fn ($key) => [$key => $activities
+            ->filter(fn ($a) => $on($a->pathways, $key) && (!$a->milestone_id || ($tags->has($a->milestone_id) && $on($tags[$a->milestone_id]->pathways, $key))))
+            ->pluck('id')->flip()]);
+    }
+
+    /**
      * The chapter number a fellow sees. Without pathways: position in the track. With pathways:
      * shared chapters count in order, a pathway's chapters continue after the core (7, 8, 9 in
      * Software Engineering) whichever pathway it is, and shared chapters after the pathways

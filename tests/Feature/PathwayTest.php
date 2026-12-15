@@ -211,6 +211,45 @@ class PathwayTest extends TestCase
         $this->assertMatchesRegularExpression('#>Minor</span>\s*<h3[^>]*>\s*Chapter back\s*</h3>#', $html);
     }
 
+    public function test_score_and_skills_are_measured_against_the_fellows_own_route(): void
+    {
+        $this->track->update(['experience' => $this->track->experience + ['skills' => [['key' => 'git', 'label' => 'Git']]]]);
+        foreach ($this->a as $a) {
+            $a->update(['skills' => ['git'], 'points' => 1000]);
+        }
+        $score = fn (User $u) => app(\App\Services\CareerCapitalCalculator::class)->calculateCategoryScores($u, $this->track->fresh())['technical'];
+        $git = fn (User $u) => collect(app(\App\Services\SkillMapService::class)->forFellow($u, $this->track->fresh()))->firstWhere('key', 'git');
+        $u = $this->fellow('frontend');
+        $none = $this->fellow();
+        foreach ([$u, $none] as $f) {
+            $this->complete($f, 'core');
+            FellowCurriculumProgress::where('fellow_id', $f->id)->update(['points_awarded' => 1000]);
+        }
+        $this->assertSame(3, $git($u)['total'], 'core + frontend + team, not backend, full-stack or backend role work');
+        $this->assertSame(6, $git($none)['total'], 'not chosen yet: the longest route (full-stack)');
+        $before = [$score($u), $score($none)];
+
+        // A new pathway nobody here is on changes nothing for them.
+        $x = $this->track->experience;
+        $x['pathways'][] = ['key' => 'game', 'title' => 'Game', 'stack' => 'Unity', 'summary' => 'Games.'];
+        $this->track->update(['experience' => $x]);
+        $m = TrackMilestone::create(['track_id' => $this->track->id, 'title' => 'Chapter game', 'description' => 'D.', 'sequence_order' => 6, 'is_active' => true, 'pathways' => ['game']]);
+        TrackCurriculumActivity::create(['track_id' => $this->track->id, 'milestone_id' => $m->id, 'title' => 'Lesson game', 'description' => 'D.', 'type' => 'research', 'career_capital_category' => 'technical',
+            'points' => 1000, 'is_active' => true, 'is_required' => true, 'sequence_order' => 9, 'skills' => ['git']]);
+        app()->forgetScopedInstances();
+        $this->assertSame($before, [$score($u), $score($none)]);
+        $this->assertSame([3, 6], [$git($u)['total'], $git($none)['total']]);
+
+        // Choosing never lowers a score, and the certificate needs only the fellow's own route.
+        FellowTrack::where('fellow_id', $none->id)->update(['pathway' => 'backend']);
+        app()->forgetScopedInstances();
+        $this->assertGreaterThanOrEqual($before[1], $score($none));
+        $this->assertCount(0, app(\App\Services\SkillCertificateService::class)->checkAndAward($u, $this->track->fresh(), false));
+        $this->complete($u, 'front');
+        $this->complete($u, 'team');
+        $this->assertCount(1, app(\App\Services\SkillCertificateService::class)->checkAndAward($u, $this->track->fresh(), false));
+    }
+
     public function test_choosing_a_pathway_with_minor_and_stack(): void
     {
         $u = $this->fellow();
