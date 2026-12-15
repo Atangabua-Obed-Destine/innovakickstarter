@@ -32,6 +32,7 @@ Mentors build squads with every pathway when they can. When that is not possible
   out of scope what needs a real database: orders survive only until the service restarts. Write this in `docs/team.md`.
 - **No frontend member and no full-stack member:** leave the web shop out of scope. The rep app is your client.
   The API team adds a very small "order status" page only if there is time.
+- **A game member:** Market Rush goes in `game/` and reads prices and stock from the API (or the stand-in API). No game member: there is no `game/` part, and nothing else depends on it.
 - **No mobile member:** leave the rep app out of scope. Keep the `Idempotency-Key` rule: the web shop uses it too.
 - **Only two members, or someone leaves:** tell your mentor at once. They may merge squads, join as a reviewer, or cut the scope.
 

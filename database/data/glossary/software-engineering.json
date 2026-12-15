@@ -1,6 +1,6 @@
 {
  "track": "software-engineering",
- "adverts_total": 64,
+ "adverts_total": 80,
  "terms": [
   {
    "term": "API",
@@ -236,7 +236,7 @@
    "chapter": 1,
    "seq": 1,
    "case_sensitive": false,
-   "adverts": 9
+   "adverts": 13
   },
   {
    "term": "edge case",
@@ -322,7 +322,7 @@
    "chapter": 1,
    "seq": 1,
    "case_sensitive": false,
-   "adverts": 23
+   "adverts": 34
   },
   {
    "term": "git push",
@@ -772,7 +772,7 @@
    "chapter": 1,
    "seq": 1,
    "case_sensitive": false,
-   "adverts": 11
+   "adverts": 12
   },
   {
    "term": "commit message",
@@ -836,7 +836,7 @@
    "chapter": 1,
    "seq": 1,
    "case_sensitive": false,
-   "adverts": 6
+   "adverts": 8
   },
   {
    "term": "minimal reproducible example",
@@ -873,7 +873,7 @@
    "chapter": 1,
    "seq": 1,
    "case_sensitive": false,
-   "adverts": 0
+   "adverts": 1
   },
   {
    "term": "pull request",
@@ -895,7 +895,7 @@
    "chapter": 1,
    "seq": 1,
    "case_sensitive": false,
-   "adverts": 1
+   "adverts": 2
   },
   {
    "term": "README",
@@ -1021,7 +1021,7 @@
    "chapter": 1,
    "seq": 1,
    "case_sensitive": false,
-   "adverts": 10
+   "adverts": 16
   },
   {
    "term": "argument",
@@ -2032,7 +2032,7 @@
    "chapter": 3,
    "seq": 3,
    "case_sensitive": false,
-   "adverts": 9
+   "adverts": 10
   },
   {
    "term": "keyboard navigation",
@@ -2272,7 +2272,7 @@
    "chapter": 3,
    "seq": 3,
    "case_sensitive": false,
-   "adverts": 3
+   "adverts": 5
   },
   {
    "term": "feedback",
@@ -3035,7 +3035,7 @@
    "chapter": 4,
    "seq": 4,
    "case_sensitive": true,
-   "adverts": 3
+   "adverts": 4
   },
   {
    "term": "walkthrough",
@@ -3850,7 +3850,7 @@
    "chapter": 5,
    "seq": 5,
    "case_sensitive": false,
-   "adverts": 4
+   "adverts": 5
   },
   {
    "term": "REST",
@@ -4678,7 +4678,7 @@
    "chapter": 6,
    "seq": 6,
    "case_sensitive": false,
-   "adverts": 5
+   "adverts": 6
   },
   {
    "term": "request changes",
@@ -5287,7 +5287,7 @@
    "chapter": 7,
    "seq": 7,
    "case_sensitive": true,
-   "adverts": 2
+   "adverts": 3
   },
   {
    "term": "REST API",
@@ -7758,7 +7758,7 @@
    "chapter": 9,
    "seq": 12,
    "case_sensitive": true,
-   "adverts": 8
+   "adverts": 10
   },
   {
    "term": "CI",
@@ -7779,8 +7779,11 @@
    "kind": "industry",
    "chapter": 9,
    "seq": 12,
+   "also": [
+    18
+   ],
    "case_sensitive": true,
-   "adverts": 9
+   "adverts": 11
   },
   {
    "term": "Core Web Vitals",
@@ -8800,6 +8803,9 @@
    "kind": "technical",
    "chapter": 9,
    "seq": 15,
+   "also": [
+    18
+   ],
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9542,6 +9548,1672 @@
    "adverts": 0
   },
   {
+   "term": ".meta file",
+   "aliases": [
+    ".meta files",
+    "meta file",
+    "meta files"
+   ],
+   "definition": "A small file Unity creates next to every file in Assets/. It holds the asset's GUID, a unique id that scenes and prefabs use to point to it. Lose it and every link to that asset breaks.",
+   "example": "`Customer.prefab.meta` sits next to `Customer.prefab` and is committed with it.",
+   "use_when": "Use it when you commit, move or review assets. Commit each asset together with its .meta file, and move or rename files only inside Unity.",
+   "pro_says": "Your PR adds Crate.png but not Crate.png.meta, so on my machine Unity gave it a new id and the crate has no picture. Could you commit the .meta file too?",
+   "mistake": "Adding .meta files to .gitignore, or renaming assets in File Explorer. Both break links, and the scene shows \"Missing\" where the asset was.",
+   "not_to_confuse": [
+    {
+     "term": ".gitignore",
+     "difference": ".gitignore lists files Git must skip, such as Library/; .meta files are the opposite: they must always be committed."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "C#",
+   "aliases": [],
+   "definition": "The programming language of Unity games, said \"C sharp\". It is typed: every variable has a type that the compiler checks before the game runs, so many mistakes are found before you press Play.",
+   "example": "In C#, `1000 / 3` gives 333, because both numbers are `int`; `1000 / 3f` gives 333.33.",
+   "use_when": "Use it for the language your Unity scripts are written in. Say \"Unity\" for the engine and the Editor, and \"C#\" for the code.",
+   "pro_says": "The price split was wrong because of C# integer division: two ints give an int. For FCFA that's what we want, so I kept it and added a comment and a test that says so.",
+   "mistake": "Writing C# as if it were JavaScript and expecting `1000 / 3` to give 333.33. Check the types first: int divided by int drops the rest. Write `3f` when you really need decimals.",
+   "not_to_confuse": [
+    {
+     "term": "JavaScript",
+     "difference": "JavaScript finds many type mistakes only while it runs; C# refuses to compile them, so you see them before you press Play."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 22
+  },
+  {
+   "term": "collider",
+   "aliases": [
+    "colliders",
+    "Collider 2D",
+    "Box Collider 2D",
+    "Circle Collider 2D"
+   ],
+   "definition": "An invisible shape that gives a GameObject a body for physics: a box, a circle, a capsule or another shape. A solid collider blocks other colliders. You see its green outline when the object is selected.",
+   "example": "Each wall has a Box Collider 2D, so the shopkeeper stops at the edge of the stall.",
+   "use_when": "Use it when objects must touch, block or notice each other. When a touch \"does nothing\", check the colliders before the code.",
+   "pro_says": "The shopkeeper stopped half a metre before each crate because the Box Collider 2D was bigger than the picture. I resized the collider to the sprite and checked all three crates.",
+   "mistake": "Thinking a sprite blocks things because you can see it. The picture and the physics shape are separate: no collider, no touching.",
+   "not_to_confuse": [
+    {
+     "term": "trigger collider",
+     "difference": "A solid collider blocks movement and reports collisions; a trigger collider blocks nothing and only reports overlaps."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "compiler",
+   "aliases": [
+    "compilers",
+    "compiler error",
+    "compiler errors",
+    "compile error",
+    "compile errors"
+   ],
+   "definition": "The tool that turns your C# into a program the computer can run. It checks syntax and types first; if anything is wrong it refuses and names the file and line. Unity will not enter Play mode while there are compiler errors.",
+   "example": "`Carrier.cs(22,15): error CS1503` is a compiler error: Unity found it before the game could run.",
+   "use_when": "Use it when you talk about errors found before the game runs. In Unity, fix the first red compiler error in the Console before anything else.",
+   "pro_says": "Play is blocked by one compiler error in Carrier.cs line 22: the method wants an int and I passed a float. I'm fixing that line now; nothing else in the scene changed.",
+   "mistake": "Saying \"Unity is broken\" when Play will not start. Read the first red line in the Console: it is usually a compiler error in your own code, with the file and the line.",
+   "not_to_confuse": [
+    {
+     "term": "NullReferenceException",
+     "difference": "A compiler error stops the game before it runs; a NullReferenceException happens while the game is running, at the moment a null is used."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "delta time",
+   "aliases": [
+    "Time.deltaTime",
+    "deltaTime"
+   ],
+   "definition": "The seconds the last frame took, read in Unity as `Time.deltaTime`: about 0.016 at 60 fps. Multiplying a speed by it turns \"per frame\" into \"per second\", so things move at the same speed on any device.",
+   "example": "The sign turns `degreesPerSecond * Time.deltaTime` each frame, so a full turn takes the same time on a slow laptop and a fast one.",
+   "use_when": "Use it for anything that changes a little every frame in Update: timers, turning, moving a Transform. Do not multiply a Rigidbody's linearVelocity by it: velocity is already per second.",
+   "pro_says": "The clock ran fast on the gaming laptop because it added 1 every frame. It now adds Time.deltaTime, and I timed a full day with a stopwatch on both laptops.",
+   "mistake": "Forgetting it, so the game runs faster on fast machines, or adding it everywhere, as in `linearVelocity = dir * speed * Time.deltaTime`, which makes the body crawl. Use it for per-frame changes only.",
+   "not_to_confuse": [
+    {
+     "term": "frame rate",
+     "difference": "Frame rate counts frames per second; delta time is how long one frame took, so you can turn per-second values into per-frame steps."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "deprecated",
+   "aliases": [
+    "deprecation"
+   ],
+   "definition": "Marked by its makers as old and due to be removed. It may still work for now, but new code should use the replacement. Unity's old Input Manager is deprecated, and Unity 6 renamed rb.velocity to linearVelocity.",
+   "example": "The editor warns that `rb.velocity` is obsolete and points to `linearVelocity`.",
+   "use_when": "Use it when you explain why you replaced code from a tutorial, an AI answer or an older project, and name the replacement.",
+   "pro_says": "The tutorial uses Input.GetAxis, which is deprecated and throws in our project. I rewrote the movement with the Move action and searched Assets for Input.Get: no results.",
+   "mistake": "Ignoring yellow warnings because the game still runs. A deprecation warning tells you what will break in a later version: read it and use the replacement now.",
+   "not_to_confuse": [
+    {
+     "term": "bug",
+     "difference": "A bug is behaviour nobody wanted; deprecated code works as designed, but its makers ask you to stop using it."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "FixedUpdate",
+   "aliases": [
+    "physics step",
+    "physics steps",
+    "fixed timestep"
+   ],
+   "definition": "The event function Unity calls once per physics step: on a fixed clock (50 times a second by default), whatever the frame rate. Physics work, such as setting a Rigidbody's velocity or adding forces, belongs here.",
+   "example": "PlayerMovement reads the Move action in Update and sets `body.linearVelocity` in FixedUpdate.",
+   "use_when": "Use it for code that changes physics. Read input in Update instead: FixedUpdate can run zero or two times in one frame and miss a quick key press.",
+   "pro_says": "The push felt jumpy because I set the velocity in Update. I moved it to FixedUpdate and kept the input read in Update; movement is now smooth at both 30 and 144 fps.",
+   "mistake": "Reading a one-off key press in FixedUpdate, so some presses are missed, or setting velocity in Update. Read input in Update and apply physics in FixedUpdate.",
+   "not_to_confuse": [
+    {
+     "term": "Update",
+     "difference": "Update runs once per drawn frame, so how often it runs changes with the device; FixedUpdate runs on the fixed physics clock."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "frame rate",
+   "aliases": [
+    "frame rates",
+    "frames per second",
+    "fps"
+   ],
+   "definition": "How many pictures (frames) the game draws each second, written fps. At 60 fps a new frame comes about every 16.7 ms. It changes from device to device and from moment to moment.",
+   "example": "Market Rush runs at about 140 fps on the office laptop but about 45 fps on the cheap test phone.",
+   "use_when": "Use it when you talk about smoothness, or explain why movement must not depend on how many frames are drawn. Always give the device and the number.",
+   "pro_says": "On the test phone the frame rate drops from 60 to about 40 fps when the queue is full. I'll profile that moment before I change anything.",
+   "mistake": "Saying \"it's laggy\" with no number, or writing movement that assumes 60 fps. Measure fps on a named device, and make movement depend on time, not on frames.",
+   "not_to_confuse": [
+    {
+     "term": "delta time",
+     "difference": "Frame rate is frames per second; delta time is the seconds the last single frame took. At 50 fps, delta time is about 0.02 s."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "game loop",
+   "aliases": [
+    "game loops"
+   ],
+   "definition": "The cycle a game repeats many times a second: read input, update the world, draw the frame. Unity runs it for you and calls your Update each time round. Designers also say game loop for the cycle of play, such as start, play, end, restart.",
+   "example": "Each pass of the game loop reads the Move action, runs down the customers' patience and draws a new frame.",
+   "use_when": "Use it for the engine's frame-by-frame cycle, or for the repeating cycle of play. Say which one you mean.",
+   "pro_says": "DayController owns the day's game loop: start, play, day over, restart. Other scripts only tell it things, like a sale or a lost heart, so the loop lives in one place.",
+   "mistake": "Writing your own `while (true)` loop in a script to keep the day going. Unity already runs the loop and calls Update every frame; an endless loop of your own freezes the whole game.",
+   "not_to_confuse": [
+    {
+     "term": "loop",
+     "difference": "A loop in your code repeats some lines; the game loop is the engine's cycle of input, update and drawing that runs the whole game."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "GameObject",
+   "aliases": [
+    "GameObjects",
+    "game object",
+    "game objects"
+   ],
+   "definition": "An object in a Unity scene: the shopkeeper, a crate, the camera. On its own it is an empty container with a Transform. Components, such as a Sprite Renderer, a collider or your scripts, give it its skills.",
+   "example": "The Shopkeeper GameObject has a Transform, a Sprite Renderer, a Rigidbody 2D, a Circle Collider 2D and the PlayerMovement script.",
+   "use_when": "Use it for anything listed in the Hierarchy. When you report a problem, name the GameObject and the component: \"the CrateSoap GameObject has no Box Collider 2D\".",
+   "pro_says": "Only the Sugar crate fails. Its GameObject has the tag Untagged instead of Crate; the other two are fine. I've changed the tag and tested all three crates again.",
+   "mistake": "Calling everything \"the object\" or \"the script\". A GameObject holds components, and a script is one of those components. Say which GameObject and which component you mean.",
+   "not_to_confuse": [
+    {
+     "term": "component",
+     "difference": "A GameObject is the container in the scene; a component is one skill attached to it, such as a collider or one of your scripts."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 3
+  },
+  {
+   "term": "Input System",
+   "aliases": [
+    "Input System package",
+    "new Input System",
+    "input action",
+    "input actions",
+    "Move action"
+   ],
+   "definition": "Unity's current way to read player input. It separates actions (what the player wants, such as Move) from devices (keyboard, gamepad, touch), so the same code works with all of them. It replaces the deprecated Input Manager.",
+   "example": "`moveAction.ReadValue<Vector2>()` gives (0, 1) whether the player presses W, the up arrow or pushes a stick up.",
+   "use_when": "Use it when you talk about controls. Name the action (Move, Restart) rather than a key, because one action can have many bindings.",
+   "pro_says": "I added a Pause action to InputSystem_Actions with P and Esc. The code only asks the action, so a touch button can use it later with no code change.",
+   "mistake": "Pasting `Input.GetAxis(\"Horizontal\")` from a tutorial or an AI answer. That is the old Input Manager, and in our project it throws an error. Read the action with `ReadValue<Vector2>()`.",
+   "not_to_confuse": [
+    {
+     "term": "Input Manager",
+     "difference": "The Input Manager is Unity's old input API (Input.GetAxis, Input.GetKey), now deprecated; the Input System reads actions and works with any device."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 1
+  },
+  {
+   "term": "Inspector",
+   "aliases": [],
+   "definition": "The Unity window that shows the components and settings of the selected GameObject or asset. Public and [SerializeField] fields appear there, and the value in the Inspector wins over the value written in the code.",
+   "example": "Speed is 5 in the code, but the Inspector says 4, so the shopkeeper moves at 4.",
+   "use_when": "Use it when you set or check values without code, or when you debug setup problems such as an empty field or a missing component. Change values while stopped if you want to keep them.",
+   "pro_says": "Before we change the code, look at the Inspector: the Board Text field on PriceBoard says None. That's why the line throws, not the script itself.",
+   "mistake": "Tuning values in the Inspector during Play mode and expecting them to stay. They are lost when you stop. Note the value you like, stop, then set it again.",
+   "not_to_confuse": [
+    {
+     "term": "Hierarchy",
+     "difference": "The Hierarchy lists the GameObjects in the open scene; the Inspector shows the components and values of the one you selected."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": true,
+   "adverts": 0
+  },
+  {
+   "term": "MonoBehaviour",
+   "aliases": [
+    "MonoBehaviours"
+   ],
+   "definition": "The Unity base class for scripts that sit on a GameObject. Unity calls a MonoBehaviour's event functions, such as Awake, Start and Update, for you. The file name must match the class name.",
+   "example": "`public class Carrier : MonoBehaviour` sits on the Shopkeeper and handles picking up products.",
+   "use_when": "Use it for a script attached to a GameObject. For rules that need no scene, such as patience or prices, a plain C# class is simpler to test.",
+   "pro_says": "Carrier is a thin MonoBehaviour: it reacts to triggers and calls Patience and Money, which are plain C# classes. So the rules can be tested without opening Unity.",
+   "mistake": "Creating a MonoBehaviour with `new Carrier()`, or naming the file differently from the class. Add it with Add Component (or AddComponent in code), and keep the file and class names the same.",
+   "not_to_confuse": [
+    {
+     "term": "plain C# class",
+     "difference": "A MonoBehaviour lives on a GameObject and Unity calls its event functions; a plain C# class is made with new and runs anywhere, even in a test."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "NullReferenceException",
+   "aliases": [
+    "NullReferenceExceptions",
+    "null reference exception",
+    "null reference"
+   ],
+   "definition": "The error C# throws when code uses a member of something that is null, for example a field nobody filled in. It is the most common runtime error in Unity, and its stack trace names the file and line.",
+   "example": "`NullReferenceException: Object reference not set to an instance of an object` at PriceBoard.cs line 18.",
+   "use_when": "Use it when you report this exact error, with the file and the line. Then say what was null and why: that is the root cause.",
+   "pro_says": "NullReferenceException at PriceBoard.cs line 18: boardText is null because the field is empty in the Inspector. I've filled it and played five minutes with no red errors.",
+   "mistake": "Wrapping the line in `if (x != null)` so the error disappears but the feature still does nothing. Find out why it is null, usually an empty Inspector field or a missing GetComponent, and fix that.",
+   "not_to_confuse": [
+    {
+     "term": "compiler error",
+     "difference": "A compiler error stops the game before it starts; a NullReferenceException happens while the game runs, at the moment the null is used."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "prefab",
+   "aliases": [
+    "prefabs",
+    "prefab instance",
+    "prefab instances"
+   ],
+   "definition": "A saved GameObject, with its children and components, stored as an asset that you can place in scenes or create from code. Change the prefab and every instance changes; a value changed on one instance only is an override.",
+   "example": "The Customer prefab holds the body, the bubble and the patience bar; the spawner creates instances of it.",
+   "use_when": "Use it for anything the game needs many copies of: customers, crates, coins. Edit the prefab itself when a change should reach every copy.",
+   "pro_says": "I changed the bubble size in the Customer prefab, not on the copies in the scene, so every customer gets it. There are no overrides left on the instances.",
+   "mistake": "Editing one copy in the scene and wondering why new customers still look old. Open the prefab (double-click it in the Project window) and change it there.",
+   "not_to_confuse": [
+    {
+     "term": "instance",
+     "difference": "The prefab is the saved template in the Project window; an instance is one copy of it in a scene."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "Rigidbody",
+   "aliases": [
+    "Rigidbodies",
+    "Rigidbody 2D",
+    "Rigidbody2D"
+   ],
+   "definition": "The component that hands a GameObject to the physics engine. Physics then moves it with gravity, forces, velocity and collisions. You move a Rigidbody by setting linearVelocity or adding forces, not by changing its Transform.",
+   "example": "The shopkeeper's Rigidbody 2D is Dynamic, with Gravity Scale 0 and Freeze Rotation Z ticked.",
+   "use_when": "Use it for anything physics should move or stop: the player, a ball, a pushed crate. A wall that never moves needs only a collider.",
+   "pro_says": "The shopkeeper slid through the counter when I set transform.position. I now set the Rigidbody 2D's linearVelocity in FixedUpdate, and the counter stops him every time.",
+   "mistake": "Copying `rb.velocity` from an old tutorial, or moving a Rigidbody through its Transform. In Unity 6 the property is `linearVelocity`, and moving the Transform teleports the body past the physics.",
+   "not_to_confuse": [
+    {
+     "term": "collider",
+     "difference": "A collider is the shape; a Rigidbody makes the physics engine move that shape. Walls need a collider but no Rigidbody."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "scene",
+   "aliases": [
+    "scenes",
+    "Unity scene",
+    "Unity scenes"
+   ],
+   "definition": "One level or screen of a Unity game, saved as a `.unity` file. It holds every GameObject in it, with their components and values. The game can load another scene, or reload the same one to restart.",
+   "example": "SampleScene holds the stall, the walls, the crates and the spawner; a debug scene can sit in the project without being in the build.",
+   "use_when": "Use it for a level or screen file. Name the scene when you report a bug, and add scenes to Build Profiles > Scene List if players need them.",
+   "pro_says": "This branch only changes the Customer prefab, not SampleScene, so the diff is small and won't clash with anyone's scene work.",
+   "mistake": "Forgetting to save the scene (Ctrl+S) before you commit, so GitHub gets the old version. Save, then check that `git status` lists the .unity file.",
+   "not_to_confuse": [
+    {
+     "term": "prefab",
+     "difference": "A scene is a whole level or screen; a prefab is one saved GameObject that you can place in many scenes."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 2
+  },
+  {
+   "term": "script lifecycle",
+   "aliases": [
+    "Unity lifecycle",
+    "event function",
+    "event functions"
+   ],
+   "definition": "The order in which Unity calls a script's event functions: Awake when it is created, OnEnable when switched on, Start before its first Update, then Update every frame and FixedUpdate every physics step, and OnDisable when switched off.",
+   "example": "The probe showed every Awake line before any Start line.",
+   "use_when": "Use it when you explain where code belongs: your own components in Awake, other objects in Start, input and timers in Update, physics in FixedUpdate.",
+   "pro_says": "The error came from the script lifecycle: Hud read a value from DayController in Awake, before DayController had set it up. I moved the read to Start, and ten plays ran with no errors.",
+   "mistake": "Calling Update or Start yourself, or guessing the order. Unity calls these functions for you; when the order matters, check it with a Debug.Log and put the code in the right function.",
+   "not_to_confuse": [
+    {
+     "term": "game loop",
+     "difference": "The game loop is the engine's endless cycle; the script lifecycle is the order in which Unity calls your script's functions, from Awake to OnDisable."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 1
+  },
+  {
+   "term": "spawn",
+   "aliases": [
+    "spawns",
+    "spawned",
+    "spawning",
+    "spawner",
+    "spawners",
+    "spawn point",
+    "spawn points"
+   ],
+   "definition": "To create an object while the game is running, usually from a prefab with Instantiate. A spawner is the script that decides when and where new objects appear.",
+   "example": "The CustomerSpawner spawns a customer at a free queue spot on a timer.",
+   "use_when": "Use it for anything the game creates during play: customers, mangoes, cars. Say the rule: how often, where, and what stops it.",
+   "pro_says": "Customers spawn only at a free spot, and the interval comes from DayRules, so we can change the pace of the day in one place without touching the spawner.",
+   "mistake": "Spawning in Update with no timer and no limit, so hundreds of objects appear in seconds and the game slows down. Use a timer and a maximum, and say the rule out loud.",
+   "not_to_confuse": [
+    {
+     "term": "Instantiate",
+     "difference": "Instantiate is the Unity method that makes the copy; spawning is the game rule of when and where copies appear."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "trigger collider",
+   "aliases": [
+    "trigger colliders",
+    "Is Trigger",
+    "trigger zone",
+    "trigger zones"
+   ],
+   "definition": "A collider with Is Trigger ticked. It blocks nothing: things pass through, and Unity calls OnTriggerEnter2D (OnTriggerEnter in 3D) when they start to overlap. Unity sends the event only if one of the two objects has a Rigidbody.",
+   "example": "Each crate has a trigger collider, so the shopkeeper walks over it and OnTriggerEnter2D picks up the product.",
+   "use_when": "Use it for areas that notice, not block: pick-ups, delivery points, a restock station. If it never fires, check Is Trigger, the Rigidbody and the tag before the code.",
+   "pro_says": "The restock station is a trigger collider, so the shopkeeper walks onto it instead of bumping into it. I tested it from all four sides.",
+   "mistake": "Expecting a trigger event between two objects that have no Rigidbody, then rewriting the script. Unity only sends trigger events when one of them has a Rigidbody; check the setup first.",
+   "not_to_confuse": [
+    {
+     "term": "OnCollisionEnter2D",
+     "difference": "OnCollisionEnter2D runs when two solid colliders hit each other; OnTriggerEnter2D runs when something starts to overlap a trigger."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "Web build",
+   "aliases": [
+    "Web builds",
+    "WebGL build",
+    "WebGL builds",
+    "browser build"
+   ],
+   "definition": "A version of a Unity game that runs in a web browser: an index.html with WebAssembly and data files. You make it with the Web build profile and can host it on a site such as itch.io.",
+   "example": "The Web build is about 12 MB with Brotli compression and plays in Chrome and Edge.",
+   "use_when": "Use it for the browser version of the game. Give its size and the browsers and phones you tested, because players on mobile data notice both.",
+   "pro_says": "The Web build is 14 MB with Brotli. It plays in Chrome and Edge on a laptop and loads on my phone; touch controls are not in this version yet.",
+   "mistake": "Testing by double-clicking index.html, or uploading a Development Build. Test with Build And Run, and upload a release build with index.html at the top of the zip.",
+   "not_to_confuse": [
+    {
+     "term": "APK",
+     "difference": "A Web build runs in a browser with nothing to install; an APK is an Android file that the player installs on the phone."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "game engine",
+   "aliases": [
+    "game engines"
+   ],
+   "definition": "Ready-made software for making games. It draws the graphics, runs the physics, reads input, plays sound and builds for each platform. Unity, Unreal and Godot are game engines; you write the game's rules on top.",
+   "example": "Market Rush is built with the Unity game engine, version 6000.3.30f1.",
+   "use_when": "Use it in interviews, posts and CVs when you say what you built with, and when you explain what the engine does for you and what your own code does.",
+   "pro_says": "The engine handles physics and drawing; our code is the rules: customers, patience and takings. That's why the rules are plain C# classes we can test without the engine.",
+   "mistake": "Writing \"Unity\" on a CV with no version and nothing to show. Give the engine, the version and a playable game: \"Unity 6.3 LTS, C#: Market Rush, playable on itch.io\".",
+   "not_to_confuse": [
+    {
+     "term": "library",
+     "difference": "A library is code you call for one job; a game engine also gives you an editor, physics, rendering and builds for many platforms."
+    }
+   ],
+   "kind": "industry",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 2
+  },
+  {
+   "term": "itch.io",
+   "aliases": [],
+   "definition": "A website where independent developers publish games, free or paid. A browser game is uploaded as a zip of its Web build; downloads, such as an Android APK, can sit on the same page.",
+   "example": "Market Rush 0.1 is on itch.io with a cover image, three screenshots, the controls and the credits.",
+   "use_when": "Use it when you share a playable game or point a recruiter to your work. A public itch.io page counts as released work for many junior adverts.",
+   "pro_says": "Here's the itch.io link: it plays in the browser, nothing to install. The controls are on the page, and the credits list every asset I used.",
+   "mistake": "Leaving the page as a draft, or public with no controls, no description and no screenshots. Make it public, test it in a private window and on a phone, and say how to play.",
+   "not_to_confuse": [
+    {
+     "term": "GitHub Pages",
+     "difference": "GitHub Pages hosts websites from a repository; itch.io is made for games, with play-in-browser frames, downloads, devlogs and players."
+    }
+   ],
+   "kind": "industry",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "playtest",
+   "aliases": [
+    "playtests",
+    "playtesting",
+    "play-test",
+    "play-tests",
+    "playtested",
+    "playtester",
+    "playtesters"
+   ],
+   "definition": "A session where real people play the game while you watch and take notes, to find what confuses them, what is too hard and what breaks. You learn from what they do, not from what you explain.",
+   "example": "In the playtest, four of six players did not notice the patience bar until a customer walked away.",
+   "use_when": "Use it when you plan or report a session with players. Report what players did, with counts, and what you will change.",
+   "pro_says": "Playtest with five branch staff: all of them finished a day, but three never found the Soap crate. I'll move it into view and test again on Friday.",
+   "mistake": "Explaining the game while people play, or defending it when they struggle. Stay quiet, watch, write down what they do, and ask your questions at the end.",
+   "not_to_confuse": [
+    {
+     "term": "QA",
+     "difference": "QA checks that the game works as specified and finds bugs; a playtest shows how real players experience it: clarity, difficulty and fun."
+    }
+   ],
+   "kind": "workplace",
+   "chapter": 7,
+   "seq": 17,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "assembly definition",
+   "aliases": [
+    "assembly definitions",
+    "asmdef",
+    ".asmdef"
+   ],
+   "definition": "A Unity file (.asmdef) that compiles one folder into its own small library. With No Engine References ticked, code in that folder cannot use UnityEngine, which keeps the rules plain C# and testable outside Unity.",
+   "example": "MarketRush.Logic.asmdef sits in Assets/Scripts/Logic with No Engine References ticked.",
+   "use_when": "Use it when you explain how the project keeps game rules apart from Unity, or why Unity refuses `using UnityEngine;` in one folder.",
+   "pro_says": "The Logic folder has an assembly definition with No Engine References, so a `using UnityEngine;` there won't compile. That wall is what keeps dotnet test working.",
+   "mistake": "Unticking No Engine References to quickly add a Debug.Log to a rule. The tests then stop working outside Unity. Return a value or raise an event, and log from the MonoBehaviour.",
+   "not_to_confuse": [
+    {
+     "term": "namespace",
+     "difference": "A namespace only groups names in code; an assembly definition decides what a folder is compiled into and what it may use."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "coroutine",
+   "aliases": [
+    "coroutines",
+    "StartCoroutine"
+   ],
+   "definition": "A Unity method that can pause and carry on later without freezing the game. It returns IEnumerator and waits with `yield return`, for example for the next frame. It is Unity's older cousin of async and await.",
+   "example": "LoadPrices is a coroutine: it sends the request, then yields each frame until the answer arrives or the time runs out.",
+   "use_when": "Use it for work that lasts several frames: a download, a countdown, a fade. Start it with StartCoroutine.",
+   "pro_says": "The price download runs in a coroutine, so the menu keeps moving while it waits. If no answer comes in time, it stops waiting and the game uses the shelf prices.",
+   "mistake": "Waiting with `while (!request.isDone) {}`. That loop never gives the frame back, so the whole game freezes. Use `yield return null` inside a coroutine.",
+   "not_to_confuse": [
+    {
+     "term": "async",
+     "difference": "async and await are the general C# and JavaScript way to wait; a coroutine is Unity's own way, tied to frames and stopped when its GameObject is switched off."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "Development Build",
+   "aliases": [
+    "Development Builds"
+   ],
+   "definition": "A build option that adds debugging support, so the Profiler can connect to the game on a phone and errors give more detail. It is slower and larger, so players always get a release build.",
+   "example": "I made a Development Build with Autoconnect Profiler to measure the game on my phone over USB.",
+   "use_when": "Use it for testing and profiling on a device. Say clearly that the build players download has it switched off.",
+   "pro_says": "The numbers in my devlog come from a Development Build on the phone. The APK on itch.io is a release build, so it should be a little faster than these numbers.",
+   "mistake": "Uploading a Development Build for players: it is bigger, slower and shows a \"Development Build\" label. Switch it off for every release.",
+   "not_to_confuse": [
+    {
+     "term": "release build",
+     "difference": "A release build is the fast, quiet version for players; a Development Build adds debugging and profiling support for you."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "fallback",
+   "aliases": [
+    "fallbacks",
+    "fall back",
+    "falls back",
+    "fell back"
+   ],
+   "definition": "A safe plan B the code uses when plan A fails, such as the shelf prices in the assets when today's prices cannot be downloaded. A good fallback keeps the game playable and tells the player what happened.",
+   "example": "With no network, the game falls back to the shelf prices and the HUD shows `Prices: offline`.",
+   "use_when": "Use it whenever the game depends on something outside it: a network, a server, a saved file. Say what triggers the fallback and what the player sees.",
+   "pro_says": "If the price API fails, answers with an error or is too slow, we fall back to the shelf prices and show \"Prices: offline\". I tested all three cases on purpose.",
+   "mistake": "Falling back silently, so nobody knows the prices are old, or showing \"Loading...\" forever. Tell the player, log the reason, and keep the game playable.",
+   "not_to_confuse": [
+    {
+     "term": "retry",
+     "difference": "A retry tries plan A again; a fallback switches to plan B. Many apps retry a few times, then fall back."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "frame budget",
+   "aliases": [
+    "frame budgets"
+   ],
+   "definition": "The time one frame may take to keep the target frame rate: about 16.7 ms at 60 fps and 33.3 ms at 30 fps. Everything in the frame, scripts, physics and drawing, must fit inside it.",
+   "example": "On the test phone the busiest frame took 41 ms, well over the 33.3 ms budget for 30 fps.",
+   "use_when": "Use it when you set a performance target or report a slow frame. Give the target fps, the budget and the time you measured.",
+   "pro_says": "We target 30 fps on the cheap phone, so the frame budget is 33.3 ms. Busy frames were at 38 ms; after the change they're at 24 ms on the same phone.",
+   "mistake": "Reporting \"it runs at 60\" from the Editor on a fast laptop. Measure frame times on the target phone and compare them with the budget.",
+   "not_to_confuse": [
+    {
+     "term": "frame rate",
+     "difference": "Frame rate is how many frames you get per second; the frame budget is how long each frame may take to reach your target."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "garbage collection",
+   "aliases": [
+    "garbage collector",
+    "GC",
+    "GC spike",
+    "GC spikes",
+    "GC Alloc"
+   ],
+   "definition": "The automatic freeing of memory that nothing uses any more (garbage), such as old strings and lists. In a game, the collector's work can pause a frame and cause a visible stutter, called a GC spike.",
+   "example": "The Profiler's GC Alloc column showed about 1 KB per frame from a method that built strings.",
+   "use_when": "Use it when you explain a stutter every few seconds or memory created every frame. Name the method that allocates and how much.",
+   "pro_says": "The stutter every few seconds is a GC spike. Hud.Update built a new string every frame. It now changes the text only when the value changes, and Hud no longer allocates per frame.",
+   "mistake": "Thinking every `new` makes garbage. `new Vector3(...)` is a struct and makes none; strings, lists, LINQ and lambdas that capture variables do.",
+   "not_to_confuse": [
+    {
+     "term": "memory leak",
+     "difference": "A memory leak is memory that is never freed; garbage is freed, but freeing it often can pause the game."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "HUD",
+   "aliases": [
+    "HUDs",
+    "heads-up display"
+   ],
+   "definition": "Heads-up display: the information drawn on top of the game while you play, such as score, time and lives. In Unity it is usually Text (TMP) objects on a Canvas.",
+   "example": "Market Rush's HUD shows the takings, the time left and the hearts.",
+   "use_when": "Use it for the information that stays on screen during play, not for menus. Say what it shows and when it updates.",
+   "pro_says": "The HUD now changes the takings text only when a sale happens, not every frame. That removed the string garbage the Profiler showed in Hud.Update.",
+   "mistake": "Rebuilding HUD strings 60 times a second, or anchoring every text to the centre so they slide off small phones. Update text when its value changes, and anchor each text to its corner.",
+   "not_to_confuse": [
+    {
+     "term": "menu",
+     "difference": "A menu is a screen the player chooses from, often with the game paused; the HUD stays on screen during play and only shows information."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": true,
+   "adverts": 0
+  },
+  {
+   "term": "humble object",
+   "aliases": [
+    "humble objects",
+    "humble object pattern"
+   ],
+   "definition": "A design idea: keep the hard-to-test part thin (\"humble\") and move the decisions into plain classes you can test. In Unity, the MonoBehaviour reads input and moves things; a plain C# class decides.",
+   "example": "RestockStation is a humble object: it notices the player and calls RestockRules, which is plain C# with tests.",
+   "use_when": "Use it in code reviews and interviews when you explain why your rules are not inside MonoBehaviours.",
+   "pro_says": "DayController is now a humble object: it reacts to triggers and updates the screen. The money decisions live in Wallet, which has its own NUnit tests.",
+   "mistake": "Putting every rule in Update because it is quicker, then having nothing you can test. Ask of each line: does it decide something? Then it belongs in a plain class.",
+   "not_to_confuse": [
+    {
+     "term": "MonoBehaviour",
+     "difference": "The MonoBehaviour is the humble part that sits in the scene; the plain class holds the decisions and the tests."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "NUnit",
+   "aliases": [],
+   "definition": "A test library for C#. A test is a public method marked [Test], and `Assert.AreEqual(expected, actual)` checks a value. You run the tests with `dotnet test` in the terminal or in Unity's Test Runner.",
+   "example": "`[Test] public void PatienceNeverGoesBelowZero()` checks one rule of the Patience class.",
+   "use_when": "Use it when you talk about testing C# game rules. Adverts ask for \"automated tests\": say which library you used and where the tests run.",
+   "pro_says": "The money rules have NUnit tests, including negative amounts and spending more than the balance. They run with dotnet test on my laptop and on every push.",
+   "mistake": "Swapping the arguments: `Assert.AreEqual(actual, expected)`. The test still passes or fails, but the failure message says the opposite of the truth. Expected goes first.",
+   "not_to_confuse": [
+    {
+     "term": "Test Runner",
+     "difference": "NUnit is the test library; Unity's Test Runner is a window that runs NUnit tests inside the Editor."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "object pooling",
+   "aliases": [
+    "object pool",
+    "object pools",
+    "pooling",
+    "pooled",
+    "ObjectPool"
+   ],
+   "definition": "Reusing objects instead of creating and destroying them: finished objects are switched off and handed out again. In Unity, ObjectPool<T> does the bookkeeping with Get() and Release(). Each reused object must be fully reset.",
+   "example": "Customers come from an ObjectPool<Customer>: Release switches one off, and Get hands it out again.",
+   "use_when": "Use it for things created and destroyed often: customers, bullets, mangoes. Measure first: pooling a few objects a minute is not worth the extra code.",
+   "pro_says": "With pooling, CountAll stops growing after the first minute instead of rising with every customer. Each customer is reset in one method, including the patience bar and the product.",
+   "mistake": "Reusing objects without resetting them, so a pooled customer arrives with an empty patience bar or the old product. Reset every field in one place, and keep collectionCheck on to catch double releases.",
+   "not_to_confuse": [
+    {
+     "term": "Instantiate",
+     "difference": "Instantiate makes a new copy each time; a pool reuses copies it already made and creates one only when it is empty."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "observer pattern",
+   "aliases": [],
+   "definition": "A design pattern where one object (the subject) announces \"this happened\" and any number of observers react, without the subject knowing who they are. In C#, events implement it.",
+   "example": "DayController raises SaleMade; the HUD, the sale sound and the stats screen all observe it.",
+   "use_when": "Use it when one thing happening should cause several reactions in different scripts, and you want to add reactions without editing the sender.",
+   "pro_says": "I added the sale sound without touching DayController: SaleSounds subscribes to SaleMade. That's the observer pattern doing its job.",
+   "mistake": "Using events for values that change every frame, such as the clock. The HUD can simply read those in Update; events are for things that happen now and then.",
+   "not_to_confuse": [
+    {
+     "term": "polling",
+     "difference": "Polling means asking again and again \"has it changed?\"; with the observer pattern the subject tells you when it happens."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "profiling",
+   "aliases": [
+    "profiler",
+    "profiled",
+    "Unity Profiler"
+   ],
+   "definition": "Measuring where a program spends its time and memory, with a tool such as the Unity Profiler. You find the real bottleneck from numbers instead of guessing.",
+   "example": "Profiling the Development Build on the phone showed the spawner allocating memory every few seconds.",
+   "use_when": "Use it before and after any performance change. Profile on the target device when you can, and compare numbers measured in the same place.",
+   "pro_says": "I profiled first: most of the spike was Instantiate in the spawner. I changed only that, to a pool, and profiled again on the same phone: the spike is gone.",
+   "mistake": "Optimising what looks slow without profiling, or trusting Editor numbers for a phone. Measure, change one thing, measure again, and write every number down.",
+   "not_to_confuse": [
+    {
+     "term": "Deep Profile",
+     "difference": "Normal profiling shows the main costs with little slowdown; Deep Profile records every method call but slows everything down, so use it for one question at a time."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 1
+  },
+  {
+   "term": "ScriptableObject",
+   "aliases": [
+    "ScriptableObjects",
+    "scriptable object",
+    "scriptable objects"
+   ],
+   "definition": "A Unity data asset: a file in the Project window that holds data, not a GameObject in a scene. Many objects can share one, so each value is stored once. In the Editor, changes made to it in Play mode stay after you stop.",
+   "example": "Palm Oil is a ProductData ScriptableObject with an id, a name, a shelf price, a sprite and a colour.",
+   "use_when": "Use it for shared design data: products, levels, enemy stats. It is not a save file: use PlayerPrefs or a file for the player's progress.",
+   "pro_says": "Products now come from six ProductData assets instead of numbers typed into each crate. Live prices are kept apart from the assets, so the shelf prices never change by accident.",
+   "mistake": "Writing live values into the asset during Play mode. In the Editor the change stays on disk after you stop, and the data quietly drifts. Copy the data into a runtime value and change that.",
+   "not_to_confuse": [
+    {
+     "term": "prefab",
+     "difference": "A prefab is a saved GameObject you place in scenes; a ScriptableObject holds only data and is never placed in a scene."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "state machine",
+   "aliases": [
+    "state machines",
+    "finite state machine",
+    "FSM",
+    "game state",
+    "game states"
+   ],
+   "definition": "Code that keeps track of which one state something is in (for example Menu, Playing, Paused, DayOver) and allows only certain moves, called transitions, between states.",
+   "example": "GameStateMachine refuses Menu to Paused, because you cannot pause a game that has not started.",
+   "use_when": "Use it when something has clear modes with rules between them: game screens, an enemy's patrol and chase, a door. Draw the states and arrows before you code.",
+   "pro_says": "I replaced the bools isPaused and isOver with a small state machine. Every allowed transition has a test, so \"paused while on the menu\" can't happen any more.",
+   "mistake": "Spreading bools like isPaused, isPlaying and isOver across scripts, so two can be true at once. Keep one current state in one place, and make it refuse moves that are not allowed.",
+   "not_to_confuse": [
+    {
+     "term": "switch statement",
+     "difference": "A switch picks code to run from a value; a state machine remembers the current state and decides which moves are allowed. A switch can be one part of it."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 2
+  },
+  {
+   "term": "subscribe",
+   "aliases": [
+    "subscribes",
+    "subscribed",
+    "subscribing",
+    "subscription",
+    "subscriptions",
+    "unsubscribe",
+    "unsubscribes",
+    "unsubscribed",
+    "unsubscribing"
+   ],
+   "definition": "To attach a listener method to an event, as in `day.SaleMade += PlaySale;`. To unsubscribe is to remove it with `-=`. Every subscription needs a matching unsubscribe, usually in OnEnable and OnDisable.",
+   "example": "Hud subscribes to TakingsChanged in OnEnable and unsubscribes in OnDisable.",
+   "use_when": "Use it when you talk about who listens to an event and when. In reviews, check that every += has its -=.",
+   "pro_says": "The sale sound played twice after a restart because SaleSounds subscribed but never unsubscribed. I added the -= in OnDisable; a restart now plays it once.",
+   "mistake": "Subscribing with a lambda you cannot remove later, or forgetting -= entirely. The old listener stays attached: sounds play twice, or a destroyed object is called and throws.",
+   "not_to_confuse": [
+    {
+     "term": "raise",
+     "difference": "The sender raises (invokes) the event; listeners subscribe to it. Raise with `?.Invoke` so nothing crashes when nobody is listening."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "tight coupling",
+   "aliases": [
+    "tightly coupled",
+    "coupling",
+    "loose coupling",
+    "loosely coupled",
+    "decouple",
+    "decoupled",
+    "decoupling"
+   ],
+   "definition": "When scripts depend directly on many other scripts, so changing or removing one breaks the others. Loose coupling means they talk through events or small interfaces and know little about each other.",
+   "example": "DayController called the HUD, GameFlow and the sounds directly: one missing reference broke the whole day.",
+   "use_when": "Use it in code reviews and design talks to name why a change is risky, and to suggest how to decouple.",
+   "pro_says": "DayController is tightly coupled to four scripts, so each new feature means editing it. I suggest it raises events and the others subscribe; a new feature is then just a new listener.",
+   "mistake": "Saying \"the code is messy\" in a review. Name the problem instead: which script depends on which, and what breaks. Then suggest one concrete change.",
+   "not_to_confuse": [
+    {
+     "term": "dependency",
+     "difference": "A dependency is one thing your code uses; tight coupling is when many of them are direct and hard to change."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "time scale",
+   "aliases": [
+    "Time.timeScale",
+    "timeScale"
+   ],
+   "definition": "How fast game time runs in Unity, set with `Time.timeScale`: 1 is normal and 0 stops it. At 0, Time.deltaTime is 0, so timers, physics and patience stop, but UI buttons still work.",
+   "example": "Pause sets `Time.timeScale = 0`; Resume sets it back to 1.",
+   "use_when": "Use it to pause or slow the whole game. For something that must keep counting during a pause, such as a network timeout, measure real time instead.",
+   "pro_says": "Pause sets the time scale to 0, so the clock and the patience bars stop. The price download measures real time, so it still gives up on time while the menu is showing.",
+   "mistake": "Forgetting that the time scale belongs to the whole game and survives a scene reload, so the next day starts frozen. Set it back to 1 whenever you leave a paused state.",
+   "not_to_confuse": [
+    {
+     "term": "delta time",
+     "difference": "The time scale is a setting you choose; delta time is what Unity measures for each frame, already multiplied by the time scale."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "touch controls",
+   "aliases": [
+    "touch control",
+    "On-Screen Stick",
+    "on-screen stick",
+    "on-screen button",
+    "on-screen buttons"
+   ],
+   "definition": "Controls drawn on the screen for fingers, such as an On-Screen Stick and tappable buttons. Unity's On-Screen Stick pretends to be a gamepad stick, so the existing Move action works with no new movement code.",
+   "example": "The On-Screen Stick's Control Path is `<Gamepad>/leftStick`, and it shows only when `Touchscreen.current` is not null.",
+   "use_when": "Use it for phone and tablet input. Test with a thumb on a real phone, because the Device Simulator only fakes touches with a mouse.",
+   "pro_says": "Touch controls are in: a stick bottom-left and a pause button top-right, both big enough for a thumb. On my phone the shopkeeper reaches every crate; on laptops the stick hides.",
+   "mistake": "Testing only in the Device Simulator with a mouse. It does not show real speed or how a thumb covers the screen; check on a real phone early.",
+   "not_to_confuse": [
+    {
+     "term": "Device Simulator",
+     "difference": "The Device Simulator shows the game in a phone's screen shape on your laptop; touch controls are what the player really touches on the phone."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "uGUI",
+   "aliases": [
+    "Unity UI"
+   ],
+   "definition": "Unity UI: screens built from GameObjects on a Canvas. Each element has a RectTransform with anchors, a Canvas Scaler fits the layout to each screen, and the EventSystem turns clicks and touches into button events.",
+   "example": "The pause panel is uGUI: a panel with two Buttons whose OnClick lists call GameFlow.Resume and GameFlow.Quit.",
+   "use_when": "Use it when you talk about menus, buttons and HUDs in Unity. Junior adverts ask for \"Unity UI (Canvas)\" by name.",
+   "pro_says": "All screens are uGUI with the Canvas Scaler on Scale With Screen Size, so I design once at 1920 x 1080. I checked a small phone and a laptop size in the Device Simulator.",
+   "mistake": "Leaving the old Standalone Input Module on the EventSystem, so buttons ignore clicks and touches. With the Input System, the EventSystem needs the Input System UI Input Module.",
+   "not_to_confuse": [
+    {
+     "term": "UI Toolkit",
+     "difference": "UI Toolkit is Unity's newer UI system, styled with a CSS-like language; uGUI builds screens from GameObjects and components on a Canvas."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 1
+  },
+  {
+   "term": "design pattern",
+   "aliases": [
+    "design patterns"
+   ],
+   "definition": "A named, reusable solution to a common design problem, such as the observer pattern, a state machine or object pooling. Using the name lets a team agree quickly on how the code is built.",
+   "example": "Market Rush 1.0 uses three design patterns: a state machine, the observer pattern and an object pool.",
+   "use_when": "Use it in interviews and reviews when you explain a design choice: name the pattern, the problem it solved, and what it cost.",
+   "pro_says": "We pool customers because the Profiler showed a spike each time one was created. The pool adds some reset code, but the spike is gone.",
+   "mistake": "Adding patterns everywhere to look senior. A pattern is worth it only when it solves a problem you can name, so say which problem.",
+   "not_to_confuse": [
+    {
+     "term": "framework",
+     "difference": "A framework is ready-made code you build on; a design pattern is an idea for structuring your own code."
+    }
+   ],
+   "kind": "industry",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 4
+  },
+  {
+   "term": "devlog",
+   "aliases": [
+    "devlogs",
+    "dev log",
+    "dev logs"
+   ],
+   "definition": "A short public post by a developer about the game they are making: one problem, what they tried and what worked, with pictures and numbers. Game developers use devlogs to show progress and find players.",
+   "example": "Her devlog showed the Profiler before and after pooling, with frame times measured on her phone.",
+   "use_when": "Use it when you share progress publicly, on itch.io or LinkedIn. One real problem with evidence beats a long list of features.",
+   "pro_says": "This week's devlog: Market Rush froze every few seconds on my phone. The Profiler pointed at the spawner; after pooling, the busiest frame went from 38 ms to 24 ms.",
+   "mistake": "Writing \"I optimised the game a lot\" with no picture and no number. Show one problem, the evidence, the change and the result, and be honest about what is still slow.",
+   "not_to_confuse": [
+    {
+     "term": "release notes",
+     "difference": "Release notes list what changed in a version for its users; a devlog tells the story of how you built or fixed something."
+    }
+   ],
+   "kind": "industry",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "optimisation",
+   "aliases": [
+    "optimization",
+    "optimise",
+    "optimize",
+    "optimised",
+    "optimized",
+    "optimising",
+    "optimizing"
+   ],
+   "definition": "Changing code or assets so the game runs faster or uses less memory, without changing what the player gets. Good optimisation starts with a measurement and ends with one.",
+   "example": "The optimisation was one change, pooling customers: busy frames went from 38 ms to 24 ms on the phone.",
+   "use_when": "Use it when you talk about performance work. Always give the number before and after, and the device.",
+   "pro_says": "Before we optimise anything, let's profile on the phone. I'd rather fix the one thing that costs 10 ms than spend a day on things that cost 0.1 ms.",
+   "mistake": "Optimising early by guessing, and making code harder to read for no measured gain. Measure, change one thing, measure again, and undo changes that do not help.",
+   "not_to_confuse": [
+    {
+     "term": "refactor",
+     "difference": "A refactor makes code clearer without changing behaviour; an optimisation makes it faster or lighter, and needs numbers to prove it."
+    }
+   ],
+   "kind": "industry",
+   "chapter": 8,
+   "seq": 18,
+   "case_sensitive": false,
+   "adverts": 7
+  },
+  {
+   "term": "animation clip",
+   "aliases": [
+    "animation clips",
+    "keyframe",
+    "keyframes"
+   ],
+   "definition": "A recording of values changing over time, such as a position, a rotation or a colour. A keyframe is one saved value at one moment, and Unity fills in the moments between keyframes. A clip can loop or play once.",
+   "example": "The shutter clip has two keyframes, closed at 0 s and open at 1.5 s, with Loop Time off.",
+   "use_when": "Use it for one piece of movement: walk, idle, open. Say whether it loops.",
+   "pro_says": "The walk clip loops and the shutter clip plays once and holds. The Animator decides which clip plays; my code only sets the Speed parameter.",
+   "mistake": "Leaving Loop Time on for a one-off clip, so the shutter opens again and again, or off for a walk, so the character freezes after one step.",
+   "not_to_confuse": [
+    {
+     "term": "Animator Controller",
+     "difference": "A clip is one recording; the Animator Controller is the state machine that decides which clip plays and when."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "animation parameter",
+   "aliases": [
+    "animation parameters",
+    "Animator parameter",
+    "Animator parameters"
+   ],
+   "definition": "An input of an Animator Controller that code sets: a Float such as Speed, an Int, a Bool such as IsOpen, or a Trigger for a one-off event. Transitions read parameters in their conditions.",
+   "example": "`animator.SetFloat(speedId, controller.velocity.magnitude)` sets the Speed parameter each frame.",
+   "use_when": "Use it when you explain how code talks to animation. Choose the type by meaning: a lasting situation is a Bool, a one-off event is a Trigger.",
+   "pro_says": "Nothing happened when I set \"speed\", because the parameter is \"Speed\". A misspelt name gives no error, so I hash it once with StringToHash, copied from the Animator window.",
+   "mistake": "Using a Bool for a one-off event such as a wave, so it stays true and the wave repeats. Use a Trigger: it resets itself once it is used.",
+   "not_to_confuse": [
+    {
+     "term": "variable",
+     "difference": "A variable lives in your script; an animation parameter lives in the Animator Controller, and code sets it by name or by hash."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "Animator Controller",
+   "aliases": [
+    "Animator Controllers",
+    "Animator"
+   ],
+   "definition": "A Unity asset that works as a state machine for animation: each state plays a clip, and transitions with conditions decide when to move between states. The Animator component on a character uses it.",
+   "example": "The rider's Animator Controller has Idle and Walk states; Walk starts when Speed is greater than 0.1.",
+   "use_when": "Use it when you explain how a character chooses its animation. Draw the states and transitions on paper before you build them.",
+   "pro_says": "The Animator Controller has three states: Idle, Walk and Wave. My code only sets Speed and the Wave trigger; the transitions decide the rest.",
+   "mistake": "Calling Play(\"Walk\") from code every frame instead of using parameters and transitions. The clip restarts every frame and the character looks frozen.",
+   "not_to_confuse": [
+    {
+     "term": "state machine",
+     "difference": "A state machine is the general idea; the Animator Controller is Unity's visual state machine for animation."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 1
+  },
+  {
+   "term": "CharacterController",
+   "aliases": [
+    "Character Controller",
+    "CharacterControllers"
+   ],
+   "definition": "A Unity capsule component that you move yourself with Move(). It slides along walls and climbs small steps, but forces do not push it and it has no gravity unless your code adds it.",
+   "example": "The rider moves with `controller.Move(velocity * Time.deltaTime)`, and the code adds gravity to velocity.y each frame.",
+   "use_when": "Use it for a player character that must move exactly as the input says. Choose a Rigidbody when physics should move the object, like a ball or a pushed crate.",
+   "pro_says": "I chose a CharacterController for the rider because exact, snappy control mattered more than realistic bumps. The cost: pushing crates needs a few lines of my own code.",
+   "mistake": "Expecting a CharacterController to fall or be pushed like a Rigidbody, or putting both on one object. Add gravity yourself, and choose one of the two.",
+   "not_to_confuse": [
+    {
+     "term": "Rigidbody",
+     "difference": "A Rigidbody is moved by the physics engine from forces; a CharacterController is moved only by your code, exactly."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "Git LFS",
+   "aliases": [
+    "LFS",
+    "Large File Storage",
+    "Git Large File Storage"
+   ],
+   "definition": "Git Large File Storage: a Git extension that keeps big files, such as audio, video and large models, outside the normal history and stores small pointers instead. GitHub warns above 50 MiB and blocks files over 100 MiB.",
+   "example": "The team tracks *.wav and *.fbx files with Git LFS; scripts and scenes stay in normal Git.",
+   "use_when": "Use it when a project has large binary assets. Small projects with light assets usually don't need it: say why you did or didn't use it.",
+   "pro_says": "We don't need Git LFS yet: our biggest file is a 4 MB sound. If we add music or big models, we'll track those types with LFS and watch the bandwidth limit.",
+   "mistake": "Committing a big video or build to normal Git and then being blocked on push. Keep builds out with .gitignore, and set up LFS before you commit large assets, not after.",
+   "not_to_confuse": [
+    {
+     "term": ".gitignore",
+     "difference": ".gitignore keeps files out of Git completely; Git LFS keeps them in the project but stores their content outside the normal history."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "hysteresis",
+   "aliases": [],
+   "definition": "Using two thresholds instead of one, so a state does not flip back and forth at the border. For example, a guard starts chasing at 5 m but only gives up beyond 8 m.",
+   "example": "With hysteresis, a dog that starts chasing at 4 m keeps chasing until the rider is more than 7 m away.",
+   "use_when": "Use it when a character or system flickers between two states around one value. Name both numbers.",
+   "pro_says": "The dog flickered between patrol and chase when the rider stood at the edge. I added hysteresis, chase at 4 m and give up at 7 m, and tested both distances.",
+   "mistake": "Using one distance to start and to stop, so near that distance the state changes every frame. Use two, with a gap big enough to notice.",
+   "not_to_confuse": [
+    {
+     "term": "debounce",
+     "difference": "Debounce waits until input stops before acting; hysteresis uses two thresholds so a value near the border does not flip the state."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "local space",
+   "aliases": [
+    "local position",
+    "local coordinates",
+    "localPosition"
+   ],
+   "definition": "Positions and directions measured from an object's own point of view: its own forward, right and up, which turn when it turns. A child's localPosition is measured from its parent.",
+   "example": "The carried parcel sits at local position (0, 1, 0.5): always just above and in front of the rider.",
+   "use_when": "Use it for things attached to an object or measured from it: a held item, a camera offset, \"in front of me\".",
+   "pro_says": "The follow camera's offset is in the tricycle's local space, so it stays behind the rider after every turn. I convert it with TransformPoint before I move the camera.",
+   "mistake": "Using `Vector3.forward`, the world's forward, when you mean the object's forward, `transform.forward`. The object then moves the same way whichever way it faces.",
+   "not_to_confuse": [
+    {
+     "term": "world space",
+     "difference": "Local space turns with the object; world space is fixed for the whole scene."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "NavMesh",
+   "aliases": [
+    "NavMeshes",
+    "navigation mesh",
+    "NavMesh Surface",
+    "NavMeshSurface"
+   ],
+   "definition": "A map of where characters can walk, made (baked) from the scene's floors and walls. Unity shows it as a blue layer. In Unity 6 you bake it with a NavMesh Surface from the AI Navigation package, and bake again when the level changes.",
+   "example": "After I moved the crate stack I baked the NavMesh again, and the goat stopped walking through it.",
+   "use_when": "Use it when characters must find their own way around a level: enemies, customers, traffic, pets.",
+   "pro_says": "The goat walked into the new wall because the NavMesh was baked before I added it. I re-baked the NavMesh Surface, and the blue layer now has a gap where the wall is.",
+   "mistake": "Moving walls or floors and forgetting to bake again, so agents walk through new walls. For objects that move during play, use a NavMesh Obstacle with Carve instead of re-baking.",
+   "not_to_confuse": [
+    {
+     "term": "collider",
+     "difference": "A collider stops things that touch it; the NavMesh tells agents where they may plan to walk in the first place."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "NavMesh Agent",
+   "aliases": [
+    "NavMesh Agents",
+    "NavMeshAgent",
+    "NavMeshAgents"
+   ],
+   "definition": "A component that moves a character on the NavMesh. You call SetDestination(position); it plans the path, steers around walls and slows down to stop. Its main settings are speed, angular speed, acceleration, stopping distance and radius.",
+   "example": "`agent.SetDestination(player.position)` sends the goat toward the rider.",
+   "use_when": "Use it for characters that find their own way. Check arrival with pathPending and remainingDistance, not by comparing positions.",
+   "pro_says": "The goat \"arrived\" at once because remainingDistance was 0 before the path existed. I now check pathPending first, and it waits at each patrol point as planned.",
+   "mistake": "Moving the agent's Transform yourself while the agent also moves it, so they fight. Give the agent destinations and let it move; check pathPending before you trust remainingDistance.",
+   "not_to_confuse": [
+    {
+     "term": "pathfinding",
+     "difference": "Pathfinding is the general job of finding a route; the NavMesh Agent is the Unity component that does it and moves the character."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "normalise",
+   "aliases": [
+    "normalised",
+    "normalized",
+    "normalize",
+    "normalising",
+    "normalizing"
+   ],
+   "definition": "To turn a vector into one with the same direction and a length of exactly 1. The result says only \"which way\"; you multiply it by a speed to decide \"how far\". In Unity: `.normalized`.",
+   "example": "`(target - transform.position).normalized * speed` moves at the same speed whether the target is near or far.",
+   "use_when": "Use it whenever you need a pure direction: moving toward something, a camera's flattened forward, a push direction.",
+   "pro_says": "Forward was slower than sideways because the camera's forward arrow points down a little. I flatten it (y = 0) and normalise it before I mix in the input.",
+   "mistake": "Normalising a zero vector, when you are already at the target, and expecting a direction. Check the distance first and stop when you have arrived.",
+   "not_to_confuse": [
+    {
+     "term": "normalization",
+     "difference": "Normalising a vector makes its length 1; database normalization means splitting tables to avoid repeated data. Same root, unrelated ideas."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "pathfinding",
+   "aliases": [
+    "path finding",
+    "path-finding"
+   ],
+   "definition": "Finding a route from one place to another around obstacles. In Unity, a NavMesh Agent does the pathfinding on the NavMesh; games use it for enemies, customers, traffic and pets.",
+   "example": "Pathfinding takes the goat around the crate stack instead of into it.",
+   "use_when": "Use it when you explain how a character gets somewhere by itself. Say what does the pathfinding (the agent) and what chooses the destination (your rules).",
+   "pro_says": "Pathfinding is Unity's job; choosing where to go is ours. GoatBrain decides patrol point or player, and the NavMesh Agent finds the way there.",
+   "mistake": "Writing your own pathfinding for a small game when the NavMesh already does it, or blaming pathfinding when your rules chose the wrong destination. Log the destination first.",
+   "not_to_confuse": [
+    {
+     "term": "steering",
+     "difference": "Pathfinding plans the whole route; steering is the moment-to-moment turning and slowing along it."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "quaternion",
+   "aliases": [
+    "quaternions",
+    "Quaternion"
+   ],
+   "definition": "The way Unity stores a rotation: four numbers (x, y, z, w) that avoid the problems of storing three angles. You do not type them; you create them with helpers such as Quaternion.LookRotation or Quaternion.Euler.",
+   "example": "`transform.rotation = Quaternion.LookRotation(direction);` turns the goat to face where it walks.",
+   "use_when": "Use it when you set or blend rotations in code. In conversation say \"a rotation\" and name the helper you used.",
+   "pro_says": "The tricycle spun wildly because I set rotation.y to an angle. A quaternion's y is not degrees, so I now build the rotation with Quaternion.LookRotation from the move direction.",
+   "mistake": "Editing `transform.rotation.x` or `.y` as if they were degrees. They are parts of a quaternion, not angles. Use Euler angles in the Inspector, and LookRotation or Euler in code.",
+   "not_to_confuse": [
+    {
+     "term": "Euler angles",
+     "difference": "Euler angles are the three degree values you see in the Inspector; a quaternion is how Unity stores the rotation inside."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "root motion",
+   "aliases": [
+    "Apply Root Motion"
+   ],
+   "definition": "Movement stored in an animation clip itself: the clip moves the character forward, not your code. The Apply Root Motion box on the Animator switches it on or off.",
+   "example": "Apply Root Motion is off on the rider, because the movement script already moves it.",
+   "use_when": "Use it when you explain who moves a character: the clip or the code. Choose one.",
+   "pro_says": "The rider slid forward too fast because both the walk clip and my script moved it. I switched off Apply Root Motion, so only the script moves it and the speed matches the input.",
+   "mistake": "Leaving root motion on while your script also moves the character, so it drifts or moves twice as far. Decide who moves it and switch the other off.",
+   "not_to_confuse": [
+    {
+     "term": "animation parameter",
+     "difference": "Parameters tell the Animator which clip to play; root motion decides whether that clip also moves the character."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "Smart Merge",
+   "aliases": [
+    "UnityYAMLMerge",
+    "Unity Smart Merge"
+   ],
+   "definition": "Unity's merge tool for scenes and prefabs, also called UnityYAMLMerge. It understands how these YAML files are built, so it can merge many changes that confuse plain Git. Git runs it through `git mergetool`.",
+   "example": "Smart Merge combined my crate move and my partner's lamp change in the same scene without a conflict.",
+   "use_when": "Use it when you set up a Unity repository for a team, or resolve a conflict in a scene or prefab. When both people changed the same value, you still have to choose.",
+   "pro_says": "Smart Merge handled most of the scene, but we both changed the goat's speed. I kept yours and redid my patrol points in Unity. Could you press Play on main to check?",
+   "mistake": "Opening a .unity file in a text editor and hand-editing conflict markers. Run Smart Merge; when you must choose, agree which version wins and redo the other change in Unity.",
+   "not_to_confuse": [
+    {
+     "term": "merge conflict",
+     "difference": "A merge conflict is the problem, two changes Git cannot combine; Smart Merge is a tool that resolves many of them in scenes and prefabs."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "vector",
+   "aliases": [
+    "vectors",
+    "Vector3",
+    "Vector2"
+   ],
+   "definition": "An arrow with a direction and a length, stored as numbers such as (x, y, z). Positions, movements and velocities are vectors. Subtracting two positions, `target - me`, gives the arrow from me to the target.",
+   "example": "`new Vector3(3, 0, 4)` means 3 m right, 0 m up and 4 m forward; its length is 5 m.",
+   "use_when": "Use it whenever you talk about direction, distance or movement, in code reviews and interviews.",
+   "pro_says": "The rider's direction is a vector: the stop's position minus the rider's position, normalised. Speed times delta time then decides how far it moves each frame.",
+   "mistake": "Subtracting the wrong way round (`me - target`), so the object runs away, or using the raw difference as a speed, so it moves faster when far away. Subtract target minus me, then normalise.",
+   "not_to_confuse": [
+    {
+     "term": "magnitude",
+     "difference": "The vector is the whole arrow; its magnitude is only its length, one number such as 5 m."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 1
+  },
+  {
+   "term": "world space",
+   "aliases": [
+    "world position",
+    "world coordinates"
+   ],
+   "definition": "Positions and directions measured on the map of the whole scene: the same x, y and z for every object. `transform.position` is an object's position in world space.",
+   "example": "The market stop is at world position (12, 0, -4), whichever way the tricycle faces.",
+   "use_when": "Use it when a position must mean the same for everyone: spawn points, delivery stops, the distance between two objects.",
+   "pro_says": "The parcel spawned inside the wall because I gave its offset in world space. In local space, \"one metre in front of the tricycle\" works whichever way it faces.",
+   "mistake": "Mixing the two spaces: adding a local offset to a world position, or comparing localPosition with position. Say which space a number is in, and convert with TransformPoint or TransformDirection.",
+   "not_to_confuse": [
+    {
+     "term": "local space",
+     "difference": "World space is the map, the same for everyone; local space is the object's own point of view, which turns when it turns."
+    }
+   ],
+   "kind": "technical",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "game design document",
+   "aliases": [
+    "game design documents",
+    "GDD",
+    "GDDs",
+    "design doc",
+    "design docs",
+    "design note",
+    "design notes"
+   ],
+   "definition": "A written plan of a game: the idea, the core loop, the controls, the rules, how you win and lose, the scope and the art style. For a small game, a one-page design note is enough and easier to keep up to date.",
+   "example": "My one-page design note lists the core loop, the controls, the must-haves and what I am not building.",
+   "use_when": "Use it before you build, to agree on scope, and when you explain your decisions to a mentor, a team or an interviewer.",
+   "pro_says": "Here's my one-page design note: deliver orders across Nkwen against the clock, a goat that chases, and two ideas I'll cut first if I run short. Could you check the scope before I start?",
+   "mistake": "Writing ten pages nobody reads, or nothing at all and deciding scope while coding. Write one page, include what you won't build, and update it when you cut something.",
+   "not_to_confuse": [
+    {
+     "term": "README",
+     "difference": "A README tells people how to run and use the finished project; a design document plans what the game will be, before and while you build it."
+    }
+   ],
+   "kind": "industry",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "game feel",
+   "aliases": [],
+   "definition": "How it feels to control a game moment to moment: how fast the character responds, how it starts and stops, and the small effects (sound, shake, animation) that confirm each action.",
+   "example": "A short sound and a bounce on each delivery improved the game feel more than any new feature.",
+   "use_when": "Use it when you talk about controls, responsiveness and polish, in playtest reports and design notes. Back it with what players did or said.",
+   "pro_says": "Playtesters said the rider felt floaty. I cut the time to full speed from 0.5 s to 0.15 s and added a stop sound; in the second playtest nobody mentioned it.",
+   "mistake": "Saying \"it doesn't feel right\" and changing ten values at once. Name what feels wrong (slow start, sliding, no feedback), change one thing, and playtest again.",
+   "not_to_confuse": [
+    {
+     "term": "gameplay",
+     "difference": "Gameplay is what the player does and the rules behind it; game feel is how responsive and satisfying doing it is."
+    }
+   ],
+   "kind": "industry",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "game jam",
+   "aliases": [
+    "game jams"
+   ],
+   "definition": "An event where people make a small game in a fixed time, often 48 hours or a weekend, usually on a theme. Studios like jam games as proof that you can finish something under time pressure.",
+   "example": "She built a two-minute fishing game at a weekend game jam and put it on itch.io.",
+   "use_when": "Use it in your portfolio, CV and interviews when you have joined one. Say what you built, what your part was and what you learned.",
+   "pro_says": "At a weekend game jam our team of three shipped a playable game in 48 hours. My part was the player controller and the score; we cut online scores on Saturday night to finish.",
+   "mistake": "Listing a jam with no link to what you made, or leaving with nothing playable. Keep the scope tiny, finish, upload it, and say what your part was.",
+   "not_to_confuse": [
+    {
+     "term": "hackathon",
+     "difference": "A hackathon is a timed event to build any software, often a product idea; a game jam is the same idea for making games."
+    }
+   ],
+   "kind": "industry",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 3
+  },
+  {
+   "term": "gameplay",
+   "aliases": [
+    "gameplay programmer",
+    "gameplay programmers",
+    "gameplay programming"
+   ],
+   "definition": "What the player does in a game and the rules that respond: moving, collecting, chasing, scoring, winning and losing. A gameplay programmer writes that code.",
+   "example": "The gameplay of a delivery game: pick up an order, ride to the stop before the timer ends, avoid the goat.",
+   "use_when": "Use it when you describe a game to a recruiter or in a design note, and when you name the kind of programming you did.",
+   "pro_says": "My part was gameplay: the rider controller, the delivery timer and the goat's patrol and chase. The menus and sounds were my partner's work.",
+   "mistake": "Describing a game only by its graphics or theme. Say what the player does in the first 30 seconds and how they win or lose.",
+   "not_to_confuse": [
+    {
+     "term": "game design",
+     "difference": "Game design decides what the rules should be; gameplay programming makes those rules work in code."
+    }
+   ],
+   "kind": "industry",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 2
+  },
+  {
+   "term": "scene owner",
+   "aliases": [
+    "scene owners",
+    "scene ownership"
+   ],
+   "definition": "A Unity team rule: one person is responsible for each scene, and others change it only after asking. Because a scene is one big file, this prevents most merge conflicts.",
+   "example": "My partner is the scene owner of Town.unity, so I built the traffic lights as a prefab and asked her to place it.",
+   "use_when": "Use it when you plan who works on what in a Unity team, and when you ask before touching a scene you don't own.",
+   "pro_says": "You're the scene owner of Town, so I built the parcel shop as a prefab. Could you place it at the market stop? My branch doesn't touch the scene.",
+   "mistake": "Quickly editing a scene someone else owns \"just to test\", then committing it. Ask the owner, or test in your own scene and hand over a prefab.",
+   "not_to_confuse": [
+    {
+     "term": "code owner",
+     "difference": "A code owner reviews changes to one part of the code; a scene owner is the one person who edits a scene, to avoid conflicts in one big file."
+    }
+   ],
+   "kind": "workplace",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "shipped game",
+   "aliases": [
+    "shipped games",
+    "shipped title",
+    "shipped titles"
+   ],
+   "definition": "A game released to real players, free or paid, for example on itch.io or an app store. Many junior adverts ask for at least one shipped game or other released work.",
+   "example": "Market Rush 1.0 is a shipped game: it is public on itch.io with a Web build and an APK.",
+   "use_when": "Use it on your CV and in interviews for released, playable work, and give the link.",
+   "pro_says": "I have three shipped games on itch.io: two versions of Market Rush and my own 3D game. Each has a play link, a README with a postmortem, and a short video.",
+   "mistake": "Calling a project \"shipped\" when it only runs in your Editor. Shipped means a player can get it and play it without you; if not, call it a prototype.",
+   "not_to_confuse": [
+    {
+     "term": "prototype",
+     "difference": "A prototype tests an idea and may be rough or private; a shipped game is finished enough for real players and published."
+    }
+   ],
+   "kind": "industry",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 1
+  },
+  {
+   "term": "stretch goal",
+   "aliases": [
+    "stretch goals"
+   ],
+   "definition": "Something you will do only if the must-haves are finished and time is left. Keeping stretch goals apart from must-haves keeps a project shippable when time runs short.",
+   "example": "Sounds and a high score were stretch goals; I added the high score only after every must-have worked.",
+   "use_when": "Use it when you plan or report scope. In a timed test, list stretch goals separately and say which ones you reached.",
+   "pro_says": "All must-haves work. I reached one stretch goal, sounds. The object pool is started but not finished, so it's switched off in this build and described in the README.",
+   "mistake": "Starting a stretch goal before every must-have works, or calling a half-done stretch goal \"done\". Finish and check the must-haves first, then be exact about what is partial.",
+   "not_to_confuse": [
+    {
+     "term": "scope creep",
+     "difference": "Scope creep is new work that sneaks in without a decision; a stretch goal is planned extra work you do only if time allows."
+    }
+   ],
+   "kind": "workplace",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
+   "term": "timebox",
+   "aliases": [
+    "timeboxes",
+    "timeboxed",
+    "timeboxing",
+    "time-box",
+    "time-boxed",
+    "time box"
+   ],
+   "definition": "A fixed amount of time you give a task, after which you stop and decide what to do, instead of letting it grow. Timed tests and game jams are timeboxes, and good developers timebox research and bug hunts too.",
+   "example": "I timeboxed the sounds to 20 minutes; when they weren't done, I went back to the must-haves.",
+   "use_when": "Use it when you plan work against a deadline or explain why you stopped something. Say the time and what you decided when it ran out.",
+   "pro_says": "I timeboxed the rotten-mango bug to 20 minutes. It isn't fixed, so I switched rotten mangoes off, wrote the bug in the README and kept every must-have working.",
+   "mistake": "Spending two of your three hours on one stretch goal, so a must-have is missing at the end. Set the timebox before you start, and respect it when it runs out.",
+   "not_to_confuse": [
+    {
+     "term": "estimate",
+     "difference": "An estimate guesses how long something will take; a timebox fixes how long you will spend, whatever happens."
+    }
+   ],
+   "kind": "workplace",
+   "chapter": 9,
+   "seq": 19,
+   "case_sensitive": false,
+   "adverts": 0
+  },
+  {
    "term": "container",
    "aliases": [
     "containers"
@@ -9563,7 +11235,7 @@
    ],
    "kind": "technical",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9585,7 +11257,7 @@
    ],
    "kind": "technical",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9605,7 +11277,7 @@
    ],
    "kind": "technical",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 10
   },
@@ -9625,7 +11297,7 @@
    ],
    "kind": "technical",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9645,7 +11317,7 @@
    ],
    "kind": "technical",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9665,7 +11337,7 @@
    ],
    "kind": "technical",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9685,7 +11357,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9705,7 +11377,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9727,7 +11399,7 @@
    ],
    "kind": "industry",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9747,7 +11419,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9769,7 +11441,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9791,7 +11463,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9815,7 +11487,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9841,7 +11513,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9863,7 +11535,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9885,7 +11557,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9907,7 +11579,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9927,7 +11599,7 @@
    ],
    "kind": "industry",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 2
   },
@@ -9949,7 +11621,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9969,7 +11641,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -9989,7 +11661,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10011,7 +11683,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10038,7 +11710,7 @@
    ],
    "kind": "industry",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10060,7 +11732,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10080,7 +11752,7 @@
    ],
    "kind": "industry",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10102,7 +11774,7 @@
    ],
    "kind": "industry",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10124,7 +11796,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10147,7 +11819,7 @@
    ],
    "kind": "workplace",
    "chapter": 10,
-   "seq": 17,
+   "seq": 20,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10167,7 +11839,7 @@
    ],
    "kind": "technical",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10190,7 +11862,7 @@
    ],
    "kind": "technical",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 1
   },
@@ -10214,7 +11886,7 @@
    ],
    "kind": "technical",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10237,7 +11909,7 @@
    ],
    "kind": "technical",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10257,7 +11929,7 @@
    ],
    "kind": "technical",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10283,7 +11955,7 @@
    ],
    "kind": "industry",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10305,7 +11977,7 @@
    ],
    "kind": "industry",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10329,7 +12001,7 @@
    ],
    "kind": "workplace",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10351,7 +12023,7 @@
    ],
    "kind": "workplace",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10373,7 +12045,7 @@
    ],
    "kind": "industry",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10393,7 +12065,7 @@
    ],
    "kind": "workplace",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10417,7 +12089,7 @@
    ],
    "kind": "industry",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10439,7 +12111,7 @@
    ],
    "kind": "industry",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10463,7 +12135,7 @@
    ],
    "kind": "industry",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10485,7 +12157,7 @@
    ],
    "kind": "industry",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10507,7 +12179,7 @@
    ],
    "kind": "industry",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10529,7 +12201,7 @@
    ],
    "kind": "industry",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10549,7 +12221,7 @@
    ],
    "kind": "industry",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10573,7 +12245,7 @@
    ],
    "kind": "industry",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10595,7 +12267,7 @@
    ],
    "kind": "industry",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   },
@@ -10613,7 +12285,7 @@
    "mistake": "Narrating every keystroke (\"now I type const\") or going silent when stuck. Share decisions, doubts and checks, and say when you're stuck and what you'll try next.",
    "kind": "workplace",
    "chapter": 11,
-   "seq": 18,
+   "seq": 21,
    "case_sensitive": false,
    "adverts": 0
   }

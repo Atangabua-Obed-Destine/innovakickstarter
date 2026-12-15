@@ -3,7 +3,7 @@
 # until these checks are green.
 #
 # A part's job runs only when its folder holds a project: api/composer.json,
-# web/package.json or mobile/pubspec.yaml. A skipped job counts as passed, so a squad
+# web/package.json, mobile/pubspec.yaml or game/ProjectSettings/ProjectVersion.txt. A skipped job counts as passed, so a squad
 # without (for example) a mobile member is never blocked by the mobile job.
 name: CI
 
@@ -29,6 +29,7 @@ jobs:
       docker: ${{ steps.find.outputs.docker }}
       web: ${{ steps.find.outputs.web }}
       mobile: ${{ steps.find.outputs.mobile }}
+      game: ${{ steps.find.outputs.game }}
     steps:
       - uses: actions/checkout@v7
       - id: find
@@ -37,6 +38,7 @@ jobs:
           echo "docker=$(test -f api/composer.json && test -f api/Dockerfile && echo yes || echo no)" >> "$GITHUB_OUTPUT"
           echo "web=$(test -f web/package.json && echo yes || echo no)" >> "$GITHUB_OUTPUT"
           echo "mobile=$(test -f mobile/pubspec.yaml && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+          echo "game=$(test -f game/ProjectSettings/ProjectVersion.txt && echo yes || echo no)" >> "$GITHUB_OUTPUT"
 
   contract:
     name: Contract tests (stand-in API)
@@ -167,3 +169,17 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Tests
         run: flutter test
+
+  game:
+    name: Game logic (Unity rules, plain C#)
+    needs: parts
+    if: needs.parts.outputs.game == 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      # Unity itself does not run in CI (it needs a licence); the game's rules and the
+      # contract test do, because they are plain C#.
+      - run: dotnet test game/Tests/MarketRush.Logic.Tests

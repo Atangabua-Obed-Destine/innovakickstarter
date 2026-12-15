@@ -6,7 +6,7 @@ Repository: TODO (https://github.com/<organisation>/nkwen-orders-platform)
 Project board: TODO (link to the GitHub Project)
 
 ## Members
-One row per member. Pathway is one of: backend, frontend, mobile, fullstack.
+One row per member. Pathway is one of: backend, frontend, mobile, fullstack, game.
 
 | Name | GitHub | Pathway | Squad role(s) | Best way to reach me | When I can work |
 |---|---|---|---|---|---|

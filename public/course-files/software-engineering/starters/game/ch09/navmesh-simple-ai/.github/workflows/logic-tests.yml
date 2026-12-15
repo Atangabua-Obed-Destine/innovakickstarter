@@ -1,0 +1,13 @@
+# Runs the plain C# rules tests on every push and pull request.
+# No Unity licence needed: the rules in Assets/Scripts/Logic use no UnityEngine code.
+name: Logic tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet test Tests/Lab.Logic.Tests

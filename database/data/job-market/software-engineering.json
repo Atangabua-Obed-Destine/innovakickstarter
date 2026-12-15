@@ -2,12 +2,14 @@
   "track": "software-engineering",
   "researched_on": "2026-11-25",
   "summary": {
-    "postings": 64,
+    "postings": 80,
+    "general_postings": 64,
+    "game_postings": 16,
     "by_market": {
-      "US": 16,
-      "UK": 15,
-      "Remote": 6,
-      "Africa": 27
+      "US": 21,
+      "UK": 19,
+      "Remote": 12,
+      "Africa": 28
     },
     "employers": [
       "ACE3i Africa",
@@ -17,14 +19,18 @@
       "Advansys (for Vodafone products and services)",
       "Affirm",
       "Allica Bank",
+      "AlphaNova",
       "AmaliTech",
       "Amazon UK Services Ltd.",
       "Ardent Universe",
+      "Axon",
       "BBC",
+      "BlackMill Games (via Focus Home Interactive / Focus Entertainment)",
       "Bollard Consulting Limited",
       "Canonical",
       "City of Cape Town",
       "Cnexia",
+      "Coatsink",
       "Datafin Recruitment (client: international gaming, leisure and entertainment group)",
       "Datafin Recruitment (client: specialist cybersecurity organisation)",
       "Deliveroo",
@@ -34,14 +40,18 @@
       "Electrum Software",
       "Finova",
       "Freetrade",
+      "Friday Sundae",
       "Government Digital Service (DSIT)",
       "Grayce",
       "HIVED",
       "Hello Group",
+      "HiredBuddy (client not named)",
       "Jaza Energy",
       "Jump Trading",
       "Klatch AI",
       "Kozao Africa",
+      "Kwalee",
+      "LITSLINK (for a UK-based client)",
       "Lyft",
       "MECI (Medium Consulting & Infosoft)",
       "MasterKey",
@@ -49,13 +59,19 @@
       "Mezza Kenya",
       "Mimi Dental Clinic",
       "Minimal Viable Launch",
+      "Nex",
       "Notion",
       "Oscar Health",
       "PA Consulting",
+      "Pavago (for a client)",
+      "PlayLand Games",
+      "Playsoft Games",
       "Quora",
       "Ramp",
+      "RealityJam (Virtual Reality Jam Inc)",
       "Riana Group",
       "Ritual",
+      "Serenity Forge",
       "Social Security Administration",
       "Stripe",
       "TPP",
@@ -63,6 +79,8 @@
       "Tinder (Match Group)",
       "Trainline",
       "UNCTAD (United Nations Trade and Development)",
+      "Uni Dreams",
+      "Unity Technologies",
       "Virtu Financial",
       "West Coast Personnel (client in Milnerton)",
       "littlefish"
@@ -76,36 +94,36 @@
       "description": "General programmes that hire for potential and teach their own stack: problem solving, testing and teamwork matter most.",
       "postings": 14,
       "skills": {
-        "testing": 0.5,
-        "teamwork": 0.643,
-        "java_backend": 0.286,
-        "html_css": 0.143,
-        "python_backend": 0.286,
         "go": 0.214,
-        "javascript": 0.286,
-        "dsa": 0.071,
         "problem_solving": 0.643,
+        "java_backend": 0.286,
+        "teamwork": 0.643,
+        "javascript": 0.286,
         "ruby_rails": 0.143,
+        "dsa": 0.071,
+        "python_backend": 0.286,
+        "html_css": 0.143,
+        "testing": 0.5,
         "communication": 0.643,
         "ai_tools": 0.214,
         "system_design": 0.071,
         "security": 0.214,
+        "csharp_dotnet": 0.214,
         "nosql": 0.143,
         "cloud": 0.214,
-        "csharp_dotnet": 0.214,
         "agile": 0.214,
-        "swift_ios": 0.071,
-        "typescript": 0.071,
-        "react": 0.143,
-        "kotlin_android": 0.071,
         "git": 0.286,
+        "typescript": 0.071,
+        "kotlin_android": 0.071,
+        "react": 0.143,
+        "swift_ios": 0.071,
         "sql": 0.286,
         "rest_apis": 0.143,
-        "other_frontend": 0.071,
-        "accessibility": 0.071,
         "node": 0.071,
-        "ci_cd": 0.143,
+        "accessibility": 0.071,
+        "other_frontend": 0.071,
         "linux": 0.214,
+        "ci_cd": 0.143,
         "degree": 0.143,
         "other": 0.214,
         "flutter": 0.071
@@ -118,31 +136,31 @@
       "description": "Builds the screens customers use: React, TypeScript, accessibility and performance.",
       "postings": 10,
       "skills": {
-        "testing": 0.6,
-        "teamwork": 0.7,
-        "ci_cd": 0.2,
-        "python_backend": 0.2,
-        "typescript": 0.7,
-        "agile": 0.2,
-        "ai_tools": 0.2,
-        "linux": 0.2,
-        "dsa": 0.1,
         "problem_solving": 0.4,
-        "performance": 0.9,
+        "ai_tools": 0.2,
+        "typescript": 0.7,
+        "teamwork": 0.7,
+        "agile": 0.2,
+        "ci_cd": 0.2,
+        "dsa": 0.1,
+        "linux": 0.2,
+        "python_backend": 0.2,
         "react": 0.7,
-        "accessibility": 0.3,
-        "degree": 0.5,
+        "testing": 0.6,
+        "performance": 0.9,
         "communication": 0.4,
+        "degree": 0.5,
+        "accessibility": 0.3,
         "javascript": 0.6,
         "java_backend": 0.2,
         "node": 0.1,
         "security": 0.2,
         "graphql": 0.2,
         "html_css": 0.4,
-        "other_frontend": 0.4,
-        "rest_apis": 0.2,
-        "french": 0.1,
         "git": 0.2,
+        "french": 0.1,
+        "rest_apis": 0.2,
+        "other_frontend": 0.4,
         "docker": 0.1,
         "flutter": 0.1,
         "other": 0.1
@@ -155,34 +173,34 @@
       "description": "Builds the APIs and databases behind the app: data, security and tests.",
       "postings": 12,
       "skills": {
-        "other": 0.5,
-        "testing": 0.667,
+        "problem_solving": 0.5,
         "teamwork": 0.5,
-        "docker": 0.25,
+        "communication": 0.417,
         "ci_cd": 0.333,
+        "other": 0.5,
+        "docker": 0.25,
         "sql": 0.583,
         "python_backend": 0.333,
-        "cloud": 0.417,
+        "testing": 0.667,
         "system_design": 0.167,
-        "problem_solving": 0.5,
-        "communication": 0.417,
+        "cloud": 0.417,
         "dsa": 0.167,
         "degree": 0.583,
-        "java_backend": 0.5,
-        "nosql": 0.167,
-        "typescript": 0.083,
         "ai_tools": 0.083,
+        "java_backend": 0.5,
+        "typescript": 0.083,
         "node": 0.25,
-        "ruby_rails": 0.083,
+        "nosql": 0.167,
         "go": 0.167,
+        "ruby_rails": 0.083,
         "performance": 0.167,
+        "agile": 0.333,
         "rest_apis": 0.25,
         "security": 0.25,
-        "agile": 0.333,
         "git": 0.167,
+        "javascript": 0.083,
         "other_frontend": 0.167,
         "html_css": 0.083,
-        "javascript": 0.083,
         "react": 0.083,
         "mobile_money": 0.083,
         "french": 0.083,
@@ -196,39 +214,39 @@
       "description": "Works on both sides: the most common junior advert in Africa.",
       "postings": 18,
       "skills": {
-        "other": 0.222,
-        "testing": 0.667,
-        "teamwork": 0.611,
-        "python_backend": 0.333,
-        "typescript": 0.333,
-        "javascript": 0.444,
         "problem_solving": 0.667,
+        "typescript": 0.333,
+        "teamwork": 0.611,
         "communication": 0.611,
-        "sql": 0.667,
-        "system_design": 0.167,
+        "javascript": 0.444,
+        "other": 0.222,
+        "python_backend": 0.333,
+        "testing": 0.667,
         "ai_tools": 0.333,
-        "react": 0.556,
         "dsa": 0.056,
+        "sql": 0.667,
         "degree": 0.389,
+        "react": 0.556,
+        "system_design": 0.167,
+        "node": 0.167,
         "rest_apis": 0.611,
         "nosql": 0.278,
-        "node": 0.167,
-        "performance": 0.333,
         "csharp_dotnet": 0.222,
-        "accessibility": 0.056,
-        "docker": 0.333,
-        "ci_cd": 0.278,
+        "performance": 0.333,
         "java_backend": 0.111,
-        "cloud": 0.278,
+        "ci_cd": 0.278,
+        "docker": 0.333,
         "security": 0.278,
-        "html_css": 0.333,
-        "php_laravel": 0.278,
+        "accessibility": 0.056,
+        "cloud": 0.278,
         "git": 0.556,
+        "php_laravel": 0.278,
+        "html_css": 0.333,
         "other_frontend": 0.5,
-        "swift_ios": 0.111,
         "kotlin_android": 0.111,
-        "agile": 0.167,
+        "swift_ios": 0.111,
         "flutter": 0.056,
+        "agile": 0.167,
         "linux": 0.111
       }
     },
@@ -239,32 +257,61 @@
       "description": "Builds phone apps that work on cheap devices and bad networks.",
       "postings": 10,
       "skills": {
-        "testing": 0.8,
-        "teamwork": 0.6,
-        "ci_cd": 0.5,
-        "python_backend": 0.2,
-        "swift_ios": 0.5,
-        "typescript": 0.1,
-        "ai_tools": 0.2,
-        "react": 0.2,
         "problem_solving": 0.6,
-        "degree": 0.4,
+        "ai_tools": 0.2,
+        "typescript": 0.1,
+        "teamwork": 0.6,
         "communication": 0.4,
+        "ci_cd": 0.5,
+        "degree": 0.4,
+        "python_backend": 0.2,
+        "react": 0.2,
+        "testing": 0.8,
+        "swift_ios": 0.5,
         "kotlin_android": 0.3,
         "dsa": 0.1,
-        "accessibility": 0.1,
-        "rest_apis": 0.7,
-        "graphql": 0.1,
         "agile": 0.3,
-        "performance": 0.2,
+        "rest_apis": 0.7,
+        "accessibility": 0.1,
+        "graphql": 0.1,
         "git": 0.5,
+        "performance": 0.2,
         "java_backend": 0.1,
         "react_native": 0.2,
         "flutter": 0.3,
         "other": 0.1,
-        "sql": 0.1,
         "mobile_money": 0.1,
-        "node": 0.1
+        "node": 0.1,
+        "sql": 0.1
+      }
+    },
+    {
+      "key": "junior-game-developer",
+      "title": "Junior Game Developer (Unity)",
+      "level": 1,
+      "description": "Builds games in Unity and C#. Few junior adverts, almost none in Africa: a playable portfolio decides.",
+      "postings": 16,
+      "skills": {
+        "git": 0.688,
+        "teamwork": 0.75,
+        "multiplayer": 0.188,
+        "unity": 1.0,
+        "ci_cd": 0.125,
+        "unity_3d": 0.25,
+        "game_portfolio": 0.562,
+        "testing": 0.125,
+        "performance": 0.312,
+        "csharp": 0.875,
+        "ai_tools": 0.062,
+        "problem_solving": 0.25,
+        "communication": 0.625,
+        "game_architecture": 0.438,
+        "game_math": 0.312,
+        "dsa": 0.062,
+        "game_builds": 0.25,
+        "unreal_cpp": 0.25,
+        "agile": 0.188,
+        "degree": 0.125
       }
     }
   ],
@@ -300,12 +347,97 @@
       "text": "Full-stack was the most common junior advert in Africa; PHP/Laravel appeared in 19% of African adverts, Java led backend roles, and Flutter led mobile."
     },
     {
+      "icon": "🎮",
+      "title": "Game jobs: few, and mostly abroad",
+      "text": "We read 16 junior game adverts (Unity in every one, C# in 88%) and found none at an employer in Africa. Studios hire on a playable portfolio and a take-home test, so ship games to itch.io and keep a web or mobile minor."
+    },
+    {
       "icon": "🇨🇲",
       "title": "Cameroon: few adverts, so look wider",
       "text": "We found only a handful of entry-level developer adverts in Cameroon (Douala and Yaoundé), mostly short-lived. Regional employers, remote roles and French skills widen your options."
     }
   ],
   "skills": [
+    {
+      "key": "unity",
+      "label": "Unity",
+      "why": "The game engine every junior game advert we read asked for.",
+      "frequency": 1.0,
+      "count": 16,
+      "scope": "game",
+      "quotes": [
+        {
+          "text": "An intermediate understanding of the 3D pipeline in Unity, including animation, lighting, materials, rigging, etc.",
+          "company": "RealityJam (Virtual Reality Jam Inc)",
+          "market": "US",
+          "url": "https://hitmarker.net/jobs/realityjam-junior-game-developer-5766359"
+        },
+        {
+          "text": "Knowledge of game engines such as Unity or Unreal Engine.",
+          "company": "Kwalee",
+          "market": "UK",
+          "url": "https://hitmarker.net/jobs/kwalee-junior-game-programmer-2899967"
+        },
+        {
+          "text": "We require a developer with foundational knowledge of Unity's 2D/3D toolsets, experience with state machines and physics-based movement, and comfort working with Git in a collaborative environment.",
+          "company": "Uni Dreams",
+          "market": "Remote",
+          "url": "https://www.workwithindies.com/careers/uni-dreams-junior-programmer"
+        },
+        {
+          "text": "Hands-on professional or portfolio experience developing games in both Unity and Godot.",
+          "company": "Pavago (for a client)",
+          "market": "Africa",
+          "url": "https://apply.workable.com/pavago/jobs/view/171E48ACEC"
+        }
+      ],
+      "curriculum": {
+        "skills": [
+          "game"
+        ]
+      }
+    },
+    {
+      "key": "csharp",
+      "label": "C#",
+      "why": "The language of Unity scripts: classes, lists, events and clean code.",
+      "frequency": 0.875,
+      "count": 14,
+      "scope": "game",
+      "quotes": [
+        {
+          "text": "Solid C# fundamentals, with good class design and a growing understanding of system architecture.",
+          "company": "Axon",
+          "market": "US",
+          "url": "https://job-boards.greenhouse.io/axon/jobs/8040053003"
+        },
+        {
+          "text": "Proficiency in C++, C#, or other relevant programming languages.",
+          "company": "Kwalee",
+          "market": "UK",
+          "url": "https://hitmarker.net/jobs/kwalee-junior-game-programmer-2899967"
+        },
+        {
+          "text": "Strong understanding of C#",
+          "company": "Playsoft Games",
+          "market": "Remote",
+          "url": "https://hitmarker.net/jobs/playsoft-games-unity-developer-688594"
+        },
+        {
+          "text": "Strong C# experience with Unity.",
+          "company": "Pavago (for a client)",
+          "market": "Africa",
+          "url": "https://apply.workable.com/pavago/jobs/view/171E48ACEC"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "C#",
+          "Testable Game Logic",
+          "Observer Pattern"
+        ]
+      }
+    },
     {
       "key": "testing",
       "label": "Automated testing",
@@ -425,6 +557,50 @@
       }
     },
     {
+      "key": "game_portfolio",
+      "label": "A playable game portfolio",
+      "why": "Studios ask for games they can play: shipped games, game jams, itch.io pages.",
+      "frequency": 0.562,
+      "count": 9,
+      "scope": "game",
+      "quotes": [
+        {
+          "text": "Experience with gameplay systems, motion controls, physics, UI/UX, tools, prototypes, or game jams.",
+          "company": "Nex",
+          "market": "US",
+          "url": "https://job-boards.greenhouse.io/nex/jobs/5421056008"
+        },
+        {
+          "text": "A strong portfolio of solo and group 3D games projects developed in Unity/C#",
+          "company": "Friday Sundae",
+          "market": "UK",
+          "url": "https://hitmarker.net/jobs/friday-sundae-junior-unity-3d-programmer-pc-console-3049733"
+        },
+        {
+          "text": "You have shipped at least 1 commercial title, or extensive experience in personal projects",
+          "company": "BlackMill Games (via Focus Home Interactive / Focus Entertainment)",
+          "market": "Remote",
+          "url": "https://hitmarker.net/jobs/focus-home-interactive-junior-unity-c-programmer-m-w-nb-blackmill-games-882408"
+        },
+        {
+          "text": "Hands-on professional or portfolio experience developing games in both Unity and Godot.",
+          "company": "Pavago (for a client)",
+          "market": "Africa",
+          "url": "https://apply.workable.com/pavago/jobs/view/171E48ACEC"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "Market Rush 0.1",
+          "Market Rush 1.0",
+          "My Own 3D Game",
+          "My First Playable Game",
+          "First Devlog",
+          "Game Portfolio"
+        ]
+      }
+    },
+    {
       "key": "communication",
       "label": "Communication",
       "why": "Explaining your work clearly to non-technical people, in writing and on video.",
@@ -459,6 +635,49 @@
       "curriculum": {
         "skills": [
           "communication"
+        ]
+      }
+    },
+    {
+      "key": "game_architecture",
+      "label": "Clean game code (OOP & patterns)",
+      "why": "Components, events, state machines and pooling, so a game can grow.",
+      "frequency": 0.438,
+      "count": 7,
+      "scope": "game",
+      "quotes": [
+        {
+          "text": "Solid C# fundamentals, with good class design and a growing understanding of system architecture.",
+          "company": "Axon",
+          "market": "US",
+          "url": "https://job-boards.greenhouse.io/axon/jobs/8040053003"
+        },
+        {
+          "text": "Understanding and appropriate use of design patterns",
+          "company": "Friday Sundae",
+          "market": "UK",
+          "url": "https://hitmarker.net/jobs/friday-sundae-junior-unity-3d-programmer-pc-console-3049733"
+        },
+        {
+          "text": "An understanding of design patterns and design principles",
+          "company": "Playsoft Games",
+          "market": "Remote",
+          "url": "https://hitmarker.net/jobs/playsoft-games-unity-developer-688594"
+        },
+        {
+          "text": "Understanding of game architecture, including: State machines / Component systems / Scene management / Input handling",
+          "company": "Pavago (for a client)",
+          "market": "Africa",
+          "url": "https://apply.workable.com/pavago/jobs/view/171E48ACEC"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "State Machines",
+          "Observer Pattern",
+          "Object Pooling",
+          "Testable Game Logic",
+          "Script Lifecycle"
         ]
       }
     },
@@ -647,6 +866,48 @@
       }
     },
     {
+      "key": "game_math",
+      "label": "Game maths & physics",
+      "why": "Vectors, movement, collisions and physics that feel right.",
+      "frequency": 0.312,
+      "count": 5,
+      "scope": "game",
+      "quotes": [
+        {
+          "text": "Experience with gameplay systems, motion controls, physics, UI/UX, tools, prototypes, or game jams.",
+          "company": "Nex",
+          "market": "US",
+          "url": "https://job-boards.greenhouse.io/nex/jobs/5421056008"
+        },
+        {
+          "text": "Strong understanding of Mathematics.",
+          "company": "Coatsink",
+          "market": "UK",
+          "url": "https://hitmarker.net/jobs/coatsink-junior-programmer-879827"
+        },
+        {
+          "text": "We require a developer with foundational knowledge of Unity's 2D/3D toolsets, experience with state machines and physics-based movement, and comfort working with Git in a collaborative environment.",
+          "company": "Uni Dreams",
+          "market": "Remote",
+          "url": "https://www.workwithindies.com/careers/uni-dreams-junior-programmer"
+        },
+        {
+          "text": "Basic understanding of 3D math, vectors, and matrices",
+          "company": "HiredBuddy (client not named)",
+          "market": "US",
+          "url": "https://www.linkedin.com/jobs/view/4500939782"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "Thinking in 3D",
+          "Physics 2D",
+          "3D Physics",
+          "Moving the Player"
+        ]
+      }
+    },
+    {
       "key": "javascript",
       "label": "JavaScript",
       "why": "The language of the web, used in browsers, servers and mobile apps.",
@@ -803,6 +1064,131 @@
         {
           "title": "FastAPI tutorial (free)",
           "url": "https://fastapi.tiangolo.com/tutorial/"
+        }
+      ]
+    },
+    {
+      "key": "unity_3d",
+      "label": "3D in Unity",
+      "why": "Cameras, lights, 3D physics and navigation.",
+      "frequency": 0.25,
+      "count": 4,
+      "scope": "game",
+      "quotes": [
+        {
+          "text": "An intermediate understanding of the 3D pipeline in Unity, including animation, lighting, materials, rigging, etc.",
+          "company": "RealityJam (Virtual Reality Jam Inc)",
+          "market": "US",
+          "url": "https://hitmarker.net/jobs/realityjam-junior-game-developer-5766359"
+        },
+        {
+          "text": "A strong portfolio of solo and group 3D games projects developed in Unity/C#",
+          "company": "Friday Sundae",
+          "market": "UK",
+          "url": "https://hitmarker.net/jobs/friday-sundae-junior-unity-3d-programmer-pc-console-3049733"
+        },
+        {
+          "text": "We require a developer with foundational knowledge of Unity's 2D/3D toolsets, experience with state machines and physics-based movement, and comfort working with Git in a collaborative environment.",
+          "company": "Uni Dreams",
+          "market": "Remote",
+          "url": "https://www.workwithindies.com/careers/uni-dreams-junior-programmer"
+        },
+        {
+          "text": "Basic knowledge of 3D environments, animations, and asset integration.",
+          "company": "LITSLINK (for a UK-based client)",
+          "market": "Remote",
+          "url": "https://djinni.co/jobs/857577-junior-unity-developer-vr-xr/"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "Thinking in 3D",
+          "3D Physics",
+          "the Animator",
+          "NavMesh",
+          "My Own 3D Game"
+        ]
+      }
+    },
+    {
+      "key": "game_builds",
+      "label": "Mobile & web builds",
+      "why": "Shipping a game that runs on phones and in the browser.",
+      "frequency": 0.25,
+      "count": 4,
+      "scope": "game",
+      "quotes": [
+        {
+          "text": "Understanding of mobile or console deployment processes is advantageous",
+          "company": "HiredBuddy (client not named)",
+          "market": "US",
+          "url": "https://www.linkedin.com/jobs/view/4500939782"
+        },
+        {
+          "text": "Worked on mobile projects",
+          "company": "Playsoft Games",
+          "market": "Remote",
+          "url": "https://hitmarker.net/jobs/playsoft-games-unity-developer-688594"
+        },
+        {
+          "text": "Базове розуміння mobile optimization;",
+          "company": "PlayLand Games",
+          "market": "Remote",
+          "url": "https://djinni.co/jobs/825432-junior-unity-developer/"
+        },
+        {
+          "text": "Experience optimizing Unity applications for mobile or standalone VR devices.",
+          "company": "LITSLINK (for a UK-based client)",
+          "market": "Remote",
+          "url": "https://djinni.co/jobs/857577-junior-unity-developer-vr-xr/"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "Android Build",
+          "Market Rush 0.1",
+          "Market Rush 1.0",
+          "Market Rush in the Shop"
+        ]
+      }
+    },
+    {
+      "key": "unreal_cpp",
+      "label": "Unreal Engine & C++",
+      "why": "The other big engine, asked for in a few game adverts; not taught here.",
+      "frequency": 0.25,
+      "count": 4,
+      "scope": "game",
+      "quotes": [
+        {
+          "text": "Working knowledge of Unity or Unreal Engine, with a portfolio of sample projects",
+          "company": "HiredBuddy (client not named)",
+          "market": "US",
+          "url": "https://www.linkedin.com/jobs/view/4500939782"
+        },
+        {
+          "text": "Proficiency in C++, C#, or other relevant programming languages.",
+          "company": "Kwalee",
+          "market": "UK",
+          "url": "https://hitmarker.net/jobs/kwalee-junior-game-programmer-2899967"
+        },
+        {
+          "text": "Experience with C++ or C#",
+          "company": "Unity Technologies",
+          "market": "UK",
+          "url": "https://hitmarker.net/jobs/unity-software-engineering-intern-engine-support-1613553"
+        },
+        {
+          "text": "Knowledge of a modern Game Engine. (Unity/Unreal/Godot/Etc.)",
+          "company": "Coatsink",
+          "market": "UK",
+          "url": "https://hitmarker.net/jobs/coatsink-junior-programmer-879827"
+        }
+      ],
+      "beyond": [
+        {
+          "title": "Unreal Engine: Learning library (free)",
+          "url": "https://dev.epicgames.com/community/unreal-engine/learning"
         }
       ]
     },
@@ -1120,6 +1506,40 @@
         {
           "title": "AWS Skill Builder: Cloud Practitioner Essentials (free)",
           "url": "https://explore.skillbuilder.aws/learn/course/external/view/elearning/134/aws-cloud-practitioner-essentials"
+        }
+      ]
+    },
+    {
+      "key": "multiplayer",
+      "label": "Multiplayer networking",
+      "why": "Games played together over the network: a next step after the program.",
+      "frequency": 0.188,
+      "count": 3,
+      "scope": "game",
+      "quotes": [
+        {
+          "text": "Experience with Unity Netcode for GameObjects, Mirror, or an equivalent multiplayer networking framework.",
+          "company": "RealityJam (Virtual Reality Jam Inc)",
+          "market": "US",
+          "url": "https://hitmarker.net/jobs/realityjam-junior-game-developer-5766359"
+        },
+        {
+          "text": "You have experience making Multiplayer games",
+          "company": "BlackMill Games (via Focus Home Interactive / Focus Entertainment)",
+          "market": "Remote",
+          "url": "https://hitmarker.net/jobs/focus-home-interactive-junior-unity-c-programmer-m-w-nb-blackmill-games-882408"
+        },
+        {
+          "text": "Basic understanding of multiplayer or networking in Unity.",
+          "company": "LITSLINK (for a UK-based client)",
+          "market": "Remote",
+          "url": "https://djinni.co/jobs/857577-junior-unity-developer-vr-xr/"
+        }
+      ],
+      "beyond": [
+        {
+          "title": "Unity Learn: Netcode for GameObjects (free)",
+          "url": "https://docs-multiplayer.unity3d.com/netcode/current/tutorials/get-started-ngo/"
         }
       ]
     },
@@ -3570,6 +3990,317 @@
         "testing",
         "communication",
         "other"
+      ]
+    },
+    {
+      "id": "us-01",
+      "title": "Junior Game Developer (US Only)",
+      "company": "RealityJam (Virtual Reality Jam Inc)",
+      "location": "Remote (USA)",
+      "market": "US",
+      "url": "https://hitmarker.net/jobs/realityjam-junior-game-developer-5766359",
+      "posted": "2026-10",
+      "role": "junior-game-developer",
+      "skills": [
+        "ci_cd",
+        "game_portfolio",
+        "git",
+        "multiplayer",
+        "performance",
+        "teamwork",
+        "testing",
+        "unity",
+        "unity_3d"
+      ]
+    },
+    {
+      "id": "us-02",
+      "title": "Unity Developer - Internal Tools",
+      "company": "Axon",
+      "location": "Seattle, WA (hybrid)",
+      "market": "US",
+      "url": "https://job-boards.greenhouse.io/axon/jobs/8040053003",
+      "posted": "2026-10",
+      "role": "junior-game-developer",
+      "skills": [
+        "ai_tools",
+        "ci_cd",
+        "communication",
+        "csharp",
+        "game_architecture",
+        "problem_solving",
+        "teamwork",
+        "testing",
+        "unity"
+      ]
+    },
+    {
+      "id": "us-03",
+      "title": "Summer 2027 | Game Engineer Intern (Sports & Fitness)",
+      "company": "Nex",
+      "location": "San Jose, CA (hybrid)",
+      "market": "US",
+      "url": "https://job-boards.greenhouse.io/nex/jobs/5421056008",
+      "posted": "2026-11",
+      "role": "junior-game-developer",
+      "skills": [
+        "communication",
+        "csharp",
+        "dsa",
+        "game_math",
+        "game_portfolio",
+        "teamwork",
+        "unity"
+      ]
+    },
+    {
+      "id": "us-04",
+      "title": "Junior Porting Programmer",
+      "company": "Serenity Forge",
+      "location": "Broomfield, CO (on-site)",
+      "market": "US",
+      "url": "https://www.workwithindies.com/careers/serenity-forge-junior-porting-programmer",
+      "posted": "2026-01",
+      "role": "junior-game-developer",
+      "skills": [
+        "communication",
+        "csharp",
+        "game_portfolio",
+        "teamwork",
+        "unity"
+      ]
+    },
+    {
+      "id": "us-05",
+      "title": "Game Developer",
+      "company": "HiredBuddy (client not named)",
+      "location": "United States (remote)",
+      "market": "US",
+      "url": "https://www.linkedin.com/jobs/view/4500939782",
+      "posted": "2026-12",
+      "role": "junior-game-developer",
+      "skills": [
+        "agile",
+        "communication",
+        "csharp",
+        "game_builds",
+        "game_math",
+        "game_portfolio",
+        "git",
+        "problem_solving",
+        "teamwork",
+        "unity",
+        "unreal_cpp"
+      ]
+    },
+    {
+      "id": "uk-01",
+      "title": "Junior Game Programmer",
+      "company": "Kwalee",
+      "location": "Royal Leamington Spa (hybrid)",
+      "market": "UK",
+      "url": "https://hitmarker.net/jobs/kwalee-junior-game-programmer-2899967",
+      "posted": null,
+      "role": "junior-game-developer",
+      "skills": [
+        "communication",
+        "csharp",
+        "degree",
+        "teamwork",
+        "unity",
+        "unreal_cpp"
+      ]
+    },
+    {
+      "id": "uk-02",
+      "title": "Junior Unity 3D Programmer (PC/Console)",
+      "company": "Friday Sundae",
+      "location": "Bristol (on-site)",
+      "market": "UK",
+      "url": "https://hitmarker.net/jobs/friday-sundae-junior-unity-3d-programmer-pc-console-3049733",
+      "posted": null,
+      "role": "junior-game-developer",
+      "skills": [
+        "communication",
+        "csharp",
+        "degree",
+        "game_architecture",
+        "game_portfolio",
+        "git",
+        "teamwork",
+        "unity",
+        "unity_3d"
+      ]
+    },
+    {
+      "id": "uk-03",
+      "title": "Software Engineering Intern, Engine Support",
+      "company": "Unity Technologies",
+      "location": "Brighton (11-month placement)",
+      "market": "UK",
+      "url": "https://hitmarker.net/jobs/unity-software-engineering-intern-engine-support-1613553",
+      "posted": null,
+      "role": "junior-game-developer",
+      "skills": [
+        "communication",
+        "csharp",
+        "performance",
+        "unity",
+        "unreal_cpp"
+      ]
+    },
+    {
+      "id": "uk-04",
+      "title": "Junior Programmer",
+      "company": "Coatsink",
+      "location": "Gateshead / Remote (UK)",
+      "market": "UK",
+      "url": "https://hitmarker.net/jobs/coatsink-junior-programmer-879827",
+      "posted": null,
+      "role": "junior-game-developer",
+      "skills": [
+        "communication",
+        "game_math",
+        "game_portfolio",
+        "git",
+        "teamwork",
+        "unity",
+        "unreal_cpp"
+      ]
+    },
+    {
+      "id": "rm-01",
+      "title": "Junior Programmer",
+      "company": "Uni Dreams",
+      "location": "Anywhere (remote, contract)",
+      "market": "Remote",
+      "url": "https://www.workwithindies.com/careers/uni-dreams-junior-programmer",
+      "posted": "2026-11",
+      "role": "junior-game-developer",
+      "skills": [
+        "csharp",
+        "game_architecture",
+        "game_math",
+        "git",
+        "teamwork",
+        "unity",
+        "unity_3d"
+      ]
+    },
+    {
+      "id": "rm-02",
+      "title": "Unity Developer",
+      "company": "Playsoft Games",
+      "location": "Remote (Anywhere)",
+      "market": "Remote",
+      "url": "https://hitmarker.net/jobs/playsoft-games-unity-developer-688594",
+      "posted": null,
+      "role": "junior-game-developer",
+      "skills": [
+        "agile",
+        "csharp",
+        "game_architecture",
+        "game_builds",
+        "git",
+        "teamwork",
+        "unity"
+      ]
+    },
+    {
+      "id": "rm-03",
+      "title": "Junior Unity C# Programmer (BlackMill Games)",
+      "company": "BlackMill Games (via Focus Home Interactive / Focus Entertainment)",
+      "location": "Remote (Anywhere) / Alkmaar, Netherlands",
+      "market": "Remote",
+      "url": "https://hitmarker.net/jobs/focus-home-interactive-junior-unity-c-programmer-m-w-nb-blackmill-games-882408",
+      "posted": null,
+      "role": "junior-game-developer",
+      "skills": [
+        "agile",
+        "csharp",
+        "game_portfolio",
+        "git",
+        "multiplayer",
+        "performance",
+        "problem_solving",
+        "unity"
+      ]
+    },
+    {
+      "id": "rm-04",
+      "title": "Junior Unity Developer",
+      "company": "PlayLand Games",
+      "location": "Full Remote (Worldwide)",
+      "market": "Remote",
+      "url": "https://djinni.co/jobs/825432-junior-unity-developer/",
+      "posted": null,
+      "role": "junior-game-developer",
+      "skills": [
+        "csharp",
+        "game_architecture",
+        "game_builds",
+        "game_portfolio",
+        "git",
+        "performance",
+        "unity"
+      ]
+    },
+    {
+      "id": "rm-05",
+      "title": "Intern / Junior Unity Developer",
+      "company": "AlphaNova",
+      "location": "Full Remote (Countries of Europe or Ukraine), part-time",
+      "market": "Remote",
+      "url": "https://djinni.co/jobs/799799-intern-junior-unity-developer/",
+      "posted": null,
+      "role": "junior-game-developer",
+      "skills": [
+        "communication",
+        "csharp",
+        "game_architecture",
+        "git",
+        "unity"
+      ]
+    },
+    {
+      "id": "rm-06",
+      "title": "Junior Unity Developer (VR/XR)",
+      "company": "LITSLINK (for a UK-based client)",
+      "location": "Full Remote (Countries of Europe or Ukraine)",
+      "market": "Remote",
+      "url": "https://djinni.co/jobs/857577-junior-unity-developer-vr-xr/",
+      "posted": null,
+      "role": "junior-game-developer",
+      "skills": [
+        "csharp",
+        "game_builds",
+        "game_math",
+        "git",
+        "multiplayer",
+        "performance",
+        "teamwork",
+        "unity",
+        "unity_3d"
+      ]
+    },
+    {
+      "id": "af-01",
+      "title": "Video Game Developer",
+      "company": "Pavago (for a client)",
+      "location": "South Africa (Remote), U.S. business hours",
+      "market": "Africa",
+      "url": "https://apply.workable.com/pavago/jobs/view/171E48ACEC",
+      "posted": "2026-11",
+      "role": "junior-game-developer",
+      "skills": [
+        "communication",
+        "csharp",
+        "game_architecture",
+        "game_portfolio",
+        "git",
+        "problem_solving",
+        "teamwork",
+        "unity"
       ]
     }
   ]

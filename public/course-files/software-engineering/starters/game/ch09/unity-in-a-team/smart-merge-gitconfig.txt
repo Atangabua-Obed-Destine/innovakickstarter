@@ -1,0 +1,16 @@
+# Paste these lines at the end of your repository's .git/config file
+# (open it with:  code .git/config  ). Do not commit this file.
+#
+# 1. Check the path first. In PowerShell:
+#      Test-Path "C:/Program Files/Unity/Hub/Editor/6000.3.30f1/Editor/Data/Tools/UnityYAMLMerge.exe"
+#    It must print True. If Unity Hub installs Editors somewhere else on your laptop,
+#    find UnityYAMLMerge.exe under that Editor folder and use that path.
+# 2. Use forward slashes (/) in the path. Git's config files treat a backslash as a special character.
+
+[merge]
+    tool = unityyamlmerge
+[mergetool]
+    keepBackup = false
+[mergetool "unityyamlmerge"]
+    trustExitCode = false
+    cmd = 'C:/Program Files/Unity/Hub/Editor/6000.3.30f1/Editor/Data/Tools/UnityYAMLMerge.exe' merge -p "$BASE" "$REMOTE" "$LOCAL" "$MERGED"

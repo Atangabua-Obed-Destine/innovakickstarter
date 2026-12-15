@@ -666,6 +666,109 @@
   },
   {
    "chapter": 17,
+   "key": "playtest_demo",
+   "title": "Show your first game to the person who asked for it",
+   "situation": "Market Rush 0.1 is on itch.io. Mrs. Bih Clarisse, the Marketing Manager, has two minutes before her branch staff play it for the first time. She asks: \"What can it do, and what should my team look out for?\"",
+   "audience": "Mrs. Bih Clarisse: Marketing Manager, not technical. She decides whether the game goes into the end-of-year promotion.",
+   "task": "Present your game to a non-technical listener: what it is and how to play it, in plain words; what works today and how you checked it; what is not in this version yet; and what you want to learn from her team's playtest.",
+   "structure": [
+    "What the game is, in one sentence",
+    "How and where to play it",
+    "What works, and what isn't in yet",
+    "What you'll watch for in the playtest, and what happens next"
+   ],
+   "seconds": [
+    45,
+    110
+   ],
+   "terms": [
+    "playtest",
+    "Web build",
+    "itch.io",
+    "demo",
+    "feedback",
+    "bug"
+   ],
+   "tips": [
+    "Talk about customers and the promotion, not about scripts and components.",
+    "Say how you checked it: which browsers, which phone, how many full days played.",
+    "Name what is missing before she finds it herself.",
+    "Ask for one specific kind of feedback, and say when she'll hear back."
+   ],
+   "weak": "So I used Unity with C#, there's a Rigidbody 2D, some triggers and prefabs. It's basically done and it should work fine everywhere. Tell me if you find any bugs.",
+   "strong": "Market Rush is a short market-day game: you serve Nkwen customers the right product before they lose patience. Your team can play it in the browser from this itch.io link, with nothing to install: arrows or WASD to move, R to start a new day. I've played full days in Chrome and Edge with no errors, and the Web build loads on a phone, but touch controls only come in the next version, so please use laptops for now. In the playtest I'll just watch and take notes, so let them play without help. Most of all I want to know whether they understand what each customer wants. I'll send you a short summary on Friday."
+  },
+  {
+   "chapter": 18,
+   "key": "release_performance",
+   "title": "Report a release and prove a performance fix with numbers",
+   "situation": "Market Rush 1.0 is tagged and on itch.io. Before Mrs. Bih's team shows it to customers, Mr. Asong Bertrand asks for a two-minute update: \"Is it ready for cheap phones, and how do you know?\"",
+   "audience": "Mr. Asong Bertrand: Head of Engineering, technical. He wants evidence and risks, not adjectives.",
+   "task": "Report the release: whether it is ready and for which phones, what is in 1.0 and where to get it, the performance problem you found and how you measured and fixed it (numbers before and after, on a named device), how tests protect the game, and the known limits and next step.",
+   "structure": [
+    "Ready or not, in one sentence",
+    "What's in the release and where",
+    "The performance fix, with numbers",
+    "Tests, known limits and next step"
+   ],
+   "seconds": [
+    60,
+    130
+   ],
+   "terms": [
+    "profiling",
+    "object pooling",
+    "garbage collection",
+    "frame budget",
+    "APK",
+    "CI",
+    "unit test"
+   ],
+   "tips": [
+    "Lead with ready or not ready, and for which phones.",
+    "One problem, one change, two numbers measured on one named device.",
+    "Say what you have not measured yet.",
+    "A green CI run is evidence: mention it."
+   ],
+   "weak": "Version 1.0 is done and it's much faster now, I optimised a lot of things. It works on phones. The tests pass.",
+   "strong": "Market Rush 1.0 is ready for the promotion on mid-range Android phones; I'd like one more check on the cheapest phone first. It's tagged v1.0 on a green CI run, with the Web build and the APK on one itch.io page. The main fix was performance: on my test phone the game froze every few seconds. Profiling a Development Build showed garbage collection spikes from creating and destroying customers. I changed one thing, object pooling, and the busiest frames went from 38 ms to 24 ms, inside our 33 ms frame budget for 30 fps. The money rules have unit tests that run on every push. Known limit: I haven't profiled the 1 GB phone yet. I'll do it tomorrow and send you the numbers."
+  },
+  {
+   "chapter": 19,
+   "key": "take_home_walkthrough",
+   "title": "Walk a studio interviewer through your timed test",
+   "situation": "You finished a 3-hour take-home test for a junior Unity role. In the follow-up call, the studio's lead programmer says: \"Walk me through what you built, one decision you made, and what you'd do with more time.\"",
+   "audience": "A lead programmer at a game studio: technical, has read your code, and values a game that works and sensible choices over the number of features.",
+   "task": "Walk through your take-home: what works against the brief and how you checked it, how the code is organised and why, one design decision with the alternative you did not take, what is partial or missing and why, and what you would do next.",
+   "structure": [
+    "What works against the brief",
+    "How the code is organised",
+    "One decision and its trade-off",
+    "What's partial, and what you'd do next"
+   ],
+   "seconds": [
+    60,
+    150
+   ],
+   "terms": [
+    "timebox",
+    "stretch goal",
+    "trade-off",
+    "humble object",
+    "object pooling",
+    "unit test"
+   ],
+   "tips": [
+    "Start with the must-haves: all done, or exactly which one is not.",
+    "Explain one decision together with the option you rejected.",
+    "Partial work is fine when you say so clearly; hidden partial work is not.",
+    "Use precise code words: this listener has read your code."
+   ],
+   "weak": "I did most of it. It was quite hard in three hours and the brief was long. I used lots of things like pooling and events. With more time I would make it better and add more features.",
+   "strong": "All the must-haves work, and I checked each one by playing. The rules, score, lives and speed-up, sit in a plain C# class, a humble object setup, so I could unit test them; the MonoBehaviours only move the basket and spawn the mangoes. One decision: I spawned with Instantiate first and treated pooling as a stretch goal with a 30-minute timebox, because a working game mattered more than a few allocations. I finished sounds; the pool is started but switched off, because recycled mangoes kept their old speed. With another hour I'd fix that reset, add a test for it, and profile to show the difference. The README lists these trade-offs."
+  },
+  {
+   "chapter": 20,
    "key": "sprint_review",
    "title": "Present your part at the sprint review",
    "situation": "End of sprint one. Your squad shows the Nkwen orders platform to Mr. Asong Bertrand. Each member presents their own part, then the squad holds a short retrospective.",
@@ -699,7 +802,7 @@
    "strong": "I delivered two of my three user stories. Branch managers can now see their branch's orders, filtered by status; it meets all four acceptance criteria and passes the contract tests in CI. Reps' orders now show up on the dashboard within a minute. Not done: the CSV export. I underestimated the date filters, so I've moved it to the backlog for sprint two. For the retro: we agreed the API contract on day one, and that saved us; next sprint I'd like us to review pull requests within a day, because two of mine waited three days."
   },
   {
-   "chapter": 18,
+   "chapter": 21,
    "key": "interview_project",
    "title": "\"Tell me about a project you're proud of\"",
    "situation": "A real interview. The hiring manager at a software company says: \"Tell me about a project you're proud of. What was your part, and what would you do differently?\"",
@@ -798,10 +901,22 @@
   },
   {
    "chapter": 17,
-   "title": "You can present your sprint work and give an honest retrospective point"
+   "title": "You can show your first game to the person who asked for it, in plain words"
   },
   {
    "chapter": 18,
+   "title": "You can report a release and prove a performance fix with measured numbers"
+  },
+  {
+   "chapter": 19,
+   "title": "You can walk a studio interviewer through your work, your decisions and their trade-offs"
+  },
+  {
+   "chapter": 20,
+   "title": "You can present your sprint work and give an honest retrospective point"
+  },
+  {
+   "chapter": 21,
    "title": "You can tell the story of your best project in an interview"
   }
  ],
