@@ -250,6 +250,25 @@ class PathwayTest extends TestCase
         $this->assertCount(1, app(\App\Services\SkillCertificateService::class)->checkAndAward($u, $this->track->fresh(), false));
     }
 
+    public function test_the_chooser_uses_the_tracks_own_words_and_pathway_names(): void
+    {
+        $u = $this->fellow();
+        $this->actingAs($u)->get(route('curriculum.pathway'))->assertSee('Software is a family of jobs.')->assertSee('Which stack will you build in?');
+
+        $x = $this->track->experience;
+        $x['pathway_words'] = ['intro' => 'Data work is a family of jobs.', 'stack_title' => 'Which tools will you use?'];
+        $x['pathways'][] = ['key' => 'ml', 'title' => 'Machine Learning', 'stack' => 'scikit-learn'];
+        $this->track->update(['experience' => $x]);
+        app()->forgetScopedInstances();
+        $this->actingAs($u)->get(route('curriculum.pathway'))->assertOk()->assertSee('Data work is a family of jobs.')->assertSee('Which tools will you use?')
+            ->assertSee('You build with:')->assertDontSee('Software is a family of jobs.');
+
+        $pathways = app(\App\Services\PathwayService::class);
+        $this->assertSame('Machine Learning', $pathways->title($this->track->fresh(), 'ml'));
+        $this->assertSame('Retired', $pathways->title($this->track->fresh(), 'retired'));
+        $this->assertNull($pathways->title($this->track->fresh(), null));
+    }
+
     public function test_choosing_a_pathway_with_minor_and_stack(): void
     {
         $u = $this->fellow();

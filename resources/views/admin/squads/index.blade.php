@@ -45,7 +45,7 @@
             @if($waiting->isNotEmpty())
                 <div class="flex flex-wrap gap-2 mt-3">
                     @foreach($waiting as $w)
-                        <span class="px-3 py-1 rounded-lg text-sm text-dark-200" style="background: rgba(255,255,255,.05);">{{ $w->name }} <span class="text-dark-500 text-xs">· {{ $w->pathway ? ucfirst($w->pathway) : 'no pathway' }}</span></span>
+                        <span class="px-3 py-1 rounded-lg text-sm text-dark-200" style="background: rgba(255,255,255,.05);">{{ $w->name }} <span class="text-dark-500 text-xs">· {{ app(\App\Services\PathwayService::class)->title($chapter->track, $w->pathway) ?? 'no pathway' }}</span></span>
                     @endforeach
                 </div>
             @endif
@@ -57,7 +57,7 @@
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <p class="text-white font-semibold">{{ $squad->name }}</p>
-                            <p class="text-dark-400 text-xs">{{ $squad->members->count() }} members · {{ $squad->members->pluck('pathway')->filter()->unique()->map(fn ($p) => ucfirst($p))->implode(', ') ?: 'no pathways' }}</p>
+                            <p class="text-dark-400 text-xs">{{ $squad->members->count() }} members · {{ $squad->members->pluck('pathway')->filter()->unique()->map(fn ($p) => app(\App\Services\PathwayService::class)->title($chapter->track, $p))->implode(', ') ?: 'no pathways' }}</p>
                             @if($squad->repo_url)<a href="{{ $squad->repo_url }}" target="_blank" rel="noopener" class="text-primary-400 text-xs">Repository ↗</a>@endif
                         </div>
                         <form method="POST" action="{{ route('admin.squads.destroy', $squad) }}" onsubmit="return confirm('Dissolve {{ $squad->name }}? Members go back to the waiting list.')">
@@ -68,7 +68,7 @@
                     <ul class="mt-3 space-y-1">
                         @foreach($squad->members as $m)
                             <li class="flex items-center justify-between gap-2 text-sm">
-                                <span class="text-dark-200">{{ $m->fellow?->name }} <span class="text-dark-500 text-xs">· {{ $m->pathway ? ucfirst($m->pathway) : 'no pathway' }}</span></span>
+                                <span class="text-dark-200">{{ $m->fellow?->name }} <span class="text-dark-500 text-xs">· {{ app(\App\Services\PathwayService::class)->title($chapter->track, $m->pathway) ?? 'no pathway' }}</span></span>
                                 <form method="POST" action="{{ route('admin.squads.remove', $m) }}">@csrf @method('DELETE')<button type="submit" class="text-dark-500 hover:text-red-300 text-xs">Remove</button></form>
                             </li>
                         @endforeach

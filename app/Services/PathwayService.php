@@ -42,6 +42,16 @@ class PathwayService
         return $this->definitions($track) !== [];
     }
 
+    /** The pathway's name for people ("Machine Learning" for "ml"). */
+    public function title(?Track $track, ?string $key): ?string
+    {
+        if (!$key) {
+            return null;
+        }
+
+        return collect($this->definitions($track))->firstWhere('key', $key)['title'] ?? ucfirst($key);
+    }
+
     public function definition(Track $track, ?string $key): ?array
     {
         return collect($this->definitions($track))->firstWhere('key', $key);

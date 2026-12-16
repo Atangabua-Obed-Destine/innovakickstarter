@@ -5,13 +5,19 @@
 @section('content')
 @php
     $byPathway = collect($definitions)->mapWithKeys(fn ($d) => [$d['key'] => $chapters->filter(fn ($c) => in_array($d['key'], (array) $c->pathways, true))->values()]);
+    $words = (array) ($track->experience['pathway_words'] ?? []) + [
+        'intro' => 'Software is a family of jobs.',
+        'tools_label' => 'You build with:',
+        'stack_title' => 'Which stack will you build in?',
+        'stack_help' => 'The recommended stack has starter files, reviewer guides and full mentor support. Another stack is allowed: your projects are checked on what they do, and lessons show the equivalent code.',
+    ];
     $sharedAfter = $chapters->filter(fn ($c) => empty($c->pathways) && $c->sequence_order > ($chapters->whereNotNull('pathways')->min('sequence_order') ?? PHP_INT_MAX));
 @endphp
 <div class="max-w-5xl mx-auto space-y-6" x-data="pathwayChooser(@js($major), @js($minors), @js($quiz), @js(collect($definitions)->pluck('key')), @js($stacks))">
     <div>
         <a href="{{ route('curriculum.index') }}" class="text-dark-400 hover:text-white text-sm">← Curriculum</a>
         <h1 class="text-2xl font-bold text-white mt-2">🧭 Choose your pathway</h1>
-        <p class="text-dark-300 mt-1 max-w-3xl">Software is a family of jobs. After the shared core, you go deep in <b class="text-white">one pathway</b>: that is what employers hire juniors for. You can add chapters from another pathway as a <b class="text-white">minor</b>, and you can change your mind later: finished work is always kept.</p>
+        <p class="text-dark-300 mt-1 max-w-3xl">{{ $words['intro'] }} After the shared core, you go deep in <b class="text-white">one pathway</b>: that is what employers hire juniors for. You can add chapters from another pathway as a <b class="text-white">minor</b>, and you can change your mind later: finished work is always kept.</p>
         @unless($coreComplete)
             <p class="text-amber-300 text-sm mt-2">You can choose now. Your pathway chapters open when you finish the shared core.</p>
         @endunless
@@ -52,7 +58,7 @@
                         <span class="pw-pill" style="background: rgba(99,102,241,.2); color: #c7d2fe;" x-show="choice !== @js($d['key']) && suggestion === @js($d['key'])">Suggested</span>
                     </div>
                     <p class="text-dark-300 text-sm mt-1">{{ $d['summary'] ?? '' }}</p>
-                    <p class="text-sm mt-3"><span class="text-dark-400">You build with:</span> <b class="text-white">{{ $d['stack'] ?? '' }}</b></p>
+                    <p class="text-sm mt-3"><span class="text-dark-400">{{ $words['tools_label'] }}</span> <b class="text-white">{{ $d['stack'] ?? '' }}</b></p>
                     @if(!empty($d['alternatives']))<p class="text-dark-400 text-xs mt-1">Also allowed: {{ implode(', ', $d['alternatives']) }}</p>@endif
                     @if(!empty($d['demand']))<p class="text-emerald-300 text-xs mt-2">📈 {{ $d['demand'] }}</p>@endif
                     @if(!empty($d['requirements']))<p class="text-amber-300 text-xs mt-2">💻 {{ $d['requirements'] }}</p>@endif
@@ -67,8 +73,8 @@
         </div>
 
         <div class="card p-6" x-show="choice" x-cloak>
-            <h2 class="text-white font-semibold">Which stack will you build in?</h2>
-            <p class="text-dark-400 text-sm mt-1">The recommended stack has starter files, reviewer guides and full mentor support. Another stack is allowed: your projects are checked on what they do, and lessons show the equivalent code.</p>
+            <h2 class="text-white font-semibold">{{ $words['stack_title'] }}</h2>
+            <p class="text-dark-400 text-sm mt-1">{{ $words['stack_help'] }}</p>
             @foreach($definitions as $d)
                 <div class="flex flex-wrap gap-2 mt-3" x-show="choice === @js($d['key'])">
                     @foreach(array_merge([$d['stack'] ?? ''], (array) ($d['alternatives'] ?? [])) as $i => $s)

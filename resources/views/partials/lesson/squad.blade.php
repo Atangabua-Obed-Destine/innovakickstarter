@@ -13,7 +13,7 @@
                     <span class="sq-avatar">{{ collect(explode(' ', (string) $m->fellow?->name))->map(fn ($w) => mb_substr($w, 0, 1))->take(2)->implode('') }}</span>
                     <div class="min-w-0">
                         <p class="text-white text-sm font-medium truncate">{{ $m->fellow?->name }}{{ $m->fellow_id === auth()->id() ? ' (you)' : '' }}</p>
-                        <p class="text-dark-400 text-xs">{{ $m->pathway ? ucfirst($m->pathway) : 'Pathway not chosen' }}
+                        <p class="text-dark-400 text-xs">{{ app(\App\Services\PathwayService::class)->title($squad->track, $m->pathway) ?? 'Pathway not chosen' }}
                             @if($m->fellow?->github_url) · <a href="{{ $m->fellow->github_url }}" target="_blank" rel="noopener" class="text-primary-400">GitHub</a>@endif</p>
                     </div>
                 </div>
@@ -29,7 +29,7 @@
         </form>
     @else
         <h3 class="text-white font-semibold text-lg">👥 Your squad is being formed</h3>
-        <p class="text-dark-400 text-sm mt-1">This chapter is team work. The I-NNOVA team groups fellows who reach it into squads of 3 to 5 that mix pathways (backend, frontend, mobile, full-stack). You will get a notification with your squad's names.
+        <p class="text-dark-400 text-sm mt-1">This chapter is team work. The I-NNOVA team groups fellows who reach it into squads of 3 to 5 that mix pathways. You will get a notification with your squad's names.
             @if($squadWaiting > 1) {{ $squadWaiting }} fellows are waiting for a squad right now.@endif
             Meanwhile, read the chapter's lessons and set up your tools.</p>
     @endif
