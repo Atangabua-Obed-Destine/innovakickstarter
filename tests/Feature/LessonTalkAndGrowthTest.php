@@ -143,6 +143,29 @@ class LessonTalkAndGrowthTest extends TestCase
         }
     }
 
+    public function test_written_talks_are_complete_short_and_never_repeated(): void
+    {
+        foreach (['data-science', 'software-engineering', 'cybersecurity'] as $slug) {
+            $talks = collect(json_decode((string) file_get_contents(database_path("data/talks/{$slug}.json")), true)['talks'] ?? []);
+            $this->assertGreaterThan(100, $talks->count(), $slug);
+            $this->assertSame($talks->count(), $talks->pluck('lesson')->map(fn ($l) => mb_strtolower(trim($l)))->unique()->count(), $slug);
+            $this->assertSame($talks->count(), $talks->pluck('says')->unique()->count(), $slug);
+            foreach ($talks as $t) {
+                $this->assertContains($t['from'], ['manager', 'mentor'], $t['lesson']);
+                $this->assertTrue(mb_strlen($t['says']) >= 40 && mb_strlen($t['says']) <= 260, $t['lesson']);
+                $this->assertTrue(mb_strlen($t['tip']) >= 20 && mb_strlen($t['tip']) <= 180, $t['lesson']);
+            }
+        }
+    }
+
+    public function test_a_better_sentence_never_claims_a_check_the_fellow_did_not_mention(): void
+    {
+        $line = ['you_said' => 'I divide by the number of days.', 'stronger' => 'I checked the days and then divided the total.'];
+        $this->ai(['better_line' => $line], ['better_line' => $line]);
+        $this->say()->assertOk()->assertJsonPath('speech.feedback.better_line', null);
+        $this->say(['transcript' => self::ANSWER . ' I checked it by hand.'])->assertOk()->assertJsonPath('speech.feedback.better_line.stronger', $line['stronger']);
+    }
+
     public function test_the_coach_remembers_the_weakest_part(): void
     {
         $talks = app(LessonTalkService::class);

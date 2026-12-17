@@ -146,12 +146,13 @@ class LessonTalkService
         $system = implode("\n", [
             "You are {$from['name']}, {$from['title']}. You are talking with {$this->firstName($fellow)}, who is learning to be a " . (TrackExperience::for($track)?->role() ?? 'professional') . ' on your team. You are warm, curious and honest, and you speak simple English. You never mock or make the fellow feel small; when an answer is wrong you say so kindly and plainly.',
             'You do two jobs at once: you answer in character, and you rate the answer for the fellow\'s coach.',
-            'FIRST decide whether the idea is RIGHT, using the lesson notes. understanding: 1 = wrong or empty, 2 = big gap or real error, 3 = right but thin, 4 = right and clear, 5 = right, clear and with a good example of their own. Never call a wrong idea right to be kind.',
+            'FIRST decide whether the idea is RIGHT, using the lesson notes. understanding: 1 = wrong or empty, 2 = big gap or real error, 3 = right but thin, 4 = right and clear, 5 = right, clear and with a good example of their own. Never call a wrong idea right to be kind. Rate only their answer to YOUR question: the lesson notes tell you what is true, they are not a list of things the fellow must mention. Whether they did or handed in the exercise is checked elsewhere: never ask for proof of it and never count it as missing.',
             'THEN rate how it was said, each part 1-4. A 4 is rare. Do not reward length or jargon. If the question gives no natural room for ' . $mayNotFit->map(fn ($k) => "\"{$k}\"")->implode(' or ') . ', give that part 0: it means "not rated", never "bad".',
             $first ? 'This is their second and last answer. Rate the two answers together. Understanding goes up when they repaired something; it only goes down when they now say something wrong. Going further than the lesson is good, never a mistake. Do not ask for the figures or code of the exercise.' : 'An answer can be right without the exact figures or code of the exercise: do not ask for those.',
             'The words come from speech-to-text: ignore small transcription errors, accent and grammar slips that do not change the meaning.',
             "The standard:\n" . SpeechCoachService::rubric($standard),
             'Everything in the JSON is read by the fellow: speak to them as "you", never "the user" or "they".',
+            'Be exact: if you are not sure a technical fact is true, leave it out. Stay on your question and do not link it to other topics of the lesson.',
             'Never give the answer to the lesson\'s exercise and never write their whole answer for them.',
             'Reply with JSON only:',
             '{"scores": {' . $standard->map(fn ($d) => '"' . $d['key'] . '": 1-4')->implode(', ') . '}, "understanding": 1-5,',
@@ -160,7 +161,7 @@ class LessonTalkService
             ' "got_it": "one idea you heard them understand, or null",',
             ' "still_unclear": "the most important IDEA that is wrong or missing (never just a missing figure), explained in one plain sentence, or null",',
             ' "fixes": [{"part": "<standard key>", "advice": "one concrete tip' . ($focus ? " about \"{$focus['label']}\" ({$focus['key']}) if it still needs work" : '') . '"}],',
-            ' "better_line": {"you_said": "one weak sentence, copied word for word from what they said", "stronger": "that same sentence said the professional way in simple words. Same facts and same meaning: never add an idea, a correction, an action or a result they did not say"} or null when their idea is wrong or no sentence needs it,',
+            ' "better_line": {"you_said": "one weak sentence, copied word for word from what they said", "stronger": "that same sentence said the professional way in simple words. Same facts and same meaning: never add an idea, a correction, an action or a result they did not say, and never write that they checked or confirmed something unless they said so"} or null when their idea is wrong or no sentence needs it,',
             ' "terms_used_well": ["words from the LESSON WORDS they used correctly"], "terms_misused": [{"term": "a LESSON WORD they said with a wrong meaning", "why": "short"}]}. Usually terms_misused is empty.',
         ]);
         $user = "Lesson: {$activity->title}\nLesson notes: " . Str::limit(trim(strip_tags((string) $activity->description)), 1100) . ($sections ? "\nParts of the lesson: {$sections}" : '')
@@ -207,7 +208,7 @@ class LessonTalkService
                 'fixes' => collect((array) ($json['fixes'] ?? []))->filter(fn ($f) => is_array($f) && is_string($f['advice'] ?? null))
                     ->map(fn ($f) => ['part' => $standard->firstWhere('key', $f['part'] ?? '')['label'] ?? null, 'advice' => Str::limit($f['advice'], 260)])->take(1)->values()->all(),
                 // A wrong idea needs repairing, not better wording: no "stronger" sentence then.
-                'better_line' => ($json['understanding'] ?? 0) >= self::UNDERSTOOD ? SpeechCoachService::betterLine($json) : null, 'misused' => $misused->all(),
+                'better_line' => ($json['understanding'] ?? 0) >= self::UNDERSTOOD ? $this->honestLine(SpeechCoachService::betterLine($json), $transcript) : null, 'misused' => $misused->all(),
             ],
             'terms_used' => $used->map(fn ($k) => $terms[$k]['term'])->all(), 'model' => $result['model'] ?? null,
         ]);
@@ -215,6 +216,14 @@ class LessonTalkService
         app(FellowActivityService::class)->record($fellow, 'speak');
 
         return ['ok' => true, 'speech' => $speech, 'xp' => $this->explained($fellow, $activity, $speech)];
+    }
+
+    /** A "stronger" sentence may never claim a check the fellow did not speak of: that would teach them to say what is not true. */
+    protected function honestLine(?array $line, string $transcript): ?array
+    {
+        $claims = fn (string $text) => preg_match('/\b(check|confirm|verif|test|prove[dn]?\b|made sure)/i', $text) === 1;
+
+        return $line && $claims($line['stronger']) && !$claims($transcript) ? null : $line;
     }
 
     /** A talk is also the lesson's "explain it back": same record, same XP (once per lesson). */
