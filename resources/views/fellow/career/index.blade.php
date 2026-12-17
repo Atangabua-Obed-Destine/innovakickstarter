@@ -228,7 +228,7 @@
 
     {{-- INTERVIEW LOOP --}}
     <div x-show="tab === 'loop'" x-cloak class="space-y-3">
-        <p class="text-dark-300 text-sm">The hiring steps most employers use for entry-level data roles, from published hiring processes. Your evidence for each comes from what you do here.</p>
+        <p class="text-dark-300 text-sm">The hiring steps most employers use for entry-level roles, from published hiring processes. Your evidence for each comes from what you do here.</p>
         @foreach($hiringLoop as $i => $st)
             <div class="jm-stage {{ $st['status'] }}">
                 <span class="jm-num">{{ $st['status'] === 'passed' ? '✓' : $i + 1 }}</span>

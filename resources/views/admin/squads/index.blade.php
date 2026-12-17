@@ -8,7 +8,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-2xl font-bold text-white">Squads</h1>
-            <p class="text-dark-400 text-sm">Teams of 3 to 5 fellows for squad chapters. Auto-forming mixes pathways (backend, frontend, mobile, full-stack) so each squad can build the whole product.</p>
+            <p class="text-dark-400 text-sm">Teams of 3 to 5 fellows for squad chapters. Auto-forming mixes the track's pathways, so each squad brings different skills together.</p>
         </div>
         @if($chapters->count() > 1)
             <form method="GET">

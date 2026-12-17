@@ -82,9 +82,9 @@
             <div class="flex-1 min-w-0">
                 <p class="ns-kicker">{{ ['orientation' => 'Before Chapter 1', 'fix' => 'Needs your attention', 'continue' => 'Your next step', 'start' => 'Up next', 'waiting' => 'In review', 'done' => 'Track complete'][$ns['kind']] ?? 'Next' }}</p>
                 <h2 class="text-xl font-bold text-white mt-1">{{ $ns['title'] }}</h2>
-                @if(!empty($ns['chapter']))
+                @if(!empty($ns['activity']))
                     <div class="flex flex-wrap items-center gap-2 mt-2">
-                        <span class="ns-chip">Chapter {{ $ns['chapter'] }} · {{ \Illuminate\Support\Str::limit($ns['chapter_title'], 48) }}</span>
+                        <span class="ns-chip">{{ $ns['chapter'] ? 'Chapter ' . $ns['chapter'] : 'Minor' }} · {{ \Illuminate\Support\Str::limit($ns['chapter_title'], 48) }}</span>
                         @if($ns['type'])<span class="ns-chip">{{ $ns['type'] }}</span>@endif
                         <span class="ns-chip">🏆 {{ $ns['points'] }} pts</span>
                         @if($ns['deadline'])<span class="ns-chip {{ $ns['urgent'] ? 'urgent' : '' }}">⏰ {{ $ns['deadline'] }}</span>@endif
@@ -92,7 +92,7 @@
                 @endif
                 @if(!empty($ns['note']))<p class="text-dark-300 text-sm mt-2">{{ $ns['note'] }}</p>@endif
                 @if(!empty($ns['why']))
-                    <p class="text-primary-200 text-sm mt-2">💼 Why it matters: builds <strong>{{ $ns['why']['skill']['label'] }}</strong>, asked for in {{ (int) round($ns['why']['skill']['frequency'] * 100) }}% of entry-level data job adverts.</p>
+                    <p class="text-primary-200 text-sm mt-2">💼 Why it matters: builds <strong>{{ $ns['why']['skill']['label'] }}</strong>, asked for in {{ (int) round($ns['why']['skill']['frequency'] * 100) }}% of the entry-level adverts we read.</p>
                 @endif
             </div>
             @if($ns['url'])
@@ -131,7 +131,7 @@
     @endif
 
     @if($trackExperience?->hasStory())
-        @include('partials.track.journey', ['experience' => $trackExperience, 'milestones' => $milestones, 'progress' => $progress, 'activeMilestone' => $activeMilestone ?? null])
+        @include('partials.track.journey', ['experience' => $trackExperience, 'milestones' => $milestones, 'progress' => $progress, 'activeMilestone' => $activeMilestone ?? null, 'pathwayInfo' => $pathwayInfo ?? null])
     @endif
 
     <!-- Streak & Partner Bar -->
@@ -411,6 +411,9 @@
         @else
         <div class="px-5 pb-5 text-center">
             <p class="text-dark-500 text-sm">
+                @if(!empty($pathwayInfo) && !$pathwayInfo['major'] && $milestone->pathway_role === 'core' && $pathwayInfo['other_chapters']->contains(fn ($o) => $o->sequence_order < $milestone->sequence_order))
+                🔒 This chapter comes after your pathway. <a href="{{ route('curriculum.pathway') }}" class="text-primary-400 hover:text-primary-300">Choose your pathway</a> and complete its chapters first.
+                @else
                 🔒 Complete
                 @if($milestone->prerequisiteMilestone)
                     <strong>{{ $milestone->prerequisiteMilestone->title }}</strong>
@@ -418,6 +421,7 @@
                     the previous milestone
                 @endif
                 to unlock this milestone.
+                @endif
             </p>
         </div>
         @endif

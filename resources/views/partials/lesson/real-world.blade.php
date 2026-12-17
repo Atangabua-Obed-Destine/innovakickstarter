@@ -12,7 +12,7 @@
         <p class="text-primary-300 text-xs font-bold uppercase tracking-wider">💼 Why employers care</p>
         <a href="{{ route('career.index') }}" class="text-primary-300 text-xs underline">See the whole job market →</a>
     </div>
-    <p class="text-white font-semibold mt-1">This lesson builds <span class="text-primary-200">{{ $s['label'] }}</span>, asked for in <strong>{{ (int) round($s['frequency'] * 100) }}%</strong> of the {{ $why['postings'] }} entry-level data adverts we studied{{ $why['also'] ? ' (plus ' . implode(', ', $why['also']) . ')' : '' }}.</p>
+    <p class="text-white font-semibold mt-1">This lesson builds <span class="text-primary-200">{{ $s['label'] }}</span>, asked for in <strong>{{ (int) round($s['frequency'] * 100) }}%</strong> of the {{ $why['postings'] }} entry-level adverts we studied{{ $why['also'] ? ' (plus ' . implode(', ', $why['also']) . ')' : '' }}.</p>
     <div class="grid md:grid-cols-2 gap-4 mt-3">
         @if($why['quote'])
             <div>

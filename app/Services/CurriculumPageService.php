@@ -25,21 +25,23 @@ class CurriculumPageService
     }
 
     /** Activities in curriculum order with their chapter number and progress. */
-    protected function ordered(Collection $milestones, Collection $progress): Collection
+    protected function ordered(Collection $milestones, Collection $progress, array $numbers = []): Collection
     {
         return $milestones->values()->flatMap(fn ($m, $i) => ($m->curriculumActivities ?? collect())->sortBy('sequence_order')
-            ->map(fn ($a) => ['activity' => $a, 'milestone' => $m, 'chapter' => $i + 1, 'progress' => $progress->firstWhere('curriculum_activity_id', $a->id)]))->values();
+            ->map(fn ($a) => ['activity' => $a, 'milestone' => $m, 'chapter' => $numbers ? ($numbers[$m->id] ?? null) : $i + 1, 'progress' => $progress->firstWhere('curriculum_activity_id', $a->id)]))->values();
     }
 
     /** The one thing to do now. */
-    public function nextStep(User $fellow, Track $track, Collection $milestones, Collection $progress, bool $orientationRequired): array
+    public function nextStep(User $fellow, Track $track, Collection $milestones, Collection $progress, bool $orientationRequired, ?array $pathwayInfo = null): array
     {
         if ($orientationRequired) {
             return ['kind' => 'orientation', 'title' => 'Start your orientation', 'url' => route('curriculum.orientation'), 'cta' => 'Begin orientation',
                 'note' => 'About 20 minutes. Meet the team, see the whole path to senior level, and plan your weeks. Chapter 1 opens when you finish.'];
         }
 
-        $items = $this->ordered($milestones, $progress);
+        // Pathway tracks: numbers along the fellow's route, and their own pathway before any minor.
+        $items = $this->ordered($milestones, $progress, $pathwayInfo['chapter_numbers'] ?? [])
+            ->sortBy(fn ($i) => ($i['milestone']->pathway_role ?? null) === 'minor' ? 1 : 0)->values();
         $with = fn (string $status) => $items->filter(fn ($i) => $this->status($i['progress']) === $status);
 
         if ($fix = $with('rejected')->first()) {
@@ -51,6 +53,10 @@ class CurriculumPageService
         }
         if ($start = $with('available')->first()) {
             return $this->card('start', $start, 'Start', null);
+        }
+        if ($pathwayInfo && !$pathwayInfo['major'] && $pathwayInfo['core_complete']) {
+            return ['kind' => 'pathway', 'title' => 'Choose your pathway', 'url' => route('curriculum.pathway'), 'cta' => 'Choose',
+                'note' => 'You finished the shared chapters. Your next chapter opens as soon as you choose.'];
         }
         $waiting = $items->filter(fn ($i) => in_array($this->status($i['progress']), self::WAITING, true))->count();
         if ($waiting) {
@@ -91,6 +97,9 @@ class CurriculumPageService
     public function currentChapterIndex(Collection $milestones, Collection $completedIds): ?int
     {
         foreach ($milestones->values() as $i => $m) {
+            if (($m->pathway_role ?? null) === 'minor') {
+                continue; // an extra beside the route, never "where you are"
+            }
             $ids = ($m->curriculumActivities ?? collect())->where('is_required', true)->pluck('id');
             if ($ids->isEmpty() || $ids->contains(fn ($id) => !$completedIds->has($id))) {
                 return $i;

@@ -33,7 +33,9 @@
             $canStart = $activity->isAvailableFor(auth()->user());
             if (!$canStart) {
                 if (!$activity->milestone->isUnlockedFor(auth()->user())) {
-                    $lockReason = 'Complete the previous milestone first to unlock this activity.';
+                    $lockReason = app(\App\Services\PathwayService::class)->waitsForChoice(auth()->user(), $activity->milestone)
+                        ? 'This chapter comes after your pathway. Choose your pathway on the Curriculum page and complete its chapters first.'
+                        : 'Complete the previous milestone first to unlock this activity.';
                 } elseif (!$activity->prerequisitesMet(auth()->user())) {
                     $lockReason = 'Complete prerequisite activities first.';
                 }

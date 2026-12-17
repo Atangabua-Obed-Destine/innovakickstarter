@@ -33,7 +33,7 @@
             <p class="sp-label">Real job adverts</p>
             <p class="sp-kpi mt-1">{{ $g['advert_percent'] }}%</p>
             <div class="sp-bar sp-bar-amber mt-2"><span style="width: {{ $g['advert_percent'] }}%"></span></div>
-            <p class="sp-muted mt-2">of the professional words that {{ $advertsTotal ?: 'real' }} entry-level data job adverts use, weighted by how often they use them. You own {{ $g['advert_owned'] }} of {{ $g['advert_words'] }}.</p>
+            <p class="sp-muted mt-2">of the professional words that {{ $advertsTotal ?: 'real' }} entry-level job adverts use, weighted by how often they use them. You own {{ $g['advert_owned'] }} of {{ $g['advert_words'] }}.</p>
         </div>
         <div class="sp-card">
             <p class="sp-label">Workplace skills unlocked</p>
@@ -154,7 +154,7 @@
         {{-- Words employers use most --}}
         <div class="sp-card">
             <h2 class="text-white font-semibold">The words employers use most</h2>
-            <p class="sp-muted mt-1">From {{ $advertsTotal ?: 'real' }} real entry-level data job adverts (US, UK, remote and Africa). Green ones are already yours.</p>
+            <p class="sp-muted mt-1">From {{ $advertsTotal ?: 'real' }} real entry-level job adverts (US, UK, remote and Africa). Green ones are already yours.</p>
             <div class="flex flex-wrap gap-2 mt-3">
                 @foreach($g['top_advert_words'] as $w)
                     <span class="sp-chip {{ $w['owned'] ? 'owned' : '' }}">{{ $w['owned'] ? '✓' : '' }} {{ $w['term'] }} <span class="text-dark-500">· {{ $w['adverts'] }}</span></span>

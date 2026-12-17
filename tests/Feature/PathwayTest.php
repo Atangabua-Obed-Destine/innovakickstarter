@@ -123,6 +123,34 @@ class PathwayTest extends TestCase
         $this->actingAs($u)->get(route('curriculum.index'))->assertOk()->assertSee('Choose your pathway');
     }
 
+    public function test_the_shared_ending_waits_until_a_pathway_is_chosen(): void
+    {
+        $this->track->update(['experience' => $this->track->experience + ['company' => 'Nkwen Traders Ltd.', 'manager' => ['name' => 'Mrs. Ngum', 'title' => 'Head', 'initials' => 'NE']]]);
+        $this->m['team']->update(['story' => ['chapter' => 'Chapter 5', 'brief' => 'The last brief.']]);
+        $u = $this->fellow();
+        $this->complete($u, 'core');
+        $this->assertFalse($this->m['team']->fresh()->isUnlockedFor($u), 'No pathway chosen: the last chapter must stay locked.');
+        $this->actingAs($u)->get(route('curriculum.index'))->assertOk()->assertSee('Your pathway: 3 chapters you choose')
+            ->assertSee('1 of 5 chapters completed')->assertSee('This chapter comes after your pathway.')->assertSee('You have finished every shared chapter.')->assertDontSee('The last brief.');
+        $next = fn ($v) => app(\App\Services\CurriculumPageService::class)->nextStep($v, $this->track, ($d = app(CurriculumService::class)->getFellowCurriculumDashboard($v, $this->track))['milestones'],
+            FellowCurriculumProgress::where('fellow_id', $v->id)->get(), false, $d['pathwayInfo']);
+        $this->assertSame('pathway', $next($u)['kind']);
+        $this->get(route('curriculum.activity.show', $this->a['team']))->assertOk()->assertSee('This chapter comes after your pathway.');
+        app()->forgetScopedInstances();
+
+        app(PathwayService::class)->choose($u, $this->track, 'backend');
+        app()->forgetScopedInstances();
+        $this->assertTrue($this->m['back']->fresh()->isUnlockedFor($u));
+        $this->assertFalse($this->m['team']->fresh()->isUnlockedFor($u));
+        // A frontend fellow with a backend minor: their own pathway comes first, with the number of their route.
+        $v = $this->fellow('frontend', ['back']);
+        $this->complete($v, 'core');
+        app(CurriculumService::class)->initializeFellowCurriculum($v, $this->track);
+        $this->assertSame(['Lesson front', 2], [$next($v)['title'], $next($v)['chapter']]);
+        $this->complete($u, 'back');
+        $this->assertTrue($this->m['team']->fresh()->isUnlockedFor($u));
+    }
+
     public function test_backend_major_unlocks_after_core_and_team_after_pathway(): void
     {
         $u = $this->fellow('backend');

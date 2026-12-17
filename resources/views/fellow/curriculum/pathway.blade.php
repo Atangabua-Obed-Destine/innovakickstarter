@@ -72,7 +72,8 @@
             @endforeach
         </div>
 
-        <div class="card p-6" x-show="choice" x-cloak>
+        {{-- Only a question when the pathway has more than one answer. --}}
+        <div class="card p-6" x-show="choice && @js(collect($definitions)->filter(fn ($d) => !empty($d['alternatives']))->pluck('key')->values()).includes(choice)" x-cloak>
             <h2 class="text-white font-semibold">{{ $words['stack_title'] }}</h2>
             <p class="text-dark-400 text-sm mt-1">{{ $words['stack_help'] }}</p>
             @foreach($definitions as $d)

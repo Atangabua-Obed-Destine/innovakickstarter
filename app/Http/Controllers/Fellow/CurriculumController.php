@@ -136,6 +136,10 @@ class CurriculumController extends Controller
         // "You are here": the first chapter whose required work isn't finished (same rule as the journey bar).
         $completedIds = $progressRows->filter(fn ($p) => ($p->status?->value ?? $p->status) === 'completed')->pluck('curriculum_activity_id')->flip();
         $currentIndex = $page->currentChapterIndex($milestones, $completedIds);
+        $pathwayInfo = $dashboard['pathwayInfo'] ?? null;
+        if ($pathwayInfo && !$pathwayInfo['major'] && $pathwayInfo['core_complete']) {
+            $currentIndex = null; // between the shared core and the pathway they still have to choose
+        }
 
         // Job market: readiness for the target role, and why the next step matters to employers.
         $market = app(\App\Services\JobMarketService::class);
@@ -144,7 +148,7 @@ class CurriculumController extends Controller
             $market->checkOffer($fellow, $track);
             $career = $market->readiness($fellow, $track) + ['offer' => (bool) $market->enrolment($fellow, $track)?->offer_unlocked_at];
         }
-        $nextStep = $page->nextStep($fellow, $track, $milestones, $progressRows, $orientationRequired);
+        $nextStep = $page->nextStep($fellow, $track, $milestones, $progressRows, $orientationRequired, $dashboard['pathwayInfo'] ?? null);
         if (!empty($nextStep['activity'])) {
             $nextStep['why'] = $market->whyItMatters($track, $nextStep['activity']);
         }

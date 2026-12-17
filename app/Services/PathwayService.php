@@ -201,6 +201,19 @@ class PathwayService
         return $shared + 1 + $longest;
     }
 
+    /** A shared chapter after the pathways, for a fellow who has not chosen a pathway yet. */
+    public function waitsForChoice(User $fellow, TrackMilestone $milestone): bool
+    {
+        if (!empty($milestone->pathways)) {
+            return false;
+        }
+        $track = $milestone->relationLoaded('track') ? $milestone->track : Track::find($milestone->track_id);
+
+        return $track && $this->hasPathways($track) && !$this->major($fellow, $track)
+            && TrackMilestone::where('track_id', $track->id)->where('is_active', true)->where('sequence_order', '<', $milestone->sequence_order)
+                ->get(['id', 'pathways'])->contains(fn ($m) => !empty($m->pathways));
+    }
+
     /** Is this pathway-track chapter unlocked for the fellow? */
     public function isUnlocked(User $fellow, TrackMilestone $milestone): bool
     {
@@ -210,6 +223,11 @@ class PathwayService
         }
         $earlier = TrackMilestone::where('track_id', $milestone->track_id)->where('is_active', true)
             ->where('sequence_order', '<', $milestone->sequence_order)->orderBy('sequence_order')->get();
+        // Shared chapters after the pathways wait until a pathway is chosen: without one, no pathway chapter
+        // would count and the fellow would jump from the shared core straight to the end.
+        if ($role === 'core' && $this->waitsForChoice($fellow, $milestone)) {
+            return false;
+        }
         foreach ($earlier as $m) {
             $r = $this->role($fellow, $m);
             $needed = $role === 'minor' ? $r === 'core' : in_array($r, ['core', 'major'], true);
