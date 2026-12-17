@@ -63,8 +63,8 @@ return [
     // Google Gemini (OpenAI-compatible endpoint).
     'gemini' => [
         'key' => env('GEMINI_API_KEY'),
-        'model' => env('GEMINI_MODEL', 'gemini-3.5-flash'),
-        'review_model' => env('GEMINI_REVIEW_MODEL', 'gemini-3.5-flash'),
+        'model' => env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
+        'review_model' => env('GEMINI_REVIEW_MODEL', 'gemini-3.5-flash-lite'),
     ],
 
     // Groq (OpenAI-compatible API, free tier). Separate models for interviews

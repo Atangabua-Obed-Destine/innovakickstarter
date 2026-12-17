@@ -60,7 +60,7 @@ class IntegrationSettings
                     'secret' => true,
                     'rules' => 'string|max:300',
                     'placeholder' => 'gsk_...',
-                    'help' => 'Free at console.groq.com → API Keys. Free tier: 8,000 tokens a minute and 1,000 requests a day per model.',
+                    'help' => 'Free at console.groq.com → API Keys. Free tier, for each model: 10 requests and 8,000 tokens a minute, 100 requests a day (checked December 2026). When a limit is reached, the backup provider answers.',
                 ],
                 'groq_model' => [
                     'provider' => 'groq',
@@ -88,7 +88,7 @@ class IntegrationSettings
                     'secret' => true,
                     'rules' => 'string|max:300',
                     'placeholder' => 'AIza... or AQ....',
-                    'help' => 'From aistudio.google.com → Get API key. On the free tier Google may use what is sent to improve its products; enable billing on the Google Cloud project to prevent that.',
+                    'help' => 'From aistudio.google.com → Get API key. On the free tier Google may use what is sent to improve its products; enable billing on the Google Cloud project to prevent that. Limits are per model; see yours at aistudio.google.com/rate-limit. When the model below is busy, gemini-3.1-flash-lite is tried next.',
                 ],
                 'gemini_model' => [
                     'provider' => 'gemini',
@@ -96,7 +96,7 @@ class IntegrationSettings
                     'config' => 'services.gemini.model',
                     'env' => 'GEMINI_MODEL',
                     'rules' => 'string|max:100|regex:/^[A-Za-z0-9._:\/-]+$/',
-                    'placeholder' => 'gemini-3.5-flash',
+                    'placeholder' => 'gemini-3.5-flash-lite',
                 ],
                 'gemini_review_model' => [
                     'provider' => 'gemini',
@@ -104,7 +104,7 @@ class IntegrationSettings
                     'config' => 'services.gemini.review_model',
                     'env' => 'GEMINI_REVIEW_MODEL',
                     'rules' => 'string|max:100|regex:/^[A-Za-z0-9._:\/-]+$/',
-                    'placeholder' => 'gemini-3.5-flash',
+                    'placeholder' => 'gemini-3.5-flash-lite',
                 ],
                 'openai_api_key' => [
                     'provider' => 'openai',

@@ -55,7 +55,7 @@ class AiFailoverTest extends TestCase
     public function test_the_chain_is_main_then_backup_and_skips_providers_without_a_key(): void
     {
         $this->assertSame(['groq', 'gemini'], AiProvider::chain());
-        $this->assertSame('gemini-3.5-flash', AiProvider::model('gemini'));
+        $this->assertSame('gemini-3.5-flash-lite', AiProvider::model('gemini'));
         $this->assertSame('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', AiProvider::chatUrl('gemini'));
 
         config(['services.groq.key' => null]);
@@ -79,10 +79,49 @@ class AiFailoverTest extends TestCase
         // A fellow is waiting: no waiting for Groq's 40-second retry-after.
         Sleep::assertNeverSlept();
         Http::assertSentCount(2);
-        Http::assertSent(fn (HttpRequest $r) => str_contains($r->url(), 'generativelanguage') && $r['model'] === 'gemini-3.5-flash'
+        Http::assertSent(fn (HttpRequest $r) => str_contains($r->url(), 'generativelanguage') && $r['model'] === 'gemini-3.5-flash-lite'
             && $r->hasHeader('Authorization', 'Bearer AQ.backup_key_00000000000')
             && $r['reasoning_effort'] === 'low'); // fast enough for a waiting fellow
         Http::assertSent(fn (HttpRequest $r) => str_contains($r->url(), 'groq') && !isset($r['reasoning_effort']));
+    }
+
+    public function test_a_busy_backup_model_is_replaced_by_the_standby_model(): void
+    {
+        $busy = [['error' => ['code' => 503, 'message' => 'High demand.', 'status' => 'UNAVAILABLE']]];
+        Http::fake([
+            'api.groq.com/*' => $this->rateLimited(),
+            'generativelanguage.googleapis.com/*' => fn (HttpRequest $r) => $r['model'] === 'gemini-3.1-flash-lite'
+                ? Http::response($this->chatAnswer(['ok' => true])) : Http::response($busy, 503),
+        ]);
+
+        $out = app(AiClient::class)->chat('interview', ['messages' => [['role' => 'user', 'content' => 'hi']]], 100);
+
+        $this->assertSame(['gemini', 'gemini-3.1-flash-lite'], [$out['provider'], $out['model']]);
+        Sleep::assertNeverSlept();
+        Http::assertSentCount(3);
+    }
+
+    public function test_a_refused_key_or_a_timeout_does_not_try_the_standby_model(): void
+    {
+        $calls = 0;
+        Http::fake([
+            'api.groq.com/*' => $this->rateLimited(),
+            'generativelanguage.googleapis.com/*' => function () use (&$calls) {
+                if (++$calls === 1) {
+                    return Http::response([['error' => ['code' => 400, 'message' => 'API key not valid.']]], 400);
+                }
+                throw new \Illuminate\Http\Client\ConnectionException('timed out');
+            },
+        ]);
+
+        foreach ([1, 2] as $expected) {
+            try {
+                app(AiClient::class)->chat('interview', ['messages' => [['role' => 'user', 'content' => 'hi']]], 100);
+                $this->fail('Expected AiUnavailableException');
+            } catch (AiUnavailableException) {
+                $this->assertSame($expected, $calls);
+            }
+        }
     }
 
     public function test_when_every_provider_fails_the_answer_is_not_scored_never_invented(): void
@@ -148,7 +187,7 @@ class AiFailoverTest extends TestCase
         $graded = app(AiGrader::class)->grade($package, []);
 
         $this->assertSame(70, $graded['result']['criteria'][0]['score']);
-        $this->assertSame('gemini-3.5-flash', $graded['model']);
+        $this->assertSame('gemini-3.5-flash-lite', $graded['model']);
         // Queued work retries a server error on the main provider before moving on.
         $this->assertSame(3, Http::recorded()->filter(fn ($pair) => str_contains($pair[0]->url(), 'groq'))->count());
         Http::assertSent(fn (HttpRequest $r) => str_contains($r->url(), 'generativelanguage') && $r['reasoning_effort'] === 'medium'
@@ -171,7 +210,7 @@ class AiFailoverTest extends TestCase
         $result = $tester->openai($values);
         $this->assertSame('ok', $result['status']);
         $this->assertSame('Both work: Groq as the main provider, Google Gemini as the backup.', $result['message']);
-        $this->assertContains('Backup (Google Gemini): gemini-3.5-flash answered for interviews and submission reviews (0 ms)',
+        $this->assertContains('Backup (Google Gemini): gemini-3.5-flash-lite answered for interviews and submission reviews (0 ms)',
             array_map(fn ($d) => preg_replace('/\(\d+ ms\)/', '(0 ms)', $d), $result['details']));
 
         $result = $tester->openai($values);

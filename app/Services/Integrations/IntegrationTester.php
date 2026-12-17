@@ -307,7 +307,7 @@ class IntegrationTester
         $noCredits = $type === 'insufficient_quota' || in_array($code, ['insufficient_quota', 'credit_balance_exhausted'], true);
         $suggest = match ($provider) {
             'groq' => 'openai/gpt-oss-120b or openai/gpt-oss-20b',
-            'gemini' => 'gemini-3.5-flash',
+            'gemini' => 'gemini-3.5-flash-lite',
             default => 'gpt-4o or gpt-4o-mini',
         };
 

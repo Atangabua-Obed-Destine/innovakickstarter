@@ -82,8 +82,8 @@ class AiMentorTest extends TestCase
 
         $this->actingAs($this->fellow)->postJson(route('ai-mentor.ask'), ['message' => 'Why NameError?'])->assertOk()->assertJson(['ok' => true]);
 
-        Http::assertSent(fn (HttpRequest $r) => str_contains($r->url(), 'generativelanguage') && $r['model'] === 'gemini-3.5-flash' && $r['reasoning_effort'] === 'low');
-        $this->assertSame('gemini-3.5-flash', MentorMessage::where('role', 'assistant')->value('model'));
+        Http::assertSent(fn (HttpRequest $r) => str_contains($r->url(), 'generativelanguage') && $r['model'] === 'gemini-3.5-flash-lite' && $r['reasoning_effort'] === 'low');
+        $this->assertSame('gemini-3.5-flash-lite', MentorMessage::where('role', 'assistant')->value('model'));
     }
 
     public function test_unsolved_challenges_get_hints_only_and_the_daily_limit_applies(): void

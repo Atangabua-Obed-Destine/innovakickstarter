@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Log;
 /**
  * Chat completions with automatic failover: the main provider first, then
  * the backup (see AiProvider::chain) when the main one fails, is down or
- * is rate-limited.
+ * is rate-limited. A provider can have a standby model, tried before moving on.
  */
 class AiClient
 {
@@ -38,26 +38,41 @@ class AiClient
             throw new AiUnavailableException('No AI provider key is set (Admin → Integrations).');
         }
 
-        $errors = [];
-        foreach ($chain as $i => $provider) {
-            $last = $i === count($chain) - 1;
+        // Every provider's model, plus its standby model when it has one.
+        $steps = [];
+        foreach ($chain as $provider) {
             $model = match ($purpose) {
                 'review' => AiProvider::reviewModel($provider),
                 'mentor' => AiProvider::mentorModel($provider),
                 default => AiProvider::model($provider),
             };
+            $steps[] = ['provider' => $provider, 'model' => $model, 'standby' => false];
+            $standby = AiProvider::standbyModel($provider);
+            if ($standby !== null && $standby !== $model) {
+                $steps[] = ['provider' => $provider, 'model' => $standby, 'standby' => true];
+            }
+        }
+
+        $errors = [];
+        $tryStandby = false;
+        foreach ($steps as $i => ['provider' => $provider, 'model' => $model, 'standby' => $standby]) {
+            if ($standby && !$tryStandby) {
+                continue;
+            }
+            $last = $i === count($steps) - 1;
             $body = is_callable($payload) ? $payload($provider) : $payload;
 
             try {
                 $response = $this->send($provider, $purpose, $model, $body, $answerTokens, $options, $last);
 
-                if ($i > 0) {
-                    Log::info("AI {$purpose} answered by backup provider {$provider} after: " . implode(' · ', $errors));
+                if ($errors !== []) {
+                    Log::info("AI {$purpose} answered by {$provider} ({$model}) after: " . implode(' · ', $errors));
                 }
 
                 return ['response' => $response, 'provider' => $provider, 'model' => $model];
             } catch (RequestException|ConnectionException $e) {
                 $errors[] = $this->describe($provider, $e);
+                $tryStandby = $this->worthStandby($e, !empty($options['wait_on_rate_limit']));
             }
         }
 
@@ -126,6 +141,18 @@ class AiClient
 
             return $status >= 500;
         }, throw: true);
+    }
+
+    /**
+     * Another model of the same provider can help when this one is busy, rate-limited or
+     * retired; not when the key or the request is refused. After a timeout only queued work
+     * tries again: a fellow has already waited long enough.
+     */
+    protected function worthStandby(\Throwable $e, bool $patient): bool
+    {
+        return $e instanceof RequestException
+            ? in_array($e->response->status(), [404, 429], true) || $e->response->status() >= 500
+            : $patient;
     }
 
     public function noCredits(Response $response): bool

@@ -54,11 +54,16 @@ class AiProvider
             'thinking_tokens' => 8000,
             // Large per-minute limits on the free tier.
             'review_prompt_chars' => null,
-            'default_model' => 'gemini-3.5-flash',
-            'default_review_model' => 'gemini-3.5-flash',
-            // Default thinking takes ~6 s per interview answer; "low" ~3.5 s, same scores.
+            // Tested 2026-12-17: the "lite" models answer in 1-5 s and pass all 10 review
+            // calibration cases. The bigger free ones (3.5 to 3.8 flash) took 30 s or timed out.
+            'default_model' => 'gemini-3.5-flash-lite',
+            'default_review_model' => 'gemini-3.5-flash-lite',
+            // Google often answers "high demand" (503) on the free tier. Each model has its
+            // own capacity and limits, so a second one is tried at once. Retires 2027-05-07.
+            'standby_model' => 'gemini-3.1-flash-lite',
+            // A fellow is waiting: think less.
             'interview_effort' => 'low',
-            'mentor_model' => 'gemini-3.5-flash',
+            'mentor_model' => 'gemini-3.5-flash-lite',
             'mentor_max_tokens' => 2500, // thinking counts against it
             'mentor_params' => ['reasoning_effort' => 'low'],
         ],
@@ -147,6 +152,12 @@ class AiProvider
         return (string) (config("services.{$provider}.review_model")
             ?: self::PROVIDERS[$provider]['default_review_model']
             ?: self::model($provider));
+    }
+
+    /** Second model of the same provider, tried when the first one is busy or gone. */
+    public static function standbyModel(string $provider): ?string
+    {
+        return self::PROVIDERS[$provider]['standby_model'] ?? null;
     }
 
     public static function chatUrl(?string $provider = null): string
