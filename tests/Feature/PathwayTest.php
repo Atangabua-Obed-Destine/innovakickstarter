@@ -357,4 +357,24 @@ class PathwayTest extends TestCase
         $this->actingAs($u)->post(route('curriculum.pathway.store'), ['pathway' => 'nope'])->assertSessionHasErrors('pathway');
         $this->actingAs($u)->get(route('curriculum.index'))->assertOk()->assertSee('Your pathway: Backend');
     }
+
+    public function test_finishing_only_the_shared_chapters_is_not_finishing_the_route(): void
+    {
+        $calc = app(\App\Services\CareerCapitalCalculator::class);
+        // Before choosing: the route the fellow is furthest along (frontend: core, front, team = 30 points).
+        $u = $this->fellow();
+        $this->complete($u, 'core');
+        $this->complete($u, 'team');
+        $this->assertEqualsWithDelta(25 * 20 / 30, $calc->curriculumFloor($u, $this->track), 0.001);
+
+        // Backend: core, back, team and the backend role work. A frontend minor never makes the target bigger.
+        $b = $this->fellow('backend', ['front']);
+        foreach (['core', 'back', 'team'] as $code) {
+            $this->complete($b, $code);
+        }
+        $this->assertEqualsWithDelta(25 * 30 / 40, $calc->curriculumFloor($b, $this->track), 0.001);
+        $this->complete($b, 'teamBack');
+        $this->assertEqualsWithDelta(25.0, $calc->curriculumFloor($b, $this->track), 0.001);
+        $this->assertSame('intern', $calc->updateScore($b, $this->track)->tier);
+    }
 }

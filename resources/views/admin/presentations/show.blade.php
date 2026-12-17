@@ -233,7 +233,7 @@ function presentationReview(basis, checked, boosts) {
             for (const [key, weight] of Object.entries(this.basis.weights)) {
                 weighted += this.after(key) * weight / 100;
             }
-            return Math.max(0, Math.min(100, weighted * this.basis.decay));
+            return Math.max(0, Math.min(100, Math.max(weighted * this.basis.decay, this.basis.floor || 0)));
         },
         tier(score) {
             let label = this.basis.tiers.length ? this.basis.tiers[0].label : '';

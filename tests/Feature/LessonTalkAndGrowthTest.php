@@ -196,7 +196,7 @@ class LessonTalkAndGrowthTest extends TestCase
 
     public function test_the_growth_page_is_honest_with_a_new_fellow_and_fills_in_with_work(): void
     {
-        $this->actingAs($this->fellow)->get(route('growth.index'))->assertOk()->assertSee('You have not talked with your team yet')->assertSee('It is too early to tell')
+        $this->actingAs($this->fellow)->get(route('growth.index'))->assertOk()->assertSee('You have not talked with your team yet')->assertSee('finishing your whole road takes you to', false)->assertSee('It is too early to tell')
             ->assertSee('you have 0')->assertSee('Your first approved lesson starts your first skill');
         $this->progress->forceFill(['status' => CurriculumStatus::COMPLETED, 'submitted_at' => now(), 'completed_at' => now(), 'reviewed_at' => now(), 'score_awarded' => 90, 'points_awarded' => 45])->save();
         $g = app(GrowthService::class)->page($this->fellow, $this->track);

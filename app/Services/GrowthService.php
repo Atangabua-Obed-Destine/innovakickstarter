@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\CurriculumStatus;
+use App\Enums\Tier;
 use App\Models\FellowActivityDay;
 use App\Models\FellowCurriculumProgress;
 use App\Models\FellowTrack;
@@ -61,8 +62,8 @@ class GrowthService
 
     /**
      * The fellow's own road: every chapter on their route with how much of its required work is approved.
-     * This moves with each approved lesson. The level (Career Capital) is shown beside it, as it is: it is
-     * strict by design and moves slowly, so it can't be the thing that shows progress.
+     * This moves with each approved lesson. The level (Career Capital) is shown beside it: finishing the
+     * road reaches the first level up; the levels above it still need interviews, presentations and more.
      */
     protected function path(User $fellow, Track $track): array
     {
@@ -89,6 +90,8 @@ class GrowthService
         return [
             'level' => $exp->levelTitle($enrolment?->tier), 'next' => $next['tier'] ? $exp->levelTitle($next['tier']) : null,
             'score' => round((float) ($enrolment?->score ?? 0), 2), 'at' => $next['threshold'] ?? null,
+            // Finishing the road is enough for the first level up (see CareerCapitalCalculator::curriculumFloor).
+            'road_to' => ($next['tier'] ?? null) === Tier::INTERN ? $exp->levelTitle(Tier::INTERN) : null,
             // Before a pathway is chosen, its chapters are not on the road yet.
             'to_choose' => max(0, (int) $chapters->max('number') - $chapters->count()), 'chapters' => $chapters->all(), 'current' => $current, 'finished' => $chapters->where('finished', true)->count(),
             'done' => $chapters->sum('done'), 'total' => $chapters->sum('total'),

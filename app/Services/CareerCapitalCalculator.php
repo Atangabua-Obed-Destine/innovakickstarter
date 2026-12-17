@@ -38,7 +38,8 @@ use Illuminate\Support\Facades\DB;
  *
  * Interview readiness adds mock interview results (see
  * calculateInterviewScore). Decay for frozen weeks and inactivity is
- * applied to the total.
+ * applied to the total. The total never falls below curriculumFloor():
+ * finishing the fellow's whole route reaches Intern.
  */
 class CareerCapitalCalculator
 {
@@ -147,6 +148,7 @@ class CareerCapitalCalculator
             'categories' => $categories,
             'weights' => $this->categoryWeights($track),
             'decay' => round($this->applyDecay($fellow, $track, 100.0) / 100, 4),
+            'floor' => $this->curriculumFloor($fellow, $track),
             'total' => $this->totalFromCategories($fellow, $track, $categories),
             'current_total' => (float) ($fellow->fellowTracks()->where('track_id', $track->id)->value('score') ?? 0),
             'tiers' => collect(Tier::cases())->map(fn (Tier $t) => ['label' => $t->label(), 'min' => (float) $t->defaultRange()['min']])
@@ -181,9 +183,35 @@ class CareerCapitalCalculator
             $weighted += ($categories[$key] ?? 0) * $weight / 100;
         }
 
-        $score = $this->applyDecay($fellow, $track, $weighted);
+        $score = max($this->applyDecay($fellow, $track, $weighted), $this->curriculumFloor($fellow, $track));
 
         return round(max(self::MIN_SCORE, min(self::MAX_SCORE, $score)), 3);
+    }
+
+    /**
+     * Finishing the track is enough for the next level (owner's decision, 2026-12-17). The score never
+     * falls below the Intern line times the share of the fellow's route that is finished: every
+     * completed required lesson lifts it, the whole route reaches Intern. Measured by lesson points,
+     * on the fellow's own route (shared chapters + their pathway; before they choose, the route they
+     * are furthest along). Minors and optional work never make the target bigger. Not decayed:
+     * finished work stays finished. Levels above Intern still need the other categories.
+     */
+    public function curriculumFloor(User $fellow, Track $track): float
+    {
+        $required = TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)
+            ->where('is_required', true)->pluck('points', 'id')->map(fn ($p) => max(1, (int) $p));
+        if ($required->isEmpty()) {
+            return 0.0;
+        }
+        $done = FellowCurriculumProgress::where('fellow_id', $fellow->id)->where('status', CurriculumStatus::COMPLETED)
+            ->whereIn('curriculum_activity_id', $required->keys())->pluck('curriculum_activity_id')->flip();
+        $routes = app(PathwayService::class)->routes($fellow, $track);
+        $routes = $routes->isEmpty() ? collect([$required]) : $routes->map(fn ($ids) => $required->intersectByKeys($ids));
+
+        $share = $routes->map(fn ($points) => $points->sum() > 0 ? $points->intersectByKeys($done)->sum() / $points->sum() : 0)->max();
+        $intern = (float) (AdminSetting::getTierThresholds()['intern'] ?? Tier::INTERN->defaultRange()['min']);
+
+        return round($intern * min(1.0, (float) $share), 3);
     }
 
     /**

@@ -213,6 +213,34 @@ class CareerCapitalScoringTest extends TestCase
         $this->assertSame(1, Notification::where('user_id', $this->fellow->id)->where('type', Notification::TYPE_TIER_PROMOTION)->count());
     }
 
+    public function test_finishing_every_required_lesson_reaches_intern(): void
+    {
+        $this->completeCurriculum(100, 80);
+        $missing = TrackCurriculumActivity::create(['track_id' => $this->track->id, 'milestone_id' => $this->milestone->id, 'title' => 'Last lesson', 'description' => 'Do it.',
+            'type' => 'project', 'career_capital_category' => 'technical', 'points' => 100, 'is_active' => true, 'is_required' => true]);
+        // Optional work never makes the target bigger.
+        TrackCurriculumActivity::create(['track_id' => $this->track->id, 'milestone_id' => $this->milestone->id, 'title' => 'Extra', 'description' => 'If you want.',
+            'type' => 'project', 'career_capital_category' => 'technical', 'points' => 500, 'is_active' => true, 'is_required' => false]);
+
+        $calc = $this->calculator();
+        $this->assertEqualsWithDelta(12.5, $calc->curriculumFloor($this->fellow, $this->track), 0.001);
+        $half = $calc->updateScore($this->fellow, $this->track->fresh());
+        $this->assertEqualsWithDelta(12.5, (float) $half->score, 0.001);
+        $this->assertSame('rookie', $half->tier);
+
+        FellowCurriculumProgress::create(['fellow_id' => $this->fellow->id, 'curriculum_activity_id' => $missing->id, 'status' => CurriculumStatus::COMPLETED,
+            'points_awarded' => 40, 'score_awarded' => 40, 'completed_at' => now()]);
+        $done = $calc->updateScore($this->fellow, $this->track->fresh());
+
+        $this->assertEqualsWithDelta(25.0, (float) $done->score, 0.001);
+        $this->assertSame('intern', $done->tier);
+        $this->assertSame(1, Notification::where('user_id', $this->fellow->id)->where('type', Notification::TYPE_TIER_PROMOTION)->count());
+
+        // The line follows the admin's Intern threshold.
+        AdminSetting::set('tier_intern_min', 30);
+        $this->assertEqualsWithDelta(30.0, $calc->curriculumFloor($this->fellow, $this->track), 0.001);
+    }
+
     public function test_recalculate_command_previews_then_applies(): void
     {
         $this->completeCurriculum(300, 100);

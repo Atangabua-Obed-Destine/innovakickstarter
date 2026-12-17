@@ -49,7 +49,7 @@
                 <div class="gr-road" role="img" aria-label="{{ $path['finished'] }} of {{ count($path['chapters']) }} chapters finished">
                     @foreach($path['chapters'] as $c)<span title="Chapter {{ $c['number'] }}: {{ $c['title'] }} ({{ $c['done'] }} of {{ $c['total'] }})" class="{{ $c['current'] ? 'now' : '' }}"><i style="width: {{ $c['percent'] }}%"></i></span>@endforeach
                 </div>
-                <p class="text-dark-400 text-sm mt-2">{{ $path['finished'] }} of {{ count($path['chapters']) }} chapters finished.{{ $path['to_choose'] ? " Your pathway adds {$path['to_choose']} more when you choose it." : '' }}@if($path['next']) Your Career Capital is {{ $num2($path['score']) }}; {{ $path['next'] }} starts at {{ $num($path['at']) }}.@endif</p>
+                <p class="text-dark-400 text-sm mt-2">{{ $path['finished'] }} of {{ count($path['chapters']) }} chapters finished.{{ $path['to_choose'] ? " Your pathway adds {$path['to_choose']} more when you choose it." : '' }}@if($path['next']) Your Career Capital is {{ $num2($path['score']) }}; {{ $path['next'] }} starts at {{ $num($path['at']) }}.@endif @if($path['road_to']) Every finished lesson lifts it; finishing your whole road takes you to {{ $path['road_to'] }}.@endif</p>
             </div>
             @if($manager && $g['line'])
                 <div class="flex items-start gap-3">
