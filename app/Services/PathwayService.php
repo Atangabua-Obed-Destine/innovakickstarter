@@ -273,7 +273,7 @@ class PathwayService
         $minors = array_values(array_unique(array_intersect(array_map('strval', $minorMilestoneIds), $allowed)));
 
         // The Job Market target role follows the pathway, unless the fellow picked another role themselves.
-        $roleFor = fn (?string $p) => $p ? (collect(app(JobMarketService::class)->data($track)['roles'] ?? [])->first(fn ($r) => str_contains($r['key'], $p))['key'] ?? null) : null;
+        $roleFor = fn (?string $p) => app(JobMarketService::class)->pathwayRole($track, $p)['key'] ?? null;
         $role = $enrolment->career_role;
         if (!$role || $role === $roleFor($enrolment->pathway)) {
             $role = $roleFor($pathway) ?? $role;

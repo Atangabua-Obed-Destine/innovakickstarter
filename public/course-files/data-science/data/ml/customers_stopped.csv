@@ -1,0 +1,1461 @@
+CustomerID,HomeBranch,CustomerType,MonthsWithCard,VisitsJanToMar,AvgPurchase_FCFA,DaysWithoutVisitOn31March,DaysSinceLastVisit,WinBackCalls,StoppedComing
+K0128,Mile 4,Walk-in,14,1,5650,11,15,0,0
+K0456,Commercial Avenue,Wholesale,13,12,7250,24,115,2,1
+K1070,Nkwen,Walk-in,6,2,32250,35,126,1,1
+K0218,Commercial Avenue,Walk-in,8,4,17700,42,53,0,0
+K1182,Commercial Avenue,Walk-in,12,5,5650,4,38,0,0
+K0702,Nkwen,Wholesale,3,21,13750,59,54,0,0
+K0617,Mile 4,Walk-in,11,11,4550,24,115,1,1
+K0564,Commercial Avenue,Walk-in,5,2,11250,57,148,2,1
+K0349,Nkwen,Walk-in,13,10,11200,40,50,0,0
+K0221,Mile 4,Walk-in,8,7,14600,16,2,0,0
+K0062,Mile 4,Walk-in,8,6,12950,25,34,0,0
+K0320,Nkwen,Walk-in,4,4,9550,12,9,0,0
+K0280,Commercial Avenue,Wholesale,13,10,6950,13,104,2,1
+K1132,Nkwen,Walk-in,9,7,8800,16,1,0,0
+K0370,Mile 4,Walk-in,2,6,6200,7,57,0,0
+K0335,Commercial Avenue,Walk-in,14,7,43050,7,98,2,1
+K0987,Commercial Avenue,Walk-in,14,4,4400,5,3,0,0
+K0481,Mile 4,Walk-in,9,8,7650,16,26,0,0
+K0660,Nkwen,Walk-in,12,2,7550,29,120,1,1
+K0089,Commercial Avenue,Walk-in,6,2,11750,32,123,1,1
+K0870,Mile 4,Wholesale,9,15,8100,33,16,0,0
+K0334,Commercial Avenue,Wholesale,13,8,5850,17,13,0,0
+K0611,Nkwen,Walk-in,14,4,3600,25,16,0,0
+K0124,Nkwen,Walk-in,15,3,4400,20,4,0,0
+K0951,Commercial Avenue,Walk-in,10,7,5500,19,110,1,1
+K0434,Nkwen,Walk-in,3,5,5150,55,146,2,1
+K0332,Mile 4,Walk-in,9,2,16150,22,113,1,1
+K0616,Nkwen,Wholesale,3,1,15650,6,16,0,0
+K0920,Commercial Avenue,Wholesale,13,2,7950,18,109,2,1
+K0410,Commercial Avenue,Walk-in,4,2,16700,17,108,1,1
+K0633,Mile 4,Wholesale,7,7,13350,36,127,1,1
+K0965,Mile 4,Walk-in,2,4,18150,10,63,0,0
+K0701,Nkwen,Walk-in,4,3,3750,17,108,3,1
+K0490,Mile 4,Wholesale,4,4,6650,21,39,0,0
+K0372,Mile 4,Walk-in,11,13,37150,6,34,0,0
+K1106,Nkwen,Wholesale,8,3,10250,23,43,0,0
+K0317,Commercial Avenue,Walk-in,7,3,20950,24,40,0,0
+K0465,Nkwen,Walk-in,10,6,13200,28,13,0,0
+K0196,Nkwen,Walk-in,12,3,11550,32,123,1,1
+K0289,Nkwen,Walk-in,9,16,11550,3,32,0,0
+K0731,Nkwen,Walk-in,8,2,4400,11,102,2,1
+K0462,Mile 4,Walk-in,4,11,15150,13,31,0,0
+K0094,Nkwen,Walk-in,12,1,7950,7,3,0,0
+K0263,Mile 4,Wholesale,12,10,3750,16,9,0,0
+K0846,Commercial Avenue,Walk-in,3,17,16200,48,20,0,0
+K1091,Nkwen,Walk-in,6,4,8950,27,32,0,0
+K0147,Commercial Avenue,Wholesale,2,5,28600,38,15,0,0
+K0043,Commercial Avenue,Walk-in,4,3,13750,5,96,2,1
+K0893,Commercial Avenue,Walk-in,13,6,15500,2,15,0,0
+K0118,Nkwen,Wholesale,11,8,6250,10,8,0,0
+K1017,Commercial Avenue,Walk-in,5,9,7250,2,2,0,0
+K0971,Commercial Avenue,Walk-in,14,15,10650,89,13,0,0
+K0025,Nkwen,Wholesale,2,3,22950,24,16,0,0
+K0986,Commercial Avenue,Wholesale,7,4,7700,39,38,0,0
+K0083,Mile 4,Walk-in,15,21,13500,33,26,1,0
+K0273,Nkwen,Wholesale,5,7,8400,5,76,0,0
+K0714,Mile 4,Wholesale,2,9,6850,13,104,2,1
+K1145,Nkwen,Walk-in,14,9,24850,9,100,0,1
+K0023,Mile 4,Wholesale,11,2,6900,25,116,1,1
+K0245,Mile 4,Walk-in,13,9,7250,27,52,0,0
+K0501,Nkwen,Walk-in,7,1,9200,43,134,2,1
+K0071,Commercial Avenue,Walk-in,7,16,13050,19,31,0,0
+K0412,Mile 4,Walk-in,9,7,12200,15,106,3,1
+K0901,Nkwen,Walk-in,8,13,9650,16,107,3,1
+K0606,Mile 4,Walk-in,15,15,2500,12,18,0,0
+K0914,Commercial Avenue,Walk-in,2,8,7300,34,22,0,0
+K0962,Nkwen,Walk-in,6,13,8950,27,15,0,0
+K0674,Mile 4,Walk-in,8,2,35850,12,13,0,0
+K0751,Mile 4,Walk-in,4,6,8800,25,69,0,0
+K0669,Nkwen,Walk-in,15,7,8200,15,106,0,1
+K0247,Mile 4,Walk-in,11,2,6800,28,119,3,1
+K0368,Commercial Avenue,Walk-in,12,7,7250,20,111,0,1
+K0351,Commercial Avenue,Walk-in,4,8,7400,16,107,3,1
+K0550,Commercial Avenue,Wholesale,10,15,13750,5,2,0,0
+K0054,Mile 4,Wholesale,5,2,9500,1,23,0,0
+K1019,Commercial Avenue,Walk-in,13,4,17800,8,99,3,1
+K0820,Nkwen,Walk-in,12,8,10900,83,49,0,0
+K0109,Nkwen,Wholesale,12,8,12900,14,18,0,0
+K0908,Commercial Avenue,Walk-in,13,13,22100,7,7,0,0
+K0124,Nkwen,Walk-in,15,3,4400,20,4,0,0
+K0921,Nkwen,Walk-in,8,17,8700,9,67,0,0
+K1025,Mile 4,Walk-in,14,8,7200,27,11,0,0
+K0897,Mile 4,Walk-in,3,9,7950,38,129,1,1
+K0737,Mile 4,Walk-in,5,20,13750,17,9,0,0
+K0591,Nkwen,Walk-in,4,5,67050,9,100,2,1
+K1129,Commercial Avenue,Walk-in,2,9,8900,16,15,0,0
+K1137,Nkwen,Walk-in,12,6,3150,12,25,0,0
+K0312,Commercial Avenue,Walk-in,9,3,3400,5,16,0,0
+K0810,Commercial Avenue,Walk-in,13,8,3350,9,7,0,0
+K1073,Mile 4,Walk-in,7,1,13700,16,107,2,1
+K1054,Commercial Avenue,Wholesale,14,23,16150,52,62,0,0
+K0165,Commercial Avenue,Walk-in,15,7,6000,21,41,0,0
+K0133,Mile 4,Walk-in,5,9,7250,23,3,0,0
+K0428,Commercial Avenue,Walk-in,12,19,8700,48,45,0,0
+K1047,Commercial Avenue,Walk-in,6,14,3850,25,18,0,0
+K0489,Nkwen,Wholesale,13,12,19750,22,43,0,0
+K0902,Nkwen,Walk-in,4,6,8450,19,43,0,0
+K0619,Mile 4,Wholesale,11,3,7050,16,107,1,1
+K0131,Mile 4,Walk-in,15,3,10150,38,129,1,1
+K0821,Commercial Avenue,Walk-in,15,6,4900,11,14,0,0
+K0916,Commercial Avenue,Walk-in,12,5,8650,52,26,0,0
+K0842,Commercial Avenue,Walk-in,4,7,40050,9,8,0,0
+K0892,Mile 4,Wholesale,6,3,17950,49,140,0,1
+K0037,Commercial Avenue,Walk-in,9,9,6600,6,24,0,0
+K0136,Mile 4,Walk-in,8,4,5750,29,120,1,1
+K0081,Commercial Avenue,Wholesale,5,4,6800,9,100,2,1
+K0881,Nkwen,Wholesale,14,2,3000,33,124,2,1
+K0608,Commercial Avenue,Wholesale,3,4,35550,20,41,0,0
+K0202,Nkwen,Wholesale,5,12,18000,14,5,0,0
+K0369,Commercial Avenue,Walk-in,3,8,9750,8,99,3,1
+K0386,Commercial Avenue,Walk-in,12,2,4750,20,111,1,1
+K0435,Nkwen,Walk-in,7,9,13600,63,154,1,1
+K0294,Commercial Avenue,Walk-in,4,4,35500,31,122,1,1
+K1043,Commercial Avenue,Walk-in,6,8,3850,24,13,0,0
+K1117,Mile 4,Walk-in,3,10,8600,19,110,2,1
+K0178,Commercial Avenue,Walk-in,10,11,12700,33,124,1,1
+K0167,Nkwen,Walk-in,5,5,4350,30,121,2,1
+K0562,Nkwen,Walk-in,4,5,8250,18,109,1,1
+K0040,Nkwen,Walk-in,13,11,44250,71,162,1,1
+K0044,Mile 4,Walk-in,14,9,15950,29,32,0,0
+K0536,Commercial Avenue,Walk-in,12,6,10900,13,5,0,0
+K0874,Commercial Avenue,Wholesale,13,4,10250,8,22,0,0
+K0021,Commercial Avenue,Wholesale,10,8,11150,24,21,0,0
+K0108,Nkwen,Walk-in,8,12,6100,48,139,1,1
+K0734,Nkwen,Wholesale,7,8,7700,15,106,2,1
+K0554,Mile 4,Walk-in,13,6,12100,14,49,0,0
+K1111,Mile 4,Wholesale,8,8,6700,40,37,0,0
+K0549,Commercial Avenue,Wholesale,11,8,13350,8,14,0,0
+K0327,Commercial Avenue,Walk-in,3,7,6350,17,108,1,1
+K1058,Mile 4,Walk-in,14,4,8750,6,97,3,1
+K1046,Mile 4,Wholesale,7,5,6400,10,18,0,0
+K0501,Nkwen,Walk-in,7,1,9200,43,134,2,1
+K0654,Nkwen,Wholesale,13,1,8050,28,119,1,1
+K0937,Commercial Avenue,Wholesale,6,4,14650,27,2,0,0
+K0593,Commercial Avenue,Walk-in,15,29,13000,20,1,0,0
+K0305,Nkwen,Walk-in,8,11,7700,37,128,2,1
+K0326,Mile 4,Wholesale,9,2,6900,2,69,1,0
+K0195,Nkwen,Wholesale,8,7,12050,9,7,0,0
+K0238,Commercial Avenue,Wholesale,7,6,3900,40,45,0,0
+K0767,Nkwen,Walk-in,15,8,7250,61,67,0,0
+K0592,Nkwen,Walk-in,4,7,6600,45,136,3,1
+K0074,Nkwen,Walk-in,3,1,14500,57,148,0,1
+K0708,Nkwen,Walk-in,6,8,14650,9,14,0,0
+K0448,Nkwen,Wholesale,6,2,8950,16,44,1,0
+K1096,Commercial Avenue,Walk-in,2,5,17350,33,124,3,1
+K1101,Mile 4,Walk-in,5,10,4500,21,112,2,1
+K0698,Commercial Avenue,Wholesale,7,14,10350,36,20,0,0
+K0506,Mile 4,Walk-in,4,15,5550,42,4,0,0
+K0795,Commercial Avenue,Walk-in,14,4,14950,15,13,0,0
+K1112,Commercial Avenue,Wholesale,14,4,2050,8,99,3,1
+K0327,Commercial Avenue,Walk-in,3,7,6350,17,108,1,1
+K0552,Commercial Avenue,Walk-in,7,1,11200,13,104,1,1
+K0293,Nkwen,Walk-in,11,4,7450,9,100,0,1
+K0559,Mile 4,Wholesale,6,8,12350,33,124,0,1
+K1183,Nkwen,Walk-in,11,8,9700,14,29,0,0
+K0318,Mile 4,Walk-in,6,7,7700,40,21,0,0
+K0570,Mile 4,Walk-in,6,8,23950,10,34,0,0
+K0697,Mile 4,Walk-in,4,5,12550,16,107,1,1
+K0965,Mile 4,Walk-in,2,4,18150,10,63,0,0
+K0632,Mile 4,Walk-in,14,14,7350,25,28,0,0
+K0240,Commercial Avenue,Walk-in,15,15,14550,5,32,0,0
+K1085,Nkwen,Walk-in,3,4,10150,1,5,0,0
+K0042,Nkwen,Walk-in,10,9,8700,9,100,2,1
+K0943,Nkwen,Wholesale,14,9,3400,17,76,0,0
+K0217,Commercial Avenue,Walk-in,10,10,14950,10,7,0,0
+K0621,Nkwen,Walk-in,8,8,24950,13,104,0,1
+K0027,Nkwen,Walk-in,15,8,7650,7,79,0,0
+K0535,Mile 4,Walk-in,3,1,28550,46,137,3,1
+K0870,Mile 4,Wholesale,9,15,8100,33,16,0,0
+K0248,Commercial Avenue,Walk-in,10,6,7700,40,131,1,1
+K1096,Commercial Avenue,Walk-in,2,5,17350,33,124,3,1
+K0717,Nkwen,Walk-in,6,4,7300,21,112,1,1
+K0537,Mile 4,Walk-in,4,3,10150,3,15,0,0
+K0350,Nkwen,Walk-in,6,2,5600,19,8,0,0
+K0797,Nkwen,Walk-in,12,8,4950,39,19,0,0
+K1002,Mile 4,Walk-in,14,2,14450,17,108,1,1
+K0900,Nkwen,Wholesale,15,4,16250,20,28,0,0
+K0310,Nkwen,Wholesale,11,3,10950,71,162,2,1
+K1092,Commercial Avenue,Walk-in,7,5,12650,40,131,2,1
+K0863,Commercial Avenue,Wholesale,10,10,14750,7,61,0,0
+K0783,Commercial Avenue,Walk-in,14,5,29250,4,14,0,0
+K0290,Nkwen,Wholesale,7,10,8450,23,12,0,0
+K1028,Mile 4,Walk-in,6,10,5000,35,8,0,0
+K0692,Commercial Avenue,Walk-in,3,10,5950,50,23,0,0
+K0598,Nkwen,Walk-in,8,1,3700,31,122,1,1
+K0290,Nkwen,Wholesale,7,10,8450,23,12,0,0
+K0395,Nkwen,Walk-in,14,10,10950,11,20,0,0
+K0676,Mile 4,Walk-in,2,5,12950,8,99,1,1
+K0285,Commercial Avenue,Walk-in,3,3,5550,31,18,0,0
+K0670,Nkwen,Wholesale,14,2,10050,26,7,0,0
+K0852,Commercial Avenue,Walk-in,15,7,14800,25,116,2,1
+K0347,Commercial Avenue,Walk-in,9,4,4800,39,18,0,0
+K0964,Nkwen,Walk-in,2,5,1900,87,178,1,1
+K0321,Commercial Avenue,Walk-in,6,5,12700,41,132,1,1
+K0403,Nkwen,Wholesale,8,2,5600,22,113,1,1
+K1024,Nkwen,Wholesale,8,1,24050,13,18,0,0
+K0889,Mile 4,Wholesale,5,5,16650,39,22,0,0
+K1011,Nkwen,Walk-in,8,4,5100,18,25,0,0
+K0710,Nkwen,Wholesale,4,14,3550,25,33,0,0
+K0215,Mile 4,Walk-in,5,1,15700,35,126,2,1
+K0408,Nkwen,Walk-in,12,3,15900,63,154,2,1
+K0774,Nkwen,Walk-in,4,7,5550,3,94,2,1
+K0295,Mile 4,Wholesale,8,10,4650,39,9,0,0
+K0743,Nkwen,Walk-in,6,10,8550,26,117,0,1
+K0711,Nkwen,Walk-in,15,5,13300,56,147,1,1
+K0473,Nkwen,Walk-in,12,4,3550,33,28,0,0
+K0864,Mile 4,Wholesale,10,2,2200,24,115,1,1
+K0256,Nkwen,Wholesale,4,2,58400,50,141,1,1
+K0777,Nkwen,Walk-in,6,3,10500,28,36,0,0
+K0045,Nkwen,Walk-in,12,7,10850,19,44,0,0
+K0149,Mile 4,Walk-in,11,9,14350,6,7,0,0
+K1060,Commercial Avenue,Walk-in,4,1,8250,20,111,3,1
+K0678,Commercial Avenue,Walk-in,2,3,15750,19,25,0,0
+K1121,Nkwen,Walk-in,11,13,8850,38,129,2,1
+K0416,Mile 4,Wholesale,7,9,11050,32,123,1,1
+K1072,Mile 4,Walk-in,10,6,16200,29,120,3,1
+K0221,Mile 4,Walk-in,8,7,14600,16,2,0,0
+K0067,Nkwen,Wholesale,6,6,7550,47,10,0,0
+K0364,Commercial Avenue,Walk-in,5,2,6150,45,20,0,0
+K0627,Commercial Avenue,Walk-in,7,13,5050,34,6,0,0
+K0364,Commercial Avenue,Walk-in,5,2,6150,45,20,0,0
+K0176,Nkwen,Walk-in,5,15,4100,40,131,1,1
+K0498,Nkwen,Walk-in,14,1,8350,18,23,0,0
+K0790,Commercial Avenue,Wholesale,5,9,9650,20,66,0,0
+K0612,Commercial Avenue,Walk-in,8,9,21750,87,178,1,1
+K0129,Mile 4,Walk-in,6,8,13600,9,19,0,0
+K0047,Nkwen,Wholesale,7,9,10550,18,34,0,0
+K1158,Nkwen,Walk-in,10,4,20150,28,119,3,1
+K0944,Nkwen,Walk-in,11,1,15900,20,19,0,0
+K0648,Commercial Avenue,Walk-in,13,11,4950,16,107,1,1
+K0966,Commercial Avenue,Wholesale,5,9,12700,3,19,0,0
+K0170,Mile 4,Walk-in,7,7,16800,42,133,1,1
+K1164,Nkwen,Walk-in,14,8,4550,39,40,0,0
+K0830,Mile 4,Walk-in,5,7,8900,26,17,0,0
+K0984,Commercial Avenue,Walk-in,10,4,6650,19,24,0,0
+K0457,Nkwen,Wholesale,11,12,20850,30,7,1,0
+K0793,Mile 4,Walk-in,4,6,17100,13,28,0,0
+K0688,Commercial Avenue,Walk-in,13,11,23050,55,146,2,1
+K0578,Commercial Avenue,Walk-in,5,10,7450,31,122,3,1
+K0379,Nkwen,Walk-in,2,8,14100,50,141,3,1
+K1016,Mile 4,Walk-in,5,11,13850,17,43,0,0
+K0703,Mile 4,Walk-in,13,7,10600,42,39,0,0
+K0084,Commercial Avenue,Walk-in,7,12,2150,48,139,1,1
+K0356,Commercial Avenue,Walk-in,13,12,18150,16,13,0,0
+K0355,Nkwen,Walk-in,5,1,4200,4,26,0,0
+K0600,Nkwen,Wholesale,15,8,4000,10,64,0,0
+K0512,Nkwen,Walk-in,2,3,15350,2,16,0,0
+K0003,Nkwen,Wholesale,12,8,7200,36,7,0,0
+K0018,Commercial Avenue,Walk-in,9,11,19300,10,6,0,0
+K0888,Mile 4,Walk-in,8,5,14000,33,124,0,1
+K0325,Nkwen,Wholesale,7,2,7950,16,107,1,1
+K0068,Mile 4,Walk-in,4,7,20150,15,29,0,0
+K0832,Commercial Avenue,Wholesale,6,2,13350,9,8,0,0
+K0551,Nkwen,Walk-in,4,7,10400,49,140,1,1
+K0026,Commercial Avenue,Walk-in,14,26,15200,10,7,0,0
+K0190,Mile 4,Wholesale,14,7,11400,3,94,2,1
+K0871,Mile 4,Walk-in,13,18,9750,24,25,0,0
+K0978,Commercial Avenue,Walk-in,9,3,25350,46,137,2,1
+K0939,Mile 4,Walk-in,11,10,7200,8,99,1,1
+K0246,Commercial Avenue,Walk-in,10,11,8300,7,7,0,0
+K0222,Mile 4,Walk-in,15,11,2350,13,14,0,0
+K0545,Nkwen,Walk-in,13,3,10200,10,11,0,0
+K1184,Nkwen,Walk-in,11,8,4950,47,54,0,0
+K0254,Mile 4,Walk-in,11,9,9600,9,100,1,1
+K0723,Commercial Avenue,Wholesale,12,13,13200,54,27,0,0
+K1164,Nkwen,Walk-in,14,8,4550,39,40,0,0
+K1013,Nkwen,Walk-in,2,4,14950,25,19,0,0
+K0755,Mile 4,Walk-in,8,12,14500,23,13,0,0
+K0998,Nkwen,Walk-in,12,3,7000,3,94,1,1
+K1042,Commercial Avenue,Walk-in,8,6,3100,9,1,0,0
+K1094,Mile 4,Walk-in,3,6,8350,36,22,0,0
+K0260,Nkwen,Walk-in,14,7,4350,17,15,0,0
+K0182,Commercial Avenue,Walk-in,12,6,16900,20,5,0,0
+K0726,Nkwen,Walk-in,14,11,9150,40,131,2,1
+K0354,Nkwen,Walk-in,13,8,8050,29,7,0,0
+K0093,Commercial Avenue,Walk-in,11,9,5150,10,20,0,0
+K0455,Commercial Avenue,Wholesale,12,8,8100,31,31,0,0
+K1033,Commercial Avenue,Wholesale,11,3,12250,21,66,0,0
+K0406,Commercial Avenue,Walk-in,14,7,4600,2,15,0,0
+K1179,Commercial Avenue,Walk-in,7,7,10050,8,25,0,0
+K0443,Mile 4,Walk-in,4,2,12250,73,164,1,1
+K0721,Nkwen,Wholesale,7,4,10150,35,23,0,0
+K0061,Commercial Avenue,Walk-in,14,10,4650,20,31,0,0
+K0829,Commercial Avenue,Walk-in,8,14,8600,6,21,0,0
+K0251,Mile 4,Walk-in,10,10,20750,20,111,1,1
+K0905,Nkwen,Wholesale,2,12,24850,6,22,0,0
+K0278,Nkwen,Walk-in,2,10,18900,26,117,0,1
+K0587,Commercial Avenue,Walk-in,15,6,4800,12,103,3,1
+K0039,Mile 4,Walk-in,12,8,4100,23,35,0,0
+K0852,Commercial Avenue,Walk-in,15,7,14800,25,116,2,1
+K0732,Mile 4,Walk-in,11,9,13300,25,20,0,0
+K0078,Nkwen,Walk-in,8,3,12100,20,18,0,0
+K0288,Nkwen,Wholesale,7,7,37550,5,36,0,0
+K0727,Nkwen,Walk-in,11,14,14200,8,99,0,1
+K1005,Nkwen,Walk-in,13,1,48750,61,152,2,1
+K0490,Mile 4,Wholesale,4,4,6650,21,39,0,0
+K1199,Nkwen,Wholesale,14,15,16350,9,17,0,0
+K1036,Nkwen,Wholesale,3,9,7400,57,69,0,0
+K0059,Mile 4,Wholesale,3,6,15200,25,116,3,1
+K0032,Nkwen,Walk-in,10,13,9350,37,17,0,0
+K1126,Nkwen,Walk-in,11,4,9350,63,154,0,1
+K0485,Mile 4,Walk-in,6,9,5650,88,179,2,1
+K0173,Mile 4,Wholesale,13,9,12000,15,106,3,1
+K0423,Commercial Avenue,Walk-in,15,6,6050,5,46,0,0
+K0096,Commercial Avenue,Walk-in,5,6,5100,20,15,0,0
+K0070,Nkwen,Wholesale,8,5,7100,30,19,1,0
+K1151,Mile 4,Walk-in,14,1,6250,53,11,0,0
+K1026,Commercial Avenue,Wholesale,4,1,8500,6,97,3,1
+K0626,Commercial Avenue,Walk-in,10,9,7450,56,10,0,0
+K1153,Commercial Avenue,Walk-in,5,2,13550,14,105,1,1
+K0605,Commercial Avenue,Walk-in,15,6,10550,24,41,0,0
+K0341,Nkwen,Walk-in,2,9,56550,35,126,3,1
+K0299,Commercial Avenue,Walk-in,5,7,35400,10,6,0,0
+K0539,Commercial Avenue,Walk-in,3,1,6750,66,157,1,1
+K0129,Mile 4,Walk-in,6,8,13600,9,19,0,0
+K0357,Commercial Avenue,Walk-in,9,7,9400,29,120,3,1
+K0052,Mile 4,Walk-in,3,3,8850,21,2,0,0
+K0145,Commercial Avenue,Walk-in,8,5,6950,32,123,3,1
+K0686,Commercial Avenue,Walk-in,4,3,6150,54,145,0,1
+K0297,Nkwen,Wholesale,14,5,15300,15,17,0,0
+K0345,Mile 4,Walk-in,7,3,7050,52,143,2,1
+K0244,Nkwen,Wholesale,14,7,11850,1,60,0,0
+K1193,Nkwen,Wholesale,15,10,14000,57,22,0,0
+K0427,Nkwen,Wholesale,6,5,19000,25,116,1,1
+K0471,Mile 4,Wholesale,3,1,6300,12,29,0,0
+K0229,Mile 4,Walk-in,3,10,15500,27,60,0,0
+K0398,Commercial Avenue,Walk-in,9,9,45850,10,13,0,0
+K0922,Mile 4,Walk-in,14,16,11200,63,11,0,0
+K0413,Nkwen,Wholesale,11,4,18400,26,10,0,0
+K1119,Mile 4,Walk-in,13,9,6900,73,164,1,1
+K0673,Mile 4,Walk-in,11,5,12900,2,93,1,1
+K0656,Mile 4,Walk-in,5,2,14250,18,109,2,1
+K0775,Commercial Avenue,Walk-in,13,5,21850,36,5,0,0
+K0272,Mile 4,Walk-in,4,6,17600,14,105,0,1
+K0826,Commercial Avenue,Walk-in,9,7,15550,7,98,0,1
+K0328,Commercial Avenue,Walk-in,6,15,26950,38,17,0,0
+K1018,Commercial Avenue,Wholesale,2,9,12100,13,19,0,0
+K0734,Nkwen,Wholesale,7,8,7700,15,106,2,1
+K0959,Mile 4,Wholesale,6,7,11750,33,124,3,1
+K0824,Nkwen,Wholesale,5,18,8750,7,7,0,0
+K0756,Commercial Avenue,Walk-in,14,4,15500,33,13,1,0
+K0387,Mile 4,Walk-in,11,1,5050,8,99,1,1
+K0725,Mile 4,Wholesale,9,5,4300,15,6,0,0
+K1093,Nkwen,Walk-in,8,5,12150,23,114,3,1
+K0156,Commercial Avenue,Walk-in,14,2,20850,35,28,0,0
+K0613,Mile 4,Walk-in,12,5,18250,30,29,0,0
+K0058,Mile 4,Walk-in,6,7,37100,50,141,1,1
+K0679,Commercial Avenue,Walk-in,8,7,20800,1,24,0,0
+K0715,Commercial Avenue,Walk-in,6,5,6150,13,9,0,0
+K1059,Nkwen,Walk-in,9,4,6950,13,7,0,0
+K1117,Mile 4,Walk-in,3,10,8600,19,110,2,1
+K0459,Nkwen,Walk-in,14,16,14650,11,34,0,0
+K1064,Nkwen,Wholesale,9,10,19900,10,101,1,1
+K0284,Nkwen,Walk-in,8,9,12200,37,59,0,0
+K0757,Commercial Avenue,Walk-in,13,11,5700,34,12,0,0
+K0389,Commercial Avenue,Walk-in,12,14,18650,23,74,0,0
+K0949,Mile 4,Walk-in,13,6,7800,52,143,1,1
+K0836,Commercial Avenue,Walk-in,14,6,11550,35,23,0,0
+K0926,Nkwen,Walk-in,2,4,9550,19,22,0,0
+K0693,Commercial Avenue,Walk-in,5,5,4400,8,73,0,0
+K0105,Nkwen,Walk-in,15,8,8900,18,19,0,0
+K0223,Mile 4,Walk-in,15,4,12650,44,3,0,0
+K0953,Commercial Avenue,Wholesale,4,9,8300,20,12,0,0
+K1167,Nkwen,Walk-in,12,8,19750,7,32,0,0
+K0896,Commercial Avenue,Walk-in,14,8,7650,32,34,0,0
+K0087,Commercial Avenue,Walk-in,8,3,5600,27,31,0,0
+K1086,Nkwen,Walk-in,10,3,11350,27,34,0,0
+K1050,Commercial Avenue,Wholesale,6,13,7700,4,48,0,0
+K0261,Commercial Avenue,Walk-in,11,1,12150,2,93,0,1
+K1074,Commercial Avenue,Walk-in,2,3,14500,17,108,2,1
+K0919,Commercial Avenue,Walk-in,13,4,7400,32,19,0,0
+K1123,Nkwen,Wholesale,3,1,24500,28,119,1,1
+K0700,Nkwen,Walk-in,8,3,11750,3,12,0,0
+K0934,Mile 4,Walk-in,14,7,13100,20,48,0,0
+K0873,Mile 4,Walk-in,13,3,9050,9,41,0,0
+K0666,Commercial Avenue,Walk-in,10,15,15550,3,23,0,0
+K0187,Mile 4,Wholesale,12,3,3500,43,28,0,0
+K0017,Mile 4,Walk-in,5,13,13450,15,106,3,1
+K0791,Nkwen,Walk-in,10,5,21350,75,166,3,1
+K0483,Nkwen,Walk-in,4,3,12550,73,164,1,1
+K0793,Mile 4,Walk-in,4,6,17100,13,28,0,0
+K0006,Nkwen,Walk-in,3,4,12150,9,23,0,0
+K0569,Nkwen,Walk-in,3,9,18500,16,107,0,1
+K0426,Nkwen,Walk-in,6,4,2200,8,22,0,0
+K0663,Commercial Avenue,Wholesale,2,7,18000,23,4,0,0
+K0722,Nkwen,Walk-in,15,5,31000,2,93,1,1
+K0458,Commercial Avenue,Walk-in,11,5,16700,65,156,1,1
+K0827,Nkwen,Walk-in,5,13,13250,25,28,0,0
+K0316,Nkwen,Wholesale,11,6,1000,14,24,0,0
+K1149,Commercial Avenue,Wholesale,11,6,8750,51,15,0,0
+K0110,Commercial Avenue,Wholesale,3,3,3500,19,110,2,1
+K0366,Mile 4,Wholesale,13,1,5200,22,113,2,1
+K0758,Commercial Avenue,Walk-in,8,5,2350,4,95,2,1
+K0533,Mile 4,Walk-in,10,39,11100,7,6,0,0
+K1159,Nkwen,Walk-in,11,6,10150,9,25,0,0
+K0557,Nkwen,Walk-in,8,17,48850,11,102,1,1
+K0152,Mile 4,Walk-in,15,8,13150,8,99,3,1
+K0378,Commercial Avenue,Walk-in,10,2,4450,32,123,3,1
+K0373,Mile 4,Walk-in,13,6,6950,7,50,0,0
+K0493,Commercial Avenue,Walk-in,3,6,7250,17,1,0,0
+K0509,Commercial Avenue,Walk-in,14,10,53300,5,20,0,0
+K0095,Nkwen,Walk-in,15,4,17100,13,69,0,0
+K0657,Mile 4,Wholesale,4,6,10450,23,46,0,0
+K0671,Mile 4,Walk-in,6,13,6450,44,135,2,1
+K1134,Mile 4,Wholesale,8,11,14250,7,11,0,0
+K1180,Mile 4,Walk-in,14,16,13650,33,11,1,0
+K0904,Mile 4,Walk-in,12,12,11400,52,28,0,0
+K0203,Nkwen,Walk-in,11,3,7950,6,5,0,0
+K0080,Commercial Avenue,Walk-in,2,12,10200,38,35,0,0
+K0667,Mile 4,Walk-in,12,6,8750,71,162,3,1
+K0353,Commercial Avenue,Wholesale,15,14,4850,16,36,0,0
+K0504,Commercial Avenue,Walk-in,8,12,3850,9,100,1,1
+K0057,Nkwen,Walk-in,11,18,4100,35,19,0,0
+K0552,Commercial Avenue,Walk-in,7,1,11200,13,104,1,1
+K0950,Nkwen,Walk-in,7,5,4050,6,55,0,0
+K0936,Commercial Avenue,Walk-in,3,5,19900,64,155,2,1
+K0427,Nkwen,Wholesale,6,5,19000,25,116,1,1
+K1080,Nkwen,Walk-in,14,5,29650,8,99,1,1
+K1012,Nkwen,Walk-in,15,5,7500,45,14,0,0
+K0513,Nkwen,Walk-in,13,19,13200,40,49,0,0
+K0572,Commercial Avenue,Wholesale,6,1,5500,40,131,1,1
+K0397,Commercial Avenue,Walk-in,9,15,9600,65,46,0,0
+K0540,Mile 4,Walk-in,4,4,14000,18,109,0,1
+K0515,Commercial Avenue,Walk-in,2,2,8850,50,141,2,1
+K0872,Commercial Avenue,Wholesale,6,3,13150,13,52,0,0
+K1140,Nkwen,Wholesale,12,10,11800,28,15,0,0
+K1088,Mile 4,Walk-in,11,8,16750,21,112,2,1
+K0642,Commercial Avenue,Walk-in,3,3,8850,61,152,1,1
+K1082,Mile 4,Walk-in,6,11,6900,27,36,0,0
+K0585,Mile 4,Walk-in,4,10,11350,32,11,0,0
+K0847,Mile 4,Wholesale,9,17,17850,9,21,0,0
+K0477,Nkwen,Walk-in,10,6,5300,28,19,0,0
+K1012,Nkwen,Walk-in,15,5,7500,45,14,0,0
+K0192,Mile 4,Walk-in,2,1,7400,24,115,3,1
+K0815,Commercial Avenue,Wholesale,3,9,7750,61,60,0,0
+K0825,Mile 4,Walk-in,3,6,6150,15,29,0,0
+K0233,Nkwen,Walk-in,5,6,12200,1,34,0,0
+K1107,Commercial Avenue,Walk-in,3,2,10750,21,112,1,1
+K0450,Mile 4,Walk-in,14,17,5300,23,26,0,0
+K0410,Commercial Avenue,Walk-in,4,2,16700,17,108,1,1
+K0399,Nkwen,Wholesale,5,6,26300,43,134,1,1
+K0933,Commercial Avenue,Walk-in,11,4,1850,13,21,0,0
+K0500,Commercial Avenue,Walk-in,15,4,15950,24,11,0,0
+K0610,Commercial Avenue,Walk-in,7,8,7900,11,102,3,1
+K0698,Commercial Avenue,Wholesale,7,14,10350,36,20,0,0
+K0164,Commercial Avenue,Walk-in,4,12,4600,39,10,0,0
+K0035,Nkwen,Walk-in,10,17,4450,76,29,0,0
+K0764,Commercial Avenue,Walk-in,9,11,41300,29,39,0,0
+K0538,Commercial Avenue,Walk-in,8,19,12350,8,7,0,0
+K0474,Mile 4,Wholesale,6,8,4800,28,48,0,0
+K0566,Commercial Avenue,Wholesale,2,8,9150,4,20,0,0
+K0603,Nkwen,Walk-in,5,4,5750,37,17,0,0
+K1172,Commercial Avenue,Walk-in,6,8,7550,67,158,2,1
+K0184,Mile 4,Walk-in,6,4,11000,23,114,1,1
+K0799,Nkwen,Walk-in,13,5,8850,24,64,0,0
+K1195,Nkwen,Walk-in,9,39,5800,20,70,0,0
+K0573,Nkwen,Walk-in,10,1,10850,57,27,0,0
+K1200,Commercial Avenue,Walk-in,2,7,14950,11,28,0,0
+K0729,Nkwen,Walk-in,12,7,5700,7,18,0,0
+K0431,Commercial Avenue,Walk-in,12,8,9550,24,54,0,0
+K0661,Nkwen,Walk-in,15,7,2900,50,18,0,0
+K0268,Mile 4,Walk-in,12,8,14150,51,23,0,0
+K0307,Commercial Avenue,Wholesale,11,4,7450,12,39,0,0
+K0899,Commercial Avenue,Walk-in,2,9,19450,5,12,0,0
+K0279,Mile 4,Walk-in,7,6,14150,27,1,0,0
+K0822,Commercial Avenue,Walk-in,11,7,7000,11,29,0,0
+K0072,Nkwen,Walk-in,6,9,2900,12,7,0,0
+K0885,Mile 4,Walk-in,13,5,15600,35,15,0,0
+K0975,Nkwen,Walk-in,3,7,26650,2,6,0,0
+K0577,Mile 4,Walk-in,5,5,14500,21,112,0,1
+K0432,Commercial Avenue,Walk-in,3,4,13150,7,98,0,1
+K0122,Mile 4,Walk-in,4,12,22900,21,30,0,0
+K1198,Nkwen,Walk-in,3,7,5600,15,12,0,0
+K0738,Commercial Avenue,Walk-in,12,4,11600,26,117,1,1
+K0887,Mile 4,Walk-in,8,5,27300,20,111,3,1
+K1200,Commercial Avenue,Walk-in,2,7,14950,11,28,0,0
+K0558,Mile 4,Walk-in,14,9,17150,4,16,0,0
+K0236,Mile 4,Walk-in,12,5,10100,53,9,0,0
+K0835,Nkwen,Walk-in,7,10,25950,22,19,0,0
+K0607,Commercial Avenue,Walk-in,9,6,7850,19,12,0,0
+K0647,Mile 4,Walk-in,5,5,3050,17,108,3,1
+K1098,Mile 4,Walk-in,6,4,21350,46,29,0,0
+K0977,Mile 4,Wholesale,4,2,8750,33,32,0,0
+K0171,Nkwen,Walk-in,12,8,10950,29,5,0,0
+K0155,Nkwen,Wholesale,10,5,13500,31,122,2,1
+K0213,Mile 4,Walk-in,2,7,33200,5,96,3,1
+K0855,Nkwen,Walk-in,3,3,19900,3,94,2,1
+K0879,Commercial Avenue,Walk-in,15,7,11250,15,20,0,0
+K0177,Mile 4,Walk-in,11,2,6200,63,154,2,1
+K0628,Commercial Avenue,Walk-in,15,2,5850,38,129,3,1
+K0137,Commercial Avenue,Walk-in,3,9,11650,9,3,0,0
+K0232,Commercial Avenue,Wholesale,5,7,16700,24,115,0,1
+K1165,Commercial Avenue,Walk-in,8,3,6100,5,19,0,0
+K0655,Mile 4,Walk-in,12,5,12750,38,129,0,1
+K0010,Nkwen,Walk-in,7,8,38600,16,107,1,1
+K1044,Nkwen,Walk-in,5,6,5100,48,139,3,1
+K0103,Mile 4,Walk-in,7,13,7600,20,19,0,0
+K0789,Commercial Avenue,Walk-in,4,5,17150,18,18,0,0
+K0888,Mile 4,Walk-in,8,5,14000,33,124,0,1
+K1018,Commercial Avenue,Wholesale,2,9,12100,13,19,0,0
+K0452,Nkwen,Wholesale,6,7,7700,22,31,0,0
+K0615,Nkwen,Walk-in,12,10,22100,36,21,0,0
+K1185,Commercial Avenue,Walk-in,11,2,3700,24,115,1,1
+K1075,Commercial Avenue,Walk-in,6,7,11950,11,26,0,0
+K1007,Commercial Avenue,Walk-in,9,21,11400,11,61,0,0
+K0270,Nkwen,Walk-in,6,2,33800,6,8,0,0
+K1139,Nkwen,Wholesale,12,20,17000,1,36,0,0
+K0817,Nkwen,Walk-in,9,4,12500,13,104,2,1
+K0968,Commercial Avenue,Wholesale,8,16,15650,17,48,0,0
+K0191,Commercial Avenue,Walk-in,10,4,4800,15,106,0,1
+K1006,Commercial Avenue,Walk-in,6,7,4400,5,18,0,0
+K0696,Mile 4,Walk-in,4,19,4650,17,3,0,0
+K0438,Mile 4,Walk-in,13,6,5600,22,113,1,1
+K0404,Mile 4,Walk-in,10,2,17700,13,12,0,0
+K0665,Mile 4,Walk-in,11,6,8750,35,126,1,1
+K0029,Nkwen,Walk-in,3,11,8200,22,113,2,1
+K0665,Mile 4,Walk-in,11,6,8750,35,126,1,1
+K0760,Commercial Avenue,Walk-in,13,12,12950,6,18,0,0
+K0301,Nkwen,Walk-in,9,7,13800,8,9,0,0
+K0868,Commercial Avenue,Walk-in,9,8,6600,26,117,1,1
+K0927,Commercial Avenue,Walk-in,10,8,7500,54,145,3,1
+K0614,Nkwen,Wholesale,5,2,11950,26,19,0,0
+K0772,Nkwen,Walk-in,5,5,6050,56,14,0,0
+K0470,Mile 4,Walk-in,15,2,7650,68,159,1,1
+K0563,Mile 4,Walk-in,5,8,10600,27,19,0,0
+K0893,Commercial Avenue,Walk-in,13,6,15500,2,15,0,0
+K0664,Commercial Avenue,Walk-in,9,14,7950,85,4,0,0
+K0180,Nkwen,Wholesale,4,8,3150,15,22,0,0
+K0073,Nkwen,Walk-in,9,4,17550,2,30,0,0
+K0769,Nkwen,Wholesale,6,7,6900,11,20,0,0
+K0188,Commercial Avenue,Walk-in,13,10,20200,25,116,3,1
+K0106,Mile 4,Walk-in,3,5,10300,38,129,1,1
+K0377,Commercial Avenue,Walk-in,10,5,27150,57,16,0,0
+K0972,Nkwen,Walk-in,8,9,5650,11,4,0,0
+K0995,Nkwen,Walk-in,7,9,12900,17,14,0,0
+K0468,Nkwen,Walk-in,11,5,10750,18,25,0,0
+K1032,Commercial Avenue,Walk-in,7,4,2950,13,55,0,0
+K0564,Commercial Avenue,Walk-in,5,2,11250,57,148,2,1
+K0362,Commercial Avenue,Walk-in,11,7,10800,23,6,0,0
+K0041,Nkwen,Walk-in,11,13,7900,8,9,0,0
+K0785,Mile 4,Walk-in,5,6,14250,19,110,1,1
+K0082,Nkwen,Wholesale,4,3,10800,35,24,0,0
+K1102,Mile 4,Walk-in,10,8,17150,25,40,0,0
+K0269,Nkwen,Wholesale,4,3,5350,15,52,0,0
+K1113,Commercial Avenue,Wholesale,9,10,14950,3,6,0,0
+K0329,Nkwen,Walk-in,5,17,15600,13,12,0,0
+K0254,Mile 4,Walk-in,11,9,9600,9,100,1,1
+K0998,Nkwen,Walk-in,12,3,7000,3,94,1,1
+K0352,Commercial Avenue,Wholesale,13,6,12450,13,31,0,0
+K0924,Commercial Avenue,Walk-in,8,14,6400,9,24,0,0
+K0454,Commercial Avenue,Walk-in,5,2,7700,8,99,1,1
+K0736,Mile 4,Wholesale,10,4,11650,28,34,0,0
+K0745,Nkwen,Walk-in,14,3,19700,36,5,0,0
+K0034,Commercial Avenue,Walk-in,15,2,12600,2,17,0,0
+K0862,Nkwen,Walk-in,13,4,4350,46,137,0,1
+K0531,Commercial Avenue,Walk-in,9,4,22000,14,53,0,0
+K1009,Nkwen,Wholesale,8,11,6850,6,8,0,0
+K0659,Nkwen,Walk-in,7,7,3750,12,22,0,0
+K0524,Mile 4,Walk-in,6,3,8550,20,111,1,1
+K0752,Commercial Avenue,Walk-in,9,7,21050,23,114,1,1
+K0190,Mile 4,Wholesale,14,7,11400,3,94,2,1
+K1134,Mile 4,Wholesale,8,11,14250,7,11,0,0
+K0545,Nkwen,Walk-in,13,3,10200,10,11,0,0
+K0695,Mile 4,Wholesale,10,9,22250,28,32,0,0
+K0837,Mile 4,Walk-in,9,4,7950,13,104,1,1
+K0208,Nkwen,Walk-in,13,5,23900,17,15,0,0
+K0814,Nkwen,Walk-in,5,11,6750,62,153,2,1
+K1027,Mile 4,Wholesale,8,1,6200,40,131,2,1
+K0271,Commercial Avenue,Walk-in,14,4,3550,8,8,0,0
+K0144,Nkwen,Wholesale,10,1,14300,37,25,0,0
+K0319,Commercial Avenue,Walk-in,13,3,11550,28,119,2,1
+K0514,Commercial Avenue,Walk-in,6,5,4400,23,6,0,0
+K0303,Nkwen,Walk-in,5,6,7550,15,17,0,0
+K0880,Nkwen,Walk-in,11,4,7500,6,25,0,0
+K0126,Commercial Avenue,Walk-in,12,4,18350,21,4,0,0
+K1142,Mile 4,Walk-in,5,10,12200,26,9,0,0
+K0755,Mile 4,Walk-in,8,12,14500,23,13,0,0
+K1119,Mile 4,Walk-in,13,9,6900,73,164,1,1
+K0064,Commercial Avenue,Walk-in,12,6,12950,5,12,0,0
+K1095,Commercial Avenue,Walk-in,12,5,7050,19,110,1,1
+K0376,Commercial Avenue,Walk-in,7,8,10150,4,10,0,0
+K0516,Commercial Avenue,Walk-in,14,3,20000,38,129,1,1
+K0264,Mile 4,Walk-in,3,7,7850,9,22,0,0
+K1057,Commercial Avenue,Wholesale,4,8,14450,61,152,2,1
+K0666,Commercial Avenue,Walk-in,10,15,15550,3,23,0,0
+K0142,Commercial Avenue,Walk-in,9,14,11900,71,162,1,1
+K0208,Nkwen,Walk-in,13,5,23900,17,15,0,0
+K0375,Nkwen,Walk-in,2,4,16200,2,7,0,0
+K0751,Mile 4,Walk-in,4,6,8800,25,69,0,0
+K0275,Mile 4,Walk-in,7,2,35000,26,34,0,0
+K0672,Nkwen,Walk-in,6,7,11600,37,52,0,0
+K1082,Mile 4,Walk-in,6,11,6900,27,36,0,0
+K0201,Nkwen,Walk-in,9,5,7950,45,136,1,1
+K0923,Nkwen,Wholesale,12,5,5700,12,103,1,1
+K0326,Mile 4,Wholesale,9,2,6900,2,69,1,0
+K0352,Commercial Avenue,Wholesale,13,6,12450,13,31,0,0
+K1174,Mile 4,Wholesale,13,13,11600,9,42,0,0
+K0088,Nkwen,Wholesale,10,15,24350,20,8,0,0
+K0690,Commercial Avenue,Walk-in,6,5,5050,81,172,2,1
+K1031,Commercial Avenue,Walk-in,3,18,6350,8,22,0,0
+K0865,Nkwen,Wholesale,13,5,9550,23,15,0,0
+K0307,Commercial Avenue,Wholesale,11,4,7450,12,39,0,0
+K0484,Nkwen,Wholesale,13,14,3450,65,10,0,0
+K0373,Mile 4,Walk-in,13,6,6950,7,50,0,0
+K0791,Nkwen,Walk-in,10,5,21350,75,166,3,1
+K0808,Nkwen,Wholesale,5,7,14950,56,147,2,1
+K1040,Mile 4,Walk-in,3,5,11550,17,62,0,0
+K0112,Commercial Avenue,Walk-in,5,4,14200,32,13,0,0
+K0985,Nkwen,Walk-in,2,8,22000,34,125,0,1
+K0811,Nkwen,Walk-in,10,7,5900,24,115,1,1
+K0560,Commercial Avenue,Walk-in,3,11,14400,17,26,0,0
+K0845,Nkwen,Walk-in,3,6,9100,25,116,2,1
+K0646,Nkwen,Walk-in,2,1,19050,38,129,3,1
+K0050,Commercial Avenue,Walk-in,11,12,5750,42,43,0,0
+K0955,Mile 4,Wholesale,8,7,11050,42,133,3,1
+K1175,Mile 4,Walk-in,9,5,5650,60,55,0,0
+K0391,Commercial Avenue,Wholesale,12,1,4450,52,143,1,1
+K0876,Nkwen,Wholesale,13,24,4500,25,9,0,0
+K0636,Mile 4,Walk-in,11,10,31100,50,25,0,0
+K0114,Mile 4,Walk-in,5,12,9250,5,21,0,0
+K0784,Mile 4,Walk-in,12,8,19950,27,11,0,0
+K0024,Mile 4,Walk-in,12,1,13150,38,37,0,0
+K0960,Mile 4,Wholesale,6,10,9700,29,37,0,0
+K0526,Commercial Avenue,Walk-in,12,6,23300,22,9,0,0
+K1189,Mile 4,Walk-in,4,8,8700,10,101,1,1
+K0485,Mile 4,Walk-in,6,9,5650,88,179,2,1
+K0763,Commercial Avenue,Walk-in,14,7,7500,9,17,0,0
+K0085,Commercial Avenue,Walk-in,11,4,6850,61,152,1,1
+K0283,Commercial Avenue,Walk-in,11,5,12600,27,12,0,0
+K0634,Mile 4,Walk-in,6,4,2850,63,154,1,1
+K0132,Nkwen,Wholesale,10,7,15350,25,33,0,0
+K0695,Mile 4,Wholesale,10,9,22250,28,32,0,0
+K1122,Nkwen,Walk-in,6,6,15850,56,147,2,1
+K0342,Commercial Avenue,Walk-in,11,4,8000,17,108,1,1
+K0621,Nkwen,Walk-in,8,8,24950,13,104,0,1
+K0838,Nkwen,Wholesale,5,7,14400,3,19,0,0
+K1078,Commercial Avenue,Walk-in,15,6,6900,18,109,2,1
+K1175,Mile 4,Walk-in,9,5,5650,60,55,0,0
+K1178,Nkwen,Walk-in,7,3,6400,15,42,0,0
+K0079,Mile 4,Walk-in,7,8,8200,7,98,1,1
+K1133,Mile 4,Walk-in,15,13,4000,13,10,0,0
+K0005,Mile 4,Wholesale,14,4,3950,56,57,0,0
+K0063,Nkwen,Walk-in,10,4,14200,34,40,0,0
+K0041,Nkwen,Walk-in,11,13,7900,8,9,0,0
+K0963,Mile 4,Wholesale,14,3,6300,55,22,0,0
+K0220,Commercial Avenue,Wholesale,2,15,20250,26,80,0,0
+K0768,Nkwen,Walk-in,11,5,7250,17,17,0,0
+K0153,Mile 4,Wholesale,7,11,32750,19,110,3,1
+K0308,Mile 4,Wholesale,11,1,7200,17,108,2,1
+K1008,Mile 4,Walk-in,8,9,14850,30,3,0,0
+K0853,Nkwen,Walk-in,14,10,12600,53,144,3,1
+K0786,Mile 4,Walk-in,12,8,14050,22,30,0,0
+K0204,Mile 4,Walk-in,13,7,7250,11,2,0,0
+K0302,Nkwen,Walk-in,12,9,11400,60,151,0,1
+K0517,Nkwen,Wholesale,9,15,6600,7,19,0,0
+K0296,Commercial Avenue,Wholesale,2,4,15150,11,7,0,0
+K1034,Mile 4,Wholesale,5,13,2700,31,49,0,0
+K0383,Mile 4,Wholesale,12,14,13750,25,55,0,0
+K0947,Nkwen,Walk-in,4,3,5700,30,121,1,1
+K0130,Mile 4,Walk-in,8,9,8950,67,51,0,0
+K0983,Nkwen,Walk-in,11,4,29850,11,102,2,1
+K0101,Nkwen,Walk-in,15,4,12100,31,61,0,0
+K0944,Nkwen,Walk-in,11,1,15900,20,19,0,0
+K1155,Commercial Avenue,Wholesale,5,10,7450,24,7,0,0
+K0915,Nkwen,Wholesale,3,9,6450,9,100,3,1
+K0072,Nkwen,Walk-in,6,9,2900,12,7,0,0
+K0401,Mile 4,Walk-in,6,7,8600,6,14,0,0
+K0871,Mile 4,Walk-in,13,18,9750,24,25,0,0
+K0262,Nkwen,Walk-in,5,2,27950,8,19,0,0
+K0503,Nkwen,Walk-in,13,1,11350,5,13,0,0
+K0787,Nkwen,Walk-in,6,4,2750,84,175,1,1
+K0808,Nkwen,Wholesale,5,7,14950,56,147,2,1
+K0721,Nkwen,Wholesale,7,4,10150,35,23,0,0
+K0602,Commercial Avenue,Walk-in,9,1,37500,62,153,0,1
+K0994,Nkwen,Walk-in,11,8,7550,53,144,0,1
+K0371,Mile 4,Walk-in,10,7,10200,37,128,1,1
+K0135,Mile 4,Walk-in,15,11,10250,9,20,0,0
+K0776,Mile 4,Walk-in,15,15,15900,16,12,0,0
+K0650,Commercial Avenue,Walk-in,2,8,13250,10,34,0,0
+K1174,Mile 4,Wholesale,13,13,11600,9,42,0,0
+K0217,Commercial Avenue,Walk-in,10,10,14950,10,7,0,0
+K0561,Commercial Avenue,Walk-in,5,1,5850,18,109,0,1
+K0969,Mile 4,Wholesale,12,1,4800,44,29,0,0
+K0507,Nkwen,Wholesale,5,4,5400,88,179,0,1
+K0117,Commercial Avenue,Walk-in,2,4,29150,38,129,2,1
+K0879,Commercial Avenue,Walk-in,15,7,11250,15,20,0,0
+K0211,Mile 4,Wholesale,5,1,10200,33,124,3,1
+K0388,Commercial Avenue,Wholesale,9,7,12700,33,10,0,0
+K0163,Commercial Avenue,Walk-in,3,16,11150,13,11,0,0
+K0422,Commercial Avenue,Walk-in,10,2,6250,5,96,3,1
+K0230,Commercial Avenue,Walk-in,14,5,7950,11,102,0,1
+K0064,Commercial Avenue,Walk-in,12,6,12950,5,12,0,0
+K0340,Nkwen,Walk-in,12,7,1950,47,35,0,0
+K0337,Commercial Avenue,Wholesale,15,10,2050,61,11,0,0
+K0309,Commercial Avenue,Wholesale,5,2,10350,13,55,0,0
+K0906,Nkwen,Walk-in,11,5,8000,21,53,0,0
+K0039,Mile 4,Walk-in,12,8,4100,23,35,0,0
+K0097,Mile 4,Walk-in,2,7,15700,14,46,0,0
+K0180,Nkwen,Wholesale,4,8,3150,15,22,0,0
+K0976,Mile 4,Wholesale,11,8,51050,75,40,0,0
+K0380,Commercial Avenue,Walk-in,3,7,3500,32,123,3,1
+K1144,Commercial Avenue,Walk-in,14,5,33700,52,6,0,0
+K0109,Nkwen,Wholesale,12,8,12900,14,18,0,0
+K1056,Nkwen,Walk-in,5,8,9200,18,64,0,0
+K0857,Mile 4,Walk-in,2,12,4950,18,109,3,1
+K0816,Nkwen,Walk-in,3,5,16950,14,105,2,1
+K0609,Nkwen,Wholesale,10,6,9700,52,143,1,1
+K0637,Commercial Avenue,Walk-in,4,4,3550,29,120,2,1
+K1108,Commercial Avenue,Walk-in,2,3,3500,13,104,2,1
+K0346,Commercial Avenue,Walk-in,12,6,5950,31,37,0,0
+K0861,Nkwen,Wholesale,3,8,9850,70,161,0,1
+K0099,Nkwen,Walk-in,4,7,5100,18,109,1,1
+K1194,Commercial Avenue,Walk-in,7,6,14150,16,23,0,0
+K0771,Mile 4,Wholesale,9,4,21650,3,25,0,0
+K0495,Mile 4,Walk-in,11,1,9100,11,13,0,0
+K0075,Nkwen,Walk-in,11,4,26400,16,12,0,0
+K0266,Mile 4,Walk-in,13,25,12500,17,14,0,0
+K0993,Mile 4,Walk-in,3,6,5350,49,140,1,1
+K1023,Mile 4,Walk-in,4,4,5900,17,108,0,1
+K0508,Commercial Avenue,Walk-in,4,9,17050,34,21,0,0
+K0012,Mile 4,Walk-in,8,7,2300,69,160,3,1
+K0662,Mile 4,Walk-in,4,5,10950,39,17,0,0
+K0356,Commercial Avenue,Walk-in,13,12,18150,16,13,0,0
+K0028,Mile 4,Walk-in,6,3,12500,32,123,1,1
+K0670,Nkwen,Wholesale,14,2,10050,26,7,0,0
+K1039,Mile 4,Walk-in,4,5,11850,15,106,2,1
+K0425,Nkwen,Walk-in,5,9,13700,89,180,1,1
+K0025,Nkwen,Wholesale,2,3,22950,24,16,0,0
+K0802,Mile 4,Wholesale,14,1,15400,14,59,0,0
+K0331,Mile 4,Walk-in,5,2,5650,8,32,0,0
+K0704,Mile 4,Walk-in,12,5,28650,6,10,0,0
+K0912,Mile 4,Walk-in,13,14,13000,15,36,0,0
+K0502,Nkwen,Walk-in,8,3,9400,8,99,1,1
+K0779,Mile 4,Walk-in,14,4,9000,28,14,0,0
+K0803,Mile 4,Wholesale,14,13,25850,39,14,0,0
+K0999,Commercial Avenue,Walk-in,2,7,12100,16,6,0,0
+K0774,Nkwen,Walk-in,4,7,5550,3,94,2,1
+K0043,Commercial Avenue,Walk-in,4,3,13750,5,96,2,1
+K0169,Nkwen,Walk-in,6,7,8200,10,66,0,0
+K0287,Nkwen,Walk-in,9,6,8700,12,103,1,1
+K0801,Commercial Avenue,Wholesale,9,7,13450,21,23,0,0
+K0794,Nkwen,Walk-in,13,13,5150,52,54,0,0
+K0654,Nkwen,Wholesale,13,1,8050,28,119,1,1
+K0668,Nkwen,Wholesale,11,9,18150,24,115,1,1
+K0015,Nkwen,Walk-in,13,4,15400,45,136,1,1
+K0420,Commercial Avenue,Walk-in,7,4,21000,18,2,0,0
+K0189,Commercial Avenue,Walk-in,7,18,9350,19,77,0,0
+K0653,Commercial Avenue,Walk-in,6,2,11750,4,43,0,0
+K0680,Nkwen,Walk-in,6,3,7600,16,107,0,1
+K0437,Mile 4,Walk-in,15,6,4650,49,140,0,1
+K0558,Mile 4,Walk-in,14,9,17150,4,16,0,0
+K1089,Nkwen,Walk-in,9,7,6550,9,13,0,0
+K0567,Commercial Avenue,Walk-in,2,6,5700,54,145,2,1
+K0417,Mile 4,Walk-in,9,12,4450,48,42,0,0
+K1081,Commercial Avenue,Walk-in,15,1,32800,31,12,0,0
+K1034,Mile 4,Wholesale,5,13,2700,31,49,0,0
+K1152,Mile 4,Walk-in,10,2,30700,20,21,0,0
+K0408,Nkwen,Walk-in,12,3,15900,63,154,2,1
+K0588,Nkwen,Walk-in,2,3,11900,33,124,1,1
+K0397,Commercial Avenue,Walk-in,9,15,9600,65,46,0,0
+K0894,Mile 4,Walk-in,8,11,8250,24,20,0,0
+K0367,Nkwen,Walk-in,12,6,10750,11,102,3,1
+K1071,Commercial Avenue,Wholesale,4,2,10750,10,52,0,0
+K0730,Nkwen,Walk-in,2,16,14300,89,180,1,1
+K1010,Nkwen,Wholesale,12,15,4700,5,12,0,0
+K0709,Commercial Avenue,Walk-in,13,8,19950,12,15,0,0
+K0193,Nkwen,Wholesale,2,6,4800,19,44,0,0
+K0150,Nkwen,Wholesale,10,2,5600,13,104,2,1
+K0598,Nkwen,Walk-in,8,1,3700,31,122,1,1
+K0898,Commercial Avenue,Wholesale,11,9,19400,46,19,0,0
+K0811,Nkwen,Walk-in,10,7,5900,24,115,1,1
+K0300,Mile 4,Wholesale,4,4,29000,12,41,0,0
+K0981,Commercial Avenue,Walk-in,10,4,16450,31,122,1,1
+K0834,Mile 4,Walk-in,13,14,8350,59,150,2,1
+K0796,Commercial Avenue,Walk-in,7,13,7450,23,31,1,0
+K0842,Commercial Avenue,Walk-in,4,7,40050,9,8,0,0
+K0241,Mile 4,Walk-in,2,6,3200,84,175,1,1
+K0200,Commercial Avenue,Walk-in,7,7,5300,1,60,0,0
+K0046,Nkwen,Walk-in,3,12,29850,19,110,2,1
+K1035,Mile 4,Walk-in,11,9,12900,6,27,0,0
+K0541,Mile 4,Walk-in,5,3,8750,1,92,2,1
+K0096,Commercial Avenue,Walk-in,5,6,5100,20,15,0,0
+K0138,Commercial Avenue,Walk-in,6,3,5600,27,8,0,0
+K0749,Mile 4,Wholesale,6,5,5650,25,40,0,0
+K0740,Nkwen,Walk-in,11,2,11550,38,5,0,0
+K0534,Mile 4,Wholesale,4,9,5250,15,106,2,1
+K0974,Nkwen,Walk-in,13,5,4900,18,109,2,1
+K1121,Nkwen,Walk-in,11,13,8850,38,129,2,1
+K1190,Nkwen,Walk-in,15,5,14750,18,90,0,0
+K1129,Commercial Avenue,Walk-in,2,9,8900,16,15,0,0
+K0382,Nkwen,Walk-in,11,10,9850,24,20,0,0
+K0941,Commercial Avenue,Walk-in,10,14,14750,40,9,0,0
+K0345,Mile 4,Walk-in,7,3,7050,52,143,2,1
+K0639,Nkwen,Walk-in,9,13,6950,43,134,1,1
+K0449,Mile 4,Walk-in,14,4,16300,12,103,1,1
+K0511,Commercial Avenue,Wholesale,3,13,14800,42,4,0,0
+K0424,Nkwen,Walk-in,12,20,3350,11,39,0,0
+K0007,Mile 4,Walk-in,9,1,11600,17,108,1,1
+K0098,Commercial Avenue,Walk-in,8,2,6000,16,16,0,0
+K0411,Commercial Avenue,Walk-in,6,12,13050,11,12,0,0
+K0159,Commercial Avenue,Wholesale,13,10,7200,15,20,0,0
+K0565,Nkwen,Walk-in,9,3,6900,67,158,2,1
+K0641,Nkwen,Walk-in,3,6,11050,24,115,2,1
+K1191,Commercial Avenue,Wholesale,6,10,4400,53,35,0,0
+K0909,Nkwen,Wholesale,15,6,8700,22,14,0,0
+K0938,Mile 4,Wholesale,6,18,7050,87,178,3,1
+K0033,Commercial Avenue,Walk-in,5,9,26150,33,47,0,0
+K0921,Nkwen,Walk-in,8,17,8700,9,67,0,0
+K0157,Nkwen,Walk-in,15,3,8500,64,7,0,0
+K0522,Nkwen,Walk-in,3,9,13950,16,107,2,1
+K0335,Commercial Avenue,Walk-in,14,7,43050,7,98,2,1
+K0491,Commercial Avenue,Walk-in,14,4,4600,12,103,2,1
+K0911,Commercial Avenue,Walk-in,8,6,8500,46,28,0,0
+K0259,Nkwen,Wholesale,7,6,10750,9,46,0,0
+K0172,Nkwen,Walk-in,10,4,38450,9,5,0,0
+K1053,Mile 4,Wholesale,13,23,12500,21,34,1,0
+K0594,Mile 4,Walk-in,4,8,18650,23,23,0,0
+K0548,Nkwen,Walk-in,13,13,10800,20,10,0,0
+K0237,Mile 4,Walk-in,6,12,8800,22,6,0,0
+K0385,Mile 4,Wholesale,2,7,4700,38,18,0,0
+K0749,Mile 4,Wholesale,6,5,5650,25,40,0,0
+K1051,Mile 4,Walk-in,7,10,12500,28,22,0,0
+K0024,Mile 4,Walk-in,12,1,13150,38,37,0,0
+K0856,Nkwen,Walk-in,8,3,2700,12,44,0,0
+K0623,Commercial Avenue,Walk-in,10,9,24800,22,14,0,0
+K0976,Mile 4,Wholesale,11,8,51050,75,40,0,0
+K0407,Commercial Avenue,Walk-in,13,6,5400,27,19,0,0
+K0546,Nkwen,Walk-in,10,2,29200,10,101,3,1
+K0940,Mile 4,Walk-in,3,11,7500,4,29,0,0
+K0478,Commercial Avenue,Walk-in,9,14,5500,67,158,1,1
+K0013,Nkwen,Walk-in,11,5,1250,14,13,0,0
+K1003,Nkwen,Walk-in,5,11,19550,35,36,0,0
+K1045,Mile 4,Walk-in,9,2,15650,4,95,1,1
+K0682,Commercial Avenue,Walk-in,10,9,5650,7,40,0,0
+K0154,Nkwen,Wholesale,4,1,4650,4,23,0,0
+K0123,Nkwen,Walk-in,4,21,4000,16,22,0,0
+K0409,Mile 4,Wholesale,11,4,15550,7,25,0,0
+K1029,Nkwen,Walk-in,4,3,9700,4,34,0,0
+K0121,Commercial Avenue,Walk-in,14,3,7600,89,180,0,1
+K0066,Commercial Avenue,Walk-in,14,5,19750,36,127,3,1
+K0583,Mile 4,Wholesale,11,10,17250,7,39,0,0
+K0807,Nkwen,Walk-in,3,4,16950,25,116,2,1
+K0601,Commercial Avenue,Wholesale,10,7,13650,3,11,0,0
+K0464,Mile 4,Wholesale,13,2,18700,52,143,1,1
+K1141,Commercial Avenue,Wholesale,5,7,9150,8,29,0,0
+K0917,Mile 4,Walk-in,7,10,15000,20,38,0,0
+K1079,Mile 4,Walk-in,4,7,7400,28,119,2,1
+K0818,Nkwen,Walk-in,12,12,1900,13,3,0,0
+K1066,Mile 4,Walk-in,9,8,9250,72,163,1,1
+K0753,Mile 4,Wholesale,12,10,5300,20,2,0,0
+K0823,Mile 4,Walk-in,4,5,17050,9,37,0,0
+K0520,Mile 4,Walk-in,13,8,17950,24,115,3,1
+K0989,Mile 4,Walk-in,4,4,16500,41,132,3,1
+K0630,Nkwen,Walk-in,2,2,24600,15,106,1,1
+K0400,Commercial Avenue,Walk-in,7,6,5900,53,45,0,0
+K0882,Commercial Avenue,Walk-in,10,2,5750,21,31,0,0
+K0587,Commercial Avenue,Walk-in,15,6,4800,12,103,3,1
+K0279,Mile 4,Walk-in,7,6,14150,27,1,0,0
+K0746,Mile 4,Wholesale,10,13,22250,16,21,0,0
+K1138,Mile 4,Walk-in,10,12,9150,17,24,0,0
+K1188,Mile 4,Walk-in,3,19,12650,26,1,0,0
+K1124,Mile 4,Wholesale,12,8,6000,14,19,0,0
+K1017,Commercial Avenue,Walk-in,5,9,7250,2,2,0,0
+K0523,Mile 4,Walk-in,13,2,23650,37,8,0,0
+K0358,Commercial Avenue,Walk-in,14,6,7500,22,35,0,0
+K0198,Nkwen,Walk-in,9,14,6650,31,122,1,1
+K0263,Mile 4,Wholesale,12,10,3750,16,9,0,0
+K0151,Commercial Avenue,Walk-in,4,18,8950,9,30,0,0
+K0529,Nkwen,Walk-in,15,13,1800,9,44,0,0
+K0691,Commercial Avenue,Walk-in,7,36,14150,22,50,0,0
+K0181,Nkwen,Walk-in,9,18,16600,11,3,0,0
+K0292,Nkwen,Wholesale,6,8,17700,13,6,0,0
+K0781,Commercial Avenue,Walk-in,5,2,6850,74,165,2,1
+K0952,Commercial Avenue,Walk-in,12,11,7850,44,33,0,0
+K0458,Commercial Avenue,Walk-in,11,5,16700,65,156,1,1
+K0833,Nkwen,Wholesale,3,16,6750,20,21,0,0
+K0559,Mile 4,Wholesale,6,8,12350,33,124,0,1
+K0175,Nkwen,Walk-in,8,10,13050,24,14,0,0
+K1069,Nkwen,Walk-in,9,4,18950,17,108,3,1
+K0651,Commercial Avenue,Walk-in,14,7,6550,5,4,0,0
+K0258,Commercial Avenue,Walk-in,3,8,38150,43,134,1,1
+K1022,Mile 4,Walk-in,7,9,8900,28,119,3,1
+K0878,Nkwen,Walk-in,15,3,10900,19,1,0,0
+K0022,Commercial Avenue,Walk-in,8,18,11900,33,3,0,0
+K0519,Nkwen,Wholesale,8,2,2300,5,69,0,0
+K1139,Nkwen,Wholesale,12,20,17000,1,36,0,0
+K1173,Nkwen,Wholesale,14,1,6600,12,103,3,1
+K0740,Nkwen,Walk-in,11,2,11550,38,5,0,0
+K0482,Mile 4,Walk-in,9,16,31300,41,35,0,0
+K0475,Nkwen,Walk-in,8,9,12150,7,98,1,1
+K1110,Nkwen,Wholesale,3,3,18800,89,180,3,1
+K0119,Commercial Avenue,Walk-in,3,11,8500,1,5,0,0
+K0179,Nkwen,Walk-in,4,14,6450,4,13,0,0
+K1168,Commercial Avenue,Walk-in,2,10,10050,40,4,0,0
+K0338,Mile 4,Wholesale,14,2,1700,49,140,2,1
+K0687,Commercial Avenue,Walk-in,9,7,6400,24,3,0,0
+K0610,Commercial Avenue,Walk-in,7,8,7900,11,102,3,1
+K0298,Nkwen,Walk-in,10,11,25350,4,32,0,0
+K1169,Nkwen,Wholesale,12,4,3250,21,14,0,0
+K0766,Commercial Avenue,Walk-in,8,6,11800,44,21,0,0
+K0675,Commercial Avenue,Walk-in,4,4,25900,64,7,0,0
+K0762,Mile 4,Walk-in,15,6,4750,12,2,0,0
+K0264,Mile 4,Walk-in,3,7,7850,9,22,0,0
+K0110,Commercial Avenue,Wholesale,3,3,3500,19,110,2,1
+K0414,Mile 4,Walk-in,7,12,3400,17,8,0,0
+K0668,Nkwen,Wholesale,11,9,18150,24,115,1,1
+K0319,Commercial Avenue,Walk-in,13,3,11550,28,119,2,1
+K1183,Nkwen,Walk-in,11,8,9700,14,29,0,0
+K0543,Commercial Avenue,Walk-in,4,7,7500,12,103,2,1
+K0720,Mile 4,Walk-in,12,6,13750,24,115,1,1
+K1170,Mile 4,Wholesale,4,3,6600,18,65,0,0
+K0306,Commercial Avenue,Walk-in,2,6,4250,41,40,0,0
+K0650,Commercial Avenue,Walk-in,2,8,13250,10,34,0,0
+K1004,Nkwen,Walk-in,15,2,9550,17,11,0,0
+K0713,Commercial Avenue,Wholesale,13,10,16200,23,11,0,0
+K0942,Nkwen,Walk-in,14,16,19950,71,11,0,0
+K0858,Commercial Avenue,Wholesale,8,1,6150,18,109,3,1
+K0021,Commercial Avenue,Wholesale,10,8,11150,24,21,0,0
+K0510,Commercial Avenue,Walk-in,12,2,8500,17,34,0,0
+K0990,Mile 4,Walk-in,11,2,34600,18,16,0,0
+K0973,Commercial Avenue,Walk-in,12,12,9700,11,62,0,0
+K0733,Nkwen,Walk-in,5,7,14150,44,135,3,1
+K0918,Mile 4,Walk-in,15,4,5850,35,126,2,1
+K0102,Nkwen,Wholesale,5,2,13050,13,104,2,1
+K1162,Nkwen,Walk-in,8,15,14900,2,11,0,0
+K0773,Mile 4,Wholesale,15,4,18450,50,141,3,1
+K0140,Mile 4,Wholesale,11,7,8400,32,56,0,0
+K1160,Commercial Avenue,Walk-in,4,10,11800,15,26,0,0
+K0224,Nkwen,Walk-in,15,5,12950,7,36,0,0
+K0076,Nkwen,Wholesale,7,8,16800,3,1,0,0
+K0858,Commercial Avenue,Wholesale,8,1,6150,18,109,3,1
+K0553,Mile 4,Walk-in,5,9,17850,20,9,0,0
+K0394,Nkwen,Walk-in,5,10,23550,45,136,2,1
+K0461,Mile 4,Walk-in,13,4,21850,27,118,3,1
+K0878,Nkwen,Walk-in,15,3,10900,19,1,0,0
+K0883,Nkwen,Walk-in,14,4,4000,28,21,0,0
+K0801,Commercial Avenue,Wholesale,9,7,13450,21,23,0,0
+K0747,Nkwen,Walk-in,11,9,4000,9,100,2,1
+K0837,Mile 4,Walk-in,9,4,7950,13,104,1,1
+K0474,Mile 4,Wholesale,6,8,4800,28,48,0,0
+K0206,Nkwen,Walk-in,13,17,8100,87,59,0,0
+K0644,Nkwen,Walk-in,5,6,6550,16,6,0,0
+K1187,Commercial Avenue,Walk-in,7,2,9900,43,41,0,0
+K0589,Mile 4,Walk-in,9,12,5300,13,23,0,0
+K0038,Commercial Avenue,Walk-in,12,3,8200,23,47,0,0
+K0848,Commercial Avenue,Walk-in,12,9,8850,14,24,0,0
+K1068,Nkwen,Walk-in,15,13,5850,7,11,0,0
+K0361,Commercial Avenue,Walk-in,6,6,19100,20,111,3,1
+K0527,Nkwen,Walk-in,11,4,10600,59,18,0,0
+K0832,Commercial Avenue,Wholesale,6,2,13350,9,8,0,0
+K0574,Mile 4,Wholesale,13,19,9350,12,2,0,0
+K1051,Mile 4,Walk-in,7,10,12500,28,22,0,0
+K0098,Commercial Avenue,Walk-in,8,2,6000,16,16,0,0
+K1171,Mile 4,Wholesale,15,9,10950,89,180,1,1
+K0709,Commercial Avenue,Walk-in,13,8,19950,12,15,0,0
+K0596,Commercial Avenue,Walk-in,14,5,14700,30,121,2,1
+K0125,Nkwen,Wholesale,9,4,29600,11,102,1,1
+K0624,Mile 4,Walk-in,3,5,13900,7,8,0,0
+K0724,Nkwen,Walk-in,4,1,4300,19,110,1,1
+K0054,Mile 4,Wholesale,5,2,9500,1,23,0,0
+K1087,Commercial Avenue,Walk-in,5,1,10200,8,31,0,0
+K1186,Nkwen,Walk-in,9,1,11750,53,7,0,0
+K0111,Mile 4,Wholesale,4,8,4900,13,31,0,0
+K0396,Commercial Avenue,Walk-in,9,7,5650,6,19,0,0
+K0840,Nkwen,Walk-in,5,3,5450,4,41,0,0
+K1188,Mile 4,Walk-in,3,19,12650,26,1,0,0
+K0185,Mile 4,Wholesale,13,9,20150,11,11,0,0
+K1099,Commercial Avenue,Walk-in,6,2,12350,12,103,3,1
+K0056,Nkwen,Walk-in,12,14,12350,13,18,0,0
+K1166,Nkwen,Walk-in,14,29,8300,10,10,0,0
+K0375,Nkwen,Walk-in,2,4,16200,2,7,0,0
+K0798,Mile 4,Walk-in,4,5,6100,35,126,1,1
+K0935,Nkwen,Walk-in,14,11,18750,40,131,0,1
+K0166,Commercial Avenue,Walk-in,8,19,10450,5,31,0,0
+K1130,Mile 4,Walk-in,11,3,10500,49,140,1,1
+K0926,Nkwen,Walk-in,2,4,9550,19,22,0,0
+K0765,Commercial Avenue,Wholesale,13,3,8450,21,29,0,0
+K0780,Commercial Avenue,Walk-in,8,3,2650,30,121,1,1
+K0116,Commercial Avenue,Walk-in,4,10,15300,69,160,1,1
+K0683,Mile 4,Walk-in,10,5,5100,9,100,1,1
+K0311,Mile 4,Walk-in,11,18,4600,10,90,0,0
+K0265,Commercial Avenue,Walk-in,7,12,6450,47,26,0,0
+K0476,Nkwen,Walk-in,5,2,4650,46,137,0,1
+K0421,Nkwen,Walk-in,15,33,11100,46,41,0,0
+K0199,Nkwen,Walk-in,3,2,4200,7,50,0,0
+K0555,Nkwen,Walk-in,8,3,6000,39,27,0,0
+K1154,Nkwen,Walk-in,13,8,4100,39,14,0,0
+K0929,Mile 4,Wholesale,4,8,28100,29,7,0,0
+K0055,Nkwen,Walk-in,6,5,3050,43,38,0,0
+K0219,Nkwen,Walk-in,4,10,20750,56,38,0,0
+K0212,Mile 4,Walk-in,3,11,20350,29,120,1,1
+K0635,Nkwen,Walk-in,3,8,12250,22,17,0,0
+K0643,Commercial Avenue,Walk-in,7,11,19050,14,26,0,0
+K0907,Commercial Avenue,Walk-in,9,9,2650,4,30,0,0
+K0997,Commercial Avenue,Walk-in,15,10,11700,76,21,0,0
+K0712,Nkwen,Wholesale,4,4,8550,15,106,2,1
+K0055,Nkwen,Walk-in,6,5,3050,43,38,0,0
+K0532,Nkwen,Wholesale,4,4,18200,12,8,0,0
+K1118,Nkwen,Walk-in,13,16,6650,71,40,0,0
+K0649,Mile 4,Walk-in,11,7,9400,59,150,2,1
+K0005,Mile 4,Wholesale,14,4,3950,56,57,0,0
+K0996,Nkwen,Walk-in,5,10,26950,31,122,2,1
+K0014,Commercial Avenue,Wholesale,2,6,3900,47,138,2,1
+K0571,Commercial Avenue,Walk-in,12,5,33900,50,141,3,1
+K0688,Commercial Avenue,Walk-in,13,11,23050,55,146,2,1
+K1196,Nkwen,Walk-in,5,3,4750,22,113,1,1
+K0330,Nkwen,Wholesale,2,5,3750,22,11,0,0
+K0892,Mile 4,Wholesale,6,3,17950,49,140,0,1
+K0493,Commercial Avenue,Walk-in,3,6,7250,17,1,0,0
+K0719,Commercial Avenue,Walk-in,6,13,19950,11,83,0,0
+K0099,Nkwen,Walk-in,4,7,5100,18,109,1,1
+K0910,Mile 4,Walk-in,6,12,17550,50,23,0,0
+K0226,Commercial Avenue,Walk-in,3,10,10900,2,5,1,0
+K1131,Nkwen,Walk-in,14,10,7200,4,2,0,0
+K0148,Nkwen,Walk-in,7,5,13850,37,128,2,1
+K0792,Mile 4,Walk-in,3,11,14700,15,106,0,1
+K0954,Mile 4,Walk-in,9,4,18450,31,7,0,0
+K0255,Mile 4,Walk-in,13,8,5300,3,25,0,0
+K0866,Mile 4,Walk-in,8,10,16800,18,32,0,0
+K0107,Nkwen,Wholesale,11,7,13750,56,147,3,1
+K0566,Commercial Avenue,Wholesale,2,8,9150,4,20,0,0
+K0393,Nkwen,Walk-in,15,5,15050,26,47,0,0
+K1135,Mile 4,Walk-in,10,14,9800,43,134,2,1
+K0611,Nkwen,Walk-in,14,4,3600,25,16,0,0
+K0231,Mile 4,Wholesale,13,6,15200,4,10,0,0
+K0147,Commercial Avenue,Wholesale,2,5,28600,38,15,0,0
+K0752,Commercial Avenue,Walk-in,9,7,21050,23,114,1,1
+K1020,Mile 4,Walk-in,2,11,20100,5,96,1,1
+K0168,Mile 4,Walk-in,10,9,12000,1,6,0,0
+K0957,Commercial Avenue,Walk-in,5,9,10900,26,117,1,1
+K0053,Commercial Avenue,Walk-in,5,4,31750,67,158,3,1
+K0599,Mile 4,Walk-in,10,3,5100,59,150,3,1
+K0809,Nkwen,Walk-in,5,6,10150,24,115,2,1
+K0951,Commercial Avenue,Walk-in,10,7,5500,19,110,1,1
+K0400,Commercial Avenue,Walk-in,7,6,5900,53,45,0,0
+K1120,Commercial Avenue,Wholesale,10,6,7400,37,128,2,1
+K0652,Nkwen,Walk-in,14,7,4800,29,3,0,0
+K0859,Nkwen,Walk-in,14,4,7300,78,169,2,1
+K0469,Mile 4,Walk-in,6,9,15900,38,129,1,1
+K1143,Mile 4,Walk-in,13,1,9550,53,144,1,1
+K0643,Commercial Avenue,Walk-in,7,11,19050,14,26,0,0
+K0348,Nkwen,Wholesale,12,3,33300,38,129,2,1
+K0281,Mile 4,Walk-in,9,3,6750,28,119,2,1
+K0991,Commercial Avenue,Walk-in,15,10,9150,62,22,0,0
+K0859,Nkwen,Walk-in,14,4,7300,78,169,2,1
+K0716,Mile 4,Wholesale,7,11,13700,24,10,0,0
+K0010,Nkwen,Walk-in,7,8,38600,16,107,1,1
+K0741,Mile 4,Wholesale,9,5,6900,58,149,1,1
+K0271,Commercial Avenue,Walk-in,14,4,3550,8,8,0,0
+K1125,Nkwen,Walk-in,15,5,28900,31,3,1,0
+K0286,Commercial Avenue,Walk-in,6,4,10750,16,49,0,0
+K0542,Mile 4,Walk-in,2,15,3700,19,42,0,0
+K0742,Mile 4,Walk-in,5,5,5800,20,15,0,0
+K0445,Mile 4,Walk-in,2,2,3700,17,108,1,1
+K0452,Nkwen,Wholesale,6,7,7700,22,31,0,0
+K0831,Mile 4,Walk-in,5,4,9800,1,2,0,0
+K0104,Commercial Avenue,Walk-in,11,2,18650,15,12,0,0
+K0628,Commercial Avenue,Walk-in,15,2,5850,38,129,3,1
+K0100,Mile 4,Wholesale,3,3,10400,14,47,0,0
+K0782,Nkwen,Walk-in,2,15,7800,27,8,0,0
+K0804,Nkwen,Walk-in,4,6,15500,17,14,0,0
+K0856,Nkwen,Walk-in,8,3,2700,12,44,0,0
+K1146,Mile 4,Walk-in,11,3,2800,7,4,0,0
+K0496,Mile 4,Walk-in,7,1,20150,25,116,2,1
+K0433,Nkwen,Wholesale,12,3,5550,1,54,0,0
+K0143,Nkwen,Walk-in,7,9,3800,67,158,3,1
+K0828,Mile 4,Wholesale,5,12,8000,8,13,1,0
+K0167,Nkwen,Walk-in,5,5,4350,30,121,2,1
+K0162,Commercial Avenue,Walk-in,10,17,14050,32,45,0,0
+K1041,Nkwen,Walk-in,8,5,3800,14,105,3,1
+K0008,Mile 4,Walk-in,13,3,16000,15,33,0,0
+K0174,Nkwen,Walk-in,4,9,5350,2,19,0,0
+K0447,Nkwen,Walk-in,6,2,2000,4,45,0,0
+K1089,Nkwen,Walk-in,9,7,6550,9,13,0,0
+K0867,Commercial Avenue,Wholesale,13,16,8650,49,140,0,1
+K0580,Nkwen,Walk-in,4,5,5700,23,11,0,0
+K1071,Commercial Avenue,Wholesale,4,2,10750,10,52,0,0
+K0205,Commercial Avenue,Walk-in,13,21,7650,83,14,0,0
+K0903,Commercial Avenue,Walk-in,9,1,11100,28,119,3,1
+K0581,Commercial Avenue,Walk-in,7,2,5700,13,8,0,0
+K0173,Mile 4,Wholesale,13,9,12000,15,106,3,1
+K0486,Mile 4,Wholesale,8,7,9450,11,102,1,1
+K1001,Mile 4,Walk-in,6,8,17200,40,131,1,1
+K0645,Nkwen,Walk-in,11,6,24850,5,14,0,0
+K0172,Nkwen,Walk-in,10,4,38450,9,5,0,0
+K0479,Mile 4,Walk-in,8,12,10650,24,40,0,0
+K0860,Nkwen,Walk-in,11,10,7200,32,37,0,0
+K1161,Nkwen,Walk-in,4,4,12200,3,32,0,0
+K0004,Nkwen,Walk-in,4,3,16750,29,5,0,0
+K0532,Nkwen,Wholesale,4,4,18200,12,8,0,0
+K0359,Nkwen,Wholesale,10,5,7550,64,155,3,1
+K0429,Commercial Avenue,Wholesale,6,4,18350,33,124,1,1
+K0277,Nkwen,Walk-in,6,13,16950,16,26,0,0
+K0267,Commercial Avenue,Walk-in,2,4,13000,29,120,1,1
+K0750,Nkwen,Walk-in,9,3,2550,1,67,0,0
+K0253,Nkwen,Walk-in,6,8,10400,12,103,1,1
+K0031,Mile 4,Wholesale,2,9,11550,45,136,0,1
+K0446,Commercial Avenue,Walk-in,3,2,31000,48,139,3,1
+K0761,Commercial Avenue,Wholesale,3,3,8100,54,6,0,0
+K0374,Commercial Avenue,Walk-in,11,8,8450,17,21,0,0
+K1148,Nkwen,Wholesale,12,9,7800,28,119,2,1
+K0618,Nkwen,Walk-in,3,13,13050,2,39,0,0
+K0732,Mile 4,Walk-in,11,9,13300,25,20,0,0
+K0831,Mile 4,Walk-in,5,4,9800,1,2,0,0
+K0343,Nkwen,Walk-in,3,6,13550,4,25,0,0
+K0541,Mile 4,Walk-in,5,3,8750,1,92,2,1
+K0531,Commercial Avenue,Walk-in,9,4,22000,14,53,0,0
+K0945,Nkwen,Walk-in,5,9,6850,7,69,0,0
+K0392,Nkwen,Walk-in,2,6,18200,16,49,0,0
+K0229,Mile 4,Walk-in,3,10,15500,27,60,0,0
+K1086,Nkwen,Walk-in,10,3,11350,27,34,0,0
+K0518,Mile 4,Walk-in,3,8,13200,8,32,0,0
+K0480,Nkwen,Walk-in,5,3,13650,19,110,1,1
+K0800,Mile 4,Walk-in,11,14,20750,17,20,0,0
+K0035,Nkwen,Walk-in,10,17,4450,76,29,0,0
+K0009,Nkwen,Walk-in,4,7,3650,8,99,1,1
+K0232,Commercial Avenue,Wholesale,5,7,16700,24,115,0,1
+K0441,Nkwen,Walk-in,2,9,5250,17,108,3,1
+K0526,Commercial Avenue,Walk-in,12,6,23300,22,9,0,0
+K0625,Commercial Avenue,Walk-in,14,5,7200,11,35,0,0
+K1199,Nkwen,Wholesale,14,15,16350,9,17,0,0
+K0095,Nkwen,Walk-in,15,4,17100,13,69,0,0
+K0544,Commercial Avenue,Walk-in,2,5,14400,56,147,3,1
+K0680,Nkwen,Walk-in,6,3,7600,16,107,0,1
+K0971,Commercial Avenue,Walk-in,14,15,10650,89,13,0,0
+K0595,Mile 4,Walk-in,14,3,14450,16,35,0,0
+K0210,Nkwen,Walk-in,13,7,14400,19,36,0,0
+K0282,Nkwen,Walk-in,8,11,12300,7,98,1,1
+K0390,Nkwen,Walk-in,6,11,4950,18,34,0,0
+K0949,Mile 4,Walk-in,13,6,7800,52,143,1,1
+K0252,Nkwen,Walk-in,8,4,16750,87,178,2,1
+K1091,Nkwen,Walk-in,6,4,8950,27,32,0,0
+K0891,Nkwen,Walk-in,3,10,9200,22,113,2,1
+K0362,Commercial Avenue,Walk-in,11,7,10800,23,6,0,0
+K0521,Commercial Avenue,Walk-in,5,15,21100,11,38,0,0
+K1037,Nkwen,Wholesale,9,13,5150,28,4,0,0
+K0114,Mile 4,Walk-in,5,12,9250,5,21,0,0
+K0669,Nkwen,Walk-in,15,7,8200,15,106,0,1
+K0225,Nkwen,Walk-in,8,4,19850,1,92,1,1
+K0877,Mile 4,Walk-in,4,8,5050,34,29,0,0
+K0141,Commercial Avenue,Walk-in,6,2,4100,19,8,0,0
+K1021,Commercial Avenue,Walk-in,12,13,11500,31,122,1,1
+K1014,Commercial Avenue,Walk-in,6,11,7300,19,42,0,0
+K0102,Nkwen,Wholesale,5,2,13050,13,104,2,1
+K0754,Commercial Avenue,Walk-in,2,8,11700,34,45,0,0
+K0214,Nkwen,Walk-in,7,15,11800,15,22,0,0
+K0958,Mile 4,Wholesale,15,8,32900,21,13,0,0
+K0682,Commercial Avenue,Walk-in,10,9,5650,7,40,0,0
+K0568,Mile 4,Wholesale,2,8,13600,21,90,0,0
+K0069,Mile 4,Wholesale,3,5,6150,6,27,0,0
+K0086,Commercial Avenue,Walk-in,15,5,3600,18,12,0,0
+K0913,Nkwen,Walk-in,6,5,6900,5,1,0,0
+K0467,Commercial Avenue,Walk-in,15,21,8700,15,106,1,1
+K0880,Nkwen,Walk-in,11,4,7500,6,25,0,0
+K0430,Commercial Avenue,Walk-in,13,13,7850,6,16,1,0
+K0418,Nkwen,Walk-in,4,4,9700,8,99,1,1
+K0413,Nkwen,Wholesale,11,4,18400,26,10,0,0
+K0197,Mile 4,Walk-in,15,5,18100,36,35,0,0
+K0285,Commercial Avenue,Walk-in,3,3,5550,31,18,0,0
+K1136,Nkwen,Walk-in,10,1,21800,58,15,0,0
+K0667,Mile 4,Walk-in,12,6,8750,71,162,3,1
+K0685,Commercial Avenue,Walk-in,6,3,5750,30,10,0,0
+K0381,Nkwen,Wholesale,12,8,6150,30,8,0,0
+K1013,Nkwen,Walk-in,2,4,14950,25,19,0,0
+K0834,Mile 4,Walk-in,13,14,8350,59,150,2,1
+K0291,Nkwen,Walk-in,4,7,13350,43,21,0,0
+K0360,Nkwen,Walk-in,3,7,7700,1,8,0,0
+K0365,Commercial Avenue,Wholesale,15,2,22900,22,15,0,0
+K0525,Nkwen,Walk-in,13,7,6500,83,35,0,0
+K0575,Nkwen,Walk-in,5,3,4700,57,148,1,1
+K0694,Commercial Avenue,Walk-in,8,4,4450,53,144,3,1
+K0705,Nkwen,Walk-in,15,10,19750,26,117,1,1
+K0113,Mile 4,Walk-in,15,9,9200,9,37,0,0
+K1127,Mile 4,Walk-in,5,7,15450,26,64,0,0
+K0415,Mile 4,Walk-in,3,5,8050,25,116,1,1
+K0590,Mile 4,Walk-in,14,19,17000,4,18,0,0
+K0071,Commercial Avenue,Walk-in,7,16,13050,19,31,0,0
+K0487,Commercial Avenue,Walk-in,5,5,5300,5,21,0,0
+K1077,Commercial Avenue,Walk-in,6,8,18800,55,146,1,1
+K1053,Mile 4,Wholesale,13,23,12500,21,34,1,0
+K1090,Nkwen,Walk-in,14,6,4200,9,100,1,1
+K0875,Nkwen,Wholesale,5,8,7400,28,14,0,0
+K0844,Nkwen,Walk-in,13,9,9750,16,27,0,0
+K0967,Commercial Avenue,Walk-in,15,9,5250,34,30,0,0
+K0595,Mile 4,Walk-in,14,3,14450,16,35,0,0
+K0928,Mile 4,Wholesale,11,17,20600,23,6,0,0
+K0309,Commercial Avenue,Wholesale,5,2,10350,13,55,0,0
+K0059,Mile 4,Wholesale,3,6,15200,25,116,3,1
+K0160,Mile 4,Wholesale,11,7,3650,36,33,0,0
+K0286,Commercial Avenue,Walk-in,6,4,10750,16,49,0,0
+K0187,Mile 4,Wholesale,12,3,3500,43,28,0,0
+K0245,Mile 4,Walk-in,13,9,7250,27,52,0,0
+K0549,Commercial Avenue,Wholesale,11,8,13350,8,14,0,0
+K0158,Commercial Avenue,Walk-in,9,9,11000,26,117,3,1
+K0127,Mile 4,Walk-in,12,3,6400,61,152,2,1
+K0323,Nkwen,Walk-in,12,9,12700,9,30,0,0
+K1084,Commercial Avenue,Walk-in,4,5,9100,42,46,0,0
+K0805,Mile 4,Walk-in,2,7,21700,43,134,1,1
+K0778,Mile 4,Wholesale,7,7,5250,25,6,0,0
+K1128,Commercial Avenue,Wholesale,9,5,13450,22,90,0,0
+K0152,Mile 4,Walk-in,15,8,13150,8,99,3,1
+K0281,Mile 4,Walk-in,9,3,6750,28,119,2,1
+K0846,Commercial Avenue,Walk-in,3,17,16200,48,20,0,0
+K1154,Nkwen,Walk-in,13,8,4100,39,14,0,0
+K0274,Nkwen,Walk-in,11,4,5250,12,32,0,0
+K0876,Nkwen,Wholesale,13,24,4500,25,9,0,0
+K0183,Nkwen,Walk-in,5,6,18650,22,16,0,0
+K0475,Nkwen,Walk-in,8,9,12150,7,98,1,1
+K1076,Commercial Avenue,Wholesale,7,2,4000,5,10,0,0
+K0463,Nkwen,Walk-in,6,31,3250,21,11,0,0
+K0090,Commercial Avenue,Walk-in,14,17,4950,34,31,0,0
+K0604,Commercial Avenue,Walk-in,5,16,32000,9,42,0,0
+K0051,Commercial Avenue,Walk-in,2,2,13000,13,104,3,1
+K0854,Nkwen,Walk-in,15,12,7500,45,7,0,0
+K0416,Mile 4,Wholesale,7,9,11050,32,123,1,1
+K0677,Nkwen,Walk-in,9,6,11350,40,29,0,0
+K0535,Mile 4,Walk-in,3,1,28550,46,137,3,1
+K0235,Mile 4,Wholesale,3,13,4800,37,128,1,1
+K0681,Nkwen,Walk-in,15,13,13950,10,15,0,0
+K0582,Commercial Avenue,Walk-in,6,7,6400,14,105,3,1
+K0402,Mile 4,Walk-in,5,10,16300,45,20,0,0
+K0699,Mile 4,Walk-in,2,9,5600,15,3,0,0
+K0439,Nkwen,Walk-in,13,2,16100,37,128,1,1
+K0528,Nkwen,Walk-in,8,6,5150,1,21,0,0
+K0970,Nkwen,Walk-in,3,10,4150,53,144,1,1
+K0718,Nkwen,Wholesale,12,2,13550,3,2,0,0
+K1176,Commercial Avenue,Walk-in,3,11,10950,18,30,0,0
+K0133,Mile 4,Walk-in,5,9,7250,23,3,0,0
+K0739,Mile 4,Walk-in,11,5,3750,34,125,1,1
+K0030,Nkwen,Walk-in,14,11,11250,20,20,0,0
+K0640,Nkwen,Wholesale,6,7,17400,62,20,0,0
+K0239,Nkwen,Walk-in,2,15,11150,34,5,0,0
+K0324,Commercial Avenue,Walk-in,13,22,14400,9,43,0,0
+K0629,Nkwen,Walk-in,14,1,31750,81,172,1,1
+K0306,Commercial Avenue,Walk-in,2,6,4250,41,40,0,0
+K0770,Nkwen,Wholesale,14,6,14600,38,8,0,0
+K0014,Commercial Avenue,Wholesale,2,6,3900,47,138,2,1
+K0956,Nkwen,Walk-in,12,6,10250,3,27,0,0
+K1021,Commercial Avenue,Walk-in,12,13,11500,31,122,1,1
+K0380,Commercial Avenue,Walk-in,3,7,3500,32,123,3,1
+K0748,Commercial Avenue,Walk-in,8,2,9350,34,5,0,0
+K1055,Mile 4,Walk-in,6,6,3950,2,40,0,0
+K0351,Commercial Avenue,Walk-in,4,8,7400,16,107,3,1
+K0052,Mile 4,Walk-in,3,3,8850,21,2,0,0
+K0508,Commercial Avenue,Walk-in,4,9,17050,34,21,0,0
+K1061,Mile 4,Walk-in,8,4,14000,32,14,0,0
+K1103,Mile 4,Walk-in,5,15,9200,12,15,0,0
+K1038,Mile 4,Walk-in,3,6,4300,6,19,0,0
+K1083,Commercial Avenue,Walk-in,4,8,3550,5,7,0,0
+K0576,Nkwen,Walk-in,7,9,8350,20,18,0,0
+K0234,Mile 4,Walk-in,5,7,23650,55,146,3,1
+K0782,Nkwen,Walk-in,2,15,7800,27,8,0,0
+K0744,Nkwen,Walk-in,4,5,5900,24,15,0,0
+K0479,Mile 4,Walk-in,8,12,10650,24,40,0,0
+K1000,Commercial Avenue,Wholesale,9,6,3900,57,3,0,0
+K0194,Nkwen,Wholesale,9,1,9050,77,28,0,0
+K0405,Mile 4,Walk-in,8,3,34850,35,126,1,1
+K1070,Nkwen,Walk-in,6,2,32250,35,126,1,1
+K0884,Nkwen,Walk-in,12,14,21000,46,27,0,0
+K0488,Mile 4,Walk-in,12,5,8500,43,134,2,1
+K1049,Nkwen,Walk-in,8,5,13350,48,31,0,0
+K0472,Nkwen,Wholesale,2,10,8400,11,102,2,1
+K0257,Commercial Avenue,Walk-in,7,12,17250,21,28,0,0
+K0895,Mile 4,Walk-in,3,11,6100,28,12,0,0
+K0499,Commercial Avenue,Walk-in,13,4,7800,4,29,0,0
+K0139,Nkwen,Walk-in,6,2,23950,42,133,1,1
+K0492,Nkwen,Wholesale,11,14,8000,29,14,0,0
+K1147,Nkwen,Walk-in,4,7,13200,28,119,2,1
+K0579,Mile 4,Walk-in,10,5,6900,37,20,0,0
+K0707,Nkwen,Walk-in,13,3,3950,12,103,0,1
+K0207,Mile 4,Walk-in,7,11,4600,7,98,2,1
+K0460,Mile 4,Wholesale,15,8,16800,33,15,0,0
+K0849,Nkwen,Walk-in,8,6,9550,23,114,0,1
+K0206,Nkwen,Walk-in,13,17,8100,87,59,0,0
+K0001,Nkwen,Wholesale,3,4,14400,14,105,2,1
+K0227,Nkwen,Walk-in,7,9,14000,4,95,1,1
+K1161,Nkwen,Walk-in,4,4,12200,3,32,0,0
+K0250,Nkwen,Wholesale,14,2,3200,69,160,1,1
+K0890,Nkwen,Walk-in,13,3,4700,17,12,0,0
+K1133,Mile 4,Walk-in,15,13,4000,13,10,0,0
+K0706,Nkwen,Walk-in,7,4,9550,14,105,1,1
+K0980,Nkwen,Walk-in,5,12,15600,64,155,1,1
+K1030,Nkwen,Walk-in,13,7,40300,44,18,0,0
+K0284,Nkwen,Walk-in,8,9,12200,37,59,0,0
+K0314,Nkwen,Walk-in,8,10,8900,56,19,0,0
+K0597,Commercial Avenue,Walk-in,6,1,9250,6,97,2,1
+K0060,Mile 4,Walk-in,3,8,3900,21,4,0,0
+K0048,Mile 4,Walk-in,2,5,13850,55,146,1,1
+K0833,Nkwen,Wholesale,3,16,6750,20,21,0,0
+K0557,Nkwen,Walk-in,8,17,48850,11,102,1,1
+K0987,Commercial Avenue,Walk-in,14,4,4400,5,3,0,0
+K0970,Nkwen,Walk-in,3,10,4150,53,144,1,1
+K0509,Commercial Avenue,Walk-in,14,10,53300,5,20,0,0
+K0632,Mile 4,Walk-in,14,14,7350,25,28,0,0
+K0759,Nkwen,Walk-in,2,14,16000,18,87,0,0
+K0979,Nkwen,Walk-in,10,1,24850,63,154,2,1
+K1055,Mile 4,Walk-in,6,6,3950,2,40,0,0
+K0313,Mile 4,Wholesale,14,2,9750,18,11,0,0
+K0092,Commercial Avenue,Walk-in,8,3,5700,4,56,0,0
+K0722,Nkwen,Walk-in,15,5,31000,2,93,1,1
+K0337,Commercial Avenue,Wholesale,15,10,2050,61,11,0,0
+K0735,Commercial Avenue,Walk-in,2,3,8550,3,35,0,0
+K0812,Nkwen,Walk-in,7,4,7350,25,36,1,0
+K0460,Mile 4,Wholesale,15,8,16800,33,15,0,0
+K0938,Mile 4,Wholesale,6,18,7050,87,178,3,1
+K0850,Commercial Avenue,Walk-in,6,21,7900,13,49,0,0
+K0384,Nkwen,Walk-in,8,5,37650,5,17,0,0
+K0018,Commercial Avenue,Walk-in,9,11,19300,10,6,0,0
+K0956,Nkwen,Walk-in,12,6,10250,3,27,0,0
+K1039,Mile 4,Walk-in,4,5,11850,15,106,2,1
+K1067,Nkwen,Wholesale,14,5,3900,41,35,0,0
+K0047,Nkwen,Wholesale,7,9,10550,18,34,0,0
+K0988,Mile 4,Walk-in,6,10,5900,37,128,0,1
+K1015,Mile 4,Walk-in,3,7,10750,56,147,2,1
+K0572,Commercial Avenue,Wholesale,6,1,5500,40,131,1,1
+K0453,Commercial Avenue,Wholesale,14,3,17350,7,40,0,0
+K0126,Commercial Avenue,Walk-in,12,4,18350,21,4,0,0
+K0512,Nkwen,Walk-in,2,3,15350,2,16,0,0
+K0077,Commercial Avenue,Walk-in,15,8,9650,41,132,2,1
+K0931,Commercial Avenue,Walk-in,7,2,4000,42,61,0,0
+K0142,Commercial Avenue,Walk-in,9,14,11900,71,162,1,1
+K1020,Mile 4,Walk-in,2,11,20100,5,96,1,1
+K0586,Mile 4,Walk-in,4,9,11650,12,103,2,1
+K0819,Mile 4,Walk-in,7,14,4600,19,11,0,0
+K0891,Nkwen,Walk-in,3,10,9200,22,113,2,1
+K0788,Commercial Avenue,Wholesale,3,7,13000,29,120,2,1
+K0556,Mile 4,Wholesale,4,7,30650,26,117,1,1
+K1177,Nkwen,Walk-in,2,18,7750,16,12,0,0
+K1057,Commercial Avenue,Wholesale,4,8,14450,61,152,2,1
+K0016,Commercial Avenue,Walk-in,12,8,34550,8,76,0,0
+K0436,Nkwen,Walk-in,15,28,13400,17,61,0,0
+K0499,Commercial Avenue,Walk-in,13,4,7800,4,29,0,0
+K0620,Nkwen,Walk-in,9,9,10400,17,10,0,0
+K0451,Nkwen,Walk-in,3,12,2800,4,40,0,0
+K0767,Nkwen,Walk-in,15,8,7250,61,67,0,0
+K0036,Nkwen,Walk-in,4,5,7650,14,105,2,1
+K0948,Mile 4,Walk-in,6,2,23550,21,112,2,1
+K0340,Nkwen,Walk-in,12,7,1950,47,35,0,0
+K1197,Mile 4,Walk-in,13,4,7250,15,36,0,0
+K0982,Mile 4,Walk-in,6,13,12250,31,21,0,0
+K0242,Mile 4,Walk-in,5,11,25100,1,46,0,0
+K0530,Mile 4,Wholesale,10,5,4100,20,60,0,0
+K0344,Nkwen,Walk-in,3,2,5200,41,33,1,0
+K1181,Mile 4,Walk-in,7,14,5950,42,36,0,0
+K1084,Commercial Avenue,Walk-in,4,5,9100,42,46,0,0
+K0887,Mile 4,Walk-in,8,5,27300,20,111,3,1
+K0507,Nkwen,Wholesale,5,4,5400,88,179,0,1
+K0954,Mile 4,Walk-in,9,4,18450,31,7,0,0
+K0216,Mile 4,Walk-in,6,26,13100,59,11,0,0
+K0209,Commercial Avenue,Wholesale,7,14,6550,23,17,0,0
+K0946,Nkwen,Walk-in,11,24,6100,68,5,0,0
+K0065,Commercial Avenue,Walk-in,10,1,13400,8,20,0,0
+K0011,Nkwen,Walk-in,14,12,5200,9,32,0,0
+K1023,Mile 4,Walk-in,4,4,5900,17,108,0,1
+K0253,Nkwen,Walk-in,6,8,10400,12,103,1,1
+K0604,Commercial Avenue,Walk-in,5,16,32000,9,42,0,0
+K0806,Nkwen,Walk-in,4,1,9800,2,10,0,0
+K0780,Commercial Avenue,Walk-in,8,3,2650,30,121,1,1
+K1125,Nkwen,Walk-in,15,5,28900,31,3,1,0
+K1192,Commercial Avenue,Walk-in,6,15,7650,16,107,3,1
+K0315,Nkwen,Wholesale,4,2,14200,5,96,1,1
+K0519,Nkwen,Wholesale,8,2,2300,5,69,0,0
+K0466,Mile 4,Walk-in,6,6,13100,12,103,2,1
+K0932,Mile 4,Walk-in,7,16,9550,18,17,0,0
+K0964,Nkwen,Walk-in,2,5,1900,87,178,1,1
+K0843,Commercial Avenue,Walk-in,3,5,3150,7,27,0,0
+K0368,Commercial Avenue,Walk-in,12,7,7250,20,111,0,1
+K0146,Mile 4,Walk-in,10,8,6000,27,118,1,1
+K0363,Nkwen,Walk-in,10,4,16350,17,62,0,0
+K0631,Nkwen,Walk-in,3,9,22850,28,58,0,0
+K0091,Mile 4,Walk-in,15,4,5200,10,22,0,0
+K0322,Commercial Avenue,Walk-in,15,2,10000,14,10,0,0
+K0186,Nkwen,Wholesale,7,6,11650,49,140,2,1
+K0925,Mile 4,Walk-in,3,12,16300,23,114,3,1
+K1157,Mile 4,Wholesale,8,2,19600,22,5,0,0
+K0869,Commercial Avenue,Walk-in,11,8,11700,14,5,0,0
+K0757,Commercial Avenue,Walk-in,13,11,5700,34,12,0,0
+K0120,Nkwen,Wholesale,13,16,2150,84,9,0,0
+K1063,Nkwen,Walk-in,11,7,5300,63,154,1,1
+K0841,Commercial Avenue,Walk-in,5,6,7450,25,19,1,0
+K0494,Nkwen,Walk-in,13,6,11800,48,139,2,1
+K0444,Mile 4,Walk-in,13,2,13650,22,113,1,1
+K0339,Commercial Avenue,Walk-in,2,6,9500,19,12,0,0
+K1109,Mile 4,Walk-in,12,12,15150,27,21,0,0
+K0225,Nkwen,Walk-in,8,4,19850,1,92,1,1
+K0020,Mile 4,Walk-in,8,18,17400,17,16,0,0
+K1097,Nkwen,Walk-in,14,7,11400,53,31,0,0
+K0419,Nkwen,Wholesale,12,9,53900,15,66,0,0
+K1100,Mile 4,Walk-in,5,8,5200,3,94,2,1
+K0992,Nkwen,Walk-in,9,26,10750,22,12,0,0
+K0386,Commercial Avenue,Walk-in,12,2,4750,20,111,1,1
+K0930,Commercial Avenue,Walk-in,13,10,3900,27,34,0,0
+K0453,Commercial Avenue,Wholesale,14,3,17350,7,40,0,0
+K0265,Commercial Avenue,Walk-in,7,12,6450,47,26,0,0
+K1065,Mile 4,Walk-in,14,1,15650,64,155,1,1
+K0161,Nkwen,Walk-in,13,2,2950,39,130,1,1
+K0111,Mile 4,Wholesale,4,8,4900,13,31,0,0
+K0304,Commercial Avenue,Wholesale,9,15,5500,34,12,0,0
+K0061,Commercial Avenue,Walk-in,14,10,4650,20,31,0,0
+K0049,Mile 4,Walk-in,4,5,4700,10,22,0,0
+K0510,Commercial Avenue,Walk-in,12,2,8500,17,34,0,0
+K0019,Mile 4,Walk-in,4,25,3950,20,45,1,0
+K1068,Nkwen,Walk-in,15,13,5850,7,11,0,0
+K0419,Nkwen,Wholesale,12,9,53900,15,66,0,0
+K0935,Nkwen,Walk-in,14,11,18750,40,131,0,1
+K1115,Nkwen,Walk-in,5,6,11450,13,104,2,1
+K0886,Nkwen,Wholesale,2,6,8000,9,71,0,0
+K0276,Commercial Avenue,Wholesale,6,9,27000,8,2,0,0
+K0115,Nkwen,Walk-in,9,4,7850,31,42,0,0
+K0205,Commercial Avenue,Walk-in,13,21,7650,83,14,0,0
+K0728,Nkwen,Walk-in,7,6,29950,26,54,0,0
+K1156,Commercial Avenue,Walk-in,11,23,9650,12,6,0,0
+K0002,Mile 4,Walk-in,7,4,21900,8,99,1,1
+K0228,Nkwen,Walk-in,4,9,6250,47,138,1,1
+K0134,Nkwen,Walk-in,4,9,11350,24,4,0,0
+K0249,Commercial Avenue,Walk-in,7,9,25200,40,131,1,1
+K0570,Mile 4,Walk-in,6,8,23950,10,34,0,0
+K0497,Nkwen,Wholesale,11,8,14200,16,60,0,0
+K0961,Commercial Avenue,Wholesale,5,4,10600,54,21,0,0
+K0336,Nkwen,Walk-in,10,4,7750,22,113,2,1
+K0440,Nkwen,Walk-in,5,8,5550,30,11,0,0
+K0624,Mile 4,Walk-in,3,5,13900,7,8,0,0
+K1167,Nkwen,Walk-in,12,8,19750,7,32,0,0
+K0786,Mile 4,Walk-in,12,8,14050,22,30,0,0
+K0813,Mile 4,Walk-in,5,2,3650,24,6,0,0
+K1052,Mile 4,Walk-in,4,7,11750,30,121,2,1
+K0442,Commercial Avenue,Walk-in,8,7,12350,30,85,0,0
+K1163,Nkwen,Walk-in,9,11,7200,2,48,0,0
+K0169,Nkwen,Walk-in,6,7,8200,10,66,0,0
+K1114,Commercial Avenue,Walk-in,14,4,19000,49,13,0,0
+K0839,Mile 4,Walk-in,10,9,10450,33,17,0,0
+K1048,Mile 4,Walk-in,9,4,8500,58,149,0,1
+K1104,Nkwen,Walk-in,8,5,17450,16,25,0,0
+K1150,Commercial Avenue,Walk-in,15,18,21050,56,38,0,0
+K0243,Mile 4,Walk-in,6,14,9450,26,117,1,1
+K0165,Commercial Avenue,Walk-in,15,7,6000,21,41,0,0
+K0684,Mile 4,Walk-in,8,3,11600,16,13,0,0
+K0100,Mile 4,Wholesale,3,3,10400,14,47,0,0
+K0658,Mile 4,Walk-in,2,5,11450,11,102,2,1
+K0505,Nkwen,Walk-in,11,1,21650,9,13,0,0
+K0409,Mile 4,Wholesale,11,4,15550,7,25,0,0
+K1010,Nkwen,Wholesale,12,15,4700,5,12,0,0
+K1106,Nkwen,Wholesale,8,3,10250,23,43,0,0
+K0813,Mile 4,Walk-in,5,2,3650,24,6,0,0
+K1062,Mile 4,Walk-in,13,12,9000,21,30,0,0
+K0141,Commercial Avenue,Walk-in,6,2,4100,19,8,0,0
+K0547,Nkwen,Walk-in,3,5,15400,20,9,0,0
+K0901,Nkwen,Walk-in,8,13,9650,16,107,3,1
+K0638,Mile 4,Wholesale,8,1,9200,34,125,2,1
+K0084,Commercial Avenue,Walk-in,7,12,2150,48,139,1,1
+K1059,Nkwen,Walk-in,9,4,6950,13,7,0,0
+K0689,Commercial Avenue,Walk-in,5,16,3300,22,113,3,1
+K0622,Mile 4,Walk-in,9,38,10900,77,13,0,0
+K0851,Commercial Avenue,Walk-in,2,9,5600,17,22,0,0
+K0584,Commercial Avenue,Wholesale,7,10,19050,49,30,0,0
+K0333,Mile 4,Wholesale,7,11,13450,22,25,0,0
+K0171,Nkwen,Walk-in,12,8,10950,29,5,0,0
+K1179,Commercial Avenue,Walk-in,7,7,10050,8,25,0,0
+K1116,Nkwen,Walk-in,13,3,30300,9,47,0,0
+K1105,Commercial Avenue,Walk-in,6,11,22200,7,29,0,0

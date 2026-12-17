@@ -46,7 +46,7 @@
             @csrf
             <h3 class="text-white font-semibold">{{ $submission ? 'Update your submission' : 'Submit your solution' }}</h3>
             <div>
-                <label class="block text-dark-300 text-sm mb-1">Link to your work (GitHub, Colab, Looker Studio, Google Doc...)</label>
+                <label class="block text-dark-300 text-sm mb-1">Link to your work (GitHub, Colab, Data Studio, Google Doc...)</label>
                 <input type="url" name="url" required maxlength="500" value="{{ old('url', $submission?->url) }}" class="{{ $input }}" placeholder="https://github.com/...">
             </div>
             <div>

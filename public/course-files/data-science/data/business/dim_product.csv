@@ -1,0 +1,21 @@
+ProductID,Product,Category,Supplier,UnitCost_FCFA
+P01,Beans (Red),Grains,Ndop Grain Depot,845
+P02,Beans (White),Grains,Ndop Grain Depot,770
+P03,Bread (loaf),Bakery,Mama Grace Bakery,470
+P04,Cassava (bag),Produce,Farm cooperatives,3035
+P05,Detergent 1kg,Household,Douala Imports,1275
+P06,Maggi Cubes (pack),Groceries,Douala Imports,410
+P07,Matches (box),Household,Douala Imports,69
+P08,Milk Powder 400g,Dairy,Douala Imports,2375
+P09,Onions 1kg,Produce,Farm cooperatives,520
+P10,Palm Oil 1L,Oils,Littoral Oils,1205
+P11,Palm Oil 5L,Oils,Littoral Oils,5635
+P12,Plantain (bunch),Produce,Farm cooperatives,1885
+P13,Rice 25kg,Grains,Ndop Grain Depot,17385
+P14,Rice 50kg,Grains,Ndop Grain Depot,32940
+P15,Salt 1kg,Groceries,Douala Imports,245
+P16,Soap (bar),Household,Douala Imports,280
+P17,Sugar 1kg,Groceries,Douala Imports,610
+P18,Tomato Paste (tin),Groceries,Douala Imports,280
+P19,Tomatoes 1kg,Produce,Farm cooperatives,600
+P20,Vegetable Oil 5L,Oils,Littoral Oils,6150

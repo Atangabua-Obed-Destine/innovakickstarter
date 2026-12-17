@@ -1,0 +1,2001 @@
+DeliveryID,Date,FromBranch,Area,Distance_km,Weight_kg,Stops,RoadType,Vehicle,RainForecast,StartHour,Cost_FCFA,Late
+D0001,2025-01-01,Mile 4,City,6.5,362,2,Paved,Pickup,Dry,8,4625,0
+D0002,2025-01-01,Mile 4,Suburb,13.3,22,4,Paved,Motorbike,Dry,11,2975,0
+D0003,2025-01-01,Commercial Avenue,Suburb,30.9,174,1,Earth,Pickup,Dry,7,11975,0
+D0004,2025-01-01,Commercial Avenue,Village,21.1,83,3,Mixed,Motorbike,Dry,7,3675,1
+D0005,2025-01-01,Nkwen,City,1.9,31,3,Paved,Motorbike,Dry,15,1425,0
+D0006,2025-01-01,Nkwen,City,5.7,58,4,Paved,Motorbike,Light,9,2925,0
+D0007,2025-01-02,Mile 4,Village,28.1,225,2,Mixed,Pickup,Dry,12,6550,0
+D0008,2025-01-03,Commercial Avenue,Suburb,8.2,169,1,Paved,Pickup,Dry,16,3800,1
+D0009,2025-01-03,Commercial Avenue,Suburb,9.4,20,1,Paved,Motorbike,Dry,9,1400,0
+D0010,2025-01-03,Commercial Avenue,Suburb,12.5,1800,1,Paved,Truck,Dry,17,12250,1
+D0011,2025-01-04,Nkwen,Suburb,12.8,38,2,Earth,Motorbike,Dry,8,3850,0
+D0012,2025-01-04,Nkwen,City,3.6,373,3,Paved,Pickup,Dry,9,4675,0
+D0013,2025-01-04,Commercial Avenue,Suburb,13.3,94,1,Paved,Pickup,Dry,10,5100,0
+D0014,2025-01-04,Nkwen,Suburb,14.9,70,1,Paved,Pickup,,8,4225,0
+D0015,2025-01-04,Mile 4,Village,18.0,11,1,Earth,Motorbike,Dry,7,2900,1
+D0016,2025-01-04,Nkwen,Suburb,11.7,261,1,Earth,Pickup,Dry,10,5350,0
+D0017,2025-01-04,Mile 4,Suburb,13.6,72,2,Earth,Motorbike,Dry,12,3600,0
+D0018,2025-01-05,Mile 4,Suburb,7.2,18,2,Mixed,Pickup,,16,3325,0
+D0019,2025-01-05,Mile 4,City,7.5,49,5,Paved,Motorbike,Dry,15,3450,0
+D0020,2025-01-05,Nkwen,Suburb,7.5,59,3,Earth,Motorbike,Dry,11,3050,1
+D0021,2025-01-06,Commercial Avenue,City,3.8,127,1,Paved,Pickup,Dry,12,2700,0
+D0022,2025-01-06,Nkwen,Suburb,7.5,26,3,Earth,Pickup,Dry,7,4375,1
+D0023,2025-01-06,Nkwen,Village,34.7,90,5,Earth,Motorbike,Heavy,11,8400,1
+D0024,2025-01-06,Commercial Avenue,City,3.2,8,3,Mixed,Motorbike,Light,9,1700,0
+D0025,2025-01-06,Commercial Avenue,Suburb,4.7,32,2,Paved,Motorbike,Dry,7,1775,0
+D0026,2025-01-07,Mile 4,City,5.2,73,1,Paved,Motorbike,Dry,7,1625,0
+D0027,2025-01-07,Commercial Avenue,City,2.2,52,3,Paved,Motorbike,Dry,9,1725,0
+D0028,2025-01-07,Nkwen,Suburb,15.3,26,1,Mixed,Motorbike,Dry,7,2475,0
+D0029,2025-01-08,Commercial Avenue,City,6.7,59,3,Paved,Motorbike,Dry,9,2275,0
+D0030,2025-01-08,Nkwen,City,3.3,95,3,Paved,Pickup,,8,4675,0
+D0031,2025-01-08,Commercial Avenue,City,3.9,121,4,Paved,Pickup,Dry,13,3800,0
+D0032,2025-01-08,Mile 4,Village,21.6,119,2,Mixed,Pickup,Dry,15,7050,1
+D0033,2025-01-08,Mile 4,City,2.0,168,1,Paved,Pickup,,10,3000,0
+D0034,2025-01-09,Mile 4,City,3.9,222,2,Mixed,Pickup,Dry,12,3800,0
+D0035,2025-01-09,Mile 4,City,3.9,68,1,Paved,Pickup,Dry,9,3700,1
+D0036,2025-01-10,Mile 4,Suburb,,98,1,Mixed,Pickup,Dry,15,3300,0
+D0037,2025-01-10,Mile 4,City,3.5,79,1,Paved,Motorbike,Dry,11,1500,1
+D0038,2025-01-11,Commercial Avenue,Village,21.4,297,2,Earth,Pickup,Dry,12,9300,0
+D0039,2025-01-11,Nkwen,Suburb,6.8,90,3,Paved,Pickup,Dry,11,3550,0
+D0040,2025-01-11,Commercial Avenue,City,,12,1,Paved,Motorbike,Dry,8,1500,1
+D0041,2025-01-11,Mile 4,Suburb,6.4,23,2,Mixed,Motorbike,Dry,16,2050,0
+D0042,2025-01-11,Nkwen,Suburb,7.4,198,1,Mixed,Pickup,Dry,11,4950,0
+D0043,2025-01-11,Mile 4,Suburb,18.4,58,1,Mixed,Motorbike,Dry,17,3100,1
+D0044,2025-01-11,Nkwen,City,4.3,45,5,Paved,Motorbike,Dry,8,2700,1
+D0045,2025-01-11,Mile 4,City,8.0,21,1,Paved,Motorbike,Dry,8,1475,0
+D0046,2025-01-12,Nkwen,Suburb,8.0,45,2,Mixed,Motorbike,Dry,15,2675,1
+D0047,2025-01-12,Commercial Avenue,City,2.1,16,2,Paved,Motorbike,Dry,15,1225,0
+D0048,2025-01-12,Mile 4,Suburb,11.2,189,2,Paved,Pickup,Dry,16,6725,1
+D0049,2025-01-12,Mile 4,Village,23.7,31,1,Earth,Pickup,Dry,12,6925,0
+D0050,2025-01-12,Nkwen,Suburb,12.3,90,3,Paved,Motorbike,,10,3475,0
+D0051,2025-01-13,Nkwen,Suburb,13.7,290,3,Paved,Pickup,Dry,7,5800,0
+D0052,2025-01-13,Mile 4,City,2.7,124,1,Paved,Pickup,Dry,9,2400,0
+D0053,2025-01-14,Nkwen,City,6.8,183,2,Mixed,Pickup,Dry,9,3500,0
+D0054,2025-01-14,Commercial Avenue,City,4.2,43,1,Paved,Motorbike,Dry,14,1400,0
+D0055,2025-01-15,Commercial Avenue,Suburb,9.5,52,1,Paved,Motorbike,Dry,17,1875,0
+D0056,2025-01-15,Commercial Avenue,City,3.2,158,2,Paved,Pickup,Dry,11,3175,0
+D0057,2025-01-15,Nkwen,Suburb,8.2,70,2,Paved,Motorbike,Dry,10,2075,0
+D0058,2025-01-15,Commercial Avenue,Suburb,6.5,45,3,Paved,Motorbike,Dry,9,2600,0
+D0059,2025-01-17,Nkwen,Suburb,7.6,42,1,Mixed,Motorbike,Dry,16,1975,0
+D0060,2025-01-17,Commercial Avenue,Village,19.3,43,3,Earth,Motorbike,Dry,13,5550,0
+D0061,2025-01-17,Mile 4,Suburb,15.5,19,1,Earth,Motorbike,Dry,14,2500,0
+D0062,2025-01-17,Nkwen,City,3.0,266,4,Mixed,Pickup,Dry,10,5250,1
+D0063,2025-01-17,Mile 4,City,5.0,117,2,Paved,Pickup,Dry,8,4150,0
+D0064,2025-01-18,Mile 4,Suburb,8.7,151,1,Paved,Pickup,Dry,8,3625,0
+D0065,2025-01-19,Commercial Avenue,City,4.5,68,1,Mixed,Motorbike,Dry,11,1325,0
+D0066,2025-01-20,Nkwen,City,3.5,215,5,Paved,Pickup,Dry,9,5025,0
+D0067,2025-01-20,Mile 4,City,3.8,31,1,Paved,Pickup,Dry,15,2800,0
+D0068,2025-01-20,Mile 4,Suburb,8.5,77,3,Mixed,Motorbike,Dry,15,2325,0
+D0069,2025-01-20,Mile 4,Suburb,8.7,68,1,Paved,Motorbike,Dry,15,1700,0
+D0070,2025-01-20,Mile 4,City,3.5,44,4,Paved,Motorbike,Dry,9,2400,0
+D0071,2025-01-20,Mile 4,City,5.6,17,3,Mixed,Motorbike,Dry,8,2325,0
+D0072,2025-01-20,Nkwen,City,4.6,302,1,Paved,Pickup,Dry,13,4475,0
+D0073,2025-01-20,Mile 4,Suburb,6.3,95,5,Paved,Pickup,Dry,13,4225,0
+D0074,2025-01-20,Commercial Avenue,City,6.1,54,1,Paved,Motorbike,Dry,15,1550,0
+D0075,2025-01-20,Commercial Avenue,Suburb,5.5,29,4,Paved,Motorbike,Dry,14,2925,0
+D0076,2025-01-21,Nkwen,Village,34.5,496,5,Earth,Pickup,Dry,16,12350,1
+D0077,2025-01-21,Commercial Avenue,Suburb,12.7,222,5,Paved,Pickup,Dry,17,6650,1
+D0078,2025-01-21,Nkwen,Suburb,9.1,39,1,Paved,Motorbike,Dry,11,1850,0
+D0079,2025-01-21,Mile 4,City,2.4,47,1,Paved,Motorbike,Dry,13,1300,0
+D0080,2025-01-21,Commercial Avenue,City,4.6,185,2,Paved,Pickup,,8,4550,0
+D0081,2025-01-21,Mile 4,Village,19.1,85,2,Earth,Motorbike,Dry,10,3550,1
+D0082,2025-01-21,Nkwen,City,7.1,347,1,Paved,Pickup,Dry,13,4000,0
+D0083,2025-01-22,Commercial Avenue,City,3.1,136,1,Mixed,Pickup,Heavy,9,2575,0
+D0084,2025-01-22,Mile 4,Suburb,6.4,68,1,Earth,Motorbike,Dry,11,2275,0
+D0085,2025-01-22,Nkwen,Village,35.8,15,2,Earth,Motorbike,Dry,8,5725,1
+D0086,2025-01-22,Mile 4,Suburb,13.0,59,2,Paved,Motorbike,Dry,11,2475,0
+D0087,2025-01-23,Nkwen,City,5.6,590,4,Paved,Pickup,Dry,10,4450,0
+D0088,2025-01-23,Nkwen,Village,26.6,103,2,Earth,Pickup,Dry,12,7325,1
+D0089,2025-01-24,Nkwen,City,5.3,47,1,Paved,Motorbike,Dry,13,1550,0
+D0090,2025-01-24,Nkwen,City,4.3,64,1,Paved,Pickup,Dry,8,2725,0
+D0091,2025-01-25,Nkwen,Suburb,11.4,363,3,Paved,Pickup,Dry,8,6200,1
+D0092,2025-01-25,Commercial Avenue,Village,17.5,60,3,Mixed,Motorbike,Dry,7,2975,0
+D0093,2025-01-25,Commercial Avenue,Village,20.4,257,2,Earth,Pickup,Dry,9,8150,1
+D0094,2025-01-25,Mile 4,Village,19.3,46,1,Earth,Motorbike,Light,14,3075,0
+D0095,2025-01-26,Commercial Avenue,City,3.1,206,1,Mixed,Pickup,Dry,12,4200,0
+D0096,2025-01-26,Commercial Avenue,Suburb,10.7,64,2,Earth,Motorbike,Dry,9,3100,0
+D0097,2025-01-27,Commercial Avenue,City,2.7,35,1,Paved,Motorbike,Dry,17,1025,0
+D0098,2025-01-27,Commercial Avenue,Village,31.7,27,3,Earth,Motorbike,Dry,11,5125,0
+D0099,2025-01-27,Nkwen,Suburb,10.2,25,1,Earth,Motorbike,Dry,9,2450,0
+D0100,2025-01-27,Nkwen,Suburb,9.2,197,2,Paved,Pickup,Dry,15,4875,0
+D0101,2025-01-27,Commercial Avenue,City,9.6,18,2,Paved,Motorbike,Dry,11,2250,0
+D0102,2025-01-28,Nkwen,City,2.8,80,5,Mixed,Motorbike,Dry,10,3725,0
+D0103,2025-01-28,Nkwen,City,4.5,62,2,Paved,Motorbike,Dry,16,1825,0
+D0104,2025-01-28,Nkwen,City,2.6,178,5,Paved,Pickup,Dry,9,5125,0
+D0105,2025-01-28,Nkwen,City,2.4,67,1,Mixed,Motorbike,Dry,10,1325,0
+D0106,2025-01-28,Commercial Avenue,City,8.1,362,1,Paved,Pickup,Dry,8,4450,0
+D0107,2025-01-28,Mile 4,Village,27.7,199,1,Earth,Pickup,Dry,8,8450,1
+D0108,2025-01-29,Commercial Avenue,City,6.1,112,1,Paved,Pickup,Dry,12,3125,0
+D0109,2025-01-29,Commercial Avenue,Suburb,13.0,63,1,Mixed,Motorbike,Dry,17,2650,1
+D0110,2025-01-30,Nkwen,Village,16.3,110,2,Mixed,Pickup,Dry,12,7025,0
+D0111,2025-01-30,Nkwen,Village,31.2,32,1,Earth,Motorbike,Dry,9,4275,0
+D0112,2025-01-30,Mile 4,Village,24.3,85,4,Earth,Motorbike,,13,5750,1
+D0113,2025-01-31,Commercial Avenue,Suburb,8.2,31,1,Mixed,Motorbike,Dry,10,1675,0
+D0114,2025-01-31,Nkwen,City,2.8,18,2,Paved,Motorbike,Dry,7,1475,0
+D0115,2025-01-31,Commercial Avenue,City,1.8,12,4,Paved,Motorbike,Dry,7,2425,0
+D0116,2025-01-31,Mile 4,Village,20.3,257,5,Earth,Pickup,Dry,9,10800,1
+D0117,2025-02-01,Mile 4,City,2.9,56,1,Paved,Motorbike,Dry,13,1225,0
+D0118,2025-02-01,Nkwen,City,4.7,283,4,Paved,Pickup,Light,16,4775,1
+D0119,2025-02-02,Mile 4,Village,30.5,130,1,Earth,Pickup,Dry,14,8575,1
+D0120,2025-02-03,Nkwen,Village,26.5,53,4,Earth,Motorbike,Heavy,10,6425,1
+D0121,2025-02-03,Commercial Avenue,City,2.9,169,3,Mixed,Pickup,Dry,17,3225,1
+D0122,2025-02-03,Mile 4,Suburb,11.7,126,1,Earth,Pickup,Dry,9,5275,1
+D0123,2025-02-03,Nkwen,Suburb,10.3,199,5,Paved,Pickup,Light,10,6450,0
+D0124,2025-02-03,Nkwen,Suburb,8.4,67,2,Paved,Motorbike,Dry,9,2625,0
+D0125,2025-02-03,Commercial Avenue,City,8.1,412,1,Paved,Pickup,Dry,9,4150,0
+D0126,2025-02-03,Nkwen,Suburb,9.0,195,2,Paved,Pickup,Dry,7,4800,0
+D0127,2025-02-04,Nkwen,City,2.8,106,2,Paved,Pickup,Dry,8,3150,0
+D0128,2025-02-04,Commercial Avenue,Suburb,9.8,231,2,Paved,Pickup,Dry,11,5150,0
+D0129,2025-02-05,Nkwen,Suburb,10.9,14,2,Mixed,Motorbike,Dry,14,2325,0
+D0130,2025-02-05,Nkwen,City,2.1,38,3,Mixed,Motorbike,Dry,16,1975,1
+D0131,2025-02-05,Commercial Avenue,Suburb,11.8,77,1,Earth,Motorbike,Dry,8,2925,0
+D0132,2025-02-05,Nkwen,City,10.1,91,2,Paved,Pickup,Dry,16,3775,1
+D0133,2025-02-05,Commercial Avenue,Suburb,8.2,66,4,Paved,Motorbike,Dry,12,3450,0
+D0134,2025-02-06,Nkwen,Suburb,10.0,76,1,Paved,Motorbike,Dry,7,2750,0
+D0135,2025-02-06,Nkwen,Suburb,10.8,203,1,Mixed,Pickup,Dry,9,4900,0
+D0136,2025-02-06,Mile 4,City,3.5,108,1,Paved,Pickup,Dry,12,3725,0
+D0137,2025-02-06,Nkwen,Village,30.4,82,1,Earth,Motorbike,Dry,9,5500,0
+D0138,2025-02-07,Nkwen,City,2.9,41,3,Paved,Motorbike,Light,14,1675,0
+D0139,2025-02-07,Mile 4,City,2.5,17,1,Paved,Motorbike,,7,1300,0
+D0140,2025-02-07,Nkwen,Suburb,15.3,40,5,Mixed,Motorbike,Dry,11,3500,1
+D0141,2025-02-07,Nkwen,Suburb,9.0,7,2,Paved,Motorbike,Dry,9,1875,1
+D0142,2025-02-07,Nkwen,Village,26.1,20,2,Mixed,Motorbike,Dry,8,4550,0
+D0143,2025-02-08,Mile 4,City,2.9,38,2,Paved,Pickup,Dry,9,3025,0
+D0144,2025-02-08,Commercial Avenue,Village,31.6,339,1,Earth,Pickup,Dry,9,10400,0
+D0145,2025-02-08,Commercial Avenue,Suburb,8.7,35,2,Earth,Motorbike,Dry,9,2200,0
+D0146,2025-02-08,Commercial Avenue,City,2.4,38,4,Paved,Motorbike,Heavy,10,2150,0
+D0147,2025-02-09,Commercial Avenue,Suburb,7.9,57,3,Paved,Motorbike,Dry,7,2500,0
+D0148,2025-02-09,Commercial Avenue,Suburb,10.9,49,3,Mixed,Motorbike,Dry,13,2850,1
+D0149,2025-02-10,Mile 4,Village,15.8,54,2,Mixed,Motorbike,Dry,8,3050,0
+D0150,2025-02-11,Commercial Avenue,City,4.0,73,2,Paved,Motorbike,Dry,14,1775,0
+D0151,2025-02-11,Commercial Avenue,City,4.7,33,1,Mixed,Motorbike,Dry,8,1975,0
+D0152,2025-02-11,Mile 4,City,3.3,17,1,Paved,Motorbike,Dry,14,1075,0
+D0153,2025-02-11,Mile 4,City,3.5,110,1,Mixed,Pickup,Dry,14,3075,0
+D0154,2025-02-11,Mile 4,Village,14.1,142,1,Mixed,Pickup,Light,10,5225,0
+D0155,2025-02-12,Nkwen,Suburb,13.7,59,4,Earth,Motorbike,Dry,14,4300,1
+D0156,2025-02-12,Commercial Avenue,Village,15.8,220,1,Mixed,Pickup,Dry,11,5800,1
+D0157,2025-02-12,Nkwen,Suburb,8.6,282,1,Mixed,Pickup,,9,4475,0
+D0158,2025-02-12,Commercial Avenue,Suburb,9.1,66,2,Mixed,Motorbike,Heavy,7,2650,0
+D0159,2025-02-13,Mile 4,City,2.2,40,2,Paved,Motorbike,Dry,7,1425,0
+D0160,2025-02-13,Mile 4,City,1.9,57,1,Paved,Motorbike,Dry,17,1200,0
+D0161,2025-02-13,Nkwen,City,4.4,123,2,Paved,Pickup,Dry,7,3950,0
+D0162,2025-02-14,Nkwen,City,3.3,307,2,Paved,Pickup,Dry,10,4800,0
+D0163,2025-02-14,Nkwen,City,5.0,33,3,Paved,Motorbike,Dry,8,2325,0
+D0164,2025-02-14,Commercial Avenue,Suburb,10.2,85,2,Earth,Motorbike,Dry,17,2725,0
+D0165,2025-02-14,Mile 4,City,,122,1,Paved,Pickup,Dry,17,2875,0
+D0166,2025-02-14,Mile 4,Suburb,9.3,40,1,Paved,Motorbike,Dry,16,1725,0
+D0167,2025-02-14,Nkwen,Village,15.2,62,2,Mixed,Motorbike,Dry,11,2975,0
+D0168,2025-02-15,Commercial Avenue,Village,27.2,17,2,Earth,Motorbike,Dry,17,6450,0
+D0169,2025-02-15,Mile 4,City,5.3,74,1,Paved,Motorbike,Dry,11,1525,0
+D0170,2025-02-16,Nkwen,Suburb,9.8,255,2,Mixed,Pickup,Dry,9,4700,0
+D0171,2025-02-16,Nkwen,City,5.8,233,2,Paved,Pickup,Dry,8,4275,1
+D0172,2025-02-16,Nkwen,City,4.3,25,3,Mixed,Motorbike,Dry,8,2400,1
+D0173,2025-02-16,Mile 4,City,5.5,63,1,Paved,Motorbike,Dry,16,1725,0
+D0174,2025-02-16,Nkwen,Village,14.1,89,2,Mixed,Motorbike,Dry,16,2475,1
+D0175,2025-02-17,Commercial Avenue,Village,26.8,18,1,Mixed,Motorbike,Dry,13,3450,1
+D0176,2025-02-19,Nkwen,Suburb,6.6,127,1,Earth,Pickup,Dry,13,4475,0
+D0177,2025-02-19,Nkwen,City,2.8,40,1,Paved,Motorbike,Dry,15,1200,0
+D0178,2025-02-19,Nkwen,City,6.0,428,5,Mixed,Pickup,Heavy,9,5225,0
+D0179,2025-02-19,Mile 4,Village,27.4,580,4,Earth,Pickup,Heavy,9,15475,1
+D0180,2025-02-19,Nkwen,Suburb,10.4,174,3,Mixed,Pickup,Dry,15,6150,0
+D0181,2025-02-20,Mile 4,City,3.9,21,1,Paved,Pickup,Dry,11,2825,0
+D0182,2025-02-20,Mile 4,City,5.0,1027,1,Paved,Truck,Dry,12,10950,0
+D0183,2025-02-20,Commercial Avenue,City,2.6,31,4,Paved,Pickup,Dry,8,3400,1
+D0184,2025-02-20,Mile 4,City,3.5,139,1,Paved,Pickup,Dry,15,2975,0
+D0185,2025-02-20,Commercial Avenue,Suburb,10.4,63,1,Mixed,Motorbike,Dry,16,2200,0
+D0186,2025-02-21,Nkwen,City,3.0,12,2,Paved,Motorbike,Dry,11,1900,0
+D0187,2025-02-21,Nkwen,Suburb,9.4,141,1,Paved,Pickup,Dry,9,4075,0
+D0188,2025-02-21,Nkwen,City,8.1,64,2,Paved,Pickup,Dry,12,3700,0
+D0189,2025-02-21,Nkwen,City,6.5,293,1,Paved,Pickup,,9,3500,0
+D0190,2025-02-21,Nkwen,Suburb,9.8,69,2,Earth,Motorbike,Dry,14,2575,1
+D0191,2025-02-21,Mile 4,Suburb,13.5,9,1,Paved,Motorbike,Dry,8,1900,0
+D0192,2025-02-22,Commercial Avenue,Suburb,10.4,32,4,Mixed,Motorbike,Dry,13,3300,0
+D0193,2025-02-23,Nkwen,City,6.2,85,1,Paved,Pickup,Dry,11,2975,0
+D0194,2025-02-23,Nkwen,City,5.5,79,1,Mixed,Motorbike,Dry,13,1875,0
+D0195,2025-02-23,Commercial Avenue,Suburb,11.3,33,2,Mixed,Motorbike,Dry,11,2875,0
+D0196,2025-02-23,Mile 4,Suburb,10.4,138,5,Paved,Pickup,Dry,17,5300,0
+D0197,2025-02-23,Nkwen,Village,37.3,33,1,Earth,Motorbike,Dry,11,5150,0
+D0198,2025-02-24,Commercial Avenue,Suburb,9.4,18,2,Paved,Motorbike,Dry,10,1925,0
+D0199,2025-02-24,Mile 4,City,5.7,107,1,Paved,Pickup,Dry,12,3050,0
+D0200,2025-02-24,Mile 4,City,5.7,45,3,Paved,Motorbike,Dry,10,1700,0
+D0201,2025-02-24,Mile 4,Village,19.5,44,1,Earth,Motorbike,Dry,8,3075,1
+D0202,2025-02-24,Nkwen,City,5.6,31,1,Paved,Motorbike,Dry,7,1225,0
+D0203,2025-02-24,Mile 4,City,5.3,29,2,Paved,Motorbike,Dry,13,2100,0
+D0204,2025-02-25,Nkwen,City,3.7,554,1,Paved,Pickup,,9,4150,0
+D0205,2025-02-25,Commercial Avenue,City,2.4,29,2,Paved,Motorbike,Dry,9,1800,0
+D0206,2025-02-25,Commercial Avenue,City,3.1,37,2,Mixed,Motorbike,Dry,8,2025,0
+D0207,2025-02-25,Commercial Avenue,Suburb,15.3,55,4,Paved,Pickup,Dry,9,5325,0
+D0208,2025-02-26,Mile 4,City,4.3,37,2,Paved,Motorbike,Dry,9,2075,0
+D0209,2025-02-26,Commercial Avenue,City,2.7,153,1,Paved,Pickup,Dry,8,2600,0
+D0210,2025-02-26,Mile 4,City,4.9,187,1,Paved,Pickup,Dry,8,3025,0
+D0211,2025-02-27,Nkwen,City,6.5,113,1,Mixed,Pickup,Dry,8,3900,0
+D0212,2025-02-27,Nkwen,City,3.8,289,2,Paved,Pickup,Dry,13,4725,0
+D0213,2025-02-27,Commercial Avenue,City,3.7,23,1,Paved,Motorbike,Dry,10,1275,0
+D0214,2025-02-28,Commercial Avenue,Suburb,9.0,24,4,Paved,Motorbike,Heavy,9,3300,0
+D0215,2025-02-28,Mile 4,City,,133,1,Paved,Pickup,Dry,10,2350,0
+D0216,2025-03-01,Nkwen,Suburb,9.1,44,2,Mixed,Motorbike,Dry,14,1675,0
+D0217,2025-03-02,Commercial Avenue,City,4.8,175,1,Paved,Pickup,Dry,17,3175,0
+D0218,2025-03-02,Mile 4,City,5.4,49,1,Paved,Motorbike,Light,13,1325,0
+D0219,2025-03-02,Mile 4,Suburb,8.9,64,1,Paved,Pickup,Dry,9,3800,0
+D0220,2025-03-03,Mile 4,Village,37.2,96,1,Earth,Pickup,Dry,17,11275,1
+D0221,2025-03-04,Commercial Avenue,City,,124,1,Paved,Pickup,Dry,15,3525,0
+D0222,2025-03-04,Mile 4,Suburb,15.5,205,4,Paved,Pickup,Light,11,7350,1
+D0223,2025-03-04,Mile 4,Suburb,13.3,192,1,Earth,Pickup,Dry,8,7500,0
+D0224,2025-03-04,Nkwen,City,4.5,104,1,Paved,Pickup,Dry,11,3575,0
+D0225,2025-03-05,Mile 4,Village,29.0,36,2,Earth,Motorbike,,16,5450,0
+D0226,2025-03-05,Mile 4,Suburb,,102,1,Mixed,Pickup,Light,14,4475,0
+D0227,2025-03-05,Mile 4,Suburb,15.8,140,3,Paved,Pickup,Dry,14,5675,1
+D0228,2025-03-06,Mile 4,Village,29.0,43,2,Mixed,Pickup,Dry,12,9650,1
+D0229,2025-03-06,Mile 4,City,4.4,19,4,Paved,Pickup,Dry,11,4825,0
+D0230,2025-03-06,Commercial Avenue,Village,27.5,109,3,Mixed,Pickup,Dry,12,7675,0
+D0231,2025-03-06,Mile 4,Village,21.4,168,1,Mixed,Pickup,Dry,11,6275,0
+D0232,2025-03-07,Mile 4,City,3.1,20,1,Paved,Motorbike,Dry,10,1150,0
+D0233,2025-03-08,Commercial Avenue,City,3.5,143,1,Paved,Pickup,Heavy,9,2950,0
+D0234,2025-03-08,Nkwen,Suburb,8.6,477,1,Mixed,Pickup,Dry,13,4750,0
+D0235,2025-03-08,Mile 4,Suburb,,160,1,Earth,Pickup,Dry,10,4550,0
+D0236,2025-03-08,Commercial Avenue,Village,16.4,73,1,Earth,Motorbike,Light,8,3175,1
+D0237,2025-03-09,Nkwen,Village,16.6,46,2,Earth,Motorbike,Dry,12,3000,1
+D0238,2025-03-10,Mile 4,City,2.4,68,1,Paved,Pickup,Light,13,3175,0
+D0239,2025-03-10,Commercial Avenue,Suburb,10.2,365,3,Mixed,Pickup,Dry,14,8100,1
+D0240,2025-03-10,Nkwen,Village,19.6,37,2,Earth,Pickup,Dry,14,6425,0
+D0241,2025-03-10,Mile 4,Suburb,14.6,309,3,Earth,Pickup,Dry,17,7925,1
+D0242,2025-03-11,Nkwen,City,3.0,27,1,Paved,Motorbike,Dry,12,1150,0
+D0243,2025-03-11,Nkwen,City,3.6,27,3,Mixed,Motorbike,Dry,14,2300,0
+D0244,2025-03-12,Mile 4,Village,36.7,33,1,Earth,Motorbike,Dry,12,5075,0
+D0245,2025-03-12,Mile 4,City,9.9,41,2,Paved,Motorbike,Dry,11,2750,0
+D0246,2025-03-12,Mile 4,City,3.7,51,2,Paved,Motorbike,Dry,14,2175,0
+D0247,2025-03-12,Commercial Avenue,City,7.9,204,1,Mixed,Pickup,Light,9,4400,0
+D0248,2025-03-12,Nkwen,Suburb,7.7,17,1,Mixed,Motorbike,Heavy,12,1825,0
+D0249,2025-03-12,Nkwen,Suburb,7.6,286,2,Earth,Pickup,Dry,8,7100,1
+D0250,2025-03-12,Commercial Avenue,Suburb,6.7,7,1,Mixed,Motorbike,Dry,15,1600,0
+D0251,2025-03-13,Nkwen,City,4.7,187,3,Paved,Pickup,Dry,9,4500,0
+D0252,2025-03-13,Nkwen,Suburb,6.4,86,5,Paved,Motorbike,,13,3000,0
+D0253,2025-03-13,Nkwen,Suburb,8.1,45,2,Paved,Motorbike,Dry,8,1800,0
+D0254,2025-03-13,Commercial Avenue,Suburb,14.3,80,3,Mixed,Pickup,Dry,17,5125,0
+D0255,2025-03-15,Commercial Avenue,City,3.0,114,3,Paved,Pickup,Dry,11,5275,0
+D0256,2025-03-15,Nkwen,Village,32.8,52,2,Earth,Motorbike,Dry,8,6275,1
+D0257,2025-03-15,Nkwen,City,2.8,79,3,Paved,Motorbike,Light,13,2125,0
+D0258,2025-03-15,Nkwen,Suburb,6.7,158,2,Earth,Pickup,Dry,16,3925,1
+D0259,2025-03-15,Nkwen,City,4.5,51,2,Paved,Motorbike,,16,2425,1
+D0260,2025-03-16,Commercial Avenue,Village,26.7,111,4,Mixed,Pickup,Dry,9,9650,0
+D0261,2025-03-16,Nkwen,Suburb,,69,1,Mixed,Pickup,Heavy,10,2750,0
+D0262,2025-03-16,Mile 4,City,4.1,30,2,Paved,Motorbike,Dry,11,1925,0
+D0263,2025-03-16,Nkwen,City,3.6,155,1,Paved,Pickup,Dry,16,3475,1
+D0264,2025-03-16,Mile 4,Suburb,10.8,118,1,Mixed,Pickup,Dry,16,3850,0
+D0265,2025-03-16,Nkwen,City,4.8,160,1,Paved,Pickup,Dry,9,3550,0
+D0266,2025-03-16,Nkwen,Village,17.0,38,1,Earth,Motorbike,Dry,14,3625,0
+D0267,2025-03-16,Commercial Avenue,Village,16.9,29,5,Mixed,Pickup,,15,7800,0
+D0268,2025-03-17,Nkwen,Suburb,15.5,145,1,Paved,Pickup,Dry,8,4800,0
+D0269,2025-03-17,Commercial Avenue,City,4.1,37,1,Paved,Motorbike,Dry,7,1275,0
+D0270,2025-03-18,Nkwen,Suburb,7.6,7,5,Mixed,Motorbike,Dry,16,3525,1
+D0271,2025-03-18,Commercial Avenue,Village,25.5,236,3,Mixed,Pickup,Dry,15,8000,1
+D0272,2025-03-18,Nkwen,Village,26.9,24,4,Mixed,Motorbike,Dry,7,4375,1
+D0273,2025-03-18,Commercial Avenue,City,4.4,25,1,Paved,Pickup,Heavy,13,2450,0
+D0274,2025-03-18,Mile 4,Suburb,12.3,204,1,Mixed,Pickup,Dry,16,4175,0
+D0275,2025-03-18,Commercial Avenue,Suburb,14.9,67,4,Paved,Motorbike,Dry,14,3375,0
+D0276,2025-03-18,Nkwen,Suburb,16.6,28,3,Mixed,Motorbike,Heavy,12,3725,0
+D0277,2025-03-19,Mile 4,Suburb,9.9,25,2,Earth,Motorbike,Dry,11,2650,0
+D0278,2025-03-19,Nkwen,Suburb,13.5,6,2,Paved,Motorbike,Dry,10,2800,0
+D0279,2025-03-19,Commercial Avenue,City,3.8,50,2,Mixed,Pickup,Dry,14,3950,1
+D0280,2025-03-19,Mile 4,City,3.4,13,3,Mixed,Motorbike,Dry,13,2650,0
+D0281,2025-03-19,Nkwen,City,4.9,118,1,Paved,Pickup,Heavy,15,2950,0
+D0282,2025-03-20,Commercial Avenue,City,3.9,92,3,Paved,Pickup,Light,9,3800,0
+D0283,2025-03-20,Mile 4,City,8.8,66,2,Paved,Motorbike,Dry,16,2000,0
+D0284,2025-03-20,Commercial Avenue,Village,16.1,291,4,Earth,Pickup,Light,8,6325,1
+D0285,2025-03-21,Mile 4,City,,98,1,Paved,Pickup,Light,16,3375,1
+D0286,2025-03-21,Nkwen,City,3.8,127,1,Paved,Pickup,Dry,8,3125,0
+D0287,2025-03-21,Nkwen,City,4.4,104,4,Mixed,Pickup,Dry,10,4525,0
+D0288,2025-03-21,Commercial Avenue,City,3.3,112,1,Paved,Pickup,Dry,15,3775,0
+D0289,2025-03-21,Mile 4,Suburb,6.3,13,2,Paved,Motorbike,Dry,8,1950,0
+D0290,2025-03-21,Commercial Avenue,City,5.0,68,2,Paved,Motorbike,Dry,12,1800,1
+D0291,2025-03-22,Nkwen,City,3.4,147,2,Paved,Pickup,Dry,8,4400,0
+D0292,2025-03-23,Nkwen,Village,13.5,90,2,Earth,Motorbike,Dry,14,3000,1
+D0293,2025-03-23,Nkwen,Village,22.7,194,1,Earth,Pickup,Dry,15,8925,1
+D0294,2025-03-23,Nkwen,Suburb,14.0,177,2,Earth,Pickup,Dry,12,7025,0
+D0295,2025-03-24,Nkwen,City,3.0,134,2,Paved,Pickup,Dry,14,3850,0
+D0296,2025-03-25,Mile 4,Village,17.5,181,3,Mixed,Pickup,Dry,13,6400,0
+D0297,2025-03-25,Mile 4,City,4.1,217,4,Paved,Pickup,Dry,14,4550,0
+D0298,2025-03-25,Nkwen,City,3.4,61,2,Paved,Motorbike,Dry,7,1525,0
+D0299,2025-03-25,Mile 4,City,8.6,252,3,Mixed,Pickup,Dry,10,5225,0
+D0300,2025-03-25,Nkwen,Suburb,10.3,44,1,Earth,Motorbike,Dry,9,2850,1
+D0301,2025-03-26,Mile 4,Suburb,7.5,11,5,Earth,Motorbike,Dry,10,3875,0
+D0302,2025-03-26,Commercial Avenue,City,3.1,38,3,Paved,Motorbike,Heavy,12,1525,0
+D0303,2025-03-26,Mile 4,City,6.9,47,2,Mixed,Motorbike,Dry,15,2350,0
+D0304,2025-03-26,Nkwen,Village,16.5,290,2,Mixed,Pickup,Dry,15,5925,0
+D0305,2025-03-26,Commercial Avenue,Village,25.0,50,1,Mixed,Motorbike,Heavy,10,3225,1
+D0306,2025-03-27,Nkwen,City,3.5,56,1,Paved,Motorbike,Dry,8,1425,0
+D0307,2025-03-27,Mile 4,City,4.5,75,1,Paved,Motorbike,,7,1775,0
+D0308,2025-03-27,Mile 4,City,4.6,107,3,Mixed,Pickup,Dry,13,3325,0
+D0309,2025-03-28,Commercial Avenue,City,6.1,36,5,Paved,Motorbike,Light,8,3300,0
+D0310,2025-03-28,Commercial Avenue,City,1.9,31,2,Paved,Motorbike,Heavy,17,1400,0
+D0311,2025-03-28,Commercial Avenue,City,2.9,375,1,Paved,Pickup,,10,4200,0
+D0312,2025-03-29,Nkwen,City,3.7,291,1,Paved,Pickup,Dry,15,3425,0
+D0313,2025-03-29,Mile 4,City,3.0,33,1,Mixed,Motorbike,Dry,8,1275,0
+D0314,2025-03-29,Commercial Avenue,City,5.6,67,4,Paved,Pickup,Dry,17,4700,0
+D0315,2025-03-29,Nkwen,Village,14.5,43,4,Mixed,Motorbike,Dry,12,3450,1
+D0316,2025-03-30,Commercial Avenue,Village,24.5,151,1,Mixed,Pickup,Heavy,11,7225,0
+D0317,2025-03-30,Commercial Avenue,Suburb,8.0,17,2,Mixed,Pickup,Heavy,8,3775,0
+D0318,2025-03-31,Mile 4,Suburb,10.6,50,2,Mixed,Motorbike,Dry,11,2700,0
+D0319,2025-03-31,Mile 4,City,4.3,41,2,Mixed,Motorbike,Dry,10,1825,0
+D0320,2025-03-31,Commercial Avenue,Suburb,10.3,224,1,Paved,Pickup,Dry,9,4525,0
+D0321,2025-04-01,Mile 4,City,4.1,29,4,Mixed,Motorbike,Light,9,2725,1
+D0322,2025-04-01,Nkwen,City,5.9,169,3,Paved,Pickup,Dry,9,3900,0
+D0323,2025-04-01,Nkwen,Village,26.4,100,2,Mixed,Pickup,Heavy,9,8350,1
+D0324,2025-04-01,Mile 4,City,,112,2,Paved,Pickup,Light,10,3450,0
+D0325,2025-04-01,Commercial Avenue,City,4.0,44,1,Paved,Motorbike,Light,8,1425,0
+D0326,2025-04-01,Commercial Avenue,Village,36.0,378,2,Mixed,Pickup,Heavy,15,13375,1
+D0327,2025-04-01,Nkwen,Village,23.6,231,1,Earth,Pickup,Dry,14,9650,0
+D0328,2025-04-02,Commercial Avenue,Village,23.5,29,1,Earth,Motorbike,Light,10,4125,0
+D0329,2025-04-02,Nkwen,City,6.5,78,1,Paved,Motorbike,Heavy,17,1625,0
+D0330,2025-04-02,Commercial Avenue,City,1.6,85,4,Mixed,Motorbike,Dry,11,2250,0
+D0331,2025-04-02,Commercial Avenue,Village,23.7,62,1,Earth,Motorbike,Light,10,3825,0
+D0332,2025-04-02,Mile 4,City,1.8,79,5,Paved,Motorbike,Dry,8,2725,1
+D0333,2025-04-03,Nkwen,City,4.1,43,1,Mixed,Motorbike,Dry,17,1225,0
+D0334,2025-04-03,Nkwen,City,3.4,80,4,Mixed,Motorbike,Dry,9,3025,0
+D0335,2025-04-03,Commercial Avenue,City,2.2,114,1,Paved,Pickup,Light,10,2600,0
+D0336,2025-04-03,Commercial Avenue,Suburb,6.5,192,1,Mixed,Pickup,Light,14,5050,0
+D0337,2025-04-04,Mile 4,Suburb,9.4,51,4,Earth,Motorbike,Heavy,8,3550,1
+D0338,2025-04-05,Commercial Avenue,Suburb,8.4,40,1,Paved,Pickup,Dry,11,2650,1
+D0339,2025-04-05,Nkwen,City,2.6,32,3,Paved,Motorbike,Light,12,1725,0
+D0340,2025-04-05,Commercial Avenue,Suburb,9.8,13,2,Earth,Motorbike,Dry,15,2100,1
+D0341,2025-04-05,Mile 4,Suburb,12.3,189,1,Earth,Pickup,Dry,7,7100,0
+D0342,2025-04-06,Mile 4,City,2.9,64,1,Paved,Pickup,Light,10,3325,0
+D0343,2025-04-06,Nkwen,City,3.5,50,1,Paved,Pickup,Dry,10,2925,1
+D0344,2025-04-06,Commercial Avenue,Village,24.3,220,3,Mixed,Pickup,Heavy,13,5875,1
+D0345,2025-04-06,Nkwen,Suburb,10.0,83,3,Mixed,Motorbike,Dry,14,2675,0
+D0346,2025-04-06,Nkwen,Village,27.0,269,4,Earth,Pickup,Heavy,13,11225,0
+D0347,2025-04-06,Commercial Avenue,City,1.3,48,2,Paved,Motorbike,Heavy,10,1275,0
+D0348,2025-04-06,Nkwen,City,3.3,89,4,Mixed,Motorbike,Dry,8,2400,1
+D0349,2025-04-07,Mile 4,City,1.1,37,3,Mixed,Motorbike,Light,13,2100,1
+D0350,2025-04-08,Nkwen,Village,16.6,824,2,Earth,Truck,Dry,9,11500,0
+D0351,2025-04-09,Nkwen,Village,21.6,61,2,Mixed,Motorbike,Heavy,10,3800,0
+D0352,2025-04-09,Nkwen,Village,25.4,46,2,Mixed,Motorbike,Dry,9,3675,1
+D0353,2025-04-09,Nkwen,City,3.8,366,1,Paved,Pickup,Light,7,4075,0
+D0354,2025-04-10,Nkwen,City,4.2,191,3,Paved,Pickup,Light,9,3975,0
+D0355,2025-04-11,Commercial Avenue,City,5.2,315,1,Paved,Pickup,Dry,12,4350,0
+D0356,2025-04-11,Mile 4,Suburb,6.3,33,5,Mixed,Motorbike,Dry,14,3550,0
+D0357,2025-04-11,Mile 4,City,1.6,231,2,Paved,Pickup,Dry,14,4325,0
+D0358,2025-04-11,Nkwen,City,2.2,14,5,Mixed,Pickup,,8,4350,0
+D0359,2025-04-12,Mile 4,City,5.5,392,1,Paved,Pickup,Dry,9,3650,0
+D0360,2025-04-12,Nkwen,Suburb,10.0,16,2,Mixed,Motorbike,Light,8,2500,0
+D0361,2025-04-12,Mile 4,Suburb,6.7,310,1,Mixed,Pickup,Dry,11,4525,0
+D0362,2025-04-12,Nkwen,Suburb,11.3,213,2,Earth,Pickup,Light,9,5750,0
+D0363,2025-04-12,Nkwen,Suburb,11.5,82,1,Earth,Motorbike,Heavy,10,3325,0
+D0364,2025-04-13,Nkwen,Suburb,15.5,16,2,Paved,Pickup,Heavy,9,5450,0
+D0365,2025-04-13,Nkwen,City,3.5,20,1,Paved,Pickup,Light,8,3350,0
+D0366,2025-04-13,Commercial Avenue,Village,35.0,56,1,Earth,Pickup,Light,11,8800,1
+D0367,2025-04-13,Mile 4,Suburb,12.2,17,3,Paved,Motorbike,Dry,13,3275,0
+D0368,2025-04-13,Mile 4,City,3.8,642,2,Paved,Truck,Light,11,9825,0
+D0369,2025-04-13,Nkwen,Suburb,11.7,188,3,Mixed,Pickup,Dry,15,5025,0
+D0370,2025-04-13,Nkwen,Village,25.7,145,2,Mixed,Pickup,Dry,14,7750,0
+D0371,2025-04-14,Nkwen,Suburb,12.4,39,1,Paved,Pickup,Dry,10,4025,0
+D0372,2025-04-14,Commercial Avenue,City,2.1,189,2,Paved,Pickup,Light,12,3450,0
+D0373,2025-04-15,Commercial Avenue,City,5.8,185,1,Paved,Pickup,Dry,11,4075,0
+D0374,2025-04-15,Mile 4,Suburb,13.5,773,1,Mixed,Truck,Light,11,12275,0
+D0375,2025-04-15,Commercial Avenue,Suburb,8.3,50,5,Earth,Motorbike,Dry,8,3950,0
+D0376,2025-04-16,Nkwen,City,2.0,169,2,Paved,Pickup,Dry,10,2950,0
+D0377,2025-04-16,Mile 4,Suburb,8.3,102,3,Paved,Pickup,Light,15,4050,1
+D0378,2025-04-16,Mile 4,City,2.4,53,2,Paved,Motorbike,Heavy,11,1650,1
+D0379,2025-04-16,Mile 4,City,7.7,388,3,Paved,Pickup,Dry,10,4100,0
+D0380,2025-04-17,Nkwen,Suburb,10.9,115,3,Mixed,Pickup,Heavy,11,5625,0
+D0381,2025-04-17,Mile 4,Village,42.1,322,2,Earth,Pickup,Dry,9,11550,0
+D0382,2025-04-18,Commercial Avenue,City,2.1,40,1,Paved,Motorbike,Dry,13,1150,0
+D0383,2025-04-18,Commercial Avenue,City,3.8,49,2,Paved,Motorbike,Dry,7,1500,1
+D0384,2025-04-19,Commercial Avenue,Suburb,,342,4,Mixed,Pickup,Dry,12,5925,1
+D0385,2025-04-19,Nkwen,Village,17.4,542,2,Mixed,Pickup,Light,16,5925,1
+D0386,2025-04-19,Nkwen,Village,30.4,16,2,Earth,Motorbike,Light,10,5600,1
+D0387,2025-04-19,Mile 4,Suburb,8.7,46,1,Paved,Motorbike,Light,9,2250,0
+D0388,2025-04-19,Commercial Avenue,Suburb,7.3,135,1,Earth,Pickup,Light,14,4475,1
+D0389,2025-04-20,Commercial Avenue,Suburb,22.0,102,1,Earth,Pickup,Dry,10,7600,0
+D0390,2025-04-20,Nkwen,Suburb,10.9,85,1,Earth,Motorbike,Light,16,2850,0
+D0391,2025-04-20,Nkwen,Village,28.5,25,1,Mixed,Motorbike,Light,12,3375,0
+D0392,2025-04-20,Commercial Avenue,City,5.0,65,1,Paved,Motorbike,Dry,17,1725,0
+D0393,2025-04-21,Mile 4,Suburb,8.9,31,4,Paved,Motorbike,Dry,13,2700,0
+D0394,2025-04-21,Mile 4,City,2.4,349,3,Paved,Pickup,Heavy,15,4200,0
+D0395,2025-04-22,Mile 4,City,3.5,229,4,Mixed,Pickup,Light,9,4275,0
+D0396,2025-04-22,Mile 4,Village,31.6,35,2,Mixed,Motorbike,Heavy,14,4600,0
+D0397,2025-04-22,Nkwen,Suburb,6.8,42,2,Paved,Motorbike,Light,16,1525,0
+D0398,2025-04-23,Nkwen,Suburb,8.8,196,1,Mixed,Pickup,Dry,8,4725,0
+D0399,2025-04-23,Mile 4,Village,,837,2,Earth,Truck,Dry,8,20225,0
+D0400,2025-04-23,Commercial Avenue,City,6.3,47,1,Paved,Motorbike,Light,10,1375,0
+D0401,2025-04-23,Nkwen,Village,27.5,185,1,Mixed,Pickup,Dry,8,8400,0
+D0402,2025-04-23,Nkwen,Village,37.3,23,2,Earth,Motorbike,Dry,9,5800,1
+D0403,2025-04-23,Nkwen,City,3.2,31,2,Mixed,Pickup,Dry,15,3025,0
+D0404,2025-04-23,Nkwen,City,2.6,49,1,Paved,Motorbike,,9,1225,0
+D0405,2025-04-23,Nkwen,Suburb,6.5,262,2,Paved,Pickup,Dry,13,4550,0
+D0406,2025-04-24,Commercial Avenue,Village,18.6,55,2,Earth,Motorbike,Dry,10,4275,0
+D0407,2025-04-24,Nkwen,City,5.6,17,2,Mixed,Motorbike,Light,10,2525,0
+D0408,2025-04-25,Nkwen,Suburb,13.4,198,3,Earth,Pickup,Light,11,6550,0
+D0409,2025-04-25,Nkwen,Village,,55,1,Mixed,Motorbike,Dry,8,2825,0
+D0410,2025-04-25,Commercial Avenue,Suburb,10.2,20,1,Paved,Motorbike,Dry,9,2000,0
+D0411,2025-04-25,Nkwen,City,2.1,8,1,Paved,Motorbike,Dry,8,950,0
+D0412,2025-04-25,Mile 4,City,4.2,234,1,Paved,Pickup,Dry,15,4200,0
+D0413,2025-04-26,Mile 4,Village,18.2,79,3,Earth,Motorbike,Heavy,9,5050,0
+D0414,2025-04-26,Commercial Avenue,Village,19.8,157,1,Mixed,Pickup,Heavy,7,5250,1
+D0415,2025-04-26,Nkwen,Village,14.7,20,1,Mixed,Motorbike,Dry,14,2325,1
+D0416,2025-04-26,Mile 4,Suburb,,42,2,Mixed,Pickup,Dry,11,3850,1
+D0417,2025-04-27,Nkwen,Suburb,14.2,80,2,Mixed,Motorbike,Dry,8,2400,0
+D0418,2025-04-27,Nkwen,Suburb,9.3,21,1,Paved,Motorbike,Dry,10,2200,1
+D0419,2025-04-28,Nkwen,Village,13.5,109,1,Earth,Pickup,Dry,14,4725,0
+D0420,2025-04-28,Commercial Avenue,Village,14.7,57,3,Earth,Motorbike,Dry,9,2775,0
+D0421,2025-04-29,Commercial Avenue,City,4.1,36,2,Paved,Pickup,Heavy,11,4075,1
+D0422,2025-04-29,Commercial Avenue,Suburb,7.0,14,1,Paved,Motorbike,Heavy,9,1450,1
+D0423,2025-04-29,Mile 4,City,1.3,88,2,Paved,Motorbike,Light,8,1425,0
+D0424,2025-04-29,Nkwen,City,4.5,144,3,Mixed,Pickup,Dry,10,4125,0
+D0425,2025-04-30,Nkwen,City,3.9,174,4,Paved,Pickup,Dry,12,4225,0
+D0426,2025-04-30,Nkwen,City,9.1,39,2,Paved,Motorbike,Heavy,13,1975,0
+D0427,2025-04-30,Mile 4,Suburb,8.8,92,1,Earth,Pickup,Light,10,5375,0
+D0428,2025-05-01,Mile 4,City,5.9,36,4,Paved,Motorbike,Light,12,2875,1
+D0429,2025-05-01,Nkwen,Village,21.3,68,2,Earth,Pickup,Dry,16,8500,0
+D0430,2025-05-02,Commercial Avenue,Village,20.6,17,2,Earth,Motorbike,Heavy,16,4950,0
+D0431,2025-05-02,Mile 4,Suburb,15.3,12,4,Mixed,Motorbike,Light,9,3875,1
+D0432,2025-05-02,Commercial Avenue,City,4.0,5,3,Paved,Motorbike,Heavy,15,1875,1
+D0433,2025-05-02,Mile 4,Suburb,5.9,182,4,Mixed,Pickup,Light,17,4875,1
+D0434,2025-05-02,Mile 4,Suburb,19.9,106,1,Paved,Pickup,Dry,14,4625,0
+D0435,2025-05-03,Mile 4,Village,20.9,48,2,Mixed,Pickup,Light,15,6675,0
+D0436,2025-05-03,Mile 4,City,5.3,275,1,Paved,Pickup,Heavy,9,3550,0
+D0437,2025-05-04,Nkwen,Suburb,5.3,292,3,Paved,Pickup,Light,12,4275,0
+D0438,2025-05-04,Mile 4,City,5.0,30,1,Paved,Motorbike,Light,13,1350,0
+D0439,2025-05-04,Nkwen,Suburb,12.2,279,1,Paved,Pickup,Dry,11,4825,0
+D0440,2025-05-04,Nkwen,Suburb,10.4,528,1,Paved,Pickup,Dry,10,4600,0
+D0441,2025-05-04,Nkwen,Suburb,6.6,92,1,Earth,Pickup,,9,5225,0
+D0442,2025-05-05,Nkwen,Village,24.3,41,1,Earth,Motorbike,Light,17,4300,0
+D0443,2025-05-05,Nkwen,City,5.5,92,1,Paved,Pickup,Heavy,9,4025,1
+D0444,2025-05-05,Mile 4,City,3.3,79,4,Paved,Pickup,Dry,16,4325,0
+D0445,2025-05-05,Mile 4,City,4.5,42,1,Paved,Motorbike,Dry,8,1550,0
+D0446,2025-05-05,Mile 4,City,1.9,122,2,Paved,Pickup,Heavy,15,2900,1
+D0447,2025-05-06,Nkwen,Village,26.8,254,1,Earth,Pickup,Light,12,11075,0
+D0448,2025-05-06,Nkwen,City,3.4,475,1,Paved,Pickup,Light,16,3975,0
+D0449,2025-05-06,Nkwen,Village,26.9,92,2,Earth,Pickup,Dry,15,9550,1
+D0450,2025-05-06,Nkwen,Village,27.6,398,3,Earth,Pickup,Heavy,12,13825,1
+D0451,2025-05-06,Mile 4,Suburb,15.0,44,4,Paved,Motorbike,Heavy,11,3575,1
+D0452,2025-05-07,Nkwen,Suburb,10.4,8,2,Earth,Motorbike,Light,12,3525,0
+D0453,2025-05-07,Nkwen,City,2.8,32,1,Paved,Pickup,Light,8,2575,0
+D0454,2025-05-07,Nkwen,City,,47,1,Mixed,Pickup,Heavy,8,4475,1
+D0455,2025-05-07,Nkwen,City,2.8,135,3,Mixed,Pickup,Light,10,3675,0
+D0456,2025-05-08,Mile 4,Village,19.8,485,1,Mixed,Pickup,Heavy,11,7700,0
+D0457,2025-05-08,Commercial Avenue,Village,,138,3,Earth,Pickup,Dry,13,7800,0
+D0458,2025-05-08,Nkwen,City,6.2,50,2,Mixed,Motorbike,,10,2300,0
+D0459,2025-05-09,Commercial Avenue,Village,25.6,70,1,Earth,Motorbike,Heavy,15,5825,1
+D0460,2025-05-09,Mile 4,Suburb,11.7,38,1,Paved,Motorbike,Light,12,2025,0
+D0461,2025-05-09,Nkwen,Suburb,7.9,65,3,Mixed,Motorbike,Light,17,2375,1
+D0462,2025-05-09,Nkwen,Village,32.7,503,4,Earth,Pickup,Dry,11,11950,1
+D0463,2025-05-09,Mile 4,Suburb,10.5,35,1,Paved,Motorbike,Heavy,9,2400,0
+D0464,2025-05-09,Nkwen,City,3.1,5,4,Paved,Motorbike,,14,2550,0
+D0465,2025-05-10,Nkwen,City,3.0,154,1,Paved,Pickup,Dry,8,3050,0
+D0466,2025-05-10,Nkwen,City,1.7,146,4,Paved,Pickup,Heavy,14,3650,1
+D0467,2025-05-10,Mile 4,City,4.6,19,1,Mixed,Motorbike,Dry,8,1500,0
+D0468,2025-05-10,Mile 4,City,3.9,27,2,Paved,Pickup,Heavy,14,2750,1
+D0469,2025-05-10,Mile 4,Suburb,15.6,64,2,Paved,Motorbike,Dry,11,3225,0
+D0470,2025-05-10,Mile 4,City,2.5,68,5,Paved,Motorbike,Light,13,2825,1
+D0471,2025-05-10,Nkwen,Suburb,7.3,31,4,Earth,Motorbike,Light,16,4000,1
+D0472,2025-05-11,Mile 4,City,4.6,141,2,Paved,Pickup,Light,16,3650,0
+D0473,2025-05-11,Mile 4,Village,16.0,51,2,Mixed,Motorbike,Dry,17,3250,0
+D0474,2025-05-11,Nkwen,City,3.9,55,5,Paved,Motorbike,Light,14,2450,0
+D0475,2025-05-11,Nkwen,City,2.3,51,1,Paved,Motorbike,Dry,9,1025,0
+D0476,2025-05-11,Mile 4,Village,30.2,100,1,Earth,Pickup,Light,16,7675,1
+D0477,2025-05-11,Nkwen,City,3.9,212,1,Mixed,Pickup,Dry,14,3425,0
+D0478,2025-05-11,Nkwen,Village,20.5,17,2,Earth,Pickup,Dry,8,8425,1
+D0479,2025-05-12,Nkwen,Village,14.2,52,5,Mixed,Motorbike,Heavy,12,4150,1
+D0480,2025-05-12,Commercial Avenue,Village,26.1,23,3,Mixed,Motorbike,Light,10,4825,0
+D0481,2025-05-12,Nkwen,Suburb,12.6,37,4,Earth,Motorbike,Light,8,3825,0
+D0482,2025-05-12,Commercial Avenue,Suburb,22.0,152,1,Mixed,Pickup,Dry,7,7900,0
+D0483,2025-05-13,Mile 4,City,6.8,142,2,Paved,Pickup,Heavy,13,3800,0
+D0484,2025-05-13,Commercial Avenue,City,,77,2,Paved,Motorbike,Light,9,1625,0
+D0485,2025-05-13,Mile 4,City,6.8,45,1,Paved,Motorbike,Dry,8,1825,0
+D0486,2025-05-13,Nkwen,City,4.8,66,3,Mixed,Motorbike,Light,8,2525,1
+D0487,2025-05-13,Nkwen,City,2.0,126,2,Paved,Pickup,Heavy,11,3125,0
+D0488,2025-05-14,Nkwen,Village,23.0,89,1,Earth,Motorbike,Light,9,4100,0
+D0489,2025-05-14,Mile 4,Village,15.8,77,1,Earth,Motorbike,Light,12,3600,0
+D0490,2025-05-14,Nkwen,Suburb,7.6,37,2,Mixed,Motorbike,Light,10,2325,0
+D0491,2025-05-14,Nkwen,City,1.5,62,3,Mixed,Motorbike,Heavy,16,2250,1
+D0492,2025-05-14,Commercial Avenue,Suburb,12.2,36,1,Paved,Motorbike,Heavy,15,2275,1
+D0493,2025-05-14,Mile 4,Suburb,9.5,345,1,Earth,Pickup,Light,11,5975,0
+D0494,2025-05-14,Mile 4,City,2.0,56,3,Paved,Motorbike,Heavy,8,1800,0
+D0495,2025-05-14,Mile 4,Village,42.2,61,3,Mixed,Motorbike,Heavy,11,5375,1
+D0496,2025-05-15,Mile 4,Village,26.9,65,1,Earth,Motorbike,Light,8,3975,1
+D0497,2025-05-15,Commercial Avenue,City,3.0,27,2,Paved,Motorbike,Dry,11,1600,0
+D0498,2025-05-16,Nkwen,Village,33.2,82,2,Mixed,Motorbike,Light,13,4925,0
+D0499,2025-05-17,Mile 4,City,2.4,20,1,Paved,Pickup,Light,15,2775,0
+D0500,2025-05-17,Nkwen,Village,24.9,972,1,Earth,Truck,Light,13,16125,1
+D0501,2025-05-18,Nkwen,City,4.7,41,2,Paved,Motorbike,Light,11,1875,0
+D0502,2025-05-18,Mile 4,Suburb,11.6,47,2,Mixed,Pickup,Light,15,5200,0
+D0503,2025-05-18,Nkwen,Village,35.0,71,1,Earth,Motorbike,Light,9,5175,0
+D0504,2025-05-18,Commercial Avenue,Suburb,13.0,57,1,Earth,Motorbike,Heavy,13,3025,1
+D0505,2025-05-18,Commercial Avenue,Suburb,9.8,112,1,Mixed,Pickup,Heavy,15,3400,1
+D0506,2025-05-19,Commercial Avenue,City,5.1,53,3,Paved,Motorbike,Dry,12,2700,0
+D0507,2025-05-19,Mile 4,Suburb,10.7,87,3,Earth,Pickup,Heavy,7,7300,0
+D0508,2025-05-19,Nkwen,City,2.9,46,3,Paved,Pickup,Dry,12,3025,0
+D0509,2025-05-20,Nkwen,City,1.4,38,1,Paved,Motorbike,Light,14,1275,0
+D0510,2025-05-20,Nkwen,City,3.5,69,2,Mixed,Motorbike,Heavy,7,1725,0
+D0511,2025-05-21,Mile 4,Suburb,10.2,45,2,Earth,Motorbike,Light,15,2775,1
+D0512,2025-05-21,Commercial Avenue,City,6.2,48,1,Paved,Motorbike,Dry,16,1700,0
+D0513,2025-05-21,Nkwen,Suburb,8.8,47,3,Paved,Motorbike,Light,8,2950,0
+D0514,2025-05-21,Nkwen,City,4.0,119,4,Paved,Pickup,Light,7,4875,1
+D0515,2025-05-21,Mile 4,Village,20.8,378,1,Earth,Pickup,,8,7975,1
+D0516,2025-05-22,Commercial Avenue,Village,19.0,38,1,Earth,Motorbike,Light,15,2750,0
+D0517,2025-05-22,Commercial Avenue,City,6.1,30,3,Paved,Motorbike,Light,14,2400,0
+D0518,2025-05-22,Commercial Avenue,Suburb,13.3,195,2,Paved,Pickup,Dry,10,5550,1
+D0519,2025-05-22,Commercial Avenue,Suburb,12.1,73,3,Paved,Motorbike,Light,8,3325,0
+D0520,2025-05-22,Nkwen,Village,,22,2,Mixed,Pickup,Dry,14,7475,0
+D0521,2025-05-23,Mile 4,Village,28.0,78,2,Earth,Pickup,Light,10,9650,0
+D0522,2025-05-23,Nkwen,City,5.1,108,2,Paved,Pickup,Dry,11,3750,0
+D0523,2025-05-24,Mile 4,Suburb,5.0,47,5,Paved,Motorbike,Dry,9,2775,0
+D0524,2025-05-24,Mile 4,City,5.4,300,1,Paved,Pickup,Light,14,2900,0
+D0525,2025-05-24,Nkwen,Village,19.9,49,1,Mixed,Motorbike,Dry,16,3475,0
+D0526,2025-05-24,Commercial Avenue,City,2.3,163,2,Paved,Pickup,Heavy,8,3400,0
+D0527,2025-05-25,Nkwen,Village,17.9,117,1,Earth,Pickup,Dry,10,6525,1
+D0528,2025-05-25,Commercial Avenue,Suburb,10.8,31,4,Mixed,Motorbike,,9,3500,0
+D0529,2025-05-25,Nkwen,City,1.7,156,1,Paved,Pickup,Light,9,2550,0
+D0530,2025-05-25,Nkwen,City,,159,5,Paved,Pickup,Light,8,5075,0
+D0531,2025-05-25,Commercial Avenue,City,2.5,105,4,Paved,Pickup,Light,11,3200,0
+D0532,2025-05-26,Mile 4,Village,19.7,75,3,Earth,Motorbike,Light,8,4250,1
+D0533,2025-05-27,Commercial Avenue,Village,18.9,202,1,Mixed,Pickup,Light,15,6525,0
+D0534,2025-05-27,Mile 4,City,4.1,30,1,Paved,Motorbike,Heavy,14,1500,1
+D0535,2025-05-27,Mile 4,City,4.9,47,4,Paved,Pickup,Light,7,3625,0
+D0536,2025-05-27,Commercial Avenue,City,3.6,54,3,Paved,Motorbike,Heavy,9,1700,0
+D0537,2025-05-27,Mile 4,City,4.6,269,2,Paved,Pickup,Light,16,4000,0
+D0538,2025-05-27,Nkwen,Suburb,4.9,31,1,Paved,Motorbike,Dry,15,1425,0
+D0539,2025-05-27,Commercial Avenue,Suburb,17.2,20,2,Mixed,Motorbike,Dry,8,3725,0
+D0540,2025-05-27,Nkwen,Village,45.2,641,1,Earth,Truck,Dry,13,19900,0
+D0541,2025-05-27,Mile 4,City,4.3,34,3,Paved,Motorbike,Dry,9,2475,0
+D0542,2025-05-28,Commercial Avenue,Village,23.2,94,1,Mixed,Pickup,Light,9,5250,0
+D0543,2025-05-28,Mile 4,City,7.5,57,1,Paved,Motorbike,Dry,8,1750,0
+D0544,2025-05-28,Mile 4,City,3.6,26,3,Paved,Motorbike,Heavy,8,1700,0
+D0545,2025-05-28,Mile 4,City,2.9,145,2,Paved,Pickup,Heavy,10,3725,0
+D0546,2025-05-29,Nkwen,Village,29.8,1285,2,Earth,Truck,Dry,8,26000,1
+D0547,2025-05-29,Nkwen,City,4.9,459,2,Paved,Pickup,Dry,8,4625,0
+D0548,2025-05-29,Mile 4,City,1.7,35,2,Paved,Motorbike,Dry,7,1300,0
+D0549,2025-05-29,Commercial Avenue,City,4.2,1800,3,Paved,Truck,Heavy,11,10250,0
+D0550,2025-05-29,Nkwen,City,1.1,372,2,Mixed,Pickup,Dry,11,4600,0
+D0551,2025-05-30,Nkwen,City,3.3,59,1,Paved,Motorbike,,11,1325,0
+D0552,2025-05-30,Nkwen,City,5.2,282,2,Mixed,Pickup,Dry,9,4000,0
+D0553,2025-05-30,Nkwen,Village,18.7,50,1,Earth,Motorbike,Light,14,3175,0
+D0554,2025-05-31,Nkwen,Suburb,7.0,36,1,Paved,Pickup,Light,9,3850,0
+D0555,2025-05-31,Commercial Avenue,City,2.7,60,1,Mixed,Motorbike,Heavy,13,1500,0
+D0556,2025-05-31,Mile 4,City,1.4,395,3,Paved,Pickup,Light,13,4675,0
+D0557,2025-05-31,Commercial Avenue,Suburb,9.9,143,1,Mixed,Pickup,Light,9,4475,0
+D0558,2025-05-31,Commercial Avenue,City,1.3,58,3,Paved,Motorbike,Light,16,1900,0
+D0559,2025-05-31,Commercial Avenue,Suburb,,11,1,Mixed,Motorbike,Dry,8,1750,0
+D0560,2025-05-31,Commercial Avenue,Village,21.9,116,2,Earth,Pickup,Heavy,14,8550,0
+D0561,2025-06-01,Commercial Avenue,City,7.9,60,1,Paved,Motorbike,Dry,9,1800,1
+D0562,2025-06-01,Commercial Avenue,Village,21.0,415,1,Earth,Pickup,Dry,17,9700,0
+D0563,2025-06-01,Commercial Avenue,Village,30.9,159,3,Earth,Pickup,Light,15,10850,1
+D0564,2025-06-01,Mile 4,Village,15.5,94,1,Earth,Pickup,Dry,14,5100,0
+D0565,2025-06-02,Nkwen,City,2.0,68,1,Paved,Motorbike,Light,11,1075,0
+D0566,2025-06-03,Nkwen,Suburb,5.0,226,2,Earth,Pickup,Light,11,5150,1
+D0567,2025-06-03,Mile 4,Village,,85,5,Mixed,Motorbike,Heavy,7,4400,1
+D0568,2025-06-04,Mile 4,Village,27.7,124,3,Mixed,Pickup,Heavy,7,9250,1
+D0569,2025-06-04,Commercial Avenue,Suburb,19.8,134,2,Earth,Pickup,Light,11,7525,1
+D0570,2025-06-04,Commercial Avenue,Village,29.9,114,2,Earth,Pickup,Light,15,9400,1
+D0571,2025-06-05,Mile 4,City,4.6,16,2,Paved,Pickup,Light,12,3400,0
+D0572,2025-06-05,Mile 4,Suburb,6.5,102,2,Paved,Pickup,Light,8,3125,0
+D0573,2025-06-05,Commercial Avenue,City,4.6,16,2,Paved,Motorbike,Dry,8,1650,0
+D0574,2025-06-05,Commercial Avenue,City,4.3,61,3,Paved,Motorbike,Light,13,2350,0
+D0575,2025-06-05,Nkwen,City,2.2,41,3,Paved,Motorbike,Heavy,12,2175,0
+D0576,2025-06-06,Nkwen,City,2.6,52,4,Paved,Motorbike,Light,15,2075,1
+D0577,2025-06-06,Commercial Avenue,City,3.6,131,1,Paved,Pickup,Light,8,2975,0
+D0578,2025-06-06,Nkwen,City,3.8,54,3,Paved,Motorbike,Light,17,1900,0
+D0579,2025-06-07,Commercial Avenue,City,2.7,44,1,Mixed,Motorbike,Light,13,1225,0
+D0580,2025-06-07,Nkwen,City,3.1,17,1,Paved,Motorbike,Light,13,1200,0
+D0581,2025-06-08,Commercial Avenue,Suburb,10.9,131,1,Paved,Pickup,Light,8,5250,0
+D0582,2025-06-08,Nkwen,City,8.2,32,5,Paved,Motorbike,Light,13,2925,1
+D0583,2025-06-08,Commercial Avenue,Suburb,18.7,96,1,Earth,Pickup,Light,16,6550,0
+D0584,2025-06-08,Mile 4,City,2.5,377,1,Mixed,Pickup,Dry,16,3400,0
+D0585,2025-06-08,Mile 4,City,5.4,30,2,Mixed,Motorbike,Dry,8,1725,1
+D0586,2025-06-09,Commercial Avenue,City,3.7,91,2,Paved,Pickup,,10,3225,0
+D0587,2025-06-10,Mile 4,Village,22.1,31,1,Mixed,Motorbike,Dry,16,3875,1
+D0588,2025-06-10,Nkwen,Suburb,7.8,44,2,Mixed,Motorbike,Light,8,1925,0
+D0589,2025-06-10,Nkwen,City,2.8,202,2,Paved,Pickup,Light,13,3275,0
+D0590,2025-06-10,Commercial Avenue,City,3.1,31,3,Mixed,Motorbike,Dry,11,1800,0
+D0591,2025-06-10,Mile 4,Suburb,13.9,52,1,Mixed,Motorbike,Heavy,13,2350,0
+D0592,2025-06-11,Mile 4,City,5.4,37,3,Paved,Motorbike,Light,13,1725,0
+D0593,2025-06-11,Commercial Avenue,City,4.1,161,2,Paved,Pickup,Heavy,11,4025,0
+D0594,2025-06-12,Nkwen,Suburb,7.6,273,1,Mixed,Pickup,Dry,8,5200,0
+D0595,2025-06-12,Nkwen,Village,14.2,76,3,Earth,Motorbike,Light,13,4000,0
+D0596,2025-06-12,Mile 4,City,3.9,96,3,Paved,Pickup,Light,13,3375,1
+D0597,2025-06-12,Nkwen,Village,25.4,29,1,Mixed,Motorbike,Light,13,3550,1
+D0598,2025-06-12,Nkwen,Suburb,6.4,65,3,Earth,Pickup,Light,14,5300,1
+D0599,2025-06-12,Commercial Avenue,Village,14.1,59,1,Mixed,Motorbike,Heavy,10,2400,0
+D0600,2025-06-12,Mile 4,City,6.4,132,2,Mixed,Pickup,Heavy,10,3800,0
+D0601,2025-06-13,Commercial Avenue,Suburb,9.7,52,1,Paved,Pickup,Heavy,15,2975,0
+D0602,2025-06-13,Nkwen,Village,13.6,103,2,Earth,Pickup,Light,9,6200,0
+D0603,2025-06-13,Mile 4,City,5.1,248,1,Paved,Pickup,,9,4100,0
+D0604,2025-06-13,Nkwen,City,2.0,7,1,Mixed,Motorbike,Dry,14,1025,0
+D0605,2025-06-14,Nkwen,City,7.3,82,2,Paved,Pickup,Light,11,3225,0
+D0606,2025-06-14,Commercial Avenue,Village,18.3,131,2,Earth,Pickup,Dry,15,7200,0
+D0607,2025-06-14,Mile 4,Suburb,11.8,8,3,Paved,Motorbike,Heavy,8,2400,0
+D0608,2025-06-14,Nkwen,City,1.8,118,4,Paved,Pickup,Light,12,3775,0
+D0609,2025-06-14,Mile 4,Suburb,16.1,44,1,Paved,Motorbike,Light,8,2850,0
+D0610,2025-06-14,Nkwen,City,2.5,452,2,Mixed,Pickup,Light,9,4325,1
+D0611,2025-06-15,Commercial Avenue,Village,,37,2,Earth,Motorbike,Dry,10,3700,0
+D0612,2025-06-15,Mile 4,Suburb,7.3,38,1,Mixed,Motorbike,Light,16,1700,0
+D0613,2025-06-15,Nkwen,Suburb,5.6,61,1,Mixed,Motorbike,Heavy,8,1900,1
+D0614,2025-06-16,Nkwen,Village,22.8,56,3,Mixed,Motorbike,Heavy,10,3900,1
+D0615,2025-06-16,Mile 4,City,2.5,173,2,Paved,Pickup,Heavy,10,3175,0
+D0616,2025-06-17,Nkwen,Village,19.9,115,3,Earth,Pickup,Light,8,10150,1
+D0617,2025-06-17,Nkwen,Suburb,6.4,315,1,Paved,Pickup,Light,9,3875,0
+D0618,2025-06-17,Nkwen,Suburb,10.1,23,1,Mixed,Motorbike,Heavy,12,2375,0
+D0619,2025-06-18,Mile 4,Village,13.7,30,1,Earth,Motorbike,Heavy,15,3825,1
+D0620,2025-06-18,Commercial Avenue,Village,25.0,57,1,Earth,Motorbike,Light,12,4050,1
+D0621,2025-06-18,Nkwen,City,3.3,35,2,Paved,Motorbike,Heavy,14,1700,0
+D0622,2025-06-18,Mile 4,Suburb,10.4,145,1,Paved,Pickup,Heavy,8,4450,1
+D0623,2025-06-18,Mile 4,City,2.6,100,2,Mixed,Pickup,Heavy,12,3900,1
+D0624,2025-06-18,Nkwen,Village,30.9,15,2,Mixed,Motorbike,Heavy,9,4750,1
+D0625,2025-06-19,Nkwen,Village,23.5,49,4,Mixed,Motorbike,Light,9,5300,1
+D0626,2025-06-20,Commercial Avenue,City,5.8,11,2,Paved,Motorbike,Light,15,1800,0
+D0627,2025-06-20,Nkwen,City,2.6,118,1,Paved,Pickup,Light,7,2675,0
+D0628,2025-06-20,Mile 4,Suburb,7.9,18,1,Earth,Motorbike,Dry,10,1975,0
+D0629,2025-06-20,Nkwen,City,,565,3,Paved,Pickup,Light,10,4075,1
+D0630,2025-06-21,Nkwen,Village,11.8,73,5,Mixed,Motorbike,Light,10,4100,0
+D0631,2025-06-21,Commercial Avenue,City,5.7,226,1,Paved,Pickup,Light,15,3400,0
+D0632,2025-06-21,Mile 4,City,3.6,9,1,Paved,Motorbike,Dry,10,1200,0
+D0633,2025-06-21,Commercial Avenue,Suburb,6.2,24,4,Mixed,Motorbike,Heavy,9,3200,1
+D0634,2025-06-21,Commercial Avenue,Suburb,14.9,85,5,Earth,Pickup,Dry,16,6975,1
+D0635,2025-06-22,Mile 4,Suburb,9.4,197,3,Earth,Pickup,Dry,12,4975,0
+D0636,2025-06-22,Commercial Avenue,City,7.0,23,1,Paved,Pickup,Heavy,16,3275,0
+D0637,2025-06-22,Nkwen,Village,19.4,26,4,Earth,Motorbike,,12,5200,1
+D0638,2025-06-23,Commercial Avenue,Village,25.0,34,2,Earth,Motorbike,Light,15,4875,1
+D0639,2025-06-23,Commercial Avenue,Suburb,8.2,481,2,Mixed,Pickup,Heavy,17,5825,0
+D0640,2025-06-24,Nkwen,Village,31.1,84,2,Earth,Motorbike,Light,8,5175,1
+D0641,2025-06-24,Nkwen,City,4.0,127,5,Mixed,Pickup,Heavy,10,4075,0
+D0642,2025-06-25,Nkwen,City,4.3,76,4,Paved,Motorbike,,15,2350,1
+D0643,2025-06-25,Nkwen,Suburb,11.2,52,3,Mixed,Motorbike,Heavy,16,3125,0
+D0644,2025-06-25,Commercial Avenue,Suburb,8.4,16,1,Mixed,Motorbike,Dry,11,2575,0
+D0645,2025-06-26,Nkwen,Village,25.0,135,1,Earth,Pickup,Light,11,9700,1
+D0646,2025-06-26,Mile 4,City,3.6,392,1,Mixed,Pickup,Dry,14,4775,0
+D0647,2025-06-26,Commercial Avenue,City,2.6,46,2,Mixed,Motorbike,Light,16,2400,1
+D0648,2025-06-27,Mile 4,City,4.6,41,1,Paved,Motorbike,Dry,12,1225,0
+D0649,2025-06-27,Mile 4,Suburb,13.7,101,3,Paved,Pickup,Light,11,4775,0
+D0650,2025-06-27,Mile 4,Suburb,10.2,34,1,Paved,Pickup,Light,9,3625,0
+D0651,2025-06-27,Mile 4,City,5.2,1256,4,Paved,Truck,Light,14,11375,1
+D0652,2025-06-27,Mile 4,City,5.9,23,3,Paved,Pickup,Heavy,12,4625,1
+D0653,2025-06-27,Mile 4,Suburb,10.0,48,1,Mixed,Motorbike,Light,9,1625,0
+D0654,2025-06-27,Nkwen,Village,24.6,189,2,Earth,Pickup,,8,8775,1
+D0655,2025-06-27,Nkwen,City,2.0,15,4,Mixed,Pickup,Dry,9,3525,1
+D0656,2025-06-28,Commercial Avenue,Suburb,8.1,57,3,Paved,Motorbike,Light,10,2625,0
+D0657,2025-06-29,Nkwen,City,4.9,47,2,Paved,Motorbike,Dry,16,1725,0
+D0658,2025-06-29,Nkwen,Suburb,11.4,155,3,Mixed,Pickup,Light,10,4325,0
+D0659,2025-06-29,Commercial Avenue,Village,22.0,106,2,Mixed,Pickup,Heavy,17,6250,1
+D0660,2025-06-29,Nkwen,City,2.6,186,2,Mixed,Pickup,Heavy,10,3050,0
+D0661,2025-06-29,Mile 4,City,2.8,23,1,Paved,Motorbike,Dry,13,1075,0
+D0662,2025-06-30,Mile 4,City,2.6,39,1,Paved,Pickup,Light,7,3225,0
+D0663,2025-06-30,Nkwen,City,2.0,62,2,Mixed,Motorbike,Light,10,1575,0
+D0664,2025-07-01,Commercial Avenue,Suburb,11.0,30,1,Earth,Pickup,Dry,11,4250,0
+D0665,2025-07-01,Mile 4,Village,,28,3,Mixed,Motorbike,Light,8,4075,0
+D0666,2025-07-01,Commercial Avenue,City,5.1,486,5,Paved,Pickup,Light,16,5325,0
+D0667,2025-07-01,Mile 4,Suburb,,63,1,Paved,Motorbike,Heavy,9,1925,1
+D0668,2025-07-02,Mile 4,Suburb,12.1,57,1,Paved,Pickup,Heavy,9,4475,1
+D0669,2025-07-02,Commercial Avenue,Village,18.6,30,1,Earth,Motorbike,Light,12,2650,0
+D0670,2025-07-02,Nkwen,Village,25.4,179,1,Earth,Pickup,Light,15,6525,0
+D0671,2025-07-02,Nkwen,City,3.1,264,3,Paved,Pickup,Light,17,4300,0
+D0672,2025-07-02,Mile 4,City,3.6,113,2,Paved,Pickup,Heavy,12,4475,0
+D0673,2025-07-03,Mile 4,Suburb,4.4,126,4,Paved,Pickup,Dry,17,3850,1
+D0674,2025-07-03,Nkwen,Suburb,9.2,8,3,Paved,Motorbike,Heavy,16,2450,1
+D0675,2025-07-03,Nkwen,Suburb,19.9,63,2,Earth,Motorbike,Heavy,8,5000,0
+D0676,2025-07-03,Commercial Avenue,City,9.4,73,1,Paved,Motorbike,Light,10,1975,0
+D0677,2025-07-03,Commercial Avenue,City,3.0,57,2,Paved,Motorbike,Dry,10,1800,0
+D0678,2025-07-04,Mile 4,Suburb,6.1,46,1,Earth,Motorbike,Light,9,1875,0
+D0679,2025-07-04,Nkwen,Village,15.9,90,1,Earth,Motorbike,,11,2750,1
+D0680,2025-07-04,Nkwen,City,6.2,205,1,Paved,Pickup,Light,13,3950,0
+D0681,2025-07-04,Nkwen,City,2.7,60,2,Paved,Motorbike,Light,10,1625,0
+D0682,2025-07-04,Nkwen,Suburb,12.3,104,4,Paved,Pickup,Dry,14,5725,0
+D0683,2025-07-04,Nkwen,City,3.3,25,5,Mixed,Motorbike,Light,11,2350,1
+D0684,2025-07-04,Commercial Avenue,Suburb,10.2,26,3,Paved,Motorbike,Light,10,2150,0
+D0685,2025-07-05,Nkwen,City,4.5,295,2,Paved,Pickup,Light,14,4475,0
+D0686,2025-07-06,Mile 4,City,5.2,42,1,Mixed,Motorbike,Light,11,1500,0
+D0687,2025-07-06,Nkwen,Suburb,7.5,172,1,Mixed,Pickup,Light,14,4300,0
+D0688,2025-07-06,Commercial Avenue,Suburb,7.1,192,4,Paved,Pickup,Light,15,4875,0
+D0689,2025-07-07,Commercial Avenue,Village,19.7,52,2,Earth,Motorbike,Light,9,4350,1
+D0690,2025-07-07,Commercial Avenue,City,4.6,267,1,Paved,Pickup,Light,7,3500,0
+D0691,2025-07-07,Nkwen,City,3.2,89,3,Mixed,Motorbike,Light,11,1950,0
+D0692,2025-07-07,Nkwen,City,7.3,132,4,Mixed,Pickup,Light,8,4500,0
+D0693,2025-07-07,Nkwen,City,4.2,205,1,Paved,Pickup,Light,7,3925,0
+D0694,2025-07-08,Mile 4,Suburb,,17,1,Paved,Motorbike,Light,13,1725,0
+D0695,2025-07-08,Commercial Avenue,City,6.7,162,1,Paved,Pickup,Light,10,4425,0
+D0696,2025-07-08,Mile 4,Suburb,5.8,176,2,Mixed,Pickup,Light,16,3650,0
+D0697,2025-07-08,Commercial Avenue,City,3.1,93,1,Paved,Pickup,Heavy,14,3150,0
+D0698,2025-07-08,Commercial Avenue,City,3.5,26,3,Paved,Motorbike,Dry,9,1875,0
+D0699,2025-07-09,Mile 4,City,1.9,91,3,Paved,Pickup,Light,14,3150,0
+D0700,2025-07-09,Mile 4,Suburb,7.8,63,1,Paved,Motorbike,Dry,7,1850,0
+D0701,2025-07-09,Commercial Avenue,Village,22.7,79,1,Mixed,Motorbike,Light,8,3050,0
+D0702,2025-07-10,Commercial Avenue,Suburb,4.6,343,1,Earth,Pickup,Dry,12,4500,0
+D0703,2025-07-10,Nkwen,Suburb,6.6,22,1,Earth,Motorbike,,10,1825,0
+D0704,2025-07-10,Commercial Avenue,City,,48,1,Paved,Motorbike,Light,9,2000,1
+D0705,2025-07-10,Commercial Avenue,City,4.5,7,1,Paved,Motorbike,Dry,11,1150,0
+D0706,2025-07-11,Mile 4,Village,27.1,100,2,Mixed,Pickup,Heavy,8,8150,1
+D0707,2025-07-11,Nkwen,Suburb,10.1,20,1,Paved,Motorbike,Dry,9,2025,0
+D0708,2025-07-11,Mile 4,City,2.6,24,1,Paved,Pickup,Heavy,16,3075,0
+D0709,2025-07-11,Nkwen,City,6.3,239,1,Paved,Pickup,,10,4000,0
+D0710,2025-07-12,Commercial Avenue,Village,19.8,73,1,Mixed,Motorbike,Light,9,2550,0
+D0711,2025-07-12,Nkwen,City,1.5,52,2,Paved,Motorbike,Light,9,1350,1
+D0712,2025-07-12,Mile 4,Village,15.5,119,1,Mixed,Pickup,Heavy,15,6225,1
+D0713,2025-07-12,Nkwen,City,4.1,171,3,Paved,Pickup,Light,8,3775,0
+D0714,2025-07-12,Nkwen,Village,18.2,25,1,Mixed,Motorbike,Dry,11,3025,0
+D0715,2025-07-12,Commercial Avenue,City,2.6,46,3,Paved,Motorbike,Heavy,9,1400,0
+D0716,2025-07-12,Nkwen,City,3.8,31,3,Paved,Pickup,Heavy,16,3550,0
+D0717,2025-07-13,Mile 4,City,2.3,108,1,Paved,Pickup,Light,11,2900,0
+D0718,2025-07-13,Commercial Avenue,Suburb,8.8,28,4,Paved,Motorbike,Heavy,12,2400,0
+D0719,2025-07-13,Nkwen,City,2.7,75,3,Paved,Motorbike,Light,12,2000,0
+D0720,2025-07-13,Nkwen,City,2.3,29,1,Paved,Motorbike,Light,17,1275,0
+D0721,2025-07-13,Nkwen,City,2.4,811,1,Paved,Truck,Light,11,7825,0
+D0722,2025-07-13,Nkwen,City,4.7,46,1,Paved,Motorbike,Light,9,1350,0
+D0723,2025-07-13,Nkwen,Suburb,16.1,86,5,Mixed,Motorbike,Light,9,4500,0
+D0724,2025-07-14,Mile 4,Suburb,9.2,174,2,Earth,Pickup,Heavy,9,6625,0
+D0725,2025-07-14,Commercial Avenue,Suburb,,33,3,Mixed,Motorbike,,12,2325,1
+D0726,2025-07-14,Mile 4,City,9.3,28,1,Paved,Motorbike,Dry,13,1775,0
+D0727,2025-07-14,Mile 4,Village,29.9,36,1,Earth,Motorbike,Light,15,5850,1
+D0728,2025-07-15,Nkwen,City,7.6,54,4,Paved,Pickup,Heavy,9,5425,0
+D0729,2025-07-15,Nkwen,City,4.3,100,2,Mixed,Pickup,Heavy,10,3100,0
+D0730,2025-07-15,Mile 4,Suburb,10.4,85,2,Earth,Motorbike,,10,2825,1
+D0731,2025-07-16,Nkwen,Village,21.2,58,3,Earth,Motorbike,Heavy,11,5675,1
+D0732,2025-07-16,Nkwen,City,2.7,113,1,Paved,Pickup,Heavy,10,2525,0
+D0733,2025-07-16,Nkwen,Suburb,10.3,65,1,Mixed,Motorbike,Dry,7,1850,0
+D0734,2025-07-16,Mile 4,City,2.3,27,1,Paved,Motorbike,Dry,16,1075,0
+D0735,2025-07-17,Nkwen,Suburb,11.7,277,3,Earth,Pickup,Heavy,8,7700,1
+D0736,2025-07-17,Commercial Avenue,City,4.1,20,1,Paved,Pickup,Light,10,3025,0
+D0737,2025-07-17,Mile 4,Village,20.5,32,1,Earth,Motorbike,Heavy,11,4800,1
+D0738,2025-07-18,Mile 4,Suburb,12.1,36,1,Mixed,Motorbike,Heavy,10,2850,0
+D0739,2025-07-18,Nkwen,Village,17.3,150,1,Earth,Pickup,Light,7,6900,1
+D0740,2025-07-18,Mile 4,Suburb,16.1,79,4,Mixed,Motorbike,Dry,9,3900,1
+D0741,2025-07-18,Nkwen,Village,28.4,26,3,Mixed,Motorbike,Light,7,5000,1
+D0742,2025-07-18,Nkwen,Suburb,13.3,78,2,Mixed,Motorbike,Heavy,17,3100,1
+D0743,2025-07-19,Mile 4,Suburb,,82,3,Mixed,Motorbike,,10,2850,0
+D0744,2025-07-19,Commercial Avenue,Suburb,15.4,123,3,Paved,Pickup,Heavy,11,6800,0
+D0745,2025-07-19,Commercial Avenue,Suburb,10.5,94,1,Mixed,Pickup,Light,8,4500,0
+D0746,2025-07-20,Mile 4,City,1.3,405,3,Paved,Pickup,Light,12,4075,0
+D0747,2025-07-20,Nkwen,City,4.0,181,2,Paved,Pickup,Heavy,9,4200,1
+D0748,2025-07-20,Nkwen,Village,20.0,58,1,Earth,Pickup,Heavy,11,8975,1
+D0749,2025-07-20,Commercial Avenue,City,4.2,27,5,Paved,Pickup,,14,4675,0
+D0750,2025-07-20,Mile 4,City,5.9,31,2,Paved,Motorbike,Light,15,1775,0
+D0751,2025-07-20,Nkwen,Village,20.1,182,1,Mixed,Pickup,Light,10,5850,0
+D0752,2025-07-20,Nkwen,City,2.0,57,2,Paved,Pickup,Light,10,3325,0
+D0753,2025-07-21,Commercial Avenue,City,7.9,53,2,Paved,Motorbike,Heavy,10,1875,0
+D0754,2025-07-21,Nkwen,City,5.2,35,1,Paved,Motorbike,Heavy,9,1425,0
+D0755,2025-07-21,Nkwen,City,3.7,51,3,Paved,Motorbike,Light,15,2775,0
+D0756,2025-07-21,Mile 4,City,3.5,22,5,Paved,Motorbike,Light,10,2825,0
+D0757,2025-07-22,Mile 4,City,6.2,403,3,Paved,Pickup,Light,11,5100,0
+D0758,2025-07-22,Mile 4,Suburb,10.2,176,1,Paved,Pickup,Light,10,4550,0
+D0759,2025-07-22,Nkwen,City,3.1,130,3,Paved,Pickup,Heavy,17,3900,0
+D0760,2025-07-23,Nkwen,City,6.7,127,1,Paved,Pickup,Heavy,8,4300,0
+D0761,2025-07-23,Nkwen,City,8.2,22,1,Mixed,Motorbike,Heavy,10,2325,0
+D0762,2025-07-23,Commercial Avenue,Suburb,8.0,105,2,Earth,Pickup,Light,17,5225,0
+D0763,2025-07-24,Mile 4,City,2.6,104,2,Mixed,Pickup,Light,8,3475,0
+D0764,2025-07-24,Mile 4,City,3.8,144,1,Paved,Pickup,Light,17,3400,0
+D0765,2025-07-24,Nkwen,Village,,22,1,Earth,Motorbike,Light,12,5225,1
+D0766,2025-07-24,Commercial Avenue,City,3.2,66,2,Paved,Motorbike,Light,13,1625,0
+D0767,2025-07-24,Mile 4,Suburb,6.3,45,1,Mixed,Pickup,Heavy,10,3650,0
+D0768,2025-07-24,Commercial Avenue,City,10.4,246,2,Paved,Pickup,Heavy,12,4575,0
+D0769,2025-07-25,Nkwen,Suburb,8.2,49,1,Paved,Motorbike,Dry,8,1575,0
+D0770,2025-07-25,Nkwen,Suburb,7.7,20,3,Earth,Pickup,Heavy,8,6225,1
+D0771,2025-07-25,Mile 4,City,1.6,34,1,Mixed,Pickup,Heavy,13,2625,0
+D0772,2025-07-26,Nkwen,City,5.2,37,3,Mixed,Motorbike,Heavy,16,2200,1
+D0773,2025-07-26,Nkwen,City,,206,3,Paved,Pickup,Light,12,3650,0
+D0774,2025-07-26,Commercial Avenue,Suburb,9.9,64,1,Mixed,Motorbike,Light,9,2275,0
+D0775,2025-07-27,Mile 4,Suburb,13.5,71,4,Paved,Motorbike,,7,2850,0
+D0776,2025-07-27,Commercial Avenue,Village,17.4,390,2,Earth,Pickup,Light,16,9475,0
+D0777,2025-07-27,Mile 4,City,3.6,29,3,Paved,Motorbike,Light,9,1700,0
+D0778,2025-07-27,Nkwen,Suburb,13.4,384,2,Paved,Pickup,Heavy,15,4775,0
+D0779,2025-07-28,Commercial Avenue,City,2.9,126,3,Paved,Pickup,Dry,11,3500,1
+D0780,2025-07-28,Commercial Avenue,Suburb,12.0,56,1,Mixed,Motorbike,Heavy,8,1850,1
+D0781,2025-07-29,Commercial Avenue,City,5.5,131,1,Paved,Pickup,Light,15,3975,0
+D0782,2025-07-30,Mile 4,Suburb,7.1,20,2,Paved,Pickup,Light,17,2850,0
+D0783,2025-07-30,Nkwen,Village,31.7,77,1,Earth,Pickup,,9,8775,1
+D0784,2025-07-30,Commercial Avenue,City,,147,1,Paved,Pickup,Light,17,3175,0
+D0785,2025-07-30,Commercial Avenue,City,2.7,78,1,Mixed,Motorbike,Heavy,16,1350,1
+D0786,2025-07-30,Mile 4,Suburb,10.0,46,2,Earth,Motorbike,Light,13,3025,0
+D0787,2025-07-30,Nkwen,City,3.2,38,4,Paved,Motorbike,Dry,10,2400,0
+D0788,2025-07-31,Commercial Avenue,Suburb,7.4,505,1,Paved,Pickup,Light,12,4050,0
+D0789,2025-07-31,Nkwen,City,3.9,117,2,Paved,Pickup,Heavy,11,2950,1
+D0790,2025-07-31,Nkwen,City,6.7,490,2,Paved,Pickup,Heavy,15,4500,0
+D0791,2025-07-31,Mile 4,Village,34.6,198,2,Earth,Pickup,Light,9,10600,0
+D0792,2025-08-01,Mile 4,City,1.9,103,2,Paved,Pickup,Light,16,2775,1
+D0793,2025-08-01,Mile 4,City,8.8,280,1,Paved,Pickup,Light,8,4075,0
+D0794,2025-08-01,Nkwen,Suburb,8.6,21,1,Paved,Pickup,Heavy,13,2800,0
+D0795,2025-08-01,Mile 4,Suburb,10.6,76,1,Mixed,Motorbike,Heavy,9,2125,0
+D0796,2025-08-01,Mile 4,City,4.5,224,1,Paved,Pickup,Heavy,11,3950,0
+D0797,2025-08-01,Commercial Avenue,City,2.4,163,3,Mixed,Pickup,Light,11,4150,1
+D0798,2025-08-01,Commercial Avenue,City,4.5,19,1,Paved,Motorbike,Heavy,9,1225,0
+D0799,2025-08-01,Mile 4,Village,30.6,62,2,Earth,Motorbike,Heavy,11,6150,1
+D0800,2025-08-02,Commercial Avenue,City,3.4,5,1,Mixed,Motorbike,Heavy,10,1200,0
+D0801,2025-08-02,Nkwen,Suburb,5.5,28,2,Paved,Motorbike,,12,1725,0
+D0802,2025-08-02,Mile 4,Village,24.0,39,5,Earth,Motorbike,Heavy,14,7825,1
+D0803,2025-08-02,Mile 4,Suburb,5.8,37,1,Mixed,Motorbike,Light,8,1375,0
+D0804,2025-08-02,Nkwen,City,,39,2,Mixed,Motorbike,Light,8,1450,0
+D0805,2025-08-03,Nkwen,City,6.3,408,2,Paved,Pickup,Heavy,11,5475,1
+D0806,2025-08-04,Nkwen,Suburb,6.8,44,4,Paved,Pickup,Light,8,5325,0
+D0807,2025-08-04,Mile 4,Suburb,6.7,146,3,Mixed,Pickup,Light,14,4550,0
+D0808,2025-08-05,Nkwen,Suburb,8.5,294,1,Paved,Pickup,Light,10,4325,0
+D0809,2025-08-05,Mile 4,Suburb,9.4,6,2,Paved,Motorbike,Light,15,2300,1
+D0810,2025-08-06,Nkwen,City,5.0,49,4,Paved,Motorbike,Light,9,2675,0
+D0811,2025-08-07,Nkwen,City,4.3,282,2,Paved,Pickup,Light,14,3525,0
+D0812,2025-08-07,Commercial Avenue,City,3.9,14,5,Paved,Motorbike,Light,8,2375,1
+D0813,2025-08-07,Nkwen,City,3.4,39,2,Paved,Motorbike,Heavy,9,1650,0
+D0814,2025-08-07,Mile 4,Village,20.4,123,2,Earth,Pickup,Light,16,8025,0
+D0815,2025-08-07,Commercial Avenue,City,1.2,37,3,Paved,Motorbike,Heavy,14,1725,0
+D0816,2025-08-08,Commercial Avenue,City,3.7,43,1,Mixed,Motorbike,Dry,14,1375,0
+D0817,2025-08-08,Mile 4,Suburb,13.0,134,2,Mixed,Pickup,Heavy,11,3950,0
+D0818,2025-08-08,Commercial Avenue,City,6.5,46,3,Paved,Motorbike,Dry,8,2450,0
+D0819,2025-08-08,Nkwen,City,2.4,7,3,Paved,Motorbike,Heavy,15,1500,1
+D0820,2025-08-08,Mile 4,Suburb,19.8,81,3,Paved,Motorbike,Light,10,2950,0
+D0821,2025-08-08,Mile 4,City,7.0,38,4,Paved,Pickup,Light,14,5050,1
+D0822,2025-08-08,Nkwen,City,2.5,47,1,Paved,Motorbike,Light,13,1025,0
+D0823,2025-08-09,Commercial Avenue,City,6.3,116,2,Paved,Pickup,Heavy,12,3975,0
+D0824,2025-08-10,Nkwen,City,3.9,129,1,Mixed,Pickup,Heavy,17,3075,0
+D0825,2025-08-10,Commercial Avenue,City,3.4,300,1,Paved,Pickup,Dry,8,3950,0
+D0826,2025-08-10,Nkwen,Suburb,11.9,136,1,Earth,Pickup,Light,11,5075,0
+D0827,2025-08-11,Mile 4,Suburb,12.5,129,2,Mixed,Pickup,Light,8,6350,0
+D0828,2025-08-11,Nkwen,City,3.6,53,2,Paved,Motorbike,Heavy,7,1850,0
+D0829,2025-08-11,Commercial Avenue,Suburb,11.2,30,1,Paved,Motorbike,Heavy,15,2175,0
+D0830,2025-08-12,Nkwen,City,5.4,11,1,Mixed,Motorbike,Heavy,17,1725,0
+D0831,2025-08-12,Mile 4,City,3.6,19,1,Paved,Motorbike,Light,15,1125,0
+D0832,2025-08-12,Commercial Avenue,Suburb,,84,2,Paved,Motorbike,Heavy,10,2300,0
+D0833,2025-08-13,Mile 4,Village,19.5,57,2,Mixed,Motorbike,Light,13,3900,0
+D0834,2025-08-13,Nkwen,City,4.5,107,4,Paved,Pickup,Light,10,3675,0
+D0835,2025-08-14,Nkwen,Village,47.3,55,1,Earth,Motorbike,Heavy,16,7550,1
+D0836,2025-08-14,Nkwen,Suburb,15.8,31,2,Earth,Motorbike,Light,9,4425,0
+D0837,2025-08-14,Mile 4,Suburb,13.1,19,1,Mixed,Motorbike,Light,13,2125,0
+D0838,2025-08-14,Nkwen,City,4.2,67,2,Paved,Motorbike,Heavy,15,1775,1
+D0839,2025-08-14,Commercial Avenue,Suburb,5.4,181,4,Mixed,Pickup,Dry,12,5450,0
+D0840,2025-08-14,Nkwen,Village,22.6,41,1,Mixed,Motorbike,Light,17,3375,0
+D0841,2025-08-15,Nkwen,City,,133,3,Paved,Pickup,,15,3975,0
+D0842,2025-08-15,Nkwen,City,4.5,42,2,Mixed,Motorbike,Heavy,15,1900,0
+D0843,2025-08-15,Commercial Avenue,City,4.5,44,2,Mixed,Motorbike,Dry,11,1875,0
+D0844,2025-08-15,Nkwen,Suburb,12.2,49,2,Mixed,Motorbike,Heavy,17,3000,0
+D0845,2025-08-16,Mile 4,City,3.4,123,3,Mixed,Pickup,Dry,13,4950,0
+D0846,2025-08-16,Commercial Avenue,Village,19.4,15,1,Earth,Motorbike,Heavy,12,4300,0
+D0847,2025-08-16,Nkwen,Village,24.9,106,5,Mixed,Pickup,Dry,10,8100,1
+D0848,2025-08-16,Mile 4,City,2.4,219,3,Paved,Pickup,Light,14,4150,0
+D0849,2025-08-16,Nkwen,Suburb,7.9,127,1,Paved,Pickup,Heavy,8,2950,1
+D0850,2025-08-16,Mile 4,City,3.8,191,2,Paved,Pickup,Heavy,13,3750,0
+D0851,2025-08-16,Nkwen,Village,13.4,51,2,Earth,Pickup,Light,17,4900,0
+D0852,2025-08-17,Nkwen,Village,22.3,88,2,Mixed,Pickup,Dry,14,7500,0
+D0853,2025-08-17,Mile 4,City,4.7,151,3,Paved,Pickup,Light,8,3625,1
+D0854,2025-08-17,Nkwen,City,2.2,154,1,Paved,Pickup,Light,17,2025,0
+D0855,2025-08-17,Commercial Avenue,Suburb,6.6,34,2,Mixed,Motorbike,Heavy,11,1650,0
+D0856,2025-08-17,Commercial Avenue,City,4.9,6,4,Paved,Motorbike,Light,12,3075,0
+D0857,2025-08-18,Nkwen,City,3.1,28,2,Mixed,Motorbike,Dry,9,2100,0
+D0858,2025-08-18,Nkwen,Suburb,11.1,78,4,Earth,Motorbike,Heavy,8,4900,1
+D0859,2025-08-19,Nkwen,Village,18.6,104,1,Earth,Pickup,Light,8,6400,1
+D0860,2025-08-19,Commercial Avenue,Village,24.9,97,2,Earth,Pickup,Light,7,9025,0
+D0861,2025-08-19,Nkwen,Suburb,6.7,61,3,Mixed,Motorbike,Light,9,2625,0
+D0862,2025-08-19,Nkwen,City,2.2,68,1,Paved,Motorbike,Light,10,1325,0
+D0863,2025-08-19,Nkwen,City,2.4,186,1,Mixed,Pickup,Dry,13,3050,0
+D0864,2025-08-20,Mile 4,Village,25.7,26,1,Earth,Motorbike,Light,7,5550,0
+D0865,2025-08-20,Commercial Avenue,Village,15.4,421,2,Mixed,Pickup,Light,9,6775,1
+D0866,2025-08-20,Commercial Avenue,Suburb,,93,2,Mixed,Pickup,,8,4475,0
+D0867,2025-08-20,Nkwen,Suburb,7.4,546,2,Earth,Pickup,Dry,9,5500,0
+D0868,2025-08-20,Nkwen,Suburb,7.6,252,2,Paved,Pickup,Light,10,4825,0
+D0869,2025-08-21,Commercial Avenue,City,1.2,586,1,Mixed,Pickup,,8,4225,1
+D0870,2025-08-21,Mile 4,City,7.8,396,1,Paved,Pickup,Dry,8,4100,0
+D0871,2025-08-21,Nkwen,City,1.5,134,1,Paved,Pickup,Heavy,10,3200,0
+D0872,2025-08-21,Commercial Avenue,City,4.8,61,2,Paved,Motorbike,Dry,11,1700,0
+D0873,2025-08-21,Commercial Avenue,City,4.3,162,2,Mixed,Pickup,Heavy,9,3250,0
+D0874,2025-08-21,Mile 4,Village,25.8,150,2,Earth,Pickup,Heavy,16,11500,1
+D0875,2025-08-22,Mile 4,City,2.3,65,2,Paved,Motorbike,Light,8,1650,0
+D0876,2025-08-22,Nkwen,Village,18.0,24,1,Earth,Motorbike,Light,8,3350,1
+D0877,2025-08-22,Commercial Avenue,City,2.9,27,3,Mixed,Pickup,Heavy,9,3950,1
+D0878,2025-08-23,Nkwen,City,7.2,128,1,Paved,Pickup,Light,9,4650,0
+D0879,2025-08-23,Mile 4,Village,23.9,102,3,Earth,Pickup,Light,15,9200,1
+D0880,2025-08-23,Commercial Avenue,Village,30.4,123,1,Mixed,Pickup,Light,15,5650,1
+D0881,2025-08-23,Nkwen,Village,21.9,187,3,Earth,Pickup,,11,5525,1
+D0882,2025-08-23,Commercial Avenue,City,4.2,142,3,Paved,Pickup,Heavy,7,4175,1
+D0883,2025-08-23,Mile 4,Village,25.4,179,1,Earth,Pickup,Heavy,16,11600,1
+D0884,2025-08-23,Mile 4,Village,15.5,44,1,Mixed,Motorbike,Light,8,2875,1
+D0885,2025-08-24,Mile 4,City,5.1,18,2,Paved,Motorbike,Light,7,2200,0
+D0886,2025-08-24,Nkwen,City,5.2,258,2,Mixed,Pickup,,11,3475,0
+D0887,2025-08-24,Mile 4,Suburb,14.0,18,1,Paved,Motorbike,Light,7,2350,1
+D0888,2025-08-24,Nkwen,Village,14.3,104,1,Mixed,Pickup,Heavy,9,6325,0
+D0889,2025-08-24,Nkwen,Suburb,11.2,129,4,Mixed,Pickup,Heavy,8,5725,1
+D0890,2025-08-24,Commercial Avenue,Suburb,9.3,772,4,Mixed,Truck,Heavy,11,8400,1
+D0891,2025-08-25,Mile 4,Suburb,7.7,69,1,Earth,Motorbike,Heavy,13,2675,1
+D0892,2025-08-25,Nkwen,City,3.4,146,2,Mixed,Pickup,Light,9,2600,1
+D0893,2025-08-25,Commercial Avenue,Village,22.5,15,2,Earth,Pickup,Light,17,7175,0
+D0894,2025-08-26,Nkwen,City,3.8,503,2,Paved,Pickup,Light,10,3850,1
+D0895,2025-08-26,Mile 4,City,3.0,32,2,Paved,Motorbike,Light,12,1225,0
+D0896,2025-08-26,Mile 4,Suburb,8.9,307,4,Mixed,Pickup,Light,13,6050,0
+D0897,2025-08-27,Commercial Avenue,City,9.1,167,3,Paved,Pickup,,10,6525,0
+D0898,2025-08-27,Mile 4,Suburb,17.2,32,2,Paved,Motorbike,Light,11,2750,0
+D0899,2025-08-27,Mile 4,City,2.8,259,5,Paved,Pickup,,12,4725,0
+D0900,2025-08-27,Mile 4,Suburb,12.9,73,4,Mixed,Motorbike,Heavy,16,3000,1
+D0901,2025-08-28,Commercial Avenue,Village,21.0,53,2,Mixed,Motorbike,Heavy,10,4950,0
+D0902,2025-08-28,Commercial Avenue,City,3.1,50,1,Mixed,Motorbike,Light,8,1325,0
+D0903,2025-08-28,Commercial Avenue,Village,26.2,23,1,Earth,Motorbike,Light,9,4100,1
+D0904,2025-08-28,Mile 4,City,5.3,165,3,Mixed,Pickup,Heavy,17,4025,1
+D0905,2025-08-29,Nkwen,Village,,156,2,Earth,Pickup,Heavy,13,10625,1
+D0906,2025-08-29,Mile 4,Village,12.9,946,3,Earth,Truck,Dry,10,14600,1
+D0907,2025-08-29,Nkwen,Village,18.4,8,2,Earth,Motorbike,Heavy,14,3900,0
+D0908,2025-08-29,Mile 4,Suburb,,99,2,Paved,Pickup,Light,9,4900,0
+D0909,2025-08-30,Commercial Avenue,City,5.0,50,3,Paved,Pickup,Dry,8,4850,0
+D0910,2025-08-31,Nkwen,City,7.6,22,2,Mixed,Motorbike,Light,9,2025,1
+D0911,2025-08-31,Commercial Avenue,City,11.3,121,1,Paved,Pickup,Dry,7,4100,0
+D0912,2025-09-01,Commercial Avenue,City,4.9,143,1,Paved,Pickup,Heavy,14,3850,0
+D0913,2025-09-02,Commercial Avenue,City,4.8,26,5,Paved,Motorbike,Heavy,9,3200,1
+D0914,2025-09-02,Mile 4,City,2.9,85,3,Paved,Motorbike,Heavy,9,1675,0
+D0915,2025-09-02,Nkwen,City,5.3,50,3,Paved,Motorbike,Heavy,11,2200,0
+D0916,2025-09-03,Nkwen,Suburb,10.3,114,1,Mixed,Pickup,Heavy,13,4000,0
+D0917,2025-09-03,Mile 4,City,3.5,115,1,Paved,Pickup,Light,10,3525,0
+D0918,2025-09-05,Nkwen,Suburb,12.1,341,3,Mixed,Pickup,Heavy,12,5250,1
+D0919,2025-09-05,Commercial Avenue,Village,30.2,92,1,Earth,Pickup,Light,10,8325,0
+D0920,2025-09-07,Commercial Avenue,Suburb,11.4,113,1,Mixed,Pickup,Light,10,4025,0
+D0921,2025-09-07,Mile 4,Suburb,15.1,120,3,Paved,Pickup,,14,4975,0
+D0922,2025-09-07,Nkwen,Suburb,9.4,173,3,Paved,Pickup,Light,14,4700,0
+D0923,2025-09-07,Mile 4,City,1.6,5,2,Paved,Motorbike,Dry,15,1325,0
+D0924,2025-09-07,Mile 4,Village,14.8,111,1,Earth,Pickup,Heavy,10,5800,1
+D0925,2025-09-08,Commercial Avenue,City,7.6,26,3,Paved,Motorbike,Light,10,2625,0
+D0926,2025-09-08,Commercial Avenue,Suburb,,108,3,Paved,Pickup,Light,11,4900,1
+D0927,2025-09-08,Nkwen,Village,31.3,162,1,Earth,Pickup,Heavy,7,9875,0
+D0928,2025-09-08,Commercial Avenue,City,2.8,64,4,Paved,Motorbike,Heavy,9,2450,0
+D0929,2025-09-09,Mile 4,City,4.3,89,2,Paved,Motorbike,Light,11,1850,0
+D0930,2025-09-09,Mile 4,City,2.9,31,3,Mixed,Motorbike,Light,15,1725,1
+D0931,2025-09-09,Commercial Avenue,Suburb,9.0,101,3,Paved,Pickup,Light,10,4425,0
+D0932,2025-09-09,Mile 4,City,2.6,398,2,Paved,Pickup,Light,17,3500,0
+D0933,2025-09-09,Mile 4,Suburb,17.3,226,2,Earth,Pickup,Light,9,8550,0
+D0934,2025-09-10,Mile 4,Village,23.7,28,1,Earth,Pickup,Heavy,7,9400,0
+D0935,2025-09-11,Mile 4,Village,26.5,402,4,Earth,Pickup,Light,8,10625,1
+D0936,2025-09-11,Commercial Avenue,City,6.3,109,2,Paved,Pickup,Light,10,4350,0
+D0937,2025-09-12,Commercial Avenue,Village,21.7,13,2,Mixed,Motorbike,Light,16,3750,0
+D0938,2025-09-12,Mile 4,Suburb,20.6,126,1,Paved,Pickup,Light,17,4375,1
+D0939,2025-09-13,Nkwen,City,1.6,96,1,Paved,Pickup,Light,11,2550,0
+D0940,2025-09-15,Commercial Avenue,City,4.7,98,4,Mixed,Pickup,Heavy,11,3850,0
+D0941,2025-09-15,Commercial Avenue,Suburb,10.3,13,1,Mixed,Motorbike,Heavy,11,2150,0
+D0942,2025-09-15,Commercial Avenue,Suburb,7.6,81,5,Mixed,Motorbike,Heavy,14,3175,0
+D0943,2025-09-15,Nkwen,City,2.8,25,5,Paved,Motorbike,Light,15,2825,0
+D0944,2025-09-16,Nkwen,City,2.0,93,1,Paved,Pickup,Heavy,15,3300,0
+D0945,2025-09-16,Mile 4,City,6.0,31,1,Paved,Motorbike,Heavy,7,1675,0
+D0946,2025-09-16,Commercial Avenue,Suburb,12.3,116,1,Mixed,Pickup,Light,15,5350,0
+D0947,2025-09-16,Nkwen,Village,30.2,48,3,Mixed,Motorbike,Light,15,5800,1
+D0948,2025-09-16,Nkwen,City,5.3,24,5,Paved,Pickup,,16,4200,0
+D0949,2025-09-16,Commercial Avenue,Suburb,,24,1,Earth,Motorbike,Light,9,2675,1
+D0950,2025-09-16,Nkwen,Suburb,11.0,198,1,Earth,Pickup,Light,9,5425,0
+D0951,2025-09-16,Commercial Avenue,Village,19.3,36,2,Mixed,Motorbike,Light,9,2825,0
+D0952,2025-09-17,Nkwen,Suburb,13.9,180,3,Mixed,Pickup,Dry,10,5300,1
+D0953,2025-09-17,Commercial Avenue,Village,21.3,39,2,Earth,Motorbike,Light,10,3225,0
+D0954,2025-09-17,Commercial Avenue,City,6.7,136,3,Paved,Pickup,Light,13,4450,0
+D0955,2025-09-17,Mile 4,City,3.8,12,1,Mixed,Motorbike,Heavy,13,1600,0
+D0956,2025-09-17,Commercial Avenue,Suburb,8.5,32,2,Mixed,Motorbike,Heavy,14,2150,0
+D0957,2025-09-18,Mile 4,Suburb,10.5,96,3,Earth,Pickup,Heavy,9,8175,1
+D0958,2025-09-18,Nkwen,Village,16.1,73,3,Mixed,Motorbike,Light,14,3525,0
+D0959,2025-09-18,Commercial Avenue,City,8.1,31,1,Paved,Pickup,Heavy,12,3075,0
+D0960,2025-09-18,Nkwen,City,3.0,84,1,Mixed,Motorbike,Heavy,11,1375,0
+D0961,2025-09-18,Nkwen,City,,71,4,Paved,Motorbike,Light,12,2550,0
+D0962,2025-09-19,Mile 4,City,7.0,42,2,Mixed,Motorbike,Light,9,2350,0
+D0963,2025-09-19,Mile 4,Suburb,7.5,228,2,Mixed,Pickup,Light,12,4875,1
+D0964,2025-09-19,Nkwen,Suburb,9.0,25,4,Paved,Motorbike,Light,15,3350,0
+D0965,2025-09-19,Mile 4,Suburb,,154,2,Mixed,Pickup,Dry,15,4200,0
+D0966,2025-09-19,Commercial Avenue,City,2.4,16,1,Paved,Motorbike,Light,17,975,1
+D0967,2025-09-19,Mile 4,City,5.0,43,2,Paved,Motorbike,Light,13,2100,0
+D0968,2025-09-20,Mile 4,City,2.3,117,1,Paved,Pickup,Light,15,3450,0
+D0969,2025-09-21,Mile 4,City,2.7,82,1,Mixed,Motorbike,Heavy,11,1575,1
+D0970,2025-09-22,Commercial Avenue,City,4.2,25,1,Paved,Motorbike,Light,17,1250,0
+D0971,2025-09-22,Nkwen,City,4.6,94,1,Paved,Pickup,Light,16,3675,0
+D0972,2025-09-22,Mile 4,Suburb,9.0,40,2,Earth,Motorbike,Light,16,3250,0
+D0973,2025-09-22,Commercial Avenue,Village,25.3,151,1,Earth,Pickup,Heavy,8,11150,0
+D0974,2025-09-22,Nkwen,Suburb,9.1,159,2,Paved,Pickup,,13,5950,0
+D0975,2025-09-22,Commercial Avenue,City,4.9,42,1,Paved,Motorbike,Light,16,1275,0
+D0976,2025-09-22,Nkwen,City,4.5,5,3,Paved,Motorbike,Light,16,1775,1
+D0977,2025-09-23,Mile 4,City,6.2,20,1,Paved,Motorbike,Light,14,1550,0
+D0978,2025-09-23,Commercial Avenue,City,7.5,106,1,Mixed,Pickup,Light,11,4975,0
+D0979,2025-09-23,Nkwen,City,3.7,150,2,Mixed,Pickup,Heavy,11,3950,0
+D0980,2025-09-23,Mile 4,City,2.5,275,1,Mixed,Pickup,Light,11,3500,0
+D0981,2025-09-23,Nkwen,City,2.4,17,3,Paved,Motorbike,Light,16,2100,1
+D0982,2025-09-23,Nkwen,Village,22.5,41,1,Mixed,Motorbike,Light,13,3525,0
+D0983,2025-09-24,Nkwen,Village,23.7,56,4,Earth,Pickup,Light,10,7175,0
+D0984,2025-09-24,Mile 4,City,4.5,69,1,Paved,Motorbike,Light,12,1525,0
+D0985,2025-09-24,Nkwen,Village,21.2,17,1,Earth,Motorbike,Heavy,13,5700,0
+D0986,2025-09-24,Nkwen,Village,35.9,76,1,Earth,Pickup,Heavy,9,12000,1
+D0987,2025-09-24,Mile 4,City,7.0,67,1,Mixed,Motorbike,,11,1325,0
+D0988,2025-09-24,Nkwen,City,7.2,36,1,Mixed,Motorbike,Dry,15,1450,0
+D0989,2025-09-24,Mile 4,Suburb,13.2,107,3,Paved,Pickup,Heavy,10,4850,0
+D0990,2025-09-25,Mile 4,Suburb,10.9,13,2,Paved,Pickup,Dry,7,4200,0
+D0991,2025-09-25,Mile 4,City,2.4,45,1,Mixed,Motorbike,Heavy,10,1500,0
+D0992,2025-09-25,Nkwen,Suburb,10.8,39,2,Paved,Motorbike,Heavy,9,2600,1
+D0993,2025-09-26,Nkwen,Village,21.6,93,1,Mixed,Pickup,Heavy,9,4825,1
+D0994,2025-09-27,Commercial Avenue,City,3.4,40,1,Paved,Motorbike,Light,9,1625,0
+D0995,2025-09-27,Nkwen,Village,31.5,103,2,Earth,Pickup,Heavy,12,12650,1
+D0996,2025-09-27,Mile 4,City,0.9,68,1,Mixed,Motorbike,Light,13,1275,0
+D0997,2025-09-28,Mile 4,Suburb,14.1,126,2,Paved,Pickup,Light,14,5375,0
+D0998,2025-09-28,Nkwen,City,4.8,113,1,Mixed,Pickup,Dry,15,2850,0
+D0999,2025-09-28,Nkwen,City,2.9,20,2,Paved,Motorbike,Heavy,9,1875,0
+D1000,2025-09-28,Nkwen,City,3.1,24,1,Paved,Pickup,,16,3025,0
+D1001,2025-09-28,Nkwen,City,3.0,47,2,Mixed,Motorbike,Light,16,2225,0
+D1002,2025-09-28,Commercial Avenue,Suburb,17.0,67,2,Earth,Motorbike,Heavy,15,4125,1
+D1003,2025-09-28,Nkwen,Suburb,6.1,54,3,Mixed,Pickup,Light,11,4775,0
+D1004,2025-09-29,Nkwen,Village,19.6,83,2,Earth,Motorbike,Light,9,4550,1
+D1005,2025-09-29,Mile 4,Suburb,6.3,21,4,Mixed,Motorbike,Light,15,3075,0
+D1006,2025-09-29,Nkwen,City,4.4,252,3,Paved,Pickup,Dry,7,4525,0
+D1007,2025-09-29,Commercial Avenue,City,7.0,66,1,Paved,Motorbike,Heavy,11,1950,1
+D1008,2025-09-30,Nkwen,City,2.5,200,5,Mixed,Pickup,Light,11,3800,1
+D1009,2025-09-30,Commercial Avenue,City,4.3,23,5,Mixed,Motorbike,,10,2250,1
+D1010,2025-09-30,Nkwen,Suburb,8.1,93,2,Paved,Pickup,Light,13,4375,0
+D1011,2025-09-30,Mile 4,Village,34.2,27,2,Earth,Motorbike,Heavy,9,6725,1
+D1012,2025-10-01,Mile 4,City,4.1,20,1,Paved,Pickup,Heavy,17,2650,0
+D1013,2025-10-01,Nkwen,City,2.7,14,2,Paved,Pickup,Heavy,12,3025,0
+D1014,2025-10-02,Commercial Avenue,Suburb,,106,2,Paved,Pickup,Heavy,16,4950,0
+D1015,2025-10-02,Nkwen,City,8.4,155,1,Paved,Pickup,Heavy,16,4475,1
+D1016,2025-10-03,Mile 4,Suburb,9.9,29,5,Mixed,Pickup,Heavy,8,6925,1
+D1017,2025-10-03,Nkwen,Village,29.6,14,3,Earth,Motorbike,Light,11,6275,0
+D1018,2025-10-04,Commercial Avenue,Suburb,11.3,267,2,Mixed,Pickup,Light,9,4825,0
+D1019,2025-10-04,Nkwen,Suburb,6.5,40,2,Paved,Motorbike,Light,16,1575,1
+D1020,2025-10-04,Commercial Avenue,City,2.4,183,1,Paved,Pickup,Light,9,3625,0
+D1021,2025-10-05,Mile 4,City,4.6,70,2,Mixed,Motorbike,,16,1600,0
+D1022,2025-10-05,Mile 4,Village,,41,2,Earth,Motorbike,Heavy,7,5100,0
+D1023,2025-10-05,Nkwen,Suburb,6.7,160,4,Paved,Pickup,Heavy,14,4125,0
+D1024,2025-10-05,Nkwen,Village,27.5,51,1,Mixed,Motorbike,Light,8,3975,0
+D1025,2025-10-05,Nkwen,Suburb,13.6,46,2,Mixed,Pickup,Dry,16,4750,0
+D1026,2025-10-05,Mile 4,Village,20.8,91,3,Earth,Pickup,Heavy,16,10375,1
+D1027,2025-10-05,Mile 4,City,2.2,150,2,Paved,Pickup,Heavy,10,3075,1
+D1028,2025-10-05,Mile 4,Suburb,13.9,102,1,Earth,Pickup,Dry,11,7200,1
+D1029,2025-10-06,Commercial Avenue,Village,24.1,43,2,Mixed,Motorbike,Heavy,10,3550,0
+D1030,2025-10-06,Commercial Avenue,Suburb,7.1,568,2,Paved,Pickup,Light,9,5475,1
+D1031,2025-10-06,Nkwen,City,3.9,87,4,Paved,Motorbike,Light,10,2875,0
+D1032,2025-10-06,Commercial Avenue,Village,11.7,10,1,Earth,Motorbike,Light,13,2500,0
+D1033,2025-10-06,Nkwen,Village,23.0,684,2,Earth,Truck,Dry,15,15025,0
+D1034,2025-10-06,Commercial Avenue,Suburb,8.2,28,4,Paved,Motorbike,Dry,10,3025,1
+D1035,2025-10-07,Commercial Avenue,Suburb,11.5,35,1,Paved,Motorbike,Heavy,10,2300,1
+D1036,2025-10-07,Nkwen,Suburb,9.9,37,2,Mixed,Pickup,Dry,7,5025,0
+D1037,2025-10-07,Commercial Avenue,Suburb,12.8,32,1,Paved,Motorbike,Dry,14,2400,0
+D1038,2025-10-07,Commercial Avenue,Suburb,10.8,203,3,Mixed,Pickup,Heavy,13,5700,0
+D1039,2025-10-07,Commercial Avenue,Village,24.8,52,1,Earth,Motorbike,Dry,9,5550,0
+D1040,2025-10-08,Commercial Avenue,Suburb,10.6,55,2,Earth,Motorbike,Heavy,9,3925,0
+D1041,2025-10-08,Mile 4,Suburb,10.0,17,1,Mixed,Motorbike,Light,17,1975,0
+D1042,2025-10-09,Mile 4,Suburb,14.2,312,4,Paved,Pickup,Dry,15,5450,1
+D1043,2025-10-09,Mile 4,City,4.0,42,1,Paved,Motorbike,Dry,9,1200,0
+D1044,2025-10-09,Nkwen,City,3.3,25,2,Paved,Motorbike,Light,16,1575,0
+D1045,2025-10-09,Nkwen,Suburb,9.5,61,2,Earth,Motorbike,Light,12,2975,0
+D1046,2025-10-10,Commercial Avenue,City,5.2,26,2,Paved,Motorbike,Heavy,12,1975,0
+D1047,2025-10-10,Commercial Avenue,City,8.4,68,3,Paved,Pickup,Light,14,3900,1
+D1048,2025-10-10,Nkwen,City,4.2,12,1,Mixed,Motorbike,Dry,11,1300,0
+D1049,2025-10-10,Nkwen,City,5.7,39,1,Paved,Motorbike,Light,10,1950,0
+D1050,2025-10-10,Commercial Avenue,City,4.6,34,4,Paved,Motorbike,Heavy,12,3325,0
+D1051,2025-10-10,Nkwen,City,7.4,785,1,Paved,Truck,Light,14,8625,0
+D1052,2025-10-11,Commercial Avenue,City,3.2,45,1,Paved,Motorbike,Dry,17,1425,0
+D1053,2025-10-11,Nkwen,Suburb,8.3,110,2,Paved,Pickup,Heavy,17,4350,1
+D1054,2025-10-11,Mile 4,City,,16,2,Paved,Motorbike,Dry,12,1800,0
+D1055,2025-10-11,Mile 4,Suburb,13.7,157,3,Paved,Pickup,Light,15,5775,1
+D1056,2025-10-12,Commercial Avenue,City,5.3,141,2,Paved,Pickup,Heavy,11,3500,1
+D1057,2025-10-12,Nkwen,Village,24.2,140,1,Earth,Pickup,Light,9,8650,0
+D1058,2025-10-12,Nkwen,Suburb,7.7,75,2,Paved,Motorbike,Light,14,1975,0
+D1059,2025-10-12,Mile 4,Village,21.1,56,2,Mixed,Motorbike,Heavy,12,3750,1
+D1060,2025-10-13,Nkwen,Suburb,13.7,66,1,Paved,Motorbike,Dry,13,2000,0
+D1061,2025-10-13,Mile 4,Village,23.0,161,2,Earth,Pickup,Dry,10,5850,1
+D1062,2025-10-13,Mile 4,City,3.7,68,3,Paved,Pickup,Dry,14,3700,0
+D1063,2025-10-13,Commercial Avenue,City,,37,3,Paved,Motorbike,Dry,11,2600,0
+D1064,2025-10-13,Commercial Avenue,City,3.9,35,1,Paved,Motorbike,Dry,7,1300,0
+D1065,2025-10-13,Commercial Avenue,Suburb,6.1,189,3,Paved,Pickup,Light,9,4500,0
+D1066,2025-10-13,Commercial Avenue,Village,33.3,50,2,Earth,Motorbike,Dry,10,4900,1
+D1067,2025-10-14,Nkwen,City,3.7,115,2,Paved,Pickup,Dry,16,3275,0
+D1068,2025-10-14,Commercial Avenue,Suburb,5.6,18,1,Mixed,Motorbike,Light,13,1275,0
+D1069,2025-10-14,Commercial Avenue,City,5.6,64,2,Paved,Motorbike,Dry,8,1600,0
+D1070,2025-10-14,Mile 4,City,4.3,80,2,Paved,Pickup,Light,17,3575,0
+D1071,2025-10-14,Nkwen,City,2.8,272,2,Mixed,Pickup,Dry,10,4925,0
+D1072,2025-10-15,Mile 4,Village,32.6,284,4,Earth,Pickup,Heavy,10,13550,0
+D1073,2025-10-15,Commercial Avenue,Village,30.6,414,1,Mixed,Pickup,Light,11,8000,1
+D1074,2025-10-15,Mile 4,Village,22.1,42,1,Earth,Motorbike,Heavy,12,4075,1
+D1075,2025-10-15,Commercial Avenue,City,2.0,199,3,Paved,Pickup,Dry,10,4750,0
+D1076,2025-10-15,Nkwen,Suburb,11.2,17,1,Paved,Motorbike,Light,11,2050,0
+D1077,2025-10-15,Nkwen,City,5.1,126,3,Paved,Pickup,Heavy,15,3550,1
+D1078,2025-10-16,Nkwen,Suburb,7.3,30,2,Paved,Motorbike,Dry,12,1925,0
+D1079,2025-10-16,Nkwen,Village,14.3,136,1,Mixed,Pickup,Heavy,9,5800,0
+D1080,2025-10-17,Nkwen,Suburb,13.6,105,2,Paved,Pickup,Dry,11,4200,0
+D1081,2025-10-17,Commercial Avenue,City,3.6,29,3,Mixed,Motorbike,,14,2725,0
+D1082,2025-10-17,Commercial Avenue,Suburb,19.3,19,2,Mixed,Motorbike,Light,9,3000,0
+D1083,2025-10-18,Nkwen,City,5.3,56,4,Paved,Motorbike,Light,10,2075,0
+D1084,2025-10-18,Nkwen,City,3.0,71,1,Paved,Motorbike,Dry,14,1300,0
+D1085,2025-10-18,Mile 4,City,2.8,147,1,Paved,Pickup,Dry,11,2525,0
+D1086,2025-10-18,Commercial Avenue,Suburb,10.0,65,2,Mixed,Motorbike,Light,8,2250,0
+D1087,2025-10-18,Nkwen,City,4.0,33,1,Paved,Motorbike,Dry,11,1075,0
+D1088,2025-10-18,Nkwen,Village,16.0,55,1,Earth,Pickup,Dry,10,5175,1
+D1089,2025-10-18,Commercial Avenue,Suburb,11.9,34,1,Paved,Motorbike,Light,14,2275,0
+D1090,2025-10-19,Commercial Avenue,City,7.0,270,5,Paved,Pickup,Dry,14,5650,0
+D1091,2025-10-19,Nkwen,Suburb,6.8,30,1,Earth,Motorbike,,16,2325,0
+D1092,2025-10-19,Mile 4,City,6.3,120,4,Paved,Pickup,Light,14,4675,0
+D1093,2025-10-19,Mile 4,City,3.0,125,2,Mixed,Pickup,Light,11,3175,0
+D1094,2025-10-20,Nkwen,Suburb,9.7,68,3,Mixed,Motorbike,Light,11,2900,0
+D1095,2025-10-20,Commercial Avenue,Village,53.8,43,1,Earth,Motorbike,Light,13,9575,0
+D1096,2025-10-20,Commercial Avenue,City,7.8,8,2,Paved,Motorbike,Dry,10,2150,0
+D1097,2025-10-20,Commercial Avenue,Village,13.9,20,1,Earth,Motorbike,Heavy,15,4100,0
+D1098,2025-10-20,Commercial Avenue,Village,14.1,57,1,Earth,Motorbike,Dry,11,2700,0
+D1099,2025-10-20,Mile 4,City,1.9,163,1,Paved,Pickup,Dry,9,3050,0
+D1100,2025-10-21,Commercial Avenue,City,2.4,388,3,Paved,Pickup,Light,10,3400,0
+D1101,2025-10-21,Nkwen,Village,18.3,33,1,Earth,Motorbike,Heavy,17,4525,1
+D1102,2025-10-22,Mile 4,Village,27.6,21,1,Mixed,Motorbike,Heavy,8,3300,1
+D1103,2025-10-22,Commercial Avenue,Suburb,10.8,17,1,Earth,Motorbike,Dry,12,2575,0
+D1104,2025-10-23,Nkwen,City,7.5,67,1,Paved,Motorbike,Heavy,10,2025,0
+D1105,2025-10-23,Commercial Avenue,Suburb,5.9,123,1,Mixed,Pickup,Dry,11,3725,0
+D1106,2025-10-23,Nkwen,Suburb,9.7,26,2,Mixed,Motorbike,,12,2250,0
+D1107,2025-10-23,Mile 4,Village,34.2,44,1,Earth,Motorbike,Light,16,4775,1
+D1108,2025-10-23,Mile 4,Suburb,13.5,29,2,Mixed,Motorbike,Dry,9,2225,0
+D1109,2025-10-23,Nkwen,Village,23.0,147,1,Mixed,Pickup,Light,11,6250,1
+D1110,2025-10-23,Nkwen,City,,53,2,Mixed,Motorbike,Heavy,9,1800,0
+D1111,2025-10-24,Mile 4,Village,17.8,134,1,Mixed,Pickup,Light,16,6650,1
+D1112,2025-10-24,Mile 4,Suburb,9.8,19,1,Paved,Pickup,Dry,9,5225,0
+D1113,2025-10-24,Commercial Avenue,Village,19.5,250,2,Earth,Pickup,Light,11,8175,0
+D1114,2025-10-24,Nkwen,Village,20.8,21,4,Earth,Motorbike,Light,11,4800,1
+D1115,2025-10-25,Commercial Avenue,City,,113,3,Paved,Pickup,Heavy,15,4275,0
+D1116,2025-10-25,Nkwen,City,3.1,65,1,Mixed,Motorbike,Dry,10,1550,0
+D1117,2025-10-26,Nkwen,City,3.7,14,1,Paved,Pickup,Heavy,11,2525,0
+D1118,2025-10-26,Mile 4,Suburb,11.5,261,1,Paved,Pickup,Dry,16,4825,0
+D1119,2025-10-26,Mile 4,City,2.3,75,4,Paved,Motorbike,Heavy,9,2250,0
+D1120,2025-10-26,Commercial Avenue,City,3.6,97,2,Paved,Pickup,,15,3400,0
+D1121,2025-10-26,Nkwen,City,2.9,27,1,Paved,Pickup,Light,11,3025,0
+D1122,2025-10-26,Commercial Avenue,City,2.2,113,1,Paved,Pickup,Heavy,14,3350,0
+D1123,2025-10-26,Mile 4,City,4.5,33,2,Paved,Motorbike,Light,13,1775,0
+D1124,2025-10-26,Nkwen,City,4.8,18,4,Paved,Motorbike,Heavy,17,2125,0
+D1125,2025-10-27,Nkwen,Suburb,13.2,32,3,Mixed,Motorbike,Light,12,3950,0
+D1126,2025-10-27,Commercial Avenue,Suburb,7.1,104,1,Mixed,Pickup,Dry,10,3400,0
+D1127,2025-10-28,Mile 4,City,2.6,39,2,Paved,Motorbike,Light,8,1400,0
+D1128,2025-10-28,Nkwen,City,3.8,315,1,Paved,Pickup,Heavy,8,3800,0
+D1129,2025-10-28,Mile 4,Village,19.1,285,1,Earth,Pickup,Heavy,10,9850,0
+D1130,2025-10-29,Mile 4,City,4.8,48,4,Paved,Motorbike,Dry,10,2675,0
+D1131,2025-10-29,Commercial Avenue,Suburb,9.8,37,1,Earth,Motorbike,Dry,12,2075,0
+D1132,2025-10-29,Commercial Avenue,Suburb,11.2,72,1,Mixed,Pickup,Heavy,13,4550,0
+D1133,2025-10-29,Mile 4,City,,34,1,Paved,Motorbike,Heavy,12,1375,1
+D1134,2025-10-29,Mile 4,City,5.2,266,4,Paved,Pickup,Dry,9,4675,1
+D1135,2025-10-30,Commercial Avenue,Village,17.2,85,3,Earth,Motorbike,Light,9,3275,1
+D1136,2025-10-30,Nkwen,City,3.6,102,2,Paved,Pickup,,15,3275,1
+D1137,2025-10-30,Nkwen,City,6.3,129,2,Paved,Pickup,Dry,15,4000,0
+D1138,2025-10-30,Commercial Avenue,Suburb,10.3,81,3,Mixed,Motorbike,,7,2600,0
+D1139,2025-10-30,Commercial Avenue,Village,28.2,18,3,Earth,Pickup,Dry,11,10475,0
+D1140,2025-10-31,Commercial Avenue,City,6.4,57,3,Paved,Motorbike,Dry,13,2625,0
+D1141,2025-10-31,Nkwen,City,4.6,66,1,Mixed,Motorbike,Light,11,1500,0
+D1142,2025-10-31,Mile 4,City,4.0,61,4,Paved,Motorbike,Dry,16,2175,0
+D1143,2025-10-31,Nkwen,Suburb,11.7,127,1,Mixed,Pickup,Light,16,4600,0
+D1144,2025-11-01,Nkwen,Village,18.2,19,1,Earth,Motorbike,,10,3925,1
+D1145,2025-11-01,Nkwen,City,3.3,34,3,Paved,Pickup,,17,4175,0
+D1146,2025-11-01,Mile 4,City,2.7,133,2,Paved,Pickup,Dry,11,3875,0
+D1147,2025-11-01,Commercial Avenue,City,3.3,207,1,Paved,Pickup,Dry,12,4125,0
+D1148,2025-11-02,Commercial Avenue,Village,29.4,240,3,Mixed,Pickup,Dry,17,8500,1
+D1149,2025-11-02,Commercial Avenue,City,2.0,35,3,Paved,Motorbike,Dry,11,1725,0
+D1150,2025-11-02,Nkwen,City,2.2,103,2,Paved,Pickup,Dry,13,3350,0
+D1151,2025-11-02,Nkwen,City,3.9,68,1,Paved,Motorbike,Dry,8,1500,0
+D1152,2025-11-03,Mile 4,Village,13.1,207,1,Earth,Pickup,Dry,13,5950,0
+D1153,2025-11-04,Commercial Avenue,City,2.4,48,2,Paved,Motorbike,Dry,9,1550,0
+D1154,2025-11-04,Mile 4,City,5.5,245,3,Paved,Pickup,Dry,14,3800,0
+D1155,2025-11-05,Nkwen,Village,27.4,93,2,Earth,Pickup,,7,9025,0
+D1156,2025-11-05,Commercial Avenue,City,4.0,26,1,Mixed,Motorbike,Dry,16,1100,0
+D1157,2025-11-05,Mile 4,City,5.6,71,1,Paved,Motorbike,Heavy,8,1675,0
+D1158,2025-11-05,Mile 4,Suburb,11.1,187,1,Mixed,Pickup,Dry,10,4800,0
+D1159,2025-11-06,Nkwen,Village,13.0,28,2,Earth,Pickup,Dry,8,5975,1
+D1160,2025-11-06,Commercial Avenue,Suburb,3.9,26,4,Paved,Motorbike,Dry,10,2600,0
+D1161,2025-11-07,Commercial Avenue,City,3.9,51,2,Paved,Motorbike,Dry,11,1650,0
+D1162,2025-11-07,Mile 4,Village,22.3,40,3,Earth,Pickup,Dry,15,9625,1
+D1163,2025-11-07,Commercial Avenue,Village,22.6,79,4,Earth,Motorbike,Light,16,5600,1
+D1164,2025-11-07,Nkwen,City,3.7,45,2,Paved,Motorbike,Dry,11,1225,0
+D1165,2025-11-07,Commercial Avenue,City,4.0,163,1,Paved,Pickup,Dry,10,3725,0
+D1166,2025-11-07,Nkwen,City,2.3,253,2,Paved,Pickup,,7,4275,0
+D1167,2025-11-08,Commercial Avenue,City,,147,1,Mixed,Pickup,Dry,13,3000,0
+D1168,2025-11-08,Commercial Avenue,City,3.8,416,3,Mixed,Pickup,Dry,9,5600,0
+D1169,2025-11-08,Mile 4,Village,23.6,90,3,Mixed,Pickup,Dry,10,6675,0
+D1170,2025-11-08,Nkwen,City,3.0,74,3,Mixed,Motorbike,Dry,11,1925,0
+D1171,2025-11-09,Nkwen,City,2.1,1171,1,Paved,Truck,Dry,9,8675,0
+D1172,2025-11-09,Mile 4,Suburb,10.2,44,2,Earth,Pickup,Heavy,9,5725,1
+D1173,2025-11-09,Mile 4,Village,20.5,213,2,Earth,Pickup,Heavy,8,10825,1
+D1174,2025-11-10,Nkwen,City,1.4,168,1,Paved,Pickup,Dry,7,2925,0
+D1175,2025-11-10,Mile 4,Village,17.9,216,5,Earth,Pickup,Light,10,7900,1
+D1176,2025-11-10,Mile 4,Village,19.2,27,1,Mixed,Motorbike,Dry,17,2875,0
+D1177,2025-11-10,Commercial Avenue,Suburb,12.0,137,2,Mixed,Pickup,Dry,16,6700,0
+D1178,2025-11-10,Mile 4,Village,21.3,63,1,Mixed,Motorbike,Dry,8,3025,0
+D1179,2025-11-11,Commercial Avenue,City,,106,1,Paved,Pickup,Dry,14,3275,0
+D1180,2025-11-11,Mile 4,Suburb,9.0,51,1,Mixed,Motorbike,Dry,10,1850,0
+D1181,2025-11-11,Mile 4,Village,24.7,520,1,Earth,Pickup,Dry,14,11925,1
+D1182,2025-11-12,Commercial Avenue,Village,36.3,27,1,Mixed,Motorbike,Dry,15,4325,0
+D1183,2025-11-12,Nkwen,City,2.9,19,1,Paved,Motorbike,Dry,12,875,0
+D1184,2025-11-12,Commercial Avenue,City,3.1,155,1,Paved,Pickup,Light,9,3250,0
+D1185,2025-11-13,Mile 4,Village,25.4,56,1,Earth,Motorbike,Light,7,4375,0
+D1186,2025-11-13,Commercial Avenue,City,2.2,246,3,Paved,Pickup,Dry,8,4325,0
+D1187,2025-11-13,Nkwen,Suburb,8.6,37,1,Paved,Pickup,Dry,17,4050,0
+D1188,2025-11-13,Nkwen,City,6.9,61,2,Paved,Motorbike,Dry,12,2150,0
+D1189,2025-11-13,Nkwen,City,2.6,31,2,Mixed,Motorbike,Dry,8,1500,0
+D1190,2025-11-14,Mile 4,City,3.7,121,1,Paved,Pickup,Dry,13,2900,0
+D1191,2025-11-14,Nkwen,Village,24.1,60,1,Mixed,Motorbike,Light,10,3275,0
+D1192,2025-11-14,Mile 4,City,2.9,147,2,Mixed,Pickup,Dry,9,3125,0
+D1193,2025-11-14,Mile 4,Suburb,6.7,13,5,Mixed,Motorbike,Dry,17,2450,1
+D1194,2025-11-15,Commercial Avenue,City,7.0,83,1,Paved,Motorbike,Light,10,1725,0
+D1195,2025-11-16,Nkwen,Suburb,10.5,49,1,Paved,Motorbike,Dry,17,1425,1
+D1196,2025-11-16,Nkwen,Suburb,8.9,38,2,Paved,Motorbike,Light,7,2350,0
+D1197,2025-11-17,Commercial Avenue,Suburb,10.5,82,2,Mixed,Motorbike,Dry,12,2775,0
+D1198,2025-11-17,Nkwen,City,3.9,86,2,Paved,Motorbike,Dry,10,1725,0
+D1199,2025-11-17,Nkwen,Suburb,8.5,293,3,Mixed,Pickup,Dry,11,7525,0
+D1200,2025-11-17,Mile 4,Village,20.2,35,2,Mixed,Motorbike,Dry,11,3775,0
+D1201,2025-11-18,Nkwen,Village,30.5,170,2,Earth,Pickup,Heavy,14,13625,1
+D1202,2025-11-18,Nkwen,Suburb,4.8,45,3,Earth,Motorbike,Dry,9,2900,1
+D1203,2025-11-18,Mile 4,Suburb,8.5,133,1,Paved,Pickup,Dry,14,3550,0
+D1204,2025-11-19,Nkwen,City,,473,1,Paved,Pickup,,10,4375,0
+D1205,2025-11-19,Nkwen,Suburb,9.7,49,3,Paved,Motorbike,Heavy,8,2600,1
+D1206,2025-11-19,Mile 4,City,3.9,43,1,Paved,Motorbike,Dry,8,1525,0
+D1207,2025-11-19,Nkwen,Village,15.0,38,2,Earth,Motorbike,Dry,14,3275,0
+D1208,2025-11-20,Nkwen,City,2.4,15,2,Paved,Motorbike,Dry,14,1750,0
+D1209,2025-11-20,Commercial Avenue,Suburb,11.3,133,3,Paved,Pickup,Dry,9,5250,0
+D1210,2025-11-20,Mile 4,Suburb,11.9,506,1,Earth,Pickup,Dry,14,7200,0
+D1211,2025-11-21,Nkwen,City,3.8,232,2,Paved,Pickup,Dry,7,4150,0
+D1212,2025-11-21,Commercial Avenue,City,6.6,24,2,Paved,Pickup,Dry,9,4500,0
+D1213,2025-11-22,Nkwen,Suburb,6.7,188,2,Mixed,Pickup,Dry,17,4825,1
+D1214,2025-11-22,Mile 4,City,2.3,127,3,Paved,Pickup,Dry,10,4000,0
+D1215,2025-11-23,Nkwen,Village,,31,1,Mixed,Motorbike,Dry,11,3650,0
+D1216,2025-11-23,Commercial Avenue,City,8.6,92,1,Paved,Pickup,Light,10,3225,0
+D1217,2025-11-23,Mile 4,City,3.2,43,2,Mixed,Motorbike,Light,14,1725,0
+D1218,2025-11-23,Nkwen,City,6.5,110,1,Paved,Pickup,Dry,17,3575,0
+D1219,2025-11-24,Nkwen,City,2.3,24,3,Paved,Motorbike,Dry,12,2300,0
+D1220,2025-11-24,Mile 4,City,5.6,279,2,Paved,Pickup,Dry,10,3850,0
+D1221,2025-11-24,Nkwen,City,6.4,180,3,Paved,Pickup,Light,8,3600,1
+D1222,2025-11-24,Commercial Avenue,City,3.8,123,2,Mixed,Pickup,Heavy,11,2975,1
+D1223,2025-11-24,Mile 4,Suburb,9.0,18,2,Mixed,Motorbike,Dry,8,2650,0
+D1224,2025-11-24,Nkwen,Suburb,18.1,15,2,Mixed,Motorbike,Dry,8,2950,1
+D1225,2025-11-24,Nkwen,City,4.2,604,4,Paved,Truck,Dry,11,11650,0
+D1226,2025-11-25,Commercial Avenue,Suburb,12.2,5,3,Earth,Motorbike,Dry,15,3725,0
+D1227,2025-11-25,Commercial Avenue,City,5.2,63,3,Mixed,Motorbike,Dry,13,1950,0
+D1228,2025-11-25,Commercial Avenue,Village,37.0,27,4,Earth,Motorbike,Dry,14,5500,0
+D1229,2025-11-26,Mile 4,City,3.5,44,1,Paved,Motorbike,Dry,13,1275,0
+D1230,2025-11-26,Mile 4,City,4.0,266,2,Paved,Pickup,Dry,15,4450,1
+D1231,2025-11-26,Mile 4,Suburb,8.7,48,2,Mixed,Motorbike,Dry,16,2225,0
+D1232,2025-11-26,Commercial Avenue,City,4.7,33,1,Mixed,Motorbike,Light,11,1475,0
+D1233,2025-11-27,Commercial Avenue,Suburb,8.2,34,2,Earth,Motorbike,Dry,10,2725,0
+D1234,2025-11-27,Nkwen,Suburb,13.3,28,4,Paved,Motorbike,Dry,15,3800,0
+D1235,2025-11-27,Mile 4,Suburb,17.0,87,2,Paved,Motorbike,Dry,9,3175,0
+D1236,2025-11-28,Commercial Avenue,Suburb,6.5,61,1,Mixed,Motorbike,Light,14,1700,0
+D1237,2025-11-28,Commercial Avenue,City,6.1,55,1,Mixed,Motorbike,Dry,11,1400,0
+D1238,2025-11-29,Nkwen,Suburb,11.6,15,1,Mixed,Pickup,Dry,15,3775,0
+D1239,2025-11-29,Commercial Avenue,Suburb,,51,2,Mixed,Motorbike,Dry,11,2900,0
+D1240,2025-11-29,Mile 4,City,2.1,191,1,Mixed,Pickup,Dry,9,2650,0
+D1241,2025-11-30,Nkwen,City,1.6,61,2,Paved,Motorbike,Dry,10,1450,0
+D1242,2025-11-30,Mile 4,Village,24.9,116,3,Earth,Pickup,Dry,16,8300,0
+D1243,2025-11-30,Nkwen,Village,29.6,131,1,Earth,Pickup,Heavy,16,11700,0
+D1244,2025-11-30,Nkwen,City,5.0,43,1,Paved,Motorbike,Dry,10,1600,0
+D1245,2025-11-30,Commercial Avenue,Suburb,10.2,58,2,Mixed,Motorbike,Dry,9,2125,0
+D1246,2025-11-30,Nkwen,City,4.4,235,1,Paved,Pickup,Dry,10,3500,0
+D1247,2025-11-30,Nkwen,City,11.5,71,4,Paved,Motorbike,Dry,15,3400,1
+D1248,2025-11-30,Commercial Avenue,City,3.7,495,3,Mixed,Pickup,Heavy,8,4575,1
+D1249,2025-12-01,Commercial Avenue,Suburb,6.0,131,3,Paved,Pickup,Dry,8,4850,0
+D1250,2025-12-01,Nkwen,City,5.2,77,3,Paved,Motorbike,Dry,14,2050,0
+D1251,2025-12-01,Nkwen,Village,27.6,74,1,Earth,Motorbike,Dry,10,5675,1
+D1252,2025-12-02,Mile 4,Suburb,10.3,89,3,Mixed,Motorbike,Dry,11,3800,0
+D1253,2025-12-02,Nkwen,Suburb,15.0,34,2,Mixed,Pickup,Dry,8,5925,0
+D1254,2025-12-02,Mile 4,Village,29.3,93,3,Earth,Pickup,Dry,8,9975,0
+D1255,2025-12-02,Nkwen,Suburb,10.6,60,2,Mixed,Motorbike,Dry,16,3200,0
+D1256,2025-12-03,Commercial Avenue,Suburb,9.9,15,1,Paved,Motorbike,Dry,7,2400,0
+D1257,2025-12-03,Nkwen,City,,51,4,Paved,Motorbike,Dry,8,2025,1
+D1258,2025-12-03,Nkwen,City,2.8,129,5,Paved,Pickup,Dry,13,5025,0
+D1259,2025-12-03,Nkwen,City,7.1,49,1,Paved,Motorbike,Dry,13,1700,0
+D1260,2025-12-03,Nkwen,Suburb,10.8,116,1,Paved,Pickup,Dry,13,4725,0
+D1261,2025-12-04,Nkwen,City,4.2,33,1,Paved,Motorbike,Dry,12,1400,0
+D1262,2025-12-04,Mile 4,City,3.8,125,5,Paved,Pickup,Dry,10,4525,1
+D1263,2025-12-05,Nkwen,City,,47,4,Paved,Motorbike,Dry,11,2275,0
+D1264,2025-12-05,Nkwen,City,1.3,97,1,Paved,Pickup,Dry,9,2800,0
+D1265,2025-12-05,Commercial Avenue,City,1.8,165,4,Paved,Pickup,Dry,9,4300,0
+D1266,2025-12-06,Mile 4,Village,27.3,87,4,Mixed,Motorbike,Dry,16,4500,0
+D1267,2025-12-06,Mile 4,Suburb,10.4,493,1,Mixed,Pickup,Dry,7,4825,0
+D1268,2025-12-06,Commercial Avenue,Suburb,12.3,216,2,Paved,Pickup,Dry,17,5175,0
+D1269,2025-12-06,Mile 4,Village,34.7,155,1,Earth,Pickup,Dry,10,9375,0
+D1270,2025-12-07,Commercial Avenue,City,2.9,194,2,Mixed,Pickup,Dry,11,3525,1
+D1271,2025-12-07,Mile 4,Suburb,11.5,175,3,Paved,Pickup,Dry,11,5950,0
+D1272,2025-12-07,Nkwen,Suburb,,137,2,Paved,Pickup,Dry,13,3700,0
+D1273,2025-12-07,Nkwen,City,6.0,149,4,Paved,Pickup,Dry,15,5600,0
+D1274,2025-12-08,Commercial Avenue,Suburb,,92,2,Mixed,Pickup,Dry,11,4725,0
+D1275,2025-12-08,Mile 4,Village,16.5,97,4,Mixed,Pickup,Dry,17,6675,1
+D1276,2025-12-09,Nkwen,Suburb,17.3,133,2,Earth,Pickup,Dry,13,5900,0
+D1277,2025-12-09,Commercial Avenue,City,8.8,44,1,Paved,Pickup,Dry,8,4000,0
+D1278,2025-12-09,Nkwen,City,1.9,20,1,Paved,Pickup,Dry,9,2800,0
+D1279,2025-12-09,Commercial Avenue,City,3.9,12,1,Paved,Motorbike,Dry,13,1150,0
+D1280,2025-12-09,Mile 4,City,4.3,119,5,Paved,Pickup,Dry,10,4375,0
+D1281,2025-12-10,Mile 4,City,5.5,187,1,Mixed,Pickup,Dry,12,3850,0
+D1282,2025-12-10,Commercial Avenue,City,6.5,31,1,Paved,Motorbike,Dry,13,1500,0
+D1283,2025-12-10,Commercial Avenue,Suburb,12.6,181,2,Mixed,Pickup,Dry,16,5200,1
+D1284,2025-12-10,Nkwen,Suburb,10.0,95,4,Earth,Pickup,Dry,14,6675,1
+D1285,2025-12-11,Nkwen,Suburb,11.2,60,1,Mixed,Motorbike,Dry,14,2075,1
+D1286,2025-12-11,Commercial Avenue,Village,17.5,55,2,Earth,Motorbike,Dry,8,3625,0
+D1287,2025-12-12,Nkwen,Suburb,10.7,55,3,Paved,Motorbike,Dry,8,2725,0
+D1288,2025-12-12,Mile 4,Suburb,9.3,82,2,Mixed,Pickup,Dry,11,4325,0
+D1289,2025-12-12,Commercial Avenue,City,2.9,102,3,Paved,Pickup,Dry,10,2750,0
+D1290,2025-12-12,Nkwen,Suburb,4.4,45,4,Mixed,Motorbike,Dry,10,2475,0
+D1291,2025-12-12,Mile 4,City,7.1,115,3,Paved,Pickup,Dry,7,4500,0
+D1292,2025-12-13,Commercial Avenue,Suburb,14.7,18,1,Paved,Motorbike,Dry,14,2125,0
+D1293,2025-12-13,Nkwen,Suburb,8.9,27,1,Mixed,Motorbike,Dry,15,2000,0
+D1294,2025-12-13,Nkwen,Suburb,21.5,72,2,Earth,Motorbike,Dry,8,4400,0
+D1295,2025-12-13,Mile 4,Village,22.0,296,3,Mixed,Pickup,Dry,9,7175,0
+D1296,2025-12-13,Commercial Avenue,City,1.5,141,1,Paved,Pickup,Dry,8,2825,0
+D1297,2025-12-14,Nkwen,City,5.1,38,1,Paved,Motorbike,Dry,14,1175,0
+D1298,2025-12-14,Nkwen,City,2.3,417,1,Paved,Pickup,Dry,14,3500,0
+D1299,2025-12-15,Commercial Avenue,City,6.3,251,1,Paved,Pickup,,11,4800,0
+D1300,2025-12-15,Commercial Avenue,Suburb,,22,4,Paved,Motorbike,Dry,15,4025,1
+D1301,2025-12-15,Nkwen,City,3.0,25,3,Mixed,Motorbike,Dry,7,1925,0
+D1302,2025-12-16,Nkwen,Village,25.6,16,2,Mixed,Motorbike,Dry,16,3325,1
+D1303,2025-12-17,Commercial Avenue,Suburb,7.3,5,1,Earth,Motorbike,Dry,10,2025,0
+D1304,2025-12-17,Nkwen,Suburb,17.9,43,2,Paved,Motorbike,Dry,8,3175,0
+D1305,2025-12-17,Nkwen,Suburb,9.0,126,2,Mixed,Pickup,Dry,10,4700,0
+D1306,2025-12-18,Mile 4,Village,31.3,108,4,Mixed,Pickup,Dry,15,10150,1
+D1307,2025-12-18,Mile 4,Village,19.6,13,4,Mixed,Pickup,Dry,15,7400,0
+D1308,2025-12-18,Nkwen,Suburb,14.4,78,2,Mixed,Motorbike,Dry,12,2825,0
+D1309,2025-12-18,Nkwen,Suburb,9.4,30,2,Paved,Motorbike,Dry,12,2200,0
+D1310,2025-12-19,Mile 4,Village,27.6,156,1,Earth,Pickup,Dry,7,7350,0
+D1311,2025-12-19,Nkwen,Village,17.9,65,1,Earth,Pickup,Dry,10,6225,0
+D1312,2025-12-19,Nkwen,City,4.4,60,3,Paved,Pickup,Dry,14,4725,0
+D1313,2025-12-20,Mile 4,City,4.9,76,1,Paved,Motorbike,Dry,10,1875,0
+D1314,2025-12-20,Commercial Avenue,Village,17.5,74,1,Earth,Motorbike,Dry,14,2425,0
+D1315,2025-12-20,Nkwen,City,3.4,64,1,Paved,Motorbike,Dry,14,1300,0
+D1316,2025-12-21,Commercial Avenue,City,5.2,63,1,Paved,Motorbike,Dry,11,1750,0
+D1317,2025-12-21,Nkwen,City,2.7,25,5,Paved,Motorbike,Dry,9,2100,1
+D1318,2025-12-21,Commercial Avenue,City,2.5,221,1,Paved,Pickup,,14,2525,0
+D1319,2025-12-21,Mile 4,Suburb,11.9,34,1,Mixed,Motorbike,Dry,8,1950,0
+D1320,2025-12-21,Nkwen,City,4.4,65,2,Paved,Motorbike,Dry,11,1875,0
+D1321,2025-12-21,Commercial Avenue,Village,21.1,83,5,Earth,Motorbike,Dry,14,5625,1
+D1322,2025-12-21,Nkwen,City,,55,5,Paved,Pickup,Dry,10,4575,0
+D1323,2025-12-21,Mile 4,City,1.9,51,1,Paved,Pickup,Dry,8,2900,0
+D1324,2025-12-21,Nkwen,Village,27.1,68,3,Earth,Motorbike,Dry,11,4400,0
+D1325,2025-12-21,Mile 4,Suburb,10.5,70,2,Paved,Pickup,Dry,9,4350,0
+D1326,2025-12-22,Commercial Avenue,City,3.7,113,5,Paved,Pickup,Dry,13,4500,0
+D1327,2025-12-22,Nkwen,Village,28.0,163,5,Earth,Pickup,Dry,14,9550,1
+D1328,2025-12-22,Commercial Avenue,Suburb,7.8,77,2,Mixed,Motorbike,Dry,10,2150,0
+D1329,2025-12-23,Nkwen,City,2.5,79,1,Paved,Motorbike,Dry,8,1150,0
+D1330,2025-12-23,Commercial Avenue,Village,18.0,163,4,Earth,Pickup,Dry,15,7100,0
+D1331,2025-12-24,Commercial Avenue,Village,27.5,33,3,Earth,Pickup,Dry,15,9600,0
+D1332,2025-12-25,Commercial Avenue,Village,32.8,24,2,Earth,Motorbike,Dry,9,5775,0
+D1333,2025-12-25,Mile 4,Village,27.3,70,1,Mixed,Pickup,Dry,8,7025,0
+D1334,2025-12-25,Commercial Avenue,City,3.6,9,2,Paved,Pickup,Dry,13,3625,0
+D1335,2025-12-25,Mile 4,Village,20.0,104,1,Earth,Pickup,Dry,13,6675,0
+D1336,2025-12-25,Commercial Avenue,Village,21.6,42,3,Earth,Pickup,Dry,16,7050,0
+D1337,2025-12-26,Nkwen,City,8.5,55,3,Paved,Pickup,Dry,11,4200,0
+D1338,2025-12-26,Nkwen,Village,14.4,47,1,Earth,Motorbike,Dry,8,2450,0
+D1339,2025-12-26,Mile 4,Suburb,7.4,36,4,Paved,Motorbike,Dry,13,3325,0
+D1340,2025-12-26,Nkwen,City,4.0,130,3,Paved,Pickup,Dry,7,3675,0
+D1341,2025-12-26,Mile 4,City,3.4,38,2,Paved,Motorbike,Dry,9,1575,0
+D1342,2025-12-26,Nkwen,Suburb,8.0,61,2,Paved,Motorbike,Dry,9,1975,0
+D1343,2025-12-27,Commercial Avenue,Village,24.7,36,3,Mixed,Motorbike,Dry,15,4200,1
+D1344,2025-12-27,Commercial Avenue,Suburb,10.3,123,2,Earth,Pickup,Dry,16,5650,1
+D1345,2025-12-28,Commercial Avenue,Suburb,14.2,168,3,Mixed,Pickup,Dry,9,6175,0
+D1346,2025-12-29,Commercial Avenue,City,4.9,338,1,Paved,Pickup,Heavy,15,3650,1
+D1347,2025-12-29,Commercial Avenue,Suburb,12.0,21,2,Mixed,Pickup,Dry,12,3775,1
+D1348,2025-12-29,Commercial Avenue,Suburb,8.3,10,4,Mixed,Motorbike,Dry,9,3525,1
+D1349,2025-12-29,Commercial Avenue,Suburb,8.9,94,5,Paved,Pickup,Dry,16,5250,1
+D1350,2025-12-30,Nkwen,Village,26.8,38,5,Mixed,Motorbike,Dry,7,5775,0
+D1351,2025-12-30,Mile 4,Suburb,4.7,141,5,Earth,Pickup,Dry,15,5675,1
+D1352,2025-12-30,Commercial Avenue,City,5.5,62,1,Paved,Motorbike,Dry,15,1775,0
+D1353,2025-12-30,Nkwen,Village,18.3,117,4,Earth,Pickup,Dry,14,8975,1
+D1354,2025-12-31,Commercial Avenue,City,3.6,66,1,Mixed,Motorbike,Dry,8,1450,0
+D1355,2025-12-31,Nkwen,Suburb,12.8,17,1,Paved,Motorbike,Dry,14,2100,0
+D1356,2026-01-01,Commercial Avenue,Suburb,7.8,139,2,Paved,Pickup,Dry,16,3800,0
+D1357,2026-01-01,Mile 4,City,4.3,105,5,Paved,Pickup,Dry,10,4100,0
+D1358,2026-01-02,Mile 4,Village,25.0,233,1,Mixed,Pickup,Dry,7,6475,1
+D1359,2026-01-03,Mile 4,Suburb,7.1,18,1,Paved,Motorbike,Dry,12,1375,0
+D1360,2026-01-03,Mile 4,City,3.6,39,4,Mixed,Motorbike,Dry,9,2825,0
+D1361,2026-01-03,Mile 4,Village,32.3,87,1,Mixed,Motorbike,Dry,12,5000,0
+D1362,2026-01-04,Nkwen,City,7.6,57,1,Paved,Pickup,Dry,9,3350,0
+D1363,2026-01-04,Nkwen,City,5.6,408,3,Paved,Pickup,Dry,14,4650,1
+D1364,2026-01-04,Commercial Avenue,City,3.4,36,2,Paved,Motorbike,Dry,11,1300,0
+D1365,2026-01-04,Nkwen,Village,37.8,90,1,Mixed,Motorbike,Dry,12,5600,0
+D1366,2026-01-04,Commercial Avenue,City,6.1,119,1,Paved,Pickup,Dry,10,3575,0
+D1367,2026-01-05,Commercial Avenue,City,3.5,26,1,Paved,Motorbike,Dry,13,1450,0
+D1368,2026-01-05,Nkwen,Suburb,9.3,177,2,Mixed,Pickup,Dry,8,4075,0
+D1369,2026-01-05,Commercial Avenue,City,3.2,73,5,Paved,Motorbike,Dry,12,2675,0
+D1370,2026-01-05,Mile 4,City,4.1,19,3,Paved,Motorbike,Dry,9,1700,0
+D1371,2026-01-06,Nkwen,City,6.7,48,1,Paved,Motorbike,Dry,11,2100,0
+D1372,2026-01-06,Mile 4,City,2.4,121,1,Mixed,Pickup,Dry,15,3025,0
+D1373,2026-01-06,Commercial Avenue,Village,23.8,57,4,Earth,Motorbike,Dry,9,5050,0
+D1374,2026-01-06,Commercial Avenue,City,4.4,122,2,Paved,Pickup,Dry,8,3400,0
+D1375,2026-01-06,Commercial Avenue,City,4.4,29,4,Paved,Pickup,Dry,10,5425,0
+D1376,2026-01-06,Commercial Avenue,Suburb,8.0,562,1,Earth,Pickup,Dry,12,4425,1
+D1377,2026-01-06,Nkwen,City,3.0,98,2,Paved,Pickup,Dry,13,2950,0
+D1378,2026-01-06,Mile 4,Suburb,7.5,42,1,Paved,Motorbike,Dry,11,2000,0
+D1379,2026-01-06,Mile 4,Suburb,6.4,87,1,Mixed,Motorbike,Dry,10,1925,0
+D1380,2026-01-07,Mile 4,Suburb,8.4,35,1,Paved,Motorbike,Dry,13,1750,0
+D1381,2026-01-07,Commercial Avenue,Village,31.6,77,1,Mixed,Motorbike,Dry,10,5100,0
+D1382,2026-01-07,Nkwen,Suburb,8.8,22,1,Mixed,Pickup,Dry,11,4625,0
+D1383,2026-01-07,Mile 4,City,1.8,215,1,Paved,Pickup,Dry,9,2950,0
+D1384,2026-01-08,Mile 4,Village,22.6,90,1,Mixed,Motorbike,Dry,16,3750,0
+D1385,2026-01-09,Nkwen,Suburb,12.5,218,3,Mixed,Pickup,Light,13,7650,0
+D1386,2026-01-09,Commercial Avenue,City,2.5,97,1,Paved,Pickup,Dry,10,2625,0
+D1387,2026-01-09,Nkwen,City,4.2,132,2,Paved,Pickup,Dry,14,3850,0
+D1388,2026-01-09,Commercial Avenue,Suburb,11.7,171,2,Paved,Pickup,Dry,9,6175,0
+D1389,2026-01-10,Commercial Avenue,Suburb,17.9,60,2,Mixed,Pickup,Dry,12,7225,1
+D1390,2026-01-10,Nkwen,Suburb,9.2,477,1,Mixed,Pickup,Dry,10,5325,0
+D1391,2026-01-10,Nkwen,Village,27.5,73,3,Mixed,Motorbike,Dry,14,4650,0
+D1392,2026-01-11,Mile 4,City,6.9,164,2,Paved,Pickup,Dry,11,3525,0
+D1393,2026-01-12,Nkwen,City,6.5,108,2,Paved,Pickup,Light,10,3250,0
+D1394,2026-01-12,Mile 4,City,1.3,45,1,Paved,Motorbike,Dry,8,975,0
+D1395,2026-01-12,Commercial Avenue,Suburb,14.4,73,3,Paved,Motorbike,Dry,15,3125,0
+D1396,2026-01-13,Nkwen,City,5.8,63,5,Paved,Pickup,Dry,15,4775,1
+D1397,2026-01-13,Nkwen,City,5.8,35,1,Paved,Motorbike,Dry,14,1525,0
+D1398,2026-01-13,Mile 4,City,3.9,256,2,Paved,Pickup,Dry,14,3825,0
+D1399,2026-01-13,Nkwen,Village,34.2,343,1,Earth,Pickup,Dry,9,10175,0
+D1400,2026-01-13,Nkwen,City,5.2,139,1,Paved,Pickup,Dry,16,4375,0
+D1401,2026-01-14,Nkwen,Suburb,6.0,246,4,Paved,Pickup,Dry,9,4925,0
+D1402,2026-01-14,Nkwen,City,2.7,37,1,Paved,Motorbike,Dry,10,1150,0
+D1403,2026-01-14,Commercial Avenue,City,3.0,37,3,Paved,Motorbike,Dry,16,2175,1
+D1404,2026-01-15,Commercial Avenue,Suburb,7.3,17,1,Paved,Motorbike,Light,11,2250,1
+D1405,2026-01-15,Mile 4,City,3.5,39,3,Paved,Motorbike,Dry,16,1925,0
+D1406,2026-01-15,Commercial Avenue,Suburb,5.6,144,1,Earth,Pickup,Dry,15,4525,0
+D1407,2026-01-15,Nkwen,Suburb,13.3,118,1,Paved,Pickup,Dry,9,4600,0
+D1408,2026-01-17,Mile 4,City,,50,1,Paved,Motorbike,Dry,7,1425,0
+D1409,2026-01-17,Nkwen,Village,30.8,61,1,Earth,Motorbike,Dry,13,4800,0
+D1410,2026-01-17,Mile 4,Suburb,4.7,11,3,Mixed,Motorbike,Dry,10,2325,0
+D1411,2026-01-18,Commercial Avenue,Suburb,13.3,66,4,Paved,Pickup,Dry,13,6150,0
+D1412,2026-01-18,Commercial Avenue,City,2.6,94,2,Mixed,Pickup,Heavy,13,4150,0
+D1413,2026-01-19,Nkwen,City,4.0,6,2,Paved,Motorbike,Dry,13,1800,0
+D1414,2026-01-19,Nkwen,City,3.6,72,1,Mixed,Motorbike,Dry,16,1975,0
+D1415,2026-01-20,Nkwen,City,2.9,226,3,Paved,Pickup,Dry,11,3925,0
+D1416,2026-01-20,Commercial Avenue,City,3.4,38,1,Paved,Motorbike,Dry,16,1475,0
+D1417,2026-01-20,Nkwen,City,7.3,155,1,Paved,Pickup,Dry,11,2975,0
+D1418,2026-01-21,Mile 4,City,4.3,62,4,Paved,Motorbike,,12,2650,0
+D1419,2026-01-21,Commercial Avenue,Suburb,7.5,133,1,Paved,Pickup,Dry,7,3650,0
+D1420,2026-01-21,Mile 4,City,6.2,32,3,Paved,Motorbike,Dry,15,1950,0
+D1421,2026-01-21,Commercial Avenue,Suburb,7.2,10,3,Paved,Motorbike,Dry,10,2125,0
+D1422,2026-01-21,Commercial Avenue,Suburb,8.1,618,1,Earth,Truck,Dry,14,9900,0
+D1423,2026-01-22,Mile 4,Suburb,8.6,97,2,Mixed,Pickup,Dry,12,3800,0
+D1424,2026-01-22,Nkwen,City,5.7,20,3,Paved,Motorbike,Dry,14,2200,0
+D1425,2026-01-22,Commercial Avenue,City,4.6,103,1,Paved,Pickup,Dry,10,2350,0
+D1426,2026-01-22,Commercial Avenue,City,6.4,44,1,Mixed,Motorbike,Dry,16,1600,0
+D1427,2026-01-22,Nkwen,City,2.2,73,3,Mixed,Motorbike,Dry,7,2325,0
+D1428,2026-01-22,Commercial Avenue,Suburb,10.7,336,1,Paved,Pickup,Dry,12,4800,0
+D1429,2026-01-22,Mile 4,City,5.3,81,1,Paved,Motorbike,Dry,9,1775,0
+D1430,2026-01-23,Nkwen,City,3.7,32,1,Paved,Motorbike,Dry,9,1375,0
+D1431,2026-01-23,Nkwen,Suburb,9.9,338,1,Mixed,Pickup,Dry,7,4100,0
+D1432,2026-01-23,Nkwen,Suburb,11.3,32,1,Paved,Pickup,Dry,11,4125,0
+D1433,2026-01-23,Nkwen,Village,12.0,38,1,Earth,Motorbike,Dry,12,2375,0
+D1434,2026-01-23,Nkwen,Village,16.4,52,2,Earth,Motorbike,Dry,9,4000,1
+D1435,2026-01-24,Nkwen,Suburb,17.3,49,1,Paved,Motorbike,Dry,10,3050,0
+D1436,2026-01-24,Nkwen,Suburb,6.5,78,4,Paved,Motorbike,Dry,10,3175,0
+D1437,2026-01-24,Commercial Avenue,Village,36.7,325,1,Earth,Pickup,Dry,8,9300,0
+D1438,2026-01-24,Nkwen,City,2.1,31,2,Paved,Motorbike,Dry,16,1600,0
+D1439,2026-01-24,Commercial Avenue,Suburb,16.1,76,2,Earth,Motorbike,Dry,11,3175,0
+D1440,2026-01-25,Mile 4,Village,41.8,670,3,Earth,Truck,Dry,8,26150,1
+D1441,2026-01-25,Nkwen,City,2.6,59,1,Paved,Motorbike,Dry,11,1375,0
+D1442,2026-01-27,Commercial Avenue,City,2.6,10,3,Paved,Motorbike,Dry,9,1750,0
+D1443,2026-01-27,Mile 4,Suburb,12.6,54,2,Mixed,Motorbike,Dry,16,2575,0
+D1444,2026-01-27,Nkwen,City,3.9,60,1,Paved,Motorbike,Dry,13,1725,0
+D1445,2026-01-28,Commercial Avenue,City,4.2,45,5,Paved,Pickup,Dry,16,3825,0
+D1446,2026-01-28,Commercial Avenue,City,3.6,95,1,Paved,Pickup,Dry,13,3100,0
+D1447,2026-01-28,Nkwen,City,1.6,15,1,Paved,Motorbike,Dry,9,1050,0
+D1448,2026-01-29,Nkwen,City,5.5,189,2,Mixed,Pickup,Dry,10,4400,0
+D1449,2026-01-30,Mile 4,City,3.4,32,3,Paved,Motorbike,Dry,9,1875,0
+D1450,2026-01-30,Mile 4,City,,128,4,Mixed,Pickup,Dry,12,5325,1
+D1451,2026-01-30,Mile 4,Suburb,7.8,65,1,Earth,Pickup,Dry,13,4525,0
+D1452,2026-01-30,Nkwen,City,3.5,153,4,Mixed,Pickup,Dry,16,4950,0
+D1453,2026-01-30,Mile 4,Suburb,8.0,428,3,Earth,Pickup,,9,6225,1
+D1454,2026-01-30,Nkwen,City,7.2,61,1,Paved,Motorbike,Dry,9,1875,0
+D1455,2026-01-31,Commercial Avenue,City,1.4,60,1,Mixed,Motorbike,Heavy,11,1225,0
+D1456,2026-01-31,Nkwen,Village,27.5,250,3,Mixed,Pickup,Dry,10,6825,0
+D1457,2026-01-31,Nkwen,City,6.2,62,5,Paved,Motorbike,Dry,11,3800,1
+D1458,2026-02-01,Mile 4,Village,20.7,25,5,Earth,Motorbike,Dry,8,4850,0
+D1459,2026-02-01,Commercial Avenue,City,6.8,139,1,Paved,Pickup,Dry,14,4100,0
+D1460,2026-02-01,Commercial Avenue,Suburb,13.4,202,5,Paved,Pickup,Dry,11,5950,0
+D1461,2026-02-01,Commercial Avenue,City,6.4,37,1,Paved,Motorbike,Dry,14,1550,0
+D1462,2026-02-01,Nkwen,Suburb,6.3,205,2,Mixed,Pickup,Dry,12,4625,0
+D1463,2026-02-01,Commercial Avenue,Village,39.3,122,2,Mixed,Pickup,Dry,11,8500,0
+D1464,2026-02-01,Nkwen,Suburb,9.4,25,1,Earth,Motorbike,Dry,15,2725,1
+D1465,2026-02-02,Mile 4,City,6.4,114,2,Paved,Pickup,Dry,11,3175,0
+D1466,2026-02-02,Commercial Avenue,Village,28.8,48,1,Mixed,Pickup,Dry,14,7650,0
+D1467,2026-02-02,Mile 4,Suburb,14.6,89,1,Paved,Pickup,Dry,12,4700,0
+D1468,2026-02-02,Mile 4,Suburb,9.1,82,1,Paved,Motorbike,Dry,14,1850,0
+D1469,2026-02-02,Nkwen,Suburb,8.8,158,1,Paved,Pickup,Dry,9,3475,0
+D1470,2026-02-03,Mile 4,City,3.7,39,1,Paved,Motorbike,Dry,13,1400,0
+D1471,2026-02-04,Mile 4,City,5.9,74,1,Mixed,Pickup,Dry,13,3425,0
+D1472,2026-02-05,Commercial Avenue,City,3.2,147,1,Paved,Pickup,Dry,11,2725,0
+D1473,2026-02-05,Commercial Avenue,City,3.5,187,1,Paved,Pickup,Dry,8,3200,0
+D1474,2026-02-05,Commercial Avenue,Suburb,8.6,195,4,Paved,Pickup,Dry,8,4050,0
+D1475,2026-02-05,Commercial Avenue,City,2.2,196,1,Paved,Pickup,Dry,7,2925,0
+D1476,2026-02-05,Nkwen,Suburb,15.0,68,1,Earth,Motorbike,Dry,8,2950,0
+D1477,2026-02-06,Commercial Avenue,City,2.4,160,4,Paved,Pickup,Dry,8,4825,1
+D1478,2026-02-06,Mile 4,Village,19.0,148,1,Earth,Pickup,Dry,12,6100,0
+D1479,2026-02-06,Commercial Avenue,Village,25.1,23,1,Earth,Motorbike,Dry,7,4075,1
+D1480,2026-02-06,Commercial Avenue,Suburb,9.7,106,2,Mixed,Pickup,Dry,10,4025,0
+D1481,2026-02-06,Mile 4,Village,32.1,181,3,Earth,Pickup,Dry,7,11400,1
+D1482,2026-02-07,Nkwen,City,3.7,36,5,Paved,Motorbike,Dry,16,2550,1
+D1483,2026-02-07,Nkwen,City,3.6,41,2,Paved,Motorbike,Dry,13,1850,0
+D1484,2026-02-07,Commercial Avenue,City,3.1,158,2,Paved,Pickup,Dry,8,3375,0
+D1485,2026-02-07,Mile 4,Suburb,9.0,241,1,Mixed,Pickup,Dry,7,4700,0
+D1486,2026-02-07,Commercial Avenue,Village,31.4,173,1,Mixed,Pickup,Dry,8,7075,1
+D1487,2026-02-07,Nkwen,Suburb,9.6,29,1,Paved,Motorbike,Dry,8,1875,0
+D1488,2026-02-08,Commercial Avenue,City,6.3,18,2,Paved,Pickup,Dry,9,3825,0
+D1489,2026-02-08,Nkwen,City,,75,1,Paved,Motorbike,Light,13,1275,0
+D1490,2026-02-08,Mile 4,Village,12.5,142,1,Mixed,Pickup,Dry,11,6125,0
+D1491,2026-02-08,Mile 4,City,4.4,20,1,Paved,Motorbike,Dry,8,1550,0
+D1492,2026-02-08,Nkwen,Suburb,7.6,52,2,Mixed,Motorbike,Heavy,14,2175,0
+D1493,2026-02-09,Mile 4,Suburb,4.8,75,1,Mixed,Motorbike,Light,9,1150,0
+D1494,2026-02-09,Commercial Avenue,City,8.3,50,3,Paved,Motorbike,Dry,10,2325,0
+D1495,2026-02-09,Nkwen,City,5.3,148,1,Paved,Pickup,Dry,16,3000,0
+D1496,2026-02-09,Commercial Avenue,City,2.5,37,1,Paved,Motorbike,Dry,9,1275,1
+D1497,2026-02-10,Mile 4,Village,26.2,78,5,Earth,Motorbike,Dry,9,5300,0
+D1498,2026-02-11,Commercial Avenue,Suburb,6.5,16,2,Paved,Motorbike,Dry,13,1900,0
+D1499,2026-02-11,Mile 4,City,3.5,93,3,Mixed,Pickup,Dry,11,3925,0
+D1500,2026-02-11,Commercial Avenue,City,6.2,61,3,Paved,Motorbike,Dry,7,2400,1
+D1501,2026-02-12,Nkwen,Suburb,,24,3,Mixed,Motorbike,Dry,7,2675,1
+D1502,2026-02-12,Nkwen,City,2.1,47,2,Mixed,Motorbike,Dry,11,1675,0
+D1503,2026-02-12,Nkwen,Suburb,11.6,55,1,Paved,Motorbike,Dry,11,2200,0
+D1504,2026-02-12,Mile 4,Village,25.8,14,2,Earth,Motorbike,Dry,11,5300,0
+D1505,2026-02-12,Nkwen,Suburb,13.1,35,1,Earth,Motorbike,Dry,17,2650,0
+D1506,2026-02-12,Nkwen,Village,15.3,328,1,Earth,Pickup,Dry,8,6525,0
+D1507,2026-02-13,Mile 4,Village,37.0,58,4,Earth,Motorbike,Light,10,6050,1
+D1508,2026-02-13,Mile 4,Suburb,14.4,307,4,Paved,Pickup,Dry,10,6925,0
+D1509,2026-02-14,Commercial Avenue,Suburb,,169,3,Paved,Pickup,Light,11,5675,0
+D1510,2026-02-14,Nkwen,Suburb,15.4,41,2,Mixed,Motorbike,Dry,13,2975,0
+D1511,2026-02-14,Nkwen,Village,25.3,103,1,Earth,Pickup,Dry,7,9175,0
+D1512,2026-02-14,Commercial Avenue,Village,32.9,19,1,Earth,Pickup,Dry,9,8625,0
+D1513,2026-02-15,Nkwen,Suburb,12.4,87,3,Paved,Motorbike,Dry,10,2875,0
+D1514,2026-02-15,Nkwen,Suburb,8.3,57,2,Paved,Pickup,Dry,15,3750,1
+D1515,2026-02-15,Commercial Avenue,City,1.8,71,4,Paved,Motorbike,Dry,8,2350,0
+D1516,2026-02-16,Nkwen,Village,21.4,264,4,Earth,Pickup,Dry,13,9100,0
+D1517,2026-02-16,Commercial Avenue,Suburb,15.9,164,2,Paved,Pickup,Dry,11,4825,1
+D1518,2026-02-16,Nkwen,City,3.4,247,2,Paved,Pickup,Dry,9,3600,0
+D1519,2026-02-17,Mile 4,City,7.7,53,3,Paved,Motorbike,Dry,17,2600,1
+D1520,2026-02-17,Mile 4,City,4.2,67,2,Paved,Motorbike,Dry,9,1875,0
+D1521,2026-02-17,Nkwen,Village,17.7,77,1,Earth,Motorbike,Dry,8,2875,0
+D1522,2026-02-18,Nkwen,Suburb,13.0,195,3,Mixed,Pickup,Dry,12,6200,0
+D1523,2026-02-18,Mile 4,City,3.5,106,3,Mixed,Pickup,Dry,9,4525,0
+D1524,2026-02-18,Commercial Avenue,Suburb,10.0,33,1,Paved,Motorbike,Dry,17,1775,0
+D1525,2026-02-19,Nkwen,Suburb,6.7,139,3,Mixed,Pickup,Dry,15,4125,0
+D1526,2026-02-19,Nkwen,City,2.6,160,1,Paved,Pickup,Dry,13,2925,0
+D1527,2026-02-19,Commercial Avenue,Suburb,9.3,54,1,Paved,Pickup,Dry,16,4650,0
+D1528,2026-02-19,Commercial Avenue,Suburb,9.0,9,4,Earth,Motorbike,Dry,7,3325,1
+D1529,2026-02-19,Mile 4,Suburb,15.1,49,2,Mixed,Motorbike,Dry,11,3150,0
+D1530,2026-02-20,Nkwen,City,3.9,19,1,Paved,Motorbike,,9,1200,0
+D1531,2026-02-20,Mile 4,City,2.7,48,1,Paved,Motorbike,Dry,8,1275,0
+D1532,2026-02-20,Nkwen,Suburb,8.4,38,1,Earth,Motorbike,Dry,11,2300,0
+D1533,2026-02-21,Commercial Avenue,City,4.8,14,4,Paved,Pickup,Dry,16,3875,0
+D1534,2026-02-21,Commercial Avenue,City,1.7,65,1,Paved,Motorbike,Dry,16,1275,0
+D1535,2026-02-22,Nkwen,Suburb,5.4,64,2,Paved,Pickup,Light,11,4550,0
+D1536,2026-02-22,Commercial Avenue,City,4.5,203,2,Paved,Pickup,Dry,8,3950,0
+D1537,2026-02-22,Nkwen,Suburb,10.9,1800,1,Mixed,Truck,Dry,12,13025,0
+D1538,2026-02-23,Mile 4,City,5.0,70,1,Paved,Motorbike,Dry,14,1450,0
+D1539,2026-02-23,Commercial Avenue,City,,57,1,Paved,Motorbike,Dry,16,1050,0
+D1540,2026-02-23,Nkwen,City,2.0,90,1,Paved,Motorbike,Dry,11,1300,0
+D1541,2026-02-23,Mile 4,Suburb,7.0,539,2,Mixed,Pickup,Dry,16,5500,0
+D1542,2026-02-23,Mile 4,Suburb,8.2,163,5,Mixed,Pickup,Light,8,4750,0
+D1543,2026-02-24,Commercial Avenue,Suburb,15.2,49,1,Mixed,Motorbike,Dry,15,2975,0
+D1544,2026-02-24,Nkwen,Village,30.2,37,2,Mixed,Motorbike,Dry,8,4075,1
+D1545,2026-02-24,Nkwen,City,6.8,254,2,Paved,Pickup,Dry,14,4475,0
+D1546,2026-02-24,Commercial Avenue,City,4.2,45,1,Paved,Motorbike,Dry,15,1450,0
+D1547,2026-02-24,Commercial Avenue,City,11.8,193,3,Paved,Pickup,Dry,8,5975,1
+D1548,2026-02-24,Commercial Avenue,Suburb,8.4,66,4,Paved,Pickup,Dry,11,4425,1
+D1549,2026-02-25,Commercial Avenue,Suburb,10.4,171,1,Mixed,Pickup,Dry,10,4225,0
+D1550,2026-02-25,Mile 4,City,3.9,66,1,Paved,Pickup,Dry,8,3225,0
+D1551,2026-02-25,Mile 4,Suburb,9.3,186,1,Paved,Pickup,Dry,16,4175,0
+D1552,2026-02-26,Mile 4,Village,20.6,26,3,Earth,Motorbike,Dry,15,4550,0
+D1553,2026-02-26,Commercial Avenue,City,2.9,86,1,Mixed,Motorbike,Dry,7,1100,0
+D1554,2026-02-26,Mile 4,Suburb,,215,2,Paved,Pickup,Dry,9,4925,0
+D1555,2026-02-26,Mile 4,City,,192,1,Paved,Pickup,Light,7,4175,0
+D1556,2026-02-26,Commercial Avenue,Suburb,7.4,44,2,Paved,Motorbike,Dry,8,1800,1
+D1557,2026-02-27,Nkwen,City,5.3,196,1,Paved,Pickup,Dry,14,3325,0
+D1558,2026-02-27,Nkwen,City,5.5,53,2,Mixed,Motorbike,,9,1750,0
+D1559,2026-02-27,Nkwen,City,3.5,341,3,Paved,Pickup,Dry,7,3600,0
+D1560,2026-02-27,Mile 4,City,6.2,70,1,Mixed,Motorbike,Dry,10,1725,1
+D1561,2026-02-27,Nkwen,City,7.1,51,2,Paved,Motorbike,Dry,11,1825,1
+D1562,2026-02-28,Nkwen,Village,21.6,107,2,Mixed,Pickup,Dry,9,7775,0
+D1563,2026-03-01,Commercial Avenue,Suburb,9.2,234,2,Paved,Pickup,Dry,10,5175,0
+D1564,2026-03-03,Mile 4,Suburb,11.7,6,2,Paved,Motorbike,Dry,10,2450,0
+D1565,2026-03-03,Commercial Avenue,City,2.9,79,1,Mixed,Motorbike,Heavy,17,1350,1
+D1566,2026-03-04,Mile 4,City,1.6,320,2,Paved,Pickup,Dry,11,3675,0
+D1567,2026-03-04,Nkwen,City,,82,1,Mixed,Motorbike,,10,1625,0
+D1568,2026-03-05,Mile 4,City,2.0,41,1,Paved,Motorbike,Dry,7,1000,0
+D1569,2026-03-05,Mile 4,Suburb,8.9,89,4,Paved,Motorbike,Dry,8,3200,0
+D1570,2026-03-05,Mile 4,City,4.8,653,1,Paved,Truck,Dry,9,8650,0
+D1571,2026-03-06,Commercial Avenue,Suburb,16.2,47,2,Paved,Motorbike,Heavy,16,2675,1
+D1572,2026-03-06,Commercial Avenue,City,4.0,48,2,Mixed,Motorbike,Light,9,1650,0
+D1573,2026-03-06,Nkwen,Suburb,8.7,50,1,Paved,Motorbike,Light,17,1900,0
+D1574,2026-03-06,Mile 4,Village,25.6,42,3,Earth,Motorbike,Dry,14,4675,1
+D1575,2026-03-07,Commercial Avenue,City,3.7,24,2,Paved,Motorbike,Dry,10,2150,0
+D1576,2026-03-07,Mile 4,Village,30.2,22,2,Mixed,Pickup,Dry,9,8050,1
+D1577,2026-03-07,Mile 4,City,5.5,34,1,Paved,Pickup,Light,9,2875,0
+D1578,2026-03-08,Commercial Avenue,Suburb,7.3,165,2,Paved,Pickup,Dry,7,4375,0
+D1579,2026-03-08,Nkwen,City,2.0,64,2,Paved,Motorbike,Light,11,1675,1
+D1580,2026-03-09,Nkwen,Village,19.4,312,2,Mixed,Pickup,Dry,12,6975,1
+D1581,2026-03-09,Commercial Avenue,Village,20.7,22,3,Mixed,Pickup,Heavy,12,5400,1
+D1582,2026-03-09,Commercial Avenue,Village,27.5,117,1,Earth,Pickup,Dry,13,9450,0
+D1583,2026-03-09,Nkwen,City,5.7,10,2,Paved,Motorbike,Dry,14,2125,0
+D1584,2026-03-10,Commercial Avenue,Suburb,6.0,107,2,Paved,Pickup,Heavy,9,3425,0
+D1585,2026-03-10,Mile 4,City,2.7,86,4,Paved,Pickup,Dry,7,3100,0
+D1586,2026-03-10,Commercial Avenue,City,3.8,117,1,Paved,Pickup,Dry,14,2725,0
+D1587,2026-03-10,Commercial Avenue,Suburb,7.9,16,4,Mixed,Motorbike,Light,12,2425,0
+D1588,2026-03-11,Nkwen,City,2.2,35,1,Paved,Motorbike,Dry,11,950,0
+D1589,2026-03-11,Mile 4,Village,29.3,122,2,Mixed,Pickup,Dry,8,5900,1
+D1590,2026-03-11,Commercial Avenue,Village,24.4,60,4,Earth,Motorbike,Dry,15,5100,1
+D1591,2026-03-12,Mile 4,Village,28.1,48,1,Earth,Motorbike,Dry,14,4550,0
+D1592,2026-03-12,Mile 4,City,3.5,411,2,Paved,Pickup,Dry,13,5175,0
+D1593,2026-03-13,Nkwen,Suburb,8.1,24,1,Earth,Motorbike,Heavy,12,1875,1
+D1594,2026-03-13,Nkwen,Village,20.1,749,1,Mixed,Truck,Light,10,12625,0
+D1595,2026-03-13,Nkwen,City,4.6,75,1,Paved,Pickup,Light,10,3750,0
+D1596,2026-03-14,Mile 4,City,3.5,24,3,Paved,Motorbike,Light,7,1925,0
+D1597,2026-03-15,Commercial Avenue,Suburb,7.3,152,2,Earth,Pickup,Dry,15,4375,0
+D1598,2026-03-15,Nkwen,Village,29.0,261,1,Earth,Pickup,Dry,9,8350,0
+D1599,2026-03-15,Mile 4,City,2.0,124,1,Paved,Pickup,Light,14,2175,0
+D1600,2026-03-15,Mile 4,City,,90,3,Paved,Motorbike,Heavy,7,2375,0
+D1601,2026-03-16,Nkwen,City,3.5,26,1,Paved,Motorbike,Dry,15,1500,0
+D1602,2026-03-16,Commercial Avenue,City,,148,2,Paved,Pickup,Dry,13,2600,0
+D1603,2026-03-16,Commercial Avenue,Village,28.4,24,2,Mixed,Motorbike,Light,15,4850,0
+D1604,2026-03-17,Nkwen,City,2.7,27,4,Paved,Motorbike,,7,2200,0
+D1605,2026-03-17,Nkwen,Suburb,12.1,61,3,Mixed,Motorbike,Dry,12,2675,0
+D1606,2026-03-17,Commercial Avenue,City,3.7,41,3,Paved,Motorbike,Heavy,9,1875,0
+D1607,2026-03-18,Nkwen,Suburb,11.9,22,3,Paved,Motorbike,Dry,10,2850,0
+D1608,2026-03-18,Commercial Avenue,Village,12.7,89,1,Earth,Motorbike,Dry,15,2775,1
+D1609,2026-03-18,Mile 4,City,11.4,62,3,Paved,Motorbike,Light,13,2775,0
+D1610,2026-03-18,Nkwen,City,4.8,209,1,Paved,Pickup,Dry,16,3550,0
+D1611,2026-03-18,Nkwen,Village,21.3,112,1,Earth,Pickup,Dry,11,7675,1
+D1612,2026-03-18,Mile 4,City,5.0,93,3,Paved,Pickup,Dry,11,4750,0
+D1613,2026-03-18,Commercial Avenue,City,2.6,17,1,Paved,Motorbike,Dry,7,1125,0
+D1614,2026-03-18,Nkwen,Village,36.1,30,1,Earth,Motorbike,Dry,15,4875,1
+D1615,2026-03-18,Commercial Avenue,City,,356,5,Paved,Pickup,Light,17,6050,1
+D1616,2026-03-19,Mile 4,City,5.6,346,4,Paved,Pickup,Dry,13,5300,0
+D1617,2026-03-19,Nkwen,City,2.9,380,1,Paved,Pickup,Dry,17,3475,0
+D1618,2026-03-19,Commercial Avenue,Suburb,10.0,19,3,Paved,Motorbike,Light,8,2900,0
+D1619,2026-03-20,Nkwen,Village,20.1,23,2,Mixed,Motorbike,Dry,12,3325,0
+D1620,2026-03-20,Nkwen,Suburb,8.5,428,1,Earth,Pickup,Dry,9,5750,1
+D1621,2026-03-20,Commercial Avenue,Suburb,5.1,197,2,Earth,Pickup,Heavy,16,7250,1
+D1622,2026-03-20,Nkwen,City,6.0,313,2,Paved,Pickup,Dry,7,4025,1
+D1623,2026-03-20,Nkwen,Village,22.2,19,3,Earth,Motorbike,,9,4650,0
+D1624,2026-03-20,Nkwen,City,3.4,157,2,Mixed,Pickup,Dry,12,4600,0
+D1625,2026-03-20,Nkwen,Suburb,8.2,100,2,Paved,Pickup,Dry,15,3725,1
+D1626,2026-03-22,Nkwen,Village,,158,4,Mixed,Pickup,Dry,17,6475,1
+D1627,2026-03-22,Mile 4,City,10.6,26,4,Paved,Motorbike,Dry,16,3575,1
+D1628,2026-03-23,Commercial Avenue,Village,21.1,64,2,Earth,Motorbike,Heavy,11,5250,1
+D1629,2026-03-23,Nkwen,Suburb,10.0,16,1,Paved,Motorbike,Dry,14,2350,0
+D1630,2026-03-23,Nkwen,City,2.7,151,3,Paved,Pickup,Dry,11,3800,0
+D1631,2026-03-24,Nkwen,Suburb,14.1,88,1,Paved,Motorbike,Light,10,2350,0
+D1632,2026-03-24,Nkwen,City,2.0,180,1,Paved,Pickup,Dry,11,3450,0
+D1633,2026-03-24,Nkwen,Village,33.3,44,1,Earth,Motorbike,,17,6200,1
+D1634,2026-03-24,Commercial Avenue,City,5.5,215,3,Paved,Pickup,Dry,8,3950,1
+D1635,2026-03-24,Nkwen,Village,16.1,163,1,Mixed,Pickup,Dry,11,4975,0
+D1636,2026-03-25,Mile 4,City,9.1,31,1,Paved,Pickup,Heavy,15,4375,1
+D1637,2026-03-25,Mile 4,Village,27.0,6,1,Mixed,Pickup,Light,10,6250,0
+D1638,2026-03-25,Mile 4,Suburb,7.1,77,1,Mixed,Motorbike,Dry,9,1650,0
+D1639,2026-03-26,Nkwen,Suburb,6.3,49,2,Paved,Motorbike,Dry,10,2200,0
+D1640,2026-03-26,Mile 4,Village,25.3,91,2,Earth,Pickup,Light,8,9550,1
+D1641,2026-03-26,Nkwen,City,2.7,33,3,Paved,Motorbike,Dry,15,1600,1
+D1642,2026-03-26,Mile 4,City,7.9,71,1,Paved,Pickup,Heavy,10,3850,0
+D1643,2026-03-26,Nkwen,Suburb,11.6,57,2,Mixed,Motorbike,Light,7,2900,0
+D1644,2026-03-27,Mile 4,Suburb,7.8,119,4,Paved,Pickup,Dry,9,5075,0
+D1645,2026-03-27,Mile 4,City,1.9,5,1,Paved,Motorbike,,9,1025,0
+D1646,2026-03-28,Commercial Avenue,City,4.8,20,1,Paved,Motorbike,Heavy,16,1300,1
+D1647,2026-03-28,Mile 4,Suburb,6.5,27,1,Mixed,Motorbike,Dry,10,1650,0
+D1648,2026-03-28,Nkwen,Village,15.3,222,4,Earth,Pickup,Heavy,8,9175,1
+D1649,2026-03-29,Nkwen,Suburb,6.9,34,2,Paved,Motorbike,Dry,10,1950,0
+D1650,2026-03-29,Nkwen,City,3.1,19,2,Paved,Motorbike,Dry,8,1450,0
+D1651,2026-03-29,Nkwen,Suburb,8.5,73,4,Paved,Motorbike,Dry,17,2825,0
+D1652,2026-03-29,Commercial Avenue,Village,28.1,21,2,Earth,Motorbike,Heavy,12,6000,0
+D1653,2026-03-29,Commercial Avenue,Suburb,9.8,252,2,Earth,Pickup,Heavy,15,6850,1
+D1654,2026-03-30,Commercial Avenue,City,4.7,33,1,Paved,Motorbike,Dry,15,1150,0
+D1655,2026-03-30,Mile 4,City,4.6,142,2,Paved,Pickup,Light,8,3450,0
+D1656,2026-03-30,Nkwen,City,4.2,32,1,Paved,Motorbike,Dry,8,1350,0
+D1657,2026-03-30,Nkwen,Village,18.6,148,1,Earth,Pickup,Heavy,10,9225,0
+D1658,2026-03-31,Commercial Avenue,City,7.7,22,1,Paved,Motorbike,Dry,9,1500,0
+D1659,2026-03-31,Commercial Avenue,City,4.5,39,4,Paved,Motorbike,Dry,13,2450,1
+D1660,2026-03-31,Commercial Avenue,Village,21.9,67,1,Earth,Motorbike,Dry,17,3375,0
+D1661,2026-04-01,Mile 4,Village,17.3,246,1,Earth,Pickup,Heavy,10,9700,1
+D1662,2026-04-01,Nkwen,Village,37.2,283,1,Earth,Pickup,Light,11,10100,1
+D1663,2026-04-02,Mile 4,City,3.5,615,2,Paved,Truck,Light,14,8675,0
+D1664,2026-04-02,Commercial Avenue,Suburb,12.7,57,1,Mixed,Pickup,Dry,11,5925,0
+D1665,2026-04-02,Commercial Avenue,City,5.6,183,3,Paved,Pickup,Dry,17,4075,0
+D1666,2026-04-02,Nkwen,Village,27.4,9,1,Earth,Motorbike,Light,15,3725,1
+D1667,2026-04-02,Nkwen,City,5.9,113,1,Paved,Pickup,Light,15,2875,0
+D1668,2026-04-03,Nkwen,City,3.9,112,1,Paved,Pickup,,12,2600,0
+D1669,2026-04-03,Commercial Avenue,Village,20.5,41,1,Mixed,Motorbike,Light,9,3775,0
+D1670,2026-04-03,Nkwen,Village,15.9,6,1,Mixed,Motorbike,Dry,12,2975,0
+D1671,2026-04-03,Bafoussam Centre,City,3.6,13,2,Paved,Motorbike,Light,15,1525,0
+D1672,2026-04-03,Commercial Avenue,Village,29.5,82,4,Mixed,Motorbike,Dry,16,5675,1
+D1673,2026-04-03,Nkwen,Village,23.0,65,2,Earth,Motorbike,Dry,11,3850,0
+D1674,2026-04-04,Commercial Avenue,Suburb,7.4,73,1,Mixed,Motorbike,Light,11,1750,1
+D1675,2026-04-04,Commercial Avenue,Suburb,,32,1,Earth,Motorbike,Dry,9,2950,0
+D1676,2026-04-04,Bafoussam Centre,Suburb,8.2,70,4,Mixed,Motorbike,Dry,9,3200,1
+D1677,2026-04-04,Bafoussam Centre,City,5.2,106,1,Mixed,Pickup,Dry,14,3075,0
+D1678,2026-04-04,Nkwen,Suburb,15.2,61,2,Mixed,Motorbike,Dry,9,2450,0
+D1679,2026-04-05,Bafoussam Centre,Suburb,8.2,17,3,Earth,Motorbike,Dry,16,3325,0
+D1680,2026-04-05,Bafoussam Centre,City,4.2,443,2,Paved,Pickup,,9,3800,0
+D1681,2026-04-05,Commercial Avenue,Village,24.0,112,1,Earth,Pickup,Dry,11,6850,0
+D1682,2026-04-05,Nkwen,Suburb,10.4,53,2,Mixed,Motorbike,Dry,11,2700,0
+D1683,2026-04-05,Mile 4,Suburb,9.8,276,2,Paved,Pickup,Heavy,12,5025,0
+D1684,2026-04-05,Commercial Avenue,City,5.8,90,1,Mixed,Motorbike,Light,12,1700,0
+D1685,2026-04-05,Mile 4,Suburb,7.5,21,4,Mixed,Motorbike,Heavy,7,2400,1
+D1686,2026-04-06,Commercial Avenue,Suburb,8.0,42,2,Mixed,Motorbike,Dry,9,2175,0
+D1687,2026-04-06,Commercial Avenue,City,3.0,471,1,Paved,Pickup,Heavy,12,3700,0
+D1688,2026-04-06,Nkwen,Suburb,19.3,50,1,Earth,Motorbike,Light,7,3475,0
+D1689,2026-04-07,Mile 4,City,4.0,224,2,Mixed,Pickup,Heavy,9,3575,0
+D1690,2026-04-07,Commercial Avenue,City,6.1,37,2,Paved,Motorbike,Dry,15,1500,0
+D1691,2026-04-07,Commercial Avenue,City,4.7,7,1,Paved,Motorbike,Dry,10,1275,0
+D1692,2026-04-08,Mile 4,Village,23.7,58,1,Earth,Motorbike,Dry,16,3875,1
+D1693,2026-04-08,Nkwen,City,3.5,38,1,Paved,Motorbike,Dry,10,1350,0
+D1694,2026-04-08,Bafoussam Centre,City,3.1,226,2,Paved,Pickup,Dry,13,3600,0
+D1695,2026-04-09,Commercial Avenue,Village,,60,2,Mixed,Pickup,,9,6050,0
+D1696,2026-04-09,Commercial Avenue,City,5.1,91,1,Paved,Pickup,Dry,13,2925,0
+D1697,2026-04-09,Mile 4,Village,15.3,49,4,Earth,Motorbike,Heavy,17,6850,1
+D1698,2026-04-09,Mile 4,City,4.7,40,2,Mixed,Motorbike,Dry,7,2000,0
+D1699,2026-04-10,Commercial Avenue,Village,27.7,187,1,Earth,Pickup,Light,15,7900,1
+D1700,2026-04-10,Mile 4,Suburb,,119,1,Paved,Pickup,Light,15,4300,0
+D1701,2026-04-11,Nkwen,City,2.7,59,1,Paved,Motorbike,Light,8,1625,0
+D1702,2026-04-11,Bafoussam Centre,City,4.7,78,2,Paved,Motorbike,Light,14,1675,0
+D1703,2026-04-11,Mile 4,Suburb,13.2,185,1,Mixed,Pickup,Dry,8,6025,0
+D1704,2026-04-11,Mile 4,City,4.4,23,3,Paved,Motorbike,Dry,12,1875,0
+D1705,2026-04-12,Mile 4,Suburb,14.5,137,3,Earth,Pickup,Dry,16,7400,1
+D1706,2026-04-13,Nkwen,City,2.9,41,2,Paved,Motorbike,Heavy,8,1725,1
+D1707,2026-04-13,Mile 4,City,3.4,26,2,Paved,Motorbike,Dry,10,1850,0
+D1708,2026-04-13,Bafoussam Centre,City,,44,1,Paved,Motorbike,Heavy,10,1900,0
+D1709,2026-04-14,Nkwen,City,2.6,68,2,Paved,Pickup,Light,8,2975,1
+D1710,2026-04-14,Commercial Avenue,City,6.6,113,3,Paved,Pickup,Dry,11,4550,0
+D1711,2026-04-14,Mile 4,City,2.3,23,1,Paved,Motorbike,,9,1275,0
+D1712,2026-04-14,Commercial Avenue,City,7.2,26,1,Paved,Motorbike,Dry,7,1475,0
+D1713,2026-04-15,Nkwen,Suburb,19.8,125,1,Mixed,Pickup,Light,17,5475,1
+D1714,2026-04-15,Nkwen,Village,,26,2,Mixed,Motorbike,Light,13,4175,0
+D1715,2026-04-15,Mile 4,City,3.8,13,5,Paved,Motorbike,Dry,8,3050,1
+D1716,2026-04-15,Mile 4,Suburb,10.6,73,2,Earth,Pickup,Dry,16,7275,0
+D1717,2026-04-15,Commercial Avenue,Suburb,11.2,32,1,Mixed,Motorbike,Heavy,9,2575,1
+D1718,2026-04-16,Commercial Avenue,City,4.5,136,1,Mixed,Pickup,Dry,11,3525,0
+D1719,2026-04-16,Nkwen,City,2.5,22,2,Paved,Motorbike,Dry,11,1550,0
+D1720,2026-04-16,Commercial Avenue,City,9.0,34,1,Mixed,Motorbike,Dry,11,2050,0
+D1721,2026-04-16,Commercial Avenue,City,4.1,23,1,Paved,Motorbike,Light,10,1425,0
+D1722,2026-04-17,Commercial Avenue,Suburb,13.7,74,2,Paved,Motorbike,Light,13,2775,0
+D1723,2026-04-18,Commercial Avenue,City,6.5,45,2,Paved,Motorbike,Heavy,8,2150,0
+D1724,2026-04-18,Mile 4,City,4.5,82,2,Paved,Motorbike,Dry,14,1950,0
+D1725,2026-04-18,Commercial Avenue,Village,20.7,111,5,Earth,Pickup,Light,11,10650,1
+D1726,2026-04-19,Nkwen,Suburb,17.6,40,4,Paved,Pickup,Light,9,5425,0
+D1727,2026-04-19,Commercial Avenue,City,4.0,19,1,Paved,Motorbike,Dry,10,1425,0
+D1728,2026-04-19,Nkwen,City,8.2,63,4,Paved,Pickup,Dry,11,4850,1
+D1729,2026-04-19,Nkwen,City,,10,1,Mixed,Motorbike,,15,1125,0
+D1730,2026-04-19,Commercial Avenue,Suburb,10.1,180,2,Mixed,Pickup,Dry,14,5475,0
+D1731,2026-04-20,Nkwen,City,5.0,48,5,Paved,Motorbike,Dry,17,2950,0
+D1732,2026-04-20,Commercial Avenue,City,2.2,70,1,Paved,Pickup,Dry,14,2800,0
+D1733,2026-04-20,Mile 4,Suburb,8.0,40,1,Earth,Motorbike,,15,2800,0
+D1734,2026-04-21,Bafoussam Centre,Suburb,7.4,116,2,Earth,Pickup,Light,15,5150,0
+D1735,2026-04-21,Commercial Avenue,City,2.8,177,1,Paved,Pickup,Light,8,3425,0
+D1736,2026-04-21,Bafoussam Centre,Suburb,11.6,135,2,Paved,Pickup,Dry,11,3875,0
+D1737,2026-04-21,Nkwen,Village,18.4,116,2,Mixed,Pickup,Heavy,11,5775,0
+D1738,2026-04-21,Mile 4,City,3.8,48,3,Mixed,Motorbike,Dry,17,2275,0
+D1739,2026-04-21,Bafoussam Centre,City,3.4,72,1,Paved,Motorbike,Dry,9,1400,0
+D1740,2026-04-22,Nkwen,City,4.1,74,1,Paved,Motorbike,,8,1400,0
+D1741,2026-04-22,Mile 4,Village,,222,1,Earth,Pickup,Light,9,6350,0
+D1742,2026-04-22,Nkwen,City,2.7,10,5,Paved,Motorbike,Dry,14,2750,0
+D1743,2026-04-22,Nkwen,Village,,40,2,Earth,Motorbike,Dry,9,5475,0
+D1744,2026-04-22,Mile 4,Suburb,14.9,90,3,Mixed,Motorbike,Dry,8,3475,1
+D1745,2026-04-22,Mile 4,City,6.1,118,1,Paved,Pickup,Dry,13,3325,0
+D1746,2026-04-23,Mile 4,Suburb,11.3,70,3,Paved,Motorbike,,13,2850,0
+D1747,2026-04-23,Commercial Avenue,City,3.8,84,1,Mixed,Motorbike,Dry,12,1525,1
+D1748,2026-04-23,Mile 4,City,12.3,40,1,Mixed,Motorbike,Light,12,2450,0
+D1749,2026-04-24,Nkwen,Suburb,11.0,170,3,Mixed,Pickup,Heavy,11,5375,1
+D1750,2026-04-24,Mile 4,City,5.0,142,1,Paved,Pickup,Light,9,4025,0
+D1751,2026-04-24,Mile 4,Village,16.9,14,1,Earth,Motorbike,,11,3000,0
+D1752,2026-04-24,Mile 4,Village,23.5,65,3,Earth,Pickup,Dry,13,11100,0
+D1753,2026-04-25,Nkwen,Suburb,8.0,84,3,Earth,Motorbike,Dry,10,3675,1
+D1754,2026-04-25,Nkwen,Suburb,7.2,323,2,Earth,Pickup,Dry,14,6650,0
+D1755,2026-04-25,Mile 4,Suburb,5.4,199,2,Mixed,Pickup,Dry,14,4500,0
+D1756,2026-04-26,Mile 4,City,5.5,152,1,Paved,Pickup,Light,9,3975,0
+D1757,2026-04-26,Bafoussam Centre,Suburb,12.6,91,2,Earth,Pickup,Heavy,15,8475,1
+D1758,2026-04-26,Commercial Avenue,City,1.6,19,1,Paved,Motorbike,Dry,14,1025,0
+D1759,2026-04-26,Nkwen,City,3.4,105,1,Paved,Pickup,Dry,8,3375,0
+D1760,2026-04-26,Nkwen,City,2.4,646,2,Paved,Truck,Dry,15,8700,0
+D1761,2026-04-26,Commercial Avenue,Suburb,17.3,54,2,Earth,Motorbike,Heavy,14,3950,0
+D1762,2026-04-27,Commercial Avenue,City,6.0,36,1,Paved,Motorbike,Dry,12,1750,0
+D1763,2026-04-27,Bafoussam Centre,Suburb,9.8,31,1,Earth,Motorbike,Heavy,13,2650,1
+D1764,2026-04-27,Nkwen,City,,216,2,Paved,Pickup,Dry,8,4050,0
+D1765,2026-04-27,Mile 4,Village,24.5,59,4,Earth,Pickup,Light,13,8775,1
+D1766,2026-04-28,Nkwen,City,4.8,151,2,Paved,Pickup,Light,10,3300,0
+D1767,2026-04-28,Commercial Avenue,Village,27.6,29,1,Mixed,Motorbike,Dry,11,3600,0
+D1768,2026-04-28,Bafoussam Centre,Suburb,14.7,44,2,Mixed,Motorbike,Dry,10,2700,0
+D1769,2026-04-28,Nkwen,Suburb,6.5,25,2,Paved,Motorbike,Heavy,14,1750,1
+D1770,2026-04-28,Commercial Avenue,Village,26.3,32,1,Mixed,Motorbike,Light,9,4150,0
+D1771,2026-04-28,Mile 4,Village,30.9,122,3,Mixed,Pickup,,8,8875,1
+D1772,2026-04-29,Nkwen,Village,35.3,53,3,Earth,Motorbike,Heavy,13,6700,1
+D1773,2026-04-29,Bafoussam Centre,Suburb,17.9,78,3,Mixed,Motorbike,Light,14,3475,1
+D1774,2026-04-30,Mile 4,City,5.8,130,1,Mixed,Pickup,Dry,10,4450,0
+D1775,2026-04-30,Commercial Avenue,City,3.4,50,5,Paved,Motorbike,Dry,17,2275,0
+D1776,2026-04-30,Nkwen,City,1.9,90,1,Paved,Motorbike,Heavy,12,1150,1
+D1777,2026-04-30,Bafoussam Centre,City,3.5,50,1,Mixed,Motorbike,Dry,13,1575,0
+D1778,2026-04-30,Commercial Avenue,City,2.9,229,1,Mixed,Pickup,Dry,8,3700,0
+D1779,2026-05-01,Nkwen,Suburb,10.4,322,1,Paved,Pickup,Heavy,12,4525,1
+D1780,2026-05-02,Commercial Avenue,City,,38,2,Paved,Motorbike,Dry,11,1525,0
+D1781,2026-05-02,Nkwen,City,3.4,316,2,Paved,Pickup,Dry,13,2900,0
+D1782,2026-05-03,Mile 4,City,7.0,157,1,Paved,Pickup,Heavy,15,4050,0
+D1783,2026-05-03,Commercial Avenue,Village,21.5,56,1,Earth,Motorbike,Dry,13,3975,1
+D1784,2026-05-03,Commercial Avenue,Village,27.8,60,5,Mixed,Motorbike,Dry,15,5150,1
+D1785,2026-05-03,Nkwen,Suburb,11.3,92,1,Mixed,Pickup,Light,10,5000,0
+D1786,2026-05-04,Mile 4,City,3.2,42,1,Paved,Motorbike,Light,14,1650,0
+D1787,2026-05-05,Commercial Avenue,Village,19.9,71,2,Mixed,Motorbike,Heavy,12,3800,1
+D1788,2026-05-05,Nkwen,City,3.5,26,3,Paved,Motorbike,Dry,13,2075,1
+D1789,2026-05-05,Commercial Avenue,Suburb,16.5,13,1,Mixed,Motorbike,Dry,17,2200,0
+D1790,2026-05-05,Mile 4,City,,23,1,Mixed,Motorbike,Dry,15,1550,0
+D1791,2026-05-06,Nkwen,Suburb,16.5,65,1,Earth,Motorbike,Heavy,13,3800,0
+D1792,2026-05-06,Mile 4,City,3.6,147,2,Paved,Pickup,Light,15,3375,0
+D1793,2026-05-06,Bafoussam Centre,Village,20.6,42,2,Earth,Motorbike,Light,9,4275,1
+D1794,2026-05-07,Nkwen,City,2.2,13,1,Paved,Motorbike,Light,11,1100,0
+D1795,2026-05-07,Commercial Avenue,Village,22.9,257,1,Earth,Pickup,Dry,8,6975,1
+D1796,2026-05-07,Nkwen,City,4.7,26,1,Mixed,Motorbike,Light,11,1325,0
+D1797,2026-05-07,Nkwen,Suburb,12.3,351,4,Paved,Pickup,Light,14,5500,0
+D1798,2026-05-07,Commercial Avenue,City,2.7,305,3,Paved,Pickup,Light,12,3075,0
+D1799,2026-05-08,Commercial Avenue,Village,25.2,35,2,Mixed,Motorbike,Light,8,3375,0
+D1800,2026-05-08,Mile 4,City,2.2,40,1,Paved,Motorbike,Light,15,1500,0
+D1801,2026-05-09,Mile 4,Village,44.5,49,1,Mixed,Motorbike,Dry,7,6300,0
+D1802,2026-05-09,Nkwen,City,3.4,458,1,Mixed,Pickup,Light,8,4725,0
+D1803,2026-05-09,Commercial Avenue,City,5.6,59,1,Paved,Motorbike,Dry,15,2100,0
+D1804,2026-05-09,Commercial Avenue,Suburb,8.7,80,2,Mixed,Motorbike,Dry,10,2300,1
+D1805,2026-05-09,Commercial Avenue,Suburb,10.4,61,5,Mixed,Motorbike,Light,10,4500,0
+D1806,2026-05-10,Bafoussam Centre,Suburb,9.0,99,2,Earth,Pickup,Dry,17,4925,0
+D1807,2026-05-10,Commercial Avenue,City,3.8,33,2,Paved,Pickup,Heavy,16,3100,0
+D1808,2026-05-10,Commercial Avenue,City,4.3,265,4,Paved,Pickup,Dry,11,4300,0
+D1809,2026-05-11,Commercial Avenue,Suburb,7.2,84,1,Paved,Motorbike,Dry,13,1700,0
+D1810,2026-05-11,Mile 4,Village,23.4,25,2,Mixed,Motorbike,Light,15,3825,0
+D1811,2026-05-11,Nkwen,City,5.8,25,2,Paved,Motorbike,Dry,11,1975,0
+D1812,2026-05-11,Commercial Avenue,Suburb,,87,1,Paved,Motorbike,Dry,12,2675,0
+D1813,2026-05-11,Mile 4,Village,52.3,98,1,Earth,Pickup,Dry,15,13450,1
+D1814,2026-05-12,Commercial Avenue,Suburb,17.1,73,2,Mixed,Motorbike,Dry,16,2850,0
+D1815,2026-05-12,Nkwen,City,1.6,116,1,Paved,Pickup,Dry,14,3350,0
+D1816,2026-05-13,Commercial Avenue,Village,16.5,122,3,Mixed,Pickup,Dry,8,6400,0
+D1817,2026-05-13,Mile 4,City,4.5,79,2,Mixed,Motorbike,Dry,9,2375,0
+D1818,2026-05-13,Nkwen,Suburb,14.1,306,4,Paved,Pickup,Dry,14,4850,1
+D1819,2026-05-15,Commercial Avenue,Suburb,11.1,511,1,Mixed,Pickup,Dry,7,4900,0
+D1820,2026-05-15,Bafoussam Centre,Suburb,12.4,105,1,Mixed,Pickup,Dry,15,4950,0
+D1821,2026-05-16,Mile 4,Village,30.9,25,2,Mixed,Motorbike,Light,16,3875,1
+D1822,2026-05-16,Mile 4,Suburb,7.6,6,1,Mixed,Pickup,Dry,13,3700,0
+D1823,2026-05-16,Bafoussam Centre,Village,21.0,22,5,Mixed,Motorbike,Light,13,4700,0
+D1824,2026-05-16,Nkwen,City,3.3,75,5,Mixed,Motorbike,Heavy,15,2500,1
+D1825,2026-05-17,Commercial Avenue,Suburb,11.9,183,1,Earth,Pickup,,12,6800,1
+D1826,2026-05-17,Commercial Avenue,Village,27.0,105,1,Earth,Pickup,Heavy,8,10600,1
+D1827,2026-05-17,Nkwen,City,3.5,57,2,Paved,Motorbike,Heavy,11,1700,0
+D1828,2026-05-17,Bafoussam Centre,City,2.7,71,4,Mixed,Motorbike,Heavy,16,1975,0
+D1829,2026-05-18,Commercial Avenue,Village,27.8,51,3,Mixed,Motorbike,Dry,16,4975,0
+D1830,2026-05-18,Nkwen,Suburb,6.6,71,3,Mixed,Motorbike,Heavy,17,2400,0
+D1831,2026-05-18,Mile 4,Village,19.8,15,5,Earth,Pickup,Light,9,9375,1
+D1832,2026-05-18,Mile 4,City,4.1,6,1,Paved,Motorbike,Heavy,7,1075,1
+D1833,2026-05-18,Commercial Avenue,Suburb,6.4,131,3,Mixed,Pickup,Dry,10,4600,0
+D1834,2026-05-19,Bafoussam Centre,Village,13.2,11,1,Earth,Motorbike,Dry,11,2575,0
+D1835,2026-05-19,Mile 4,City,1.6,23,1,Paved,Motorbike,,9,1025,0
+D1836,2026-05-20,Commercial Avenue,City,4.4,154,2,Paved,Pickup,,8,4525,0
+D1837,2026-05-20,Commercial Avenue,City,4.0,60,4,Mixed,Motorbike,Heavy,9,2850,0
+D1838,2026-05-21,Mile 4,City,5.3,161,1,Paved,Pickup,Light,12,3400,0
+D1839,2026-05-21,Mile 4,Suburb,6.7,202,4,Paved,Pickup,Heavy,12,5150,1
+D1840,2026-05-22,Bafoussam Centre,City,2.4,14,1,Paved,Motorbike,Light,11,1275,0
+D1841,2026-05-22,Nkwen,Village,33.1,120,2,Mixed,Pickup,Light,12,8275,1
+D1842,2026-05-22,Mile 4,Suburb,10.9,199,1,Earth,Pickup,Light,11,5875,1
+D1843,2026-05-23,Commercial Avenue,Suburb,11.4,100,1,Paved,Pickup,Light,10,3550,0
+D1844,2026-05-23,Nkwen,Village,29.6,131,2,Mixed,Pickup,Heavy,8,9550,1
+D1845,2026-05-23,Nkwen,Suburb,11.8,105,4,Earth,Pickup,Light,9,6550,0
+D1846,2026-05-23,Commercial Avenue,City,3.3,20,3,Mixed,Motorbike,Light,12,1950,0
+D1847,2026-05-23,Bafoussam Centre,City,2.4,35,1,Mixed,Motorbike,Dry,13,1225,0
+D1848,2026-05-23,Bafoussam Centre,Suburb,14.4,30,3,Mixed,Motorbike,Dry,16,3275,0
+D1849,2026-05-23,Commercial Avenue,Suburb,5.8,74,1,Earth,Pickup,Dry,10,3725,0
+D1850,2026-05-24,Mile 4,Suburb,6.6,87,1,Earth,Motorbike,Light,12,2225,0
+D1851,2026-05-24,Commercial Avenue,City,10.9,60,1,Paved,Motorbike,Light,8,2350,0
+D1852,2026-05-24,Mile 4,City,2.4,225,3,Paved,Pickup,Light,8,3550,1
+D1853,2026-05-24,Commercial Avenue,Suburb,15.0,48,1,Paved,Motorbike,Dry,11,2200,0
+D1854,2026-05-24,Bafoussam Centre,Village,22.7,66,1,Mixed,Motorbike,Dry,10,3200,0
+D1855,2026-05-24,Bafoussam Centre,City,,198,3,Paved,Pickup,Light,8,3550,0
+D1856,2026-05-25,Nkwen,Suburb,9.9,79,2,Earth,Motorbike,Light,15,2300,0
+D1857,2026-05-25,Nkwen,City,2.2,46,2,Paved,Motorbike,Heavy,13,1600,0
+D1858,2026-05-25,Mile 4,Village,14.2,140,1,Earth,Pickup,Dry,11,6600,0
+D1859,2026-05-25,Nkwen,City,3.1,330,3,Paved,Pickup,Dry,8,4250,0
+D1860,2026-05-26,Nkwen,City,3.9,20,2,Paved,Motorbike,Light,9,2075,0
+D1861,2026-05-26,Commercial Avenue,City,2.9,33,2,Paved,Motorbike,Dry,13,1850,0
+D1862,2026-05-26,Commercial Avenue,Village,25.7,96,2,Mixed,Pickup,Dry,8,7100,0
+D1863,2026-05-26,Nkwen,Suburb,7.1,48,5,Mixed,Pickup,Heavy,17,5025,0
+D1864,2026-05-26,Mile 4,City,9.3,13,1,Paved,Motorbike,Dry,15,1800,1
+D1865,2026-05-26,Mile 4,Suburb,7.8,37,4,Mixed,Motorbike,Dry,8,3075,0
+D1866,2026-05-26,Mile 4,Suburb,7.4,47,3,Mixed,Motorbike,Heavy,11,3350,1
+D1867,2026-05-27,Commercial Avenue,Village,25.0,15,1,Earth,Pickup,Light,16,6825,0
+D1868,2026-05-27,Mile 4,Suburb,8.0,157,1,Paved,Pickup,Dry,16,3600,0
+D1869,2026-05-27,Commercial Avenue,City,,133,1,Mixed,Pickup,Light,14,2100,0
+D1870,2026-05-27,Commercial Avenue,Village,25.0,1001,3,Mixed,Truck,Heavy,13,14625,1
+D1871,2026-05-27,Bafoussam Centre,City,3.8,6,2,Mixed,Motorbike,Dry,8,1650,0
+D1872,2026-05-28,Bafoussam Centre,City,2.9,52,1,Paved,Motorbike,Heavy,16,1075,0
+D1873,2026-05-28,Mile 4,Suburb,10.3,95,1,Mixed,Pickup,Dry,13,5150,0
+D1874,2026-05-29,Nkwen,City,3.4,408,4,Paved,Pickup,Light,14,4400,0
+D1875,2026-05-29,Nkwen,City,3.6,53,1,Paved,Motorbike,Dry,10,1375,0
+D1876,2026-05-30,Bafoussam Centre,City,2.4,235,5,Paved,Pickup,Heavy,11,4225,1
+D1877,2026-05-30,Mile 4,City,,96,2,Mixed,Pickup,,8,3600,0
+D1878,2026-05-30,Bafoussam Centre,City,1.9,65,2,Mixed,Motorbike,Heavy,8,1550,1
+D1879,2026-05-31,Mile 4,Suburb,12.8,32,1,Mixed,Motorbike,,9,2150,0
+D1880,2026-05-31,Mile 4,Suburb,9.5,200,1,Mixed,Pickup,,14,4700,0
+D1881,2026-05-31,Bafoussam Centre,City,2.6,44,2,Paved,Motorbike,Dry,10,1500,0
+D1882,2026-06-01,Bafoussam Centre,City,3.2,244,1,Paved,Pickup,Light,12,2850,0
+D1883,2026-06-01,Commercial Avenue,City,,47,1,Paved,Motorbike,Light,11,1225,0
+D1884,2026-06-01,Nkwen,Village,38.6,25,1,Mixed,Motorbike,Heavy,12,4050,0
+D1885,2026-06-02,Commercial Avenue,Suburb,20.4,76,1,Paved,Motorbike,Heavy,12,2600,0
+D1886,2026-06-02,Nkwen,City,2.9,90,5,Paved,Motorbike,Light,17,2525,1
+D1887,2026-06-02,Mile 4,City,4.2,153,4,Paved,Pickup,Light,10,4000,0
+D1888,2026-06-03,Mile 4,City,2.2,555,4,Paved,Pickup,Light,9,5350,0
+D1889,2026-06-03,Bafoussam Centre,City,1.4,14,1,Paved,Motorbike,Light,10,1150,0
+D1890,2026-06-03,Bafoussam Centre,Suburb,10.3,76,4,Paved,Pickup,Heavy,15,3975,0
+D1891,2026-06-03,Nkwen,Suburb,8.3,38,1,Mixed,Pickup,Dry,10,4625,0
+D1892,2026-06-03,Commercial Avenue,Suburb,7.0,68,1,Earth,Motorbike,Heavy,12,3025,0
+D1893,2026-06-03,Nkwen,City,3.0,87,1,Paved,Motorbike,Light,9,1300,0
+D1894,2026-06-04,Nkwen,Village,15.7,160,2,Mixed,Pickup,Dry,8,4550,1
+D1895,2026-06-05,Commercial Avenue,Village,25.8,109,1,Earth,Pickup,Light,14,8300,0
+D1896,2026-06-05,Nkwen,Village,22.5,21,1,Earth,Motorbike,Dry,15,4475,0
+D1897,2026-06-06,Nkwen,Village,18.4,23,3,Earth,Motorbike,Heavy,16,4675,1
+D1898,2026-06-06,Commercial Avenue,City,,237,1,Mixed,Pickup,Light,11,3400,0
+D1899,2026-06-06,Mile 4,Suburb,16.0,261,2,Paved,Pickup,Light,9,5725,0
+D1900,2026-06-06,Commercial Avenue,City,,85,1,Paved,Pickup,Light,12,3575,0
+D1901,2026-06-06,Commercial Avenue,Village,16.1,221,2,Earth,Pickup,Heavy,9,8475,0
+D1902,2026-06-07,Commercial Avenue,City,4.5,11,4,Paved,Motorbike,Light,8,2525,0
+D1903,2026-06-07,Mile 4,Village,25.0,67,5,Mixed,Motorbike,Heavy,14,4600,0
+D1904,2026-06-07,Mile 4,Suburb,13.4,133,3,Paved,Pickup,Light,8,5525,1
+D1905,2026-06-07,Mile 4,Suburb,6.7,134,3,Paved,Pickup,Heavy,13,3050,1
+D1906,2026-06-08,Nkwen,City,,51,2,Paved,Motorbike,Light,17,1525,0
+D1907,2026-06-08,Mile 4,Suburb,11.7,27,3,Mixed,Motorbike,Heavy,12,2650,1
+D1908,2026-06-08,Nkwen,Village,27.9,301,4,Mixed,Pickup,Heavy,15,9200,1
+D1909,2026-06-09,Nkwen,City,3.5,157,1,Paved,Pickup,Heavy,16,2675,0
+D1910,2026-06-09,Nkwen,City,2.3,71,1,Paved,Motorbike,Light,13,1500,0
+D1911,2026-06-09,Nkwen,City,2.4,306,2,Mixed,Pickup,Heavy,10,4800,0
+D1912,2026-06-09,Mile 4,City,1.9,436,2,Paved,Pickup,Heavy,9,3675,0
+D1913,2026-06-09,Mile 4,Suburb,10.1,44,2,Paved,Motorbike,,7,2450,1
+D1914,2026-06-09,Mile 4,Village,18.9,31,3,Earth,Motorbike,Light,8,4025,1
+D1915,2026-06-10,Mile 4,City,1.7,13,4,Paved,Motorbike,Heavy,13,1925,0
+D1916,2026-06-10,Nkwen,City,4.4,89,5,Paved,Motorbike,Light,10,2000,0
+D1917,2026-06-10,Bafoussam Centre,Village,28.6,62,1,Earth,Motorbike,,13,5725,1
+D1918,2026-06-11,Commercial Avenue,City,4.8,12,1,Paved,Pickup,Light,15,3350,0
+D1919,2026-06-11,Nkwen,Village,27.5,520,2,Earth,Pickup,Light,10,10950,0
+D1920,2026-06-11,Mile 4,City,2.6,62,1,Paved,Motorbike,Heavy,11,1250,0
+D1921,2026-06-12,Nkwen,Suburb,9.0,76,3,Earth,Motorbike,Heavy,11,4350,0
+D1922,2026-06-12,Nkwen,City,4.6,134,3,Paved,Pickup,Light,15,4525,0
+D1923,2026-06-13,Mile 4,Suburb,11.5,26,4,Earth,Motorbike,,13,3400,1
+D1924,2026-06-13,Mile 4,Village,25.2,106,2,Earth,Pickup,Light,9,8800,1
+D1925,2026-06-13,Commercial Avenue,City,5.2,173,2,Mixed,Pickup,Light,7,4450,0
+D1926,2026-06-13,Commercial Avenue,Village,30.9,108,3,Mixed,Pickup,Heavy,14,9325,1
+D1927,2026-06-13,Nkwen,City,4.6,109,2,Paved,Pickup,Light,16,3800,1
+D1928,2026-06-14,Mile 4,City,4.1,399,5,Mixed,Pickup,Light,17,5350,0
+D1929,2026-06-14,Nkwen,City,3.9,85,1,Paved,Motorbike,Light,10,1500,0
+D1930,2026-06-15,Nkwen,Village,25.2,187,3,Earth,Pickup,Heavy,11,10900,0
+D1931,2026-06-16,Nkwen,City,3.1,68,1,Paved,Motorbike,Light,10,1525,0
+D1932,2026-06-16,Bafoussam Centre,City,2.5,97,1,Paved,Pickup,Light,16,2525,0
+D1933,2026-06-16,Commercial Avenue,Suburb,10.4,41,1,Mixed,Motorbike,,11,1675,0
+D1934,2026-06-16,Nkwen,Suburb,16.2,53,4,Mixed,Motorbike,Light,16,3750,0
+D1935,2026-06-16,Mile 4,City,3.6,37,2,Paved,Motorbike,Light,11,1775,0
+D1936,2026-06-16,Mile 4,Suburb,10.8,29,3,Mixed,Motorbike,Heavy,11,3625,0
+D1937,2026-06-17,Nkwen,Village,27.0,68,4,Earth,Motorbike,Light,12,4900,0
+D1938,2026-06-17,Bafoussam Centre,Suburb,19.0,55,2,Paved,Pickup,Dry,15,5875,0
+D1939,2026-06-17,Nkwen,Village,17.9,18,2,Earth,Motorbike,Heavy,11,3775,1
+D1940,2026-06-17,Bafoussam Centre,Suburb,11.5,38,3,Paved,Pickup,Heavy,11,4875,1
+D1941,2026-06-17,Nkwen,Village,15.6,73,2,Earth,Pickup,Dry,7,6500,0
+D1942,2026-06-17,Nkwen,Village,24.9,130,2,Mixed,Pickup,Light,14,7975,1
+D1943,2026-06-17,Mile 4,City,6.5,37,1,Paved,Motorbike,Light,13,2000,0
+D1944,2026-06-17,Nkwen,City,4.7,94,2,Paved,Pickup,Light,10,3175,0
+D1945,2026-06-17,Nkwen,City,2.9,62,2,Paved,Motorbike,Heavy,12,1900,0
+D1946,2026-06-18,Mile 4,City,1.8,24,1,Mixed,Motorbike,Heavy,8,1225,1
+D1947,2026-06-18,Nkwen,City,5.2,75,1,Mixed,Pickup,Light,16,4550,1
+D1948,2026-06-18,Mile 4,City,2.5,35,1,Paved,Motorbike,Heavy,17,1050,0
+D1949,2026-06-18,Mile 4,Suburb,9.8,209,1,Mixed,Pickup,Light,12,4300,0
+D1950,2026-06-18,Nkwen,City,4.3,167,1,Paved,Pickup,Heavy,13,3050,1
+D1951,2026-06-19,Nkwen,Suburb,11.7,82,2,Paved,Pickup,Heavy,9,4475,0
+D1952,2026-06-19,Mile 4,Village,13.2,17,2,Mixed,Motorbike,Dry,13,2125,0
+D1953,2026-06-19,Bafoussam Centre,Village,22.2,323,2,Earth,Pickup,Light,10,11075,0
+D1954,2026-06-19,Nkwen,City,3.9,40,4,Paved,Motorbike,Light,7,2775,1
+D1955,2026-06-19,Nkwen,Village,11.3,209,1,Earth,Pickup,Light,17,5875,0
+D1956,2026-06-19,Bafoussam Centre,City,2.8,131,2,Paved,Pickup,Light,11,2775,0
+D1957,2026-06-20,Bafoussam Centre,City,3.8,18,1,Paved,Motorbike,Dry,13,1450,0
+D1958,2026-06-20,Bafoussam Centre,Village,32.9,417,2,Mixed,Pickup,Dry,11,10325,0
+D1959,2026-06-20,Nkwen,Suburb,7.3,155,3,Paved,Pickup,Light,9,4850,0
+D1960,2026-06-20,Commercial Avenue,Suburb,15.8,24,3,Mixed,Motorbike,Heavy,8,3225,0
+D1961,2026-06-20,Nkwen,Village,22.0,37,1,Mixed,Pickup,Heavy,10,7950,0
+D1962,2026-06-20,Nkwen,City,6.1,23,3,Paved,Motorbike,Light,14,2250,0
+D1963,2026-06-21,Mile 4,Suburb,8.9,93,2,Mixed,Pickup,Light,14,4625,0
+D1964,2026-06-21,Nkwen,City,6.0,590,3,Paved,Pickup,Heavy,13,6150,0
+D1965,2026-06-22,Mile 4,City,2.1,134,5,Paved,Pickup,Heavy,17,3750,0
+D1966,2026-06-22,Nkwen,City,6.0,127,1,Paved,Pickup,Heavy,9,3725,0
+D1967,2026-06-22,Nkwen,Village,27.2,41,3,Mixed,Motorbike,Heavy,8,3950,1
+D1968,2026-06-22,Commercial Avenue,City,3.2,165,2,Paved,Pickup,Light,15,4025,1
+D1969,2026-06-23,Nkwen,City,2.0,173,2,Paved,Pickup,Dry,10,3325,0
+D1970,2026-06-23,Mile 4,City,,314,1,Paved,Pickup,Light,7,2550,0
+D1971,2026-06-23,Nkwen,Suburb,8.7,40,1,Paved,Motorbike,Light,13,1625,0
+D1972,2026-06-23,Bafoussam Centre,City,3.0,322,3,Paved,Pickup,Dry,16,3100,0
+D1973,2026-06-23,Commercial Avenue,Village,17.2,34,2,Earth,Motorbike,,8,4200,0
+D1974,2026-06-24,Nkwen,Suburb,7.0,58,1,Mixed,Motorbike,Light,10,2325,0
+D1975,2026-06-24,Mile 4,Suburb,14.8,60,2,Mixed,Motorbike,Light,10,2450,0
+D1976,2026-06-24,Mile 4,City,,33,1,Paved,Motorbike,Dry,16,1325,0
+D1977,2026-06-24,Mile 4,City,3.3,76,2,Mixed,Motorbike,Light,11,1700,1
+D1978,2026-06-24,Nkwen,Suburb,6.4,297,4,Mixed,Pickup,Dry,14,5275,1
+D1979,2026-06-25,Commercial Avenue,Suburb,6.3,64,2,Paved,Motorbike,Light,9,1775,0
+D1980,2026-06-25,Nkwen,Village,24.0,6,3,Earth,Motorbike,Dry,8,5350,1
+D1981,2026-06-25,Commercial Avenue,Suburb,10.5,109,3,Mixed,Pickup,Heavy,10,4700,1
+D1982,2026-06-25,Mile 4,City,7.2,72,1,Mixed,Motorbike,Light,9,1500,1
+D1983,2026-06-26,Mile 4,Village,25.7,210,1,Earth,Pickup,Dry,14,7900,1
+D1984,2026-06-26,Bafoussam Centre,Suburb,9.9,48,5,Mixed,Motorbike,Heavy,11,3950,0
+D1985,2026-06-27,Commercial Avenue,City,,112,1,Mixed,Pickup,Light,15,3500,0
+D1986,2026-06-27,Mile 4,Suburb,11.2,112,4,Earth,Pickup,Heavy,16,9275,1
+D1987,2026-06-27,Mile 4,Suburb,6.9,140,1,Paved,Pickup,Heavy,11,3775,0
+D1988,2026-06-27,Mile 4,City,5.7,32,1,Paved,Motorbike,Heavy,9,1575,0
+D1989,2026-06-28,Nkwen,City,2.0,11,2,Paved,Motorbike,,9,1500,0
+D1990,2026-06-28,Nkwen,City,7.2,68,1,Paved,Motorbike,Dry,11,1750,0
+D1991,2026-06-28,Commercial Avenue,City,2.5,25,1,Paved,Motorbike,Light,9,1300,0
+D1992,2026-06-28,Mile 4,Suburb,11.3,370,1,Earth,Pickup,Dry,12,4900,0
+D1993,2026-06-29,Mile 4,Village,18.9,333,2,Earth,Pickup,Dry,9,7500,0
+D1994,2026-06-29,Nkwen,Suburb,16.2,53,1,Earth,Pickup,Heavy,9,6750,1
+D1995,2026-06-29,Commercial Avenue,Village,32.0,151,2,Mixed,Pickup,Heavy,7,8900,0
+D1996,2026-06-29,Bafoussam Centre,Suburb,8.8,84,1,Earth,Motorbike,Dry,15,2375,0
+D1997,2026-06-30,Commercial Avenue,City,5.4,157,1,Paved,Pickup,Dry,12,2875,0
+D1998,2026-06-30,Mile 4,City,4.4,300,3,Paved,Pickup,Heavy,14,4300,0
+D1999,2026-06-30,Nkwen,Suburb,16.8,153,3,Mixed,Pickup,Light,13,6500,1
+D2000,2026-06-30,Mile 4,Suburb,8.3,592,5,Earth,Pickup,Heavy,10,11275,1

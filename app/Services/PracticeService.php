@@ -22,7 +22,9 @@ class PracticeService
     /** Today's challenge: the same for every fellow of the track, rotating daily. */
     public function dailyChallenge(Track $track, ?CarbonInterface $day = null): ?PracticeChallenge
     {
-        $challenges = $this->challenges($track);
+        // Everyone gets the same daily challenge, so it never comes from a skill that only one pathway teaches.
+        $skip = (array) ($track->experience['practice']['not_daily_skills'] ?? []);
+        $challenges = $this->challenges($track)->reject(fn ($c) => in_array($c->skill, $skip, true))->values();
         if ($challenges->isEmpty()) {
             return null;
         }

@@ -1,0 +1,61 @@
+MessageID,ReceivedAt,Message,Topic,Urgent,TopicSecondPerson,UrgentSecondPerson
+P001,2026-12-07 07:01,Thank you very much for yesterday. Your staff helped me carry everything to the taxi.,Other,No,Other,No
+P002,2026-12-07 07:34,"Good evening, do you have milk powder for a baby of 4 months?",Question,No,Question,No
+P003,2026-12-07 07:56,"The matches no di light. I buy 3 box, all of them wet.",Complaint,No,Complaint,No
+P004,2026-12-07 09:50,"Bonjour, j'ai payé ma facture hier. Merci de confirmer quand vous avez le temps.",Payment,No,Payment,No
+P005,2026-12-07 10:58,How much is palm oil 5 litres now?,Question,No,Question,No
+P006,2026-12-07 12:31,"Please remove me from your WhatsApp list, I get too many messages.",Other,No,Other,No
+P007,2026-12-07 12:45,"Good morning. Please keep 2 bags of rice 25kg for me, I will pass on Saturday.",Order,No,Order,No
+P008,2026-12-07 12:54,"We need an invoice with the name of our school, not my own name. No hurry, before January is fine.",Payment,No,Payment,No
+P009,2026-12-07 13:00,Do you give a discount to schools?,Question,No,Question,No
+P010,2026-12-07 13:28,Third time the delivery is late. Last week also. I am tired of calling.,Complaint,No,Complaint,No
+P011,2026-12-07 14:18,"If white beans are below 900 send me 5kg, if not leave it. I am in no hurry.",Order,No,Question,No
+P012,2026-12-07 14:53,"Thank you, I received the refund.",Payment,No,Payment,No
+P013,2026-12-07 15:18,"Hello, it is Pa Tebo. The usual for my canteen next Monday: beans, oil, salt. Same as last time.",Order,No,Order,No
+P014,2026-12-07 15:22,Joyeux Noël à toute l'équipe de Nkwen Traders !,Other,No,Other,No
+P015,2026-12-07 15:23,Please can you send me the receipt of last month for my accountant?,Payment,No,Payment,No
+P016,2026-12-07 15:56,"Bonjour, je voudrais commander 3 bidons d'huile de palme 5L pour la semaine prochaine.",Order,No,Order,No
+P017,2026-12-07 15:59,The rice bag says 25kg but on my scale it is 23.,Complaint,No,Complaint,No
+P018,2026-12-07 16:15,"J'ai envoyé 72 010 F ce matin, le livreur refuse de donner le riz. Il dit que rien n'est arrivé.",Payment,Yes,Payment,Yes
+P019,2026-12-07 16:32,"My receipt says 6 cubes packs but there are 5 in the bag. Keep the last one for me, I come on Thursday.",Complaint,No,Payment,No
+P020,2026-12-07 17:07,"I want 5 cartons of tomato paste for my shop. My name is Comfort Ngwa, shop near Mile 4 junction.",Order,No,Order,No
+P021,2026-12-07 17:44,"Abeg reserve 2 plantain bunch for me, I go come take am for Saturday.",Order,No,Order,No
+P022,2026-12-07 17:57,ok,Other,No,Other,No
+P023,2026-12-07 18:42,Do you deliver to Bafut?,Question,No,Question,No
+P024,2026-12-07 18:43,"I want my money back for the plantains, half of them were already black inside.",Complaint,No,Complaint,No
+P025,2026-12-07 19:31,There is glass in the tin of tomato paste!! I nearly gave it to my customers. I still see the same tins on your shelf.,Complaint,Yes,Complaint,Yes
+P026,2026-12-07 19:40,"Sorry, wrong number.",Other,No,Other,No
+P027,2026-12-08 07:03,C'est combien le sac de riz 25 kg à Bafoussam ?,Question,No,Question,No
+P028,2026-12-08 07:04,"I ordered soap last week, when is it coming?",Question,No,Order,No
+P029,2026-12-08 07:06,"CONGRATULATIONS your number has won 2,000,000 FCFA. Send your PIN to collect.",Other,No,Other,No
+P030,2026-12-08 07:07,Your delivery boy fell with the motorbike in front of our gate and he is bleeding. Who should we call?,Complaint,Yes,Complaint,Yes
+P031,2026-12-08 07:26,"Somebody forgot a black umbrella in the shop, I gave it to the lady at the desk.",Other,No,Other,No
+P032,2026-12-08 07:39,"The oil you sold me on Monday smells like kerosene. My restaurant cooked with it, people are complaining of stomach pain.",Complaint,Yes,Complaint,Yes
+P033,2026-12-08 08:15,Are you still open? I am on the road and I need bread for tonight.,Question,Yes,Question,No
+P034,2026-12-08 09:00,Abeg how much remain for my credit? I wan finish am this month.,Payment,No,Payment,No
+P035,2026-12-08 09:13,We produce fresh eggs in Santa and want to supply your shops. Who can we talk to?,Other,No,Other,No
+P036,2026-12-08 09:18,"There is smoke coming from the back of your Nkwen shop, I am passing by. Is somebody inside?",Other,Yes,Complaint,Yes
+P037,2026-12-08 09:38,"I sent 38,110 by MoMo two hours ago and the shop says they have not seen it. I am standing here without my goods.",Payment,Yes,Payment,Yes
+P038,2026-12-08 10:06,Je veux 2 sacs de riz 50kg et 1 carton de savon. Je passe lundi prochain.,Order,No,Order,No
+P039,2026-12-08 10:28,The bread I bought yesterday was hard like stone. Please check your baker.,Complaint,No,Complaint,No
+P040,2026-12-08 10:49,"The cashier gave me change for 5,000 but I gave 10,000. I am still outside the shop.",Payment,Yes,Payment,Yes
+P041,2026-12-08 11:28,"Please add 2 sugar to my order, the driver is leaving your shop now he said.",Order,Yes,Order,Yes
+P042,2026-12-08 12:40,Your cashier in Commercial Avenue was very rude to my mother. She will not come back.,Complaint,No,Complaint,No
+P043,2026-12-08 12:56,Can I pay with Orange Money in the Mile 4 shop?,Payment,No,Question,No
+P044,2026-12-08 13:23,"MoMo took the money twice! 14,420 two times for the same oil. Please return one.",Payment,Yes,Payment,Yes
+P045,2026-12-08 13:31,Wuna get red beans?,Question,No,Question,No
+P046,2026-12-08 13:55,Please change my order from 4 to 6 packs of Maggi. I collect on Friday.,Order,No,Order,No
+P047,2026-12-08 14:01,"We have a death in the family and the wake is tomorrow. 4 bags rice 50kg and 3 vegetable oil 5L, can it come this evening?",Order,Yes,Order,Yes
+P048,2026-12-08 14:16,I owe you for 3 bags. Can I pay half now and half at the end of the month?,Payment,No,Payment,No
+P049,2026-12-08 15:14,J'ai commandé de l'huile 5L et on m'a livré deux bouteilles de 1L. Il faut corriger ça.,Complaint,No,Complaint,No
+P050,2026-12-08 15:25,My two children are vomiting since they drank the milk powder from your shop this morning. The tin was open on one side.,Complaint,Yes,Complaint,Yes
+P051,2026-12-08 16:00,"Which number is correct for Mobile Money, the one on the wall or the one on the receipt?",Payment,No,Payment,No
+P052,2026-12-08 16:44,How long can I keep the tomato paste after I open it?,Question,No,Question,No
+P053,2026-12-08 16:48,"Please I need 10 loaves of bread before 6pm today, we have visitors.",Order,Yes,Order,Yes
+P054,2026-12-08 17:41,"Cancel the sugar in my order please, only the sugar. The rest is ok. We collect next week.",Order,No,Order,No
+P055,2026-12-08 17:50,"The price on the shelf was 1,395 and I paid 1,550. Small thing, but please check it.",Payment,No,Complaint,No
+P056,2026-12-08 18:07,"I saw on Facebook that rice is 15,000 this week. Is it true?",Question,No,Question,No
+P057,2026-12-08 18:41,"Bonjour, le détergent acheté la semaine dernière ne mousse pas du tout. Est-ce un vrai ?",Complaint,No,Complaint,No
+P058,2026-12-08 19:10,Good day sir/madam. I finished school in June and I am looking for work as a cashier. Can I bring my CV?,Other,No,Other,No
+P059,2026-12-08 19:19,Vous ouvrez à quelle heure le dimanche ?,Question,No,Question,No
+P060,2026-12-08 19:24,Is the price for 10 bags the same as for one bag?,Question,No,Question,No

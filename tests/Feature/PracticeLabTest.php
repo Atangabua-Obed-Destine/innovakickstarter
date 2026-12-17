@@ -53,6 +53,15 @@ class PracticeLabTest extends TestCase
         $this->assertStringContainsString('practice-lab.js', $html);
     }
 
+    public function test_the_daily_challenge_never_comes_from_a_pathway_only_skill(): void
+    {
+        $this->track->update(['experience' => ['practice' => ['not_daily_skills' => ['statistics']]]]);
+        foreach (range(0, 3) as $d) {
+            $this->assertSame('sql-branches', app(PracticeService::class)->dailyChallenge($this->track->fresh(), now()->addDays($d))->slug);
+        }
+        $this->actingAs($this->fellow)->get(route('practice.index'))->assertOk()->assertSee('Mean or median?');
+    }
+
     public function test_checking_awards_xp_once_and_the_daily_bonus(): void
     {
         $daily = app(PracticeService::class)->dailyChallenge($this->track);

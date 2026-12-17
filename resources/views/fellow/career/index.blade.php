@@ -113,11 +113,12 @@
         @if($ready['beyond'])
             <div class="card p-5">
                 <h3 class="text-white font-semibold">🧭 Also asked for, beyond this program</h3>
-                <p class="text-dark-400 text-sm">These don't count in your score, because the program doesn't teach them (yet). Free places to start:</p>
+                <p class="text-dark-400 text-sm">These don't count in your score, because your chapters don't teach them. Free places to start:</p>
                 <div class="grid md:grid-cols-2 gap-3 mt-3">
                     @foreach($ready['beyond'] as $s)
                         <div class="p-3 rounded-lg bg-dark-800/70">
                             <p class="text-white text-sm font-medium">{{ $s['label'] }} <span class="text-dark-400 font-normal">· {{ $pf($s['role_frequency']) }}% of adverts</span></p>
+                            @if(!empty($s['curriculum']))<p class="text-dark-400 text-xs mt-1">Taught in another pathway: you can add a chapter from it as a minor.</p>@endif
                             @foreach($s['beyond'] ?? [] as $r)<a href="{{ $r['url'] }}" target="_blank" rel="noopener" class="block text-primary-300 text-xs underline mt-1">{{ $r['title'] }}</a>@endforeach
                         </div>
                     @endforeach

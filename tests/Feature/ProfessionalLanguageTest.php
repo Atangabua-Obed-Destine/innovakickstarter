@@ -255,6 +255,12 @@ class ProfessionalLanguageTest extends TestCase
         $this->assertFalse($language->reachable($dev, $se, 7));
         $this->assertFalse($language->reachable($dev, $se, 17));
 
+        // A lesson shows words from the shared chapters and its own pathway, even when two pathways share a chapter number.
+        $react->update(['instructions' => 'Install Composer, then write a component with useState and JSX.']);
+        $words = collect(app(\App\Services\GlossaryService::class)->forActivity($react->fresh()))->keyBy('term');
+        $this->assertTrue($words['useState']['new']);
+        $this->assertFalse($words->has('Composer'), 'Composer belongs to the Backend chapter with the same number');
+
         // Daily words come from the fellow's own pathway only.
         $daily = $language->dailyWords($dev, $se)->pluck('term.term');
         $this->assertCount(5, $daily);

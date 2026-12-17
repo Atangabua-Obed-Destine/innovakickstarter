@@ -1,0 +1,13 @@
+DocID,Type,Supplier,Number,Date,Lines_FCFA,Total_FCFA
+D01,Invoice,Ndop Grain Depot,NG-2211,2026-11-03,845000 + 385000,1230000
+D02,Receipt,Transport Mezam Express,5518,2026-11-12,45000,45000
+D03,Invoice,Savonnerie du Littoral,SL/0934,2026-11-05,555000 + 456000 + -50550,960450
+D04,Delivery note,Green Valley Farms,DN-778,2026-11-09,,
+D05,Invoice,Wouri Oils SARL,WO-4410,2026-11-14,357000 + 259200 + 25000,641200
+D06,Letter,Bright Print & Signs,BP-131,2026-11-16,62000,62000
+D07,Receipt,Green Valley Farms,88120457713,2026-11-17,45000,45000
+D08,Invoice,Etoundi Electric,2026/57,2026-11-18,35000 + 8500,43500
+D09,Receipt,Quincaillerie Fotso,00921,2026-11-19,4500 + 7200,
+D10,Invoice,Mezam Water Supply,MW-77120,2026-11-20,9108,9108
+D11,Invoice,Sahel Packaging,SP-3006,2026-05-06,62000 + 46000,108000
+D12,Other,City Council of Bamenda,,2026-11-23,,

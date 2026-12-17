@@ -1,0 +1,140 @@
+TransactionID,Date,Branch,Product,Category,Quantity,UnitPrice_FCFA,TotalSale_FCFA,PaymentMethod
+NKT2-03194,2026-06-22,Mile 4,Onions 1kg,Produce,84,652,54768,Cash
+NKT2-03195,2026-06-22,Commercial Avenue,Matches (box),Household,29,100,2900,Cash
+NKT2-03196,2026-06-22,Mile 4,Palm Oil 1L,Oils,7,1401,9807,Mobile Money
+NKT2-03197,2026-06-22,Commercial Avenue,Milk Powder 400g,Dairy,3,2988,8964,Mobile Money
+NKT2-03199,2026-06-22,Mile 4,Rice 25kg,Grains,1,18649,18649,Mobile Money
+NKT2-03200,2026-06-22,Commercial Avenue,Matches (box),Household,21,106,2226,Bank Transfer
+NKT2-03201,2026-06-22,Mile 4,Matches (box),Household,15,99,1485,Orange Money
+NKT2-03202,2026-06-22,Mile 4,Maggi Cubes (pack),Groceries,11,492,5412,Mobile Money
+NKT2-03203,2026-06-22,Mile 4,Vegetable Oil 5L,Oils,3,7440,22320,Bank Transfer
+NKT2-03204,2026-06-22,mile 4,Rice 50kg,Grains,2,36194,72388,Orange Money
+NKT2-03206,2026-06-22,Commercial Avenue,Rice 50kg,Grains,3,38094,114282,Bank Transfer
+NKT2-03207,2026-06-22,Mile 4,Beans (Red),Grains,5,937,4685,Cash
+NKT2-03209,2026-06-22,Commercial Avenue,Cassava (bag),Produce,1,4145,4145,Mobile Money
+NKT2-03211,2026-06-22,Nkwen,Rice 25kg,Grains,4,19291,77164,Bank Transfer
+NKT2-03212,2026-06-22,Nkwen,Matches (box),Household,26,96,2496,Cash
+NKT2-03213,2026-06-22,Mile 4,Vegetable Oil 5L,Oils,2,7031,14062,Cash
+NKT2-03214,2026-06-22,Commercial Avenue,Soap (bar),Household,15,391,5865,Mobile Money
+NKT2-03215,2026-06-22,Mile 4,Sugar 1kg,Groceries,2,802,1604,Cash
+NKT2-03216,2026-06-22,Mile 4,Salt 1kg,Groceries,20,295,5900,Mobile Money
+NKT2-03217,2026-06-22,Commercial Avenue,Cassava (bag),Produce,4,4174,16696,Mobile Money
+NKT2-03218,2026-06-22,Mile 4,Matches (box),Household,33,104,3432,Mobile Money
+NKT2-03219,2026-06-22,Nkwen ,Tomato Paste (tin),Groceries,19,335,6365,Mobile Money
+NKT2-03220,2026-06-22,Mile 4,Cassava (bag),Produce,35,4655,162925,Orange Money
+NKT2-03221,2026-06-22,Nkwen,Cassava (bag),Produce,4,4175,16700,Cash
+NKT2-03222,2026-06-23,Commercial Avenue,Vegetable Oil 5L,Oils,3,7195,21585,Mobile Money
+NKT2-03224,2026-06-23,Nkwen,Rice 50kg,Grains,1,36885,36885,Orange Money
+NKT2-03225,2026-06-23,Commercial Avenue,Tomato Paste (tin),Groceries,6,346,,Bank Transfer
+NKT2-03226,2026-06-23,Commercial Avenue,Milk Powder 400g,Dairy,6,2879,17274,Orange Money
+NKT2-03227,2026-06-23,Mile 4,Rice 50kg,Grains,2,34651,69302,Cash
+NKT2-03228,2026-06-23,Nkwen,Bread (loaf),Bakery,3,583,1749,Cash
+NKT2-03229,2026-06-23,Mile 4,Maggi Cubes (pack),Groceries,12,513,6156,Orange Money
+NKT2-03230,2026-06-23,Nkwen,Palm Oil 1L,Oils,7,1446,10122,Mobile Money
+NKT2-03231,2026-06-23,Mile 4,Soap (bar),Household,18,424,7632,Orange Money
+NKT2-03232,2026-06-23,Commercial Avenue,Rice 50kg,Grains,3,35220,105660,Orange Money
+NKT2-03233,2026-06-23,Commercial Avenue,Palm Oil 5L,Oils,2,6888,13776,Cash
+NKT2-03234,2026-06-23,Nkwen,Detergent 1kg,Household,2,1829,3658,Mobile Money
+NKT2-03235,2026-06-23,Mile 4,Soap (bar),Household,17,421,7157,Cash
+NKT2-03236,2026-06-23,Commercial Avenue,Palm Oil 1L,Oils,6,1344,8064,Mobile Money
+NKT2-03237,2026-06-24,Mile 4,Detergent 1kg,Household,2,1933,3866,Mobile Money
+NKT2-03238,2026-06-24,Commercial Avenue,Beans (White),Grains,15,800,12000,Orange Money
+NKT2-03239,2026-06-24,Nkwen,Plantain (bunch),Produce,3,2685,8055,Mobile Money
+NKT2-03241,2026-06-24,Mile 4,Vegetable Oil 5L,Oils,3,7451,22353,Orange Money
+NKT2-03242,2026-06-24,Mile 4,Milk Powder 400g,Dairy,5,2779,13895,Orange Money
+NKT2-03243,2026-06-24,Commercial Avenue,Palm Oil 5L,Oils,1,6676,6676,Cash
+NKT2-03244,2026-06-24,Commercial Avenue,Sugar 1kg,Groceries,6,789,4734,Bank Transfer
+NKT2-03246,2026-06-24,Mile 4,Rice 50kg,Grains,3,37475,112425,Mobile Money
+NKT2-03249,2026-06-24,Commercial Avenue,Palm Oil 1L,Oils,8,1404,11232,Cash
+NKT2-03250,2026-06-24,Commercial Avenue,Vegetable Oil 5L,Oils,1,6865,6865,Orange Money
+NKT2-03251,2026-06-24,Nkwen,Tomatoes 1kg,Produce,2,830,1660,Orange Money
+NKT2-03252,2026-06-24,Commercial Avenue,Cassava (bag),Produce,3,4224,12672,Mobile Money
+NKT2-03253,2026-06-24,Nkwen,Milk Powder 400g,Dairy,1,2988,2988,Cash
+NKT2-03254,2026-06-24,Mile 4,Bread (loaf),Bakery,10,634,6340,Cash
+NKT2-03255,2026-06-24,Commercial Avenue,Beans (Red),Grains,3,935,2805,Cash
+NKT2-03256,2026-06-24,Mile 4,Vegetable Oil 5L,Oils,4,7374,29496,Cash
+NKT2-03257,2026-06-24,Nkwen,Detergent 1kg,Household,5,1954,9770,Orange Money
+NKT2-03258,2026-06-24,Nkwen,Maggi Cubes (pack),Groceries,14,494,6916,Orange Money
+NKT2-03259,2026-06-24,Commercial Avenue,Tomato Paste (tin),Groceries,20,351,7020,Orange Money
+NKT2-03260,2026-06-24,Nkwen,Sugar 1kg,Groceries,15,742,11130,Bank Transfer
+NKT2-03261,2026-06-25,Commercial Avenue,Matches (box),Household,6,96,576,Bank Transfer
+NKT2-03262,2026-06-25,Nkwen,Milk Powder 400g,Dairy,2,2791,5582,Mobile Money
+NKT2-03263,2026-06-25,Nkwen,Rice 25kg,Grains,2,19387,38774,Bank Transfer
+NKT2-03264,2026-06-25,Commercial Avenue,Tomato Paste (tin),Groceries,2,333,666,Mobile Money
+NKT2-03266,2026-06-25,Mile 4,Cassava (bag),Produce,2,3041,6082,Bank Transfer
+NKT2-03267,2026-06-25,Commercial Avenue,Tomato Paste (tin),Groceries,22,345,7590,Orange Money
+NKT2-03268,2026-06-25,Nkwen,Beans (White),Grains,14,854,11956,Orange Money
+NKT2-03269,2026-06-25,Mile 4,Matches (box),Household,16,104,1664,Cash
+NKT2-03270,2026-06-25,Commercial Avenue,Beans (White),Grains,7,878,6146,Mobile Money
+NKT2-03271,2026-06-25,Nkwen,Beans (White),Grains,6,873,5238,Orange Money
+NKT2-03272,2026-06-25,Nkwen,Rice 25kg,Grains,2,18839,37678,Mobile Money
+NKT2-03273,2026-06-25,Mile 4,Palm Oil 5L,Oils,2,6240,12480,Mobile Money
+NKT2-03275,2026-06-25,Nkwen,Salt 1kg,Groceries,18,316,5688,Mobile Money
+NKT2-03276,2026-06-25,Nkwen,Beans (Red),Grains,10,932,9320,Mobile Money
+NKT2-03277,2026-06-25,Nkwen,Maggi Cubes (pack),Groceries,11,532,5852,Orange Money
+NKT2-03278,2026-06-25,Nkwen,Milk Powder 400g,Dairy,1,2834,2834,Cash
+NKT2-03279,2026-06-25,Commercial Avenue,Bread (loaf),Bakery,8,621,4968,Mobile Money
+NKT2-03280,2026-06-25,Nkwen,Detergent 1kg,Household,6,1916,11496,Cash
+NKT2-03281,2026-06-25,Commercial Avenue,Soap (bar),Household,22,411,9042,Orange Money
+NKT2-03282,2026-06-25,Nkwen,Tomato Paste (tin),Groceries,16,348,5568,Mobile Money
+NKT2-03283,2026-06-25,Nkwen,Rice 25kg,Grains,3,18257,54771,Mobile Money
+NKT2-03285,2026-06-25,Commercial Avenue,Matches (box),Household,14,98,1372,Cash
+NKT2-03287,2026-06-25,Commercial Avenue,Rice 25kg,Grains,3,18720,56160,Mobile Money
+NKT2-03288,2026-06-25,Mile 4,Onions 1kg,Produce,14,782,10948,Orange Money
+NKT2-03289,2026-06-25,Nkwen,Palm Oil 1L,Oils,6,1338,8028,Bank Transfer
+NKT2-03290,2026-06-25,Mile 4,Maggi Cubes (pack),Groceries,3,508,1524,Cash
+NKT2-03291,2026-06-25,Commercial Avenue,Tomatoes 1kg,Produce,12,783,9396,Cash
+NKT2-03292,2026-06-26,Commercial Avenue,Vegetable Oil 5L,Oils,1,6905,6905,Cash
+NKT2-03295,2026-06-26,Commercial Avenue,Matches (box),Household,28,105,2940,Orange Money
+NKT2-03296,2026-06-26,Nkwen,Bread (loaf),Bakery,5,593,2965,Orange Money
+NKT2-03297,2026-06-26,Commercial Avenue,Vegetable Oil 5L,Oils,3,7442,22326,Mobile Money
+NKT2-03298,2026-06-26,Commercial Avenue,Rice 50kg,Grains,1,35520,35520,Mobile Money
+NKT2-03299,2026-06-26,Commercial Avenue,Vegetable Oil 5L,Oils,4,7197,28788,Bank Transfer
+NKT2-03301,2026-06-26,Nkwen,Cassava (bag),Produce,3,4168,12504,Mobile Money
+NKT2-03302,2026-06-26,Nkwen,Palm Oil 1L,Oils,6,1423,8538,Orange Money
+NKT2-03303,2026-06-26,Commercial Avenue,Plantain (bunch),Produce,1,2670,2670,Cash
+NKT2-03304,2026-06-26,Commercial Avenue,Maggi Cubes (pack),Groceries,17,531,9027,Orange Money
+NKT2-03307,2026-06-26,Commercial Avenue,Salt 1kg,Groceries,4,304,1216,Orange Money
+NKT2-03308,2026-06-26,Commercial Avenue,Salt 1kg,Groceries,4,319,1276,Orange Money
+NKT2-03309,2026-06-26,Nkwen,Maggi Cubes (pack),Groceries,5,501,2505,Cash
+NKT2-03310,2026-06-26,Commercial Avenue,Soap (bar),Household,10,388,3880,Bank Transfer
+NKT2-03311,2026-06-26,Nkwen,Sugar 1kg,Groceries,15,732,10980,Orange Money
+NKT2-03312,2026-06-26,Nkwen,Tomato Paste (tin),Groceries,15,359,5385,Mobile Money
+NKT2-03313,2026-06-27,Nkwen,Maggi Cubes (pack),Groceries,13,523,6799,Cash
+NKT2-03314,2026-06-27,Commercial Avenue,Rice 25kg,Grains,2,18378,36756,Mobile Money
+NKT2-03315,2026-06-27,Nkwen,Sugar 1kg,Groceries,11,751,8261,Cash
+NKT2-03316,2026-06-27,Mile 4,Matches (box),Household,16,106,1696,Cash
+NKT2-03317,2026-06-27,Nkwen,Matches (box),Household,9,102,918,Bank Transfer
+NKT2-03318,2026-06-27,Mile 4,Soap (bar),Household,5,421,2105,Cash
+NKT2-03319,2026-06-27,Mile 4,Beans (Red),Grains,7,969,6783,Orange Money
+NKT2-03321,2026-06-27,Commercial Avenue,Onions 1kg,Produce,6,713,4278,Bank Transfer
+NKT2-03322,2026-06-27,Mile 4,Tomatoes 1kg,Produce,35,616,21560,Cash
+NKT2-03323,2026-06-27,Commercial Avenue,Onions 1kg,Produce,4,682,2728,Mobile Money
+NKT2-03324,2026-06-27,Mile 4,Bread (loaf),Bakery,4,607,2428,Orange Money
+NKT2-03327,2026-06-27,Mile 4,Milk Powder 400g,Dairy,3,2865,8595,Orange Money
+NKT2-03329,2026-06-27,Commercial Avenue,Plantain (bunch),Produce,2,2560,5120,Mobile Money
+NKT2-03331,2026-06-27,Mile 4,Salt 1kg,Groceries,8,290,2320,Mobile Money
+NKT2-03332,2026-06-27,Nkwen,Palm Oil 5L,Oils,2,6353,12706,Bank Transfer
+NKT2-03333,2026-06-27,Mile 4,Palm Oil 1L,Oils,3,1355,4065,Mobile Money
+NKT2-03335,2026-06-27,Commercial Avenue,Cassava (bag),Produce,2,4021,8042,Mobile Money
+NKT2-03336,2026-06-27,Commercial Avenue,Maggi Cubes (pack),Groceries,14,494,6916,Mobile Money
+NKT2-03337,2026-06-27,Mile 4,Salt 1kg,Groceries,13,320,4160,Mobile Money
+NKT2-03338,2026-06-27,Mile 4,Palm Oil 1L,Oils,2,1427,2854,Mobile Money
+NKT2-03339,2026-06-27,Commercial Avenue,Maggi Cubes (pack),Groceries,15,504,7560,Mobile Money
+NKT2-03340,2026-06-27,Commercial Avenue,Tomato Paste (tin),Groceries,5,360,1800,Mobile Money
+NKT2-03341,2026-06-27,Nkwen,Bread (loaf),Bakery,4,634,2536,Orange Money
+NKT2-03342,2026-06-27,Nkwen,Cassava (bag),Produce,4,4335,17340,Bank Transfer
+NKT2-03343,2026-06-27,Commercial Avenue,Milk Powder 400g,Dairy,2,2876,5752,Mobile Money
+NKT2-03346,2026-06-28,Commercial Avenue,Palm Oil 5L,Oils,1,6234,6234,Orange Money
+NKT2-03347,2026-06-28,Commercial Avenue,Soap (bar),Household,5,411,2055,Mobile Money
+NKT2-03348,2026-06-28,Commercial Avenue,Rice 25kg,Grains,4,19143,76572,Orange Money
+NKT2-03350,2026-06-28,Commercial Avenue,Beans (White),Grains,13,820,10660,Orange Money
+NKT2-03351,2026-06-28,Mile 4,Beans (White),Grains,5,802,4010,Mobile Money
+NKT2-03352,2026-06-28,Mile 4,Maggi Cubes (pack),Groceries,11,537,5907,Mobile Money
+NKT2-03353,2026-06-28,Commercial Avenue,Matches (box),Household,24,99,2376,Mobile Money
+NKT2-03354,2026-06-28,Nkwen,Bread (loaf),Bakery,14,624,8736,Mobile Money
+NKT2-03355,2026-06-28,Nkwen,Palm Oil 1L,Oils,2,1341,2682,Mobile Money
+NKT2-03356,2026-06-28,Mile 4,Maggi Cubes (pack),Groceries,18,490,8820,Cash
+NKT2-03197,2026-06-22,Commercial Avenue,Milk Powder 400g,Dairy,3,2988,8964,Mobile Money
+NKT2-03211,2026-06-22,Nkwen,Rice 25kg,Grains,4,19291,77164,Bank Transfer
+NKT2-03234,2026-06-23,Nkwen,Detergent 1kg,Household,2,1829,3658,Mobile Money

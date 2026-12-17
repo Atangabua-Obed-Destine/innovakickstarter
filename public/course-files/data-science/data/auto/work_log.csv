@@ -1,0 +1,53 @@
+StartedAt,Person,Task,Minutes,From,To,MistakesCorrected
+2026-12-07 08:28,Blessing,Copy orders from WhatsApp into the order sheet,32,WhatsApp,Google Sheets,1
+2026-12-07 09:37,Serge,Answer complaints,7,WhatsApp,WhatsApp,0
+2026-12-07 09:38,Blessing,Type the daily sales of the branches into the sheet,26,WhatsApp,Google Sheets,1
+2026-12-07 09:42,Serge,Check stock and call the suppliers,39,Google Sheets,Phone,0
+2026-12-07 10:04,Serge,Tell customers that the order is ready,16,Google Sheets,WhatsApp,0
+2026-12-07 13:00,Serge,Tell customers that the order is ready,8,Google Sheets,WhatsApp,0
+2026-12-07 13:57,Blessing,Copy orders from WhatsApp into the order sheet,22,WhatsApp,Google Sheets,1
+2026-12-07 16:17,Serge,Tell customers that the order is ready,12,Google Sheets,WhatsApp,0
+2026-12-08 08:31,Blessing,Copy orders from WhatsApp into the order sheet,42,WhatsApp,Google Sheets,1
+2026-12-08 09:23,Blessing,Type the daily sales of the branches into the sheet,34,WhatsApp,Google Sheets,2
+2026-12-08 09:28,Blessing,Look for a lost paper,48,Paper,Paper,0
+2026-12-08 09:42,Serge,Answer complaints,41,WhatsApp,WhatsApp,0
+2026-12-08 09:52,Mrs. Ngum,Decide about refunds,26,WhatsApp,Phone,0
+2026-12-08 10:00,Serge,Tell customers that the order is ready,12,Google Sheets,WhatsApp,0
+2026-12-08 12:21,Serge,Tell customers that the order is ready,17,Google Sheets,WhatsApp,1
+2026-12-08 14:09,Blessing,Copy orders from WhatsApp into the order sheet,35,WhatsApp,Google Sheets,0
+2026-12-08 16:24,Serge,Tell customers that the order is ready,16,Google Sheets,WhatsApp,0
+2026-12-09 07:51,Blessing,Copy orders from WhatsApp into the order sheet,34,WhatsApp,Google Sheets,1
+2026-12-09 09:40,Serge,Send birthday wishes to customers,9,Google Sheets,WhatsApp,0
+2026-12-09 09:41,Serge,Answer complaints,10,WhatsApp,WhatsApp,0
+2026-12-09 09:57,Blessing,Type the daily sales of the branches into the sheet,26,WhatsApp,Google Sheets,0
+2026-12-09 10:31,Serge,Tell customers that the order is ready,18,Google Sheets,WhatsApp,0
+2026-12-09 12:56,Serge,Tell customers that the order is ready,17,Google Sheets,WhatsApp,0
+2026-12-09 14:16,Blessing,Copy orders from WhatsApp into the order sheet,33,WhatsApp,Google Sheets,0
+2026-12-09 16:19,Serge,Tell customers that the order is ready,15,Google Sheets,WhatsApp,0
+2026-12-10 08:26,Blessing,Copy orders from WhatsApp into the order sheet,22,WhatsApp,Google Sheets,0
+2026-12-10 09:38,Blessing,Type the daily sales of the branches into the sheet,24,WhatsApp,Google Sheets,2
+2026-12-10 09:39,Serge,Answer complaints,28,WhatsApp,WhatsApp,0
+2026-12-10 09:56,Serge,Check stock and call the suppliers,46,Google Sheets,Phone,0
+2026-12-10 09:59,Mrs. Ngum,Decide about refunds,27,WhatsApp,Phone,0
+2026-12-10 10:21,Serge,Tell customers that the order is ready,15,Google Sheets,WhatsApp,2
+2026-12-10 12:25,Serge,Tell customers that the order is ready,16,Google Sheets,WhatsApp,1
+2026-12-10 14:10,Blessing,Copy orders from WhatsApp into the order sheet,33,WhatsApp,Google Sheets,1
+2026-12-10 16:14,Serge,Tell customers that the order is ready,13,Google Sheets,WhatsApp,0
+2026-12-11 08:14,Blessing,Copy orders from WhatsApp into the order sheet,34,WhatsApp,Google Sheets,1
+2026-12-11 09:16,Blessing,Look for a lost paper,37,Paper,Paper,0
+2026-12-11 09:23,Mr. Njoya,Type supplier invoices into the sheet,165,Paper,Google Sheets,2
+2026-12-11 09:25,Serge,Answer complaints,30,WhatsApp,WhatsApp,0
+2026-12-11 09:44,Blessing,Type the daily sales of the branches into the sheet,29,WhatsApp,Google Sheets,0
+2026-12-11 10:02,Serge,Tell customers that the order is ready,12,Google Sheets,WhatsApp,1
+2026-12-11 12:39,Serge,Tell customers that the order is ready,15,Google Sheets,WhatsApp,0
+2026-12-11 13:54,Blessing,Copy orders from WhatsApp into the order sheet,27,WhatsApp,Google Sheets,0
+2026-12-11 15:48,Serge,Tell customers that the order is ready,13,Google Sheets,WhatsApp,0
+2026-12-12 08:31,Blessing,Copy orders from WhatsApp into the order sheet,31,WhatsApp,Google Sheets,0
+2026-12-12 09:33,Serge,Answer complaints,52,WhatsApp,WhatsApp,0
+2026-12-12 09:47,Mrs. Ngum,Decide about refunds,27,WhatsApp,Phone,0
+2026-12-12 09:54,Mr. Njoya,Make the weekly sales report,54,Google Sheets,Email,0
+2026-12-12 09:56,Blessing,Type the daily sales of the branches into the sheet,25,WhatsApp,Google Sheets,0
+2026-12-12 10:09,Serge,Tell customers that the order is ready,14,Google Sheets,WhatsApp,1
+2026-12-12 12:53,Serge,Tell customers that the order is ready,16,Google Sheets,WhatsApp,0
+2026-12-12 14:10,Blessing,Copy orders from WhatsApp into the order sheet,42,WhatsApp,Google Sheets,0
+2026-12-12 15:52,Serge,Tell customers that the order is ready,16,Google Sheets,WhatsApp,0

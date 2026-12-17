@@ -1,0 +1,301 @@
+MessageID,Date,Message,Topic
+M001,2026-10-01,"Please cancel Friday, I have travelled.",
+M002,2026-10-01,"Hello, I cannot come tomorrow. Please cancel my apointment.",
+M003,2026-10-01,"Please cancel Thursday, I have travelled.",
+M004,2026-10-01,how much is a dental visit?,Question
+M005,2026-10-01,Je ne peux pas jeudi. Vous avez de la place vendredi ?,Move
+M006,2026-10-01,"No problem for Monday, but can my brother come too?",
+M007,2026-10-01,"Yes I am coming on Tuesday, how much will I pay?",Question
+M008,2026-10-01,On peut reporter à lundi ? Merci.,
+M009,2026-10-01,"abeg cancel ma appointment for monday, i no fit come",Cancel
+M010,2026-10-01,Annulez mon rendez-vous de lundi s'il vous plaît.,
+M011,2026-10-01,"je préfère venir vendredi, mercredi je travaille",
+M012,2026-10-02,Désolé pour hier. Je peux venir lundi ?,
+M013,2026-10-02,i have an exam tomorrow. is there another day?,Move
+M014,2026-10-02,"Bonjour, je ne peux pas venir demain. Merci d'annuler mon rendez-vous.",Cancel
+M015,2026-10-02,"c'est noté, merci. à demain",Confirm
+M016,2026-10-02,What time do you open on Tuesday?,
+M017,2026-10-02,If Thursday is not possible then cancel it.,Move
+M018,2026-10-03,Good evening. My mother has her apointment tomorrow but she has already seen another doctor.,Cancel
+M019,2026-10-03,on peut reporter à lundi ? merci,Move
+M020,2026-10-03,"je suis en voyage, je ne viendrai pas mardi",Cancel
+M021,2026-10-03,I have an exam on Wednesday. Is there another day?,Move
+M022,2026-10-03,I dey come on Wednesday.,
+M023,2026-10-03,"i will try to come on friday but i am not sure, the road is bad",Question
+M024,2026-10-03,"hello, i cannot come on friday. please cancel my appointment",
+M025,2026-10-03,Is my appointment on Wednesday cancelled? Nobody called me.,Question
+M026,2026-10-03,C'est combien la consultation ?,Question
+M027,2026-10-03,if tomorrow is not possible then cancel it,
+M028,2026-10-03,Good evening. My mother has her appointment on Friday but she has already seen another doctor.,Cancel
+M029,2026-10-03,"OK, see you on Tuesday.",Confirm
+M030,2026-10-03,Annulez mon rendez-vous de jeudi s'il vous plaît.,Cancel
+M031,2026-10-03,Can I come on Thursday instead of Monday?,
+M032,2026-10-03,"Abeg cancel ma appointment for Tuesday, I no fit come.",Cancel
+M033,2026-10-04,I feel better now so I will not come tomorrow. Thank you.,
+M034,2026-10-04,I dey come on Tuesday.,
+M035,2026-10-04,"I confirm for Wednesday, thank you.",Confirm
+M036,2026-10-04,abeg i fit come tuesday? thursday no go work,Move
+M037,2026-10-04,c'est combien la consultation ?,Question
+M038,2026-10-04,I dey come tomorrow.,
+M039,2026-10-04,Must I not eat before the blood test on Wednesday?,
+M040,2026-10-04,Est-ce que le laboratoire est ouvert jeudi ?,
+M041,2026-10-04,"Bonjour, je ne peux pas venir mardi. Merci d'annuler mon rdv.",
+M042,2026-10-04,"i confirm for wednesday, thank you",Confirm
+M043,2026-10-04,"Bien reçu, nous venons mercredi.",Confirm
+M044,2026-10-05,How much is a dental visit?,Question
+M045,2026-10-05,I feel better now so I will not come on Thursday. Thank you.,Cancel
+M046,2026-10-05,"Please cancel Wednesday, I have travelled.",
+M047,2026-10-05,"c'est noté, merci. à vendredi",
+M048,2026-10-05,Wusai the clinic dey for Up Station?,Question
+M049,2026-10-05,I dey come on Thursday.,Confirm
+M050,2026-10-05,"OK, see you on Thursday.",Confirm
+M051,2026-10-05,"ok, see you on thursday",
+M052,2026-10-05,"ok, see you on tuesday",
+M053,2026-10-06,Must I bring the old vaccination book tomorrow?,Question
+M054,2026-10-06,"Oui, je serai là demain.",
+M055,2026-10-06,Must I not eat before the blood test tomorrow?,
+M056,2026-10-06,Can I come on Friday instead of Wednesday?,
+M057,2026-10-06,I have an exam on Friday. Is there another day?,Move
+M058,2026-10-06,"Abeg cancel ma appointment for Friday, I no fit come.",
+M059,2026-10-06,"abeg cancel ma appointment for friday, i no fit come",Cancel
+M060,2026-10-06,"I confirm for Monday, thank you.",
+M061,2026-10-06,What time do you open on Friday?,Question
+M062,2026-10-06,Annulez mon rendez-vous de mardi s'il vous plaît.,Cancel
+M063,2026-10-06,"Je préfère venir mardi, lundi je travaille.",
+M064,2026-10-06,"Oui, je serai là mardi.",Confirm
+M065,2026-10-07,"Je suis en voyage, je ne viendrai pas lundi.",
+M066,2026-10-07,"No problem for Thursday, but can my brother come too?",
+M067,2026-10-07,if tuesday is not possible then cancel it,Move
+M068,2026-10-07,Yes I will be there on Monday.,Confirm
+M069,2026-10-07,yes i will be there on thursday,Confirm
+M070,2026-10-07,Must I not eat before the blood test on Tuesday?,
+M071,2026-10-07,Is my appointment on Wednesday cancelled? Nobody called me.,
+M072,2026-10-07,yes i will be there on wednesday,Confirm
+M073,2026-10-07,"My appointment on Wednesday is at 8, can it be later in the day?",Move
+M074,2026-10-07,Est-ce que le laboratoire est ouvert lundi ?,
+M075,2026-10-07,"C'est noté, merci. À lundi.",Confirm
+M076,2026-10-07,"Je suis en voyage, je ne viendrai pas demain.",Cancel
+M077,2026-10-07,"Abeg cancel ma appointment for Monday, I no fit come.",Cancel
+M078,2026-10-07,"Please cancel tomorrow, I have travelled.",
+M079,2026-10-07,yes i will be there tomorrow,Confirm
+M080,2026-10-08,Abeg I fit come Thursday? Wednesday no go work.,Move
+M081,2026-10-08,Must I not eat before the blood test on Monday?,Question
+M082,2026-10-08,must i bring the old vaccination book tomorrow?,Question
+M083,2026-10-08,I dey come on Monday.,
+M084,2026-10-08,Is my appointment on Tuesday cancelled? Nobody called me.,Question
+M085,2026-10-08,On peut reporter à jeudi ? Merci.,Move
+M086,2026-10-08,Please change my appointment from Monday to Friday.,
+M087,2026-10-09,Yes I will be there tomorrow.,Confirm
+M088,2026-10-09,"I confirm for Friday, thank you.",Confirm
+M089,2026-10-09,i dey come tomorrow,Confirm
+M090,2026-10-09,Annulez mon rdv de mardi s'il vous plaît.,Cancel
+M091,2026-10-09,on peut reporter à mercredi ? merci,Move
+M092,2026-10-09,"Je préfère venir jeudi, mercredi je travaille.",Move
+M093,2026-10-09,on peut reporter à vendredi ? merci,Move
+M094,2026-10-09,"C'est noté, merci. À vendredi.",Confirm
+M095,2026-10-09,Must I bring the old vaccination book on Tuesday?,Question
+M096,2026-10-10,"Yes I am coming on Friday, how much will I pay?",Question
+M097,2026-10-10,Désolé pour hier. Je peux venir vendredi ?,
+M098,2026-10-10,can i come on tuesday instead of monday?,
+M099,2026-10-10,"OK, see you on Monday.",Confirm
+M100,2026-10-10,Got the message. We are coming on Wednesday.,
+M101,2026-10-10,"Hello, I cannot come on Thursday. Please cancel my appointment.",
+M102,2026-10-10,Got the message. We are coming on Wednesday.,Confirm
+M103,2026-10-10,Désolé pour hier. Je peux venir jeudi ?,
+M104,2026-10-10,abeg i fit come friday? thursday no go work,Move
+M105,2026-10-10,"No problem for tomorrow, but can my brother come too?",
+M106,2026-10-11,"Bonjour, je ne peux pas venir mercredi. Merci d'annuler mon rendez-vous.",
+M107,2026-10-11,"Bonjour, est-ce possible de déplacer le rendez-vous de mardi à lundi ?",Move
+M108,2026-10-11,Est-ce que le laboratoire est ouvert mercredi ?,
+M109,2026-10-11,Do you take Mobile Money?,Question
+M110,2026-10-11,I feel better now so I will not come on Tuesday. Thank you.,Cancel
+M111,2026-10-11,i have an exam on tuesday. is there another day?,
+M112,2026-10-11,good evening. my mother has her appointment on friday but she has already seen another doctor,
+M113,2026-10-12,"Je suis en voyage, je ne viendrai pas jeudi.",Cancel
+M114,2026-10-12,"Bonjour, est-ce possible de déplacer le rendez-vous de jeudi à vendredi ?",Move
+M115,2026-10-12,i feel better now so i will not come on monday. thank you,Cancel
+M116,2026-10-12,"bonjour, est-ce possible de déplacer le rendez-vous de mercredi à lundi ?",
+M117,2026-10-12,Abeg I fit come Monday? Friday no go work.,
+M118,2026-10-12,"bien reçu, nous venons jeudi",Confirm
+M119,2026-10-12,"my appointment on tuesday is at 8, can it be later in the day?",Move
+M120,2026-10-12,Est-ce que le laboratoire est ouvert mardi ?,Question
+M121,2026-10-12,i dey come on thursday,Confirm
+M122,2026-10-12,Annulez mon rendez-vous de vendredi s'il vous plaît.,
+M123,2026-10-12,"My appointment on Tuesday is at 8, can it be later in the day?",Move
+M124,2026-10-12,Got the message. We are coming tomorrow.,Confirm
+M125,2026-10-13,"C'est noté, merci. À mercredi.",Confirm
+M126,2026-10-13,Please change my apointment from Monday to Friday.,Move
+M127,2026-10-13,"Je suis en voyage, je ne viendrai pas vendredi.",Cancel
+M128,2026-10-13,"je préfère venir jeudi, mardi je travaille",
+M129,2026-10-13,Is my appointment on Friday cancelled? Nobody called me.,
+M130,2026-10-13,abeg i fit come monday? wednesday no go work,Move
+M131,2026-10-13,please change my apointment from thursday to wednesday,Move
+M132,2026-10-13,Abeg I fit come Thursday? Monday no go work.,
+M133,2026-10-13,must i bring the old vaccination book on wednesday?,Question
+M134,2026-10-13,abeg i fit come friday? tomorrow no go work,Move
+M135,2026-10-14,"yes i am coming on monday, how much will i pay?",
+M136,2026-10-14,Got the message. We are coming on Tuesday.,Confirm
+M137,2026-10-14,"Oui, je serai là mercredi.",Confirm
+M138,2026-10-14,"Yes I am coming on Thursday, how much will I pay?",
+M139,2026-10-14,i feel better now so i will not come on thursday. thank you,Cancel
+M140,2026-10-14,Good evening. My mother has her appointment tomorrow but she has already seen another doctor.,Cancel
+M141,2026-10-14,Can I come on Wednesday instead of Friday?,Move
+M142,2026-10-14,"Bonjour, est-ce possible de déplacer le rdv de mercredi à mardi ?",
+M143,2026-10-14,Yes I will be there on Thursday.,Confirm
+M144,2026-10-14,"Oui, je serai là vendredi.",
+M145,2026-10-14,please change my appointment from tuesday to thursday,
+M146,2026-10-15,Is my appointment on Thursday cancelled? Nobody called me.,Question
+M147,2026-10-15,"No problem for Friday, but can my brother come too?",Question
+M148,2026-10-15,is my appointment on wednesday cancelled? nobody called me,Question
+M149,2026-10-15,"C'est noté, merci. À mardi.",
+M150,2026-10-15,got the message. we are coming on thursday,
+M151,2026-10-15,Désolé pour hier. Je peux venir mercredi ?,Move
+M152,2026-10-15,got the message. we are coming on wednesday,Confirm
+M153,2026-10-15,"Abeg cancel ma appointment for tomorrow, I no fit come.",Cancel
+M154,2026-10-15,Got the message. We are coming on Friday.,
+M155,2026-10-15,Je ne peux pas lundi. Vous avez de la place mercredi ?,Move
+M156,2026-10-15,"Je préfère venir mardi, demain je travaille.",Move
+M157,2026-10-15,Can I come on Monday instead of Wednesday?,
+M158,2026-10-16,I have an exam on Thursday. Is there another day?,
+M159,2026-10-16,Wusai the clinic dey for Up Station?,
+M160,2026-10-16,Can I come on Thursday instead of Friday?,Move
+M161,2026-10-16,"Je préfère venir lundi, vendredi je travaille.",
+M162,2026-10-16,"yes i am coming on thursday, how much will i pay?",Question
+M163,2026-10-16,Can I come on Thursday instead of tomorrow?,
+M164,2026-10-16,abeg i fit come thursday? friday no go work,Move
+M165,2026-10-16,"Bonjour, je ne peux pas venir demain. Merci d'annuler mon rdv.",Cancel
+M166,2026-10-16,"hello, i cannot come tomorrow. please cancel my appointment",Cancel
+M167,2026-10-16,"OK, see you on Friday.",Confirm
+M168,2026-10-17,do you take mobile money?,Question
+M169,2026-10-17,"My appointment tomorrow is at 8, can it be later in the day?",
+M170,2026-10-17,"I will try to come tomorrow but I am not sure, the road is bad.",
+M171,2026-10-17,"Je préfère venir vendredi, mercredi je travaille.",
+M172,2026-10-17,I dey come on Friday.,Confirm
+M173,2026-10-17,"Bonjour, est-ce possible de déplacer le rendez-vous de lundi à mercredi ?",
+M174,2026-10-17,Yes I will be there on Friday.,
+M175,2026-10-17,"I will try to come on Friday but I am not sure, the road is bad.",
+M176,2026-10-17,"ok, see you on monday",Confirm
+M177,2026-10-17,"Hello, I cannot come on Tuesday. Please cancel my appointment.",Cancel
+M178,2026-10-18,"bien reçu, nous venons demain",Confirm
+M179,2026-10-18,"Je préfère venir jeudi, mardi je travaille.",Move
+M180,2026-10-18,"bonjour, je ne peux pas venir lundi. merci d'annuler mon rendez-vous",Cancel
+M181,2026-10-18,"my appointment on wednesday is at 8, can it be later in the day?",
+M182,2026-10-18,Must I bring the old vaccination book on Monday?,Question
+M183,2026-10-18,"Bien reçu, nous venons vendredi.",Confirm
+M184,2026-10-18,On peut reporter à mercredi ? Merci.,
+M185,2026-10-18,i have an exam on thursday. is there another day?,Move
+M186,2026-10-18,Please change my appointment from Tuesday to Monday.,Move
+M187,2026-10-18,"Please cancel Friday, I have travelled.",
+M188,2026-10-18,"Je préfère venir mercredi, mardi je travaille.",
+M189,2026-10-18,How much is a dental visit?,Question
+M190,2026-10-18,What time do you open on Wednesday?,Question
+M191,2026-10-19,"oui, je serai là jeudi",Confirm
+M192,2026-10-19,"c'est noté, merci. à jeudi",Confirm
+M193,2026-10-19,I have an exam on Monday. Is there another day?,
+M194,2026-10-19,wusai the clinic dey for up station?,Question
+M195,2026-10-19,Abeg I fit come Wednesday? Monday no go work.,
+M196,2026-10-19,"C'est noté, merci. À vendredi.",Confirm
+M197,2026-10-19,got the message. we are coming on monday,Confirm
+M198,2026-10-19,Abeg I fit come Tuesday? Thursday no go work.,Move
+M199,2026-10-19,"I confirm for tomorrow, thank you.",Confirm
+M200,2026-10-20,"yes i am coming on tuesday, how much will i pay?",
+M201,2026-10-20,yes i will be there on friday,Confirm
+M202,2026-10-20,"please cancel wednesday, i have travelled",
+M203,2026-10-20,Je ne peux pas vendredi. Vous avez de la place mercredi ?,Move
+M204,2026-10-20,"Je suis en voyage, je ne viendrai pas mercredi.",
+M205,2026-10-20,je ne peux pas mardi. vous avez de la place jeudi ?,Move
+M206,2026-10-21,"oui, je serai là demain",Confirm
+M207,2026-10-21,"Bonjour, est-ce possible de déplacer le rendez-vous de jeudi à lundi ?",Move
+M208,2026-10-21,Is my apointment on Thursday cancelled? Nobody called me.,
+M209,2026-10-22,got the message. we are coming on tuesday,
+M210,2026-10-22,What time do you open on Monday?,Question
+M211,2026-10-22,Good evening. My mother has her appointment on Tuesday but she has already seen another doctor.,Cancel
+M212,2026-10-22,Good evening. My mother has her appointment on Thursday but she has already seen another doctor.,
+M213,2026-10-22,"Je suis en voyage, je ne viendrai pas mardi.",
+M214,2026-10-22,If Friday is not possible then cancel it.,
+M215,2026-10-22,"Abeg cancel ma appointment for Thursday, I no fit come.",Cancel
+M216,2026-10-22,"C'est noté, merci. À vendredi.",Confirm
+M217,2026-10-22,Got the message. We are coming on Tuesday.,
+M218,2026-10-22,I have an exam tomorrow. Is there another day?,Move
+M219,2026-10-22,Je ne peux pas mardi. Vous avez de la place mercredi ?,Move
+M220,2026-10-22,Je ne peux pas lundi. Vous avez de la place mardi ?,Move
+M221,2026-10-22,Je ne peux pas lundi. Vous avez de la place jeudi ?,Move
+M222,2026-10-22,"OK, see you on Thursday.",Confirm
+M223,2026-10-23,"I thought it was Friday, not Monday. I can still come Monday.",
+M224,2026-10-23,i dey come on friday,Confirm
+M225,2026-10-23,Je ne peux pas mercredi. Vous avez de la place lundi ?,
+M226,2026-10-23,If Tuesday is not possible then cancel it.,
+M227,2026-10-23,got the message. we are coming tomorrow,Confirm
+M228,2026-10-23,"Bonjour, est-ce possible de déplacer le rendez-vous de vendredi à lundi ?",
+M229,2026-10-23,"Bien reçu, nous venons demain.",
+M230,2026-10-23,"bonjour, est-ce possible de déplacer le rendez-vous de jeudi à lundi ?",
+M231,2026-10-23,"i thought it was tuesday, not friday. i can still come friday",Confirm
+M232,2026-10-23,"OK, see you on Wednesday.",Confirm
+M233,2026-10-23,i have an exam on friday. is there another day?,
+M234,2026-10-23,"Bien reçu, nous venons lundi.",
+M235,2026-10-24,abeg i fit come thursday? tuesday no go work,
+M236,2026-10-24,"Bonjour, je ne peux pas venir jeudi. Merci d'annuler mon rendez-vous.",Cancel
+M237,2026-10-24,Is my appointment on Monday cancelled? Nobody called me.,Question
+M238,2026-10-24,On peut reporter à vendredi ? Merci.,
+M239,2026-10-24,"bien reçu, nous venons mardi",
+M240,2026-10-25,Annulez mon rendez-vous de mercredi s'il vous plaît.,
+M241,2026-10-25,is my appointment tomorrow cancelled? nobody called me,Question
+M242,2026-10-25,yes i will be there on monday,
+M243,2026-10-25,"oui, je serai là lundi",
+M244,2026-10-25,please change my appointment from friday to monday,
+M245,2026-10-26,"Oui, je serai là jeudi.",Confirm
+M246,2026-10-26,est-ce que le laboratoire est ouvert mercredi ?,Question
+M247,2026-10-26,please change my appointment from monday to friday,Move
+M248,2026-10-26,I feel better now so I will not come on Monday. Thank you.,
+M249,2026-10-26,"OK, see you on Thursday.",Confirm
+M250,2026-10-27,I have an exam on Tuesday. Is there another day?,
+M251,2026-10-27,"hello, i cannot come on monday. please cancel my appointment",Cancel
+M252,2026-10-27,What time do you open tomorrow?,
+M253,2026-10-27,je ne peux pas vendredi. vous avez de la place mercredi ?,
+M254,2026-10-27,if tuesday is not possible then cancel it,Move
+M255,2026-10-27,"Je préfère venir lundi, mardi je travaille.",
+M256,2026-10-27,"Bonjour, je ne peux pas venir vendredi. Merci d'annuler mon rendez-vous.",
+M257,2026-10-28,must i bring the old vaccination book on monday?,Question
+M258,2026-10-28,désolé pour hier. je peux venir mercredi ?,Move
+M259,2026-10-28,"Hello, I cannot come on Tuesday. Please cancel my appointment.",Cancel
+M260,2026-10-28,"je préfère venir jeudi, mercredi je travaille",Move
+M261,2026-10-28,"bonjour, je ne peux pas venir demain. merci d'annuler mon rendez-vous",Cancel
+M262,2026-10-28,"I confirm for Tuesday, thank you.",Confirm
+M263,2026-10-28,"Bien reçu, nous venons jeudi.",Confirm
+M264,2026-10-28,Please change my appointment from Thursday to Monday.,
+M265,2026-10-28,"I thought it was Monday, not Friday. I can still come Friday.",Confirm
+M266,2026-10-28,Please change my appointment from tomorrow to Tuesday.,Move
+M267,2026-10-28,abeg i fit come tuesday? wednesday no go work,Move
+M268,2026-10-28,I feel better now so I will not come on Friday. Thank you.,
+M269,2026-10-29,Must I bring the old vaccination book on Thursday?,
+M270,2026-10-29,"Bien reçu, nous venons mardi.",Confirm
+M271,2026-10-29,"bien reçu, nous venons mercredi",
+M272,2026-10-29,If Wednesday is not possible then cancel it.,
+M273,2026-10-29,"My apointment tomorrow is at 8, can it be later in the day?",
+M274,2026-10-29,On peut reporter à vendredi ? Merci.,Move
+M275,2026-10-29,Annulez mon rendez-vous de demain s'il vous plaît.,Cancel
+M276,2026-10-30,Abeg I fit come Tuesday? Friday no go work.,Move
+M277,2026-10-30,What time do you open on Thursday?,
+M278,2026-10-30,Please change my appointment from Tuesday to Friday.,Move
+M279,2026-10-30,Must I not eat before the blood test on Friday?,Question
+M280,2026-10-30,"My appointment on Monday is at 8, can it be later in the day?",
+M281,2026-10-30,i feel better now so i will not come on wednesday. thank you,Cancel
+M282,2026-10-30,"oui, je serai là mercredi",Confirm
+M283,2026-10-30,Must I bring the old vaccination book on Friday?,Question
+M284,2026-10-30,Je ne peux pas vendredi. Vous avez de la place lundi ?,Move
+M285,2026-10-30,I have an exam on Wednesday. Is there another day?,Move
+M286,2026-10-30,"Yes I am coming on Tuesday, how much will I pay?",Question
+M287,2026-10-31,"Yes I am coming tomorrow, how much will I pay?",
+M288,2026-10-31,Abeg I fit come Thursday? Friday no go work.,Move
+M289,2026-10-31,"I will try to come on Wednesday but I am not sure, the road is bad.",Question
+M290,2026-10-31,"My appointment on Thursday is at 8, can it be later in the day?",
+M291,2026-10-31,"bonjour, est-ce possible de déplacer le rendez-vous de vendredi à mercredi ?",Move
+M292,2026-10-31,"Oui, je serai là lundi.",
+M293,2026-10-31,if thursday is not possible then cancel it,Move
+M294,2026-10-31,Yes I will be there on Tuesday.,Confirm
+M295,2026-10-31,"Hello, I cannot come on Monday. Please cancel my appointment.",Cancel
+M296,2026-10-31,if friday is not possible then cancel it,Move
+M297,2026-10-31,"OK, see you tomorrow.",Confirm
+M298,2026-10-31,Please change my appointment from tomorrow to Thursday.,Move
+M299,2026-10-31,"Bonjour, je ne peux pas venir mardi. Merci d'annuler mon rendez-vous.",
+M300,2026-10-31,"abeg cancel ma appointment for wednesday, i no fit come",Cancel

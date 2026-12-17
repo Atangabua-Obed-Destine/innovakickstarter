@@ -59,6 +59,18 @@ class JobMarketService
         return $roles->firstWhere('key', $chosen) ?? $roles->first();
     }
 
+    /** The target role that belongs to a pathway: named in the role's own "pathways" list, or by its key. */
+    public function pathwayRole(Track $track, ?string $pathway): ?array
+    {
+        if (!$pathway) {
+            return null;
+        }
+        $roles = collect($this->data($track)['roles'] ?? []);
+
+        return $roles->first(fn ($r) => in_array($pathway, (array) ($r['pathways'] ?? []), true))
+            ?? $roles->first(fn ($r) => str_contains($r['key'], $pathway));
+    }
+
     /** Required activities that teach a market skill (by track skill tags, activity types or title words). */
     protected function activitiesFor(array $map, Collection $activities): Collection
     {
@@ -82,7 +94,8 @@ class JobMarketService
 
     /**
      * Proof per market skill: share of the activities that teach it that are completed
-     * (a skill certificate counts as full proof). Skills the program doesn't teach have no proof.
+     * (a skill certificate counts as full proof). Skills the program doesn't teach have no proof,
+     * and neither do skills that only another pathway teaches, once the fellow has chosen a pathway.
      *
      * @return array<string, array{proof: float, done: int, total: int, certificate: bool, evidence: string, next: array}>
      */
@@ -94,7 +107,9 @@ class JobMarketService
         // Pathway tracks: only the fellow's own chapters count (core, major and minors), so a backend
         // fellow can fully prove "testing" without the frontend and mobile testing lessons.
         $pathways = app(PathwayService::class);
+        $routeChosen = false;
         if ($pathways->hasPathways($track)) {
+            $routeChosen = $pathways->major($fellow, $track) !== null;
             $mine = $pathways->milestones($fellow, $track)->pluck('id')->flip();
             $activities = $activities->filter(fn ($a) => $mine->has($a->milestone_id) && $pathways->activityApplies($fellow, $a))->values();
         }
@@ -117,6 +132,9 @@ class JobMarketService
             $teach = $this->activitiesFor($map, $activities)->sortBy(fn ($a) => [$a->milestone?->sequence_order, $a->sequence_order]);
             $done = $teach->filter(fn ($a) => $completed->has($a->id));
             $hasCert = collect($map['skills'] ?? [])->contains(fn ($k) => $certs->has($k));
+            if ($routeChosen && $teach->isEmpty() && !$hasCert) {
+                continue; // Taught in another pathway only: shown as "beyond", never held against this fellow.
+            }
             $proof = $hasCert ? 1.0 : ($teach->isEmpty() ? 0.0 : $done->count() / $teach->count());
             $out[$skill['key']] = [
                 'proof' => round($proof, 3), 'done' => $done->count(), 'total' => $teach->count(), 'certificate' => $hasCert,
@@ -253,11 +271,15 @@ class JobMarketService
         if (!$data) {
             return null;
         }
+        // A pathway lesson is measured against that pathway's own adverts; a shared lesson against all of them.
+        $tags = (array) ($activity->milestone?->pathways ?? []);
+        $role = count($tags) === 1 ? $this->pathwayRole($track, $tags[0]) : null;
+        $asked = fn ($s) => (float) ($role ? ($role['skills'][$s['key']] ?? 0) : ($s['frequency'] ?? 0));
         $candidates = collect($data['skills'] ?? [])->filter(function ($s) use ($activity) {
             $map = $s['curriculum'] ?? null;
 
             return $map && empty($map['github']) && $this->activitiesFor($map, collect([$activity]))->isNotEmpty();
-        })->sortByDesc('frequency')->values();
+        })->filter(fn ($s) => $asked($s) > 0)->sortByDesc($asked)->values();
         $skill = $candidates->first();
         if (!$skill) {
             return null;
@@ -265,11 +287,12 @@ class JobMarketService
         $pick = fn (array $list) => $list ? $list[abs(crc32((string) $activity->id)) % count($list)] : null;
 
         return [
-            'skill' => $skill,
+            'skill' => ['frequency' => $asked($skill)] + $skill,
+            'role' => $role['title'] ?? null,
             'also' => $candidates->slice(1, 2)->pluck('label')->all(),
             'quote' => $pick($skill['quotes'] ?? []),
             'example' => $pick($data['real_world'][$skill['key']] ?? []),
-            'postings' => $data['summary']['postings'] ?? null,
+            'postings' => $role ? ($role['postings'] ?? null) : ($data['summary']['postings'] ?? null),
         ];
     }
 }

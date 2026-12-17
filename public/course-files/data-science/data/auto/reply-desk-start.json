@@ -1,0 +1,71 @@
+{
+  "name": "Reply desk",
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Douala"
+  },
+  "nodes": [
+    {
+      "id": "message-form",
+      "name": "Message form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "formTitle": "Write to Nkwen Traders",
+        "formDescription": "A person reads every message before we answer.",
+        "responseMode": "onReceived",
+        "options": {
+          "path": "message"
+        },
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Your name",
+              "fieldName": "customer",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Your message",
+              "fieldName": "message",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        }
+      },
+      "webhookId": "message-form-nkwen"
+    },
+    {
+      "id": "ask-the-ai",
+      "name": "Ask the AI",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Practice AI: simple word rules in the same form as a real answer. Use it when you have no key.\nconst text = $json.message;\nconst m = text.toLowerCase();\nconst has = (...w) => w.some(x => m.includes(x));\nlet topic = \"Other\";\nif (has(\"paid\", \"momo\", \"receipt\", \"invoice\", \"refund\")) topic = \"Payment\";\nelse if (has(\"rotten\", \"late\", \"broken\", \"wet\", \"open\", \"bad\")) topic = \"Complaint\";\nelse if (has(\"i want\", \"i need\", \"reserve\", \"order\")) topic = \"Order\";\nelse if (has(\"?\")) topic = \"Question\";\nlet draft = \"Thank you for your message. We have read it and a colleague is looking into it.\";\nif (has(\"how much\", \"price\", \"combien\")) draft = \"It costs 500 FCFA.\";   // on purpose: an invented price, as a real AI can do it\nconst answer = { topic, draft };\nreturn { json: { choices: [{ message: { content: JSON.stringify(answer) } }] } };"
+      }
+    }
+  ],
+  "connections": {
+    "Message form": {
+      "main": [
+        [
+          {
+            "node": "Ask the AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

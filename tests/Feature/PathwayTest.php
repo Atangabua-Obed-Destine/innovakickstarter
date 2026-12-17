@@ -99,6 +99,53 @@ class PathwayTest extends TestCase
         $this->assertSame(['card-back', 'card-core', 'card-front'], $flash->todaysCards($v, $this->track)->pluck('key')->sort()->values()->all());
     }
 
+    public function test_job_market_follows_the_fellows_own_pathway(): void
+    {
+        foreach (['core' => 'basics', 'back' => 'server', 'front' => 'screens', 'fs' => 'screens', 'team' => 'basics'] as $code => $skill) {
+            $this->a[$code]->update(['skills' => [$skill]]);
+        }
+        $file = database_path('data/job-market/software-test.json');
+        $skill = fn ($key, $label, $f) => ['key' => $key, 'label' => $label, 'frequency' => $f, 'curriculum' => ['skills' => [$key]], 'quotes' => []];
+        file_put_contents($file, json_encode(['track' => 'software-test', 'researched_on' => '2026-12-16', 'summary' => ['postings' => 20, 'by_market' => ['Africa' => 20]], 'postings' => [],
+            'roles' => [
+                ['key' => 'any-developer', 'title' => 'Any Developer', 'postings' => 10, 'skills' => ['basics' => 0.5, 'server' => 0.5, 'screens' => 0.5]],
+                ['key' => 'api-person', 'title' => 'API Person', 'postings' => 6, 'pathways' => ['backend'], 'skills' => ['basics' => 0.5, 'server' => 1, 'screens' => 0.5]],
+                ['key' => 'junior-frontend', 'title' => 'Junior Frontend', 'postings' => 4, 'skills' => ['basics' => 0.5, 'screens' => 1]],
+            ],
+            'skills' => [$skill('basics', 'Basics', 0.5), $skill('server', 'Server work', 0.3), $skill('screens', 'Screens', 0.3)]]));
+        try {
+            $market = app(\App\Services\JobMarketService::class);
+            // Choosing a pathway sets the role: named in the role's own list first, then by its key.
+            $u = $this->fellow();
+            $this->assertNotContains('server', array_column($market->readiness($u, $this->track)['beyond'], 'key'), 'Before choosing, nothing is ruled out.');
+            app(PathwayService::class)->choose($u, $this->track, 'backend');
+            $this->assertSame('api-person', $market->role($u, $this->track)['key']);
+
+            // Skills only another pathway teaches are listed apart and never lower the score.
+            $this->complete($u, 'core');
+            $this->complete($u, 'back');
+            $this->complete($u, 'team');
+            $ready = app(\App\Services\JobMarketService::class)->readiness($u->fresh(), $this->track);
+            $this->assertSame(['screens'], array_column($ready['beyond'], 'key'));
+            $this->assertSame(100, $ready['percent']);
+            $this->actingAs($u)->get(route('career.index'))->assertOk()->assertSee('Taught in another pathway');
+
+            // A minor from that pathway brings the skill back into the score.
+            $v = $this->fellow('backend', ['front']);
+            $this->assertContains('screens', array_column($market->readiness($v, $this->track)['taught'], 'key'));
+
+            // A pathway lesson is measured against that pathway's adverts, a shared one against all of them.
+            $this->a['front']->update(['skills' => ['screens']]);
+            $this->m['front']->update(['pathways' => ['frontend']]);
+            $why = $market->whyItMatters($this->track, $this->a['front']->fresh());
+            $this->assertSame(['Junior Frontend', 4, 1.0], [$why['role'], $why['postings'], $why['skill']['frequency']]);
+            $why = $market->whyItMatters($this->track, $this->a['core']->fresh());
+            $this->assertSame([null, 20, 0.5], [$why['role'], $why['postings'], $why['skill']['frequency']]);
+        } finally {
+            @unlink($file);
+        }
+    }
+
     public function test_tracks_without_pathways_behave_as_before(): void
     {
         $plain = Track::create(['name' => 'Plain', 'slug' => 'plain', 'category' => 'technical', 'description' => 'D.', 'is_active' => true]);

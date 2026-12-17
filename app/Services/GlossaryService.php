@@ -102,8 +102,28 @@ class GlossaryService
         $text = html_entity_decode(strip_tags((string) $activity->description . "\n" . (string) $activity->instructions), ENT_QUOTES | ENT_HTML5);
         $chapter = $this->chapterOf($activity);
 
+        // Pathway tracks: "chapter 10" is a different chapter on each pathway, so a lesson only shows words from
+        // the shared chapters and words that every reader of the lesson meets, and "new" means taught in exactly this chapter.
+        $unit = (int) ($activity->milestone?->sequence_order ?? 0);
+        $routes = $unit && app(PathwayService::class)->hasPathways($activity->track)
+            ? TrackMilestone::where('track_id', $activity->track_id)->where('is_active', true)->get(['sequence_order', 'pathways'])
+                ->mapWithKeys(fn ($m) => [(int) $m->sequence_order => (array) ($m->pathways ?? [])])->all()
+            : null;
+        $own = $routes[$unit] ?? [];
+        $known = function (array $units) use ($routes, $own, $unit) {
+            if (in_array($unit, $units, true) || array_filter($units, fn ($u) => !($routes[$u] ?? []))) {
+                return true;
+            }
+
+            return $own && !array_diff($own, array_merge(...array_map(fn ($u) => $routes[$u], $units)));
+        };
+
         $found = [];
         foreach ($terms as $t) {
+            $units = $routes !== null && $t['seq'] ? [$t['seq'], ...$t['also']] : null;
+            if ($units && !$known($units)) {
+                continue;
+            }
             $pos = null;
             foreach ([$t['term'], ...$t['aliases']] as $word) {
                 $p = $this->position($text, $word, $t['case_sensitive'], $t['not_before'] ?? []);
@@ -114,7 +134,7 @@ class GlossaryService
             if ($pos === null) {
                 continue;
             }
-            $new = $t['chapter'] === $chapter;
+            $new = $units ? in_array($unit, $units, true) : $t['chapter'] === $chapter;
             $everyday = in_array(mb_strtolower($t['term']), self::EVERYDAY, true);
             if ($everyday && !$new) {
                 continue;

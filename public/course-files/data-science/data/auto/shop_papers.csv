@@ -1,0 +1,25 @@
+SectionID,Paper,Section,Text,UpdatedOn
+R1.1,Returns and refunds,Time limit,Customers can return goods within 7 days after they bought them. They need the receipt. The goods must be closed and unused.,2026-09-01
+R1.2,Returns and refunds,Food that was open or spoiled,"If food was spoiled, open or past its date when we sold it, the customer gets the full money back on the same day, also without a receipt. The shop manager writes down the product and the date.",2026-09-01
+R1.3,Returns and refunds,How the money is paid back,"Cash purchases are paid back in cash. Mobile Money purchases are paid back to the same number, within 2 working days.",2026-09-01
+R1.4,Returns and refunds,What cannot be returned,"Bread, fresh vegetables and plantain cannot be returned, except when they were spoiled on the day of sale.",2026-09-01
+R1.5,Returns and refunds,Who decides,"The shop manager decides about refunds up to 25,000 FCFA. Above this amount, the head office decides.",2026-09-01
+R0.1,Returns and refunds,Time limit,"Customers can return goods within 3 days after they bought them, with the receipt.",2024-02-10
+D1.1,Delivery,Where we deliver,"We deliver inside Bamenda and to Bambili, Bambui and Santa. We do not deliver to other towns. Customers in Bafoussam collect their goods in the shop.",2026-10-15
+D1.2,Delivery,Price of delivery,"Delivery inside Bamenda costs 1,000 FCFA. Bambili, Bambui and Santa cost 2,500 FCFA. Orders above 100,000 FCFA are delivered free of charge.",2026-10-15
+D1.3,Delivery,When we deliver,"Orders that arrive before 11:00 are delivered on the same day, Monday to Saturday. Later orders come the next working day.",2026-10-15
+D1.4,Delivery,Nobody at home,"If nobody is at home, the driver calls once and waits 10 minutes. Then the goods go back to the shop. A second delivery costs the normal price again.",2026-10-15
+D1.5,Delivery,Damaged on the way,"The customer looks at the goods together with the driver. Damaged goods go back with the driver, and the customer does not pay for them.",2026-10-15
+P1.1,Paying,Ways to pay,"Customers can pay with cash, MTN Mobile Money or Orange Money. We do not take cheques or bank cards.",2026-08-20
+P1.2,Paying,Our Mobile Money name,"The name on our Mobile Money account is NKWEN TRADERS LTD. If another name appears, the customer should stop and call the shop.",2026-08-20
+P1.3,Paying,Codes and PIN,"Our staff never ask for a Mobile Money PIN or a code. If somebody does it, it is a thief. The customer should call the operator at once.",2026-08-20
+P1.4,Paying,Store credit,"Only customers with a loyalty card older than 6 months can buy on credit, up to 50,000 FCFA. The credit must be paid back within 30 days.",2026-08-20
+P1.5,Paying,Invoices for schools and companies,Schools and companies get an invoice with their own name. Please give the name when you order. We cannot change an invoice after 30 days.,2026-08-20
+O1.1,Opening hours,Normal hours,"All shops are open from Monday to Saturday, 7:30 to 19:00. On Sunday only the Commercial Avenue shop is open, from 9:00 to 14:00.",2026-11-30
+O1.2,Opening hours,Holidays,On 25 December and 1 January all shops are closed. On 24 and 31 December they close at 16:00.,2026-11-30
+L1.1,Loyalty card,How to get a card,The loyalty card is free. Customers ask at the cash desk and give their name and phone number.,2026-07-05
+L1.2,Loyalty card,Points,"Customers get 1 point for every 1,000 FCFA. 100 points are worth 2,000 FCFA in the shop. Points end after 12 months.",2026-07-05
+L1.3,Loyalty card,Lost card,A lost card is replaced free of charge. The points stay on the account if the customer knows the phone number.,2026-07-05
+S1.1,Keeping food safe,Milk powder,"Keep milk powder closed, dry and away from the sun. After opening, use it within 4 weeks. Do not buy a tin that is open or damaged.",2026-06-12
+S1.2,Keeping food safe,Tomato paste,"After opening, put tomato paste into a clean, closed box, keep it cold and use it within 5 days.",2026-06-12
+S1.3,Keeping food safe,Rice and beans,"Keep rice and beans in a closed container, dry and off the floor. They stay good for about one year.",2026-06-12

@@ -1,60 +1,103 @@
 {
   "track": "data-science",
-  "researched_on": "2026-11-25",
+  "researched_on": "2026-12-16",
   "summary": {
-    "postings": 52,
+    "postings": 103,
     "by_market": {
-      "US": 12,
-      "UK": 13,
-      "Remote": 8,
-      "Africa": 19
+      "Africa": 37,
+      "US": 29,
+      "UK": 25,
+      "Remote": 10,
+      "Other countries": 2
     },
     "employers": [
+      "Advanced Resource Managers (recruiting for a client)",
+      "Affirm",
+      "African Centre for Data Science & Analytics Ltd",
+      "African Energy Futures / African Climate Foundation",
       "Altius Group Ltd",
       "AstrikCoders",
+      "BCM One",
+      "Badger Holdings (Pty) Ltd",
       "Banco Plata, S.A., Institución de Banca Múltiple",
       "Barclays",
+      "Bestlab",
+      "BrighterMonday Uganda (recruiting; client not named)",
+      "Britam",
       "CI-CABLES PREMIUM",
+      "CipherSense AI",
       "Coinbase",
+      "Creative Process Digital",
       "Creditinfo West Africa",
+      "Cybix",
+      "DigitalXRAID Ltd (DXR Cyber)",
+      "Discovery Limited",
+      "EliteHelp Ltd",
       "Emergent Africa",
+      "Enova International",
       "Enveritas",
+      "Evolution Group (Pty) Ltd",
       "FanDuel",
       "GiveDirectly",
       "Gousto",
       "Guidehouse",
       "Gusto",
       "Hire Hangar",
+      "Hyre",
       "IDinsight",
       "Immediate Media",
+      "Innovations for Poverty Action (IPA)",
+      "Ipsos",
       "Isio Group",
       "Kpler",
       "Laterite",
       "Lloyds Banking Group",
+      "Lyft",
+      "Marshmallow",
       "Mass General Brigham (The General Hospital Corporation)",
       "Moko Home + Living",
+      "Moloco",
       "Mwanga Limited",
+      "NHS South Yorkshire Integrated Care Board",
       "NICE - The National Institute for Health and Care Excellence",
       "Nawy Real Estate",
+      "OUTsurance",
+      "OpenSesame",
       "Orange Business",
+      "Orascom Development Egypt",
+      "Pavago (for a client)",
+      "Pezesha",
       "Pinterest",
+      "PrizePicks",
+      "Prometeo Talent (recruiting for a US client)",
+      "Quora",
+      "Remote Raven",
+      "Revenue Analytics",
       "Riot Games",
+      "Roblox",
       "Route 101 Limited",
       "Salt South Africa (recruiting for a client)",
+      "Satalia (WPP)",
       "SavageOne",
       "Smartflow Technologies Limited",
+      "SoFi",
       "South Tyneside and Sunderland NHS Foundation Trust",
       "Spiralyze",
       "Stripe",
       "TRADING ECONOMICS",
       "TakaTaka Solutions",
+      "TeamAce Limited (recruiting)",
+      "Thales",
       "The Guardian (Guardian News & Media)",
+      "Tinder (Match Group)",
       "U.S. Department of Homeland Security - Citizenship and Immigration Services (USCIS)",
       "UN-Habitat (Quality of Life Initiative)",
       "UNFPA (West and Central Africa Regional Office)",
       "United Nations Department of Operational Support (Office of Supply Chain Management)",
+      "Upstart",
       "Veeva Systems",
       "Watu Credit",
+      "Waymo",
       "Zable (formerly Lendable)",
       "Zoox",
       "eHealth4everyone",
@@ -69,31 +112,42 @@
       "title": "Junior Data Analyst",
       "level": 1,
       "description": "Clean data, answer clear business questions with SQL, spreadsheets and Python, and report findings. The most common first data job.",
-      "postings": 43,
+      "postings": 50,
+      "pathways": [
+        "analytics"
+      ],
       "skills": {
-        "degree": 0.628,
-        "stakeholder_management": 0.233,
-        "sql": 0.605,
-        "communication": 0.744,
-        "etl": 0.093,
-        "problem_solving": 0.558,
-        "business_acumen": 0.093,
-        "bi_dashboards": 0.535,
-        "spreadsheets": 0.558,
-        "python": 0.372,
-        "attention_to_detail": 0.372,
-        "machine_learning": 0.047,
-        "git": 0.093,
-        "r": 0.163,
-        "statistics": 0.279,
-        "data_cleaning": 0.186,
-        "visualization": 0.233,
-        "cloud_data": 0.07,
-        "pandas": 0.047,
-        "portfolio": 0.023,
-        "data_modeling": 0.07,
-        "french": 0.07,
-        "ab_testing": 0.023
+        "sql": 0.66,
+        "stakeholder_management": 0.32,
+        "etl": 0.1,
+        "degree": 0.64,
+        "problem_solving": 0.52,
+        "communication": 0.78,
+        "spreadsheets": 0.48,
+        "bi_dashboards": 0.54,
+        "business_acumen": 0.16,
+        "python": 0.46,
+        "attention_to_detail": 0.34,
+        "machine_learning": 0.12,
+        "git": 0.08,
+        "statistics": 0.36,
+        "r": 0.16,
+        "data_cleaning": 0.18,
+        "visualization": 0.24,
+        "cloud_data": 0.08,
+        "pandas": 0.06,
+        "portfolio": 0.04,
+        "data_modeling": 0.08,
+        "french": 0.06,
+        "ab_testing": 0.04,
+        "model_evaluation": 0.06,
+        "scikit_learn": 0.02,
+        "forecasting": 0.04,
+        "model_deployment": 0.02,
+        "responsible_use": 0.02,
+        "feature_engineering": 0.02,
+        "llm": 0.02,
+        "apis": 0.02
       }
     },
     {
@@ -102,47 +156,134 @@
       "level": 2,
       "description": "Build and maintain dashboards and reports that managers use every day.",
       "postings": 4,
+      "pathways": [],
       "skills": {
+        "problem_solving": 0.75,
+        "statistics": 0.5,
+        "sql": 0.75,
+        "visualization": 0.5,
         "python": 0.5,
         "degree": 0.75,
         "bi_dashboards": 0.5,
         "portfolio": 0.25,
-        "sql": 0.75,
         "communication": 1.0,
-        "visualization": 0.5,
-        "problem_solving": 0.75,
-        "statistics": 0.5,
         "git": 0.25,
         "etl": 0.25,
-        "attention_to_detail": 0.25,
         "spreadsheets": 0.25,
-        "business_acumen": 0.25,
-        "stakeholder_management": 0.25
+        "attention_to_detail": 0.25,
+        "stakeholder_management": 0.25,
+        "business_acumen": 0.25
+      }
+    },
+    {
+      "key": "automation-specialist",
+      "title": "AI Automation Specialist",
+      "level": 3,
+      "description": "Remove repeated work with automations and AI models, and make sure the results are right. A new job: only 11 adverts, so read these percentages as a rough guide.",
+      "postings": 11,
+      "pathways": [
+        "ai"
+      ],
+      "skills": {
+        "responsible_use": 0.273,
+        "llm": 0.636,
+        "prompt_engineering": 0.727,
+        "stakeholder_management": 0.455,
+        "agents": 0.364,
+        "workflow_automation": 1.0,
+        "python": 0.455,
+        "problem_solving": 0.636,
+        "communication": 0.909,
+        "portfolio": 0.182,
+        "attention_to_detail": 0.364,
+        "model_evaluation": 0.182,
+        "machine_learning": 0.091,
+        "sql": 0.182,
+        "git": 0.091,
+        "degree": 0.091,
+        "ai_coding_tools": 0.273,
+        "monitoring": 0.182,
+        "apis": 0.273,
+        "javascript_typescript": 0.091,
+        "rag": 0.091,
+        "etl": 0.091
       }
     },
     {
       "key": "junior-data-scientist",
       "title": "Junior Data Scientist",
-      "level": 3,
-      "description": "Deeper statistics and first predictive models, usually after some analyst experience.",
-      "postings": 5,
+      "level": 4,
+      "description": "Statistics and prediction models that help a company decide. Many adverts ask for a degree in a field that uses numbers.",
+      "postings": 30,
+      "pathways": [
+        "ml"
+      ],
       "skills": {
-        "python": 1.0,
-        "r": 0.8,
-        "machine_learning": 0.6,
-        "business_acumen": 0.2,
-        "degree": 0.8,
-        "sql": 1.0,
-        "communication": 0.8,
-        "problem_solving": 0.8,
-        "statistics": 1.0,
-        "data_cleaning": 0.2,
-        "attention_to_detail": 0.2,
-        "visualization": 0.6,
-        "bi_dashboards": 0.4,
-        "stakeholder_management": 0.2,
-        "cloud_data": 0.2,
-        "pandas": 0.2
+        "statistics": 0.8,
+        "machine_learning": 0.8,
+        "sql": 0.9,
+        "r": 0.467,
+        "degree": 0.767,
+        "python": 0.9,
+        "problem_solving": 0.4,
+        "business_acumen": 0.3,
+        "communication": 0.867,
+        "attention_to_detail": 0.233,
+        "data_cleaning": 0.533,
+        "visualization": 0.467,
+        "stakeholder_management": 0.5,
+        "bi_dashboards": 0.533,
+        "cloud_data": 0.4,
+        "pandas": 0.1,
+        "git": 0.233,
+        "spreadsheets": 0.133,
+        "portfolio": 0.233,
+        "apis": 0.033,
+        "llm": 0.167,
+        "french": 0.033,
+        "deep_learning": 0.133,
+        "etl": 0.267,
+        "feature_engineering": 0.267,
+        "model_evaluation": 0.4,
+        "ab_testing": 0.2,
+        "scikit_learn": 0.167,
+        "spark": 0.1,
+        "responsible_use": 0.133,
+        "causal_inference": 0.067,
+        "forecasting": 0.1,
+        "mlops": 0.1,
+        "model_deployment": 0.133
+      }
+    },
+    {
+      "key": "machine-learning-engineer",
+      "title": "Machine Learning Engineer",
+      "level": 5,
+      "description": "Builds models into real products. Adverts ask for deep learning and software skills that go beyond this program, so see it as a later step.",
+      "postings": 8,
+      "pathways": [],
+      "skills": {
+        "problem_solving": 0.375,
+        "feature_engineering": 0.375,
+        "model_evaluation": 0.625,
+        "scikit_learn": 0.25,
+        "model_deployment": 0.75,
+        "responsible_use": 0.375,
+        "data_cleaning": 0.375,
+        "communication": 0.125,
+        "machine_learning": 1.0,
+        "deep_learning": 0.875,
+        "mlops": 0.625,
+        "python": 0.75,
+        "portfolio": 0.375,
+        "cloud_data": 0.5,
+        "statistics": 0.125,
+        "degree": 0.75,
+        "llm": 0.375,
+        "etl": 0.25,
+        "spark": 0.125,
+        "attention_to_detail": 0.125,
+        "apis": 0.125
       }
     }
   ],
@@ -175,7 +316,17 @@
     {
       "icon": "🤖",
       "title": "Employers expect you to use AI tools well",
-      "text": "About a third of US and UK adverts mentioned using AI tools responsibly. Using them openly and checking their work, as this program asks, is the habit they want."
+      "text": "About a third of the US and UK adverts we read in November mentioned using AI tools responsibly. Using them openly and checking their work, as this program asks, is the habit they want."
+    },
+    {
+      "icon": "🔮",
+      "title": "Data scientist first, machine learning engineer later",
+      "text": "24 of the 30 data scientist adverts asked for machine learning, and 27 asked for SQL. 7 of the 8 machine learning engineer adverts asked for deep learning. 23 of the 30 data scientist adverts listed a degree, so check that line first."
+    },
+    {
+      "icon": "⚙️",
+      "title": "Automation jobs look at what you built",
+      "text": "All 11 automation adverts asked for workflow automation and only 1 listed a technical degree. One employer wrote \"no CV needed\" and gave a two-hour task instead. Keep your automations ready to show. Most of these jobs were tied to another country, so also think about local businesses as clients."
     }
   ],
   "skills": [
@@ -183,14 +334,14 @@
       "key": "communication",
       "label": "Communicating results",
       "why": "Explaining findings simply to people who are not technical, in writing and in person.",
-      "frequency": 0.769,
-      "count": 40,
+      "frequency": 0.777,
+      "count": 80,
       "quotes": [
         {
-          "text": "Experience communicating and collaborating with multidisciplinary stakeholders in a team environment",
-          "company": "Stripe",
-          "market": "US",
-          "url": "https://stripe.com/jobs/search?gh_jid=8194291"
+          "text": "Excellent written and oral communication skills in English.",
+          "company": "Laterite",
+          "market": "Africa",
+          "url": "https://reliefweb.int/job/4235954/research-analyst"
         },
         {
           "text": "Proven experience preparing and presenting reports and dashboards for varied audiences, with specific examples demonstrating your role, the audience, and the impact.",
@@ -199,16 +350,16 @@
           "url": "https://www.jobs.nhs.uk/candidate/jobadvert/G9907-26-0025"
         },
         {
+          "text": "Experience communicating and collaborating with multidisciplinary stakeholders in a team environment",
+          "company": "Stripe",
+          "market": "US",
+          "url": "https://stripe.com/jobs/search?gh_jid=8194291"
+        },
+        {
           "text": "Excellent verbal and written proficiency in English",
           "company": "Enveritas",
           "market": "Remote",
           "url": "https://dynamitejobs.com/company/enveritas/remote-job/junior-data-analyst-africa"
-        },
-        {
-          "text": "Excellent written and oral communication skills in English.",
-          "company": "Laterite",
-          "market": "Africa",
-          "url": "https://reliefweb.int/job/4235954/research-analyst"
         }
       ],
       "curriculum": {
@@ -221,14 +372,14 @@
       "key": "sql",
       "label": "SQL",
       "why": "Getting data out of company databases yourself, without waiting for an engineer.",
-      "frequency": 0.654,
-      "count": 34,
+      "frequency": 0.631,
+      "count": 65,
       "quotes": [
         {
-          "text": "Experience with SQL",
-          "company": "Stripe",
-          "market": "US",
-          "url": "https://stripe.com/jobs/search?gh_jid=8194291"
+          "text": "knowledge of SQL, Power BI, or other data analysis tools is an advantage.",
+          "company": "iRecruiters Africa Limited (recruiting for a client)",
+          "market": "Africa",
+          "url": "https://www.myjobmag.com/job/data-analyst-irecruiters-africa-limited-1"
         },
         {
           "text": "Solid foundational SQL skills with the ability to query, filter, aggregate, and join complex tables efficiently.",
@@ -237,16 +388,16 @@
           "url": "https://jobs.lever.co/kpler/caa9dbc6-f48f-437b-994f-64d233010da7"
         },
         {
+          "text": "Experience with SQL",
+          "company": "Stripe",
+          "market": "US",
+          "url": "https://stripe.com/jobs/search?gh_jid=8194291"
+        },
+        {
           "text": "Basic knowledge of Excel and an interest in SQL and BI tools",
           "company": "Hire Hangar",
           "market": "Remote",
           "url": "https://himalayas.app/companies/hire-hangar/jobs/junior-data-analyst-2593566728"
-        },
-        {
-          "text": "knowledge of SQL, Power BI, or other data analysis tools is an advantage.",
-          "company": "iRecruiters Africa Limited (recruiting for a client)",
-          "market": "Africa",
-          "url": "https://www.myjobmag.com/job/data-analyst-irecruiters-africa-limited-1"
         }
       ],
       "curriculum": {
@@ -259,14 +410,14 @@
       "key": "degree",
       "label": "A degree",
       "why": "Many adverts list a degree (often \"or equivalent experience\"). A strong portfolio helps where it is flexible.",
-      "frequency": 0.654,
-      "count": 34,
+      "frequency": 0.631,
+      "count": 65,
       "quotes": [
         {
-          "text": "Enrolled in a quantitative Bachelor's or Master's degree program (e.g. Data Analytics, Statistics, Economics, Mathematics, etc.) with the expectation of graduating in December 2027 or spring/summer 2028",
-          "company": "Stripe",
-          "market": "US",
-          "url": "https://stripe.com/jobs/search?gh_jid=8194291"
+          "text": "A completed Master’s degree in Economics, Public Health, Development, statistics, or related fields.",
+          "company": "Laterite",
+          "market": "Africa",
+          "url": "https://reliefweb.int/job/4235954/research-analyst"
         },
         {
           "text": "Bachelor's degree (or higher) in a quantitative field such as Economics, Computer Science, Statistics, Business, or equivalent practical experience.",
@@ -275,32 +426,70 @@
           "url": "https://jobs.lever.co/kpler/caa9dbc6-f48f-437b-994f-64d233010da7"
         },
         {
+          "text": "Enrolled in a quantitative Bachelor's or Master's degree program (e.g. Data Analytics, Statistics, Economics, Mathematics, etc.) with the expectation of graduating in December 2027 or spring/summer 2028",
+          "company": "Stripe",
+          "market": "US",
+          "url": "https://stripe.com/jobs/search?gh_jid=8194291"
+        },
+        {
           "text": "Bachelor's degree and excellent academic record related to development studies, economics, business, statistics, plant science, forestry, or other relevant disciplines with relevant professional experience",
           "company": "Enveritas",
           "market": "Remote",
           "url": "https://dynamitejobs.com/company/enveritas/remote-job/junior-data-analyst-africa"
-        },
-        {
-          "text": "A completed Master’s degree in Economics, Public Health, Development, statistics, or related fields.",
-          "company": "Laterite",
-          "market": "Africa",
-          "url": "https://reliefweb.int/job/4235954/research-analyst"
         }
       ],
       "kind": "info"
     },
     {
-      "key": "problem_solving",
-      "label": "Problem solving",
-      "why": "Breaking a vague business question into steps you can answer with data.",
-      "frequency": 0.596,
-      "count": 31,
+      "key": "python",
+      "label": "Python",
+      "why": "Automating analysis and working with data too big or messy for a spreadsheet.",
+      "frequency": 0.612,
+      "count": 63,
       "quotes": [
         {
-          "text": "experience solving analytical problems using quantitative approaches including in the fields of Machine Learning, Statistical Modeling, Forecasting, Econometrics or other related fields",
+          "text": "Additional software skills, such as knowledge of R or Python.",
+          "company": "Laterite",
+          "market": "Africa",
+          "url": "https://reliefweb.int/job/4235954/research-analyst"
+        },
+        {
+          "text": "Practical familiarity with Python, GitHub, and spreadsheet tools (Excel or Google Sheets) for data manipulation and profiling.",
+          "company": "Kpler",
+          "market": "UK",
+          "url": "https://jobs.lever.co/kpler/caa9dbc6-f48f-437b-994f-64d233010da7"
+        },
+        {
+          "text": "Ability to manipulate large data sets with high dimensionality and complexity; fluency in SQL and a scripting language (Python or R)",
           "company": "Pinterest",
           "market": "US",
           "url": "https://www.pinterestcareers.com/jobs/?gh_jid=8140389"
+        },
+        {
+          "text": "knowledge of Python or other programming languages beneficial but not required",
+          "company": "Enveritas",
+          "market": "Remote",
+          "url": "https://dynamitejobs.com/company/enveritas/remote-job/junior-data-analyst-africa"
+        }
+      ],
+      "curriculum": {
+        "skills": [
+          "python"
+        ]
+      }
+    },
+    {
+      "key": "problem_solving",
+      "label": "Problem solving",
+      "why": "Breaking a vague business question into steps you can answer with data.",
+      "frequency": 0.495,
+      "count": 51,
+      "quotes": [
+        {
+          "text": "Strong analytical, logical reasoning, and problem-solving abilities.",
+          "company": "iRecruiters Africa Limited (recruiting for a client)",
+          "market": "Africa",
+          "url": "https://www.myjobmag.com/job/data-analyst-irecruiters-africa-limited-1"
         },
         {
           "text": "Meticulous attention to detail, strong problem-solving skills, and a desire to take end-to-end ownership of data accuracy.",
@@ -309,16 +498,16 @@
           "url": "https://jobs.lever.co/kpler/caa9dbc6-f48f-437b-994f-64d233010da7"
         },
         {
+          "text": "experience solving analytical problems using quantitative approaches including in the fields of Machine Learning, Statistical Modeling, Forecasting, Econometrics or other related fields",
+          "company": "Pinterest",
+          "market": "US",
+          "url": "https://www.pinterestcareers.com/jobs/?gh_jid=8140389"
+        },
+        {
           "text": "Excellent communication and analytical skills; flexible problem-solving attitude",
           "company": "Enveritas",
           "market": "Remote",
           "url": "https://dynamitejobs.com/company/enveritas/remote-job/junior-data-analyst-africa"
-        },
-        {
-          "text": "Strong analytical, logical reasoning, and problem-solving abilities.",
-          "company": "iRecruiters Africa Limited (recruiting for a client)",
-          "market": "Africa",
-          "url": "https://www.myjobmag.com/job/data-analyst-irecruiters-africa-limited-1"
         }
       ],
       "curriculum": {
@@ -332,17 +521,55 @@
       }
     },
     {
+      "key": "statistics",
+      "label": "Statistics",
+      "why": "Knowing whether a change is real or just noise, and saying how sure you are.",
+      "frequency": 0.437,
+      "count": 45,
+      "quotes": [
+        {
+          "text": "A completed Master’s degree in Economics, Public Health, Development, statistics, or related fields.",
+          "company": "Laterite",
+          "market": "Africa",
+          "url": "https://reliefweb.int/job/4235954/research-analyst"
+        },
+        {
+          "text": "Data analysis skills and knowledge of statistical principles.",
+          "company": "South Tyneside and Sunderland NHS Foundation Trust",
+          "market": "UK",
+          "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9155-CRAC-0426-16"
+        },
+        {
+          "text": "Master's degree in statistics, mathematics, economics, applied sciences, computer science or related field.",
+          "company": "Pinterest",
+          "market": "US",
+          "url": "https://www.pinterestcareers.com/jobs/?gh_jid=8140389"
+        },
+        {
+          "text": "We seek candidates with relevant coursework in Computer Science, Economics, Statistics, Operations Research, Engineering, Mathematics, Data Visualization, or Analytics.",
+          "company": "United Nations Department of Operational Support (Office of Supply Chain Management)",
+          "market": "Remote",
+          "url": "https://www.unjobnet.org/jobs/detail/un-dos-intern-data-research-89787918"
+        }
+      ],
+      "curriculum": {
+        "skills": [
+          "statistics"
+        ]
+      }
+    },
+    {
       "key": "bi_dashboards",
       "label": "Dashboards (Tableau, Power BI, Looker)",
       "why": "Dashboards let managers answer their own questions every day.",
-      "frequency": 0.519,
-      "count": 27,
+      "frequency": 0.437,
+      "count": 45,
       "quotes": [
         {
-          "text": "Familiarity with SQL and at least one analytics or visualization tool such as Tableau, Looker or Power BI gained through coursework, projects or internships.",
-          "company": "Pinterest",
-          "market": "US",
-          "url": "https://www.pinterestcareers.com/jobs/?gh_jid=8214783"
+          "text": "knowledge of SQL, Power BI, or other data analysis tools is an advantage.",
+          "company": "iRecruiters Africa Limited (recruiting for a client)",
+          "market": "Africa",
+          "url": "https://www.myjobmag.com/job/data-analyst-irecruiters-africa-limited-1"
         },
         {
           "text": "Working experience with modern BI visualisation tools such as Looker, Tableau, or Power BI.",
@@ -351,16 +578,16 @@
           "url": "https://jobs.lever.co/kpler/caa9dbc6-f48f-437b-994f-64d233010da7"
         },
         {
+          "text": "Familiarity with SQL and at least one analytics or visualization tool such as Tableau, Looker or Power BI gained through coursework, projects or internships.",
+          "company": "Pinterest",
+          "market": "US",
+          "url": "https://www.pinterestcareers.com/jobs/?gh_jid=8214783"
+        },
+        {
           "text": "Familiarity with: Data Visualization, dashboard and performance optimization; Automatization of streamlined workflows; Data management techniques, quantitative analysis and methods.",
           "company": "United Nations Department of Operational Support (Office of Supply Chain Management)",
           "market": "Remote",
           "url": "https://www.unjobnet.org/jobs/detail/un-dos-intern-data-research-89787918"
-        },
-        {
-          "text": "knowledge of SQL, Power BI, or other data analysis tools is an advantage.",
-          "company": "iRecruiters Africa Limited (recruiting for a client)",
-          "market": "Africa",
-          "url": "https://www.myjobmag.com/job/data-analyst-irecruiters-africa-limited-1"
         }
       ],
       "curriculum": {
@@ -371,7 +598,7 @@
           "Dashboard"
         ]
       },
-      "note": "We teach this with Looker Studio and Google Sheets; Power BI and Tableau work the same way. Free resources: Microsoft Learn: Power BI (free), Tableau Public how-to videos (free).",
+      "note": "Chapter 7 teaches this with Data Studio (the new name of Looker Studio) and the Data Analytics pathway adds Power BI. Tableau works in a similar way.",
       "beyond": [
         {
           "title": "Microsoft Learn: Power BI (free)",
@@ -384,17 +611,130 @@
       ]
     },
     {
+      "key": "machine_learning",
+      "label": "Machine learning",
+      "why": "Teaching a computer to predict from past records.",
+      "frequency": 0.379,
+      "count": 39,
+      "quotes": [
+        {
+          "text": "Strong proficiency in programming languages such as Python, R, or Java, with experience in data manipulation libraries (e.g., Pandas, NumPy) and machine learning frameworks (e.g., scikit-learn, TensorFlow, PyTorch).",
+          "company": "SavageOne",
+          "market": "Africa",
+          "url": "https://himalayas.app/companies/savageone/jobs/junior-data-scientist"
+        },
+        {
+          "text": "Qualified in a statistical discipline or have experience of applying statistical model to complex problems.",
+          "company": "NHS South Yorkshire Integrated Care Board",
+          "market": "UK",
+          "url": "https://www.jobs.nhs.uk/candidate/jobadvert/D9133-2014"
+        },
+        {
+          "text": "experience solving analytical problems using quantitative approaches including in the fields of Machine Learning, Statistical Modeling, Forecasting, Econometrics or other related fields",
+          "company": "Pinterest",
+          "market": "US",
+          "url": "https://www.pinterestcareers.com/jobs/?gh_jid=8140389"
+        },
+        {
+          "text": "Familiarity with modeling libraries such as scikit-learn or statsmodels to build and evaluate predictive or statistical matching models.",
+          "company": "Prometeo Talent (recruiting for a US client)",
+          "market": "Remote",
+          "url": "https://himalayas.app/companies/prometeo-talent/jobs/machine-learning-analyst-100-remote-latam"
+        }
+      ],
+      "curriculum": {
+        "skills": [
+          "machine_learning"
+        ]
+      }
+    },
+    {
+      "key": "stakeholder_management",
+      "label": "Working with stakeholders",
+      "why": "Understanding what the business really needs and keeping people informed.",
+      "frequency": 0.359,
+      "count": 37,
+      "quotes": [
+        {
+          "text": "Strong collaboration and stakeholder engagement skills.",
+          "company": "Emergent Africa",
+          "market": "Africa",
+          "url": "https://emergent.africa/careers/junior-data-analyst/"
+        },
+        {
+          "text": "Demonstrates clear written and verbal communication, including the ability to explain analysis to non-technical stakeholders",
+          "company": "Gousto",
+          "market": "UK",
+          "url": "https://jobs.mmc.vc/companies/gousto/jobs/86828213-junior-data-analyst"
+        },
+        {
+          "text": "Experience communicating and collaborating with multidisciplinary stakeholders in a team environment",
+          "company": "Stripe",
+          "market": "US",
+          "url": "https://stripe.com/jobs/search?gh_jid=8194291"
+        },
+        {
+          "text": "Experience collaborating with cross-functional teams (e.g., programs/operations, product, or research) and external partners to implement projects and solve problems",
+          "company": "GiveDirectly",
+          "market": "Remote",
+          "url": "https://job-boards.greenhouse.io/givedirectly/jobs/4743156005"
+        }
+      ],
+      "curriculum": {
+        "skills": [
+          "communication"
+        ],
+        "types": [
+          "case_study"
+        ]
+      }
+    },
+    {
+      "key": "attention_to_detail",
+      "label": "Attention to detail",
+      "why": "Checking your own numbers before anyone else does: practised in every self-check.",
+      "frequency": 0.291,
+      "count": 30,
+      "quotes": [
+        {
+          "text": "Exceptional attention to detail, organizational skills, and ability to manage multiple reports.",
+          "company": "Smartflow Technologies Limited",
+          "market": "Africa",
+          "url": "https://www.myjobmag.com/job/graduate-trainee-business-intelligence-data-analyst-smartflow-technologies-limited"
+        },
+        {
+          "text": "Meticulous attention to detail, strong problem-solving skills, and a desire to take end-to-end ownership of data accuracy.",
+          "company": "Kpler",
+          "market": "UK",
+          "url": "https://jobs.lever.co/kpler/caa9dbc6-f48f-437b-994f-64d233010da7"
+        },
+        {
+          "text": "Meticulous Attention to Detail: Exceptional precision and a commitment to rigorous quality control. You take pride in catching small errors before they impact the final product.",
+          "company": "Veeva Systems",
+          "market": "US",
+          "url": "https://jobs.lever.co/veeva/28c47d34-3ad6-4485-85a9-686b4239b9ea"
+        },
+        {
+          "text": "Great attention to detail and time management",
+          "company": "Hire Hangar",
+          "market": "Remote",
+          "url": "https://himalayas.app/companies/hire-hangar/jobs/junior-data-analyst-2593566728"
+        }
+      ],
+      "kind": "info"
+    },
+    {
       "key": "spreadsheets",
       "label": "Excel / Google Sheets",
       "why": "Still the tool every team shares: pivot tables, lookups and clean sheets.",
-      "frequency": 0.481,
-      "count": 25,
+      "frequency": 0.282,
+      "count": 29,
       "quotes": [
         {
-          "text": "Proficiency with Excel or Google Sheets to organize data, conduct analysis or build basic models.",
-          "company": "Pinterest",
-          "market": "US",
-          "url": "https://www.pinterestcareers.com/jobs/?gh_jid=8214783"
+          "text": "Proficiency in Microsoft Excel and data reporting tools.",
+          "company": "Smartflow Technologies Limited",
+          "market": "Africa",
+          "url": "https://www.myjobmag.com/job/graduate-trainee-business-intelligence-data-analyst-smartflow-technologies-limited"
         },
         {
           "text": "Practical familiarity with Python, GitHub, and spreadsheet tools (Excel or Google Sheets) for data manipulation and profiling.",
@@ -403,16 +743,16 @@
           "url": "https://jobs.lever.co/kpler/caa9dbc6-f48f-437b-994f-64d233010da7"
         },
         {
+          "text": "Proficiency with Excel or Google Sheets to organize data, conduct analysis or build basic models.",
+          "company": "Pinterest",
+          "market": "US",
+          "url": "https://www.pinterestcareers.com/jobs/?gh_jid=8214783"
+        },
+        {
           "text": "Basic knowledge of Excel and an interest in SQL and BI tools",
           "company": "Hire Hangar",
           "market": "Remote",
           "url": "https://himalayas.app/companies/hire-hangar/jobs/junior-data-analyst-2593566728"
-        },
-        {
-          "text": "Proficiency in Microsoft Excel and data reporting tools.",
-          "company": "Smartflow Technologies Limited",
-          "market": "Africa",
-          "url": "https://www.myjobmag.com/job/graduate-trainee-business-intelligence-data-analyst-smartflow-technologies-limited"
         }
       ],
       "curriculum": {
@@ -427,93 +767,17 @@
       }
     },
     {
-      "key": "python",
-      "label": "Python",
-      "why": "Automating analysis and working with data too big or messy for a spreadsheet.",
-      "frequency": 0.442,
-      "count": 23,
+      "key": "data_cleaning",
+      "label": "Data cleaning",
+      "why": "Real data is messy: fixing it carefully is most of the job.",
+      "frequency": 0.272,
+      "count": 28,
       "quotes": [
         {
-          "text": "Ability to manipulate large data sets with high dimensionality and complexity; fluency in SQL and a scripting language (Python or R)",
-          "company": "Pinterest",
-          "market": "US",
-          "url": "https://www.pinterestcareers.com/jobs/?gh_jid=8140389"
-        },
-        {
-          "text": "Practical familiarity with Python, GitHub, and spreadsheet tools (Excel or Google Sheets) for data manipulation and profiling.",
-          "company": "Kpler",
-          "market": "UK",
-          "url": "https://jobs.lever.co/kpler/caa9dbc6-f48f-437b-994f-64d233010da7"
-        },
-        {
-          "text": "knowledge of Python or other programming languages beneficial but not required",
-          "company": "Enveritas",
-          "market": "Remote",
-          "url": "https://dynamitejobs.com/company/enveritas/remote-job/junior-data-analyst-africa"
-        },
-        {
-          "text": "Additional software skills, such as knowledge of R or Python.",
-          "company": "Laterite",
+          "text": "Minimum of 1 year of working experience in scripting/coding for data cleaning and analysis",
+          "company": "eHealth4everyone",
           "market": "Africa",
-          "url": "https://reliefweb.int/job/4235954/research-analyst"
-        }
-      ],
-      "curriculum": {
-        "skills": [
-          "python"
-        ]
-      }
-    },
-    {
-      "key": "statistics",
-      "label": "Statistics",
-      "why": "Knowing whether a change is real or just noise, and saying how sure you are.",
-      "frequency": 0.365,
-      "count": 19,
-      "quotes": [
-        {
-          "text": "Master's degree in statistics, mathematics, economics, applied sciences, computer science or related field.",
-          "company": "Pinterest",
-          "market": "US",
-          "url": "https://www.pinterestcareers.com/jobs/?gh_jid=8140389"
-        },
-        {
-          "text": "Data analysis skills and knowledge of statistical principles.",
-          "company": "South Tyneside and Sunderland NHS Foundation Trust",
-          "market": "UK",
-          "url": "https://www.jobs.nhs.uk/candidate/jobadvert/C9155-CRAC-0426-16"
-        },
-        {
-          "text": "We seek candidates with relevant coursework in Computer Science, Economics, Statistics, Operations Research, Engineering, Mathematics, Data Visualization, or Analytics.",
-          "company": "United Nations Department of Operational Support (Office of Supply Chain Management)",
-          "market": "Remote",
-          "url": "https://www.unjobnet.org/jobs/detail/un-dos-intern-data-research-89787918"
-        },
-        {
-          "text": "A completed Master’s degree in Economics, Public Health, Development, statistics, or related fields.",
-          "company": "Laterite",
-          "market": "Africa",
-          "url": "https://reliefweb.int/job/4235954/research-analyst"
-        }
-      ],
-      "curriculum": {
-        "skills": [
-          "statistics"
-        ]
-      }
-    },
-    {
-      "key": "attention_to_detail",
-      "label": "Attention to detail",
-      "why": "Checking your own numbers before anyone else does: practised in every self-check.",
-      "frequency": 0.346,
-      "count": 18,
-      "quotes": [
-        {
-          "text": "Meticulous Attention to Detail: Exceptional precision and a commitment to rigorous quality control. You take pride in catching small errors before they impact the final product.",
-          "company": "Veeva Systems",
-          "market": "US",
-          "url": "https://jobs.lever.co/veeva/28c47d34-3ad6-4485-85a9-686b4239b9ea"
+          "url": "https://www.myjobmag.com/job/data-analyst-scripting-vba-ehealth4everyone-1"
         },
         {
           "text": "Meticulous attention to detail, strong problem-solving skills, and a desire to take end-to-end ownership of data accuracy.",
@@ -522,32 +786,36 @@
           "url": "https://jobs.lever.co/kpler/caa9dbc6-f48f-437b-994f-64d233010da7"
         },
         {
-          "text": "Great attention to detail and time management",
-          "company": "Hire Hangar",
-          "market": "Remote",
-          "url": "https://himalayas.app/companies/hire-hangar/jobs/junior-data-analyst-2593566728"
+          "text": "GS-07: one (1) year of specialized experience ... Assisting with the collection, cleaning, and organization of data for analysis; Supporting data analysis using statistical methods and software tools under supervision; P",
+          "company": "U.S. Department of Homeland Security - Citizenship and Immigration Services (USCIS)",
+          "market": "US",
+          "url": "https://www.usajobs.gov/job/866941000"
         },
         {
-          "text": "Exceptional attention to detail, organizational skills, and ability to manage multiple reports.",
-          "company": "Smartflow Technologies Limited",
-          "market": "Africa",
-          "url": "https://www.myjobmag.com/job/graduate-trainee-business-intelligence-data-analyst-smartflow-technologies-limited"
+          "text": "1-2 years experience managing and conducting quantitative and qualitative research with strong data quality management knowledge is highly desirable",
+          "company": "Enveritas",
+          "market": "Remote",
+          "url": "https://dynamitejobs.com/company/enveritas/remote-job/junior-data-analyst-africa"
         }
       ],
-      "kind": "info"
+      "curriculum": {
+        "skills": [
+          "cleaning"
+        ]
+      }
     },
     {
       "key": "visualization",
       "label": "Charts & visualisation",
       "why": "One clear, honest chart makes a decision easy.",
-      "frequency": 0.288,
-      "count": 15,
+      "frequency": 0.272,
+      "count": 28,
       "quotes": [
         {
-          "text": "Experience using Tableau or other data visualization tools to build dashboards, reports, or interactive visualizations.",
-          "company": "Riot Games",
-          "market": "US",
-          "url": "https://www.riotgames.com/en/work-with-us/job/8356372?gh_jid=8356372"
+          "text": "Knowledge of Power BI, Tableau, or other data visualization tools",
+          "company": "Mwanga Limited",
+          "market": "Africa",
+          "url": "https://www.hotnigerianjobs.com/print/920416/"
         },
         {
           "text": "Proven experience using Power BI for data visualisation and reporting, evidenced through examples of dashboards or reports you have created and how they were used.",
@@ -556,16 +824,16 @@
           "url": "https://www.jobs.nhs.uk/candidate/jobadvert/G9907-26-0025"
         },
         {
+          "text": "Experience using Tableau or other data visualization tools to build dashboards, reports, or interactive visualizations.",
+          "company": "Riot Games",
+          "market": "US",
+          "url": "https://www.riotgames.com/en/work-with-us/job/8356372?gh_jid=8356372"
+        },
+        {
           "text": "We seek candidates with relevant coursework in Computer Science, Economics, Statistics, Operations Research, Engineering, Mathematics, Data Visualization, or Analytics.",
           "company": "United Nations Department of Operational Support (Office of Supply Chain Management)",
           "market": "Remote",
           "url": "https://www.unjobnet.org/jobs/detail/un-dos-intern-data-research-89787918"
-        },
-        {
-          "text": "Knowledge of Power BI, Tableau, or other data visualization tools",
-          "company": "Mwanga Limited",
-          "market": "Africa",
-          "url": "https://www.hotnigerianjobs.com/print/920416/"
         }
       ],
       "curriculum": {
@@ -575,43 +843,44 @@
       }
     },
     {
-      "key": "stakeholder_management",
-      "label": "Working with stakeholders",
-      "why": "Understanding what the business really needs and keeping people informed.",
-      "frequency": 0.231,
-      "count": 12,
+      "key": "model_evaluation",
+      "label": "Measuring how good a model is",
+      "why": "Proving how often a model or an AI answer is right, before anyone relies on it.",
+      "frequency": 0.214,
+      "count": 22,
       "quotes": [
         {
-          "text": "Experience communicating and collaborating with multidisciplinary stakeholders in a team environment",
-          "company": "Stripe",
-          "market": "US",
-          "url": "https://stripe.com/jobs/search?gh_jid=8194291"
-        },
-        {
-          "text": "Demonstrates clear written and verbal communication, including the ability to explain analysis to non-technical stakeholders",
-          "company": "Gousto",
-          "market": "UK",
-          "url": "https://jobs.mmc.vc/companies/gousto/jobs/86828213-junior-data-analyst"
-        },
-        {
-          "text": "Experience collaborating with cross-functional teams (e.g., programs/operations, product, or research) and external partners to implement projects and solve problems",
-          "company": "GiveDirectly",
-          "market": "Remote",
-          "url": "https://job-boards.greenhouse.io/givedirectly/jobs/4743156005"
-        },
-        {
-          "text": "Strong collaboration and stakeholder engagement skills.",
-          "company": "Emergent Africa",
+          "text": "Participate in feature engineering, validation testing, and performance tracking of classification and credit scoring models.",
+          "company": "Pezesha",
           "market": "Africa",
-          "url": "https://emergent.africa/careers/junior-data-analyst/"
+          "url": "https://www.myjobmag.co.ke/job/junior-data-scientist-pezesha-3"
+        },
+        {
+          "text": "Interpreting statistical outputs accurately and developing an awareness of measures used to assess and validate model performance and accuracy.",
+          "company": "NHS South Yorkshire Integrated Care Board",
+          "market": "UK",
+          "url": "https://www.jobs.nhs.uk/candidate/jobadvert/D9133-2014"
+        },
+        {
+          "text": "Experience building and validating predictive or statistical models (for example regression, classification, clustering, or churn models)",
+          "company": "PrizePicks",
+          "market": "US",
+          "url": "https://prizepicks.com/position?gh_jid=8226840003"
+        },
+        {
+          "text": "Familiarity with modeling libraries such as scikit-learn or statsmodels to build and evaluate predictive or statistical matching models.",
+          "company": "Prometeo Talent (recruiting for a US client)",
+          "market": "Remote",
+          "url": "https://himalayas.app/companies/prometeo-talent/jobs/machine-learning-analyst-100-remote-latam"
         }
       ],
       "curriculum": {
-        "skills": [
-          "communication"
-        ],
-        "types": [
-          "case_study"
+        "title_contains": [
+          "Is the Model Any Good",
+          "Beat a Baseline",
+          "Cut-Off",
+          "Cross-Validation",
+          "Measure It"
         ]
       }
     },
@@ -619,9 +888,21 @@
       "key": "r",
       "label": "R",
       "why": "Another language for statistics, popular in research, health and NGOs.",
-      "frequency": 0.212,
-      "count": 11,
+      "frequency": 0.214,
+      "count": 22,
       "quotes": [
+        {
+          "text": "Additional software skills, such as knowledge of R or Python.",
+          "company": "Laterite",
+          "market": "Africa",
+          "url": "https://reliefweb.int/job/4235954/research-analyst"
+        },
+        {
+          "text": "Knowledge of industry-standard data management or analysis software, such as MS SQL, SAS, Tableau, R or PowerBI.",
+          "company": "NHS South Yorkshire Integrated Care Board",
+          "market": "UK",
+          "url": "https://www.jobs.nhs.uk/candidate/jobadvert/D9133-2014"
+        },
         {
           "text": "Ability to manipulate large data sets with high dimensionality and complexity; fluency in SQL and a scripting language (Python or R)",
           "company": "Pinterest",
@@ -633,18 +914,6 @@
           "company": "GiveDirectly",
           "market": "Remote",
           "url": "https://job-boards.greenhouse.io/givedirectly/jobs/4743156005"
-        },
-        {
-          "text": "Additional software skills, such as knowledge of R or Python.",
-          "company": "Laterite",
-          "market": "Africa",
-          "url": "https://reliefweb.int/job/4235954/research-analyst"
-        },
-        {
-          "text": "GS-07: one (1) year of specialized experience ... Assisting with the collection, cleaning, and organization of data for analysis; Supporting data analysis using statistical methods and software tools under supervision; P",
-          "company": "U.S. Department of Homeland Security - Citizenship and Immigration Services (USCIS)",
-          "market": "US",
-          "url": "https://www.usajobs.gov/job/866941000"
         }
       ],
       "beyond": [
@@ -655,55 +924,56 @@
       ]
     },
     {
-      "key": "data_cleaning",
-      "label": "Data cleaning",
-      "why": "Real data is messy: fixing it carefully is most of the job.",
-      "frequency": 0.173,
-      "count": 9,
+      "key": "cloud_data",
+      "label": "Cloud data tools (BigQuery, Snowflake...)",
+      "why": "Where large companies keep their data.",
+      "frequency": 0.194,
+      "count": 20,
       "quotes": [
         {
-          "text": "GS-07: one (1) year of specialized experience ... Assisting with the collection, cleaning, and organization of data for analysis; Supporting data analysis using statistical methods and software tools under supervision; P",
-          "company": "U.S. Department of Homeland Security - Citizenship and Immigration Services (USCIS)",
-          "market": "US",
-          "url": "https://www.usajobs.gov/job/866941000"
-        },
-        {
-          "text": "Meticulous attention to detail, strong problem-solving skills, and a desire to take end-to-end ownership of data accuracy.",
-          "company": "Kpler",
-          "market": "UK",
-          "url": "https://jobs.lever.co/kpler/caa9dbc6-f48f-437b-994f-64d233010da7"
-        },
-        {
-          "text": "1-2 years experience managing and conducting quantitative and qualitative research with strong data quality management knowledge is highly desirable",
-          "company": "Enveritas",
-          "market": "Remote",
-          "url": "https://dynamitejobs.com/company/enveritas/remote-job/junior-data-analyst-africa"
-        },
-        {
-          "text": "Minimum of 1 year of working experience in scripting/coding for data cleaning and analysis",
-          "company": "eHealth4everyone",
+          "text": "The following technical knowledge would be a plus: Power BI; Python / R; dbt; Git; Google Cloud solutions; Experience with Big data",
+          "company": "Watu Credit",
           "market": "Africa",
-          "url": "https://www.myjobmag.com/job/data-analyst-scripting-vba-ehealth4everyone-1"
+          "url": "https://builtin.com/job/junior-data-analyst/9206397"
+        },
+        {
+          "text": "Feels comfortable writing SQL to extract, transform and interrogate data in a modern cloud data warehouse such as Databricks, Snowflake, BigQuery or similar",
+          "company": "Gousto",
+          "market": "UK",
+          "url": "https://jobs.mmc.vc/companies/gousto/jobs/86828213-junior-data-analyst"
+        },
+        {
+          "text": "Experience with Python, SQL, Jupyter Notebook, Databricks, R, or similar analytics and data science tools used for data preparation, modeling, and visualization.",
+          "company": "Guidehouse",
+          "market": "US",
+          "url": "https://guidehouse.wd1.myworkdayjobs.com/External/job/US---VA-McLean/Jr-Data-Scientist_44767"
+        },
+        {
+          "text": "Familiarity with cloud data warehouses (e.g., Snowflake, BigQuery, Redshift).",
+          "company": "Prometeo Talent (recruiting for a US client)",
+          "market": "Remote",
+          "url": "https://himalayas.app/companies/prometeo-talent/jobs/machine-learning-analyst-100-remote-latam"
         }
       ],
-      "curriculum": {
-        "skills": [
-          "cleaning"
-        ]
-      }
+      "beyond": [
+        {
+          "title": "BigQuery sandbox: practise SQL in the cloud for free",
+          "url": "https://cloud.google.com/bigquery/docs/sandbox"
+        }
+      ]
     },
     {
       "key": "business_acumen",
       "label": "Business sense",
-      "why": "Understanding how the company makes money and what matters to it: practised through the Nkwen Traders story.",
-      "frequency": 0.115,
-      "count": 6,
+      "why": "Understanding how the company makes money, and what matters to it.",
+      "frequency": 0.175,
+      "count": 18,
       "quotes": [
         {
-          "text": "Ability to connect data analysis to real business problems, in order to impact business performance.",
-          "company": "Pinterest",
-          "market": "US",
-          "url": "https://www.pinterestcareers.com/jobs/?gh_jid=8140389"
+          "text": "Develop predictive and prescriptive models to support business decision-making.",
+          "company": "Britam",
+          "market": "Africa",
+          "url": "https://www.myjobmag.co.ke/job/data-scientist-britam-1"
         },
         {
           "text": "Shows a genuine interest in the commercial context behind the data - understanding what a metric means for the business, not just how to calculate it",
@@ -712,101 +982,36 @@
           "url": "https://jobs.mmc.vc/companies/gousto/jobs/86828213-junior-data-analyst"
         },
         {
-          "text": "1+ year of experience as a Business Analyst, Product Analyst, or in a related role (including internships)",
-          "company": "Banco Plata, S.A., Institución de Banca Múltiple",
-          "market": "Remote",
-          "url": "https://himalayas.app/companies/banco-plata-s-a-institucion-de-banca-multiple/jobs/business-analyst-junior-antifraud-disputes"
-        },
-        {
-          "text": "Currently pursuing a Bachelor's degree in business, economics, statistics, data analytics or a related field, or equivalent experience.",
-          "company": "Pinterest",
-          "market": "US",
-          "url": "https://www.pinterestcareers.com/jobs/?gh_jid=8214783"
-        }
-      ],
-      "kind": "info"
-    },
-    {
-      "key": "git",
-      "label": "Git & GitHub",
-      "why": "How teams save, share and review code and notebooks.",
-      "frequency": 0.096,
-      "count": 5,
-      "quotes": [
-        {
-          "text": "Practical familiarity with Python, GitHub, and spreadsheet tools (Excel or Google Sheets) for data manipulation and profiling.",
-          "company": "Kpler",
-          "market": "UK",
-          "url": "https://jobs.lever.co/kpler/caa9dbc6-f48f-437b-994f-64d233010da7"
-        },
-        {
-          "text": "The following technical knowledge would be a plus: Power BI; Python / R; dbt; Git; Google Cloud solutions; Experience with Big data",
-          "company": "Watu Credit",
-          "market": "Africa",
-          "url": "https://builtin.com/job/junior-data-analyst/9206397"
-        },
-        {
-          "text": "Pour un stagiaire automatisation / EDH : SQL, Python (pandas + autres librairies de traitement de données / Polars), Spark, power bi , git , Hadoop ( de preference ) , Excel est un plus .",
-          "company": "Orange Business",
-          "market": "Africa",
-          "url": "https://www.rekrute.com/offre-emploi-stagiaire-anapec-data-analyst-recrutement-orange-business-rabat-184385.html"
-        }
-      ],
-      "curriculum": {
-        "github": true
-      }
-    },
-    {
-      "key": "machine_learning",
-      "label": "Machine learning basics",
-      "why": "Teaching computers to predict from past data.",
-      "frequency": 0.096,
-      "count": 5,
-      "quotes": [
-        {
-          "text": "experience solving analytical problems using quantitative approaches including in the fields of Machine Learning, Statistical Modeling, Forecasting, Econometrics or other related fields",
+          "text": "Ability to connect data analysis to real business problems, in order to impact business performance.",
           "company": "Pinterest",
           "market": "US",
           "url": "https://www.pinterestcareers.com/jobs/?gh_jid=8140389"
         },
         {
-          "text": "Strong proficiency in programming languages such as Python, R, or Java, with experience in data manipulation libraries (e.g., Pandas, NumPy) and machine learning frameworks (e.g., scikit-learn, TensorFlow, PyTorch).",
-          "company": "SavageOne",
-          "market": "Africa",
-          "url": "https://himalayas.app/companies/savageone/jobs/junior-data-scientist"
-        },
-        {
-          "text": "ML",
-          "company": "Zoox",
-          "market": "US",
-          "url": "https://jobs.lever.co/zoox/5e03b357-0cc1-4194-9488-14f85044f4f9"
-        },
-        {
-          "text": "ONE (1) or more years of experience developing data analytics solutions, statistical models, machine learning algorithms, or advanced analytical products in a professional environment.",
-          "company": "Guidehouse",
-          "market": "US",
-          "url": "https://guidehouse.wd1.myworkdayjobs.com/External/job/US---VA-McLean/Jr-Data-Scientist_44767"
+          "text": "1+ year of experience as a Business Analyst, Product Analyst, or in a related role (including internships)",
+          "company": "Banco Plata, S.A., Institución de Banca Múltiple",
+          "market": "Remote",
+          "url": "https://himalayas.app/companies/banco-plata-s-a-institucion-de-banca-multiple/jobs/business-analyst-junior-antifraud-disputes"
         }
       ],
-      "beyond": [
-        {
-          "title": "Kaggle Learn: Intro to Machine Learning (free)",
-          "url": "https://www.kaggle.com/learn/intro-to-machine-learning"
-        }
-      ]
+      "curriculum": {
+        "skills": [
+          "business"
+        ]
+      }
     },
     {
       "key": "etl",
       "label": "Data pipelines (ETL, dbt, Airflow)",
       "why": "Moving and preparing data automatically, every day.",
-      "frequency": 0.096,
-      "count": 5,
+      "frequency": 0.165,
+      "count": 17,
       "quotes": [
         {
-          "text": "Experience writing and debugging data pipelines",
-          "company": "Stripe",
-          "market": "US",
-          "url": "https://stripe.com/jobs/search?gh_jid=8194291"
+          "text": "The following technical knowledge would be a plus: Power BI; Python / R; dbt; Git; Google Cloud solutions; Experience with Big data",
+          "company": "Watu Credit",
+          "market": "Africa",
+          "url": "https://builtin.com/job/junior-data-analyst/9206397"
         },
         {
           "text": "Some experience using SQL, GA4, DBT, Python or similar analytics tools",
@@ -815,10 +1020,10 @@
           "url": "https://builtinlondon.uk/job/junior-data-analyst/10829493"
         },
         {
-          "text": "The following technical knowledge would be a plus: Power BI; Python / R; dbt; Git; Google Cloud solutions; Experience with Big data",
-          "company": "Watu Credit",
-          "market": "Africa",
-          "url": "https://builtin.com/job/junior-data-analyst/9206397"
+          "text": "Experience writing and debugging data pipelines",
+          "company": "Stripe",
+          "market": "US",
+          "url": "https://stripe.com/jobs/search?gh_jid=8194291"
         },
         {
           "text": "Nice to have: version control experience and a willingness to build small tools or pipelines.",
@@ -835,24 +1040,91 @@
       ]
     },
     {
-      "key": "cloud_data",
-      "label": "Cloud data tools (BigQuery, Snowflake...)",
-      "why": "Where large companies keep their data.",
-      "frequency": 0.077,
-      "count": 4,
+      "key": "llm",
+      "label": "Working with AI language models",
+      "why": "Using models such as GPT, Gemini or Claude inside real work, not only in a chat window.",
+      "frequency": 0.155,
+      "count": 16,
       "quotes": [
         {
-          "text": "Experience with Python, SQL, Jupyter Notebook, Databricks, R, or similar analytics and data science tools used for data preparation, modeling, and visualization.",
-          "company": "Guidehouse",
-          "market": "US",
-          "url": "https://guidehouse.wd1.myworkdayjobs.com/External/job/US---VA-McLean/Jr-Data-Scientist_44767"
+          "text": "Background in applied machine learning, natural language processing, and large language models (preferred)",
+          "company": "Innovations for Poverty Action (IPA)",
+          "market": "Africa",
+          "url": "https://www.myjobmag.com/job/data-scientist-i-innovations-for-poverty-action-ipa"
         },
         {
-          "text": "Feels comfortable writing SQL to extract, transform and interrogate data in a modern cloud data warehouse such as Databricks, Snowflake, BigQuery or similar",
-          "company": "Gousto",
+          "text": "Experience using LLMs to speed up analytical work.",
+          "company": "Marshmallow",
           "market": "UK",
-          "url": "https://jobs.mmc.vc/companies/gousto/jobs/86828213-junior-data-analyst"
+          "url": "https://jobs.ashbyhq.com/marshmallow/c316bf98-6f62-43be-914b-b96f486e08ce"
         },
+        {
+          "text": "Apply modern AI techniques, including LLMs and AI coding tools such as Claude Code, thoughtfully to accelerate prototyping, learning, and development while maintaining technical quality.",
+          "company": "Revenue Analytics",
+          "market": "US",
+          "url": "https://himalayas.app/companies/revenue-analytics/jobs/data-scientist"
+        },
+        {
+          "text": "Practical experience using Claude (or similar LLMs) to automate content, data analysis, or synthesis tasks, including building prompts and system instructions that produce consistent, reliable output.",
+          "company": "Hyre",
+          "market": "Remote",
+          "url": "https://himalayas.app/companies/hyre/jobs/operations-automation-specialist"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "How Language Models Work",
+          "First AI Call",
+          "From Documents",
+          "Message Sorter"
+        ]
+      }
+    },
+    {
+      "key": "portfolio",
+      "label": "Portfolio of projects",
+      "why": "Proof you can do the work: projects an employer can open and read.",
+      "frequency": 0.146,
+      "count": 15,
+      "quotes": [
+        {
+          "text": "Hands-on experience with data analysis through an internship, academic project, personal portfolio or similar.",
+          "company": "Moko Home + Living",
+          "market": "Africa",
+          "url": "https://www.myjobmag.co.ke/job/junior-data-analyst-internship-moko-home-living"
+        },
+        {
+          "text": "you have built automations or AI tools before (n8n, Make, Zapier, Python or similar). Uni projects and personal projects count.",
+          "company": "Cybix",
+          "market": "UK",
+          "url": "https://himalayas.app/companies/cybix/jobs/ai-automation-engineer-junior"
+        },
+        {
+          "text": "Experience creating reports or presentations that communicate data and findings clearly to an audience, through academic projects, internships, or professional experience.",
+          "company": "Riot Games",
+          "market": "US",
+          "url": "https://www.riotgames.com/en/work-with-us/job/8356372?gh_jid=8356372"
+        },
+        {
+          "text": "0 to 4 years of experience in Data Analysis, Business Analytics, or similar roles. Entry-level candidates with strong relevant coursework, personal data projects, or internships are welcome",
+          "company": "Prometeo Talent (recruiting for a US client)",
+          "market": "Remote",
+          "url": "https://himalayas.app/companies/prometeo-talent/jobs/machine-learning-analyst-100-remote-latam"
+        }
+      ],
+      "curriculum": {
+        "types": [
+          "project"
+        ]
+      }
+    },
+    {
+      "key": "git",
+      "label": "Git & GitHub",
+      "why": "How teams save, share and review code and notebooks.",
+      "frequency": 0.126,
+      "count": 13,
+      "quotes": [
         {
           "text": "The following technical knowledge would be a plus: Power BI; Python / R; dbt; Git; Google Cloud solutions; Experience with Big data",
           "company": "Watu Credit",
@@ -860,16 +1132,389 @@
           "url": "https://builtin.com/job/junior-data-analyst/9206397"
         },
         {
-          "text": "Exposure to cloud platforms (e.g., Azure, AWS) and data lakes.",
-          "company": "Emergent Africa",
+          "text": "Practical familiarity with Python, GitHub, and spreadsheet tools (Excel or Google Sheets) for data manipulation and profiling.",
+          "company": "Kpler",
+          "market": "UK",
+          "url": "https://jobs.lever.co/kpler/caa9dbc6-f48f-437b-994f-64d233010da7"
+        },
+        {
+          "text": "Comfortable with command line tools and GitHub",
+          "company": "FanDuel",
+          "market": "US",
+          "url": "https://www.fanduel.careers/open-positions?gh_jid=8471896"
+        },
+        {
+          "text": "Pour un stagiaire automatisation / EDH : SQL, Python (pandas + autres librairies de traitement de données / Polars), Spark, power bi , git , Hadoop ( de preference ) , Excel est un plus .",
+          "company": "Orange Business",
           "market": "Africa",
-          "url": "https://emergent.africa/careers/junior-data-analyst/"
+          "url": "https://www.rekrute.com/offre-emploi-stagiaire-anapec-data-analyst-recrutement-orange-business-rabat-184385.html"
+        }
+      ],
+      "curriculum": {
+        "github": true
+      }
+    },
+    {
+      "key": "feature_engineering",
+      "label": "Preparing data for a model",
+      "why": "Turning raw records into useful columns, without giving the answer away.",
+      "frequency": 0.117,
+      "count": 12,
+      "quotes": [
+        {
+          "text": "Participate in feature engineering, validation testing, and performance tracking of classification and credit scoring models.",
+          "company": "Pezesha",
+          "market": "Africa",
+          "url": "https://www.myjobmag.co.ke/job/junior-data-scientist-pezesha-3"
+        },
+        {
+          "text": "Basic understanding of data science principles, such as classification, prediction, model evaluation, and feature thinking.",
+          "company": "Zable (formerly Lendable)",
+          "market": "UK",
+          "url": "https://jobs.ashbyhq.com/Zable/77e2a14b-f8c2-4b7c-b889-f98c20334e92"
+        },
+        {
+          "text": "Build robust predictive models, showing capabilities of feature and model selection",
+          "company": "FanDuel",
+          "market": "US",
+          "url": "https://www.fanduel.careers/open-positions?gh_jid=8471896"
+        },
+        {
+          "text": "Experience with data preprocessing, feature engineering, and model evaluation.",
+          "company": "CipherSense AI",
+          "market": "Africa",
+          "url": "https://himalayas.app/companies/ciphersense-ai/jobs/machine-learning-engineer-intern"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "Preparing Data Without Cheating"
+        ]
+      },
+      "beyond": [
+        {
+          "title": "Kaggle Learn: Feature Engineering (free)",
+          "url": "https://www.kaggle.com/learn/feature-engineering"
+        }
+      ]
+    },
+    {
+      "key": "model_deployment",
+      "label": "Putting a model to work",
+      "why": "A model helps nobody until other people can use it, for example in a small app.",
+      "frequency": 0.107,
+      "count": 11,
+      "quotes": [
+        {
+          "text": "Experience with deploying machine learning models to production.",
+          "company": "CipherSense AI",
+          "market": "Africa",
+          "url": "https://himalayas.app/companies/ciphersense-ai/jobs/machine-learning-engineer-intern"
+        },
+        {
+          "text": "Knowledge of the full ML lifecycle, experience in deployment beneficial",
+          "company": "Advanced Resource Managers (recruiting for a client)",
+          "market": "UK",
+          "url": "https://www.reed.co.uk/jobs/junior-data-scientist/57681312"
+        },
+        {
+          "text": "Experience building and using models to help create production level products and tools",
+          "company": "FanDuel",
+          "market": "US",
+          "url": "https://www.fanduel.careers/open-positions?gh_jid=8471896"
+        },
+        {
+          "text": "Relevant experience in machine learning, artificial intelligence, or model development and deployment.",
+          "company": "TeamAce Limited (recruiting)",
+          "market": "Africa",
+          "url": "https://www.myjobmag.com/job/machine-learning-engineer-teamace-limited"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "Model in a Small App"
+        ]
+      },
+      "beyond": [
+        {
+          "title": "Made With ML (free)",
+          "url": "https://madewithml.com/"
+        }
+      ]
+    },
+    {
+      "key": "responsible_use",
+      "label": "Fair, private and responsible use of data",
+      "why": "Protecting private data, checking that decisions are fair and being able to explain them.",
+      "frequency": 0.107,
+      "count": 11,
+      "quotes": [
+        {
+          "text": "An interest in ethical AI practices and fairness in machine learning.",
+          "company": "CipherSense AI",
+          "market": "Africa",
+          "url": "https://himalayas.app/companies/ciphersense-ai/jobs/machine-learning-engineer-intern"
+        },
+        {
+          "text": "develop your understanding of responsible and ethical data use",
+          "company": "NHS South Yorkshire Integrated Care Board",
+          "market": "UK",
+          "url": "https://www.jobs.nhs.uk/candidate/jobadvert/D9133-2014"
+        },
+        {
+          "text": "Basic understanding or deep curiosity about consumer lending regulations, fair lending principles, and how machine learning techniques apply to real-world business problems.",
+          "company": "Affirm",
+          "market": "US",
+          "url": "https://job-boards.greenhouse.io/affirm/jobs/8039471003"
+        },
+        {
+          "text": "Ensure responsible handling of health data, considering data privacy, security, and ethical AI practices.",
+          "company": "TeamAce Limited (recruiting)",
+          "market": "Africa",
+          "url": "https://www.myjobmag.com/job/machine-learning-engineer-teamace-limited"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "Fair Decisions",
+          "Explaining a Model",
+          "Private Data"
+        ]
+      }
+    },
+    {
+      "key": "workflow_automation",
+      "label": "Workflow automation (n8n, Make, Zapier, Power Automate)",
+      "why": "Connecting tools so that repeated work happens by itself.",
+      "frequency": 0.107,
+      "count": 11,
+      "quotes": [
+        {
+          "text": "Professional experience in software development, automation, AI, or a related technical role",
+          "company": "Pavago (for a client)",
+          "market": "Africa",
+          "url": "https://jobs.workable.com/view/qFvBPcHBe9c4jmDfnJAR4C/remote-ai-engineer-%2F-ai-automation-specialist-in-nigeria-at-pavago"
+        },
+        {
+          "text": "you have built automations or AI tools before (n8n, Make, Zapier, Python or similar). Uni projects and personal projects count.",
+          "company": "Cybix",
+          "market": "UK",
+          "url": "https://himalayas.app/companies/cybix/jobs/ai-automation-engineer-junior"
+        },
+        {
+          "text": "Hands-on experience with AI tools, large language models, AI agents, or workflow automation through coursework, projects, or internships.",
+          "company": "BCM One",
+          "market": "US",
+          "url": "https://himalayas.app/companies/bcm-one/jobs/ai-automation-intern"
+        },
+        {
+          "text": "Expert-level mastery of ClickUp, including creating complex automations, custom fields, and reporting dashboards.",
+          "company": "Hyre",
+          "market": "Remote",
+          "url": "https://himalayas.app/companies/hyre/jobs/operations-automation-specialist"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "n8n",
+          "Before You Automate",
+          "AI Step With a Human",
+          "Save Someone",
+          "Builds Itself"
+        ]
+      }
+    },
+    {
+      "key": "deep_learning",
+      "label": "Deep learning (PyTorch, TensorFlow)",
+      "why": "Neural networks for images, sound and text. Our Machine Learning pathway gives a first look only.",
+      "frequency": 0.107,
+      "count": 11,
+      "quotes": [
+        {
+          "text": "Background in applied machine learning, natural language processing, and large language models (preferred)",
+          "company": "Innovations for Poverty Action (IPA)",
+          "market": "Africa",
+          "url": "https://www.myjobmag.com/job/data-scientist-i-innovations-for-poverty-action-ipa"
+        },
+        {
+          "text": "Familiarity with machine learning frameworks such as PyTorch, TensorFlow, or scikit-learn.",
+          "company": "Upstart",
+          "market": "US",
+          "url": "https://careers.upstart.com/jobs?gh_jid=8360595"
+        },
+        {
+          "text": "Familiarity with machine learning frameworks (e.g., scikit-learn, TensorFlow, PyTorch).",
+          "company": "African Centre for Data Science & Analytics Ltd",
+          "market": "Africa",
+          "url": "https://www.myjobmag.co.ke/job/junior-data-scientist-african-centre-for-data-science-analytics-ltd"
+        },
+        {
+          "text": "Basic experience with Python programming (TensorFlow, PyTorch, or Scikit-learn is a plus).",
+          "company": "CipherSense AI",
+          "market": "Africa",
+          "url": "https://himalayas.app/companies/ciphersense-ai/jobs/machine-learning-engineer-intern"
         }
       ],
       "beyond": [
         {
-          "title": "BigQuery sandbox: practise SQL in the cloud for free",
-          "url": "https://cloud.google.com/bigquery/docs/sandbox"
+          "title": "Google: Machine Learning Crash Course (free)",
+          "url": "https://developers.google.com/machine-learning/crash-course"
+        },
+        {
+          "title": "Hugging Face: LLM Course (free)",
+          "url": "https://huggingface.co/learn/llm-course/chapter1/1"
+        }
+      ]
+    },
+    {
+      "key": "ab_testing",
+      "label": "A/B testing & experiments",
+      "why": "Testing a change on some people first to see if it really works.",
+      "frequency": 0.078,
+      "count": 8,
+      "quotes": [
+        {
+          "text": "Experimentation Support: Support and analyse at least 2 credit/product experiments per quarter.",
+          "company": "Pezesha",
+          "market": "Africa",
+          "url": "https://www.myjobmag.co.ke/job/junior-data-scientist-pezesha-3"
+        },
+        {
+          "text": "Run experiments and champion/challenge tests to prove that changes to policy and models actually work before we scale them.",
+          "company": "Marshmallow",
+          "market": "UK",
+          "url": "https://jobs.ashbyhq.com/marshmallow/c316bf98-6f62-43be-914b-b96f486e08ce"
+        },
+        {
+          "text": "Experience with incrementality measurement (e.g., holdouts, A/B tests, or other causal methods) is preferred.",
+          "company": "SoFi",
+          "market": "US",
+          "url": "https://sofi.com/careers/job/8002649003?gh_jid=8002649003"
+        },
+        {
+          "text": "2–4 years of experience working with data in applied settings (e.g., experimentation, evaluation, analytics, or program learning), ideally in development, tech, or operations-focused roles",
+          "company": "GiveDirectly",
+          "market": "Remote",
+          "url": "https://job-boards.greenhouse.io/givedirectly/jobs/4743156005"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "A/B Testing",
+          "Testing a Difference",
+          "Loyalty Offer"
+        ]
+      }
+    },
+    {
+      "key": "scikit_learn",
+      "label": "scikit-learn",
+      "why": "The Python library most beginners and many companies use to build prediction models.",
+      "frequency": 0.078,
+      "count": 8,
+      "quotes": [
+        {
+          "text": "Familiarity with machine learning frameworks (e.g., scikit-learn, TensorFlow, PyTorch).",
+          "company": "African Centre for Data Science & Analytics Ltd",
+          "market": "Africa",
+          "url": "https://www.myjobmag.co.ke/job/junior-data-scientist-african-centre-for-data-science-analytics-ltd"
+        },
+        {
+          "text": "Intermediate SQL, Python, and scikit-learn and basic PySpark coding skills with a good understanding of standard coding practices.",
+          "company": "Advanced Resource Managers (recruiting for a client)",
+          "market": "UK",
+          "url": "https://www.reed.co.uk/jobs/junior-data-scientist/57681312"
+        },
+        {
+          "text": "Familiarity with machine learning frameworks such as PyTorch, TensorFlow, or scikit-learn.",
+          "company": "Upstart",
+          "market": "US",
+          "url": "https://careers.upstart.com/jobs?gh_jid=8360595"
+        },
+        {
+          "text": "Familiarity with modeling libraries such as scikit-learn or statsmodels to build and evaluate predictive or statistical matching models.",
+          "company": "Prometeo Talent (recruiting for a US client)",
+          "market": "Remote",
+          "url": "https://himalayas.app/companies/prometeo-talent/jobs/machine-learning-analyst-100-remote-latam"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "Predicting a Number",
+          "Predicting Yes or No",
+          "Decision Trees"
+        ]
+      }
+    },
+    {
+      "key": "prompt_engineering",
+      "label": "Writing good prompts",
+      "why": "Giving an AI model clear instructions and testing them until the answers are reliable.",
+      "frequency": 0.078,
+      "count": 8,
+      "quotes": [
+        {
+          "text": "Understanding of prompt development and structured AI workflows",
+          "company": "Pavago (for a client)",
+          "market": "Africa",
+          "url": "https://jobs.workable.com/view/qFvBPcHBe9c4jmDfnJAR4C/remote-ai-engineer-%2F-ai-automation-specialist-in-nigeria-at-pavago"
+        },
+        {
+          "text": "Create and refine prompts for AI tools, using iterative testing to achieve accurate and useful outputs.",
+          "company": "DigitalXRAID Ltd (DXR Cyber)",
+          "market": "UK",
+          "url": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000066771"
+        },
+        {
+          "text": "Understanding of prompt engineering and how instructions, context, data sources, and testing affect AI output.",
+          "company": "BCM One",
+          "market": "US",
+          "url": "https://himalayas.app/companies/bcm-one/jobs/ai-automation-intern"
+        },
+        {
+          "text": "Practical experience using Claude (or similar LLMs) to automate content, data analysis, or synthesis tasks, including building prompts and system instructions that produce consistent, reliable output.",
+          "company": "Hyre",
+          "market": "Remote",
+          "url": "https://himalayas.app/companies/hyre/jobs/operations-automation-specialist"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "Prompts That Return"
+        ]
+      }
+    },
+    {
+      "key": "mlops",
+      "label": "Running models in production (Docker, MLOps)",
+      "why": "Keeping a model running and up to date inside a company's systems.",
+      "frequency": 0.078,
+      "count": 8,
+      "quotes": [
+        {
+          "text": "Experience with containerization technologies (Docker, Kubernetes) is a plus.",
+          "company": "CipherSense AI",
+          "market": "Africa",
+          "url": "https://himalayas.app/companies/ciphersense-ai/jobs/machine-learning-engineer-intern"
+        },
+        {
+          "text": "Exposure to Kubernetes, Docker, or cloud technologies like AWS",
+          "company": "Quora",
+          "market": "US",
+          "url": "https://jobs.ashbyhq.com/quora/cf34f80e-fe5c-454d-bc9a-4c59993ffda0"
+        },
+        {
+          "text": "Experience working with healthcare data, digital health platforms, cloud technologies, or production ML systems is an added advantage.",
+          "company": "TeamAce Limited (recruiting)",
+          "market": "Africa",
+          "url": "https://www.myjobmag.com/job/machine-learning-engineer-teamace-limited"
+        }
+      ],
+      "beyond": [
+        {
+          "title": "Docker: Get started (free)",
+          "url": "https://docs.docker.com/get-started/"
         }
       ]
     },
@@ -878,13 +1523,19 @@
       "label": "pandas",
       "why": "The Python library analysts use to load, clean, group and join tables.",
       "frequency": 0.058,
-      "count": 3,
+      "count": 6,
       "quotes": [
         {
           "text": "Working Python for data work (pandas), including cleaning data and simple automation.",
           "company": "Moko Home + Living",
           "market": "Africa",
           "url": "https://www.myjobmag.co.ke/job/junior-data-analyst-internship-moko-home-living"
+        },
+        {
+          "text": "Python scripting for data cleaning, manipulation, and processing, with proficiency in pandas for complex multi-step transformations.",
+          "company": "Prometeo Talent (recruiting for a US client)",
+          "market": "Remote",
+          "url": "https://himalayas.app/companies/prometeo-talent/jobs/machine-learning-analyst-100-remote-latam"
         },
         {
           "text": "Pour un stagiaire automatisation / EDH : SQL, Python (pandas + autres librairies de traitement de données / Polars), Spark, power bi , git , Hadoop ( de preference ) , Excel est un plus .",
@@ -906,11 +1557,166 @@
       }
     },
     {
+      "key": "apis",
+      "label": "APIs",
+      "why": "How one program asks another for data.",
+      "frequency": 0.058,
+      "count": 6,
+      "quotes": [
+        {
+          "text": "Git, notebooks, APIs, Power BI, Tableau or web-based visualisation tools.",
+          "company": "African Energy Futures / African Climate Foundation",
+          "market": "Africa",
+          "url": "https://jobs.smartyacad.com/?p=1177"
+        },
+        {
+          "text": "Experience integrating with REST APIs.",
+          "company": "Zable (formerly Lendable)",
+          "market": "UK",
+          "url": "https://jobs.ashbyhq.com/Zable/77e2a14b-f8c2-4b7c-b889-f98c20334e92"
+        },
+        {
+          "text": "Supporting the AI team with coding tasks including Python scripting, API integrations and solution testing",
+          "company": "DigitalXRAID Ltd (DXR Cyber)",
+          "market": "UK",
+          "url": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000066771"
+        },
+        {
+          "text": "Design, integrate, and test digital workflows and AI automation tools using APIs, connectors, or low-or no-code integration methods.",
+          "company": "EliteHelp Ltd",
+          "market": "UK",
+          "url": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000066145"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "APIs and Webhooks",
+          "First AI Call"
+        ]
+      }
+    },
+    {
+      "key": "forecasting",
+      "label": "Forecasting",
+      "why": "Estimating next month from past months, and saying how wrong it could be.",
+      "frequency": 0.049,
+      "count": 5,
+      "quotes": [
+        {
+          "text": "Experience in pricing or cashflow forecasting, predictive modelling, machine learning, and data analysis, preferably in the financial services industry.",
+          "company": "Evolution Group (Pty) Ltd",
+          "market": "Africa",
+          "url": "https://www.myjobmag.co.za/job/junior-data-scientist-engage-grade-7-evolution-group-pty-ltd"
+        },
+        {
+          "text": "Experience with revenue management, pricing, forecasting, segmentation, or related analytical problem spaces.",
+          "company": "Revenue Analytics",
+          "market": "US",
+          "url": "https://himalayas.app/companies/revenue-analytics/jobs/data-scientist"
+        },
+        {
+          "text": "Develop, run, and validate machine learning, predictive, or statistical matching models to uncover deeper consumer behaviors and forecast trends.",
+          "company": "Prometeo Talent (recruiting for a US client)",
+          "market": "Remote",
+          "url": "https://himalayas.app/companies/prometeo-talent/jobs/machine-learning-analyst-100-remote-latam"
+        },
+        {
+          "text": "Familiarity with claims modelling, survival analysis, time series forecasting or model deployment would also be an advantage.",
+          "company": "Badger Holdings (Pty) Ltd",
+          "market": "Africa",
+          "url": "https://www.myjobmag.co.za/job/data-scientist-1-3-years-exp-on-site-george-western-cape-badger-holdings-pty-ltd"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "Forecasting"
+        ]
+      }
+    },
+    {
+      "key": "agents",
+      "label": "AI agents",
+      "why": "AI that chooses and runs several steps by itself. Learn it after you can build and check one safe automation.",
+      "frequency": 0.039,
+      "count": 4,
+      "quotes": [
+        {
+          "text": "Familiarity with AI coding tools and agentic development workflows",
+          "company": "Pavago (for a client)",
+          "market": "Africa",
+          "url": "https://jobs.workable.com/view/qFvBPcHBe9c4jmDfnJAR4C/remote-ai-engineer-%2F-ai-automation-specialist-in-nigeria-at-pavago"
+        },
+        {
+          "text": "Cybix builds AI agents and automations that take boring, repetitive work off our clients’ desks.",
+          "company": "Cybix",
+          "market": "UK",
+          "url": "https://himalayas.app/companies/cybix/jobs/ai-automation-engineer-junior"
+        },
+        {
+          "text": "Hands-on experience with AI tools, large language models, AI agents, or workflow automation through coursework, projects, or internships.",
+          "company": "BCM One",
+          "market": "US",
+          "url": "https://himalayas.app/companies/bcm-one/jobs/ai-automation-intern"
+        },
+        {
+          "text": "Experience with agentic or LLM-based workflow tools and integrations (e.g. Slack, Jira, Confluence)",
+          "company": "Zoox",
+          "market": "US",
+          "url": "https://jobs.lever.co/zoox/0168ad29-2fd8-4c91-865c-b9fff8aa30c1"
+        }
+      ],
+      "beyond": [
+        {
+          "title": "Hugging Face: AI Agents Course (free)",
+          "url": "https://huggingface.co/learn/agents-course/unit0/introduction"
+        }
+      ]
+    },
+    {
+      "key": "spark",
+      "label": "Spark",
+      "why": "For data too big for one computer.",
+      "frequency": 0.039,
+      "count": 4,
+      "quotes": [
+        {
+          "text": "Experience with big data technologies (e.g., Hadoop, Spark).",
+          "company": "African Centre for Data Science & Analytics Ltd",
+          "market": "Africa",
+          "url": "https://www.myjobmag.co.ke/job/junior-data-scientist-african-centre-for-data-science-analytics-ltd"
+        },
+        {
+          "text": "Intermediate SQL, Python, and scikit-learn and basic PySpark coding skills with a good understanding of standard coding practices.",
+          "company": "Advanced Resource Managers (recruiting for a client)",
+          "market": "UK",
+          "url": "https://www.reed.co.uk/jobs/junior-data-scientist/57681312"
+        },
+        {
+          "text": "Experience with Databricks, Spark, or Airflow.",
+          "company": "Tinder (Match Group)",
+          "market": "US",
+          "url": "https://jobs.lever.co/matchgroup/860a839a-5be3-44dc-916f-eb2e71d67d72"
+        },
+        {
+          "text": "Experience with model documentation, project management, and data governance, with knowledge of Hadoop, HDFS, Spark, and Kafka as an added advantage.",
+          "company": "BrighterMonday Uganda (recruiting; client not named)",
+          "market": "Africa",
+          "url": "https://www.jobberman.com/listings/data-scientist-officer-0k599j"
+        }
+      ],
+      "beyond": [
+        {
+          "title": "Apache Spark: Quick Start (free)",
+          "url": "https://spark.apache.org/docs/latest/quick-start.html"
+        }
+      ]
+    },
+    {
       "key": "data_modeling",
       "label": "Data modelling",
       "why": "Designing tables so data is easy and correct to use.",
-      "frequency": 0.058,
-      "count": 3,
+      "frequency": 0.039,
+      "count": 4,
       "quotes": [
         {
           "text": "Data modelling and reporting experience",
@@ -919,12 +1725,23 @@
           "url": "https://www.myjobmag.co.za/job/junior-data-analyst-recruit-digital-3"
         },
         {
+          "text": "Familiarity with modeling libraries such as scikit-learn or statsmodels to build and evaluate predictive or statistical matching models.",
+          "company": "Prometeo Talent (recruiting for a US client)",
+          "market": "Remote",
+          "url": "https://himalayas.app/companies/prometeo-talent/jobs/machine-learning-analyst-100-remote-latam"
+        },
+        {
           "text": "Familiarity with data warehouse development and data modeling.",
           "company": "Nawy Real Estate",
           "market": "Africa",
           "url": "https://jobs.workable.com/view/mV15xidpfsmkpje93muLWB/hybrid-data-analyst-in-maadi-at-nawy-real-estate"
         }
       ],
+      "curriculum": {
+        "title_contains": [
+          "Data Modelling"
+        ]
+      },
       "beyond": [
         {
           "title": "Microsoft Learn: model data in Power BI (free)",
@@ -936,8 +1753,8 @@
       "key": "french",
       "label": "French",
       "why": "Some African and international roles ask for French: if you speak it, say so on your CV.",
-      "frequency": 0.058,
-      "count": 3,
+      "frequency": 0.039,
+      "count": 4,
       "quotes": [
         {
           "text": "Strong written and verbal communication skills in both English and French.",
@@ -956,54 +1773,139 @@
           "company": "Orange Business",
           "market": "Africa",
           "url": "https://www.rekrute.com/offre-emploi-stagiaire-anapec-data-analyst-recrutement-orange-business-rabat-184385.html"
+        },
+        {
+          "text": "Ability to work in one or more of the following languages: Spanish, French, or Swahili (preferred).",
+          "company": "Innovations for Poverty Action (IPA)",
+          "market": "Africa",
+          "url": "https://www.myjobmag.com/job/data-scientist-i-innovations-for-poverty-action-ipa"
         }
       ],
       "kind": "info"
     },
     {
-      "key": "portfolio",
-      "label": "Portfolio of projects",
-      "why": "Proof you can do the work: projects an employer can open and read.",
-      "frequency": 0.038,
-      "count": 2,
+      "key": "ai_coding_tools",
+      "label": "Using AI tools to write code",
+      "why": "Working faster with an AI assistant, and checking everything it writes.",
+      "frequency": 0.029,
+      "count": 3,
       "quotes": [
         {
-          "text": "Experience creating reports or presentations that communicate data and findings clearly to an audience, through academic projects, internships, or professional experience.",
-          "company": "Riot Games",
-          "market": "US",
-          "url": "https://www.riotgames.com/en/work-with-us/job/8356372?gh_jid=8356372"
+          "text": "Familiarity with AI coding tools and agentic development workflows",
+          "company": "Pavago (for a client)",
+          "market": "Africa",
+          "url": "https://jobs.workable.com/view/qFvBPcHBe9c4jmDfnJAR4C/remote-ai-engineer-%2F-ai-automation-specialist-in-nigeria-at-pavago"
         },
         {
-          "text": "Hands-on experience with data analysis through an internship, academic project, personal portfolio or similar.",
-          "company": "Moko Home + Living",
+          "text": "Using modern AI tools such as Microsoft Copilot and Claude to accelerate development, testing and documentation activities",
+          "company": "DigitalXRAID Ltd (DXR Cyber)",
+          "market": "UK",
+          "url": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000066771"
+        },
+        {
+          "text": "At minimum, strong with spreadsheets and unafraid of a terminal. Some coding experience (any language), SQL, or having built something with AI tools is a strong plus. You do not need a computer science degree.",
+          "company": "Orascom Development Egypt",
           "market": "Africa",
-          "url": "https://www.myjobmag.co.ke/job/junior-data-analyst-internship-moko-home-living"
+          "url": "https://jobs.workable.com/view/wUGhG2d5tfw4i7FhQuV6z5/digital-transformation-associate---ai-lab-in-hurghada-at-orascom-development-egypt"
         }
       ],
       "curriculum": {
-        "types": [
-          "project"
+        "title_contains": [
+          "Using AI Tools Honestly"
         ]
       }
     },
     {
-      "key": "ab_testing",
-      "label": "A/B testing & experiments",
-      "why": "Testing a change on some users first to see if it really works.",
+      "key": "monitoring",
+      "label": "Testing and watching an automation",
+      "why": "Making sure you hear about a failure before the customer does.",
       "frequency": 0.019,
-      "count": 1,
+      "count": 2,
       "quotes": [
         {
-          "text": "2–4 years of experience working with data in applied settings (e.g., experimentation, evaluation, analytics, or program learning), ideally in development, tech, or operations-focused roles",
-          "company": "GiveDirectly",
-          "market": "Remote",
-          "url": "https://job-boards.greenhouse.io/givedirectly/jobs/4743156005"
+          "text": "Using modern AI tools such as Microsoft Copilot and Claude to accelerate development, testing and documentation activities",
+          "company": "DigitalXRAID Ltd (DXR Cyber)",
+          "market": "UK",
+          "url": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000066771"
+        },
+        {
+          "text": "Support the testing, deployment, and monitoring of AI-powered tools and systems.",
+          "company": "EliteHelp Ltd",
+          "market": "UK",
+          "url": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000066145"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "When It Breaks"
+        ]
+      }
+    },
+    {
+      "key": "causal_inference",
+      "label": "Causal inference",
+      "why": "Finding causes when a fair test is not possible.",
+      "frequency": 0.019,
+      "count": 2,
+      "quotes": [
+        {
+          "text": "Exposure to causal inference, cloud platforms (preferably GCP), Git, or production data science workflows",
+          "company": "Discovery Limited",
+          "market": "Africa",
+          "url": "https://www.myjobmag.co.za/job/junior-data-scientist-discovery-limited-12"
+        },
+        {
+          "text": "Experience with incrementality measurement (e.g., holdouts, A/B tests, or other causal methods) is preferred.",
+          "company": "SoFi",
+          "market": "US",
+          "url": "https://sofi.com/careers/job/8002649003?gh_jid=8002649003"
         }
       ],
       "beyond": [
         {
-          "title": "A/B Testing by Google (free course, Udacity)",
-          "url": "https://www.udacity.com/course/ab-testing--ud257"
+          "title": "Causal Inference: The Mixtape (free online book)",
+          "url": "https://mixtape.scunning.com/"
+        }
+      ]
+    },
+    {
+      "key": "rag",
+      "label": "Answers from company documents",
+      "why": "Letting an AI model answer from the company's own papers, and show where it found the answer.",
+      "frequency": 0.01,
+      "count": 1,
+      "quotes": [
+        {
+          "text": "We will show you worked examples of what’s possible — automated classification, document extraction, retrieval over internal documents, generative steps inside a workflow — and teach you the tools.",
+          "company": "Orascom Development Egypt",
+          "market": "Africa",
+          "url": "https://jobs.workable.com/view/wUGhG2d5tfw4i7FhQuV6z5/digital-transformation-associate---ai-lab-in-hurghada-at-orascom-development-egypt"
+        }
+      ],
+      "curriculum": {
+        "title_contains": [
+          "Answers From Company Documents"
+        ]
+      }
+    },
+    {
+      "key": "javascript_typescript",
+      "label": "JavaScript and software engineering",
+      "why": "Some AI jobs also build web apps. That is taught in our Software Engineering track.",
+      "frequency": 0.01,
+      "count": 1,
+      "quotes": [
+        {
+          "text": "Professional experience in software development, automation, AI, or a related technical role",
+          "company": "Pavago (for a client)",
+          "market": "Africa",
+          "url": "https://jobs.workable.com/view/qFvBPcHBe9c4jmDfnJAR4C/remote-ai-engineer-%2F-ai-automation-specialist-in-nigeria-at-pavago"
+        }
+      ],
+      "beyond": [
+        {
+          "title": "The Modern JavaScript Tutorial (free)",
+          "url": "https://javascript.info/"
         }
       ]
     }
@@ -1207,6 +2109,62 @@
         "example": "M-KOPA lists Python, SQL, pandas, numpy and scikit-learn as the tools for its credit data scientists. They analyse repayment data to build models that decide who can get a loan and at what price. M-KOPA says it has helped over 7 million customers access over $2 billion in credit.",
         "source_title": "Senior Data Scientist - Credit Eligibility at M-KOPA (job posting, Shortlist job board)",
         "source_url": "https://climatejobs.shortlist.net/companies/m-kopa/jobs/75956581-senior-data-scientist-credit-eligibility"
+      }
+    ],
+    "machine_learning": [
+      {
+        "company": "Government of Togo",
+        "example": "In the COVID-19 crisis Togo had no up-to-date census to show who needed cash help most. Researchers trained models on survey, satellite and mobile phone data to estimate which people were poorest. The approach helped enrol 138,500 people for emergency payments. It still missed homes without a phone, about 15 in every 100.",
+        "source_title": "Using machine learning and mobile phone data to improve social protection (J-PAL case study)",
+        "source_url": "https://www.povertyactionlab.org/case-study/using-machine-learning-and-mobile-phone-data-improve-speed-and-cost-effectiveness-social"
+      }
+    ],
+    "forecasting": [
+      {
+        "company": "Uber",
+        "example": "Uber forecasts where riders will be, so that drivers can go to busy areas. It also forecasts how many computers it needs: too few can cause failures, too many cost a lot. Its engineers always test a forecast on dates that come after the data it learned from.",
+        "source_title": "Forecasting at Uber: An Introduction (Uber blog, 2018)",
+        "source_url": "https://www.uber.com/blog/forecasting-introduction/"
+      }
+    ],
+    "responsible_use": [
+      {
+        "company": "Air Canada",
+        "example": "A chatbot told a grieving passenger that he could ask for a cheaper fare after his trip. The real policy said no. In 2024 a Canadian tribunal ordered the airline to pay him, because a company is responsible for everything its website says, including the chatbot.",
+        "source_title": "Air Canada must pay damages after chatbot lies to grieving passenger (The Register, 2024)",
+        "source_url": "https://www.theregister.com/2024/02/15/air_canada_chatbot_fine/"
+      }
+    ],
+    "model_evaluation": [
+      {
+        "company": "GitHub",
+        "example": "Before GitHub changes the AI model behind Copilot, it runs more than 4,000 tests. One set has more than 1,000 technical questions, used to measure how good the chat answers are. The team checks with numbers instead of trusting a few good examples.",
+        "source_title": "How we evaluate AI models and LLMs for GitHub Copilot (GitHub blog)",
+        "source_url": "https://github.blog/ai-and-ml/generative-ai/how-we-evaluate-models-for-github-copilot/"
+      }
+    ],
+    "workflow_automation": [
+      {
+        "company": "Delivery Hero",
+        "example": "About 800 times a month, a worker at Delivery Hero was locked out of an account and waited 35 minutes on average. The team built one n8n workflow in which the manager approves and the rest happens by itself. The wait fell to 20 minutes: about 200 hours less waiting each month. n8n, which sells the tool, published these numbers.",
+        "source_title": "How Delivery Hero saved 200 hours a month with a single n8n workflow (n8n case study)",
+        "source_url": "https://n8n.io/case-studies/delivery-hero/"
+      }
+    ],
+    "data_modeling": [
+      {
+        "company": "Airbnb",
+        "example": "Airbnb built a system called Minerva where each business number is defined once and then used everywhere, in reports and in experiments. The idea in the team was \"define once, use everywhere\", so two teams do not bring two different totals.",
+        "source_title": "Robert Chang on scaling metrics at Airbnb (Analytics Engineering Roundup)",
+        "source_url": "https://roundup.getdbt.com/p/ep-1-robert-chang-on-scaling-metrics"
+      }
+    ],
+    "llm": [
+      {
+        "company": "Air Canada",
+        "example": "A chatbot told a grieving passenger that he could ask for a cheaper fare after his trip. The real policy said no. In 2024 a Canadian tribunal ordered the airline to pay him, because a company is responsible for everything its website says, including the chatbot.",
+        "source_title": "Air Canada must pay damages after chatbot lies to grieving passenger (The Register, 2024)",
+        "source_url": "https://www.theregister.com/2024/02/15/air_canada_chatbot_fine/"
       }
     ]
   },
@@ -1463,12 +2421,12 @@
       "posted": "2026-10",
       "role": "junior-data-analyst",
       "skills": [
-        "degree",
-        "sql",
         "communication",
-        "stakeholder_management",
+        "degree",
         "etl",
-        "problem_solving"
+        "problem_solving",
+        "sql",
+        "stakeholder_management"
       ]
     },
     {
@@ -1481,15 +2439,15 @@
       "posted": "2026-10",
       "role": "junior-data-scientist",
       "skills": [
+        "business_acumen",
+        "communication",
         "degree",
-        "sql",
+        "machine_learning",
+        "problem_solving",
         "python",
         "r",
-        "machine_learning",
-        "statistics",
-        "communication",
-        "problem_solving",
-        "business_acumen"
+        "sql",
+        "statistics"
       ]
     },
     {
@@ -1502,13 +2460,13 @@
       "posted": "2026-11",
       "role": "junior-data-analyst",
       "skills": [
-        "degree",
-        "spreadsheets",
-        "sql",
         "bi_dashboards",
+        "business_acumen",
         "communication",
+        "degree",
         "problem_solving",
-        "business_acumen"
+        "spreadsheets",
+        "sql"
       ]
     },
     {
@@ -1521,15 +2479,15 @@
       "posted": "2026-11",
       "role": "bi-analyst",
       "skills": [
-        "degree",
-        "statistics",
-        "problem_solving",
-        "communication",
-        "sql",
         "bi_dashboards",
-        "visualization",
+        "communication",
+        "degree",
+        "portfolio",
+        "problem_solving",
         "python",
-        "portfolio"
+        "sql",
+        "statistics",
+        "visualization"
       ]
     },
     {
@@ -1542,11 +2500,11 @@
       "posted": "2026-07",
       "role": "junior-data-analyst",
       "skills": [
-        "sql",
-        "spreadsheets",
-        "python",
+        "bi_dashboards",
         "degree",
-        "bi_dashboards"
+        "python",
+        "spreadsheets",
+        "sql"
       ]
     },
     {
@@ -1559,10 +2517,10 @@
       "posted": "2026-09",
       "role": "junior-data-analyst",
       "skills": [
+        "bi_dashboards",
+        "communication",
         "degree",
         "spreadsheets",
-        "communication",
-        "bi_dashboards",
         "sql"
       ]
     },
@@ -1576,15 +2534,15 @@
       "posted": "2026-11",
       "role": "bi-analyst",
       "skills": [
+        "communication",
         "degree",
+        "etl",
+        "git",
+        "problem_solving",
         "python",
         "sql",
         "statistics",
-        "communication",
-        "visualization",
-        "problem_solving",
-        "git",
-        "etl"
+        "visualization"
       ]
     },
     {
@@ -1597,11 +2555,11 @@
       "posted": "unknown",
       "role": "junior-data-analyst",
       "skills": [
-        "sql",
-        "python",
         "attention_to_detail",
         "communication",
-        "problem_solving"
+        "problem_solving",
+        "python",
+        "sql"
       ]
     },
     {
@@ -1614,11 +2572,11 @@
       "posted": "2026-07",
       "role": "junior-data-analyst",
       "skills": [
-        "sql",
-        "python",
-        "git",
         "degree",
-        "machine_learning"
+        "git",
+        "machine_learning",
+        "python",
+        "sql"
       ]
     },
     {
@@ -1631,16 +2589,16 @@
       "posted": "2026-04",
       "role": "junior-data-scientist",
       "skills": [
-        "degree",
-        "data_cleaning",
-        "statistics",
-        "visualization",
+        "attention_to_detail",
         "communication",
+        "data_cleaning",
+        "degree",
+        "problem_solving",
         "python",
         "r",
         "sql",
-        "attention_to_detail",
-        "problem_solving"
+        "statistics",
+        "visualization"
       ]
     },
     {
@@ -1653,14 +2611,14 @@
       "posted": "2026-09",
       "role": "junior-data-analyst",
       "skills": [
+        "business_acumen",
         "degree",
-        "statistics",
+        "problem_solving",
+        "r",
         "spreadsheets",
         "sql",
-        "r",
-        "problem_solving",
-        "business_acumen",
-        "stakeholder_management"
+        "stakeholder_management",
+        "statistics"
       ]
     },
     {
@@ -1673,17 +2631,17 @@
       "posted": "2026-11",
       "role": "junior-data-scientist",
       "skills": [
+        "bi_dashboards",
+        "cloud_data",
+        "communication",
         "degree",
-        "statistics",
         "machine_learning",
         "python",
-        "sql",
         "r",
-        "cloud_data",
-        "visualization",
-        "bi_dashboards",
-        "communication",
-        "stakeholder_management"
+        "sql",
+        "stakeholder_management",
+        "statistics",
+        "visualization"
       ]
     },
     {
@@ -1696,15 +2654,15 @@
       "posted": "2026-10",
       "role": "junior-data-analyst",
       "skills": [
-        "degree",
-        "sql",
-        "python",
-        "git",
-        "spreadsheets",
-        "bi_dashboards",
         "attention_to_detail",
+        "bi_dashboards",
+        "data_cleaning",
+        "degree",
+        "git",
         "problem_solving",
-        "data_cleaning"
+        "python",
+        "spreadsheets",
+        "sql"
       ]
     },
     {
@@ -1730,11 +2688,11 @@
       "posted": "2026-03",
       "role": "junior-data-analyst",
       "skills": [
-        "degree",
-        "spreadsheets",
         "bi_dashboards",
         "communication",
         "data_cleaning",
+        "degree",
+        "spreadsheets",
         "visualization"
       ]
     },
@@ -1748,13 +2706,13 @@
       "posted": "2026-04",
       "role": "junior-data-analyst",
       "skills": [
-        "statistics",
+        "bi_dashboards",
         "communication",
         "problem_solving",
-        "visualization",
-        "bi_dashboards",
         "sql",
-        "stakeholder_management"
+        "stakeholder_management",
+        "statistics",
+        "visualization"
       ]
     },
     {
@@ -1767,13 +2725,13 @@
       "posted": "2026-07",
       "role": "junior-data-analyst",
       "skills": [
-        "problem_solving",
         "attention_to_detail",
-        "communication",
-        "business_acumen",
-        "sql",
-        "cloud_data",
         "bi_dashboards",
+        "business_acumen",
+        "cloud_data",
+        "communication",
+        "problem_solving",
+        "sql",
         "stakeholder_management"
       ]
     },
@@ -1787,13 +2745,13 @@
       "posted": "2026-06",
       "role": "junior-data-analyst",
       "skills": [
+        "attention_to_detail",
+        "bi_dashboards",
+        "communication",
+        "degree",
         "problem_solving",
         "spreadsheets",
-        "sql",
-        "bi_dashboards",
-        "attention_to_detail",
-        "communication",
-        "degree"
+        "sql"
       ]
     },
     {
@@ -1806,11 +2764,11 @@
       "posted": "2026-09",
       "role": "junior-data-analyst",
       "skills": [
-        "sql",
-        "statistics",
         "bi_dashboards",
         "problem_solving",
-        "stakeholder_management"
+        "sql",
+        "stakeholder_management",
+        "statistics"
       ]
     },
     {
@@ -1823,15 +2781,15 @@
       "posted": "2026-08",
       "role": "junior-data-analyst",
       "skills": [
-        "sql",
-        "etl",
-        "python",
-        "statistics",
-        "visualization",
-        "problem_solving",
+        "bi_dashboards",
         "communication",
+        "etl",
+        "problem_solving",
+        "python",
+        "sql",
         "stakeholder_management",
-        "bi_dashboards"
+        "statistics",
+        "visualization"
       ]
     },
     {
@@ -1844,10 +2802,10 @@
       "posted": "2026-09",
       "role": "junior-data-scientist",
       "skills": [
+        "problem_solving",
         "python",
         "sql",
-        "statistics",
-        "problem_solving"
+        "statistics"
       ]
     },
     {
@@ -1873,11 +2831,11 @@
       "posted": "unknown",
       "role": "junior-data-analyst",
       "skills": [
-        "problem_solving",
-        "communication",
         "attention_to_detail",
-        "stakeholder_management",
-        "business_acumen"
+        "business_acumen",
+        "communication",
+        "problem_solving",
+        "stakeholder_management"
       ]
     },
     {
@@ -1904,10 +2862,10 @@
       "posted": "2026-11",
       "role": "junior-data-analyst",
       "skills": [
-        "communication",
         "attention_to_detail",
-        "spreadsheets",
-        "problem_solving"
+        "communication",
+        "problem_solving",
+        "spreadsheets"
       ]
     },
     {
@@ -1920,11 +2878,11 @@
       "posted": "2026-10",
       "role": "junior-data-analyst",
       "skills": [
-        "statistics",
-        "r",
-        "python",
         "communication",
-        "degree"
+        "degree",
+        "python",
+        "r",
+        "statistics"
       ]
     },
     {
@@ -1937,10 +2895,10 @@
       "posted": "2026-11",
       "role": "bi-analyst",
       "skills": [
-        "spreadsheets",
         "attention_to_detail",
         "communication",
-        "degree"
+        "degree",
+        "spreadsheets"
       ]
     },
     {
@@ -1953,11 +2911,11 @@
       "posted": "2026-11",
       "role": "junior-data-analyst",
       "skills": [
-        "spreadsheets",
-        "python",
-        "data_cleaning",
         "communication",
-        "degree"
+        "data_cleaning",
+        "degree",
+        "python",
+        "spreadsheets"
       ]
     },
     {
@@ -1970,13 +2928,13 @@
       "posted": "2026-10",
       "role": "junior-data-analyst",
       "skills": [
-        "spreadsheets",
-        "sql",
-        "bi_dashboards",
-        "problem_solving",
         "attention_to_detail",
+        "bi_dashboards",
         "communication",
-        "degree"
+        "degree",
+        "problem_solving",
+        "spreadsheets",
+        "sql"
       ]
     },
     {
@@ -1989,13 +2947,13 @@
       "posted": "2026-07",
       "role": "junior-data-analyst",
       "skills": [
-        "spreadsheets",
-        "bi_dashboards",
-        "visualization",
-        "sql",
-        "problem_solving",
         "attention_to_detail",
-        "communication"
+        "bi_dashboards",
+        "communication",
+        "problem_solving",
+        "spreadsheets",
+        "sql",
+        "visualization"
       ]
     },
     {
@@ -2008,16 +2966,16 @@
       "posted": "2026-10",
       "role": "junior-data-analyst",
       "skills": [
-        "sql",
-        "python",
-        "pandas",
-        "data_cleaning",
-        "visualization",
+        "attention_to_detail",
         "bi_dashboards",
         "communication",
-        "attention_to_detail",
+        "data_cleaning",
         "degree",
-        "portfolio"
+        "pandas",
+        "portfolio",
+        "python",
+        "sql",
+        "visualization"
       ]
     },
     {
@@ -2030,8 +2988,8 @@
       "posted": "2026-08",
       "role": "junior-data-analyst",
       "skills": [
-        "spreadsheets",
-        "degree"
+        "degree",
+        "spreadsheets"
       ]
     },
     {
@@ -2044,18 +3002,18 @@
       "posted": "unknown",
       "role": "junior-data-analyst",
       "skills": [
-        "sql",
-        "spreadsheets",
-        "data_modeling",
-        "data_cleaning",
         "attention_to_detail",
-        "communication",
         "bi_dashboards",
-        "python",
-        "r",
+        "cloud_data",
+        "communication",
+        "data_cleaning",
+        "data_modeling",
         "etl",
         "git",
-        "cloud_data"
+        "python",
+        "r",
+        "spreadsheets",
+        "sql"
       ]
     },
     {
@@ -2068,11 +3026,11 @@
       "posted": "2026-11",
       "role": "junior-data-analyst",
       "skills": [
-        "sql",
         "bi_dashboards",
         "data_modeling",
+        "degree",
         "spreadsheets",
-        "degree"
+        "sql"
       ]
     },
     {
@@ -2085,17 +3043,17 @@
       "posted": "unknown",
       "role": "junior-data-analyst",
       "skills": [
-        "sql",
+        "attention_to_detail",
         "bi_dashboards",
-        "visualization",
+        "cloud_data",
+        "communication",
+        "degree",
         "etl",
         "problem_solving",
-        "communication",
         "python",
-        "cloud_data",
-        "attention_to_detail",
+        "sql",
         "stakeholder_management",
-        "degree"
+        "visualization"
       ]
     },
     {
@@ -2108,14 +3066,14 @@
       "posted": "unknown",
       "role": "junior-data-analyst",
       "skills": [
+        "bi_dashboards",
+        "communication",
+        "french",
+        "python",
         "spreadsheets",
         "sql",
-        "python",
-        "bi_dashboards",
-        "visualization",
-        "communication",
         "stakeholder_management",
-        "french"
+        "visualization"
       ]
     },
     {
@@ -2128,13 +3086,13 @@
       "posted": "2026-10",
       "role": "junior-data-analyst",
       "skills": [
-        "sql",
-        "bi_dashboards",
-        "visualization",
-        "statistics",
-        "data_modeling",
         "attention_to_detail",
-        "degree"
+        "bi_dashboards",
+        "data_modeling",
+        "degree",
+        "sql",
+        "statistics",
+        "visualization"
       ]
     },
     {
@@ -2147,13 +3105,13 @@
       "posted": "unknown",
       "role": "junior-data-analyst",
       "skills": [
-        "statistics",
-        "r",
-        "python",
-        "spreadsheets",
-        "problem_solving",
         "communication",
-        "degree"
+        "degree",
+        "problem_solving",
+        "python",
+        "r",
+        "spreadsheets",
+        "statistics"
       ]
     },
     {
@@ -2166,12 +3124,12 @@
       "posted": "2026-10",
       "role": "junior-data-analyst",
       "skills": [
-        "statistics",
-        "r",
-        "problem_solving",
         "communication",
+        "degree",
         "french",
-        "degree"
+        "problem_solving",
+        "r",
+        "statistics"
       ]
     },
     {
@@ -2184,15 +3142,15 @@
       "posted": "unknown",
       "role": "junior-data-analyst",
       "skills": [
-        "spreadsheets",
         "bi_dashboards",
+        "communication",
+        "degree",
+        "problem_solving",
         "python",
         "r",
+        "spreadsheets",
         "sql",
-        "statistics",
-        "communication",
-        "problem_solving",
-        "degree"
+        "statistics"
       ]
     },
     {
@@ -2205,8 +3163,8 @@
       "posted": "unknown",
       "role": "junior-data-analyst",
       "skills": [
-        "spreadsheets",
-        "communication"
+        "communication",
+        "spreadsheets"
       ]
     },
     {
@@ -2219,16 +3177,16 @@
       "posted": "2026-07",
       "role": "junior-data-analyst",
       "skills": [
-        "sql",
-        "python",
-        "pandas",
         "bi_dashboards",
-        "git",
-        "spreadsheets",
-        "machine_learning",
         "communication",
+        "degree",
         "french",
-        "degree"
+        "git",
+        "machine_learning",
+        "pandas",
+        "python",
+        "spreadsheets",
+        "sql"
       ]
     },
     {
@@ -2241,11 +3199,11 @@
       "posted": "unknown",
       "role": "junior-data-analyst",
       "skills": [
-        "data_cleaning",
         "communication",
+        "data_cleaning",
+        "degree",
         "problem_solving",
-        "python",
-        "degree"
+        "python"
       ]
     },
     {
@@ -2258,9 +3216,9 @@
       "posted": "2026-09",
       "role": "junior-data-analyst",
       "skills": [
-        "spreadsheets",
+        "attention_to_detail",
         "communication",
-        "attention_to_detail"
+        "spreadsheets"
       ]
     },
     {
@@ -2286,12 +3244,12 @@
       "posted": "2026-11",
       "role": "junior-data-analyst",
       "skills": [
-        "spreadsheets",
-        "sql",
-        "bi_dashboards",
         "attention_to_detail",
+        "bi_dashboards",
         "communication",
-        "degree"
+        "degree",
+        "spreadsheets",
+        "sql"
       ]
     },
     {
@@ -2304,17 +3262,17 @@
       "posted": "2026-10",
       "role": "junior-data-scientist",
       "skills": [
+        "bi_dashboards",
+        "communication",
+        "degree",
+        "machine_learning",
+        "pandas",
+        "problem_solving",
         "python",
         "r",
-        "pandas",
-        "machine_learning",
-        "statistics",
         "sql",
-        "problem_solving",
-        "communication",
-        "visualization",
-        "bi_dashboards",
-        "degree"
+        "statistics",
+        "visualization"
       ]
     },
     {
@@ -2327,11 +3285,11 @@
       "posted": "2026-08",
       "role": "junior-data-analyst",
       "skills": [
-        "data_cleaning",
-        "spreadsheets",
         "attention_to_detail",
         "communication",
-        "degree"
+        "data_cleaning",
+        "degree",
+        "spreadsheets"
       ]
     },
     {
@@ -2344,12 +3302,12 @@
       "posted": "2026-10",
       "role": "junior-data-analyst",
       "skills": [
+        "bi_dashboards",
+        "degree",
         "spreadsheets",
         "sql",
-        "bi_dashboards",
-        "visualization",
         "statistics",
-        "degree"
+        "visualization"
       ]
     },
     {
@@ -2362,15 +3320,15 @@
       "posted": "unknown",
       "role": "junior-data-analyst",
       "skills": [
-        "sql",
-        "spreadsheets",
-        "bi_dashboards",
-        "visualization",
-        "statistics",
-        "problem_solving",
         "attention_to_detail",
+        "bi_dashboards",
         "communication",
-        "degree"
+        "degree",
+        "problem_solving",
+        "spreadsheets",
+        "sql",
+        "statistics",
+        "visualization"
       ]
     },
     {
@@ -2384,14 +3342,14 @@
       "role": "junior-data-analyst",
       "skills": [
         "ab_testing",
-        "statistics",
-        "r",
-        "python",
-        "data_cleaning",
-        "stakeholder_management",
-        "problem_solving",
         "communication",
-        "degree"
+        "data_cleaning",
+        "degree",
+        "problem_solving",
+        "python",
+        "r",
+        "stakeholder_management",
+        "statistics"
       ]
     },
     {
@@ -2404,12 +3362,1167 @@
       "posted": "2026-10",
       "role": "bi-analyst",
       "skills": [
-        "sql",
         "bi_dashboards",
-        "problem_solving",
+        "business_acumen",
         "communication",
+        "problem_solving",
+        "sql",
+        "stakeholder_management"
+      ]
+    },
+    {
+      "id": "ml-01",
+      "title": "Junior Data Scientist",
+      "company": "African Energy Futures / African Climate Foundation",
+      "location": "Remote across Africa (hub: Cape Town)",
+      "market": "Africa",
+      "url": "https://jobs.smartyacad.com/?p=1177",
+      "posted": "2026-09",
+      "role": "junior-data-scientist",
+      "skills": [
+        "apis",
+        "attention_to_detail",
+        "bi_dashboards",
+        "communication",
+        "data_cleaning",
+        "degree",
+        "git",
+        "portfolio",
+        "python",
+        "r",
+        "spreadsheets",
+        "sql",
         "stakeholder_management",
-        "business_acumen"
+        "statistics",
+        "visualization"
+      ]
+    },
+    {
+      "id": "ml-02",
+      "title": "Data Scientist I",
+      "company": "Innovations for Poverty Action (IPA)",
+      "location": "Nigeria; also listed for Nairobi, Kenya",
+      "market": "Africa",
+      "url": "https://www.myjobmag.com/job/data-scientist-i-innovations-for-poverty-action-ipa",
+      "posted": "2026-12",
+      "role": "junior-data-scientist",
+      "skills": [
+        "cloud_data",
+        "communication",
+        "data_cleaning",
+        "deep_learning",
+        "degree",
+        "etl",
+        "french",
+        "git",
+        "llm",
+        "machine_learning",
+        "python",
+        "r",
+        "sql",
+        "stakeholder_management",
+        "statistics",
+        "visualization"
+      ]
+    },
+    {
+      "id": "ml-03",
+      "title": "Data Scientist Intern",
+      "company": "Britam",
+      "location": "Nairobi, Kenya",
+      "market": "Africa",
+      "url": "https://www.myjobmag.co.ke/job/data-scientist-intern-britam-1",
+      "posted": "2026-12",
+      "role": "junior-data-scientist",
+      "skills": [
+        "bi_dashboards",
+        "cloud_data",
+        "communication",
+        "data_cleaning",
+        "degree",
+        "etl",
+        "git",
+        "machine_learning",
+        "portfolio",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "visualization"
+      ]
+    },
+    {
+      "id": "ml-04",
+      "title": "Data Scientist",
+      "company": "Britam",
+      "location": "Nairobi, Kenya",
+      "market": "Africa",
+      "url": "https://www.myjobmag.co.ke/job/data-scientist-britam-1",
+      "posted": "2026-10",
+      "role": "junior-data-scientist",
+      "skills": [
+        "bi_dashboards",
+        "business_acumen",
+        "cloud_data",
+        "degree",
+        "machine_learning",
+        "python",
+        "r",
+        "sql",
+        "stakeholder_management",
+        "statistics",
+        "visualization"
+      ]
+    },
+    {
+      "id": "ml-05",
+      "title": "Junior Data Scientist",
+      "company": "Pezesha",
+      "location": "Nairobi, Kenya",
+      "market": "Africa",
+      "url": "https://www.myjobmag.co.ke/job/junior-data-scientist-pezesha-3",
+      "posted": "2026-11",
+      "role": "junior-data-scientist",
+      "skills": [
+        "ab_testing",
+        "attention_to_detail",
+        "bi_dashboards",
+        "business_acumen",
+        "cloud_data",
+        "data_cleaning",
+        "etl",
+        "feature_engineering",
+        "machine_learning",
+        "model_evaluation",
+        "portfolio",
+        "python",
+        "r",
+        "sql"
+      ]
+    },
+    {
+      "id": "ml-06",
+      "title": "Junior Data Scientist",
+      "company": "African Centre for Data Science & Analytics Ltd",
+      "location": "Nairobi, Kenya",
+      "market": "Africa",
+      "url": "https://www.myjobmag.co.ke/job/junior-data-scientist-african-centre-for-data-science-analytics-ltd",
+      "posted": "2026-09",
+      "role": "junior-data-scientist",
+      "skills": [
+        "bi_dashboards",
+        "cloud_data",
+        "communication",
+        "data_cleaning",
+        "deep_learning",
+        "degree",
+        "git",
+        "machine_learning",
+        "pandas",
+        "portfolio",
+        "problem_solving",
+        "python",
+        "scikit_learn",
+        "spark",
+        "spreadsheets",
+        "sql",
+        "statistics",
+        "visualization"
+      ]
+    },
+    {
+      "id": "ml-07",
+      "title": "Data Scientist Officer",
+      "company": "BrighterMonday Uganda (recruiting; client not named)",
+      "location": "Nigeria, nationwide (listed by BrighterMonday Uganda)",
+      "market": "Africa",
+      "url": "https://www.jobberman.com/listings/data-scientist-officer-0k599j",
+      "posted": "2026-11",
+      "role": "junior-data-scientist",
+      "skills": [
+        "bi_dashboards",
+        "communication",
+        "data_cleaning",
+        "degree",
+        "etl",
+        "git",
+        "machine_learning",
+        "model_evaluation",
+        "problem_solving",
+        "python",
+        "r",
+        "spark",
+        "sql",
+        "statistics",
+        "visualization"
+      ]
+    },
+    {
+      "id": "ml-08",
+      "title": "Machine Learning Engineer (Intern)",
+      "company": "CipherSense AI",
+      "location": "Remote, Lagos, Nigeria",
+      "market": "Africa",
+      "url": "https://himalayas.app/companies/ciphersense-ai/jobs/machine-learning-engineer-intern",
+      "posted": "2026-11",
+      "role": "machine-learning-engineer",
+      "skills": [
+        "cloud_data",
+        "communication",
+        "data_cleaning",
+        "deep_learning",
+        "feature_engineering",
+        "machine_learning",
+        "mlops",
+        "model_deployment",
+        "model_evaluation",
+        "portfolio",
+        "problem_solving",
+        "python",
+        "responsible_use",
+        "scikit_learn"
+      ]
+    },
+    {
+      "id": "ml-09",
+      "title": "Machine Learning Engineer",
+      "company": "TeamAce Limited (recruiting)",
+      "location": "Lagos, Nigeria",
+      "market": "Africa",
+      "url": "https://www.myjobmag.com/job/machine-learning-engineer-teamace-limited",
+      "posted": "2026-10",
+      "role": "machine-learning-engineer",
+      "skills": [
+        "cloud_data",
+        "data_cleaning",
+        "deep_learning",
+        "degree",
+        "machine_learning",
+        "mlops",
+        "model_deployment",
+        "model_evaluation",
+        "python",
+        "responsible_use",
+        "scikit_learn",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-10",
+      "title": "Junior Data Scientist",
+      "company": "Discovery Limited",
+      "location": "Johannesburg, South Africa",
+      "market": "Africa",
+      "url": "https://www.myjobmag.co.za/job/junior-data-scientist-discovery-limited-12",
+      "posted": "2026-11",
+      "role": "junior-data-scientist",
+      "skills": [
+        "ab_testing",
+        "causal_inference",
+        "cloud_data",
+        "communication",
+        "degree",
+        "feature_engineering",
+        "git",
+        "llm",
+        "machine_learning",
+        "model_evaluation",
+        "portfolio",
+        "problem_solving",
+        "python",
+        "responsible_use",
+        "sql",
+        "stakeholder_management",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-11",
+      "title": "Junior Data Scientist- Engage grade 7",
+      "company": "Evolution Group (Pty) Ltd",
+      "location": "Remote, South Africa",
+      "market": "Africa",
+      "url": "https://www.myjobmag.co.za/job/junior-data-scientist-engage-grade-7-evolution-group-pty-ltd",
+      "posted": "2026-10",
+      "role": "junior-data-scientist",
+      "skills": [
+        "attention_to_detail",
+        "bi_dashboards",
+        "communication",
+        "degree",
+        "feature_engineering",
+        "forecasting",
+        "machine_learning",
+        "mlops",
+        "model_evaluation",
+        "problem_solving",
+        "python",
+        "r",
+        "scikit_learn",
+        "sql",
+        "stakeholder_management",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-12",
+      "title": "Data Scientist 1-3 years exp",
+      "company": "Badger Holdings (Pty) Ltd",
+      "location": "George, Western Cape, South Africa",
+      "market": "Africa",
+      "url": "https://www.myjobmag.co.za/job/data-scientist-1-3-years-exp-on-site-george-western-cape-badger-holdings-pty-ltd",
+      "posted": "2026-10",
+      "role": "junior-data-scientist",
+      "skills": [
+        "attention_to_detail",
+        "bi_dashboards",
+        "cloud_data",
+        "communication",
+        "data_cleaning",
+        "degree",
+        "forecasting",
+        "machine_learning",
+        "mlops",
+        "model_deployment",
+        "model_evaluation",
+        "python",
+        "r",
+        "sql",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-13",
+      "title": "Data Scientist/Actuarial Analyst",
+      "company": "OUTsurance",
+      "location": "Centurion, South Africa",
+      "market": "Africa",
+      "url": "https://www.myjobmag.co.za/job/data-scientist-actuarial-analyst-outsurance-1",
+      "posted": "2026-10",
+      "role": "junior-data-scientist",
+      "skills": [
+        "business_acumen",
+        "communication",
+        "degree",
+        "machine_learning",
+        "spreadsheets",
+        "sql",
+        "stakeholder_management"
+      ]
+    },
+    {
+      "id": "ml-14",
+      "title": "Data Scientist",
+      "company": "Ipsos",
+      "location": "Lagos, Nigeria",
+      "market": "Africa",
+      "url": "https://www.myjobmag.com/job/data-scientist-ipsos",
+      "posted": "2026-09",
+      "role": "junior-data-scientist",
+      "skills": [
+        "business_acumen",
+        "data_cleaning",
+        "spreadsheets",
+        "sql",
+        "stakeholder_management",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-15",
+      "title": "Data Scientist",
+      "company": "Bestlab",
+      "location": "Ariana, Tunisia",
+      "market": "Africa",
+      "url": "https://www.tanitjobs.com/job/2085019/data-scientist-tlufv/",
+      "posted": "2026-12",
+      "role": "junior-data-scientist",
+      "skills": [
+        "communication",
+        "data_cleaning",
+        "deep_learning",
+        "feature_engineering",
+        "machine_learning",
+        "model_evaluation",
+        "pandas",
+        "python",
+        "scikit_learn",
+        "stakeholder_management",
+        "visualization"
+      ]
+    },
+    {
+      "id": "ml-16",
+      "title": "Junior Data Scientist Greece",
+      "company": "Satalia (WPP)",
+      "location": "Remote, Greece",
+      "market": "Other countries",
+      "url": "https://himalayas.app/companies/satalia/jobs/junior-data-scientist-greece",
+      "posted": "2026-11",
+      "role": "junior-data-scientist",
+      "skills": [
+        "communication",
+        "degree",
+        "etl",
+        "feature_engineering",
+        "llm",
+        "machine_learning",
+        "portfolio",
+        "python",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-17",
+      "title": "Machine Learning Analyst - 100% Remote - LATAM",
+      "company": "Prometeo Talent (recruiting for a US client)",
+      "location": "Remote, Latin America and Caribbean",
+      "market": "Remote",
+      "url": "https://himalayas.app/companies/prometeo-talent/jobs/machine-learning-analyst-100-remote-latam",
+      "posted": "2026-11",
+      "role": "junior-data-analyst",
+      "skills": [
+        "bi_dashboards",
+        "cloud_data",
+        "communication",
+        "data_cleaning",
+        "data_modeling",
+        "degree",
+        "forecasting",
+        "machine_learning",
+        "model_evaluation",
+        "pandas",
+        "portfolio",
+        "python",
+        "scikit_learn",
+        "sql",
+        "stakeholder_management",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-18",
+      "title": "Marketing Data Scientist",
+      "company": "SoFi",
+      "location": "United States",
+      "market": "US",
+      "url": "https://sofi.com/careers/job/8002649003?gh_jid=8002649003",
+      "posted": "2026-09",
+      "role": "junior-data-scientist",
+      "skills": [
+        "ab_testing",
+        "attention_to_detail",
+        "bi_dashboards",
+        "causal_inference",
+        "cloud_data",
+        "communication",
+        "degree",
+        "etl",
+        "python",
+        "sql",
+        "stakeholder_management"
+      ]
+    },
+    {
+      "id": "ml-19",
+      "title": "Data Scientist (All Levels)",
+      "company": "FanDuel",
+      "location": "Jersey City, New Jersey, US",
+      "market": "US",
+      "url": "https://www.fanduel.careers/open-positions?gh_jid=8471896",
+      "posted": "2026-12",
+      "role": "junior-data-scientist",
+      "skills": [
+        "bi_dashboards",
+        "communication",
+        "data_cleaning",
+        "degree",
+        "feature_engineering",
+        "git",
+        "machine_learning",
+        "model_deployment",
+        "python",
+        "r",
+        "sql",
+        "statistics",
+        "visualization"
+      ]
+    },
+    {
+      "id": "ml-20",
+      "title": "Data Scientist - Revenue Analytics",
+      "company": "PrizePicks",
+      "location": "Remote (US), Atlanta preferred",
+      "market": "US",
+      "url": "https://prizepicks.com/position?gh_jid=8226840003",
+      "posted": "2026-12",
+      "role": "junior-data-scientist",
+      "skills": [
+        "ab_testing",
+        "business_acumen",
+        "communication",
+        "degree",
+        "machine_learning",
+        "model_evaluation",
+        "stakeholder_management",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-21",
+      "title": "Data Scientist Intern",
+      "company": "Tinder (Match Group)",
+      "location": "San Francisco, California, US",
+      "market": "US",
+      "url": "https://jobs.lever.co/matchgroup/573621f6-9931-4e39-840a-1d04171be2ff",
+      "posted": "2026-11",
+      "role": "junior-data-scientist",
+      "skills": [
+        "ab_testing",
+        "communication",
+        "degree",
+        "python",
+        "sql",
+        "stakeholder_management",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-22",
+      "title": "Applied Scientist",
+      "company": "Upstart",
+      "location": "Remote, United States or Canada",
+      "market": "US",
+      "url": "https://careers.upstart.com/jobs?gh_jid=8360595",
+      "posted": "2026-11",
+      "role": "junior-data-scientist",
+      "skills": [
+        "communication",
+        "deep_learning",
+        "degree",
+        "feature_engineering",
+        "machine_learning",
+        "model_evaluation",
+        "python",
+        "scikit_learn",
+        "sql",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-23",
+      "title": "Data Scientist",
+      "company": "Revenue Analytics",
+      "location": "Remote, United States",
+      "market": "US",
+      "url": "https://himalayas.app/companies/revenue-analytics/jobs/data-scientist",
+      "posted": "2026-11",
+      "role": "junior-data-scientist",
+      "skills": [
+        "bi_dashboards",
+        "business_acumen",
+        "cloud_data",
+        "communication",
+        "data_cleaning",
+        "degree",
+        "forecasting",
+        "llm",
+        "machine_learning",
+        "portfolio",
+        "problem_solving",
+        "python",
+        "sql",
+        "stakeholder_management"
+      ]
+    },
+    {
+      "id": "ml-24",
+      "title": "Product Analyst",
+      "company": "FanDuel",
+      "location": "Atlanta, Georgia, US (also posted for New York City)",
+      "market": "US",
+      "url": "https://www.fanduel.careers/open-positions?gh_jid=8337243",
+      "posted": "2026-10",
+      "role": "junior-data-analyst",
+      "skills": [
+        "ab_testing",
+        "bi_dashboards",
+        "business_acumen",
+        "communication",
+        "degree",
+        "python",
+        "r",
+        "sql",
+        "stakeholder_management",
+        "statistics",
+        "visualization"
+      ]
+    },
+    {
+      "id": "ml-25",
+      "title": "Analyst, Early Career (Full Stack)",
+      "company": "Affirm",
+      "location": "New York / San Francisco, US",
+      "market": "US",
+      "url": "https://job-boards.greenhouse.io/affirm/jobs/8039471003",
+      "posted": "2026-10",
+      "role": "junior-data-analyst",
+      "skills": [
+        "business_acumen",
+        "communication",
+        "degree",
+        "machine_learning",
+        "model_deployment",
+        "python",
+        "responsible_use",
+        "sql",
+        "statistics",
+        "visualization"
+      ]
+    },
+    {
+      "id": "ml-26",
+      "title": "Analytics Internship Summer 2027 (Hybrid)",
+      "company": "Enova International",
+      "location": "Chicago, Illinois, US",
+      "market": "US",
+      "url": "https://job-boards.greenhouse.io/enova/jobs/8366036",
+      "posted": "2026-11",
+      "role": "junior-data-analyst",
+      "skills": [
+        "business_acumen",
+        "communication",
+        "degree",
+        "machine_learning",
+        "model_evaluation",
+        "python",
+        "sql",
+        "stakeholder_management",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-27",
+      "title": "[2027] Machine Learning Engineer, Early Career",
+      "company": "Roblox",
+      "location": "San Mateo, California, US",
+      "market": "US",
+      "url": "https://careers.roblox.com/jobs/8486186?gh_jid=8486186",
+      "posted": "2026-12",
+      "role": "machine-learning-engineer",
+      "skills": [
+        "deep_learning",
+        "degree",
+        "llm",
+        "machine_learning",
+        "model_deployment",
+        "portfolio",
+        "python"
+      ]
+    },
+    {
+      "id": "ml-28",
+      "title": "Machine Learning Engineer Intern",
+      "company": "Tinder (Match Group)",
+      "location": "Palo Alto, California, US",
+      "market": "US",
+      "url": "https://jobs.lever.co/matchgroup/860a839a-5be3-44dc-916f-eb2e71d67d72",
+      "posted": "2026-11",
+      "role": "machine-learning-engineer",
+      "skills": [
+        "deep_learning",
+        "degree",
+        "etl",
+        "machine_learning",
+        "model_deployment",
+        "python",
+        "spark"
+      ]
+    },
+    {
+      "id": "ml-29",
+      "title": "Machine Learning Engineer Intern (2027 Summer U.S.)",
+      "company": "Moloco",
+      "location": "Menlo Park, California / Seattle, Washington, US",
+      "market": "US",
+      "url": "https://job-boards.greenhouse.io/moloco/jobs/8220103003",
+      "posted": "2026-12",
+      "role": "machine-learning-engineer",
+      "skills": [
+        "cloud_data",
+        "deep_learning",
+        "degree",
+        "etl",
+        "machine_learning",
+        "mlops",
+        "model_evaluation",
+        "problem_solving"
+      ]
+    },
+    {
+      "id": "ml-30",
+      "title": "2027 Summer Intern, BS/MS, Machine Learning Engineer",
+      "company": "Waymo",
+      "location": "Mountain View, California, US",
+      "market": "US",
+      "url": "https://careers.withwaymo.com/jobs?gh_jid=8464008",
+      "posted": "2026-12",
+      "role": "machine-learning-engineer",
+      "skills": [
+        "data_cleaning",
+        "deep_learning",
+        "degree",
+        "llm",
+        "machine_learning",
+        "model_evaluation",
+        "python"
+      ]
+    },
+    {
+      "id": "ml-31",
+      "title": "Software Engineer New Grad, Machine Learning Platform - Quora (Remote)",
+      "company": "Quora",
+      "location": "Remote, United States or Canada",
+      "market": "US",
+      "url": "https://jobs.ashbyhq.com/quora/cf34f80e-fe5c-454d-bc9a-4c59993ffda0",
+      "posted": "2026-09",
+      "role": "machine-learning-engineer",
+      "skills": [
+        "cloud_data",
+        "deep_learning",
+        "degree",
+        "feature_engineering",
+        "llm",
+        "machine_learning",
+        "mlops",
+        "model_deployment",
+        "portfolio",
+        "python"
+      ]
+    },
+    {
+      "id": "ml-32",
+      "title": "Workforce Management (WFM) Forecasting Analyst",
+      "company": "Lyft",
+      "location": "Toronto, Canada",
+      "market": "Other countries",
+      "url": "https://app.careerpuck.com/job-board/lyft/job/8734166002?gh_jid=8734166002",
+      "posted": "2026-08",
+      "role": "junior-data-analyst",
+      "skills": [
+        "attention_to_detail",
+        "bi_dashboards",
+        "communication",
+        "degree",
+        "forecasting",
+        "python",
+        "sql",
+        "stakeholder_management"
+      ]
+    },
+    {
+      "id": "ml-33",
+      "title": "Junior Data Scientist",
+      "company": "NHS South Yorkshire Integrated Care Board",
+      "location": "Sheffield, UK",
+      "market": "UK",
+      "url": "https://www.jobs.nhs.uk/candidate/jobadvert/D9133-2014",
+      "posted": "2026-12",
+      "role": "junior-data-scientist",
+      "skills": [
+        "bi_dashboards",
+        "communication",
+        "data_cleaning",
+        "degree",
+        "machine_learning",
+        "model_evaluation",
+        "python",
+        "r",
+        "responsible_use",
+        "sql",
+        "stakeholder_management",
+        "statistics",
+        "visualization"
+      ]
+    },
+    {
+      "id": "ml-34",
+      "title": "Junior Data Scientist",
+      "company": "Advanced Resource Managers (recruiting for a client)",
+      "location": "Slough, UK",
+      "market": "UK",
+      "url": "https://www.reed.co.uk/jobs/junior-data-scientist/57681312",
+      "posted": "2026-12",
+      "role": "junior-data-scientist",
+      "skills": [
+        "business_acumen",
+        "communication",
+        "etl",
+        "machine_learning",
+        "mlops",
+        "model_deployment",
+        "model_evaluation",
+        "problem_solving",
+        "python",
+        "scikit_learn",
+        "spark",
+        "sql",
+        "stakeholder_management",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-35",
+      "title": "Data Scientist - Analytics Business Consulting",
+      "company": "Veeva Systems",
+      "location": "London, UK",
+      "market": "UK",
+      "url": "https://jobs.lever.co/veeva/0382fb4f-23fe-4ae6-90bc-7f6f3257e585",
+      "posted": "2026-09",
+      "role": "junior-data-scientist",
+      "skills": [
+        "bi_dashboards",
+        "cloud_data",
+        "communication",
+        "data_cleaning",
+        "degree",
+        "etl",
+        "machine_learning",
+        "problem_solving",
+        "python",
+        "responsible_use",
+        "sql",
+        "visualization"
+      ]
+    },
+    {
+      "id": "ml-36",
+      "title": "Data Scientist (Credit) - Car Finance",
+      "company": "Marshmallow",
+      "location": "London, UK",
+      "market": "UK",
+      "url": "https://jobs.ashbyhq.com/marshmallow/c316bf98-6f62-43be-914b-b96f486e08ce",
+      "posted": "2026-10",
+      "role": "junior-data-scientist",
+      "skills": [
+        "ab_testing",
+        "business_acumen",
+        "cloud_data",
+        "communication",
+        "data_cleaning",
+        "feature_engineering",
+        "llm",
+        "machine_learning",
+        "model_deployment",
+        "model_evaluation",
+        "python",
+        "responsible_use",
+        "sql",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-37",
+      "title": "Operations Data Analyst",
+      "company": "Zable (formerly Lendable)",
+      "location": "London, UK",
+      "market": "UK",
+      "url": "https://jobs.ashbyhq.com/Zable/77e2a14b-f8c2-4b7c-b889-f98c20334e92",
+      "posted": "2026-12",
+      "role": "junior-data-analyst",
+      "skills": [
+        "apis",
+        "bi_dashboards",
+        "communication",
+        "etl",
+        "feature_engineering",
+        "llm",
+        "machine_learning",
+        "model_evaluation",
+        "problem_solving",
+        "python",
+        "sql",
+        "stakeholder_management",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-38",
+      "title": "Credit Analyst Intern (June 2027)",
+      "company": "Zable (formerly Lendable)",
+      "location": "London, UK",
+      "market": "UK",
+      "url": "https://jobs.ashbyhq.com/Zable/a2214edc-39e3-4c70-8a09-875bb991062f",
+      "posted": "2026-08",
+      "role": "junior-data-analyst",
+      "skills": [
+        "business_acumen",
+        "communication",
+        "problem_solving",
+        "python",
+        "sql",
+        "stakeholder_management",
+        "statistics"
+      ]
+    },
+    {
+      "id": "ml-39",
+      "title": "2027 Data Science Apprentice - Crawley",
+      "company": "Thales",
+      "location": "Crawley, UK",
+      "market": "UK",
+      "url": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000057249",
+      "posted": "2026-10",
+      "role": "junior-data-scientist",
+      "skills": [
+        "attention_to_detail",
+        "bi_dashboards",
+        "communication",
+        "data_cleaning",
+        "machine_learning",
+        "model_evaluation",
+        "problem_solving",
+        "python",
+        "sql",
+        "statistics",
+        "visualization"
+      ]
+    },
+    {
+      "id": "ml-40",
+      "title": "2027 Machine Learning Apprentice - Level 6 AI Engineer",
+      "company": "Thales",
+      "location": "Templecombe, UK",
+      "market": "UK",
+      "url": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000057151",
+      "posted": "2026-10",
+      "role": "machine-learning-engineer",
+      "skills": [
+        "apis",
+        "attention_to_detail",
+        "feature_engineering",
+        "machine_learning",
+        "mlops",
+        "model_deployment",
+        "model_evaluation",
+        "problem_solving",
+        "responsible_use"
+      ]
+    },
+    {
+      "id": "ai-09",
+      "title": "AI Automation Intern",
+      "company": "BCM One",
+      "location": "United States (remote or hybrid)",
+      "market": "US",
+      "url": "https://himalayas.app/companies/bcm-one/jobs/ai-automation-intern",
+      "posted": "2026-12",
+      "role": "automation-specialist",
+      "skills": [
+        "agents",
+        "communication",
+        "llm",
+        "problem_solving",
+        "prompt_engineering",
+        "python",
+        "responsible_use",
+        "stakeholder_management",
+        "workflow_automation"
+      ]
+    },
+    {
+      "id": "ai-10",
+      "title": "AI Internship - Summer 2027",
+      "company": "OpenSesame",
+      "location": "United States (remote)",
+      "market": "US",
+      "url": "https://himalayas.app/companies/opensesame/jobs/ai-internship-summer-2027",
+      "posted": "2026-12",
+      "role": "automation-specialist",
+      "skills": [
+        "communication",
+        "llm",
+        "portfolio",
+        "workflow_automation"
+      ]
+    },
+    {
+      "id": "ai-15",
+      "title": "AI Engineering Intern, Operational Safety [Summer 2027]",
+      "company": "Zoox",
+      "location": "Foster City, California, US",
+      "market": "US",
+      "url": "https://jobs.lever.co/zoox/0168ad29-2fd8-4c91-865c-b9fff8aa30c1",
+      "posted": "2026-11",
+      "role": "automation-specialist",
+      "skills": [
+        "agents",
+        "attention_to_detail",
+        "communication",
+        "degree",
+        "git",
+        "llm",
+        "machine_learning",
+        "model_evaluation",
+        "prompt_engineering",
+        "python",
+        "sql",
+        "workflow_automation"
+      ]
+    },
+    {
+      "id": "ai-16",
+      "title": "AI Automation Engineer (Junior)",
+      "company": "Cybix",
+      "location": "United Kingdom (remote, UK residents only)",
+      "market": "UK",
+      "url": "https://himalayas.app/companies/cybix/jobs/ai-automation-engineer-junior",
+      "posted": "2026-12",
+      "role": "automation-specialist",
+      "skills": [
+        "agents",
+        "communication",
+        "portfolio",
+        "python",
+        "stakeholder_management",
+        "workflow_automation"
+      ]
+    },
+    {
+      "id": "ai-23",
+      "title": "AI & Automation Developer Apprentice",
+      "company": "DigitalXRAID Ltd (DXR Cyber)",
+      "location": "Doncaster, UK",
+      "market": "UK",
+      "url": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000066771",
+      "posted": "2026-12",
+      "role": "automation-specialist",
+      "skills": [
+        "ai_coding_tools",
+        "apis",
+        "communication",
+        "monitoring",
+        "prompt_engineering",
+        "python",
+        "responsible_use",
+        "workflow_automation"
+      ]
+    },
+    {
+      "id": "ai-24",
+      "title": "AI & Automation Apprentice",
+      "company": "EliteHelp Ltd",
+      "location": "Chester, UK",
+      "market": "UK",
+      "url": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000066145",
+      "posted": "2026-12",
+      "role": "automation-specialist",
+      "skills": [
+        "apis",
+        "communication",
+        "monitoring",
+        "problem_solving",
+        "prompt_engineering",
+        "workflow_automation"
+      ]
+    },
+    {
+      "id": "ai-25",
+      "title": "AI Specialist Apprentice",
+      "company": "Creative Process Digital",
+      "location": "Brighton, UK",
+      "market": "UK",
+      "url": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000059161",
+      "posted": "2026-10",
+      "role": "automation-specialist",
+      "skills": [
+        "attention_to_detail",
+        "communication",
+        "llm",
+        "problem_solving",
+        "prompt_engineering",
+        "responsible_use",
+        "stakeholder_management",
+        "workflow_automation"
+      ]
+    },
+    {
+      "id": "ai-29",
+      "title": "AI Engineer / AI Automation Specialist",
+      "company": "Pavago (for a client)",
+      "location": "Nigeria (remote; same advert listed for Ghana and Egypt)",
+      "market": "Africa",
+      "url": "https://jobs.workable.com/view/qFvBPcHBe9c4jmDfnJAR4C/remote-ai-engineer-%2F-ai-automation-specialist-in-nigeria-at-pavago",
+      "posted": "2026-11",
+      "role": "automation-specialist",
+      "skills": [
+        "agents",
+        "ai_coding_tools",
+        "apis",
+        "communication",
+        "javascript_typescript",
+        "llm",
+        "model_evaluation",
+        "problem_solving",
+        "prompt_engineering",
+        "python",
+        "workflow_automation"
+      ]
+    },
+    {
+      "id": "ai-31",
+      "title": "AI Specialist (Automation & Workflow Enablement – Digital Marketing Agency)",
+      "company": "Remote Raven",
+      "location": "Kenya (remote)",
+      "market": "Africa",
+      "url": "https://jobs.workable.com/view/sv7RnTYLgRqUtpJHQZ6hn1/remote-ai-specialist-in-kenya-at-remote-raven",
+      "posted": "2026-12",
+      "role": "automation-specialist",
+      "skills": [
+        "attention_to_detail",
+        "communication",
+        "llm",
+        "problem_solving",
+        "prompt_engineering",
+        "stakeholder_management",
+        "workflow_automation"
+      ]
+    },
+    {
+      "id": "ai-38",
+      "title": "Digital Transformation Associate - AI Lab",
+      "company": "Orascom Development Egypt",
+      "location": "Hurghada / El Gouna, Egypt",
+      "market": "Africa",
+      "url": "https://jobs.workable.com/view/wUGhG2d5tfw4i7FhQuV6z5/digital-transformation-associate---ai-lab-in-hurghada-at-orascom-development-egypt",
+      "posted": "2026-12",
+      "role": "automation-specialist",
+      "skills": [
+        "ai_coding_tools",
+        "attention_to_detail",
+        "communication",
+        "problem_solving",
+        "rag",
+        "sql",
+        "stakeholder_management",
+        "workflow_automation"
+      ]
+    },
+    {
+      "id": "ai-39",
+      "title": "Operations Automation Specialist",
+      "company": "Hyre",
+      "location": "Remote (13 listed countries including Cameroon, Kenya and South Africa)",
+      "market": "Remote",
+      "url": "https://himalayas.app/companies/hyre/jobs/operations-automation-specialist",
+      "posted": "2026-11",
+      "role": "automation-specialist",
+      "skills": [
+        "etl",
+        "llm",
+        "problem_solving",
+        "prompt_engineering",
+        "workflow_automation"
       ]
     }
   ]

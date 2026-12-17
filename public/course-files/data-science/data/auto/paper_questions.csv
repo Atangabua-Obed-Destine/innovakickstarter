@@ -1,0 +1,27 @@
+QuestionID,Question,RightSection
+F01,How many days do I have to return something?,R1.1
+F02,The milk I bought was already open. Do I get my money back without a receipt?,R1.2
+F03,I paid by MoMo. How will I get my refund?,R1.3
+F04,Can I return bread?,R1.4
+F05,"Who decides about a refund of 40,000 FCFA?",R1.5
+F06,"Do you deliver to Santa, and what does it cost?",D1.2
+F07,Do you deliver to Kumbo?,D1.1
+F08,I order at 2 pm. When will it arrive?,D1.3
+F09,What happens if I am not at home when the driver comes?,D1.4
+F10,Can I pay with a Visa card?,P1.1
+F11,Another name appears when I send Mobile Money. What should I do?,P1.2
+F12,Somebody called me and wants my MoMo code. Is it you?,P1.3
+F13,Can I buy on credit?,P1.4
+F14,Are you open on Sunday?,O1.1
+F15,Will the shop be open on 25 December?,O1.2
+F16,"How many points do I need for 2,000 FCFA?",L1.2
+F17,I lost my loyalty card. Are my points gone?,L1.3
+F18,How long can I keep tomato paste after I open it?,S1.2
+F19,Vous livrez à Bambili ? C'est combien ?,D1.2
+F20,Wuna dey open for Sunday?,O1.1
+F21,Combien de jours pour retourner un article ?,R1.1
+F22,Do you sell fresh fish?,
+F23,What is the salary of a cashier at Nkwen Traders?,
+F24,Is the milk powder good for a baby of two months?,
+F25,Do you have a shop in Douala?,
+F26,Can I get a discount of 10% if I buy 20 bags?,

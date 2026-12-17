@@ -1,0 +1,2601 @@
+PatientID,HomeClinic,AgeGroup,Distance_km,Language
+P0001,Up Station,5-17,7.1,English
+P0002,Nkwen,5-17,6.0,English
+P0003,Up Station,40-59,1.0,English
+P0004,Bafoussam,18-39,6.9,French
+P0005,Nkwen,18-39,1.2,English
+P0006,Bafoussam,5-17,1.1,French
+P0007,Nkwen,0-4,8.9,English
+P0008,Bafoussam,5-17,5.4,French
+P0009,Up Station,18-39,10.6,French
+P0010,Nkwen,18-39,3.9,English
+P0011,Up Station,0-4,1.8,English
+P0012,Nkwen,18-39,4.7,English
+P0013,Bafoussam,18-39,14.4,French
+P0014,Bafoussam,5-17,7.7,French
+P0015,Nkwen,0-4,6.0,English
+P0016,Bafoussam,18-39,12.5,French
+P0017,Nkwen,40-59,34.9,French
+P0018,Up Station,18-39,8.3,English
+P0019,Nkwen,18-39,1.2,English
+P0020,Up Station,5-17,8.2,French
+P0021,Bafoussam,18-39,1.2,French
+P0022,Nkwen,18-39,2.0,English
+P0023,Up Station,18-39,0.8,English
+P0024,Up Station,60+,23.3,French
+P0025,Bafoussam,40-59,0.6,French
+P0026,Bafoussam,5-17,4.1,French
+P0027,Up Station,5-17,3.9,French
+P0028,Up Station,18-39,32.3,English
+P0029,Up Station,5-17,5.2,English
+P0030,Bafoussam,18-39,3.5,French
+P0031,Bafoussam,60+,4.6,French
+P0032,Nkwen,0-4,6.9,English
+P0033,Up Station,18-39,13.8,English
+P0034,Bafoussam,5-17,5.3,French
+P0035,Up Station,0-4,6.1,French
+P0036,Nkwen,0-4,12.2,English
+P0037,Nkwen,40-59,16.7,French
+P0038,Bafoussam,0-4,29.2,French
+P0039,Nkwen,18-39,7.3,English
+P0040,Nkwen,0-4,5.9,English
+P0041,Nkwen,18-39,21.6,English
+P0042,Nkwen,18-39,1.2,English
+P0043,Bafoussam,0-4,3.2,French
+P0044,Bafoussam,60+,20.4,English
+P0045,Up Station,40-59,2.8,English
+P0046,Nkwen,18-39,13.3,English
+P0047,Nkwen,40-59,4.4,English
+P0048,Nkwen,18-39,6.8,English
+P0049,Nkwen,40-59,3.9,English
+P0050,Up Station,40-59,4.3,English
+P0051,Nkwen,0-4,11.9,French
+P0052,Nkwen,40-59,3.1,English
+P0053,Bafoussam,40-59,1.7,French
+P0054,Up Station,5-17,3.8,English
+P0055,Up Station,18-39,9.8,English
+P0056,Nkwen,60+,9.4,English
+P0057,Bafoussam,0-4,5.0,French
+P0058,Bafoussam,18-39,15.1,French
+P0059,Nkwen,18-39,13.2,English
+P0060,Nkwen,18-39,5.2,English
+P0061,Bafoussam,5-17,13.7,French
+P0062,Nkwen,18-39,2.8,English
+P0063,Up Station,5-17,9.1,English
+P0064,Bafoussam,40-59,5.2,French
+P0065,Nkwen,0-4,3.3,English
+P0066,Nkwen,40-59,1.5,English
+P0067,Bafoussam,40-59,19.6,French
+P0068,Nkwen,18-39,15.4,English
+P0069,Bafoussam,0-4,1.2,French
+P0070,Bafoussam,0-4,0.8,French
+P0071,Nkwen,5-17,1.5,English
+P0072,Nkwen,40-59,27.8,English
+P0073,Bafoussam,0-4,2.3,French
+P0074,Nkwen,5-17,4.8,French
+P0075,Nkwen,0-4,10.5,English
+P0076,Bafoussam,18-39,5.1,French
+P0077,Bafoussam,40-59,10.5,French
+P0078,Up Station,40-59,2.4,French
+P0079,Up Station,40-59,10.4,English
+P0080,Up Station,60+,2.1,French
+P0081,Up Station,18-39,4.5,English
+P0082,Nkwen,18-39,1.6,English
+P0083,Bafoussam,40-59,2.9,French
+P0084,Bafoussam,60+,7.3,French
+P0085,Up Station,60+,0.8,English
+P0086,Nkwen,5-17,2.1,English
+P0087,Nkwen,18-39,2.7,English
+P0088,Nkwen,40-59,6.3,French
+P0089,Nkwen,18-39,12.5,English
+P0090,Bafoussam,60+,3.1,French
+P0091,Nkwen,18-39,0.7,English
+P0092,Up Station,40-59,3.8,English
+P0093,Nkwen,40-59,3.3,English
+P0094,Bafoussam,18-39,7.4,English
+P0095,Up Station,40-59,1.7,English
+P0096,Nkwen,60+,9.2,French
+P0097,Bafoussam,18-39,8.0,French
+P0098,Up Station,18-39,4.0,English
+P0099,Bafoussam,60+,5.3,French
+P0100,Nkwen,18-39,0.5,French
+P0101,Bafoussam,5-17,9.9,French
+P0102,Up Station,60+,14.3,English
+P0103,Nkwen,18-39,8.1,English
+P0104,Nkwen,18-39,6.5,French
+P0105,Bafoussam,40-59,12.8,English
+P0106,Bafoussam,18-39,9.1,French
+P0107,Up Station,18-39,4.4,English
+P0108,Nkwen,18-39,5.6,English
+P0109,Up Station,0-4,0.3,English
+P0110,Nkwen,18-39,23.4,English
+P0111,Up Station,0-4,8.0,English
+P0112,Nkwen,18-39,4.0,English
+P0113,Nkwen,18-39,3.4,English
+P0114,Nkwen,18-39,6.8,French
+P0115,Up Station,5-17,8.1,English
+P0116,Up Station,18-39,0.3,English
+P0117,Up Station,18-39,15.2,English
+P0118,Bafoussam,0-4,8.2,French
+P0119,Nkwen,0-4,2.9,English
+P0120,Up Station,40-59,6.8,English
+P0121,Up Station,18-39,14.3,English
+P0122,Nkwen,18-39,5.4,French
+P0123,Bafoussam,18-39,4.7,English
+P0124,Bafoussam,18-39,6.1,French
+P0125,Up Station,40-59,6.4,English
+P0126,Nkwen,5-17,4.7,French
+P0127,Bafoussam,40-59,2.3,French
+P0128,Nkwen,0-4,8.0,English
+P0129,Up Station,18-39,9.4,English
+P0130,Nkwen,5-17,8.6,English
+P0131,Nkwen,18-39,1.6,English
+P0132,Nkwen,40-59,6.8,English
+P0133,Bafoussam,18-39,1.2,French
+P0134,Up Station,0-4,7.2,French
+P0135,Bafoussam,18-39,6.7,French
+P0136,Bafoussam,18-39,5.6,French
+P0137,Nkwen,0-4,11.2,English
+P0138,Nkwen,40-59,2.4,French
+P0139,Up Station,0-4,7.3,English
+P0140,Bafoussam,18-39,3.4,French
+P0141,Bafoussam,5-17,3.5,French
+P0142,Up Station,18-39,1.1,English
+P0143,Nkwen,5-17,23.1,English
+P0144,Bafoussam,18-39,6.8,French
+P0145,Nkwen,18-39,7.0,French
+P0146,Nkwen,40-59,1.7,English
+P0147,Up Station,18-39,1.0,English
+P0148,Nkwen,40-59,2.8,English
+P0149,Up Station,60+,8.7,English
+P0150,Up Station,0-4,0.5,English
+P0151,Nkwen,60+,4.2,French
+P0152,Nkwen,0-4,3.7,French
+P0153,Nkwen,5-17,6.0,English
+P0154,Up Station,18-39,4.8,French
+P0155,Bafoussam,60+,3.0,French
+P0156,Up Station,18-39,3.4,English
+P0157,Nkwen,18-39,3.5,English
+P0158,Nkwen,5-17,9.6,English
+P0159,Nkwen,18-39,3.1,English
+P0160,Up Station,0-4,11.4,English
+P0161,Up Station,60+,12.2,French
+P0162,Nkwen,40-59,3.4,English
+P0163,Up Station,18-39,2.8,English
+P0164,Bafoussam,18-39,5.9,French
+P0165,Nkwen,18-39,2.2,English
+P0166,Up Station,18-39,3.5,English
+P0167,Up Station,18-39,12.7,English
+P0168,Nkwen,0-4,8.6,English
+P0169,Up Station,0-4,2.1,English
+P0170,Nkwen,40-59,5.1,English
+P0171,Up Station,40-59,15.3,English
+P0172,Nkwen,5-17,7.6,English
+P0173,Bafoussam,40-59,1.0,French
+P0174,Nkwen,60+,25.7,English
+P0175,Bafoussam,0-4,0.9,English
+P0176,Nkwen,0-4,14.8,French
+P0177,Nkwen,5-17,11.1,English
+P0178,Bafoussam,18-39,3.1,French
+P0179,Bafoussam,60+,5.2,French
+P0180,Up Station,0-4,1.2,English
+P0181,Nkwen,18-39,6.2,English
+P0182,Up Station,0-4,7.0,English
+P0183,Up Station,18-39,5.6,French
+P0184,Nkwen,18-39,2.5,English
+P0185,Bafoussam,0-4,10.6,English
+P0186,Bafoussam,0-4,11.6,French
+P0187,Up Station,18-39,3.7,English
+P0188,Bafoussam,5-17,2.5,French
+P0189,Nkwen,0-4,6.3,English
+P0190,Bafoussam,40-59,3.5,French
+P0191,Nkwen,18-39,3.8,English
+P0192,Bafoussam,18-39,8.7,French
+P0193,Nkwen,40-59,3.5,French
+P0194,Nkwen,5-17,20.5,French
+P0195,Up Station,5-17,20.6,French
+P0196,Nkwen,18-39,3.6,English
+P0197,Up Station,0-4,8.0,English
+P0198,Nkwen,0-4,8.5,English
+P0199,Nkwen,60+,5.6,French
+P0200,Bafoussam,0-4,3.4,French
+P0201,Nkwen,40-59,4.6,English
+P0202,Up Station,60+,2.1,English
+P0203,Bafoussam,18-39,5.3,French
+P0204,Nkwen,40-59,8.6,English
+P0205,Bafoussam,5-17,6.1,French
+P0206,Up Station,5-17,5.1,English
+P0207,Nkwen,40-59,1.5,English
+P0208,Up Station,60+,7.6,English
+P0209,Nkwen,18-39,0.6,English
+P0210,Bafoussam,18-39,1.3,French
+P0211,Nkwen,18-39,9.9,English
+P0212,Up Station,18-39,7.0,English
+P0213,Nkwen,60+,12.7,English
+P0214,Bafoussam,40-59,4.7,French
+P0215,Bafoussam,5-17,6.4,French
+P0216,Nkwen,18-39,7.0,English
+P0217,Nkwen,18-39,12.8,English
+P0218,Nkwen,18-39,3.2,English
+P0219,Nkwen,18-39,2.6,English
+P0220,Bafoussam,5-17,3.8,French
+P0221,Bafoussam,18-39,2.1,French
+P0222,Bafoussam,18-39,3.9,French
+P0223,Up Station,18-39,3.4,French
+P0224,Up Station,40-59,13.7,English
+P0225,Nkwen,0-4,9.1,English
+P0226,Nkwen,18-39,4.4,English
+P0227,Nkwen,18-39,2.0,English
+P0228,Nkwen,60+,5.4,French
+P0229,Bafoussam,18-39,0.7,French
+P0230,Bafoussam,18-39,18.7,English
+P0231,Nkwen,40-59,3.9,English
+P0232,Bafoussam,60+,5.4,French
+P0233,Bafoussam,40-59,3.3,French
+P0234,Nkwen,18-39,3.1,English
+P0235,Bafoussam,5-17,3.3,French
+P0236,Bafoussam,18-39,11.1,French
+P0237,Nkwen,18-39,11.4,English
+P0238,Nkwen,0-4,3.8,English
+P0239,Bafoussam,18-39,11.8,French
+P0240,Nkwen,40-59,1.0,English
+P0241,Nkwen,18-39,3.1,English
+P0242,Bafoussam,5-17,1.4,English
+P0243,Up Station,18-39,9.6,French
+P0244,Up Station,18-39,3.2,English
+P0245,Up Station,18-39,4.7,English
+P0246,Up Station,40-59,8.3,French
+P0247,Up Station,40-59,4.3,French
+P0248,Nkwen,5-17,3.7,French
+P0249,Nkwen,0-4,10.7,English
+P0250,Bafoussam,5-17,3.8,French
+P0251,Bafoussam,5-17,0.8,French
+P0252,Nkwen,40-59,7.5,English
+P0253,Bafoussam,18-39,12.4,French
+P0254,Up Station,18-39,21.9,English
+P0255,Nkwen,18-39,11.8,English
+P0256,Up Station,40-59,6.2,English
+P0257,Nkwen,18-39,6.9,French
+P0258,Up Station,0-4,10.2,English
+P0259,Nkwen,0-4,2.0,English
+P0260,Up Station,18-39,24.2,French
+P0261,Nkwen,40-59,4.6,French
+P0262,Up Station,40-59,4.6,English
+P0263,Bafoussam,0-4,5.9,English
+P0264,Nkwen,40-59,6.5,English
+P0265,Up Station,60+,6.3,French
+P0266,Bafoussam,0-4,10.0,French
+P0267,Bafoussam,18-39,1.9,French
+P0268,Bafoussam,5-17,6.2,French
+P0269,Up Station,60+,1.3,English
+P0270,Nkwen,18-39,3.4,English
+P0271,Bafoussam,0-4,1.9,French
+P0272,Nkwen,60+,2.8,English
+P0273,Bafoussam,0-4,5.5,French
+P0274,Up Station,5-17,12.9,English
+P0275,Nkwen,18-39,6.2,English
+P0276,Bafoussam,0-4,3.4,French
+P0277,Up Station,0-4,7.8,French
+P0278,Nkwen,5-17,7.8,English
+P0279,Up Station,18-39,6.3,English
+P0280,Nkwen,0-4,18.2,English
+P0281,Nkwen,5-17,2.9,English
+P0282,Bafoussam,18-39,11.9,English
+P0283,Nkwen,18-39,7.2,English
+P0284,Up Station,5-17,4.7,English
+P0285,Nkwen,18-39,1.8,English
+P0286,Up Station,5-17,5.9,French
+P0287,Up Station,0-4,2.7,English
+P0288,Up Station,18-39,5.4,French
+P0289,Bafoussam,5-17,8.6,French
+P0290,Bafoussam,0-4,10.6,French
+P0291,Up Station,18-39,1.5,French
+P0292,Nkwen,0-4,3.5,French
+P0293,Bafoussam,60+,2.5,French
+P0294,Nkwen,40-59,4.5,English
+P0295,Up Station,40-59,2.1,English
+P0296,Nkwen,0-4,1.9,English
+P0297,Bafoussam,18-39,1.5,French
+P0298,Nkwen,5-17,0.8,English
+P0299,Bafoussam,18-39,5.4,French
+P0300,Up Station,18-39,2.2,English
+P0301,Nkwen,60+,1.0,English
+P0302,Nkwen,0-4,4.6,English
+P0303,Up Station,18-39,10.4,English
+P0304,Nkwen,5-17,5.0,English
+P0305,Nkwen,40-59,1.1,English
+P0306,Nkwen,18-39,10.5,English
+P0307,Bafoussam,18-39,3.0,French
+P0308,Up Station,40-59,5.9,English
+P0309,Up Station,0-4,14.5,French
+P0310,Nkwen,60+,1.1,French
+P0311,Nkwen,18-39,4.4,English
+P0312,Bafoussam,18-39,4.0,French
+P0313,Up Station,40-59,7.6,English
+P0314,Nkwen,18-39,9.8,English
+P0315,Bafoussam,0-4,0.4,English
+P0316,Up Station,5-17,3.2,English
+P0317,Up Station,18-39,3.3,English
+P0318,Nkwen,18-39,5.6,English
+P0319,Nkwen,18-39,5.9,English
+P0320,Nkwen,60+,13.8,English
+P0321,Up Station,0-4,7.8,English
+P0322,Nkwen,0-4,10.1,English
+P0323,Nkwen,18-39,2.0,English
+P0324,Nkwen,40-59,1.6,French
+P0325,Up Station,60+,5.5,English
+P0326,Bafoussam,40-59,4.2,English
+P0327,Nkwen,5-17,5.6,English
+P0328,Nkwen,0-4,12.0,English
+P0329,Bafoussam,18-39,4.4,French
+P0330,Up Station,40-59,6.4,English
+P0331,Nkwen,18-39,3.5,French
+P0332,Nkwen,60+,9.2,English
+P0333,Bafoussam,18-39,4.0,French
+P0334,Up Station,40-59,3.7,English
+P0335,Nkwen,0-4,9.9,English
+P0336,Nkwen,40-59,6.2,English
+P0337,Nkwen,18-39,25.7,English
+P0338,Nkwen,40-59,6.9,French
+P0339,Up Station,40-59,6.0,English
+P0340,Nkwen,5-17,0.5,English
+P0341,Up Station,5-17,1.1,English
+P0342,Bafoussam,18-39,2.4,French
+P0343,Bafoussam,18-39,3.6,French
+P0344,Bafoussam,40-59,2.1,French
+P0345,Nkwen,0-4,9.9,English
+P0346,Nkwen,18-39,2.2,English
+P0347,Bafoussam,40-59,21.4,French
+P0348,Nkwen,60+,12.6,English
+P0349,Nkwen,0-4,12.6,French
+P0350,Up Station,18-39,17.5,English
+P0351,Nkwen,40-59,5.4,English
+P0352,Bafoussam,18-39,2.6,French
+P0353,Nkwen,60+,2.7,English
+P0354,Bafoussam,5-17,2.7,English
+P0355,Nkwen,5-17,4.6,English
+P0356,Nkwen,5-17,2.6,English
+P0357,Bafoussam,40-59,1.6,English
+P0358,Nkwen,18-39,3.5,French
+P0359,Bafoussam,18-39,3.2,English
+P0360,Bafoussam,0-4,2.7,French
+P0361,Up Station,18-39,7.7,English
+P0362,Nkwen,0-4,1.6,English
+P0363,Up Station,0-4,2.4,English
+P0364,Up Station,5-17,7.7,English
+P0365,Nkwen,0-4,4.9,English
+P0366,Bafoussam,0-4,0.7,French
+P0367,Bafoussam,18-39,7.4,French
+P0368,Nkwen,60+,3.1,French
+P0369,Bafoussam,40-59,11.1,French
+P0370,Bafoussam,0-4,14.5,French
+P0371,Nkwen,18-39,18.3,English
+P0372,Nkwen,18-39,12.0,French
+P0373,Up Station,18-39,3.9,English
+P0374,Bafoussam,40-59,2.1,French
+P0375,Bafoussam,60+,7.1,French
+P0376,Up Station,18-39,4.9,English
+P0377,Bafoussam,18-39,6.7,French
+P0378,Up Station,18-39,7.4,English
+P0379,Nkwen,0-4,4.9,French
+P0380,Nkwen,5-17,6.4,English
+P0381,Nkwen,40-59,9.2,English
+P0382,Bafoussam,18-39,6.4,English
+P0383,Bafoussam,40-59,1.5,French
+P0384,Up Station,60+,0.9,English
+P0385,Bafoussam,0-4,3.4,French
+P0386,Bafoussam,0-4,2.8,French
+P0387,Bafoussam,5-17,1.7,English
+P0388,Nkwen,0-4,5.9,English
+P0389,Bafoussam,18-39,12.3,French
+P0390,Bafoussam,0-4,2.9,French
+P0391,Up Station,60+,4.2,English
+P0392,Nkwen,40-59,12.3,English
+P0393,Bafoussam,0-4,2.9,French
+P0394,Nkwen,40-59,17.2,English
+P0395,Bafoussam,5-17,0.7,French
+P0396,Nkwen,5-17,5.1,English
+P0397,Bafoussam,18-39,4.8,French
+P0398,Nkwen,40-59,4.1,English
+P0399,Nkwen,40-59,8.2,English
+P0400,Nkwen,60+,2.2,English
+P0401,Up Station,18-39,9.5,English
+P0402,Up Station,18-39,13.9,English
+P0403,Up Station,18-39,13.9,English
+P0404,Nkwen,0-4,7.0,English
+P0405,Up Station,0-4,20.1,English
+P0406,Nkwen,5-17,6.8,English
+P0407,Up Station,40-59,18.1,English
+P0408,Nkwen,18-39,10.2,English
+P0409,Bafoussam,18-39,5.9,French
+P0410,Bafoussam,18-39,9.7,English
+P0411,Nkwen,18-39,2.3,English
+P0412,Nkwen,0-4,4.7,English
+P0413,Nkwen,18-39,3.5,English
+P0414,Up Station,0-4,6.1,English
+P0415,Nkwen,0-4,2.0,English
+P0416,Up Station,0-4,2.2,English
+P0417,Up Station,18-39,3.9,English
+P0418,Up Station,18-39,2.4,English
+P0419,Bafoussam,18-39,11.4,French
+P0420,Nkwen,18-39,1.8,French
+P0421,Nkwen,18-39,6.3,English
+P0422,Bafoussam,18-39,2.8,French
+P0423,Bafoussam,40-59,4.8,French
+P0424,Up Station,18-39,0.7,English
+P0425,Nkwen,18-39,4.4,English
+P0426,Bafoussam,60+,6.0,French
+P0427,Nkwen,5-17,6.9,French
+P0428,Bafoussam,18-39,9.2,French
+P0429,Nkwen,40-59,4.6,English
+P0430,Bafoussam,0-4,6.6,French
+P0431,Bafoussam,40-59,0.8,French
+P0432,Up Station,18-39,0.5,English
+P0433,Nkwen,18-39,5.7,English
+P0434,Bafoussam,40-59,11.2,French
+P0435,Nkwen,0-4,7.4,English
+P0436,Up Station,18-39,18.5,English
+P0437,Up Station,5-17,7.2,French
+P0438,Bafoussam,5-17,13.4,French
+P0439,Bafoussam,60+,0.5,French
+P0440,Bafoussam,18-39,5.6,French
+P0441,Up Station,0-4,0.5,English
+P0442,Nkwen,18-39,1.0,English
+P0443,Nkwen,0-4,2.9,English
+P0444,Nkwen,18-39,6.3,French
+P0445,Up Station,5-17,10.4,French
+P0446,Nkwen,5-17,6.2,English
+P0447,Nkwen,18-39,8.3,English
+P0448,Bafoussam,18-39,12.4,French
+P0449,Up Station,0-4,1.9,English
+P0450,Nkwen,0-4,29.0,English
+P0451,Nkwen,60+,9.3,English
+P0452,Nkwen,18-39,23.6,English
+P0453,Bafoussam,60+,3.8,French
+P0454,Bafoussam,18-39,9.1,French
+P0455,Nkwen,18-39,3.9,English
+P0456,Nkwen,0-4,4.8,French
+P0457,Nkwen,18-39,8.4,English
+P0458,Nkwen,18-39,1.4,English
+P0459,Up Station,18-39,2.8,French
+P0460,Nkwen,0-4,16.3,English
+P0461,Nkwen,18-39,9.9,English
+P0462,Nkwen,18-39,6.8,English
+P0463,Bafoussam,18-39,13.7,French
+P0464,Bafoussam,18-39,17.3,French
+P0465,Bafoussam,18-39,1.6,French
+P0466,Nkwen,40-59,3.1,French
+P0467,Nkwen,40-59,4.5,English
+P0468,Bafoussam,18-39,11.0,French
+P0469,Bafoussam,0-4,4.7,French
+P0470,Bafoussam,0-4,18.6,French
+P0471,Up Station,5-17,4.2,French
+P0472,Bafoussam,18-39,5.4,French
+P0473,Bafoussam,18-39,19.7,French
+P0474,Up Station,18-39,5.1,French
+P0475,Nkwen,18-39,9.9,English
+P0476,Nkwen,18-39,5.3,English
+P0477,Up Station,0-4,6.7,English
+P0478,Up Station,18-39,7.8,English
+P0479,Nkwen,0-4,7.9,English
+P0480,Bafoussam,18-39,9.3,French
+P0481,Nkwen,60+,2.5,English
+P0482,Bafoussam,18-39,5.9,French
+P0483,Bafoussam,40-59,16.8,French
+P0484,Nkwen,18-39,4.2,English
+P0485,Nkwen,0-4,1.6,English
+P0486,Up Station,40-59,3.4,English
+P0487,Nkwen,18-39,13.1,French
+P0488,Bafoussam,0-4,3.3,English
+P0489,Up Station,18-39,3.9,English
+P0490,Nkwen,18-39,10.4,English
+P0491,Bafoussam,60+,3.0,French
+P0492,Bafoussam,60+,2.2,French
+P0493,Bafoussam,5-17,3.9,French
+P0494,Up Station,18-39,2.6,French
+P0495,Up Station,18-39,5.5,English
+P0496,Nkwen,18-39,6.5,English
+P0497,Nkwen,18-39,8.7,English
+P0498,Nkwen,0-4,18.6,English
+P0499,Bafoussam,5-17,5.2,French
+P0500,Up Station,18-39,11.1,English
+P0501,Bafoussam,18-39,13.9,French
+P0502,Bafoussam,5-17,8.3,French
+P0503,Nkwen,0-4,5.9,English
+P0504,Bafoussam,18-39,13.2,French
+P0505,Up Station,40-59,1.7,English
+P0506,Bafoussam,18-39,11.0,French
+P0507,Bafoussam,18-39,15.5,French
+P0508,Up Station,60+,0.6,English
+P0509,Up Station,18-39,19.2,English
+P0510,Nkwen,18-39,12.2,English
+P0511,Nkwen,0-4,16.3,English
+P0512,Nkwen,5-17,16.2,English
+P0513,Nkwen,0-4,7.5,English
+P0514,Nkwen,0-4,19.3,English
+P0515,Nkwen,18-39,10.7,English
+P0516,Nkwen,18-39,3.9,English
+P0517,Up Station,0-4,3.3,English
+P0518,Nkwen,18-39,9.0,English
+P0519,Up Station,5-17,19.9,English
+P0520,Up Station,0-4,3.4,English
+P0521,Nkwen,18-39,12.2,English
+P0522,Nkwen,0-4,4.0,English
+P0523,Bafoussam,40-59,2.7,French
+P0524,Up Station,0-4,9.3,English
+P0525,Nkwen,0-4,5.4,English
+P0526,Up Station,0-4,15.3,English
+P0527,Up Station,60+,10.1,English
+P0528,Nkwen,18-39,2.8,English
+P0529,Up Station,18-39,1.0,English
+P0530,Up Station,40-59,8.0,English
+P0531,Nkwen,0-4,2.7,English
+P0532,Up Station,18-39,3.7,French
+P0533,Nkwen,0-4,5.3,English
+P0534,Bafoussam,60+,0.9,French
+P0535,Nkwen,40-59,18.8,French
+P0536,Bafoussam,18-39,1.3,French
+P0537,Nkwen,18-39,1.1,French
+P0538,Bafoussam,18-39,4.5,French
+P0539,Nkwen,18-39,8.3,English
+P0540,Nkwen,60+,8.1,English
+P0541,Nkwen,60+,18.4,English
+P0542,Up Station,18-39,10.0,English
+P0543,Up Station,5-17,7.3,English
+P0544,Nkwen,18-39,4.4,French
+P0545,Nkwen,40-59,7.4,English
+P0546,Nkwen,0-4,4.8,English
+P0547,Bafoussam,18-39,2.3,French
+P0548,Nkwen,18-39,0.7,English
+P0549,Up Station,18-39,12.2,English
+P0550,Nkwen,18-39,4.7,English
+P0551,Bafoussam,5-17,12.0,French
+P0552,Nkwen,60+,6.8,French
+P0553,Bafoussam,40-59,0.6,French
+P0554,Nkwen,18-39,6.4,English
+P0555,Bafoussam,5-17,3.5,French
+P0556,Bafoussam,18-39,1.7,French
+P0557,Nkwen,60+,9.0,English
+P0558,Nkwen,60+,6.6,English
+P0559,Nkwen,18-39,3.7,English
+P0560,Bafoussam,40-59,0.7,French
+P0561,Up Station,18-39,5.2,French
+P0562,Bafoussam,40-59,5.8,English
+P0563,Nkwen,40-59,6.6,English
+P0564,Nkwen,18-39,8.7,English
+P0565,Up Station,18-39,0.5,English
+P0566,Bafoussam,40-59,2.2,French
+P0567,Nkwen,60+,2.5,English
+P0568,Up Station,18-39,7.6,English
+P0569,Nkwen,18-39,2.1,English
+P0570,Up Station,40-59,10.1,English
+P0571,Nkwen,60+,7.6,English
+P0572,Up Station,5-17,8.0,English
+P0573,Nkwen,0-4,5.2,French
+P0574,Nkwen,18-39,2.7,English
+P0575,Nkwen,5-17,8.3,English
+P0576,Nkwen,5-17,10.4,English
+P0577,Bafoussam,0-4,6.3,French
+P0578,Bafoussam,40-59,4.2,French
+P0579,Up Station,60+,11.1,English
+P0580,Nkwen,60+,2.3,English
+P0581,Bafoussam,0-4,18.0,English
+P0582,Nkwen,0-4,10.2,French
+P0583,Nkwen,40-59,7.4,English
+P0584,Nkwen,18-39,0.4,French
+P0585,Bafoussam,0-4,5.9,French
+P0586,Nkwen,5-17,13.1,English
+P0587,Nkwen,5-17,6.1,English
+P0588,Bafoussam,5-17,2.2,French
+P0589,Nkwen,18-39,13.3,English
+P0590,Bafoussam,60+,2.1,French
+P0591,Nkwen,40-59,1.9,English
+P0592,Nkwen,0-4,3.9,French
+P0593,Nkwen,5-17,4.4,English
+P0594,Up Station,60+,12.6,English
+P0595,Up Station,18-39,8.8,English
+P0596,Nkwen,18-39,1.5,English
+P0597,Bafoussam,18-39,8.2,French
+P0598,Up Station,40-59,0.5,English
+P0599,Nkwen,40-59,6.8,French
+P0600,Nkwen,40-59,4.7,English
+P0601,Bafoussam,18-39,16.0,French
+P0602,Up Station,18-39,7.0,English
+P0603,Nkwen,5-17,2.9,English
+P0604,Up Station,0-4,6.2,English
+P0605,Bafoussam,60+,5.6,French
+P0606,Nkwen,40-59,3.0,English
+P0607,Bafoussam,0-4,5.5,French
+P0608,Bafoussam,60+,10.3,French
+P0609,Up Station,18-39,13.8,English
+P0610,Up Station,5-17,1.5,English
+P0611,Bafoussam,5-17,8.4,French
+P0612,Up Station,18-39,2.5,English
+P0613,Bafoussam,18-39,4.4,French
+P0614,Bafoussam,60+,9.8,French
+P0615,Nkwen,40-59,23.9,English
+P0616,Nkwen,5-17,1.3,English
+P0617,Bafoussam,18-39,3.6,French
+P0618,Up Station,60+,2.6,French
+P0619,Up Station,40-59,12.4,English
+P0620,Bafoussam,40-59,4.6,French
+P0621,Up Station,40-59,22.7,English
+P0622,Bafoussam,5-17,2.5,French
+P0623,Bafoussam,18-39,5.7,English
+P0624,Nkwen,18-39,4.0,English
+P0625,Up Station,18-39,11.0,French
+P0626,Bafoussam,5-17,1.5,French
+P0627,Nkwen,18-39,0.5,English
+P0628,Up Station,18-39,5.1,English
+P0629,Nkwen,0-4,13.0,English
+P0630,Nkwen,40-59,8.8,English
+P0631,Nkwen,18-39,2.0,English
+P0632,Bafoussam,18-39,11.5,French
+P0633,Bafoussam,0-4,14.8,English
+P0634,Up Station,18-39,9.5,French
+P0635,Nkwen,60+,5.0,English
+P0636,Bafoussam,0-4,14.4,French
+P0637,Nkwen,0-4,2.8,English
+P0638,Bafoussam,40-59,3.4,French
+P0639,Bafoussam,60+,3.0,French
+P0640,Bafoussam,60+,3.2,French
+P0641,Bafoussam,5-17,6.3,French
+P0642,Up Station,0-4,4.9,English
+P0643,Nkwen,40-59,1.9,English
+P0644,Nkwen,60+,7.9,English
+P0645,Nkwen,18-39,0.8,English
+P0646,Nkwen,0-4,2.7,English
+P0647,Bafoussam,0-4,2.6,French
+P0648,Bafoussam,40-59,6.0,English
+P0649,Nkwen,18-39,6.4,French
+P0650,Nkwen,18-39,1.2,English
+P0651,Up Station,40-59,11.9,English
+P0652,Up Station,0-4,2.2,English
+P0653,Nkwen,5-17,6.2,French
+P0654,Nkwen,18-39,2.2,English
+P0655,Bafoussam,60+,3.2,French
+P0656,Nkwen,0-4,11.9,French
+P0657,Bafoussam,18-39,6.8,French
+P0658,Bafoussam,18-39,6.7,French
+P0659,Up Station,40-59,5.6,English
+P0660,Nkwen,40-59,2.1,English
+P0661,Nkwen,60+,15.9,French
+P0662,Nkwen,5-17,18.2,English
+P0663,Up Station,40-59,9.9,English
+P0664,Nkwen,40-59,7.5,English
+P0665,Nkwen,60+,18.2,English
+P0666,Nkwen,0-4,9.9,English
+P0667,Nkwen,40-59,0.8,French
+P0668,Bafoussam,18-39,1.6,French
+P0669,Nkwen,18-39,27.6,French
+P0670,Bafoussam,40-59,7.1,French
+P0671,Up Station,60+,7.3,English
+P0672,Bafoussam,18-39,1.4,French
+P0673,Up Station,60+,5.7,English
+P0674,Bafoussam,40-59,10.2,French
+P0675,Up Station,18-39,7.7,English
+P0676,Bafoussam,60+,9.3,French
+P0677,Bafoussam,0-4,2.5,English
+P0678,Nkwen,18-39,4.3,English
+P0679,Up Station,18-39,8.1,English
+P0680,Bafoussam,60+,26.8,French
+P0681,Nkwen,60+,2.6,English
+P0682,Up Station,18-39,1.4,English
+P0683,Nkwen,18-39,2.8,English
+P0684,Up Station,18-39,8.2,English
+P0685,Bafoussam,18-39,4.2,French
+P0686,Up Station,40-59,3.2,French
+P0687,Bafoussam,0-4,3.9,English
+P0688,Nkwen,5-17,4.2,English
+P0689,Nkwen,40-59,21.6,English
+P0690,Bafoussam,18-39,1.6,French
+P0691,Nkwen,60+,1.4,French
+P0692,Bafoussam,18-39,2.2,French
+P0693,Up Station,60+,6.6,English
+P0694,Nkwen,5-17,3.4,English
+P0695,Up Station,0-4,14.1,English
+P0696,Bafoussam,18-39,1.7,French
+P0697,Bafoussam,18-39,4.3,French
+P0698,Bafoussam,18-39,1.1,French
+P0699,Bafoussam,18-39,2.4,English
+P0700,Bafoussam,60+,2.8,French
+P0701,Up Station,18-39,15.5,English
+P0702,Nkwen,18-39,17.2,French
+P0703,Up Station,18-39,5.3,English
+P0704,Nkwen,40-59,4.7,English
+P0705,Bafoussam,40-59,7.8,French
+P0706,Nkwen,40-59,10.0,English
+P0707,Nkwen,0-4,1.4,French
+P0708,Nkwen,60+,0.9,English
+P0709,Nkwen,60+,9.4,English
+P0710,Nkwen,0-4,11.0,English
+P0711,Nkwen,18-39,3.1,English
+P0712,Up Station,0-4,0.8,English
+P0713,Bafoussam,18-39,2.0,French
+P0714,Bafoussam,18-39,8.0,French
+P0715,Up Station,18-39,5.6,English
+P0716,Nkwen,18-39,6.1,English
+P0717,Nkwen,60+,2.1,French
+P0718,Nkwen,5-17,9.5,English
+P0719,Nkwen,0-4,1.8,English
+P0720,Nkwen,18-39,7.4,English
+P0721,Up Station,18-39,4.9,English
+P0722,Up Station,40-59,2.1,French
+P0723,Up Station,40-59,15.5,English
+P0724,Up Station,0-4,15.0,English
+P0725,Nkwen,0-4,5.0,French
+P0726,Nkwen,40-59,6.3,English
+P0727,Nkwen,0-4,12.8,English
+P0728,Up Station,0-4,4.1,English
+P0729,Nkwen,18-39,5.2,French
+P0730,Nkwen,18-39,19.3,English
+P0731,Up Station,40-59,4.0,English
+P0732,Bafoussam,40-59,14.2,French
+P0733,Nkwen,18-39,19.2,English
+P0734,Nkwen,40-59,6.0,French
+P0735,Up Station,18-39,10.8,French
+P0736,Bafoussam,40-59,15.8,English
+P0737,Nkwen,18-39,14.7,English
+P0738,Up Station,40-59,9.3,English
+P0739,Up Station,40-59,8.9,English
+P0740,Bafoussam,40-59,12.3,French
+P0741,Up Station,18-39,1.3,English
+P0742,Nkwen,40-59,3.7,English
+P0743,Nkwen,5-17,14.8,English
+P0744,Up Station,5-17,11.4,English
+P0745,Bafoussam,18-39,22.5,French
+P0746,Nkwen,40-59,6.2,English
+P0747,Nkwen,18-39,7.9,English
+P0748,Nkwen,60+,4.7,French
+P0749,Nkwen,5-17,3.2,English
+P0750,Nkwen,18-39,4.9,English
+P0751,Nkwen,60+,1.0,English
+P0752,Nkwen,60+,10.7,English
+P0753,Nkwen,60+,9.3,English
+P0754,Bafoussam,18-39,8.8,French
+P0755,Nkwen,60+,3.6,English
+P0756,Nkwen,0-4,16.2,English
+P0757,Nkwen,5-17,13.3,French
+P0758,Up Station,0-4,0.9,French
+P0759,Bafoussam,5-17,7.3,French
+P0760,Nkwen,40-59,0.5,English
+P0761,Nkwen,18-39,13.5,English
+P0762,Nkwen,0-4,3.8,French
+P0763,Bafoussam,40-59,9.3,French
+P0764,Up Station,18-39,3.7,English
+P0765,Nkwen,18-39,5.5,English
+P0766,Nkwen,0-4,13.7,French
+P0767,Bafoussam,0-4,16.0,French
+P0768,Nkwen,18-39,4.3,English
+P0769,Nkwen,0-4,20.4,French
+P0770,Up Station,60+,5.6,English
+P0771,Bafoussam,0-4,1.7,French
+P0772,Nkwen,5-17,6.8,French
+P0773,Nkwen,60+,1.1,English
+P0774,Nkwen,18-39,3.1,English
+P0775,Nkwen,60+,15.6,English
+P0776,Nkwen,18-39,2.1,English
+P0777,Nkwen,18-39,9.8,English
+P0778,Bafoussam,0-4,1.2,French
+P0779,Nkwen,0-4,3.0,English
+P0780,Up Station,18-39,14.7,English
+P0781,Bafoussam,40-59,1.7,English
+P0782,Up Station,40-59,7.0,French
+P0783,Bafoussam,18-39,13.6,French
+P0784,Up Station,0-4,6.2,English
+P0785,Up Station,0-4,0.4,English
+P0786,Nkwen,0-4,16.3,English
+P0787,Bafoussam,0-4,4.1,French
+P0788,Bafoussam,18-39,3.2,French
+P0789,Bafoussam,18-39,20.1,French
+P0790,Up Station,18-39,1.1,English
+P0791,Nkwen,0-4,6.8,English
+P0792,Nkwen,60+,7.2,English
+P0793,Nkwen,18-39,2.3,English
+P0794,Up Station,40-59,6.1,English
+P0795,Bafoussam,18-39,1.3,French
+P0796,Bafoussam,18-39,4.2,French
+P0797,Bafoussam,18-39,6.9,French
+P0798,Nkwen,0-4,6.1,French
+P0799,Bafoussam,18-39,1.6,French
+P0800,Up Station,18-39,3.2,English
+P0801,Bafoussam,0-4,1.1,French
+P0802,Up Station,5-17,3.3,English
+P0803,Nkwen,18-39,12.7,English
+P0804,Nkwen,40-59,6.0,French
+P0805,Nkwen,0-4,1.6,French
+P0806,Up Station,18-39,5.3,English
+P0807,Nkwen,18-39,5.1,English
+P0808,Nkwen,40-59,10.4,English
+P0809,Bafoussam,40-59,2.1,French
+P0810,Nkwen,18-39,4.9,English
+P0811,Nkwen,18-39,4.7,English
+P0812,Up Station,40-59,1.9,English
+P0813,Nkwen,0-4,7.1,English
+P0814,Bafoussam,5-17,1.9,French
+P0815,Nkwen,18-39,6.4,English
+P0816,Bafoussam,0-4,2.3,French
+P0817,Bafoussam,18-39,4.8,French
+P0818,Nkwen,0-4,9.4,English
+P0819,Bafoussam,18-39,2.6,French
+P0820,Nkwen,60+,6.1,English
+P0821,Bafoussam,60+,27.1,French
+P0822,Nkwen,40-59,0.9,English
+P0823,Nkwen,0-4,5.4,English
+P0824,Bafoussam,5-17,9.5,French
+P0825,Bafoussam,0-4,2.8,French
+P0826,Nkwen,18-39,9.1,English
+P0827,Nkwen,18-39,3.8,English
+P0828,Nkwen,0-4,17.8,English
+P0829,Bafoussam,0-4,3.1,French
+P0830,Up Station,5-17,1.8,English
+P0831,Bafoussam,0-4,8.3,French
+P0832,Nkwen,5-17,8.5,English
+P0833,Up Station,18-39,2.9,English
+P0834,Up Station,5-17,5.2,English
+P0835,Up Station,60+,9.6,English
+P0836,Up Station,5-17,13.7,English
+P0837,Bafoussam,60+,10.5,French
+P0838,Up Station,5-17,2.8,French
+P0839,Up Station,18-39,14.9,English
+P0840,Nkwen,18-39,2.2,French
+P0841,Nkwen,60+,3.8,English
+P0842,Nkwen,0-4,9.7,English
+P0843,Nkwen,40-59,5.6,English
+P0844,Bafoussam,5-17,12.8,French
+P0845,Nkwen,18-39,15.3,English
+P0846,Nkwen,18-39,7.3,English
+P0847,Nkwen,18-39,8.5,English
+P0848,Nkwen,18-39,3.9,French
+P0849,Up Station,60+,0.9,English
+P0850,Bafoussam,0-4,5.8,French
+P0851,Nkwen,5-17,14.7,French
+P0852,Bafoussam,18-39,27.6,French
+P0853,Up Station,0-4,5.2,English
+P0854,Nkwen,18-39,7.4,English
+P0855,Nkwen,0-4,4.2,English
+P0856,Up Station,40-59,14.8,English
+P0857,Nkwen,40-59,8.0,English
+P0858,Nkwen,18-39,5.6,English
+P0859,Nkwen,18-39,10.6,English
+P0860,Bafoussam,18-39,10.2,English
+P0861,Bafoussam,18-39,6.1,French
+P0862,Nkwen,5-17,6.9,English
+P0863,Nkwen,0-4,7.4,English
+P0864,Up Station,0-4,5.9,French
+P0865,Bafoussam,18-39,0.6,French
+P0866,Nkwen,5-17,7.3,English
+P0867,Bafoussam,18-39,2.7,French
+P0868,Nkwen,0-4,0.9,English
+P0869,Nkwen,18-39,1.6,English
+P0870,Nkwen,60+,10.2,English
+P0871,Bafoussam,18-39,7.2,French
+P0872,Bafoussam,0-4,1.2,English
+P0873,Bafoussam,0-4,4.1,French
+P0874,Bafoussam,40-59,6.5,French
+P0875,Up Station,40-59,12.3,English
+P0876,Up Station,60+,6.0,English
+P0877,Nkwen,0-4,16.0,English
+P0878,Up Station,18-39,6.8,English
+P0879,Up Station,18-39,4.8,English
+P0880,Nkwen,0-4,27.2,French
+P0881,Nkwen,18-39,1.1,English
+P0882,Up Station,18-39,4.8,English
+P0883,Up Station,18-39,0.7,English
+P0884,Up Station,0-4,5.3,English
+P0885,Nkwen,40-59,12.7,English
+P0886,Bafoussam,0-4,1.2,English
+P0887,Nkwen,18-39,2.4,English
+P0888,Nkwen,40-59,6.2,English
+P0889,Nkwen,0-4,6.3,English
+P0890,Nkwen,5-17,19.2,English
+P0891,Up Station,40-59,5.3,English
+P0892,Bafoussam,18-39,4.3,French
+P0893,Nkwen,40-59,5.1,English
+P0894,Bafoussam,0-4,17.1,French
+P0895,Nkwen,40-59,2.2,English
+P0896,Nkwen,18-39,7.0,English
+P0897,Up Station,18-39,21.1,English
+P0898,Up Station,18-39,9.7,English
+P0899,Nkwen,40-59,5.3,English
+P0900,Up Station,40-59,2.9,French
+P0901,Up Station,5-17,10.1,English
+P0902,Bafoussam,18-39,6.0,French
+P0903,Nkwen,40-59,3.7,English
+P0904,Bafoussam,5-17,3.6,French
+P0905,Bafoussam,5-17,6.5,French
+P0906,Nkwen,40-59,17.9,English
+P0907,Bafoussam,18-39,13.0,French
+P0908,Up Station,0-4,4.8,English
+P0909,Up Station,0-4,4.4,English
+P0910,Nkwen,60+,20.3,English
+P0911,Nkwen,18-39,6.0,French
+P0912,Bafoussam,18-39,0.9,French
+P0913,Bafoussam,0-4,5.1,French
+P0914,Bafoussam,60+,2.7,English
+P0915,Bafoussam,40-59,5.0,French
+P0916,Bafoussam,5-17,10.6,French
+P0917,Nkwen,5-17,3.9,English
+P0918,Bafoussam,0-4,2.9,French
+P0919,Nkwen,18-39,2.5,English
+P0920,Up Station,40-59,19.6,English
+P0921,Bafoussam,0-4,10.5,French
+P0922,Nkwen,0-4,12.5,English
+P0923,Bafoussam,40-59,4.0,French
+P0924,Nkwen,18-39,19.0,English
+P0925,Nkwen,0-4,5.6,English
+P0926,Bafoussam,0-4,2.6,English
+P0927,Bafoussam,5-17,2.9,French
+P0928,Nkwen,5-17,4.5,French
+P0929,Bafoussam,40-59,6.4,English
+P0930,Nkwen,5-17,1.7,English
+P0931,Bafoussam,18-39,9.5,French
+P0932,Up Station,0-4,5.7,English
+P0933,Nkwen,5-17,11.1,English
+P0934,Bafoussam,18-39,2.0,French
+P0935,Nkwen,60+,27.6,English
+P0936,Bafoussam,60+,0.8,French
+P0937,Up Station,60+,10.1,French
+P0938,Up Station,60+,15.3,French
+P0939,Up Station,0-4,13.8,English
+P0940,Nkwen,0-4,0.7,French
+P0941,Nkwen,40-59,4.4,English
+P0942,Bafoussam,0-4,5.8,French
+P0943,Up Station,0-4,1.8,English
+P0944,Bafoussam,18-39,6.3,French
+P0945,Up Station,0-4,4.6,English
+P0946,Nkwen,18-39,7.6,French
+P0947,Bafoussam,18-39,5.0,French
+P0948,Up Station,18-39,3.0,English
+P0949,Nkwen,18-39,9.0,English
+P0950,Nkwen,0-4,13.6,English
+P0951,Nkwen,40-59,3.5,French
+P0952,Up Station,18-39,15.3,English
+P0953,Bafoussam,40-59,4.4,French
+P0954,Nkwen,40-59,7.9,English
+P0955,Up Station,60+,19.1,English
+P0956,Up Station,5-17,16.9,English
+P0957,Nkwen,5-17,2.4,English
+P0958,Bafoussam,40-59,4.4,English
+P0959,Up Station,40-59,1.3,French
+P0960,Up Station,18-39,4.4,English
+P0961,Up Station,5-17,2.4,English
+P0962,Nkwen,5-17,2.2,English
+P0963,Up Station,5-17,5.9,English
+P0964,Nkwen,60+,1.8,English
+P0965,Bafoussam,60+,7.5,English
+P0966,Nkwen,5-17,3.0,French
+P0967,Nkwen,40-59,7.1,English
+P0968,Up Station,18-39,10.6,English
+P0969,Nkwen,18-39,17.8,English
+P0970,Nkwen,18-39,1.5,English
+P0971,Nkwen,18-39,11.7,English
+P0972,Nkwen,18-39,2.0,English
+P0973,Up Station,5-17,3.8,English
+P0974,Nkwen,0-4,9.4,English
+P0975,Bafoussam,60+,2.6,French
+P0976,Bafoussam,18-39,7.9,French
+P0977,Up Station,18-39,4.7,English
+P0978,Up Station,40-59,4.5,French
+P0979,Bafoussam,18-39,1.4,French
+P0980,Up Station,0-4,15.6,English
+P0981,Nkwen,0-4,2.8,French
+P0982,Bafoussam,18-39,5.4,French
+P0983,Nkwen,18-39,9.9,English
+P0984,Up Station,40-59,12.1,English
+P0985,Nkwen,18-39,2.7,English
+P0986,Nkwen,18-39,14.6,English
+P0987,Nkwen,40-59,6.0,English
+P0988,Bafoussam,40-59,11.3,French
+P0989,Nkwen,18-39,2.2,French
+P0990,Up Station,5-17,5.4,English
+P0991,Up Station,18-39,2.6,French
+P0992,Up Station,5-17,2.7,English
+P0993,Up Station,40-59,7.9,English
+P0994,Nkwen,18-39,11.9,English
+P0995,Bafoussam,18-39,9.0,English
+P0996,Nkwen,0-4,1.6,French
+P0997,Nkwen,18-39,11.6,English
+P0998,Nkwen,18-39,9.4,English
+P0999,Bafoussam,60+,4.5,French
+P1000,Up Station,18-39,2.7,English
+P1001,Up Station,18-39,4.4,English
+P1002,Bafoussam,0-4,4.5,French
+P1003,Nkwen,0-4,1.5,English
+P1004,Bafoussam,18-39,4.8,English
+P1005,Bafoussam,18-39,6.1,French
+P1006,Bafoussam,18-39,12.2,English
+P1007,Up Station,40-59,8.1,French
+P1008,Up Station,60+,25.9,English
+P1009,Nkwen,40-59,2.0,English
+P1010,Up Station,18-39,14.3,English
+P1011,Bafoussam,0-4,2.6,French
+P1012,Nkwen,5-17,24.2,English
+P1013,Nkwen,0-4,6.0,English
+P1014,Nkwen,18-39,6.2,French
+P1015,Bafoussam,40-59,5.9,French
+P1016,Up Station,60+,12.8,French
+P1017,Bafoussam,18-39,0.5,French
+P1018,Nkwen,60+,0.6,English
+P1019,Up Station,0-4,19.0,English
+P1020,Nkwen,60+,5.0,English
+P1021,Bafoussam,40-59,7.3,English
+P1022,Bafoussam,40-59,1.8,French
+P1023,Nkwen,18-39,3.7,English
+P1024,Up Station,40-59,2.2,French
+P1025,Nkwen,18-39,13.8,English
+P1026,Nkwen,18-39,16.1,English
+P1027,Nkwen,40-59,2.8,French
+P1028,Up Station,40-59,1.4,English
+P1029,Up Station,40-59,1.6,English
+P1030,Nkwen,0-4,10.8,English
+P1031,Bafoussam,0-4,4.3,French
+P1032,Nkwen,5-17,1.0,English
+P1033,Nkwen,5-17,2.8,English
+P1034,Bafoussam,40-59,7.7,English
+P1035,Nkwen,40-59,2.1,English
+P1036,Nkwen,0-4,2.4,English
+P1037,Nkwen,18-39,17.0,English
+P1038,Nkwen,5-17,5.8,English
+P1039,Bafoussam,0-4,7.0,French
+P1040,Bafoussam,60+,7.2,French
+P1041,Nkwen,18-39,5.4,English
+P1042,Up Station,0-4,4.5,English
+P1043,Up Station,40-59,2.3,English
+P1044,Up Station,5-17,8.9,English
+P1045,Up Station,18-39,1.0,English
+P1046,Nkwen,18-39,2.5,English
+P1047,Nkwen,40-59,4.9,English
+P1048,Bafoussam,0-4,12.2,French
+P1049,Nkwen,5-17,8.4,French
+P1050,Nkwen,40-59,3.2,English
+P1051,Bafoussam,18-39,6.2,French
+P1052,Bafoussam,40-59,17.8,French
+P1053,Bafoussam,18-39,5.6,French
+P1054,Up Station,18-39,4.8,English
+P1055,Nkwen,18-39,3.3,French
+P1056,Up Station,18-39,2.4,English
+P1057,Nkwen,40-59,17.5,English
+P1058,Bafoussam,18-39,2.4,French
+P1059,Nkwen,18-39,8.6,French
+P1060,Up Station,18-39,1.2,English
+P1061,Nkwen,0-4,10.9,English
+P1062,Up Station,18-39,4.6,French
+P1063,Up Station,18-39,2.9,English
+P1064,Up Station,0-4,4.5,English
+P1065,Up Station,0-4,8.5,English
+P1066,Nkwen,40-59,9.6,English
+P1067,Nkwen,18-39,4.6,English
+P1068,Nkwen,0-4,5.2,English
+P1069,Nkwen,5-17,2.3,English
+P1070,Bafoussam,40-59,17.6,English
+P1071,Bafoussam,40-59,10.4,French
+P1072,Nkwen,18-39,0.9,English
+P1073,Nkwen,40-59,2.7,English
+P1074,Up Station,0-4,6.2,English
+P1075,Nkwen,5-17,2.6,English
+P1076,Bafoussam,18-39,8.2,French
+P1077,Nkwen,40-59,1.2,English
+P1078,Nkwen,0-4,5.6,English
+P1079,Bafoussam,5-17,4.0,French
+P1080,Bafoussam,18-39,13.5,French
+P1081,Nkwen,40-59,3.2,English
+P1082,Nkwen,5-17,3.6,English
+P1083,Nkwen,0-4,5.9,English
+P1084,Nkwen,60+,7.3,English
+P1085,Nkwen,18-39,4.9,English
+P1086,Nkwen,18-39,6.5,English
+P1087,Bafoussam,60+,7.5,English
+P1088,Up Station,18-39,8.1,French
+P1089,Nkwen,18-39,9.9,English
+P1090,Bafoussam,18-39,3.0,French
+P1091,Up Station,18-39,4.0,English
+P1092,Up Station,18-39,4.1,English
+P1093,Bafoussam,0-4,9.2,French
+P1094,Bafoussam,0-4,13.8,English
+P1095,Bafoussam,18-39,12.3,French
+P1096,Up Station,40-59,0.9,French
+P1097,Nkwen,18-39,3.9,French
+P1098,Nkwen,0-4,18.4,English
+P1099,Nkwen,18-39,6.0,English
+P1100,Nkwen,60+,5.4,English
+P1101,Bafoussam,60+,2.3,French
+P1102,Bafoussam,18-39,5.5,French
+P1103,Bafoussam,18-39,1.5,French
+P1104,Nkwen,18-39,2.4,English
+P1105,Nkwen,0-4,8.5,French
+P1106,Bafoussam,40-59,5.4,French
+P1107,Nkwen,60+,10.5,French
+P1108,Nkwen,0-4,14.7,English
+P1109,Nkwen,18-39,8.1,French
+P1110,Up Station,40-59,12.4,English
+P1111,Bafoussam,40-59,11.1,French
+P1112,Nkwen,40-59,3.0,English
+P1113,Nkwen,0-4,6.1,English
+P1114,Up Station,18-39,6.4,English
+P1115,Bafoussam,5-17,4.3,French
+P1116,Bafoussam,0-4,14.3,French
+P1117,Bafoussam,5-17,4.4,French
+P1118,Bafoussam,40-59,3.9,English
+P1119,Nkwen,40-59,9.5,English
+P1120,Nkwen,40-59,6.0,English
+P1121,Nkwen,18-39,18.3,English
+P1122,Up Station,0-4,12.7,English
+P1123,Up Station,60+,5.3,English
+P1124,Bafoussam,18-39,5.7,French
+P1125,Up Station,18-39,6.7,English
+P1126,Bafoussam,60+,3.1,French
+P1127,Nkwen,40-59,7.6,English
+P1128,Up Station,0-4,9.7,English
+P1129,Nkwen,40-59,5.1,French
+P1130,Up Station,18-39,6.6,English
+P1131,Up Station,18-39,2.0,English
+P1132,Nkwen,18-39,11.4,English
+P1133,Up Station,40-59,2.6,English
+P1134,Up Station,0-4,1.7,English
+P1135,Bafoussam,0-4,7.2,French
+P1136,Nkwen,40-59,17.2,English
+P1137,Nkwen,0-4,3.9,English
+P1138,Up Station,18-39,8.1,French
+P1139,Up Station,5-17,8.6,English
+P1140,Up Station,0-4,13.7,English
+P1141,Bafoussam,5-17,5.4,English
+P1142,Nkwen,40-59,1.9,English
+P1143,Up Station,18-39,2.2,English
+P1144,Nkwen,18-39,1.5,English
+P1145,Nkwen,40-59,2.5,English
+P1146,Nkwen,18-39,8.8,English
+P1147,Bafoussam,0-4,2.9,French
+P1148,Nkwen,18-39,2.3,English
+P1149,Bafoussam,18-39,11.4,French
+P1150,Bafoussam,0-4,5.9,English
+P1151,Nkwen,5-17,3.9,English
+P1152,Bafoussam,40-59,23.4,French
+P1153,Up Station,0-4,2.1,English
+P1154,Up Station,5-17,15.2,English
+P1155,Up Station,0-4,0.7,English
+P1156,Nkwen,40-59,14.7,French
+P1157,Bafoussam,0-4,5.1,English
+P1158,Nkwen,40-59,2.1,English
+P1159,Up Station,0-4,2.9,English
+P1160,Up Station,60+,12.8,English
+P1161,Nkwen,0-4,9.9,English
+P1162,Bafoussam,0-4,20.4,French
+P1163,Bafoussam,40-59,9.3,French
+P1164,Bafoussam,0-4,5.6,French
+P1165,Bafoussam,18-39,8.7,French
+P1166,Bafoussam,40-59,2.2,French
+P1167,Nkwen,0-4,7.6,English
+P1168,Nkwen,60+,13.6,English
+P1169,Bafoussam,18-39,20.0,French
+P1170,Bafoussam,0-4,5.9,French
+P1171,Nkwen,40-59,10.2,English
+P1172,Bafoussam,5-17,4.5,English
+P1173,Bafoussam,60+,5.8,French
+P1174,Up Station,5-17,8.6,English
+P1175,Bafoussam,18-39,13.1,French
+P1176,Nkwen,60+,6.1,English
+P1177,Up Station,40-59,13.5,English
+P1178,Nkwen,18-39,16.2,English
+P1179,Bafoussam,5-17,4.9,French
+P1180,Up Station,40-59,2.5,French
+P1181,Nkwen,18-39,6.8,English
+P1182,Nkwen,5-17,2.3,English
+P1183,Nkwen,18-39,26.7,English
+P1184,Up Station,18-39,1.4,English
+P1185,Nkwen,40-59,15.1,French
+P1186,Nkwen,0-4,9.6,English
+P1187,Nkwen,60+,3.3,English
+P1188,Nkwen,40-59,15.8,English
+P1189,Up Station,5-17,2.2,English
+P1190,Bafoussam,40-59,21.8,French
+P1191,Nkwen,0-4,5.3,English
+P1192,Up Station,18-39,2.8,English
+P1193,Nkwen,40-59,4.5,English
+P1194,Nkwen,0-4,20.3,French
+P1195,Nkwen,0-4,9.0,English
+P1196,Up Station,18-39,5.1,English
+P1197,Up Station,5-17,6.4,French
+P1198,Nkwen,40-59,9.6,English
+P1199,Nkwen,18-39,25.6,English
+P1200,Bafoussam,60+,3.4,French
+P1201,Up Station,40-59,6.6,French
+P1202,Up Station,18-39,6.5,English
+P1203,Bafoussam,18-39,2.3,French
+P1204,Bafoussam,60+,6.4,French
+P1205,Bafoussam,5-17,6.8,French
+P1206,Nkwen,18-39,1.5,English
+P1207,Up Station,5-17,3.1,French
+P1208,Nkwen,40-59,1.4,English
+P1209,Bafoussam,18-39,6.4,French
+P1210,Nkwen,5-17,4.5,French
+P1211,Bafoussam,40-59,3.6,French
+P1212,Nkwen,18-39,9.3,English
+P1213,Up Station,18-39,14.8,English
+P1214,Nkwen,18-39,12.0,English
+P1215,Bafoussam,0-4,1.8,French
+P1216,Up Station,18-39,13.7,English
+P1217,Nkwen,18-39,1.9,English
+P1218,Nkwen,40-59,6.8,English
+P1219,Bafoussam,60+,5.8,French
+P1220,Bafoussam,5-17,3.6,English
+P1221,Bafoussam,18-39,15.5,French
+P1222,Bafoussam,18-39,6.5,French
+P1223,Nkwen,18-39,5.2,English
+P1224,Bafoussam,18-39,5.1,French
+P1225,Up Station,40-59,4.1,English
+P1226,Nkwen,5-17,1.6,English
+P1227,Nkwen,18-39,5.2,English
+P1228,Bafoussam,0-4,4.2,French
+P1229,Nkwen,0-4,1.3,French
+P1230,Bafoussam,0-4,9.9,English
+P1231,Bafoussam,18-39,3.9,French
+P1232,Nkwen,60+,4.0,French
+P1233,Nkwen,0-4,5.4,English
+P1234,Bafoussam,18-39,10.3,English
+P1235,Up Station,18-39,5.7,English
+P1236,Nkwen,60+,3.0,French
+P1237,Nkwen,18-39,1.6,English
+P1238,Nkwen,0-4,3.9,English
+P1239,Up Station,5-17,2.5,English
+P1240,Nkwen,18-39,5.5,English
+P1241,Bafoussam,18-39,2.3,French
+P1242,Nkwen,5-17,4.1,English
+P1243,Bafoussam,18-39,2.8,French
+P1244,Nkwen,18-39,7.5,English
+P1245,Bafoussam,5-17,13.0,French
+P1246,Nkwen,40-59,1.1,English
+P1247,Nkwen,40-59,1.9,English
+P1248,Up Station,0-4,7.4,English
+P1249,Up Station,5-17,11.7,English
+P1250,Up Station,18-39,6.2,English
+P1251,Nkwen,60+,22.8,English
+P1252,Nkwen,5-17,4.1,English
+P1253,Nkwen,18-39,13.9,English
+P1254,Up Station,0-4,0.5,English
+P1255,Nkwen,0-4,7.5,English
+P1256,Nkwen,18-39,26.2,French
+P1257,Nkwen,18-39,1.5,English
+P1258,Up Station,5-17,7.8,English
+P1259,Nkwen,40-59,8.5,English
+P1260,Up Station,18-39,8.9,English
+P1261,Nkwen,5-17,4.6,English
+P1262,Nkwen,40-59,2.4,English
+P1263,Up Station,40-59,6.5,English
+P1264,Bafoussam,0-4,3.9,French
+P1265,Up Station,40-59,1.3,English
+P1266,Bafoussam,0-4,6.1,French
+P1267,Nkwen,5-17,8.1,English
+P1268,Bafoussam,40-59,22.5,French
+P1269,Nkwen,18-39,5.4,French
+P1270,Bafoussam,5-17,8.5,French
+P1271,Nkwen,5-17,3.7,French
+P1272,Up Station,18-39,0.4,English
+P1273,Up Station,18-39,10.9,English
+P1274,Nkwen,60+,6.8,English
+P1275,Bafoussam,18-39,3.1,French
+P1276,Up Station,18-39,5.0,French
+P1277,Up Station,18-39,9.4,English
+P1278,Up Station,40-59,8.1,English
+P1279,Bafoussam,0-4,10.1,French
+P1280,Nkwen,60+,1.7,English
+P1281,Bafoussam,40-59,1.7,French
+P1282,Nkwen,0-4,2.1,English
+P1283,Up Station,18-39,6.3,English
+P1284,Up Station,0-4,1.1,English
+P1285,Bafoussam,18-39,6.4,French
+P1286,Bafoussam,40-59,7.7,French
+P1287,Nkwen,40-59,5.3,English
+P1288,Nkwen,18-39,8.6,English
+P1289,Up Station,40-59,18.6,English
+P1290,Bafoussam,0-4,14.6,English
+P1291,Nkwen,18-39,5.9,English
+P1292,Nkwen,60+,8.2,English
+P1293,Nkwen,5-17,2.6,English
+P1294,Nkwen,40-59,7.4,English
+P1295,Nkwen,5-17,2.5,English
+P1296,Bafoussam,40-59,3.3,French
+P1297,Up Station,5-17,10.1,English
+P1298,Bafoussam,60+,2.3,French
+P1299,Up Station,40-59,1.3,English
+P1300,Up Station,60+,3.9,English
+P1301,Up Station,18-39,17.3,English
+P1302,Nkwen,40-59,20.0,English
+P1303,Nkwen,18-39,2.9,English
+P1304,Up Station,18-39,5.5,French
+P1305,Nkwen,18-39,6.7,French
+P1306,Nkwen,18-39,7.7,English
+P1307,Nkwen,18-39,23.6,English
+P1308,Nkwen,0-4,5.9,English
+P1309,Nkwen,5-17,11.9,English
+P1310,Nkwen,0-4,2.0,English
+P1311,Up Station,18-39,9.2,English
+P1312,Nkwen,18-39,2.1,English
+P1313,Nkwen,18-39,7.7,English
+P1314,Nkwen,60+,0.9,English
+P1315,Nkwen,18-39,4.3,English
+P1316,Bafoussam,0-4,7.4,French
+P1317,Up Station,18-39,11.5,English
+P1318,Nkwen,5-17,4.3,French
+P1319,Bafoussam,18-39,8.2,French
+P1320,Nkwen,18-39,9.4,English
+P1321,Nkwen,60+,15.3,English
+P1322,Nkwen,5-17,9.0,French
+P1323,Nkwen,18-39,4.3,English
+P1324,Nkwen,40-59,2.9,English
+P1325,Nkwen,0-4,3.7,English
+P1326,Bafoussam,0-4,14.1,French
+P1327,Nkwen,0-4,8.2,English
+P1328,Nkwen,18-39,0.8,English
+P1329,Nkwen,40-59,10.2,English
+P1330,Bafoussam,0-4,18.3,French
+P1331,Nkwen,40-59,6.9,English
+P1332,Up Station,60+,20.9,English
+P1333,Nkwen,0-4,5.9,French
+P1334,Nkwen,60+,2.8,English
+P1335,Bafoussam,18-39,3.1,French
+P1336,Nkwen,0-4,0.7,English
+P1337,Up Station,18-39,2.2,English
+P1338,Nkwen,40-59,1.4,English
+P1339,Up Station,18-39,1.5,French
+P1340,Bafoussam,5-17,24.7,English
+P1341,Nkwen,40-59,3.5,English
+P1342,Up Station,0-4,5.0,English
+P1343,Up Station,18-39,3.9,English
+P1344,Up Station,0-4,2.1,English
+P1345,Nkwen,18-39,6.1,English
+P1346,Bafoussam,0-4,12.3,French
+P1347,Bafoussam,18-39,10.8,English
+P1348,Bafoussam,40-59,4.5,French
+P1349,Nkwen,18-39,5.1,French
+P1350,Bafoussam,18-39,5.6,English
+P1351,Nkwen,60+,13.5,English
+P1352,Nkwen,18-39,3.7,English
+P1353,Nkwen,0-4,2.5,English
+P1354,Nkwen,5-17,4.8,French
+P1355,Bafoussam,0-4,9.6,French
+P1356,Nkwen,18-39,7.8,English
+P1357,Nkwen,18-39,5.6,English
+P1358,Nkwen,60+,3.5,English
+P1359,Up Station,40-59,2.4,English
+P1360,Bafoussam,5-17,8.8,French
+P1361,Bafoussam,18-39,6.7,French
+P1362,Bafoussam,5-17,2.1,French
+P1363,Up Station,18-39,9.9,English
+P1364,Up Station,18-39,4.3,French
+P1365,Nkwen,18-39,0.7,English
+P1366,Nkwen,18-39,2.8,English
+P1367,Up Station,5-17,5.7,English
+P1368,Nkwen,18-39,1.6,French
+P1369,Up Station,5-17,16.9,French
+P1370,Bafoussam,18-39,14.5,French
+P1371,Nkwen,40-59,7.1,English
+P1372,Nkwen,5-17,11.3,English
+P1373,Up Station,40-59,6.3,English
+P1374,Bafoussam,5-17,6.1,French
+P1375,Up Station,18-39,0.9,English
+P1376,Bafoussam,5-17,4.8,French
+P1377,Up Station,40-59,2.7,English
+P1378,Nkwen,60+,4.9,English
+P1379,Nkwen,60+,13.9,French
+P1380,Up Station,18-39,0.6,English
+P1381,Bafoussam,18-39,11.7,French
+P1382,Bafoussam,60+,16.6,French
+P1383,Bafoussam,40-59,7.1,French
+P1384,Up Station,0-4,2.4,English
+P1385,Nkwen,18-39,9.0,English
+P1386,Bafoussam,5-17,6.0,French
+P1387,Nkwen,0-4,3.7,English
+P1388,Nkwen,18-39,18.2,English
+P1389,Nkwen,18-39,7.2,English
+P1390,Nkwen,0-4,9.7,English
+P1391,Bafoussam,40-59,5.8,French
+P1392,Up Station,0-4,3.5,English
+P1393,Bafoussam,18-39,8.0,French
+P1394,Nkwen,60+,3.5,English
+P1395,Nkwen,5-17,4.1,English
+P1396,Bafoussam,18-39,3.4,French
+P1397,Bafoussam,40-59,12.5,French
+P1398,Nkwen,18-39,5.1,English
+P1399,Nkwen,18-39,7.3,English
+P1400,Bafoussam,18-39,12.6,English
+P1401,Nkwen,40-59,2.4,English
+P1402,Bafoussam,0-4,7.4,French
+P1403,Bafoussam,18-39,5.2,French
+P1404,Up Station,0-4,15.1,English
+P1405,Nkwen,5-17,3.9,English
+P1406,Nkwen,18-39,10.3,English
+P1407,Nkwen,0-4,5.6,English
+P1408,Nkwen,40-59,11.6,English
+P1409,Up Station,5-17,1.2,English
+P1410,Nkwen,0-4,0.5,English
+P1411,Nkwen,0-4,15.7,English
+P1412,Bafoussam,18-39,2.4,French
+P1413,Up Station,18-39,2.4,French
+P1414,Nkwen,0-4,1.1,English
+P1415,Bafoussam,18-39,3.2,French
+P1416,Bafoussam,40-59,7.7,French
+P1417,Up Station,18-39,11.7,English
+P1418,Up Station,40-59,1.7,English
+P1419,Nkwen,18-39,5.0,English
+P1420,Bafoussam,5-17,6.2,English
+P1421,Bafoussam,18-39,8.7,French
+P1422,Nkwen,60+,3.8,English
+P1423,Bafoussam,18-39,11.2,French
+P1424,Up Station,18-39,5.5,English
+P1425,Up Station,5-17,16.6,English
+P1426,Up Station,40-59,6.4,English
+P1427,Bafoussam,18-39,4.1,French
+P1428,Up Station,40-59,6.9,English
+P1429,Bafoussam,0-4,5.4,French
+P1430,Up Station,60+,5.4,English
+P1431,Nkwen,0-4,0.5,English
+P1432,Bafoussam,40-59,3.5,French
+P1433,Bafoussam,60+,3.4,French
+P1434,Nkwen,18-39,2.4,English
+P1435,Nkwen,40-59,5.0,English
+P1436,Bafoussam,18-39,1.7,French
+P1437,Bafoussam,18-39,2.9,English
+P1438,Nkwen,5-17,8.8,English
+P1439,Nkwen,40-59,1.8,English
+P1440,Bafoussam,18-39,10.6,French
+P1441,Up Station,0-4,22.6,English
+P1442,Up Station,40-59,4.2,French
+P1443,Up Station,0-4,5.4,English
+P1444,Nkwen,18-39,2.5,English
+P1445,Nkwen,5-17,2.7,English
+P1446,Nkwen,18-39,8.2,English
+P1447,Nkwen,0-4,8.2,English
+P1448,Nkwen,18-39,23.3,English
+P1449,Nkwen,18-39,24.6,English
+P1450,Up Station,60+,1.7,English
+P1451,Bafoussam,18-39,8.2,French
+P1452,Nkwen,18-39,2.6,English
+P1453,Bafoussam,18-39,12.7,French
+P1454,Up Station,18-39,4.4,English
+P1455,Nkwen,0-4,9.5,English
+P1456,Bafoussam,40-59,30.6,French
+P1457,Nkwen,40-59,33.8,English
+P1458,Nkwen,60+,3.4,English
+P1459,Bafoussam,18-39,9.2,French
+P1460,Nkwen,18-39,1.9,English
+P1461,Nkwen,18-39,7.2,English
+P1462,Bafoussam,0-4,6.3,French
+P1463,Nkwen,5-17,8.3,English
+P1464,Up Station,0-4,3.1,French
+P1465,Bafoussam,0-4,16.9,French
+P1466,Bafoussam,18-39,1.2,English
+P1467,Nkwen,5-17,6.6,French
+P1468,Bafoussam,18-39,1.0,French
+P1469,Up Station,18-39,7.6,English
+P1470,Nkwen,40-59,0.8,English
+P1471,Nkwen,60+,3.0,English
+P1472,Bafoussam,18-39,5.4,French
+P1473,Bafoussam,40-59,12.7,French
+P1474,Up Station,18-39,4.2,English
+P1475,Up Station,0-4,3.8,English
+P1476,Nkwen,40-59,2.6,English
+P1477,Up Station,0-4,5.6,French
+P1478,Bafoussam,5-17,10.3,French
+P1479,Nkwen,0-4,10.9,English
+P1480,Nkwen,18-39,2.6,French
+P1481,Nkwen,5-17,2.6,French
+P1482,Bafoussam,18-39,1.4,French
+P1483,Up Station,40-59,4.1,English
+P1484,Nkwen,18-39,2.1,French
+P1485,Up Station,40-59,3.5,English
+P1486,Bafoussam,18-39,3.3,French
+P1487,Nkwen,18-39,10.6,English
+P1488,Nkwen,40-59,5.4,English
+P1489,Bafoussam,60+,24.8,French
+P1490,Nkwen,18-39,5.4,English
+P1491,Nkwen,18-39,7.6,English
+P1492,Up Station,18-39,1.1,English
+P1493,Bafoussam,18-39,4.5,French
+P1494,Bafoussam,60+,12.3,French
+P1495,Bafoussam,60+,13.9,French
+P1496,Up Station,18-39,7.9,English
+P1497,Bafoussam,0-4,17.0,French
+P1498,Nkwen,18-39,0.9,English
+P1499,Bafoussam,5-17,4.8,French
+P1500,Up Station,0-4,7.5,English
+P1501,Nkwen,18-39,6.0,English
+P1502,Nkwen,18-39,3.0,English
+P1503,Up Station,5-17,0.4,French
+P1504,Bafoussam,0-4,1.4,French
+P1505,Bafoussam,0-4,16.1,French
+P1506,Up Station,60+,2.5,English
+P1507,Bafoussam,18-39,3.5,French
+P1508,Bafoussam,18-39,2.4,French
+P1509,Bafoussam,0-4,8.1,French
+P1510,Bafoussam,0-4,7.8,French
+P1511,Nkwen,18-39,2.4,English
+P1512,Bafoussam,18-39,4.5,French
+P1513,Nkwen,0-4,2.5,French
+P1514,Up Station,18-39,8.4,English
+P1515,Nkwen,18-39,7.0,English
+P1516,Up Station,60+,5.7,English
+P1517,Nkwen,40-59,4.9,English
+P1518,Up Station,40-59,16.4,English
+P1519,Up Station,5-17,23.4,English
+P1520,Nkwen,60+,6.4,English
+P1521,Nkwen,60+,15.5,English
+P1522,Nkwen,5-17,2.7,English
+P1523,Bafoussam,0-4,4.2,French
+P1524,Bafoussam,18-39,8.7,French
+P1525,Up Station,18-39,4.2,English
+P1526,Nkwen,0-4,1.1,English
+P1527,Nkwen,18-39,23.5,French
+P1528,Nkwen,18-39,3.1,English
+P1529,Bafoussam,0-4,2.0,French
+P1530,Nkwen,5-17,10.6,English
+P1531,Bafoussam,60+,9.8,French
+P1532,Nkwen,60+,14.3,English
+P1533,Bafoussam,40-59,7.3,French
+P1534,Nkwen,0-4,6.9,English
+P1535,Bafoussam,5-17,5.5,French
+P1536,Nkwen,18-39,1.2,English
+P1537,Bafoussam,60+,15.4,French
+P1538,Bafoussam,5-17,9.4,English
+P1539,Nkwen,18-39,4.7,English
+P1540,Nkwen,60+,2.0,English
+P1541,Nkwen,0-4,5.9,English
+P1542,Nkwen,5-17,6.5,English
+P1543,Up Station,18-39,5.4,English
+P1544,Nkwen,18-39,15.0,English
+P1545,Nkwen,18-39,3.5,English
+P1546,Nkwen,18-39,4.6,French
+P1547,Bafoussam,40-59,10.3,French
+P1548,Nkwen,5-17,9.4,English
+P1549,Nkwen,18-39,10.8,English
+P1550,Bafoussam,40-59,4.0,French
+P1551,Bafoussam,5-17,5.0,French
+P1552,Nkwen,0-4,4.0,English
+P1553,Nkwen,60+,5.1,English
+P1554,Bafoussam,60+,8.5,French
+P1555,Nkwen,5-17,5.6,French
+P1556,Nkwen,60+,5.1,English
+P1557,Nkwen,60+,6.2,French
+P1558,Nkwen,5-17,9.0,English
+P1559,Up Station,18-39,0.7,English
+P1560,Up Station,5-17,21.3,French
+P1561,Bafoussam,5-17,8.7,French
+P1562,Nkwen,18-39,0.6,English
+P1563,Up Station,5-17,1.2,French
+P1564,Nkwen,40-59,13.5,English
+P1565,Up Station,40-59,13.7,English
+P1566,Up Station,18-39,4.5,English
+P1567,Nkwen,40-59,9.9,English
+P1568,Bafoussam,18-39,16.9,French
+P1569,Bafoussam,0-4,1.0,French
+P1570,Up Station,18-39,10.2,French
+P1571,Up Station,5-17,5.4,English
+P1572,Nkwen,60+,6.3,French
+P1573,Nkwen,5-17,5.9,English
+P1574,Up Station,40-59,5.3,English
+P1575,Bafoussam,18-39,4.1,French
+P1576,Bafoussam,5-17,3.0,French
+P1577,Nkwen,40-59,2.4,English
+P1578,Bafoussam,18-39,18.2,French
+P1579,Up Station,40-59,3.3,English
+P1580,Nkwen,60+,4.3,English
+P1581,Up Station,5-17,11.7,English
+P1582,Nkwen,18-39,10.5,English
+P1583,Up Station,18-39,9.9,English
+P1584,Bafoussam,0-4,2.2,English
+P1585,Up Station,40-59,6.5,English
+P1586,Up Station,18-39,13.8,English
+P1587,Bafoussam,60+,6.4,French
+P1588,Up Station,0-4,15.0,English
+P1589,Up Station,18-39,4.3,English
+P1590,Bafoussam,18-39,3.3,French
+P1591,Up Station,0-4,19.1,English
+P1592,Up Station,18-39,2.5,English
+P1593,Up Station,60+,24.0,English
+P1594,Up Station,40-59,10.7,English
+P1595,Up Station,5-17,15.4,English
+P1596,Nkwen,18-39,7.8,English
+P1597,Up Station,18-39,2.8,English
+P1598,Nkwen,40-59,11.1,English
+P1599,Nkwen,0-4,10.1,English
+P1600,Up Station,0-4,5.8,French
+P1601,Nkwen,0-4,6.5,English
+P1602,Nkwen,40-59,7.4,French
+P1603,Up Station,18-39,5.4,English
+P1604,Nkwen,18-39,3.2,English
+P1605,Nkwen,18-39,16.6,English
+P1606,Bafoussam,18-39,1.8,French
+P1607,Nkwen,18-39,13.6,English
+P1608,Bafoussam,18-39,5.2,French
+P1609,Up Station,5-17,6.2,English
+P1610,Nkwen,0-4,2.2,English
+P1611,Bafoussam,18-39,2.2,French
+P1612,Bafoussam,40-59,8.6,French
+P1613,Nkwen,18-39,16.7,English
+P1614,Nkwen,40-59,12.0,English
+P1615,Up Station,40-59,1.4,French
+P1616,Nkwen,0-4,5.1,English
+P1617,Nkwen,18-39,6.6,English
+P1618,Bafoussam,0-4,14.3,English
+P1619,Nkwen,18-39,10.1,English
+P1620,Up Station,0-4,12.9,English
+P1621,Nkwen,60+,1.7,French
+P1622,Nkwen,18-39,6.9,English
+P1623,Nkwen,5-17,0.8,English
+P1624,Nkwen,18-39,11.1,French
+P1625,Nkwen,18-39,4.9,French
+P1626,Nkwen,18-39,6.4,English
+P1627,Up Station,0-4,11.6,English
+P1628,Up Station,18-39,21.5,English
+P1629,Nkwen,18-39,17.0,English
+P1630,Bafoussam,40-59,9.2,French
+P1631,Bafoussam,18-39,12.5,French
+P1632,Bafoussam,0-4,3.3,French
+P1633,Up Station,60+,1.1,English
+P1634,Nkwen,5-17,1.1,English
+P1635,Nkwen,60+,16.5,English
+P1636,Bafoussam,5-17,10.3,French
+P1637,Bafoussam,0-4,14.9,French
+P1638,Nkwen,18-39,3.9,English
+P1639,Up Station,40-59,13.8,English
+P1640,Up Station,40-59,6.6,English
+P1641,Up Station,18-39,10.8,French
+P1642,Nkwen,60+,4.8,English
+P1643,Nkwen,18-39,1.7,English
+P1644,Bafoussam,0-4,2.1,French
+P1645,Bafoussam,40-59,6.7,French
+P1646,Bafoussam,18-39,12.8,French
+P1647,Up Station,5-17,2.9,English
+P1648,Nkwen,0-4,20.1,English
+P1649,Up Station,18-39,30.2,English
+P1650,Up Station,0-4,5.5,English
+P1651,Bafoussam,5-17,20.1,French
+P1652,Nkwen,18-39,1.4,English
+P1653,Bafoussam,18-39,2.3,French
+P1654,Nkwen,40-59,7.3,English
+P1655,Up Station,5-17,7.1,English
+P1656,Nkwen,18-39,4.6,English
+P1657,Bafoussam,18-39,4.5,French
+P1658,Nkwen,18-39,2.4,English
+P1659,Nkwen,18-39,11.8,English
+P1660,Nkwen,18-39,4.9,English
+P1661,Nkwen,5-17,9.4,French
+P1662,Bafoussam,18-39,5.6,French
+P1663,Nkwen,0-4,10.0,English
+P1664,Up Station,18-39,13.0,English
+P1665,Up Station,5-17,9.9,English
+P1666,Bafoussam,18-39,10.0,French
+P1667,Nkwen,0-4,5.7,English
+P1668,Up Station,18-39,4.6,English
+P1669,Nkwen,0-4,8.0,English
+P1670,Nkwen,0-4,18.6,English
+P1671,Nkwen,60+,4.8,English
+P1672,Nkwen,18-39,7.3,English
+P1673,Bafoussam,18-39,9.6,French
+P1674,Nkwen,0-4,3.0,English
+P1675,Nkwen,18-39,12.1,French
+P1676,Nkwen,18-39,4.3,English
+P1677,Nkwen,60+,10.9,English
+P1678,Bafoussam,0-4,0.9,French
+P1679,Nkwen,40-59,8.1,English
+P1680,Nkwen,40-59,5.9,English
+P1681,Bafoussam,60+,1.5,English
+P1682,Nkwen,5-17,10.1,English
+P1683,Bafoussam,5-17,11.3,French
+P1684,Nkwen,18-39,4.4,English
+P1685,Bafoussam,18-39,6.9,French
+P1686,Up Station,40-59,6.7,English
+P1687,Bafoussam,0-4,2.9,French
+P1688,Nkwen,40-59,11.7,English
+P1689,Nkwen,0-4,4.0,English
+P1690,Bafoussam,0-4,0.8,French
+P1691,Nkwen,18-39,6.9,French
+P1692,Bafoussam,18-39,7.1,French
+P1693,Nkwen,5-17,1.9,English
+P1694,Up Station,60+,6.6,English
+P1695,Bafoussam,0-4,4.3,French
+P1696,Up Station,40-59,16.0,French
+P1697,Nkwen,60+,2.5,English
+P1698,Bafoussam,5-17,3.4,French
+P1699,Up Station,60+,4.7,English
+P1700,Nkwen,18-39,2.2,English
+P1701,Up Station,18-39,13.1,French
+P1702,Nkwen,60+,2.9,English
+P1703,Nkwen,40-59,2.7,English
+P1704,Bafoussam,40-59,2.3,English
+P1705,Bafoussam,40-59,4.0,English
+P1706,Bafoussam,40-59,1.8,French
+P1707,Up Station,0-4,4.7,English
+P1708,Up Station,5-17,4.2,French
+P1709,Bafoussam,5-17,13.7,French
+P1710,Nkwen,40-59,7.2,English
+P1711,Bafoussam,0-4,5.5,French
+P1712,Nkwen,60+,2.7,English
+P1713,Bafoussam,18-39,4.8,French
+P1714,Up Station,18-39,4.5,English
+P1715,Up Station,40-59,15.0,English
+P1716,Nkwen,5-17,11.4,English
+P1717,Up Station,18-39,12.6,English
+P1718,Nkwen,18-39,13.4,English
+P1719,Nkwen,18-39,5.6,French
+P1720,Bafoussam,0-4,6.2,French
+P1721,Nkwen,0-4,19.3,English
+P1722,Nkwen,18-39,10.4,English
+P1723,Bafoussam,60+,13.0,French
+P1724,Up Station,0-4,5.3,French
+P1725,Nkwen,18-39,4.3,English
+P1726,Up Station,18-39,3.1,French
+P1727,Nkwen,40-59,9.5,English
+P1728,Nkwen,0-4,15.5,French
+P1729,Bafoussam,40-59,2.6,French
+P1730,Bafoussam,18-39,2.1,French
+P1731,Nkwen,40-59,3.7,French
+P1732,Up Station,18-39,3.1,English
+P1733,Up Station,0-4,4.5,English
+P1734,Bafoussam,60+,4.5,French
+P1735,Bafoussam,18-39,7.8,French
+P1736,Nkwen,18-39,5.2,English
+P1737,Up Station,60+,10.6,English
+P1738,Bafoussam,18-39,4.3,English
+P1739,Nkwen,60+,3.5,French
+P1740,Nkwen,40-59,4.1,English
+P1741,Up Station,40-59,13.4,English
+P1742,Nkwen,18-39,15.7,English
+P1743,Nkwen,0-4,11.9,English
+P1744,Bafoussam,0-4,2.8,French
+P1745,Nkwen,18-39,3.8,English
+P1746,Nkwen,18-39,7.0,English
+P1747,Bafoussam,5-17,9.7,French
+P1748,Nkwen,40-59,3.9,English
+P1749,Nkwen,18-39,4.5,English
+P1750,Up Station,18-39,6.4,English
+P1751,Nkwen,40-59,1.4,English
+P1752,Nkwen,5-17,4.1,French
+P1753,Bafoussam,60+,4.8,French
+P1754,Bafoussam,0-4,9.2,French
+P1755,Nkwen,40-59,8.6,English
+P1756,Up Station,0-4,2.6,English
+P1757,Up Station,18-39,23.7,English
+P1758,Nkwen,18-39,13.5,English
+P1759,Up Station,18-39,2.8,English
+P1760,Bafoussam,0-4,9.2,French
+P1761,Nkwen,18-39,10.3,English
+P1762,Up Station,5-17,18.4,English
+P1763,Nkwen,18-39,2.8,English
+P1764,Nkwen,40-59,12.5,English
+P1765,Bafoussam,40-59,1.6,French
+P1766,Nkwen,18-39,3.3,English
+P1767,Nkwen,40-59,6.5,English
+P1768,Nkwen,5-17,2.7,French
+P1769,Bafoussam,5-17,2.2,French
+P1770,Up Station,5-17,8.3,French
+P1771,Up Station,40-59,5.7,English
+P1772,Nkwen,18-39,6.0,French
+P1773,Nkwen,0-4,9.7,English
+P1774,Nkwen,18-39,14.5,English
+P1775,Bafoussam,18-39,4.6,French
+P1776,Nkwen,5-17,7.3,English
+P1777,Nkwen,40-59,7.1,English
+P1778,Bafoussam,18-39,18.4,French
+P1779,Up Station,18-39,6.1,French
+P1780,Nkwen,0-4,10.7,English
+P1781,Nkwen,18-39,10.0,English
+P1782,Up Station,5-17,17.8,English
+P1783,Up Station,40-59,12.0,English
+P1784,Up Station,18-39,1.7,English
+P1785,Nkwen,18-39,5.6,English
+P1786,Nkwen,60+,17.0,English
+P1787,Bafoussam,5-17,11.9,French
+P1788,Nkwen,40-59,2.0,English
+P1789,Up Station,0-4,2.4,English
+P1790,Bafoussam,60+,16.5,French
+P1791,Nkwen,18-39,10.8,French
+P1792,Up Station,18-39,6.8,English
+P1793,Bafoussam,0-4,4.9,French
+P1794,Nkwen,60+,4.9,French
+P1795,Up Station,40-59,5.7,English
+P1796,Nkwen,0-4,3.2,English
+P1797,Up Station,18-39,4.8,English
+P1798,Bafoussam,60+,2.4,English
+P1799,Bafoussam,0-4,6.1,French
+P1800,Up Station,0-4,6.4,English
+P1801,Bafoussam,0-4,5.9,French
+P1802,Up Station,60+,8.1,French
+P1803,Bafoussam,60+,1.6,French
+P1804,Up Station,40-59,2.1,English
+P1805,Nkwen,18-39,4.7,French
+P1806,Nkwen,40-59,2.4,English
+P1807,Up Station,5-17,4.1,English
+P1808,Nkwen,0-4,0.7,English
+P1809,Bafoussam,18-39,1.9,French
+P1810,Nkwen,5-17,3.9,English
+P1811,Nkwen,60+,3.8,English
+P1812,Bafoussam,18-39,2.4,French
+P1813,Nkwen,60+,11.5,French
+P1814,Bafoussam,60+,10.0,French
+P1815,Bafoussam,40-59,4.8,French
+P1816,Bafoussam,0-4,11.3,French
+P1817,Up Station,18-39,10.2,English
+P1818,Bafoussam,40-59,2.8,French
+P1819,Nkwen,5-17,0.6,English
+P1820,Up Station,18-39,11.1,English
+P1821,Up Station,5-17,17.0,French
+P1822,Bafoussam,40-59,7.3,English
+P1823,Bafoussam,18-39,10.5,French
+P1824,Nkwen,0-4,0.7,English
+P1825,Up Station,0-4,2.6,French
+P1826,Bafoussam,0-4,15.6,French
+P1827,Bafoussam,18-39,14.4,French
+P1828,Up Station,0-4,4.0,English
+P1829,Bafoussam,18-39,2.8,French
+P1830,Bafoussam,0-4,3.0,French
+P1831,Bafoussam,5-17,11.5,French
+P1832,Bafoussam,5-17,6.0,French
+P1833,Nkwen,40-59,16.2,English
+P1834,Nkwen,60+,13.0,English
+P1835,Up Station,18-39,2.1,French
+P1836,Up Station,40-59,2.5,English
+P1837,Nkwen,40-59,1.2,English
+P1838,Nkwen,18-39,3.2,French
+P1839,Up Station,40-59,7.3,English
+P1840,Bafoussam,40-59,6.9,French
+P1841,Bafoussam,5-17,3.7,French
+P1842,Nkwen,0-4,7.2,French
+P1843,Bafoussam,0-4,9.7,French
+P1844,Up Station,0-4,3.4,English
+P1845,Up Station,18-39,9.8,English
+P1846,Nkwen,18-39,3.7,English
+P1847,Up Station,40-59,6.7,English
+P1848,Bafoussam,40-59,11.5,French
+P1849,Nkwen,40-59,25.1,English
+P1850,Nkwen,5-17,2.1,French
+P1851,Nkwen,18-39,3.5,English
+P1852,Bafoussam,40-59,18.4,French
+P1853,Up Station,18-39,16.8,English
+P1854,Nkwen,40-59,13.6,English
+P1855,Nkwen,18-39,6.9,English
+P1856,Up Station,18-39,4.4,English
+P1857,Nkwen,18-39,10.9,English
+P1858,Nkwen,18-39,3.0,English
+P1859,Bafoussam,5-17,1.5,French
+P1860,Up Station,5-17,3.4,French
+P1861,Up Station,18-39,3.0,English
+P1862,Nkwen,5-17,10.0,English
+P1863,Up Station,40-59,9.5,English
+P1864,Nkwen,18-39,5.1,French
+P1865,Bafoussam,0-4,10.5,French
+P1866,Nkwen,18-39,2.0,English
+P1867,Bafoussam,0-4,2.3,French
+P1868,Bafoussam,18-39,9.8,French
+P1869,Up Station,40-59,2.7,English
+P1870,Nkwen,40-59,8.4,English
+P1871,Up Station,0-4,0.7,French
+P1872,Bafoussam,5-17,4.2,French
+P1873,Bafoussam,18-39,15.3,French
+P1874,Nkwen,18-39,3.8,English
+P1875,Up Station,0-4,6.8,English
+P1876,Up Station,18-39,4.4,English
+P1877,Nkwen,5-17,6.0,French
+P1878,Bafoussam,18-39,8.5,French
+P1879,Nkwen,5-17,14.2,French
+P1880,Up Station,0-4,15.1,English
+P1881,Up Station,40-59,0.4,English
+P1882,Up Station,60+,18.4,English
+P1883,Bafoussam,40-59,4.5,French
+P1884,Nkwen,60+,7.0,English
+P1885,Bafoussam,40-59,3.7,French
+P1886,Up Station,5-17,10.5,English
+P1887,Nkwen,0-4,16.6,English
+P1888,Bafoussam,60+,12.0,French
+P1889,Nkwen,18-39,1.6,English
+P1890,Up Station,5-17,2.3,English
+P1891,Nkwen,40-59,6.7,English
+P1892,Bafoussam,60+,2.9,French
+P1893,Nkwen,5-17,4.4,English
+P1894,Bafoussam,18-39,2.3,French
+P1895,Nkwen,40-59,3.5,English
+P1896,Nkwen,60+,1.8,English
+P1897,Bafoussam,40-59,6.9,French
+P1898,Bafoussam,40-59,2.1,French
+P1899,Nkwen,0-4,4.7,English
+P1900,Nkwen,0-4,10.3,English
+P1901,Nkwen,60+,3.5,English
+P1902,Bafoussam,18-39,15.5,English
+P1903,Up Station,0-4,6.2,English
+P1904,Bafoussam,40-59,6.3,English
+P1905,Up Station,60+,5.8,English
+P1906,Bafoussam,5-17,17.8,French
+P1907,Up Station,40-59,15.5,French
+P1908,Nkwen,40-59,1.9,English
+P1909,Nkwen,18-39,3.0,English
+P1910,Up Station,60+,7.6,English
+P1911,Nkwen,60+,3.7,English
+P1912,Bafoussam,0-4,1.2,French
+P1913,Up Station,5-17,17.2,English
+P1914,Nkwen,40-59,7.9,French
+P1915,Bafoussam,18-39,0.6,French
+P1916,Up Station,18-39,4.7,English
+P1917,Up Station,18-39,1.0,English
+P1918,Nkwen,18-39,7.5,English
+P1919,Bafoussam,18-39,3.9,French
+P1920,Nkwen,18-39,6.6,English
+P1921,Up Station,40-59,2.9,English
+P1922,Nkwen,60+,2.0,English
+P1923,Nkwen,40-59,2.6,English
+P1924,Bafoussam,18-39,3.2,French
+P1925,Nkwen,40-59,14.5,English
+P1926,Up Station,0-4,2.1,French
+P1927,Bafoussam,0-4,9.8,French
+P1928,Nkwen,5-17,10.1,English
+P1929,Nkwen,40-59,2.4,English
+P1930,Bafoussam,18-39,6.1,French
+P1931,Up Station,18-39,7.4,English
+P1932,Nkwen,5-17,1.8,English
+P1933,Nkwen,0-4,1.2,French
+P1934,Up Station,40-59,0.8,English
+P1935,Bafoussam,18-39,3.6,English
+P1936,Bafoussam,60+,2.1,French
+P1937,Bafoussam,18-39,2.0,English
+P1938,Up Station,0-4,8.8,English
+P1939,Nkwen,18-39,15.7,English
+P1940,Nkwen,18-39,5.3,French
+P1941,Up Station,18-39,0.4,English
+P1942,Nkwen,18-39,1.7,English
+P1943,Up Station,18-39,0.9,English
+P1944,Up Station,0-4,5.5,English
+P1945,Up Station,18-39,3.6,English
+P1946,Nkwen,5-17,8.4,English
+P1947,Nkwen,5-17,15.4,English
+P1948,Up Station,40-59,6.1,French
+P1949,Up Station,40-59,6.6,French
+P1950,Up Station,60+,6.5,English
+P1951,Nkwen,18-39,2.5,English
+P1952,Up Station,18-39,7.1,English
+P1953,Up Station,18-39,6.8,English
+P1954,Bafoussam,18-39,2.6,French
+P1955,Bafoussam,18-39,11.4,French
+P1956,Nkwen,5-17,3.1,English
+P1957,Bafoussam,0-4,4.3,French
+P1958,Nkwen,5-17,2.5,English
+P1959,Bafoussam,40-59,7.1,French
+P1960,Nkwen,40-59,9.5,English
+P1961,Bafoussam,0-4,4.7,French
+P1962,Up Station,18-39,7.9,English
+P1963,Nkwen,40-59,3.4,English
+P1964,Nkwen,60+,4.5,English
+P1965,Bafoussam,18-39,5.0,French
+P1966,Nkwen,40-59,2.2,French
+P1967,Nkwen,18-39,1.4,English
+P1968,Up Station,40-59,2.9,English
+P1969,Nkwen,40-59,14.1,English
+P1970,Up Station,18-39,2.2,English
+P1971,Nkwen,0-4,8.4,French
+P1972,Nkwen,5-17,6.1,English
+P1973,Bafoussam,18-39,3.3,French
+P1974,Up Station,5-17,7.1,English
+P1975,Nkwen,18-39,1.9,English
+P1976,Nkwen,18-39,9.5,English
+P1977,Nkwen,40-59,1.6,English
+P1978,Nkwen,40-59,11.3,English
+P1979,Bafoussam,18-39,3.7,French
+P1980,Nkwen,5-17,10.1,English
+P1981,Nkwen,0-4,7.2,French
+P1982,Up Station,18-39,3.0,English
+P1983,Bafoussam,40-59,6.6,French
+P1984,Bafoussam,18-39,11.6,French
+P1985,Nkwen,5-17,1.0,English
+P1986,Up Station,60+,0.9,English
+P1987,Up Station,60+,2.5,English
+P1988,Nkwen,40-59,20.0,English
+P1989,Nkwen,40-59,4.4,English
+P1990,Bafoussam,18-39,7.3,French
+P1991,Up Station,40-59,1.2,French
+P1992,Bafoussam,18-39,10.0,French
+P1993,Nkwen,0-4,22.8,English
+P1994,Nkwen,60+,2.7,English
+P1995,Bafoussam,18-39,5.9,English
+P1996,Nkwen,40-59,4.1,English
+P1997,Bafoussam,40-59,1.7,French
+P1998,Up Station,18-39,5.8,English
+P1999,Up Station,40-59,2.4,English
+P2000,Nkwen,18-39,11.2,English
+P2001,Nkwen,18-39,13.7,French
+P2002,Bafoussam,18-39,11.1,French
+P2003,Nkwen,18-39,2.7,French
+P2004,Nkwen,18-39,6.7,English
+P2005,Up Station,18-39,7.8,English
+P2006,Up Station,18-39,1.3,English
+P2007,Nkwen,18-39,4.2,English
+P2008,Up Station,18-39,3.0,English
+P2009,Bafoussam,5-17,1.3,French
+P2010,Nkwen,18-39,0.5,English
+P2011,Bafoussam,0-4,4.7,French
+P2012,Nkwen,18-39,7.7,English
+P2013,Nkwen,40-59,1.1,English
+P2014,Nkwen,40-59,5.9,English
+P2015,Bafoussam,5-17,6.8,French
+P2016,Bafoussam,18-39,23.0,French
+P2017,Nkwen,18-39,3.0,English
+P2018,Bafoussam,40-59,5.6,English
+P2019,Up Station,5-17,6.8,English
+P2020,Up Station,18-39,2.0,English
+P2021,Up Station,5-17,2.4,English
+P2022,Nkwen,60+,8.4,French
+P2023,Up Station,18-39,1.2,French
+P2024,Bafoussam,18-39,5.2,English
+P2025,Up Station,60+,3.9,English
+P2026,Up Station,5-17,8.1,English
+P2027,Nkwen,40-59,4.0,English
+P2028,Bafoussam,0-4,9.7,English
+P2029,Nkwen,60+,4.6,English
+P2030,Nkwen,18-39,2.4,English
+P2031,Bafoussam,0-4,8.0,French
+P2032,Bafoussam,18-39,8.8,French
+P2033,Up Station,5-17,0.6,English
+P2034,Bafoussam,18-39,2.5,French
+P2035,Bafoussam,0-4,1.8,French
+P2036,Up Station,18-39,4.8,French
+P2037,Nkwen,18-39,8.7,French
+P2038,Nkwen,60+,3.4,English
+P2039,Nkwen,40-59,3.5,English
+P2040,Nkwen,40-59,8.3,English
+P2041,Bafoussam,18-39,3.5,French
+P2042,Nkwen,18-39,9.7,English
+P2043,Bafoussam,18-39,8.9,French
+P2044,Up Station,5-17,2.4,French
+P2045,Nkwen,40-59,12.7,French
+P2046,Bafoussam,0-4,0.7,French
+P2047,Bafoussam,18-39,6.7,French
+P2048,Up Station,0-4,2.2,French
+P2049,Up Station,18-39,7.4,English
+P2050,Up Station,60+,8.8,English
+P2051,Up Station,18-39,12.3,English
+P2052,Bafoussam,5-17,7.4,French
+P2053,Bafoussam,60+,23.4,French
+P2054,Up Station,18-39,4.7,French
+P2055,Bafoussam,40-59,3.4,French
+P2056,Bafoussam,5-17,3.1,French
+P2057,Up Station,5-17,4.0,French
+P2058,Nkwen,5-17,1.7,English
+P2059,Up Station,18-39,5.0,English
+P2060,Nkwen,0-4,6.5,English
+P2061,Nkwen,18-39,5.5,English
+P2062,Nkwen,40-59,0.9,English
+P2063,Up Station,18-39,6.9,English
+P2064,Nkwen,18-39,4.6,English
+P2065,Bafoussam,0-4,1.5,French
+P2066,Bafoussam,60+,5.1,French
+P2067,Up Station,60+,7.2,English
+P2068,Nkwen,18-39,4.1,English
+P2069,Nkwen,0-4,4.2,English
+P2070,Up Station,18-39,14.9,English
+P2071,Nkwen,18-39,2.2,French
+P2072,Bafoussam,0-4,1.9,French
+P2073,Nkwen,5-17,3.5,English
+P2074,Bafoussam,0-4,6.4,French
+P2075,Up Station,40-59,6.9,English
+P2076,Up Station,0-4,4.9,French
+P2077,Bafoussam,40-59,3.3,French
+P2078,Nkwen,40-59,8.2,English
+P2079,Nkwen,0-4,10.2,English
+P2080,Bafoussam,18-39,3.3,French
+P2081,Bafoussam,5-17,13.4,French
+P2082,Up Station,0-4,2.5,French
+P2083,Up Station,60+,12.1,French
+P2084,Nkwen,0-4,2.0,English
+P2085,Nkwen,18-39,1.6,English
+P2086,Nkwen,18-39,4.6,French
+P2087,Nkwen,40-59,22.0,French
+P2088,Bafoussam,5-17,9.1,French
+P2089,Up Station,5-17,6.7,English
+P2090,Nkwen,18-39,3.2,English
+P2091,Up Station,18-39,2.9,English
+P2092,Nkwen,18-39,3.2,English
+P2093,Nkwen,18-39,6.2,English
+P2094,Nkwen,0-4,7.5,English
+P2095,Up Station,40-59,8.2,English
+P2096,Nkwen,0-4,4.1,English
+P2097,Nkwen,18-39,3.0,English
+P2098,Bafoussam,5-17,3.6,French
+P2099,Bafoussam,18-39,8.3,French
+P2100,Bafoussam,0-4,5.6,French
+P2101,Bafoussam,40-59,12.8,English
+P2102,Up Station,5-17,6.0,English
+P2103,Bafoussam,18-39,1.3,French
+P2104,Bafoussam,40-59,8.7,French
+P2105,Nkwen,0-4,10.3,English
+P2106,Up Station,60+,0.5,English
+P2107,Up Station,0-4,13.2,English
+P2108,Bafoussam,5-17,8.7,French
+P2109,Nkwen,40-59,3.9,French
+P2110,Nkwen,60+,8.7,English
+P2111,Nkwen,0-4,9.9,English
+P2112,Up Station,60+,4.6,English
+P2113,Up Station,40-59,13.4,English
+P2114,Up Station,40-59,4.7,English
+P2115,Nkwen,18-39,3.6,English
+P2116,Up Station,0-4,18.0,English
+P2117,Up Station,40-59,14.2,English
+P2118,Up Station,5-17,7.4,English
+P2119,Nkwen,18-39,17.0,French
+P2120,Nkwen,5-17,26.9,English
+P2121,Bafoussam,18-39,2.0,French
+P2122,Nkwen,40-59,11.2,English
+P2123,Nkwen,18-39,7.1,English
+P2124,Nkwen,5-17,1.2,English
+P2125,Nkwen,40-59,3.6,English
+P2126,Nkwen,40-59,13.4,English
+P2127,Bafoussam,60+,30.3,French
+P2128,Bafoussam,40-59,6.5,English
+P2129,Up Station,60+,4.5,English
+P2130,Up Station,5-17,9.2,English
+P2131,Up Station,5-17,9.3,English
+P2132,Nkwen,18-39,11.5,English
+P2133,Up Station,18-39,7.0,English
+P2134,Up Station,18-39,11.0,French
+P2135,Nkwen,60+,4.2,English
+P2136,Nkwen,5-17,2.4,French
+P2137,Nkwen,60+,3.8,English
+P2138,Bafoussam,40-59,7.2,French
+P2139,Nkwen,18-39,2.5,English
+P2140,Bafoussam,18-39,10.0,French
+P2141,Up Station,18-39,18.2,English
+P2142,Up Station,18-39,6.3,English
+P2143,Up Station,18-39,15.4,English
+P2144,Up Station,60+,0.7,French
+P2145,Up Station,60+,33.1,English
+P2146,Bafoussam,0-4,2.4,French
+P2147,Bafoussam,60+,19.0,French
+P2148,Up Station,18-39,5.0,English
+P2149,Up Station,60+,18.0,French
+P2150,Nkwen,18-39,6.7,French
+P2151,Up Station,18-39,9.6,English
+P2152,Nkwen,5-17,7.9,English
+P2153,Nkwen,40-59,14.9,English
+P2154,Bafoussam,18-39,9.9,French
+P2155,Bafoussam,18-39,3.9,French
+P2156,Nkwen,5-17,2.0,English
+P2157,Bafoussam,18-39,6.7,French
+P2158,Nkwen,0-4,20.2,French
+P2159,Bafoussam,18-39,10.4,French
+P2160,Nkwen,18-39,7.5,English
+P2161,Up Station,40-59,17.8,English
+P2162,Nkwen,5-17,0.9,French
+P2163,Nkwen,18-39,6.3,English
+P2164,Up Station,18-39,6.3,English
+P2165,Bafoussam,60+,5.6,French
+P2166,Nkwen,18-39,8.6,French
+P2167,Bafoussam,40-59,8.8,French
+P2168,Nkwen,18-39,4.1,French
+P2169,Up Station,18-39,12.7,French
+P2170,Nkwen,18-39,2.0,English
+P2171,Bafoussam,0-4,0.7,French
+P2172,Nkwen,40-59,4.9,English
+P2173,Nkwen,18-39,12.4,English
+P2174,Nkwen,18-39,11.3,English
+P2175,Nkwen,40-59,1.3,English
+P2176,Nkwen,18-39,2.0,English
+P2177,Nkwen,40-59,2.0,French
+P2178,Nkwen,40-59,10.1,English
+P2179,Nkwen,18-39,5.9,English
+P2180,Up Station,18-39,24.3,French
+P2181,Nkwen,18-39,11.9,English
+P2182,Nkwen,18-39,9.4,English
+P2183,Nkwen,40-59,3.0,English
+P2184,Nkwen,18-39,11.0,English
+P2185,Up Station,18-39,2.9,English
+P2186,Bafoussam,0-4,7.5,French
+P2187,Up Station,60+,6.0,English
+P2188,Nkwen,18-39,2.5,English
+P2189,Nkwen,40-59,4.7,French
+P2190,Up Station,0-4,0.8,French
+P2191,Bafoussam,5-17,8.3,French
+P2192,Nkwen,18-39,2.9,English
+P2193,Nkwen,18-39,4.9,English
+P2194,Up Station,40-59,1.5,English
+P2195,Up Station,60+,2.2,English
+P2196,Nkwen,18-39,2.6,French
+P2197,Up Station,40-59,4.4,English
+P2198,Nkwen,40-59,4.7,English
+P2199,Nkwen,18-39,3.7,English
+P2200,Nkwen,0-4,6.9,English
+P2201,Nkwen,0-4,1.6,English
+P2202,Bafoussam,18-39,5.6,French
+P2203,Bafoussam,40-59,6.0,French
+P2204,Up Station,18-39,1.6,English
+P2205,Nkwen,18-39,3.7,French
+P2206,Bafoussam,0-4,12.1,French
+P2207,Nkwen,18-39,7.5,English
+P2208,Nkwen,60+,15.2,English
+P2209,Nkwen,18-39,8.5,English
+P2210,Up Station,18-39,3.1,French
+P2211,Bafoussam,18-39,10.9,English
+P2212,Nkwen,5-17,4.9,English
+P2213,Bafoussam,40-59,6.1,French
+P2214,Up Station,60+,13.1,English
+P2215,Nkwen,5-17,4.5,English
+P2216,Bafoussam,18-39,15.7,French
+P2217,Up Station,18-39,12.9,English
+P2218,Up Station,18-39,1.7,English
+P2219,Nkwen,60+,12.4,French
+P2220,Up Station,40-59,6.7,English
+P2221,Up Station,18-39,3.3,French
+P2222,Nkwen,5-17,5.9,English
+P2223,Bafoussam,40-59,4.5,French
+P2224,Up Station,40-59,4.0,English
+P2225,Up Station,40-59,6.4,English
+P2226,Nkwen,40-59,9.1,English
+P2227,Up Station,18-39,3.2,English
+P2228,Nkwen,40-59,5.5,French
+P2229,Bafoussam,40-59,6.9,French
+P2230,Up Station,60+,11.9,English
+P2231,Nkwen,5-17,1.3,English
+P2232,Up Station,5-17,11.8,French
+P2233,Nkwen,18-39,1.7,English
+P2234,Bafoussam,18-39,4.0,French
+P2235,Up Station,18-39,32.0,English
+P2236,Up Station,60+,10.9,English
+P2237,Nkwen,60+,15.9,English
+P2238,Up Station,40-59,5.6,English
+P2239,Bafoussam,40-59,1.1,French
+P2240,Bafoussam,0-4,5.3,French
+P2241,Bafoussam,18-39,1.7,French
+P2242,Up Station,18-39,11.7,English
+P2243,Nkwen,18-39,3.6,English
+P2244,Bafoussam,40-59,6.1,French
+P2245,Bafoussam,60+,6.0,English
+P2246,Nkwen,18-39,18.3,English
+P2247,Nkwen,0-4,11.6,English
+P2248,Nkwen,0-4,7.0,French
+P2249,Nkwen,18-39,2.9,English
+P2250,Nkwen,5-17,4.6,French
+P2251,Nkwen,0-4,2.7,French
+P2252,Up Station,40-59,6.4,French
+P2253,Bafoussam,5-17,3.3,French
+P2254,Bafoussam,60+,6.9,French
+P2255,Up Station,0-4,11.9,English
+P2256,Nkwen,60+,10.8,English
+P2257,Bafoussam,60+,2.0,French
+P2258,Up Station,0-4,6.8,French
+P2259,Nkwen,18-39,3.5,English
+P2260,Nkwen,0-4,2.1,English
+P2261,Up Station,5-17,4.7,English
+P2262,Nkwen,40-59,1.3,English
+P2263,Bafoussam,5-17,2.7,French
+P2264,Nkwen,18-39,10.9,English
+P2265,Up Station,18-39,7.2,French
+P2266,Bafoussam,0-4,11.4,English
+P2267,Up Station,40-59,18.1,English
+P2268,Up Station,5-17,14.0,French
+P2269,Bafoussam,0-4,5.8,French
+P2270,Bafoussam,40-59,12.7,French
+P2271,Up Station,0-4,9.2,English
+P2272,Nkwen,18-39,7.0,English
+P2273,Bafoussam,60+,17.1,French
+P2274,Nkwen,5-17,6.6,English
+P2275,Up Station,40-59,1.9,English
+P2276,Bafoussam,5-17,10.3,French
+P2277,Nkwen,40-59,3.7,English
+P2278,Bafoussam,60+,2.7,French
+P2279,Nkwen,0-4,4.6,English
+P2280,Bafoussam,40-59,5.6,French
+P2281,Bafoussam,40-59,2.0,French
+P2282,Up Station,0-4,5.5,French
+P2283,Bafoussam,18-39,9.1,French
+P2284,Nkwen,18-39,16.5,English
+P2285,Nkwen,40-59,7.6,English
+P2286,Bafoussam,18-39,3.8,English
+P2287,Bafoussam,0-4,5.6,French
+P2288,Up Station,0-4,19.2,English
+P2289,Up Station,5-17,3.4,French
+P2290,Bafoussam,60+,8.0,French
+P2291,Bafoussam,18-39,1.8,French
+P2292,Up Station,5-17,6.1,English
+P2293,Nkwen,18-39,7.0,English
+P2294,Up Station,60+,7.2,English
+P2295,Bafoussam,0-4,6.6,French
+P2296,Up Station,18-39,5.3,English
+P2297,Nkwen,18-39,7.9,English
+P2298,Nkwen,18-39,1.3,English
+P2299,Up Station,60+,6.0,English
+P2300,Bafoussam,18-39,1.3,French
+P2301,Nkwen,0-4,2.4,English
+P2302,Bafoussam,5-17,14.5,French
+P2303,Nkwen,5-17,3.4,English
+P2304,Bafoussam,0-4,1.1,French
+P2305,Nkwen,0-4,2.6,French
+P2306,Bafoussam,18-39,2.1,French
+P2307,Bafoussam,40-59,5.2,French
+P2308,Nkwen,5-17,5.8,English
+P2309,Nkwen,18-39,10.0,English
+P2310,Nkwen,18-39,3.0,French
+P2311,Bafoussam,40-59,2.3,French
+P2312,Up Station,18-39,4.7,English
+P2313,Nkwen,18-39,2.7,French
+P2314,Nkwen,0-4,3.3,English
+P2315,Nkwen,40-59,11.2,English
+P2316,Bafoussam,0-4,7.5,French
+P2317,Bafoussam,18-39,14.5,French
+P2318,Nkwen,0-4,6.6,English
+P2319,Nkwen,5-17,5.7,English
+P2320,Nkwen,18-39,2.2,English
+P2321,Nkwen,18-39,12.1,English
+P2322,Bafoussam,18-39,19.2,French
+P2323,Nkwen,18-39,2.7,English
+P2324,Bafoussam,0-4,2.8,French
+P2325,Nkwen,18-39,3.3,English
+P2326,Bafoussam,18-39,7.3,French
+P2327,Nkwen,18-39,2.8,English
+P2328,Nkwen,5-17,2.8,English
+P2329,Bafoussam,60+,5.9,French
+P2330,Nkwen,40-59,3.0,English
+P2331,Nkwen,60+,20.0,English
+P2332,Nkwen,40-59,1.2,English
+P2333,Nkwen,5-17,12.8,English
+P2334,Nkwen,18-39,4.6,English
+P2335,Bafoussam,18-39,20.3,French
+P2336,Bafoussam,40-59,8.6,French
+P2337,Bafoussam,40-59,11.3,French
+P2338,Up Station,18-39,2.8,English
+P2339,Up Station,18-39,9.1,English
+P2340,Bafoussam,0-4,4.0,French
+P2341,Nkwen,5-17,1.5,English
+P2342,Nkwen,18-39,18.0,English
+P2343,Nkwen,60+,3.0,French
+P2344,Nkwen,18-39,11.7,English
+P2345,Bafoussam,18-39,2.3,French
+P2346,Up Station,60+,4.5,English
+P2347,Nkwen,60+,6.3,English
+P2348,Up Station,40-59,1.8,English
+P2349,Up Station,5-17,6.0,English
+P2350,Bafoussam,40-59,0.5,French
+P2351,Nkwen,18-39,9.3,French
+P2352,Up Station,0-4,1.3,English
+P2353,Up Station,18-39,2.2,English
+P2354,Nkwen,18-39,4.1,English
+P2355,Up Station,18-39,2.5,English
+P2356,Up Station,18-39,12.0,English
+P2357,Up Station,60+,7.2,English
+P2358,Nkwen,40-59,24.6,English
+P2359,Up Station,18-39,2.8,English
+P2360,Bafoussam,18-39,9.2,French
+P2361,Nkwen,0-4,0.6,English
+P2362,Bafoussam,18-39,4.7,French
+P2363,Bafoussam,60+,8.4,French
+P2364,Up Station,40-59,2.9,English
+P2365,Nkwen,0-4,21.2,English
+P2366,Bafoussam,18-39,7.5,French
+P2367,Nkwen,5-17,11.6,English
+P2368,Bafoussam,0-4,1.5,French
+P2369,Nkwen,18-39,4.5,French
+P2370,Nkwen,18-39,11.5,English
+P2371,Nkwen,40-59,11.1,English
+P2372,Bafoussam,18-39,19.6,French
+P2373,Bafoussam,5-17,5.8,French
+P2374,Nkwen,0-4,7.9,English
+P2375,Bafoussam,5-17,13.6,French
+P2376,Up Station,0-4,3.6,English
+P2377,Nkwen,18-39,2.9,English
+P2378,Up Station,60+,10.1,English
+P2379,Nkwen,0-4,7.9,French
+P2380,Bafoussam,5-17,2.8,French
+P2381,Nkwen,40-59,4.1,English
+P2382,Bafoussam,40-59,3.3,French
+P2383,Bafoussam,0-4,5.8,French
+P2384,Nkwen,0-4,11.0,English
+P2385,Nkwen,0-4,3.8,English
+P2386,Nkwen,5-17,5.9,English
+P2387,Bafoussam,0-4,3.6,French
+P2388,Nkwen,60+,0.8,English
+P2389,Bafoussam,5-17,2.3,English
+P2390,Nkwen,5-17,23.2,French
+P2391,Bafoussam,5-17,8.4,French
+P2392,Nkwen,18-39,1.2,English
+P2393,Bafoussam,18-39,4.6,French
+P2394,Up Station,40-59,4.1,English
+P2395,Bafoussam,18-39,1.7,French
+P2396,Nkwen,5-17,15.0,English
+P2397,Up Station,0-4,10.0,English
+P2398,Bafoussam,0-4,3.7,French
+P2399,Bafoussam,18-39,13.1,French
+P2400,Bafoussam,60+,2.8,French
+P2401,Up Station,60+,2.8,French
+P2402,Bafoussam,40-59,9.8,French
+P2403,Nkwen,0-4,9.6,English
+P2404,Up Station,40-59,7.5,English
+P2405,Nkwen,18-39,5.7,French
+P2406,Up Station,18-39,9.2,English
+P2407,Nkwen,0-4,5.2,English
+P2408,Up Station,5-17,18.8,English
+P2409,Bafoussam,0-4,4.4,French
+P2410,Bafoussam,5-17,5.5,English
+P2411,Bafoussam,18-39,2.3,French
+P2412,Nkwen,18-39,3.1,English
+P2413,Nkwen,60+,3.7,English
+P2414,Nkwen,40-59,0.8,English
+P2415,Up Station,60+,9.5,English
+P2416,Up Station,40-59,8.1,English
+P2417,Nkwen,5-17,11.7,English
+P2418,Nkwen,0-4,3.2,English
+P2419,Nkwen,40-59,0.9,English
+P2420,Up Station,18-39,4.7,English
+P2421,Nkwen,40-59,10.8,English
+P2422,Nkwen,18-39,31.5,English
+P2423,Up Station,40-59,12.9,English
+P2424,Bafoussam,0-4,6.2,French
+P2425,Nkwen,18-39,7.0,English
+P2426,Up Station,18-39,4.2,English
+P2427,Up Station,18-39,2.9,French
+P2428,Bafoussam,18-39,2.1,French
+P2429,Nkwen,5-17,1.3,English
+P2430,Up Station,60+,10.3,English
+P2431,Nkwen,18-39,3.1,English
+P2432,Up Station,40-59,7.4,English
+P2433,Nkwen,40-59,2.4,French
+P2434,Bafoussam,60+,5.8,English
+P2435,Nkwen,60+,5.3,English
+P2436,Nkwen,0-4,2.3,English
+P2437,Bafoussam,18-39,24.7,French
+P2438,Nkwen,40-59,20.5,English
+P2439,Nkwen,0-4,6.5,English
+P2440,Nkwen,18-39,11.7,English
+P2441,Bafoussam,0-4,2.8,French
+P2442,Nkwen,40-59,12.1,English
+P2443,Nkwen,18-39,4.4,English
+P2444,Up Station,18-39,15.8,English
+P2445,Bafoussam,40-59,2.7,French
+P2446,Up Station,18-39,2.3,English
+P2447,Bafoussam,60+,7.4,French
+P2448,Nkwen,40-59,1.0,English
+P2449,Nkwen,40-59,4.3,English
+P2450,Up Station,60+,10.7,French
+P2451,Up Station,18-39,2.9,French
+P2452,Nkwen,18-39,6.3,English
+P2453,Nkwen,40-59,7.8,English
+P2454,Bafoussam,5-17,2.8,French
+P2455,Nkwen,0-4,2.8,English
+P2456,Nkwen,18-39,13.2,English
+P2457,Bafoussam,60+,7.3,French
+P2458,Up Station,18-39,8.8,English
+P2459,Bafoussam,0-4,9.7,French
+P2460,Bafoussam,60+,7.7,English
+P2461,Nkwen,5-17,23.2,English
+P2462,Nkwen,0-4,6.4,French
+P2463,Bafoussam,18-39,11.6,French
+P2464,Nkwen,60+,6.6,French
+P2465,Nkwen,18-39,8.6,English
+P2466,Nkwen,0-4,10.7,English
+P2467,Nkwen,40-59,18.4,English
+P2468,Bafoussam,40-59,8.1,French
+P2469,Nkwen,0-4,3.2,English
+P2470,Nkwen,0-4,2.5,English
+P2471,Up Station,18-39,9.5,French
+P2472,Bafoussam,60+,3.1,French
+P2473,Bafoussam,18-39,3.7,French
+P2474,Nkwen,18-39,3.3,French
+P2475,Up Station,60+,3.2,English
+P2476,Nkwen,18-39,10.0,English
+P2477,Up Station,18-39,1.1,English
+P2478,Bafoussam,5-17,7.6,French
+P2479,Nkwen,5-17,1.4,English
+P2480,Nkwen,40-59,5.1,English
+P2481,Bafoussam,18-39,10.4,French
+P2482,Nkwen,18-39,2.0,English
+P2483,Bafoussam,60+,4.9,French
+P2484,Nkwen,40-59,3.8,English
+P2485,Nkwen,40-59,12.8,French
+P2486,Nkwen,40-59,20.2,English
+P2487,Bafoussam,60+,6.6,French
+P2488,Up Station,18-39,1.0,English
+P2489,Nkwen,60+,6.6,English
+P2490,Up Station,5-17,1.3,English
+P2491,Nkwen,60+,7.0,French
+P2492,Up Station,18-39,3.0,English
+P2493,Nkwen,0-4,1.6,English
+P2494,Up Station,40-59,7.6,English
+P2495,Up Station,0-4,3.0,English
+P2496,Up Station,18-39,5.8,English
+P2497,Nkwen,0-4,2.9,English
+P2498,Nkwen,40-59,1.2,English
+P2499,Nkwen,18-39,1.3,English
+P2500,Up Station,5-17,9.3,English
+P2501,Bafoussam,5-17,3.9,French
+P2502,Bafoussam,5-17,4.8,French
+P2503,Bafoussam,40-59,4.9,French
+P2504,Nkwen,5-17,0.7,French
+P2505,Nkwen,0-4,6.8,English
+P2506,Nkwen,18-39,4.1,English
+P2507,Nkwen,40-59,2.9,English
+P2508,Bafoussam,5-17,6.5,French
+P2509,Bafoussam,60+,4.1,English
+P2510,Nkwen,40-59,20.1,English
+P2511,Bafoussam,18-39,4.9,French
+P2512,Nkwen,5-17,2.5,English
+P2513,Nkwen,40-59,5.6,English
+P2514,Up Station,60+,18.2,English
+P2515,Nkwen,60+,3.3,English
+P2516,Up Station,18-39,2.7,English
+P2517,Nkwen,40-59,3.4,English
+P2518,Up Station,18-39,5.1,English
+P2519,Bafoussam,18-39,7.3,French
+P2520,Up Station,18-39,8.0,English
+P2521,Bafoussam,0-4,7.2,English
+P2522,Up Station,18-39,6.1,English
+P2523,Bafoussam,18-39,7.2,French
+P2524,Bafoussam,0-4,9.6,English
+P2525,Bafoussam,18-39,13.7,French
+P2526,Up Station,18-39,7.1,English
+P2527,Bafoussam,18-39,2.5,French
+P2528,Bafoussam,40-59,3.9,English
+P2529,Nkwen,18-39,4.8,English
+P2530,Nkwen,40-59,4.3,English
+P2531,Nkwen,5-17,3.2,English
+P2532,Nkwen,40-59,2.4,English
+P2533,Up Station,40-59,3.3,English
+P2534,Up Station,5-17,1.8,English
+P2535,Bafoussam,18-39,3.9,French
+P2536,Bafoussam,18-39,7.0,French
+P2537,Up Station,0-4,22.4,French
+P2538,Nkwen,0-4,2.3,English
+P2539,Nkwen,60+,5.1,English
+P2540,Nkwen,0-4,3.6,English
+P2541,Bafoussam,60+,2.5,French
+P2542,Nkwen,18-39,7.9,English
+P2543,Nkwen,60+,1.6,English
+P2544,Nkwen,18-39,0.6,English
+P2545,Nkwen,0-4,13.4,English
+P2546,Nkwen,18-39,16.6,French
+P2547,Bafoussam,0-4,5.9,French
+P2548,Bafoussam,5-17,8.2,English
+P2549,Nkwen,0-4,9.7,English
+P2550,Nkwen,18-39,9.3,English
+P2551,Bafoussam,40-59,2.1,English
+P2552,Up Station,5-17,2.7,English
+P2553,Nkwen,18-39,4.6,French
+P2554,Nkwen,0-4,3.6,English
+P2555,Bafoussam,60+,0.7,French
+P2556,Bafoussam,40-59,17.3,French
+P2557,Bafoussam,18-39,1.4,French
+P2558,Bafoussam,40-59,5.7,English
+P2559,Bafoussam,0-4,3.0,French
+P2560,Nkwen,18-39,4.1,English
+P2561,Bafoussam,40-59,5.0,French
+P2562,Bafoussam,18-39,9.3,French
+P2563,Nkwen,5-17,5.3,English
+P2564,Up Station,18-39,7.7,English
+P2565,Nkwen,60+,15.4,English
+P2566,Nkwen,18-39,2.5,English
+P2567,Up Station,0-4,3.9,English
+P2568,Bafoussam,60+,1.9,French
+P2569,Nkwen,5-17,7.2,English
+P2570,Bafoussam,0-4,4.5,French
+P2571,Nkwen,0-4,1.9,English
+P2572,Up Station,40-59,1.2,French
+P2573,Up Station,5-17,7.1,English
+P2574,Bafoussam,18-39,11.6,French
+P2575,Nkwen,18-39,5.7,English
+P2576,Bafoussam,5-17,2.4,French
+P2577,Bafoussam,18-39,2.2,French
+P2578,Up Station,5-17,15.6,English
+P2579,Up Station,18-39,3.2,English
+P2580,Up Station,60+,10.3,English
+P2581,Nkwen,40-59,2.9,French
+P2582,Nkwen,40-59,3.6,English
+P2583,Nkwen,18-39,2.3,English
+P2584,Nkwen,18-39,3.5,English
+P2585,Bafoussam,5-17,13.9,French
+P2586,Up Station,18-39,7.4,English
+P2587,Up Station,0-4,12.2,French
+P2588,Nkwen,18-39,8.1,English
+P2589,Up Station,0-4,0.7,English
+P2590,Up Station,60+,7.1,English
+P2591,Nkwen,0-4,3.5,English
+P2592,Nkwen,18-39,4.3,English
+P2593,Nkwen,18-39,1.1,English
+P2594,Nkwen,40-59,1.5,English
+P2595,Up Station,40-59,13.6,French
+P2596,Bafoussam,18-39,12.8,French
+P2597,Bafoussam,18-39,1.9,French
+P2598,Up Station,18-39,15.3,English
+P2599,Nkwen,40-59,3.6,English
+P2600,Up Station,18-39,5.6,English

@@ -80,7 +80,7 @@
         </div>
     @endif
 
-    <div class="grid lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 space-y-5">
             @forelse($bySkill as $skill => $items)
                 <div class="card p-5">
