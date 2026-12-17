@@ -7,14 +7,12 @@ use App\Models\Language\LanguageCheck;
 use App\Models\Language\LanguageQuestion;
 use App\Models\Language\LanguageSpeech;
 use App\Models\Track;
-use App\Services\Interview\SpeechMetrics;
 use App\Services\Interview\WhisperTranscriber;
 use App\Services\Language\LanguageService;
 use App\Services\Language\SpeechCoachService;
 use App\Support\LessonMarkdown;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 
 /**
  * "Speak like a pro": the fellow's professional language for their track. Growth
@@ -23,6 +21,8 @@ use Illuminate\Support\Facades\Log;
  */
 class LanguageController extends Controller
 {
+    use Concerns\TranscribesSpeech;
+
     public function __construct(protected LanguageService $language) {}
 
     protected function track(Request $request): Track
@@ -184,7 +184,7 @@ class LanguageController extends Controller
         $moment = $this->language->moment($track, $chapter);
         abort_unless($moment, 404);
         $content = $this->language->content($track);
-        $past = LanguageSpeech::where('fellow_id', $request->user()->id)->where('track_id', $track->id)->where('chapter', $chapter)->latest('id')->take(10)->get();
+        $past = LanguageSpeech::moments()->where('fellow_id', $request->user()->id)->where('track_id', $track->id)->where('chapter', $chapter)->latest('id')->take(10)->get();
 
         return view('fellow.language.moment', [
             'track' => $track, 'moment' => $moment, 'content' => $content, 'past' => $past, 'label' => $this->language->label($request->user(), $track, $chapter),
@@ -198,23 +198,8 @@ class LanguageController extends Controller
         $track = $this->track($request);
         $moment = $this->language->moment($track, $chapter);
         abort_unless($moment && $this->language->reachable($request->user(), $track, $chapter), 404);
-        $request->validate([
-            'audio' => ['required', 'file', 'max:' . (WhisperTranscriber::MAX_BYTES / 1024),
-                'mimetypes:audio/webm,video/webm,audio/ogg,video/ogg,application/ogg,audio/mp4,video/mp4,audio/x-m4a,audio/m4a,audio/aac,audio/wav,audio/x-wav,audio/wave,audio/vnd.wave,audio/mpeg'],
-            'duration_seconds' => ['nullable', 'numeric', 'min:0', 'max:' . (WhisperTranscriber::MAX_SECONDS + 5)],
-        ]);
-        try {
-            $prompt = 'Umm, so, this is a spoken update by ' . ($this->language->content($track)['speaker'] ?? 'a junior data analyst at Nkwen Traders') . ': ' . implode(', ', array_slice((array) ($moment['terms'] ?? []), 0, 10)) . '.';
-            $result = $whisper->transcribe($request->file('audio'), $prompt);
-        } catch (\Throwable $e) {
-            Log::warning('Speaking practice transcription failed', ['error' => mb_substr($e->getMessage(), 0, 160)]);
 
-            return response()->json(['fallback' => true, 'message' => 'Transcription is not available right now.'], 503);
-        }
-        $seconds = $result['duration_seconds'] ?? (is_numeric($request->input('duration_seconds')) ? (float) $request->input('duration_seconds') : null);
-        $words = SpeechMetrics::words($result['text']);
-
-        return response()->json(['text' => $result['text'], 'duration_seconds' => $seconds, 'words_per_minute' => $seconds ? SpeechMetrics::wpm($words, $seconds) : null]);
+        return $this->toText($request, $whisper, 'Umm, so, this is a spoken update by ' . ($this->language->content($track)['speaker'] ?? 'a junior data analyst at Nkwen Traders') . ': ' . implode(', ', array_slice((array) ($moment['terms'] ?? []), 0, 10)) . '.');
     }
 
     public function rate(Request $request, int $chapter, SpeechCoachService $coach): JsonResponse

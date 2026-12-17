@@ -407,7 +407,7 @@ class LanguageService
         }
         $best = $hasCheck ? $this->bestCheck($fellow, $track, $chapter) : null;
         $checkOk = !$hasCheck || (bool) $best?->passed;
-        $spoken = !$moment || LanguageSpeech::where('fellow_id', $fellow->id)->where('track_id', $track->id)->where('chapter', $chapter)->exists();
+        $spoken = !$moment || LanguageSpeech::moments()->where('fellow_id', $fellow->id)->where('track_id', $track->id)->where('chapter', $chapter)->exists();
 
         return ['chapter' => $chapter, 'label' => $this->label($fellow, $track, $chapter), 'has_check' => $hasCheck, 'check_passed' => $checkOk, 'best_percent' => $best?->percent(), 'spoken' => $spoken, 'ok' => $checkOk && $spoken, 'moment' => $moment];
     }
@@ -453,7 +453,7 @@ class LanguageService
             $chapterTerms = $terms->filter(fn ($t) => in_array($ch, $t['units'], true) && $practisable->contains($t['key']));
             $ownedHere = $chapterTerms->filter(fn ($t) => $owned->has($t['key']))->count();
             $best = $this->bestCheck($fellow, $track, $ch);
-            $spoken = $speeches->where('chapter', $ch);
+            $spoken = $speeches->where('chapter', $ch)->whereNull('curriculum_activity_id');
             $ownPercent = $chapterTerms->count() ? (int) round(100 * $ownedHere / $chapterTerms->count()) : 0;
             $capability = collect($content['capabilities'] ?? [])->firstWhere('chapter', $ch);
 
@@ -488,11 +488,12 @@ class LanguageService
             'chapters' => $chapters,
             'unlocked' => $chapters->where('unlocked', true)->count(),
             'speeches' => $speeches->count(),
-            'speaking' => $standard->map(fn ($d) => [
-                'key' => $d['key'], 'label' => $d['label'],
-                'first' => $first ? (int) ($first->scores[$d['key']] ?? 0) : null,
-                'latest' => $latest ? (int) ($latest->scores[$d['key']] ?? 0) : null,
-            ])->values(),
+            // A lesson talk can leave a part unrated: compare the first and last time each part was rated.
+            'speaking' => $standard->map(function ($d) use ($speeches) {
+                $rated = $speeches->map(fn ($s) => $s->scores[$d['key']] ?? null)->filter()->values();
+
+                return ['key' => $d['key'], 'label' => $d['label'], 'first' => $rated->isEmpty() ? null : (int) $rated->first(), 'latest' => $rated->count() > 1 ? (int) $rated->last() : null];
+            })->values(),
             'first_speech' => $first,
             'latest_speech' => $latest,
             'reviewed' => $this->reviewedCommunication($fellow, $track),

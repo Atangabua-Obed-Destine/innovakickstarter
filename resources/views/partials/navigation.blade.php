@@ -66,6 +66,14 @@
             @if($roundsLive)<span class="ml-auto badge badge-danger">LIVE</span>@endif
         </a>
 
+        <a href="{{ route('growth.index') }}"
+           class="nav-link {{ $currentRoute === 'growth.index' ? 'nav-link-active' : '' }}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 20h5v-5h5v-5h5V5h3"/>
+            </svg>
+            <span>My growth</span>
+        </a>
+
         <a href="{{ route('language.index') }}"
            class="nav-link {{ str_starts_with($currentRoute, 'language') ? 'nav-link-active' : '' }}">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

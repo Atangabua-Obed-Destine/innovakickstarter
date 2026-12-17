@@ -30,6 +30,11 @@ class PageGuides
             ['🆘', 'Use the "Stuck?" button', 'It is beside each step. Ask for a simpler explanation, a hint, an example, or a person.'],
             ['📤', 'Submit when you are ready', 'Press "Check my work" on the submit page first: it tells you if something is missing.'],
         ]],
+        'growth.index' => ['page' => 'My growth', 'title' => 'How to read your growth', 'auto' => true, 'steps' => [
+            ['🛣️', 'Your road is at the top', 'Each bar is a chapter. It fills when a lesson is approved, and the next chapter opens when it is full.'],
+            ['👉', 'Do the first step under "How to step up"', 'It is chosen from your own work: what came back, what is still unclear, what is next.'],
+            ['🟨', 'Yellow means new', 'It is what you added in the last 30 days. Only approved work counts for skills.'],
+        ]],
         'practice.index' => ['page' => 'Practice Lab', 'title' => 'How the Practice Lab works', 'auto' => true, 'steps' => [
             ['💻', 'Solve it here', 'Challenges run in your browser. There is nothing to install, and you know at once if you are right.'],
             ['🔁', 'Mistakes are fine', 'Try as many times as you like. Trying counts as a practice day.'],

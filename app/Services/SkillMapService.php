@@ -17,9 +17,11 @@ use App\Support\TrackExperience;
 class SkillMapService
 {
     /**
+     * $until shows the map as it was at that moment; $except leaves one activity out (to show what it added).
+     *
      * @return array<int, array{key: string, label: string, description: string, earned: int, available: int, percent: int, completed: int, total: int}>
      */
-    public function forFellow(User $fellow, Track $track): array
+    public function forFellow(User $fellow, Track $track, ?\DateTimeInterface $until = null, ?string $except = null): array
     {
         $skills = TrackExperience::for($track)?->skills() ?? [];
 
@@ -31,6 +33,8 @@ class SkillMapService
         $done = FellowCurriculumProgress::where('fellow_id', $fellow->id)
             ->whereIn('curriculum_activity_id', $activities->pluck('id'))
             ->where('status', CurriculumStatus::COMPLETED->value)
+            ->when($until, fn ($q) => $q->where('completed_at', '<=', $until))
+            ->when($except, fn ($q) => $q->where('curriculum_activity_id', '!=', $except))
             ->pluck('points_awarded', 'curriculum_activity_id');
 
         // Pathway tracks: the target is the fellow's own route (before choosing: the route with the most of this skill).
@@ -58,7 +62,7 @@ class SkillMapService
         }, $skills);
 
         // Professional communication: the reviewers' "Communication" scores on approved chapter projects (reviewed work only).
-        if (app(Language\LanguageService::class)->content($track)) {
+        if (!$until && !$except && app(Language\LanguageService::class)->content($track)) {
             $reviewed = app(Language\LanguageService::class)->reviewedCommunication($fellow, $track);
             if ($reviewed['total'] > 0) {
                 $earned = (int) collect($reviewed['scores'])->sum('score');

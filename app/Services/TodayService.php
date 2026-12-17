@@ -81,7 +81,7 @@ class TodayService
                 $this->learn($fellow, $track, $kinds, $hold, false),
                 $this->review($fellow, $track),
                 $this->challenge($fellow, $track, $kinds),
-                $this->peerReview($fellow, $track) ?? ($gaps ? $this->baseCamp($gaps, $kinds) : $this->words($fellow, $track, $kinds)),
+                $this->peerReview($fellow, $track) ?? $this->talk($fellow, $track, $kinds) ?? ($gaps ? $this->baseCamp($gaps, $kinds) : $this->words($fellow, $track, $kinds)),
             ];
         $tasks = array_values(array_filter($tasks));
         $open = array_values(array_filter($tasks, fn ($t) => !$t['done']));
@@ -150,6 +150,19 @@ class TodayService
 
         return $waiting ? $this->task('peer', '🤝', 'Review a classmate\'s work', 'Someone is waiting for your feedback before they can move on.', 15,
             route('curriculum.peer-review.form', $waiting), 'Review', false) : null;
+    }
+
+    /** A lesson they finished lately and have not told their team about yet. */
+    protected function talk(User $fellow, Track $track, array $kinds): ?array
+    {
+        $talks = app(Language\LessonTalkService::class);
+        if (!empty($kinds['speak'])) {
+            return $this->task('talk', '🎙️', 'Talk with your team', 'Done for today. Your next talk is in your next lesson.', 3, route('growth.index'), 'See my growth', true);
+        }
+        $lesson = $talks->waiting($fellow, $track);
+
+        return $lesson ? $this->task('talk', '🎙️', "Tell {$talks->talk($lesson)['from']['name']} about: {$lesson->title}", 'Answer one question out loud. If you can explain it, you know it.', 3,
+            route('curriculum.activity.show', $lesson) . '#talk', 'Talk', false) : null;
     }
 
     protected function baseCamp(array $gaps, array $kinds): array

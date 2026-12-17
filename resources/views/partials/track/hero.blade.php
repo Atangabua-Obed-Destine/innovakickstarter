@@ -26,7 +26,12 @@
             @else
                 <h1 class="text-2xl font-bold text-white">Welcome back, {{ $firstName }}</h1>
             @endif
-            <p class="text-dark-300 mt-1">{{ $compact ? ($experience->tagline() ?? $experience->greeting()) : $experience->greeting() }}</p>
+            @php $line = $compact ? null : app(\App\Services\GrowthService::class)->line($user, $experience->track); @endphp
+            @if($line)
+                <p class="text-dark-200 mt-1">“{{ $line }}”</p>
+            @else
+                <p class="text-dark-300 mt-1">{{ $compact ? ($experience->tagline() ?? $experience->greeting()) : $experience->greeting() }}</p>
+            @endif
         </div>
         @if($experience->manager() && !$compact)
             @php $manager = $experience->manager(); @endphp

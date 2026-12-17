@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Services\Ai\AiClient;
 use App\Services\Ai\AiUnavailableException;
 use App\Services\Interview\SpeechMetrics;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**
@@ -25,7 +26,7 @@ class SpeechCoachService
      */
     public function rate(User $fellow, Track $track, array $moment, string $transcript, string $mode, ?float $seconds): array
     {
-        $today = LanguageSpeech::where('fellow_id', $fellow->id)->where('track_id', $track->id)->whereDate('created_at', now()->toDateString())->count();
+        $today = LanguageSpeech::moments()->where('fellow_id', $fellow->id)->where('track_id', $track->id)->whereDate('created_at', now()->toDateString())->count();
         if ($today >= LanguageService::SPEECHES_PER_DAY) {
             return ['ok' => false, 'error' => 'You have practised ' . LanguageService::SPEECHES_PER_DAY . ' times today. Rest your voice and come back tomorrow!'];
         }
@@ -37,7 +38,7 @@ class SpeechCoachService
         // Words the fellow has met so far on their own route: the coach only credits these.
         $known = $terms->filter(fn ($t) => LanguageService::inUnits($t, $reached))->pluck('term')->all();
 
-        $rubric = $standard->map(fn ($d) => "- {$d['key']} ({$d['label']}): {$d['what_it_means']} Levels: 1 = {$d['levels']['1']} 2 = {$d['levels']['2']} 3 = {$d['levels']['3']} 4 = {$d['levels']['4']}")->implode("\n");
+        $rubric = self::rubric($standard);
         $system = implode("\n", [
             'You are an experienced, kind and honest communication coach for ' . ($content['coach_for'] ?? 'junior data analysts') . '. You rate how a fellow SPOKE in a realistic workplace moment.',
             'Rate each part of the standard from 1 to 4. Be honest: a 4 is rare and means a strong professional would say it that way. Judge for the audience given. Do not reward length or jargon.',
@@ -69,28 +70,16 @@ class SpeechCoachService
             return ['ok' => false, 'error' => 'Your coach is busy right now. Your words are still here: try again in a minute.'];
         }
 
-        $raw = trim(preg_replace('/<think>.*?<\/think>/s', '', (string) $result['response']->json('choices.0.message.content')));
-        $json = json_decode(preg_replace('/^```(json)?|```$/m', '', $raw), true);
-        $scores = [];
-        foreach ($standard as $d) {
-            $v = is_array($json) ? (int) ($json['scores'][$d['key']] ?? 0) : 0;
-            if ($v < 1 || $v > 4) {
-                return ['ok' => false, 'error' => 'Your coach could not read that. Try again.'];
-            }
-            $scores[$d['key']] = $v;
+        $json = self::json((string) $result['response']->json('choices.0.message.content'));
+        $scores = self::scores($json, $standard);
+        if (!$scores) {
+            return ['ok' => false, 'error' => 'Your coach could not read that. Try again.'];
         }
 
-        // Only credit words the fellow has met, matched to the glossary.
-        $lookup = $terms->filter(fn ($t) => in_array($t['term'], $known, true))
-            ->flatMap(fn ($t) => collect([$t['term'], ...$t['aliases']])->mapWithKeys(fn ($w) => [mb_strtolower($w) => $t['key']]));
-        $usedKeys = collect((array) ($json['terms_used_well'] ?? []))->filter(fn ($w) => is_string($w))
-            ->map(fn ($w) => $lookup[mb_strtolower(trim($w))] ?? null)->filter()
-            ->filter(fn ($key) => $this->mentions($transcript, $terms[$key]))->unique()->values();
-        $misused = collect((array) ($json['terms_misused'] ?? []))->filter(fn ($m) => is_array($m) && is_string($m['term'] ?? null))
-            ->map(fn ($m) => ['term' => Str::limit($m['term'], 60), 'why' => Str::limit((string) ($m['why'] ?? ''), 200)])->take(3)->values();
+        $usedKeys = $this->usedWords($json, $transcript, $terms, $known);
+        $misused = self::misused($json);
 
-        $better = is_array($json['better_line'] ?? null) && is_string($json['better_line']['stronger'] ?? null)
-            ? ['you_said' => Str::limit((string) ($json['better_line']['you_said'] ?? ''), 300), 'stronger' => Str::limit($json['better_line']['stronger'], 400)] : null;
+        $better = self::betterLine($json);
         $feedback = [
             'summary' => Str::limit((string) ($json['summary'] ?? ''), 300),
             'strengths' => array_slice(array_values(array_map(fn ($s) => Str::limit($s, 240), array_filter((array) ($json['strengths'] ?? []), 'is_string'))), 0, 2),
@@ -113,6 +102,60 @@ class SpeechCoachService
         app(\App\Services\FellowActivityService::class)->record($fellow, 'speak');
 
         return ['ok' => true, 'speech' => $speech];
+    }
+
+    // ------------------------------------------------------------------ shared with lesson talks
+
+    /** The communication standard as rating instructions. */
+    public static function rubric(Collection $standard): string
+    {
+        return $standard->map(fn ($d) => "- {$d['key']} ({$d['label']}): {$d['what_it_means']} Levels: 1 = {$d['levels']['1']} 2 = {$d['levels']['2']} 3 = {$d['levels']['3']} 4 = {$d['levels']['4']}")->implode("\n");
+    }
+
+    public static function json(string $raw): array
+    {
+        $raw = trim(preg_replace('/<think>.*?<\/think>/s', '', $raw));
+        $json = json_decode(preg_replace('/^```(json)?|```$/m', '', $raw), true);
+
+        return is_array($json) ? $json : [];
+    }
+
+    /** Every part of the standard rated 1-4, or null when the answer can't be trusted. @return array<string, int>|null */
+    public static function scores(array $json, Collection $standard): ?array
+    {
+        $scores = [];
+        foreach ($standard as $d) {
+            $v = (int) ($json['scores'][$d['key']] ?? 0);
+            if ($v < 1 || $v > 4) {
+                return null;
+            }
+            $scores[$d['key']] = $v;
+        }
+
+        return $scores ?: null;
+    }
+
+    /** Keys of the field's words really used well: only words the fellow has met, and that appear in what they said. */
+    public function usedWords(array $json, string $transcript, Collection $terms, array $known): Collection
+    {
+        $lookup = $terms->filter(fn ($t) => in_array($t['term'], $known, true))
+            ->flatMap(fn ($t) => collect([$t['term'], ...$t['aliases']])->mapWithKeys(fn ($w) => [mb_strtolower($w) => $t['key']]));
+
+        return collect((array) ($json['terms_used_well'] ?? []))->filter(fn ($w) => is_string($w))
+            ->map(fn ($w) => $lookup[mb_strtolower(trim($w))] ?? null)->filter()
+            ->filter(fn ($key) => $this->mentions($transcript, $terms[$key]))->unique()->values();
+    }
+
+    public static function misused(array $json): Collection
+    {
+        return collect((array) ($json['terms_misused'] ?? []))->filter(fn ($m) => is_array($m) && is_string($m['term'] ?? null))
+            ->map(fn ($m) => ['term' => Str::limit($m['term'], 60), 'why' => Str::limit((string) ($m['why'] ?? ''), 200)])->take(3)->values();
+    }
+
+    public static function betterLine(array $json): ?array
+    {
+        return is_array($json['better_line'] ?? null) && is_string($json['better_line']['stronger'] ?? null)
+            ? ['you_said' => Str::limit((string) ($json['better_line']['you_said'] ?? ''), 300), 'stronger' => Str::limit($json['better_line']['stronger'], 400)] : null;
     }
 
     /** The term (or an alias) really appears in what they said. */

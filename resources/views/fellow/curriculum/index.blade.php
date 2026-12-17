@@ -355,6 +355,9 @@
                     <div class="flex items-center gap-2">
                         <span class="text-dark-500 text-xs font-mono">#{{ $activity->sequence_order }}</span>
                         <a href="{{ route('curriculum.activity.show', $activity) }}" class="text-white text-sm font-medium truncate hover:text-primary-300">{{ $activity->title }}</a>
+                        @if($mark = $lessonMarks[$activity->id] ?? null)
+                            <a href="{{ route('curriculum.activity.show', $activity) }}#understanding" class="text-xs whitespace-nowrap" style="color: {{ $mark === 'strong' ? '#6ee7b7' : '#fcd34d' }};">{{ $mark === 'strong' ? '✓ You know it well' : '↻ Look again' }}</a>
+                        @endif
                         @if($actProgress?->catch_up && $actStatus !== 'completed')
                             <span class="px-1.5 py-0.5 rounded text-xs flex-shrink-0" style="background: rgba(245,158,11,.15); color: #fcd34d;" title="Added after you finished this chapter. Recommended, and it never blocks you.">🆕 Catch-up</span>
                         @elseif($activity->is_required)

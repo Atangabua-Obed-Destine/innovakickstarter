@@ -74,6 +74,14 @@ class TrackExperience
         return is_array($m) && !empty($m['name']) ? $m + ['title' => '', 'initials' => mb_substr($m['name'], 0, 1)] : null;
     }
 
+    /** The senior colleague beside the fellow, or the manager when the story has no one else. */
+    public function mentor(): ?array
+    {
+        $m = $this->config['mentor'] ?? null;
+
+        return is_array($m) && !empty($m['name']) ? $m + ['title' => '', 'initials' => mb_substr($m['name'], 0, 1)] : $this->manager();
+    }
+
     /** The track's title for a tier, e.g. "Junior Analyst" for Intern. */
     public function levelTitle(Tier|string|null $tier): string
     {

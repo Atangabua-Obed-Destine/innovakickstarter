@@ -265,6 +265,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/activities/{activity}/start', [FellowCurriculumController::class, 'startActivity'])->name('activity.start')->middleware(\App\Http\Middleware\EnsureNoPenaltyHold::class);
             Route::post('/activities/{activity}/interview', [FellowCurriculumController::class, 'launchInterview'])->name('activity.interview')->middleware(\App\Http\Middleware\EnsureNoPenaltyHold::class);
             Route::post('/activities/{activity}/explain', [\App\Http\Controllers\Fellow\ExplainBackController::class, 'store'])->name('activity.explain')->middleware('throttle:6,1');
+            Route::post('/activities/{activity}/talk/transcribe', [\App\Http\Controllers\Fellow\LessonTalkController::class, 'transcribe'])->name('activity.talk.transcribe')->middleware('throttle:12,1,speak-audio');
+            Route::post('/activities/{activity}/talk', [\App\Http\Controllers\Fellow\LessonTalkController::class, 'store'])->name('activity.talk')->middleware('throttle:8,1,speak');
             Route::post('/activities/{activity}/feedback', [\App\Http\Controllers\Fellow\LessonFeedbackController::class, 'store'])->name('activity.feedback')->middleware('throttle:20,1');
 
             // Files attached to the fellow's own submissions
@@ -335,6 +337,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Daily flash review (spaced repetition)
         Route::get('/daily-review', [\App\Http\Controllers\Fellow\FlashReviewController::class, 'index'])->name('flash-review.index');
         Route::post('/daily-review/{card}/answer', [\App\Http\Controllers\Fellow\FlashReviewController::class, 'answer'])->name('flash-review.answer')->middleware('throttle:30,1');
+
+        // My growth: level, what changed, how to step up
+        Route::get('/my-growth', [\App\Http\Controllers\Fellow\GrowthController::class, 'index'])->name('growth.index');
 
         // Speak like a pro: professional language (words, checks, spoken workplace moments, growth)
         Route::prefix('speak')->name('language.')->controller(\App\Http\Controllers\Fellow\LanguageController::class)->group(function () {

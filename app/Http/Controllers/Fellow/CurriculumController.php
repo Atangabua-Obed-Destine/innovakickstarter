@@ -167,6 +167,7 @@ class CurriculumController extends Controller
             'leaderboard' => $leaderboard,
             'activeMilestone' => $activeMilestone,
             'currentTrack' => $track,
+            'lessonMarks' => app(\App\Services\UnderstandingService::class)->marks($fellow, $track),
         ]));
     }
 
@@ -273,7 +274,16 @@ class CurriculumController extends Controller
         // Key words: plain-English meanings of the technical words this lesson uses.
         $glossary = $isOpen ? app(\App\Services\GlossaryService::class)->forActivity($activity) : [];
 
-        return view('fellow.curriculum.activity-show', compact('activity', 'progress', 'linkedInterviews', 'interviewStanding', 'reviewPartner', 'lessonSections', 'quickChecks', 'orientationRequired', 'colabUrl', 'sandbox', 'isOpen', 'why', 'stakeholder', 'foundationNeeds', 'glossary', 'squadChapter', 'squad', 'squadWaiting', 'labQuestions'));
+        // Talk it through with the track's team, how well the lesson is known, and what approved work added.
+        $started = $isOpen && $progress->status !== \App\Enums\CurriculumStatus::AVAILABLE && !$activity->requiresInterviewSession();
+        $talks = app(\App\Services\Language\LessonTalkService::class);
+        $talk = $started && $talks->available($activity) ? $talks->talk($activity) : null;
+        $talkFocus = $talk ? $talks->focus($fellow, $activity->track) : null;
+        $talkHistory = $talk ? $talks->history($fellow, $activity) : collect();
+        $understanding = $started ? app(\App\Services\UnderstandingService::class)->forLesson($fellow, $activity, $progress) : null;
+        $changed = $progress?->status === \App\Enums\CurriculumStatus::COMPLETED ? app(\App\Services\GrowthService::class)->changedBy($fellow, $activity) : [];
+
+        return view('fellow.curriculum.activity-show', compact('talk', 'talkFocus', 'talkHistory', 'understanding', 'changed', 'activity', 'progress', 'linkedInterviews', 'interviewStanding', 'reviewPartner', 'lessonSections', 'quickChecks', 'orientationRequired', 'colabUrl', 'sandbox', 'isOpen', 'why', 'stakeholder', 'foundationNeeds', 'glossary', 'squadChapter', 'squad', 'squadWaiting', 'labQuestions'));
     }
 
     /** All key words of the fellow's track, grouped by the chapter that introduces them. */

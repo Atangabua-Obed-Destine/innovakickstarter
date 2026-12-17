@@ -139,7 +139,7 @@
     {{-- ============================================= --}}
     {{-- STATUS & ACTION CARD (always visible) --}}
     {{-- ============================================= --}}
-    <div class="card overflow-hidden">
+    <div class="card overflow-hidden" id="status">
         {{-- Status Colored Top Bar --}}
         <div class="h-1.5
             @if($isCompleted) bg-green-500
@@ -167,6 +167,13 @@
                     <span class="text-dark-500">Reviewed {{ $progress->reviewed_at->diffForHumans() }}</span>
                     @endif
                 </div>
+                @if($changed)
+                <div class="mt-4 p-4 rounded-lg text-left" style="background: rgba(52,211,153,.07);">
+                    <p class="text-white font-medium">What this work added to your skills</p>
+                    @foreach($changed as $c)<p class="text-dark-200 text-sm mt-1">{{ $c['label'] }}: {{ $c['from'] }}% → <b style="color: #6ee7b7;">{{ $c['to'] }}%</b></p>@endforeach
+                    <a href="{{ route('growth.index') }}" class="inline-block mt-2 text-primary-400 hover:text-primary-300 text-sm">See my growth</a>
+                </div>
+                @endif
                 @if($progress->review_notes)
                 <div class="mt-4 p-4 bg-green-500/5 border border-green-500/20 rounded-lg text-left">
                     <p class="text-green-400 text-xs font-medium mb-1">Reviewer Feedback</p>
@@ -325,6 +332,10 @@
             @endif
         </div>
     </div>
+
+    @if($understanding)
+        @include('partials.lesson.understanding', ['u' => $understanding])
+    @endif
 
     {{-- ============================================= --}}
     {{-- WHAT YOU SUBMITTED (and updates to approved work) --}}
@@ -563,6 +574,7 @@
     {{-- ============================================= --}}
     {{-- INSTRUCTIONS (interactive steps when the lesson has them) --}}
     {{-- ============================================= --}}
+    <div id="steps"></div>
     @if($lessonSections)
         @include('partials.lesson.steps', ['sections' => $lessonSections, 'canTick' => $isStarted, 'quickChecks' => $quickChecks])
     @elseif($quickChecks->isNotEmpty())
@@ -588,6 +600,11 @@
             {{ \App\Support\LessonMarkdown::render($activity->instructions) }}
         </div>
     </div>
+    @endif
+
+    {{-- TALK IT THROUGH (a short spoken conversation with someone from the track's team) --}}
+    @if($talk)
+        @include('partials.lesson.talk', ['talk' => $talk, 'focus' => $talkFocus, 'talks' => $talkHistory])
     @endif
 
     {{-- SPEAK LIKE A PRO (chapter projects: key-word check + spoken moment before submitting) --}}
@@ -792,7 +809,7 @@
         $activityType = $activity->type?->value ?? (string) $activity->type;
         $lastExplanation = \App\Models\Explanation::where('fellow_id', auth()->id())->where('curriculum_activity_id', $activity->id)->latest('id')->first();
     @endphp
-    @if(in_array($activityType, ['research', 'project', 'case_study'], true) && $progress && !in_array($statusValue, ['locked', 'available'], true))
+    @if(!$talk && in_array($activityType, ['research', 'project', 'case_study'], true) && $progress && !in_array($statusValue, ['locked', 'available'], true))
     <div class="card p-6" x-data="{ text: '', busy: false, result: @js($lastExplanation ? ['score' => $lastExplanation->score] + ($lastExplanation->feedback ?? []) : null), error: '', xp: 0 }">
         <h3 class="text-white font-semibold text-lg mb-1">🧠 Explain it back</h3>
         <p class="text-dark-300 text-sm">{{ app(\App\Services\ExplainBackService::class)->prompt($activity) }}</p>

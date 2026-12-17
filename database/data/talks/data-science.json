@@ -1,0 +1,126 @@
+{
+ "track": "data-science",
+ "note": "One short conversation per lesson, with the people of the track's story. Never put an exercise answer or a figure from the course data here: this file is public.",
+ "talks": [
+  {
+   "lesson": "Starting Point: Self-Assessment and Goals",
+   "from": "manager",
+   "says": "Welcome to the team. I read people better when they talk than on paper. What can you already do, what worries you a little, and what do you want to be able to do by the end of this track?",
+   "tip": "Give one real example for each. \"I have used Excel for church accounts\" says more than \"I know computers\"."
+  },
+  {
+   "lesson": "What Is Data Science, Really?",
+   "from": "manager",
+   "says": "My brother thinks we sit here and predict the future all day. You have just looked into it. What does a data person really do, and why should a shop like ours pay for one?",
+   "tip": "Start with one sentence my brother would understand. Then give one example from a shop."
+  },
+  {
+   "lesson": "Setting Up Your Data Science Toolkit",
+   "from": "mentor",
+   "says": "Good, your tools are ready. A new colleague starts on Monday and asks why we use Colab and GitHub instead of sending files on WhatsApp. What do you tell them?",
+   "tip": "Say what each tool is for, then the problem it saves us from."
+  },
+  {
+   "lesson": "Career Paths in Data",
+   "from": "mentor",
+   "says": "When I started, I didn't know an analyst from an engineer. You have just compared the jobs. Which one pulls you most today, and what in a real job advert made you think so?",
+   "tip": "Name the job first. Then give two reasons: one about the work, one about you."
+  },
+  {
+   "lesson": "Data Ethics: The Responsible Data Scientist",
+   "from": "manager",
+   "says": "A partner wants to lend money to our customers using their mobile money history. The model looks accurate. What would you want to check before I say yes?",
+   "tip": "Say the risk first: who could be treated unfairly, and how would we notice?"
+  },
+  {
+   "lesson": "Meet the Dataset: Nkwen Traders, Chapter 1",
+   "from": "manager",
+   "says": "I haven't opened that sales file in months. You have now looked at it. What is the one thing that worries you most, and can I still use the numbers this week?",
+   "tip": "Lead with the worry, say how many rows it touches, then answer my question: yes, no, or only for what."
+  },
+  {
+   "lesson": "Problem Solving 101: Thinking Like a Data Scientist",
+   "from": "manager",
+   "says": "I keep asking \"why are sales down?\" and you keep telling me it is too wide. Show me. How would you split my question into ones the data can answer?",
+   "tip": "Give two smaller questions. For each, say which column would answer it, and what we don't have."
+  },
+  {
+   "lesson": "Brand: My First Look at Data",
+   "from": "mentor",
+   "says": "You are putting your first post out there. Tell it to me in half a minute, as if we met at a taxi stop. What should a stranger remember?",
+   "tip": "One idea only. Say what you saw, then why it matters."
+  },
+  {
+   "lesson": "Variables, Data Types & Basic Operations",
+   "from": "mentor",
+   "says": "I see quantities saved as text in someone's notebook. Explain to me why that will hurt us later, and what you would do about it.",
+   "tip": "Say what goes wrong, with one small example, then the fix."
+  },
+  {
+   "lesson": "Control Flow: Conditionals",
+   "from": "manager",
+   "says": "The supervisors want a label for each product: out of stock, low, or fine. How does your code decide, and what happens when somebody types a quantity that can't be true?",
+   "tip": "Say the rule in plain words first. Leave the code words for Mr. Tabe."
+  },
+  {
+   "lesson": "Lists, Tuples & Loops",
+   "from": "mentor",
+   "says": "You worked out the average day with a loop, by hand. Walk me through what the loop does on each turn, and what you did with a day that had no figure.",
+   "tip": "Go step by step: before the loop, inside it, after it."
+  },
+  {
+   "lesson": "Dictionaries: Structured Data",
+   "from": "mentor",
+   "says": "Say I have a thousand sales lines and want the total for each category. How does a dictionary get me there? Talk me through it.",
+   "tip": "Say what the key is and what the value is before anything else."
+  },
+  {
+   "lesson": "Functions & Reusable Logic",
+   "from": "mentor",
+   "says": "Your notebook has the same five lines in three places. I'd rather see one function. Why does that matter to us, and how do you know the function is right?",
+   "tip": "Give the reason, then name two cases you would test."
+  },
+  {
+   "lesson": "Problem Solving 102: Debugging Practice",
+   "from": "mentor",
+   "says": "Pick the bug that gave you the most trouble. How did you find it? I care about your steps, not only the fix.",
+   "tip": "What you expected, what you saw, what you checked, what it was."
+  },
+  {
+   "lesson": "Exception and File Handling",
+   "from": "manager",
+   "says": "Last month one bad line in a file stopped the whole report. With what you have built now, what would happen to that line, and how would I find out about it?",
+   "tip": "Start with what I will notice. Then say how the program handles the line."
+  },
+  {
+   "lesson": "Project: Nkwen Traders Sales Calculator",
+   "from": "manager",
+   "says": "I have two minutes before the supervisors come in. What does your calculator tell them, and what should they do differently because of it?",
+   "tip": "The result first, with its unit and the week. Then one thing to do. Skip the functions."
+  },
+  {
+   "lesson": "Brand: Python Concepts Explained",
+   "from": "mentor",
+   "says": "Try your explanation on me, but imagine I have never written code. What is the idea, and what is it like in real life?",
+   "tip": "Use one comparison from daily life, then come back to the code in one sentence."
+  },
+  {
+   "lesson": "Problem Solving 102.5: Python Practice Set",
+   "from": "mentor",
+   "says": "Which of these problems felt easy, and which one made you stop? Tell me how you got past the hard one.",
+   "tip": "Name the problem, where you got stuck, and the idea that moved you."
+  },
+  {
+   "lesson": "Flexible Functions: *args, **kwargs, map, filter and lambda (Stretch)",
+   "from": "mentor",
+   "says": "You will meet these in other people's code. When would you use one of them yourself, and when would you keep it simple?",
+   "tip": "Pick one tool, give one good use, and one time it would only make the code harder to read."
+  },
+  {
+   "lesson": "OOP: Classes, Inheritance, Polymorphism, Abstraction (Stretch)",
+   "from": "mentor",
+   "says": "You built a Product class. In plain words, what is a class, and what did it give you that a dictionary didn't?",
+   "tip": "One sentence for what it is. One thing it made easier."
+  }
+ ]
+}
