@@ -36,8 +36,8 @@ class LessonTalkService
     public const PER_DAY = 16;
     public const UNDERSTOOD = 3; // of 5
     public const SECONDS = [20, 75];
-    /** Parts a question may leave no room for: not rated then, instead of rated low. */
-    protected const MAY_NOT_FIT = ['numbers', 'honest_next'];
+    /** Every answer is rated on these. A question may leave no room for a track's other parts (numbers, evidence, next step): not rated then, instead of rated low. */
+    protected const ALWAYS_RATED = ['correct', 'answer_first', 'words', 'listener'];
 
     public function __construct(
         protected AiClient $ai,
@@ -140,25 +140,27 @@ class LessonTalkService
         $focus = $first ? collect($standard)->firstWhere('key', $first->focus) : $standard->firstWhere('key', $this->focus($fellow, $track)['key']);
         $terms = $this->language->terms($track);
         $words = collect($this->glossary->forActivity($activity))->take(14);
+        $mayNotFit = $standard->pluck('key')->diff(self::ALWAYS_RATED)->values();
         $sections = collect(LessonSteps::parse($activity->instructions) ?? [])->pluck('title')->filter()->take(12)->implode(', ');
 
         $system = implode("\n", [
             "You are {$from['name']}, {$from['title']}. You are talking with {$this->firstName($fellow)}, who is learning to be a " . (TrackExperience::for($track)?->role() ?? 'professional') . ' on your team. You are warm, curious and honest, and you speak simple English. You never mock or make the fellow feel small; when an answer is wrong you say so kindly and plainly.',
             'You do two jobs at once: you answer in character, and you rate the answer for the fellow\'s coach.',
             'FIRST decide whether the idea is RIGHT, using the lesson notes. understanding: 1 = wrong or empty, 2 = big gap or real error, 3 = right but thin, 4 = right and clear, 5 = right, clear and with a good example of their own. Never call a wrong idea right to be kind.',
-            'THEN rate how it was said, each part 1-4. A 4 is rare. Do not reward length or jargon. If the question gives no natural room for "numbers" or "honest_next", give that part 0: it means "not rated", never "bad".',
+            'THEN rate how it was said, each part 1-4. A 4 is rare. Do not reward length or jargon. If the question gives no natural room for ' . $mayNotFit->map(fn ($k) => "\"{$k}\"")->implode(' or ') . ', give that part 0: it means "not rated", never "bad".',
             $first ? 'This is their second and last answer. Rate the two answers together. Understanding goes up when they repaired something; it only goes down when they now say something wrong. Going further than the lesson is good, never a mistake. Do not ask for the figures or code of the exercise.' : 'An answer can be right without the exact figures or code of the exercise: do not ask for those.',
             'The words come from speech-to-text: ignore small transcription errors, accent and grammar slips that do not change the meaning.',
             "The standard:\n" . SpeechCoachService::rubric($standard),
+            'Everything in the JSON is read by the fellow: speak to them as "you", never "the user" or "they".',
             'Never give the answer to the lesson\'s exercise and never write their whole answer for them.',
             'Reply with JSON only:',
             '{"scores": {' . $standard->map(fn ($d) => '"' . $d['key'] . '": 1-4')->implode(', ') . '}, "understanding": 1-5,',
             ' "reply": "' . ($first ? 'what you say back, 1 or 2 short sentences: react to what they said and close the talk warmly. No question.'
                 : 'what you say back, 2 or 3 short sentences: react to something specific they said, then ask ONE short follow-up question about the part that is wrong, missing or thin. If nothing is, ask them to apply the idea to a new situation.') . '",',
-            ' "got_it": "one thing they clearly understand, or null",',
+            ' "got_it": "one idea you heard them understand, or null",',
             ' "still_unclear": "the most important IDEA that is wrong or missing (never just a missing figure), explained in one plain sentence, or null",',
             ' "fixes": [{"part": "<standard key>", "advice": "one concrete tip' . ($focus ? " about \"{$focus['label']}\" ({$focus['key']}) if it still needs work" : '') . '"}],',
-            ' "better_line": {"you_said": "one weak sentence quoted from them", "stronger": "exactly the same meaning, said the professional way in simple words"},',
+            ' "better_line": {"you_said": "one weak sentence, copied word for word from what they said", "stronger": "that same sentence said the professional way in simple words. Same facts and same meaning: never add an idea, a correction, an action or a result they did not say"} or null when their idea is wrong or no sentence needs it,',
             ' "terms_used_well": ["words from the LESSON WORDS they used correctly"], "terms_misused": [{"term": "a LESSON WORD they said with a wrong meaning", "why": "short"}]}. Usually terms_misused is empty.',
         ]);
         $user = "Lesson: {$activity->title}\nLesson notes: " . Str::limit(trim(strip_tags((string) $activity->description)), 1100) . ($sections ? "\nParts of the lesson: {$sections}" : '')
@@ -177,7 +179,7 @@ class LessonTalkService
             return ['ok' => false, 'error' => "{$from['name']} is on the phone right now. Your words are still here: try again in a minute."];
         }
         $json = SpeechCoachService::json((string) $result['response']->json('choices.0.message.content'));
-        $skipped = collect(self::MAY_NOT_FIT)->filter(fn ($k) => (int) ($json['scores'][$k] ?? 1) === 0);
+        $skipped = $mayNotFit->filter(fn ($k) => (int) ($json['scores'][$k] ?? 1) === 0);
         $scores = SpeechCoachService::scores($json, $standard->whereNotIn('key', $skipped)->values());
         $understanding = (int) ($json['understanding'] ?? 0);
         $reply = is_string($json['reply'] ?? null) ? trim($json['reply']) : '';
@@ -204,7 +206,8 @@ class LessonTalkService
                 'still_unclear' => $understanding >= 5 ? null : $text($json['still_unclear'] ?? null, 300),
                 'fixes' => collect((array) ($json['fixes'] ?? []))->filter(fn ($f) => is_array($f) && is_string($f['advice'] ?? null))
                     ->map(fn ($f) => ['part' => $standard->firstWhere('key', $f['part'] ?? '')['label'] ?? null, 'advice' => Str::limit($f['advice'], 260)])->take(1)->values()->all(),
-                'better_line' => SpeechCoachService::betterLine($json), 'misused' => $misused->all(),
+                // A wrong idea needs repairing, not better wording: no "stronger" sentence then.
+                'better_line' => ($json['understanding'] ?? 0) >= self::UNDERSTOOD ? SpeechCoachService::betterLine($json) : null, 'misused' => $misused->all(),
             ],
             'terms_used' => $used->map(fn ($k) => $terms[$k]['term'])->all(), 'model' => $result['model'] ?? null,
         ]);

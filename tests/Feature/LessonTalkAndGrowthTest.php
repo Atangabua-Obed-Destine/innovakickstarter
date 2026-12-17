@@ -128,6 +128,21 @@ class LessonTalkAndGrowthTest extends TestCase
         $this->assertSame(1, LanguageSpeech::count());
     }
 
+    public function test_every_tracks_own_parts_may_be_left_unrated_and_a_wrong_idea_gets_no_better_sentence(): void
+    {
+        $parts = ['data-science' => 'numbers', 'software-engineering' => 'evidence', 'cybersecurity' => 'evidence'];
+        $line = ['you_said' => 'The loop takes one day.', 'stronger' => 'The loop reads one day at a time.'];
+        $this->ai(...collect($parts)->values()->flatMap(fn ($part) => array_map(fn ($u) => ['understanding' => $u, 'better_line' => $line,
+            'scores' => ['correct' => 2, 'answer_first' => 2, 'words' => 2, 'listener' => 3, $part => 0, 'honest_next' => 0]], [2, 3]))->all());
+        foreach (array_keys($parts) as $slug) {
+            $this->track->update(['slug' => $slug]);
+            $wrong = $this->say()->assertOk()->json('speech');
+            $this->assertSame(['correct', 'answer_first', 'words', 'listener'], array_column($wrong['scores'], 'key'), $slug);
+            $this->assertNull($wrong['feedback']['better_line']);
+            $this->say()->assertOk()->assertJsonPath('speech.feedback.better_line.stronger', $line['stronger']);
+        }
+    }
+
     public function test_the_coach_remembers_the_weakest_part(): void
     {
         $talks = app(LessonTalkService::class);
