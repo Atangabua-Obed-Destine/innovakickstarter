@@ -43,7 +43,7 @@ class TodayAndGuidesTest extends TestCase
         $this->travelTo(Carbon::parse('2026-12-16 09:00:00')); // a Wednesday
         Role::findOrCreate('fellow');
         Role::findOrCreate('admin');
-        $this->fellow = User::factory()->create(['role' => 'fellow', 'name' => 'Ada Lovelace']);
+        $this->fellow = User::factory()->create(['profile_completed_at' => now(), 'role' => 'fellow', 'name' => 'Ada Lovelace']);
         $this->fellow->assignRole('fellow');
         $this->track = Track::create(['name' => 'Data Science', 'slug' => 'data-science', 'category' => 'technical', 'description' => 'D.', 'is_active' => true]);
         FellowTrack::create(['fellow_id' => $this->fellow->id, 'track_id' => $this->track->id, 'status' => 'approved', 'is_primary' => true, 'score' => 0, 'tier' => 'rookie', 'started_at' => now()->subWeeks(5)]);

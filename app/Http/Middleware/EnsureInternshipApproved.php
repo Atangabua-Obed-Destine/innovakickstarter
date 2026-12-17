@@ -28,9 +28,7 @@ class EnsureInternshipApproved
 
         // Check for overdue fees past grace period (blocks all fellows, regardless of type)
         // Weekly-bar penalties only hold curriculum progress (EnsureNoPenaltyHold), never the whole platform.
-        $hasOverdueFees = \App\Models\Fee::forFellow($user->id)->overduePastGrace()
-            ->where(fn ($q) => $q->whereNull('billable_type')->orWhere('billable_type', '!=', \App\Models\WeeklyStanding::class))->exists();
-        if ($hasOverdueFees) {
+        if (\App\Support\PortalAccess::hasOverdueFees($user)) {
             if ($request->routeIs('fees.*', 'logout', 'profile.*', 'verification.*')) {
                 return $next($request);
             }

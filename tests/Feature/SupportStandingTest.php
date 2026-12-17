@@ -54,7 +54,7 @@ class SupportStandingTest extends TestCase
         Role::findOrCreate('admin');
         $this->admin = User::factory()->create(['role' => 'admin', 'name' => 'Team Admin']);
         $this->admin->assignRole('admin');
-        $this->fellow = User::factory()->create(['role' => 'fellow', 'name' => 'Ada Lovelace', 'show_in_track_feed' => true]);
+        $this->fellow = User::factory()->create(['profile_completed_at' => now(), 'role' => 'fellow', 'name' => 'Ada Lovelace', 'show_in_track_feed' => true]);
         $this->fellow->assignRole('fellow');
         $this->track = Track::create(['name' => 'Data Science', 'slug' => 'data-science', 'category' => 'technical', 'description' => 'D.', 'is_active' => true]);
         FellowTrack::create(['fellow_id' => $this->fellow->id, 'track_id' => $this->track->id, 'status' => 'approved', 'is_primary' => true, 'score' => 0, 'tier' => 'rookie', 'started_at' => now()->subWeeks(5)]);
@@ -171,7 +171,7 @@ class SupportStandingTest extends TestCase
         $this->assertTrue($w->met);
 
         // A fellow who joined during a week is not evaluated for it.
-        $newbie = User::factory()->create(['role' => 'fellow']);
+        $newbie = User::factory()->create(['profile_completed_at' => now(), 'role' => 'fellow']);
         $newbie->assignRole('fellow');
         FellowTrack::create(['fellow_id' => $newbie->id, 'track_id' => $this->track->id, 'status' => 'approved', 'is_primary' => true, 'score' => 0, 'tier' => 'rookie', 'started_at' => Carbon::parse('2026-12-08')]);
         TrackOrientation::create(['fellow_id' => $newbie->id, 'track_id' => $this->track->id, 'completed_at' => now()]);
@@ -254,7 +254,7 @@ class SupportStandingTest extends TestCase
 
     public function test_typing_arena_races_live_with_places_ghosts_and_cheat_limits(): void
     {
-        $other = User::factory()->create(['role' => 'fellow', 'name' => 'Grace Hopper']);
+        $other = User::factory()->create(['profile_completed_at' => now(), 'role' => 'fellow', 'name' => 'Grace Hopper']);
         $other->assignRole('fellow');
         FellowTrack::create(['fellow_id' => $other->id, 'track_id' => $this->track->id, 'status' => 'approved', 'is_primary' => true, 'score' => 0, 'tier' => 'rookie', 'started_at' => now()->subWeeks(5)]);
         $arena = app(TypingArenaService::class);
@@ -313,6 +313,31 @@ class SupportStandingTest extends TestCase
         $this->actingAs($this->fellow)->get(route('help.index'))->assertOk()->assertSee('TotalSale_FCFA');
     }
 
+    public function test_the_bar_never_counts_for_a_fellow_who_cannot_enter_the_portal(): void
+    {
+        $standing = app(StandingService::class);
+        $week = Carbon::parse('2026-12-07');
+        $counts = fn () => $standing->eligible($this->fellow->fresh(), $this->track, $week);
+        $this->assertTrue($counts());
+
+        // The internship is over: the portal is closed to them on purpose.
+        $this->fellow->update(['fellow_type' => \App\Enums\FellowType::ACADEMIC]);
+        $this->assertFalse($counts(), 'No internship details yet.');
+        $profile = \App\Models\InternshipProfile::create(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'user_id' => $this->fellow->id, 'type' => 'academic', 'institution_name' => 'Test School', 'supervisor_name' => 'S', 'supervisor_email' => 's@example.test', 'status' => 'active',
+            'approved_start_date' => now()->subMonth(), 'approved_end_date' => now()->addMonth()]);
+        $this->assertTrue($counts());
+        $profile->update(['status' => 'completed']);
+        $this->assertFalse($counts());
+        $profile->update(['status' => 'active']);
+
+        // Another fee is overdue: the whole portal is closed until it is settled.
+        $fee = \App\Models\Fee::create(['reference' => 'T-1', 'fellow_id' => $this->fellow->id, 'title' => 'Internship fee', 'amount_total' => 1000, 'amount_paid' => 0, 'currency' => 'XAF',
+            'plan_type' => 'one_time', 'first_due_date' => now()->subDays(9), 'final_due_date' => now()->subDays(9), 'grace_period_hours' => 48, 'status' => 'active', 'assigned_by' => $this->admin->id, 'assigned_at' => now()]);
+        $this->assertFalse($counts());
+        $fee->update(['status' => 'paid', 'amount_paid' => 1000]);
+        $this->assertTrue($counts());
+    }
+
     public function test_struggle_signals_nudges_and_support_buddy(): void
     {
         FellowCurriculumProgress::where('fellow_id', $this->fellow->id)->update(['status' => CurriculumStatus::IN_PROGRESS, 'started_at' => now()->subDays(6), 'deadline_at' => now()->subDays(2)]);
@@ -328,7 +353,7 @@ class SupportStandingTest extends TestCase
         $this->artisan('support:nudge')->assertSuccessful();
         $this->assertSame(1, Notification::where('user_id', $this->fellow->id)->where('title', '💬 A quick note from the I-NNOVA team')->count(), 'At most once a week per signal.');
 
-        $buddy = User::factory()->create(['role' => 'fellow', 'name' => 'Grace Hopper']);
+        $buddy = User::factory()->create(['profile_completed_at' => now(), 'role' => 'fellow', 'name' => 'Grace Hopper']);
         $buddy->assignRole('fellow');
         FellowTrack::create(['fellow_id' => $buddy->id, 'track_id' => $this->track->id, 'status' => 'approved', 'is_primary' => true, 'score' => 0, 'tier' => 'rookie', 'started_at' => now()->subWeeks(5)]);
         $this->actingAs($this->admin)->get(route('admin.support.index'))->assertOk()->assertSee('Ada Lovelace')->assertSee('Stuck on an activity');

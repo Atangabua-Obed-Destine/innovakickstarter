@@ -77,6 +77,9 @@ class StandingService
         if (!$track || !$fellow->hasRole('fellow') || $fellow->is_active === false || $fellow->suspended_at) {
             return false;
         }
+        if (!\App\Support\PortalAccess::isOpen($fellow)) {
+            return false; // the portal is closed to them (internship over or not approved, overdue fees): they can't meet the bar
+        }
         $enrolment = FellowTrack::where('fellow_id', $fellow->id)->where('track_id', $track->id)->first();
         $joined = $enrolment?->started_at ?? $enrolment?->created_at;
         if (!$joined || Carbon::parse($joined)->gte($weekStart)) {
