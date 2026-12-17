@@ -174,6 +174,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         
         // Dashboard
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/today/next', [DashboardController::class, 'nextTask'])->name('today.next');
         Route::get('/dashboard/stats', [DashboardController::class, 'stats'])->name('dashboard.stats');
         Route::get('/dashboard/score-breakdown', [DashboardController::class, 'scoreBreakdown'])->name('dashboard.score-breakdown');
         Route::get('/dashboard/track-comparison', [DashboardController::class, 'trackComparison'])->name('dashboard.track-comparison');

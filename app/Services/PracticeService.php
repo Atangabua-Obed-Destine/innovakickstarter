@@ -34,6 +34,26 @@ class PracticeService
         return $challenges->values()[$index];
     }
 
+    /**
+     * One challenge to suggest today: the daily one when it suits the fellow's chapter and is still
+     * unsolved, otherwise the first unsolved one at their level (easy in the first chapters).
+     */
+    public function suggested(User $fellow, Track $track, int $chapter): ?PracticeChallenge
+    {
+        $daily = $this->dailyChallenge($track);
+        if (!$daily) {
+            return null;
+        }
+        $level = $chapter <= 3 ? 1 : ($chapter <= 6 ? 2 : 3);
+        $solved = $this->solvedIds($fellow, $track);
+        if ($daily->difficulty <= $level && !$solved->contains($daily->id)) {
+            return $daily;
+        }
+        $skip = (array) ($track->experience['practice']['not_daily_skills'] ?? []);
+
+        return $this->challenges($track)->first(fn ($c) => $c->difficulty <= $level && !in_array($c->skill, $skip, true) && !$solved->contains($c->id)) ?? $daily;
+    }
+
     public function challenges(Track $track): Collection
     {
         return PracticeChallenge::where('track_id', $track->id)->where('is_active', true)->orderBy('sort')->orderBy('slug')->get();

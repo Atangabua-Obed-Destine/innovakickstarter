@@ -17,6 +17,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->singleton(IntegrationSettings::class);
         $this->app->scoped(\App\Services\PathwayService::class);
+        $this->app->scoped(\App\Services\TodayService::class);
     }
 
     /**

@@ -8,14 +8,8 @@
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
             <h1 class="text-2xl font-bold text-white">My Activities</h1>
-            <p class="text-dark-400 mt-1">Track your submissions and Career Capital progress.</p>
+            <p class="text-dark-400 mt-1">Work you logged here earlier. Lessons and projects are now sent in from your Curriculum.</p>
         </div>
-        <a href="{{ route('activities.create') }}" class="btn btn-primary">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-            </svg>
-            Log New Activity
-        </a>
     </div>
 
     <!-- Stats Cards -->
@@ -101,6 +95,7 @@
                     <option value="pending" {{ ($filters['status'] ?? '') === 'pending' ? 'selected' : '' }}>Pending</option>
                     <option value="approved" {{ ($filters['status'] ?? '') === 'approved' ? 'selected' : '' }}>Approved</option>
                     <option value="rejected" {{ ($filters['status'] ?? '') === 'rejected' ? 'selected' : '' }}>Rejected</option>
+                    <option value="needs_revision" {{ ($filters['status'] ?? '') === 'needs_revision' ? 'selected' : '' }}>Needs changes</option>
                 </select>
             </div>
             
@@ -120,14 +115,9 @@
                 <label class="text-sm font-medium text-dark-400">Type:</label>
                 <select name="type" class="form-input py-2 w-36 rounded-xl bg-dark-800/80 border-dark-700/50 text-sm focus:ring-primary-500" onchange="this.form.submit()">
                     <option value="">All Types</option>
-                    <option value="project" {{ ($filters['type'] ?? '') === 'project' ? 'selected' : '' }}>Project</option>
-                    <option value="certification" {{ ($filters['type'] ?? '') === 'certification' ? 'selected' : '' }}>Certification</option>
-                    <option value="course" {{ ($filters['type'] ?? '') === 'course' ? 'selected' : '' }}>Course</option>
-                    <option value="workshop" {{ ($filters['type'] ?? '') === 'workshop' ? 'selected' : '' }}>Workshop</option>
-                    <option value="blog_post" {{ ($filters['type'] ?? '') === 'blog_post' ? 'selected' : '' }}>Blog Post</option>
-                    <option value="open_source" {{ ($filters['type'] ?? '') === 'open_source' ? 'selected' : '' }}>Open Source</option>
-                    <option value="mentoring" {{ ($filters['type'] ?? '') === 'mentoring' ? 'selected' : '' }}>Mentoring</option>
-                    <option value="peer_review" {{ ($filters['type'] ?? '') === 'peer_review' ? 'selected' : '' }}>Peer Review</option>
+                    @foreach(\App\Enums\ActivityType::cases() as $type)
+                        <option value="{{ $type->value }}" {{ ($filters['type'] ?? '') === $type->value ? 'selected' : '' }}>{{ $type->label() }}</option>
+                    @endforeach
                 </select>
             </div>
             
@@ -150,14 +140,9 @@
                 </div>
                 <h3 class="text-xl font-semibold text-white mb-2">No Activities Yet</h3>
                 <p class="text-dark-400 mb-6 max-w-md mx-auto">
-                    Start logging your learning activities, projects, and achievements to build your Career Capital score.
+                    Your lessons and projects are sent in from your Curriculum.
                 </p>
-                <a href="{{ route('activities.create') }}" class="btn btn-primary">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-                    </svg>
-                    Log Your First Activity
-                </a>
+                <a href="{{ route('curriculum.index') }}" class="btn btn-primary">Open my Curriculum</a>
             </div>
         @else
             <div class="divide-y divide-dark-700">
@@ -166,7 +151,7 @@
                         <div class="flex items-start gap-4">
                             <!-- Activity Type Icon -->
                             <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0
-                                @switch($activity->type)
+                                @switch($activity->type->value)
                                     @case('project') bg-teal-600/20 text-teal-400 @break
                                     @case('certification') bg-amber-600/20 text-amber-400 @break
                                     @case('course') bg-rose-600/20 text-rose-400 @break
@@ -177,7 +162,7 @@
                                     @case('peer_review') bg-indigo-600/20 text-indigo-400 @break
                                     @default bg-dark-700 text-dark-400
                                 @endswitch">
-                                @switch($activity->type)
+                                @switch($activity->type->value)
                                     @case('project')
                                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
@@ -205,16 +190,14 @@
                                 <div class="flex items-start justify-between gap-4">
                                     <div>
                                         <h3 class="text-lg font-medium text-white mb-1">
-                                            <a href="{{ route('activities.show', $activity) }}" class="hover:text-primary-400 transition-colors">
-                                                {{ $activity->title }}
-                                            </a>
+                                            {{ $activity->title }}
                                         </h3>
                                         <p class="text-dark-400 text-sm line-clamp-2 mb-3">
                                             {{ Str::limit($activity->description, 150) }}
                                         </p>
                                         <div class="flex flex-wrap items-center gap-3 text-sm">
                                             <span class="text-dark-500">
-                                                {{ ucfirst(str_replace('_', ' ', $activity->type)) }}
+                                                {{ $activity->type->label() }}
                                             </span>
                                             @if($activity->track)
                                                 <span class="text-dark-600">•</span>
@@ -227,7 +210,7 @@
                                     
                                     <div class="flex flex-col items-end gap-2 flex-shrink-0">
                                         <!-- Status Badge -->
-                                        @switch($activity->status)
+                                        @switch($activity->status->value)
                                             @case('approved')
                                                 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-green-600/20 text-green-400">
                                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -252,10 +235,15 @@
                                                     Rejected
                                                 </span>
                                                 @break
+                                            @case('needs_revision')
+                                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-600/20 text-amber-400">
+                                                    Needs changes
+                                                </span>
+                                                @break
                                         @endswitch
                                         
                                         <!-- Points -->
-                                        @if($activity->status === 'approved' && $activity->points_earned)
+                                        @if($activity->status->value === 'approved' && $activity->points_earned)
                                             <span class="text-primary-400 font-semibold">
                                                 +{{ $activity->points_earned }} pts
                                             </span>

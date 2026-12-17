@@ -196,12 +196,6 @@
 
                                 {{-- Quick Actions --}}
                                 <div class="flex items-center gap-2 mt-3 pt-2 border-t border-violet-500/20">
-                                    <a href="{{ route('activities.create', ['track_id' => $ft->track_id]) }}" 
-                                       class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-violet-300 bg-violet-600/10 hover:bg-violet-600/20 rounded-md transition-colors"
-                                       title="Log a new activity">
-                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                                        Activity
-                                    </a>
                                     <a href="{{ route('interviews.create', ['track_id' => $ft->track_id]) }}" 
                                        class="inline-flex items-center gap-1 px-2 py-1 text-[10px] font-medium text-blue-300 bg-blue-600/10 hover:bg-blue-600/20 rounded-md transition-colors"
                                        title="Schedule an interview">

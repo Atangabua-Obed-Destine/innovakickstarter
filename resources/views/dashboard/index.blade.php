@@ -4,6 +4,113 @@
 
 @section('content')
 <div class="space-y-6">
+    @php
+        $trackExperience = \App\Support\TrackExperience::for(($activeTrack ?? null)?->track ?? $primaryTrack?->track);
+        $trackSkills = $trackExperience ? app(\App\Services\SkillMapService::class)->forFellow($user, $trackExperience->track) : [];
+    @endphp
+    @if($trackExperience?->hasStory())
+        @include('partials.track.hero', ['experience' => $trackExperience, 'fellowTrack' => ($activeTrack ?? null) ?? $primaryTrack, 'user' => $user])
+    @endif
+
+    <!-- Welcome Header -->
+    @if(!$trackExperience?->hasStory() || $streak > 0)
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="{{ $trackExperience?->hasStory() ? 'hidden' : '' }}">
+            <h1 class="text-2xl font-bold text-white">
+                Welcome back, {{ explode(' ', $user->name)[0] }}! 👋
+            </h1>
+            <p class="text-dark-400 mt-1">
+                Track your progress and continue building your Career Capital.
+            </p>
+        </div>
+        <div class="flex items-center gap-3">
+            @if($streak > 0)
+                <div class="flex items-center gap-2 px-4 py-2 bg-orange-600/20 rounded-lg">
+                    <svg class="w-5 h-5 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="text-orange-400 font-semibold">{{ $streak }} day streak!</span>
+                </div>
+            @endif
+        </div>
+    </div>
+    @endif
+
+    <!-- Attendance Widget -->
+    @if(isset($activeAttendanceSession))
+        <div class="card border border-primary-500 bg-dark-800 p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-primary-500/20 flex items-center justify-center text-primary-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <h2 class="text-white font-bold text-lg">Daily Attendance</h2>
+                        <p class="text-dark-400 text-sm">
+                            @if(!$attendanceRecord)
+                                <span class="text-red-400">Not Clocked In</span>
+                            @elseif(!$attendanceRecord->clock_out_time)
+                                <span class="text-emerald-400 animate-pulse">Clocked In at {{ $attendanceRecord->clock_in_time->format('h:i A') }}</span>
+                            @else
+                                <span class="text-blue-400">Completed (Out at {{ $attendanceRecord->clock_out_time->format('h:i A') }})</span>
+                            @endif
+                        </p>
+                    </div>
+                </div>
+                
+                <div x-data="{ openScanner: false }" class="flex-shrink-0">
+                    @if(!$attendanceRecord)
+                        <button @click="openScanner = true; initScanner('{{ route('attendance.clock-in') }}')" class="btn bg-primary-600 hover:bg-primary-700 text-white w-full sm:w-auto">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Scan to Clock In
+                        </button>
+                    @elseif(!$attendanceRecord->clock_out_time)
+                        <button @click="openScanner = true; initScanner('{{ route('attendance.clock-out') }}')" class="btn bg-dark-600 hover:bg-dark-700 text-white border-transparent w-full sm:w-auto">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Scan to Clock Out
+                        </button>
+                    @else
+                        <a href="{{ route('attendance.index') }}" class="btn border border-dark-600 hover:bg-dark-700 text-white w-full sm:w-auto">
+                            View History
+                        </a>
+                    @endif
+
+                    <!-- Scanner Modal -->
+                    <div x-show="openScanner" style="display: none;" class="fixed inset-0 z-50 overflow-y-auto">
+                        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
+                            <div x-show="openScanner" x-transition.opacity class="fixed inset-0 transition-opacity bg-dark-900/90 backdrop-blur-sm" @click="openScanner = false; stopScanner()"></div>
+                            <span class="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
+                            <div x-show="openScanner" x-transition.scale class="relative z-10 inline-block px-4 pt-5 pb-4 overflow-hidden text-left align-bottom transition-all transform bg-dark-800 rounded-2xl shadow-2xl sm:my-8 sm:align-middle sm:max-w-md sm:w-full sm:p-6 border border-dark-700">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h3 class="text-lg font-bold text-white">Scan QR Code</h3>
+                                    <button @click="openScanner = false; stopScanner()" class="text-dark-400 hover:text-white">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                                    </button>
+                                </div>
+                                <div class="bg-black rounded-lg overflow-hidden border border-dark-600 mb-4 aspect-square flex items-center justify-center relative">
+                                    <div id="reader" class="w-full"></div>
+                                    <div id="scanner-overlay" class="absolute inset-0 border-2 border-primary-500 rounded-lg opacity-50 animate-pulse pointer-events-none hidden"></div>
+                                </div>
+                                <p class="text-sm text-dark-400 text-center mb-4">Point your camera at the attendance QR code displayed by the admin.</p>
+                                
+                                <form id="scanner-form" action="" method="POST" class="hidden">
+                                    @csrf
+                                    <input type="hidden" name="token" id="qr-token-input">
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+
+    {{-- What to do today. It replaces the separate cards for orientation, weekly bar, Base Camp, daily review and daily challenge. --}}
+    @php $today = app(\App\Services\TodayService::class)->plan($user, $trackExperience?->track); @endphp
+    @if($today)
+        @include('partials.today-list', ['today' => $today])
+    @endif
+
     @isset($internshipProfile)
         @php
             $ip = $internshipProfile;
@@ -149,105 +256,6 @@
                         </p>
                     @endif
                     <a href="{{ route('fees.index') }}" class="inline-block mt-2 text-red-400 hover:text-red-300 text-sm font-medium">View Payment Details →</a>
-                </div>
-            </div>
-        </div>
-    @endif
-
-    @php
-        $trackExperience = \App\Support\TrackExperience::for(($activeTrack ?? null)?->track ?? $primaryTrack?->track);
-        $trackSkills = $trackExperience ? app(\App\Services\SkillMapService::class)->forFellow($user, $trackExperience->track) : [];
-    @endphp
-    @if($trackExperience?->hasStory())
-        @include('partials.track.hero', ['experience' => $trackExperience, 'fellowTrack' => ($activeTrack ?? null) ?? $primaryTrack, 'user' => $user])
-    @endif
-
-    <!-- Welcome Header -->
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div class="{{ $trackExperience?->hasStory() ? 'hidden' : '' }}">
-            <h1 class="text-2xl font-bold text-white">
-                Welcome back, {{ explode(' ', $user->name)[0] }}! 👋
-            </h1>
-            <p class="text-dark-400 mt-1">
-                Track your progress and continue building your Career Capital.
-            </p>
-        </div>
-        <div class="flex items-center gap-3">
-            @if($streak > 0)
-                <div class="flex items-center gap-2 px-4 py-2 bg-orange-600/20 rounded-lg">
-                    <svg class="w-5 h-5 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"/>
-                    </svg>
-                    <span class="text-orange-400 font-semibold">{{ $streak }} day streak!</span>
-                </div>
-            @endif
-        </div>
-    </div>
-
-    <!-- Attendance Widget -->
-    @if(isset($activeAttendanceSession))
-        <div class="card border border-primary-500 bg-dark-800 p-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-primary-500/20 flex items-center justify-center text-primary-400">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </div>
-                    <div>
-                        <h2 class="text-white font-bold text-lg">Daily Attendance</h2>
-                        <p class="text-dark-400 text-sm">
-                            @if(!$attendanceRecord)
-                                <span class="text-red-400">Not Clocked In</span>
-                            @elseif(!$attendanceRecord->clock_out_time)
-                                <span class="text-emerald-400 animate-pulse">Clocked In at {{ $attendanceRecord->clock_in_time->format('h:i A') }}</span>
-                            @else
-                                <span class="text-blue-400">Completed (Out at {{ $attendanceRecord->clock_out_time->format('h:i A') }})</span>
-                            @endif
-                        </p>
-                    </div>
-                </div>
-                
-                <div x-data="{ openScanner: false }" class="flex-shrink-0">
-                    @if(!$attendanceRecord)
-                        <button @click="openScanner = true; initScanner('{{ route('attendance.clock-in') }}')" class="btn bg-primary-600 hover:bg-primary-700 text-white w-full sm:w-auto">
-                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            Scan to Clock In
-                        </button>
-                    @elseif(!$attendanceRecord->clock_out_time)
-                        <button @click="openScanner = true; initScanner('{{ route('attendance.clock-out') }}')" class="btn bg-dark-600 hover:bg-dark-700 text-white border-transparent w-full sm:w-auto">
-                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            Scan to Clock Out
-                        </button>
-                    @else
-                        <a href="{{ route('attendance.index') }}" class="btn border border-dark-600 hover:bg-dark-700 text-white w-full sm:w-auto">
-                            View History
-                        </a>
-                    @endif
-
-                    <!-- Scanner Modal -->
-                    <div x-show="openScanner" style="display: none;" class="fixed inset-0 z-50 overflow-y-auto">
-                        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:block sm:p-0">
-                            <div x-show="openScanner" x-transition.opacity class="fixed inset-0 transition-opacity bg-dark-900/90 backdrop-blur-sm" @click="openScanner = false; stopScanner()"></div>
-                            <span class="hidden sm:inline-block sm:align-middle sm:h-screen">&#8203;</span>
-                            <div x-show="openScanner" x-transition.scale class="relative z-10 inline-block px-4 pt-5 pb-4 overflow-hidden text-left align-bottom transition-all transform bg-dark-800 rounded-2xl shadow-2xl sm:my-8 sm:align-middle sm:max-w-md sm:w-full sm:p-6 border border-dark-700">
-                                <div class="flex justify-between items-center mb-4">
-                                    <h3 class="text-lg font-bold text-white">Scan QR Code</h3>
-                                    <button @click="openScanner = false; stopScanner()" class="text-dark-400 hover:text-white">
-                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                                    </button>
-                                </div>
-                                <div class="bg-black rounded-lg overflow-hidden border border-dark-600 mb-4 aspect-square flex items-center justify-center relative">
-                                    <div id="reader" class="w-full"></div>
-                                    <div id="scanner-overlay" class="absolute inset-0 border-2 border-primary-500 rounded-lg opacity-50 animate-pulse pointer-events-none hidden"></div>
-                                </div>
-                                <p class="text-sm text-dark-400 text-center mb-4">Point your camera at the attendance QR code displayed by the admin.</p>
-                                
-                                <form id="scanner-form" action="" method="POST" class="hidden">
-                                    @csrf
-                                    <input type="hidden" name="token" id="qr-token-input">
-                                </form>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -742,23 +750,9 @@
     @endif
 
     @php
-        $practiceDaily = $trackExperience ? app(\App\Services\PracticeService::class)->dailyChallenge($trackExperience->track) : null;
-        $practiceStats = $practiceDaily ? app(\App\Services\PracticeService::class)->stats($user, $trackExperience->track) : null;
-    @endphp
-    @php
         $orientationRecord = $trackExperience ? \App\Models\TrackOrientation::where('fellow_id', $user->id)->where('track_id', $trackExperience->track->id)->first() : null;
-        $hasCurriculum = $trackExperience && \App\Models\TrackCurriculumActivity::where('track_id', $trackExperience->track->id)->where('is_active', true)->exists();
     @endphp
-    @if($hasCurriculum && !$orientationRecord?->completed_at)
-        <div class="card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="border-color: color-mix(in srgb, var(--color-primary-500) 45%, transparent);">
-            <div>
-                <p class="text-dark-400 text-xs uppercase tracking-wider">🪪 Chapter 0 · Orientation</p>
-                <p class="text-white font-semibold mt-1">See the whole path from beginner to senior, and plan your weeks</p>
-                <p class="text-dark-400 text-sm">About 20 minutes: a day in the job, the career ladder, what seniors master, the rules, and your commitment.</p>
-            </div>
-            <a href="{{ route('curriculum.orientation') }}" class="btn btn-primary whitespace-nowrap">{{ $orientationRecord?->sections_done ? 'Continue orientation' : 'Start orientation' }}</a>
-        </div>
-    @elseif($orientationRecord?->completed_at && is_array($orientationRecord->commitment))
+    @if($orientationRecord?->completed_at && is_array($orientationRecord->commitment))
         @php
             $c = $orientationRecord->commitment;
             $goalMonth = !empty($c['goal_month']) ? \Carbon\Carbon::createFromFormat('Y-m', $c['goal_month'])->format('F Y') : null;
@@ -772,83 +766,6 @@
             <a href="{{ route('curriculum.orientation') }}" class="btn-secondary whitespace-nowrap">View</a>
         </div>
     @endif
-    @if($user->hasRole('fellow') && $hasCurriculum)
-        @php
-            $standingSvc = app(\App\Services\StandingService::class);
-            $bar = $standingSvc->thisWeek($user);
-            $onHold = $standingSvc->onHold($user);
-            $gaps = app(\App\Services\FoundationService::class)->gaps($user);
-        @endphp
-        @if($onHold)
-            <div class="p-5 rounded-xl border bg-red-500/10 border-red-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <p class="text-red-300 font-semibold">⛔ Your progress is on hold</p>
-                    <p class="text-dark-300 text-sm">You missed the weekly bar and have an unpaid penalty. You can still learn and ask for help, but starting and submitting work waits until it is paid or waived.</p>
-                </div>
-                <a href="{{ route('standing.show') }}" class="btn btn-primary whitespace-nowrap">See what to do</a>
-            </div>
-        @endif
-        @php $teamHold = app(\App\Services\SanctionService::class)->activeHold($user); @endphp
-        @if($teamHold)
-            <div class="p-5 rounded-xl border bg-orange-500/10 border-orange-500/30">
-                <p class="text-orange-300 font-semibold">⏸️ The team has put your progress on hold{{ $teamHold->ends_at ? ' until ' . $teamHold->ends_at->format('j M Y') : '' }}</p>
-                <p class="text-dark-300 text-sm mt-1">Reason: {{ $teamHold->reason }}</p>
-                <p class="text-dark-400 text-sm mt-1">You can still read lessons, review and ask for help, but starting and submitting work waits until the hold ends. Talk to the team through 🙋 Ask a human.</p>
-            </div>
-        @endif
-        <a href="{{ route('standing.show') }}" class="card p-5 block hover:border-primary-500/40">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <p class="text-dark-400 text-xs uppercase tracking-wider">📏 Weekly bar · {{ $bar['days_left'] }} {{ Str::plural('day', $bar['days_left']) }} left</p>
-                    <p class="text-white font-semibold mt-1">{{ $bar['met'] ? 'Met for this week. Well done! 🎉' : 'Keep going: here is this week so far' }}</p>
-                </div>
-                <div class="flex gap-4">
-                    @foreach($bar['items'] as $item)
-                        <div class="text-center">
-                            <p class="text-lg font-bold {{ $item['met'] ? 'text-green-400' : 'text-white' }}">{{ $item['have'] }}/{{ $item['need'] }}</p>
-                            <p class="text-dark-500 text-xs">{{ $item['label'] }}</p>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-            @unless($bar['enabled'])<p class="text-dark-500 text-xs mt-2">Counting starts the week of {{ $bar['starts_on']->format('j F') }}.</p>@endunless
-        </a>
-        @if($gaps)
-            <div class="card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <p class="text-dark-400 text-xs uppercase tracking-wider">⛺ Base Camp</p>
-                    <p class="text-white font-semibold mt-1">{{ $gaps === ['skills check'] ? 'Take your 15-minute skills check' : 'Strengthen your foundations: ' . implode(', ', $gaps) }}</p>
-                    <p class="text-dark-400 text-sm">{{ $gaps === ['skills check'] ? 'Typing, computer basics, maths, reading and spreadsheets: we find gaps early so no chapter feels too steep.' : 'Short lessons alongside your chapters. A little every day goes a long way.' }}</p>
-                </div>
-                <a href="{{ route($gaps === ['skills check'] ? 'base-camp.check' : 'base-camp.index') }}" class="btn btn-primary whitespace-nowrap">{{ $gaps === ['skills check'] ? 'Start the check' : 'Open Base Camp' }}</a>
-            </div>
-        @endif
-    @endif
-    @php
-        $flashLeft = $trackExperience ? app(\App\Services\FlashReviewService::class)->todaysCards($user, $trackExperience->track)->count() : 0;
-    @endphp
-    @if($flashLeft > 0)
-        <div class="card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-                <p class="text-dark-400 text-xs uppercase tracking-wider">Daily review</p>
-                <p class="text-white font-semibold mt-1">{{ $flashLeft }} quick {{ Str::plural('question', $flashLeft) }} from earlier chapters</p>
-                <p class="text-dark-400 text-sm">About a minute. Remembering what you learned is what makes it stick.</p>
-            </div>
-            <a href="{{ route('flash-review.index') }}" class="btn btn-primary whitespace-nowrap">Start review</a>
-        </div>
-    @endif
-
-    @if($practiceDaily)
-        <div class="card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-                <p class="text-dark-400 text-xs uppercase tracking-wider">Practice Lab · today's challenge</p>
-                <p class="text-white font-semibold mt-1">{{ $practiceDaily->title }}</p>
-                <p class="text-dark-400 text-sm">{{ $practiceDaily->kindLabel() }} · {{ (int) round($practiceDaily->xp * 1.5) }} XP today · 🔥 {{ $practiceStats['streak'] }}-day practice streak</p>
-            </div>
-            <a href="{{ route('practice.show', $practiceDaily) }}" class="btn btn-primary whitespace-nowrap">{{ $practiceStats['practiced_today'] ? 'Practice more' : "Solve today's challenge" }}</a>
-        </div>
-    @endif
-
     @if(count($trackSkills ?? []) >= 3)
         @include('partials.track.skill-map', ['skills' => $trackSkills, 'experience' => $trackExperience])
     @endif
@@ -996,8 +913,9 @@
     </div>
 
     <!-- Two Column Layout -->
-    <div class="grid lg:grid-cols-2 gap-6">
-        <!-- Recent Activities -->
+    <div class="grid {{ count($recentActivities) ? 'lg:grid-cols-2' : '' }} gap-6">
+        <!-- Work logged earlier (the old Activities feature): only for fellows who have some -->
+        @if(count($recentActivities))
         <div class="card">
             <div class="p-5 border-b border-dark-700">
                 <div class="flex items-center justify-between">
@@ -1008,7 +926,7 @@
                 </div>
             </div>
             <div class="divide-y divide-dark-700">
-                @forelse($recentActivities as $activity)
+                @foreach($recentActivities as $activity)
                     <div class="p-4 flex items-center gap-4 hover:bg-dark-800/50 transition-colors">
                         <div class="w-10 h-10 rounded-lg flex items-center justify-center
                             @switch($activity->type)
@@ -1056,24 +974,13 @@
                             @endif
                         </div>
                     </div>
-                @empty
-                    <div class="p-8 text-center">
-                        <div class="w-16 h-16 rounded-full bg-dark-700 flex items-center justify-center mx-auto mb-4">
-                            <svg class="w-8 h-8 text-dark-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                            </svg>
-                        </div>
-                        <p class="text-dark-400 mb-4">No activities yet</p>
-                        <a href="{{ route('activities.index') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg transition-colors">
-                            Start Your First Activity
-                        </a>
-                    </div>
-                @endforelse
+                @endforeach
             </div>
         </div>
-        
+        @endif
+
         <!-- Notifications & Upcoming -->
-        <div class="space-y-6">
+        <div class="{{ count($recentActivities) ? 'space-y-6' : 'grid lg:grid-cols-2 gap-6 items-start' }}">
             <!-- Upcoming Interviews -->
             <div class="card">
                 <div class="p-5 border-b border-dark-700">
@@ -1120,8 +1027,12 @@
                     @forelse($notifications as $notification)
                         <div class="p-4 flex items-start gap-3 hover:bg-dark-800/50 transition-colors">
                             <div class="w-2 h-2 rounded-full bg-primary-500 mt-2 flex-shrink-0"></div>
-                            <div>
-                                <p class="text-dark-200 text-sm">{{ $notification->data['message'] ?? 'New notification' }}</p>
+                            <div class="min-w-0">
+                                <p class="text-white text-sm font-medium">{{ $notification->title }}</p>
+                                <p class="text-dark-200 text-sm mt-0.5 line-clamp-2">{{ $notification->message }}</p>
+                                @if($notification->action_url)
+                                    <a href="{{ $notification->action_url }}" class="text-primary-400 hover:text-primary-300 text-sm">{{ $notification->action_text ?: 'Open' }} →</a>
+                                @endif
                                 <p class="text-dark-500 text-xs mt-1">{{ $notification->created_at->diffForHumans() }}</p>
                             </div>
                         </div>

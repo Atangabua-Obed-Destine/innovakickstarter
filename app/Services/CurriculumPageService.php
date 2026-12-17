@@ -31,6 +31,19 @@ class CurriculumPageService
             ->map(fn ($a) => ['activity' => $a, 'milestone' => $m, 'chapter' => $numbers ? ($numbers[$m->id] ?? null) : $i + 1, 'progress' => $progress->firstWhere('curriculum_activity_id', $a->id)]))->values();
     }
 
+    /** The next step, worked out from the database (for pages other than the curriculum page). Orientation is checked by the caller. */
+    public function stepFor(User $fellow, Track $track): array
+    {
+        $curriculum = app(CurriculumService::class);
+        $progress = $curriculum->fellowProgress($fellow, $track);
+        if ($progress->isEmpty()) {
+            return ['kind' => 'unopened', 'title' => 'Open your curriculum', 'url' => route('curriculum.index')];
+        }
+        ['milestones' => $milestones, 'pathwayInfo' => $pathwayInfo] = $curriculum->fellowRoute($fellow, $track);
+
+        return $this->nextStep($fellow, $track, $milestones, $progress, false, $pathwayInfo);
+    }
+
     /** The one thing to do now. */
     public function nextStep(User $fellow, Track $track, Collection $milestones, Collection $progress, bool $orientationRequired, ?array $pathwayInfo = null): array
     {

@@ -123,7 +123,12 @@
 
         <!-- Page Title -->
         <div class="flex items-center gap-4">
-            <h2 class="text-lg font-semibold text-dark-100 whitespace-nowrap">{{ $header ?? (request()->routeIs('language.*') ? 'Speak like a pro' : (request()->routeIs('readiness.*') ? 'Readiness programme' : (request()->routeIs('admin.readiness.*') ? 'Client readiness' : 'Dashboard'))) }}</h2>
+            <h2 class="text-lg font-semibold text-dark-100 whitespace-nowrap">{{ $header ?? (auth()->user()->hasRole('fellow') ? \App\Support\PageGuides::pageName(request()->route()?->getName()) : null) ?? (request()->routeIs('language.*') ? 'Speak like a pro' : (request()->routeIs('readiness.*') ? 'Readiness programme' : (request()->routeIs('admin.readiness.*') ? 'Client readiness' : 'Dashboard'))) }}</h2>
+            @if(auth()->user()->hasRole('fellow') && \App\Support\PageGuides::for(request()->route()?->getName()))
+                <button type="button" x-data @click="$dispatch('page-guide')" class="inline-flex items-center gap-1.5 rounded-full border border-dark-600 px-2.5 py-1 text-xs text-dark-300 hover:text-white hover:border-primary-400 transition-colors" title="How this page works" aria-label="How this page works">
+                    <span class="font-bold" aria-hidden="true">?</span><span class="hidden md:inline" aria-hidden="true">How this works</span>
+                </button>
+            @endif
         </div>
 
         <!-- Right Side -->
@@ -205,13 +210,13 @@
 
             <!-- Quick Actions -->
             @if(auth()->user()->hasRole('fellow'))
-                {{-- The wrapper hides it on phones (the bottom bar has its own Log button): .btn would win over .hidden on the link itself. --}}
+                {{-- The wrapper hides it on phones (the bottom bar has its own button): .btn would win over .hidden on the link itself. --}}
                 <span class="hidden lg:inline-flex">
-                <a href="{{ route('activities.create') }}" class="btn btn-primary btn-sm whitespace-nowrap">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                <a href="{{ route('today.next') }}" class="btn btn-primary btn-sm whitespace-nowrap">
+                    Next task
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
                     </svg>
-                    Log Activity
                 </a>
                 </span>
             @endif
@@ -233,25 +238,27 @@
     @if(auth()->user()->hasRole('fellow'))
     <nav class="fixed bottom-0 left-0 right-0 bg-dark-900/90 backdrop-blur-xl border-t border-dark-700/50 lg:hidden z-40 pb-safe shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
         <div class="flex items-center justify-around py-1.5 px-1">
-            <a href="{{ route('dashboard') }}" class="flex flex-col items-center gap-0.5 p-1.5 text-dark-400 hover:text-primary-400 active:scale-95 transition-all duration-200">
+            @php $todayLeft = app(\App\Services\TodayService::class)->left(auth()->user(), (request()->attributes->get('activeTrack') ?? auth()->user()->activeTrack())?->track); @endphp
+            <a href="{{ route('dashboard') }}" class="relative flex flex-col items-center gap-0.5 p-1.5 text-dark-400 hover:text-primary-400 active:scale-95 transition-all duration-200">
+                @if($todayLeft > 0 && !request()->routeIs('fellow.onboarding*'))<span class="absolute -top-0.5 right-0 min-w-[16px] h-4 px-1 rounded-full bg-primary-500 text-white text-[10px] font-bold flex items-center justify-center" aria-label="{{ $todayLeft }} left today">{{ $todayLeft }}</span>@endif
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                 </svg>
                 <span class="text-[9px] font-medium tracking-wide">Home</span>
             </a>
-            <a href="{{ route('activities.index') }}" class="flex flex-col items-center gap-0.5 p-1.5 text-dark-400 hover:text-primary-400 active:scale-95 transition-all duration-200">
+            <a href="{{ route('curriculum.index') }}" class="flex flex-col items-center gap-0.5 p-1.5 {{ request()->routeIs('curriculum.*') ? 'text-primary-400' : 'text-dark-400' }} hover:text-primary-400 active:scale-95 transition-all duration-200">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                 </svg>
-                <span class="text-[9px] font-medium tracking-wide">Activities</span>
+                <span class="text-[9px] font-medium tracking-wide">Learn</span>
             </a>
-            <a href="{{ route('activities.create') }}" class="flex flex-col items-center gap-0.5 p-1 active:scale-90 transition-transform duration-300 relative z-50">
+            <a href="{{ route('today.next') }}" class="flex flex-col items-center gap-0.5 p-1 active:scale-90 transition-transform duration-300 relative z-50">
                 <div class="w-12 h-12 -mt-6 bg-gradient-to-br from-primary-500 to-purple-600 rounded-full flex items-center justify-center shadow-lg shadow-primary-500/40 border-4 border-dark-900">
                     <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
                     </svg>
                 </div>
-                <span class="text-[9px] font-semibold text-primary-400 tracking-wide mt-0.5">Log</span>
+                <span class="text-[9px] font-semibold text-primary-400 tracking-wide mt-0.5">Next</span>
             </a>
             <a href="{{ route('interviews.index') }}" class="flex flex-col items-center gap-0.5 p-1.5 text-dark-400 hover:text-primary-400 active:scale-95 transition-all duration-200">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -277,6 +284,11 @@
 
     <!-- Pop-up messages from the team -->
     @include('partials.announcement-modal')
+
+    <!-- Page guide and the daily "today" window (fellows) -->
+    @if(auth()->user()->hasRole('fellow'))
+        @include('partials.fellow-prompts')
+    @endif
 
     <!-- Additional Scripts -->
     @stack('scripts')

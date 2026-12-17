@@ -124,6 +124,47 @@ class StandingService
         ];
     }
 
+    /**
+     * What is left to do this week and what a miss would cost, in plain words.
+     * Null when the bar isn't counting for this fellow this week.
+     *
+     * @return array{state: string, left: string[], text: string, stake: string, days_left: int, items: array}|null state: met | ok | tight | missed
+     */
+    public function outlook(User $fellow): ?array
+    {
+        $week = $this->thisWeek($fellow);
+        if (!$week['enabled'] || !$this->eligible($fellow, $this->track($fellow), $week['week_start'])) {
+            return null;
+        }
+        $s = $this->settings();
+        $today = array_keys($week['by_day'][now()->toDateString()] ?? []);
+        // Days that can still add to each count: today only counts if it hasn't been counted yet.
+        $usable = ['active' => $week['days_left'] - ($today ? 1 : 0), 'practice' => $week['days_left'] - (array_intersect($today, FellowActivityService::PRACTICE) ? 1 : 0)];
+        $words = ['active' => ['active day', 'active days'], 'practice' => ['practice day', 'practice days'], 'progress' => ['step in your curriculum', 'steps in your curriculum']];
+
+        $left = [];
+        $state = 'met';
+        foreach ($week['items'] as $item) {
+            $need = max(0, $item['need'] - $item['have']);
+            if ($need === 0) {
+                continue;
+            }
+            $left[] = $need . ' more ' . $words[$item['key']][$need === 1 ? 0 : 1];
+            $days = $usable[$item['key']] ?? null;
+            $now = $days !== null && $need > $days ? 'missed' : (($days !== null && $need === $days) || $week['days_left'] <= 2 ? 'tight' : 'ok');
+            $order = ['met' => 0, 'ok' => 1, 'tight' => 2, 'missed' => 3];
+            $state = $order[$now] > $order[$state] ? $now : $state;
+        }
+
+        $last = WeeklyStanding::where('fellow_id', $fellow->id)->whereDate('week_start', $week['week_start']->copy()->subWeek()->toDateString())->first();
+        $misses = ($last && !$last->met ? (int) $last->consecutive_misses : 0) + 1;
+        $stake = $misses >= $s['fee_from'] && $s['fee'] > 0 ? 'a ' . number_format($s['fee']) . ' FCFA fee and a hold on your progress' : 'a warning';
+
+        $text = count($left) > 1 ? implode(', ', array_slice($left, 0, -1)) . ' and ' . end($left) : ($left[0] ?? '');
+
+        return ['state' => $state, 'left' => $left, 'text' => $text, 'stake' => $stake, 'days_left' => $week['days_left'], 'items' => $week['items']];
+    }
+
     /** Unpaid, unwaived penalty fees. */
     public function unpaidPenalties(User $fellow): Collection
     {

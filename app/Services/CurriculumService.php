@@ -1019,9 +1019,11 @@ class CurriculumService
     // ==========================================
 
     /**
-     * Get complete curriculum dashboard data for a fellow.
+     * The chapters on this fellow's route, with pathway details on pathway tracks.
+     *
+     * @return array{milestones: Collection, pathwayInfo: ?array}
      */
-    public function getFellowCurriculumDashboard(User $fellow, Track $track): array
+    public function fellowRoute(User $fellow, Track $track): array
     {
         $milestones = $this->curriculumRepository->getMilestonesForTrack($track);
 
@@ -1045,6 +1047,22 @@ class CurriculumService
             $pathwayInfo['chapter_numbers'] = $milestones->mapWithKeys(fn ($m) => [$m->id => $m->pathway_role === 'minor' ? null
                 : $pathways->chapterNumber($m, $active, $pathwayInfo['major'])])->all();
         }
+
+        return ['milestones' => $milestones, 'pathwayInfo' => $pathwayInfo];
+    }
+
+    /** The fellow's progress rows in a track. */
+    public function fellowProgress(User $fellow, Track $track): Collection
+    {
+        return $this->curriculumRepository->getFellowProgress($fellow, $track);
+    }
+
+    /**
+     * Get complete curriculum dashboard data for a fellow.
+     */
+    public function getFellowCurriculumDashboard(User $fellow, Track $track): array
+    {
+        ['milestones' => $milestones, 'pathwayInfo' => $pathwayInfo] = $this->fellowRoute($fellow, $track);
         $progress = $this->curriculumRepository->getFellowProgress($fellow, $track);
         $stats = $this->curriculumRepository->getFellowCurriculumStats($fellow, $track);
         $streak = $this->curriculumRepository->getOrCreateStreak($fellow, $track);

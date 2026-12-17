@@ -39,6 +39,15 @@ class DashboardController extends Controller
         return view('fellow.onboarding');
     }
 
+    /** The "Next" button: straight to the fellow's next open task for today, or to the list when nothing is open. */
+    public function nextTask(Request $request, \App\Services\TodayService $today): RedirectResponse
+    {
+        $track = ($request->attributes->get('activeTrack') ?? $request->user()->activeTrack())?->track;
+        $next = $today->plan($request->user(), $track)['next'] ?? null;
+
+        return $next ? redirect()->to($next['url']) : redirect()->to(route('dashboard') . '#today')->with('info', 'Nothing is left on your list today. Well done!');
+    }
+
     /**
      * Display the fellow dashboard.
      */

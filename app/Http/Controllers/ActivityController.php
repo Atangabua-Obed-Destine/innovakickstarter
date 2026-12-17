@@ -73,7 +73,7 @@ class ActivityController extends Controller
             'total_points' => $user->activities()->where('status', 'approved')->sum('points_earned'),
         ];
 
-        return view('fellow.activities.index', [
+        return view('activities.index', [
             'activities' => $activities,
             'tracks' => $tracks,
             'stats' => $stats,

@@ -6,6 +6,7 @@ use App\Models\FellowActivityDay;
 use App\Models\User;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
@@ -38,6 +39,7 @@ class FellowActivityService
                 $row->kinds = $kinds;
                 $row->save();
             });
+            Cache::forget(TodayService::cacheKey($fellow->id)); // the menu badge counts again
         } catch (Throwable $e) {
             report($e); // never let tracking break the action itself
         }

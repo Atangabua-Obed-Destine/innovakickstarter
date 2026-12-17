@@ -284,8 +284,8 @@
                         </svg>
                     </div>
                     <p class="text-dark-400 mb-4">No activities yet</p>
-                    <a href="{{ route('activities.index') }}" class="btn btn-primary btn-sm">
-                        Log Your First Activity
+                    <a href="{{ route('today.next') }}" class="btn btn-primary btn-sm">
+                        Go to my next task
                     </a>
                 </div>
                 @endif
@@ -319,15 +319,15 @@
                         </div>
                     </a>
                     
-                    <a href="{{ route('activities.index') }}" class="flex items-center gap-3 p-4 bg-dark-800 rounded-lg hover:bg-dark-700 transition-colors group">
+                    <a href="{{ route('curriculum.index') }}" class="flex items-center gap-3 p-4 bg-dark-800 rounded-lg hover:bg-dark-700 transition-colors group">
                         <div class="w-10 h-10 rounded-lg bg-blue-600/20 flex items-center justify-center">
                             <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
                             </svg>
                         </div>
                         <div>
-                            <p class="font-medium text-white group-hover:text-primary-400 transition-colors">Activities</p>
-                            <p class="text-dark-500 text-sm">Log your progress</p>
+                            <p class="font-medium text-white group-hover:text-primary-400 transition-colors">Curriculum</p>
+                            <p class="text-dark-500 text-sm">Open your lessons</p>
                         </div>
                     </a>
                     
