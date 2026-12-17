@@ -5,6 +5,9 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+/* Room for the home bar on phones without a button (installed app) */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
 /* ==========================================================================
    IKS CAREER CAPITAL PLATFORM - CUSTOM THEME
    ========================================================================== */
@@ -374,7 +377,7 @@ body {
 }
 
 .sidebar-footer {
-    padding: 1rem 1.5rem;
+    padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid #1e293b;
     flex-shrink: 0;
 }

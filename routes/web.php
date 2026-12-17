@@ -29,6 +29,13 @@ use Illuminate\Support\Facades\Route;
 // Landing page - loads dynamic content from CMS
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+// The fellow portal as an installable app: no session needed for these
+Route::withoutMiddleware('web')->controller(\App\Http\Controllers\PwaController::class)->name('pwa.')->group(function () {
+    Route::get('/app.webmanifest', 'manifest')->name('manifest');
+    Route::get('/sw.js', 'serviceWorker')->name('sw');
+    Route::get('/offline', 'offline')->name('offline');
+});
+
 // Public Talent Directory
 Route::get('/talent', [ProfileController::class, 'directory'])->name('public.talent.directory');
 

@@ -2,6 +2,10 @@
 
 @section('title', 'Sign In')
 
+@push('head')
+    @include('pwa.head')
+@endpush
+
 @section('content')
 <div class="w-full max-w-6xl mx-auto">
     <div class="grid lg:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl shadow-primary-900/30 border border-dark-700/60 backdrop-blur-sm">
@@ -197,6 +201,19 @@
                     Don't have an account?
                     <a href="{{ route('register') }}" class="text-primary-400 hover:text-primary-300 font-medium">Create one</a>
                 </p>
+
+                @include('pwa.install-card', ['class' => 'mt-6'])
+                <script>
+                    // In the installed app a fellow expects to stay signed in. They can still untick it.
+                    if (window.iksApp.installed) { document.querySelector('input[name=remember]').checked = true; }
+                    // An app left open for hours keeps an old security token; take a fresh page when it comes back.
+                    (function () {
+                        var away = 0;
+                        document.addEventListener('visibilitychange', function () {
+                            if (document.hidden) { away = Date.now(); } else if (away && Date.now() - away > 3600000) { location.reload(); }
+                        });
+                    })();
+                </script>
             </div>
         </div>
     </div>

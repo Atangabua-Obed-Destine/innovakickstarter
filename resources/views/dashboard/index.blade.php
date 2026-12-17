@@ -111,6 +111,8 @@
         @include('partials.today-list', ['today' => $today])
     @endif
 
+    @include('pwa.install-card')
+
     @isset($internshipProfile)
         @php
             $ip = $internshipProfile;

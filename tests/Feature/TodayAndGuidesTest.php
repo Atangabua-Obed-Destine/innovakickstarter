@@ -199,6 +199,9 @@ class TodayAndGuidesTest extends TestCase
         $this->assertStringContainsString('Your work was reviewed', $card);
         $this->assertStringContainsString('See feedback', $card);
         $this->assertStringNotContainsString('Log Activity', $html);
+        foreach (['app.webmanifest', 'install-card', 'Install the app'] as $part) {
+            $this->assertStringContainsString($part, $html, 'A fellow can install the portal as an app.');
+        }
     }
 
     public function test_the_activities_page_lists_what_the_fellow_logged(): void
