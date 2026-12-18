@@ -52,7 +52,7 @@ class AnnouncementService
     {
         $users = $this->recipients($audience, $audienceId);
 
-        return DB::transaction(function () use ($sender, $audience, $audienceId, $title, $body, $kind, $actionUrl, $actionLabel, $users) {
+        $announcement = DB::transaction(function () use ($sender, $audience, $audienceId, $title, $body, $kind, $actionUrl, $actionLabel, $users) {
             $a = Announcement::create([
                 'sender_id' => $sender?->id, 'kind' => $kind, 'audience' => $audience, 'audience_id' => $audienceId,
                 'audience_label' => $this->audienceLabel($audience, $audienceId), 'title' => $title, 'body' => $body,
@@ -71,6 +71,12 @@ class AnnouncementService
 
             return $a;
         });
+
+        // On their phones too. A warning or sanction never shows its words on a lock screen.
+        app(PushService::class)->send($users, 'Message from the I-NNOVA team',
+            $kind === Announcement::KIND_MESSAGE ? $title : 'You have a message from the team. Open the app to read it.', route('dashboard'), 'team-' . $announcement->id);
+
+        return $announcement;
     }
 
     /** The oldest message this person still has to acknowledge (shown as the pop-up). */

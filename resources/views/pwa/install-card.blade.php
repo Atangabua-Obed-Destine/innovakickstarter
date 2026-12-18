@@ -7,7 +7,7 @@
         <img src="{{ \App\Http\Controllers\PwaController::icon('icon-192.png') }}" alt="" class="w-12 h-12 rounded-xl shrink-0">
         <div class="flex-1 min-w-0">
             <h2 id="install-title" class="text-white font-semibold">Put IKS on your phone or computer</h2>
-            <p class="text-dark-300 text-sm mt-0.5">It opens like an app, from its own icon. It is free and takes almost no space.</p>
+            <p class="text-dark-300 text-sm mt-0.5">It opens like an app, from its own icon, and can remind you before your streak ends. It is free and takes almost no space.</p>
             <ol data-ios-steps hidden class="mt-2 list-decimal pl-5 text-dark-200 text-sm space-y-1">
                 <li>Tap the Share button of your browser (the square with an arrow).</li>
                 <li>Choose "Add to Home Screen".</li>

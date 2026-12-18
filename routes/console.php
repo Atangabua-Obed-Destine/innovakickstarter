@@ -34,6 +34,9 @@ Schedule::command('standing:evaluate')->weeklyOn(1, '01:00')->withoutOverlapping
 // Early warning: kind nudges for fellows who are struggling (each signal at most once a week)
 Schedule::command('support:nudge')->dailyAt('08:30')->withoutOverlapping();
 
+// Evening phone reminder about what is left on today's list (Cameroon time; only devices that turned it on)
+Schedule::command('today:remind')->dailyAt(config('pwa.push.reminder_at', '19:00'))->timezone('Africa/Douala')->withoutOverlapping();
+
 // Mock interviews left open (30 min idle or 2 h after start) are cancelled as abandoned: never scored or counted
 Schedule::command('interviews:expire')->everyTenMinutes()->withoutOverlapping();
 

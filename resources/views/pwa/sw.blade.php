@@ -5,6 +5,7 @@ const VERSION = @json($version);
 const BASE = @json($base);
 const OFFLINE_URL = @json($offlineUrl);
 const PRECACHE = @json($precache);
+const ICON = @json($icon);
 const CACHE = 'iks-app-' + VERSION;
 
 self.addEventListener('install', function () { self.skipWaiting(); });
@@ -62,6 +63,32 @@ self.addEventListener('fetch', function (event) {
         return response;
       });
     });
+  }));
+});
+
+// Phone notifications (App\Services\PushService): reminders and messages from the team.
+self.addEventListener('push', function (event) {
+  var data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) { data = { body: event.data ? event.data.text() : '' }; }
+  event.waitUntil(self.registration.showNotification(data.title || 'IKS', {
+    body: data.body || '',
+    tag: data.tag || 'iks',
+    renotify: true,
+    icon: ICON,
+    badge: ICON,
+    data: { url: data.url && data.url.indexOf(BASE) === 0 ? data.url : BASE }
+  }));
+});
+
+// Tapping it opens the page in the app that is already open, or opens the app.
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var url = (event.notification.data && event.notification.data.url) || BASE;
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (wins) {
+    for (var i = 0; i < wins.length; i++) {
+      if (wins[i].url.indexOf(BASE) === 0 && 'focus' in wins[i]) { return wins[i].navigate(url).then(function (w) { return (w || wins[i]).focus(); }).catch(function () { return self.clients.openWindow(url); }); }
+    }
+    return self.clients.openWindow(url);
   }));
 });
 @endverbatim

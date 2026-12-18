@@ -112,6 +112,7 @@
     @endif
 
     @include('pwa.install-card')
+    @include('pwa.push-card')
 
     @isset($internshipProfile)
         @php

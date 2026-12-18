@@ -46,6 +46,7 @@ class PwaController extends Controller
             'base' => $this->scope(),
             'offlineUrl' => route('pwa.offline'),
             'precache' => [route('pwa.offline'), self::icon('icon-192.png')],
+            'icon' => self::icon('icon-192.png'),
         ])->render(), 200, [
             'Content-Type' => 'application/javascript; charset=utf-8',
             // Nothing may hold on to the worker itself, or the kill switch could not reach a phone.

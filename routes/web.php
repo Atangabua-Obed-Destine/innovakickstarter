@@ -182,6 +182,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Dashboard
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/today/next', [DashboardController::class, 'nextTask'])->name('today.next');
+        Route::post('/push/devices', [\App\Http\Controllers\PushController::class, 'store'])->name('push.store');
+        Route::post('/push/devices/remove', [\App\Http\Controllers\PushController::class, 'destroy'])->name('push.destroy');
         Route::get('/dashboard/stats', [DashboardController::class, 'stats'])->name('dashboard.stats');
         Route::get('/dashboard/score-breakdown', [DashboardController::class, 'scoreBreakdown'])->name('dashboard.score-breakdown');
         Route::get('/dashboard/track-comparison', [DashboardController::class, 'trackComparison'])->name('dashboard.track-comparison');

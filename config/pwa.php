@@ -15,4 +15,14 @@ return [
     'name' => 'IKS Career Capital',
     'short_name' => 'IKS',
     'theme_color' => '#0f172a',
+
+    // Phone notifications (App\Services\PushService). Off until both keys are in .env; make them with
+    // `php artisan push:keys` (it writes them to .env and never prints them).
+    'push' => [
+        'public_key' => env('VAPID_PUBLIC_KEY'),
+        'private_key' => env('VAPID_PRIVATE_KEY'),
+        'subject' => env('VAPID_SUBJECT', env('APP_URL', 'https://innovakickstarter.com')),
+        // The evening reminder, in Cameroon time.
+        'reminder_at' => env('PUSH_REMINDER_AT', '19:00'),
+    ],
 ];
