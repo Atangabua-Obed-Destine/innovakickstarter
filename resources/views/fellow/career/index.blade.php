@@ -251,7 +251,7 @@
                     @foreach($data['interview_loop']['examples'] as $ex)
                         <div class="p-3 rounded-lg bg-dark-800/70">
                             <p class="text-white text-sm font-medium">{{ $ex['company'] }} @if(($ex['role'] ?? $ex['country'] ?? '') !== '')<span class="text-dark-400 font-normal">· {{ $ex['role'] ?? $ex['country'] }}</span>@endif</p>
-                            <p class="text-dark-300 text-xs mt-1">{{ collect($ex['stages'])->pluck('name')->implode(' → ') }}</p>
+                            <p class="text-dark-300 text-xs mt-1">{{ collect($ex['stages'])->map(fn ($s) => is_array($s) ? ($s['name'] ?? '') : $s)->filter()->implode(' → ') }}</p>
                             <a href="{{ $ex['source_url'] }}" target="_blank" rel="noopener nofollow" class="text-primary-400 text-xs underline">Source</a>
                         </div>
                     @endforeach

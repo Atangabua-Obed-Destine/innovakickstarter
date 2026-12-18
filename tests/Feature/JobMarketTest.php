@@ -73,7 +73,10 @@ class JobMarketTest extends TestCase
                 ['key' => 'take_home', 'name' => 'Take-home task', 'what_happens' => 'A small project.', 'how_to_prepare' => 'Projects.'],
                 ['key' => 'behavioural', 'name' => 'Behavioural interview', 'what_happens' => 'STAR questions.', 'how_to_prepare' => 'STAR.'],
                 ['key' => 'final', 'name' => 'Final', 'what_happens' => 'Hiring manager.', 'how_to_prepare' => 'Be ready.'],
-            ], 'examples' => []],
+            ], 'examples' => [
+                ['company' => 'Plainstep Ltd', 'stages' => ['Phone screen', 'Pairing session'], 'source_url' => 'https://example.com/plain'],
+                ['company' => 'Namedstep Ltd', 'stages' => [['name' => 'Online test', 'what_happens' => 'A quiz.']], 'source_url' => 'https://example.com/named'],
+            ]],
             'postings' => [['id' => 'us-01', 'title' => 'Junior Data Analyst', 'company' => 'Acme Bank', 'location' => 'New York, US', 'market' => 'US', 'url' => 'https://example.com/job1', 'skills' => ['sql']]],
         ]));
     }
@@ -122,7 +125,8 @@ class JobMarketTest extends TestCase
         $this->actingAs($this->fellow);
 
         $this->get(route('career.index'))->assertOk()->assertSee('You have proof for 31% of what Junior Data Analyst adverts ask for')
-            ->assertSee('Biggest gap')->assertSee('Strong SQL skills')->assertSee('Machine learning basics')->assertSee('Recruiter screen')->assertSee('Acme Bank');
+            ->assertSee('Biggest gap')->assertSee('Strong SQL skills')->assertSee('Machine learning basics')->assertSee('Recruiter screen')->assertSee('Acme Bank')
+            ->assertSee('Phone screen → Pairing session')->assertSee('Online test');
         $this->get(route('curriculum.index'))->assertOk()->assertSee('Job-ready for Junior Data Analyst: 31%');
 
         $lesson = $this->get(route('curriculum.activity.show', $this->acts['sql2']))->assertOk()
