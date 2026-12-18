@@ -46,7 +46,10 @@
         <div class="absolute inset-0 bg-black/70" @click="open = false"></div>
         <div class="relative w-full max-w-md rounded-2xl border border-dark-600 bg-dark-900 p-5 sm:p-6 shadow-2xl max-h-[88vh] overflow-y-auto">
             <h2 id="today-window-title" class="text-xl font-bold text-white">{{ $hello }}, {{ explode(' ', trim($promptUser->name))[0] }}</h2>
-            <p class="text-dark-300 mt-1">{{ $plan['left'] }} {{ Str::plural('thing', $plan['left']) }} for today, about {{ $plan['minutes'] }} minutes.</p>
+            @if(!empty($opened['yesterday']))
+                <div class="mt-3">@include('partials.yesterday-note', ['yesterday' => $opened['yesterday']])</div>
+            @endif
+            <p class="text-dark-300 {{ empty($opened['yesterday']) ? 'mt-1' : 'mt-4' }}">{{ $plan['left'] }} {{ Str::plural('thing', $plan['left']) }} for today, about {{ $plan['minutes'] }} minutes.</p>
             <ul class="mt-4 space-y-2.5">
                 @foreach($openTasks as $task)
                     <li class="flex gap-3 text-dark-100"><span aria-hidden="true">{{ $task['icon'] }}</span><span>{{ $task['title'] }}</span></li>

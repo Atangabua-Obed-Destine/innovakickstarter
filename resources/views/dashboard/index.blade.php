@@ -108,7 +108,7 @@
     {{-- What to do today. It replaces the separate cards for orientation, weekly bar, Base Camp, daily review and daily challenge. --}}
     @php $today = app(\App\Services\TodayService::class)->plan($user, $trackExperience?->track); @endphp
     @if($today)
-        @include('partials.today-list', ['today' => $today])
+        @include('partials.today-list', ['today' => $today, 'yesterday' => app(\App\Services\TodayService::class)->yesterday($user, $trackExperience?->track)])
     @endif
 
     @include('pwa.install-card')

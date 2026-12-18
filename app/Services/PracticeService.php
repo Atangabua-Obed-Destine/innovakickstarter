@@ -152,26 +152,37 @@ class PracticeService
         return DB::query()->fromSub($query, 'ledger');
     }
 
+    /** Days (newest first, Y-m-d) with at least one correct practice answer: what the streak counts. */
+    public function streakDays(User $fellow, Track $track): \Illuminate\Support\Collection
+    {
+        return $this->ledger($track)->where('fellow_id', $fellow->id)->where('correct', true)->distinct()->orderByDesc('day')->pluck('day')
+            ->map(fn ($d) => \Carbon\Carbon::parse($d)->toDateString())->unique()->values();
+    }
+
+    /** How many days in a row end on $day (0 when $day itself is not one of them). */
+    public static function runEndingOn(\Illuminate\Support\Collection $days, \Carbon\CarbonInterface $day): int
+    {
+        $streak = 0;
+        $cursor = \Carbon\Carbon::parse($day->toDateString());
+        foreach ($days as $d) {
+            if ($d === $cursor->toDateString()) {
+                $streak++;
+                $cursor = $cursor->subDay();
+            } elseif ($d < $cursor->toDateString()) {
+                break;
+            }
+        }
+
+        return $streak;
+    }
+
     /** @return array{xp: int, solved: int, total: int, streak: int, practiced_today: bool, week_xp: int} */
     public function stats(User $fellow, Track $track): array
     {
         $mine = fn () => $this->ledger($track)->where('fellow_id', $fellow->id);
 
-        $days = $mine()->where('correct', true)->distinct()->orderByDesc('day')->pluck('day')
-            ->map(fn ($d) => \Carbon\Carbon::parse($d)->toDateString())->unique()->values();
-        $streak = 0;
-        $cursor = now()->startOfDay();
-        if ($days->first() !== $cursor->toDateString()) {
-            $cursor = $cursor->subDay(); // yesterday still counts until today ends
-        }
-        foreach ($days as $day) {
-            if ($day === $cursor->toDateString()) {
-                $streak++;
-                $cursor = $cursor->subDay();
-            } elseif ($day < $cursor->toDateString()) {
-                break;
-            }
-        }
+        $days = $this->streakDays($fellow, $track);
+        $streak = self::runEndingOn($days, $days->first() === now()->toDateString() ? now() : now()->subDay()); // yesterday still counts until today ends
 
         $ids = PracticeChallenge::where('track_id', $track->id)->pluck('id');
 

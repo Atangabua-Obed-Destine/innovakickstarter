@@ -149,6 +149,75 @@ class TodayAndGuidesTest extends TestCase
         $this->assertSame(['met', []], [$out()['state'], $out()['left']]);
     }
 
+    protected function practisedCorrectly(string $day): void
+    {
+        \App\Models\PracticeAttempt::create(['challenge_id' => PracticeChallenge::where('slug', 'easy-one')->value('id'), 'fellow_id' => $this->fellow->id,
+            'correct' => true, 'xp_awarded' => 10, 'was_daily' => false, 'practiced_on' => $day]);
+    }
+
+    protected function yesterday(): ?array
+    {
+        $this->app->forgetScopedInstances();
+
+        return app(TodayService::class)->yesterday($this->fellow, $this->track);
+    }
+
+    public function test_the_next_day_says_what_was_missed_and_what_it_costs(): void
+    {
+        \App\Models\AdminSetting::set('standing_start_date', '2027-01-04');
+        $this->oriented();
+        $this->practisedCorrectly('2026-12-14');
+        $this->practisedCorrectly('2026-12-15');
+        $this->assertSame(2, $this->yesterday()['streak_at_risk'], 'A streak alive from yesterday is at risk today.');
+        $this->assertSame([], $this->yesterday()['missed']);
+
+        $this->plan(); // the list given on Wednesday: lesson + practice challenge
+        app(FellowActivityService::class)->record($this->fellow, 'practice'); // a wrong answer: practice done, no streak day
+
+        $this->travel(1)->days();
+        $y = $this->yesterday();
+        $this->assertSame([1, 2], [$y['done'], $y['total']]);
+        $this->assertSame(['Lesson: First lesson'], $y['missed']);
+        $this->assertFalse($y['away']);
+        $this->assertSame(2, $y['streak_lost'], 'The 2-day streak ended on Wednesday.');
+        $this->assertSame(0, $y['streak_at_risk']);
+        $this->assertStringContainsString('From Monday 4 January, the weekly bar counts days like this', $y['bar']);
+
+        $this->actingAs($this->fellow)->get(route('dashboard'))->assertOk()
+            ->assertSee('Yesterday: 1 of 2 done.')->assertSee('Missed: Lesson: First lesson.')
+            ->assertSee('Your practice streak of 2 days ended.')->assertSee('From Monday 4 January');
+
+        // The list is kept as first given: a later view ticks tasks, it never swaps them.
+        $kept = \App\Models\FellowDayPlan::where('fellow_id', $this->fellow->id)->whereDate('day', '2026-12-16')->sole()->tasks;
+        $this->assertSame(['learn', 'practice'], array_column($kept, 'key'));
+
+        // Getting one answer right today clears the streak warning.
+        $this->practisedCorrectly('2026-12-17');
+        $this->assertSame(0, $this->yesterday()['streak_lost']);
+    }
+
+    public function test_a_whole_day_away_is_said_and_a_full_day_says_nothing(): void
+    {
+        $this->oriented();
+        $this->plan();
+        app(FellowActivityService::class)->record($this->fellow, 'practice');
+        app(FellowActivityService::class)->record($this->fellow, 'step');
+
+        $this->travel(1)->days();
+        $this->assertNull($this->yesterday(), 'Everything done yesterday and no streak: nothing to say.');
+
+        $this->travel(1)->days(); // Thursday: nothing opened, nothing done
+        $y = $this->yesterday();
+        $this->assertTrue($y['away']);
+        $this->actingAs($this->fellow)->get(route('dashboard'))->assertSee("Yesterday you didn't open your list.", false);
+    }
+
+    public function test_a_brand_new_fellow_is_never_told_they_were_away(): void
+    {
+        $this->oriented();
+        $this->assertNull($this->yesterday());
+    }
+
     public function test_one_window_per_page_guide_first_then_the_daily_window_once_a_day(): void
     {
         $this->oriented();
@@ -162,7 +231,7 @@ class TodayAndGuidesTest extends TestCase
 
         // Next day: the daily window, once.
         $this->travel(1)->days();
-        $this->get(route('dashboard'))->assertSee($daily, false)->assertSee('Good morning, Ada');
+        $this->get(route('dashboard'))->assertSee($daily, false)->assertSee('Good morning, Ada')->assertSee('Yesterday: 0 of 2 done.');
         $this->get(route('dashboard'))->assertDontSee($daily, false);
 
         // The day after, they already did something: no window.

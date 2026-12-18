@@ -42,7 +42,7 @@ class FellowPromptService
         }
         $this->mark($fellow, 'today');
 
-        return ['type' => 'today', 'plan' => $plan];
+        return ['type' => 'today', 'plan' => $plan, 'yesterday' => $this->today->yesterday($fellow, $track)];
     }
 
     protected function seen(User $fellow, string $key): ?\Carbon\CarbonInterface

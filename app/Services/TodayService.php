@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\FellowActivityDay;
+use App\Models\FellowDayPlan;
 use App\Models\Track;
 use App\Models\TrackCurriculumActivity;
 use App\Models\User;
@@ -84,6 +85,7 @@ class TodayService
                 $this->peerReview($fellow, $track) ?? $this->talk($fellow, $track, $kinds) ?? ($gaps ? $this->baseCamp($gaps, $kinds) : $this->words($fellow, $track, $kinds)),
             ];
         $tasks = array_values(array_filter($tasks));
+        $this->remember($fellow, $tasks);
         $open = array_values(array_filter($tasks, fn ($t) => !$t['done']));
         Cache::put(self::cacheKey($fellow->id), ['track' => $track->id, 'day' => now()->toDateString(), 'left' => count($open)], now()->addMinutes(10));
 
@@ -92,6 +94,95 @@ class TodayService
             'minutes' => array_sum(array_column($open, 'minutes')), 'next' => $open[0] ?? null,
             'hold' => $hold, 'week' => $this->standing->outlook($fellow),
         ];
+    }
+
+    /**
+     * Keep today's list as it was first given (its tasks and titles); later views only tick tasks done.
+     * That is what "Yesterday" compares against the next day.
+     */
+    protected function remember(User $fellow, array $tasks): void
+    {
+        $day = now()->toDateString();
+        $row = FellowDayPlan::where('fellow_id', $fellow->id)->whereDate('day', $day)->first();
+        if (!$row) {
+            if ($tasks) {
+                FellowDayPlan::insertOrIgnore([['fellow_id' => $fellow->id, 'day' => $day, 'created_at' => now(), 'updated_at' => now(),
+                    'tasks' => json_encode(array_map(fn ($t) => ['key' => $t['key'], 'title' => $t['title'], 'done' => $t['done']], $tasks))]]);
+            }
+
+            return;
+        }
+        $done = collect($tasks)->where('done', true)->pluck('key')->all();
+        $kept = array_map(fn ($t) => ['done' => $t['done'] || in_array($t['key'], $done, true)] + $t, $row->tasks ?? []);
+        if ($kept !== $row->tasks) {
+            $row->update(['tasks' => $kept]);
+        }
+    }
+
+    /** Which kinds of activity (FellowActivityService) tick each task. */
+    protected const TICKS = [
+        'learn' => FellowActivityService::PROGRESS, 'review' => ['review'], 'practice' => ['practice'], 'talk' => ['speak'],
+        'words' => ['words'], 'base_camp' => ['base_camp', 'typing'],
+    ];
+
+    /**
+     * What happened yesterday and what it means: the tasks that were missed, the practice streak
+     * (ended, or at risk today) and what the weekly bar counts. Null when there is nothing to say.
+     *
+     * @return array{done: int, total: int, missed: string[], away: bool, streak_lost: int, streak_at_risk: int, bar: ?string}|null
+     */
+    public function yesterday(User $fellow, ?Track $track): ?array
+    {
+        if (!$track) {
+            return null;
+        }
+        $day = now()->subDay();
+        $plan = FellowDayPlan::where('fellow_id', $fellow->id)->whereDate('day', $day->toDateString())->first();
+        $kinds = FellowActivityDay::where('fellow_id', $fellow->id)->whereDate('day', $day->toDateString())->first()?->kinds ?? [];
+        // Away all day: only worth saying if they were already using the list before.
+        $away = !$plan && !$kinds && FellowDayPlan::where('fellow_id', $fellow->id)->whereDate('day', '<', $day->toDateString())->exists();
+
+        $tasks = collect($plan?->tasks ?? [])->map(fn ($t) => ['done' => $t['done'] || (bool) array_intersect(array_keys($kinds), self::TICKS[$t['key']] ?? [])] + $t);
+        $missed = $tasks->where('done', false)->pluck('title')->map(fn ($t) => self::short($t))->values()->all();
+
+        $practice = $this->practice->stats($fellow, $track);
+        $days = $this->practice->streakDays($fellow, $track);
+        $atRisk = $practice['practiced_today'] ? 0 : $practice['streak'];
+        $lost = !$practice['practiced_today'] && $practice['streak'] === 0 ? PracticeService::runEndingOn($days, now()->subDays(2)) : 0;
+
+        if (!$missed && !$away && !$lost && !$atRisk) {
+            return null;
+        }
+
+        return ['done' => $tasks->where('done', true)->count(), 'total' => $tasks->count(), 'missed' => $missed, 'away' => $away,
+            'streak_lost' => $lost, 'streak_at_risk' => $atRisk, 'bar' => ($missed || $away) ? $this->barLine($fellow) : null];
+    }
+
+    /** "Start your next lesson: X" → "Lesson: X", for the missed list. */
+    protected static function short(string $title): string
+    {
+        return trim(preg_replace('/^(Start your next lesson|Continue your lesson|Next lesson|Fix and send again):\s*/', 'Lesson: ', $title));
+    }
+
+    /** What the weekly bar does with days like yesterday: this week's need, or when counting starts. */
+    protected function barLine(User $fellow): ?string
+    {
+        $s = $this->standing->settings();
+        if (!$s['enabled']) {
+            return null;
+        }
+        $rules = "{$s['active_days']} active days, {$s['practice_days']} practice days and {$s['progress_actions']} curriculum " . ($s['progress_actions'] === 1 ? 'step' : 'steps') . ' a week';
+        if ($s['start']->isFuture()) {
+            return 'From ' . $s['start']->format('l j F') . ", the weekly bar counts days like this: {$rules}. Missing it brings a warning, then a " . number_format($s['fee']) . ' FCFA fee.';
+        }
+        $week = $this->standing->outlook($fellow);
+        if (!$week || $week['state'] === 'met') {
+            return null;
+        }
+
+        return $week['state'] === 'missed'
+            ? "This week's bar can't be met any more. That means {$week['stake']}."
+            : "This week you still need {$week['text']}. Missing it means {$week['stake']}.";
     }
 
     protected function task(string $key, string $icon, string $title, string $note, int $minutes, string $url, string $cta, bool $done): array

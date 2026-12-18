@@ -19,6 +19,10 @@
         @endif
     </div>
 
+    @if(!empty($yesterday))
+        <div class="mt-4">@include('partials.yesterday-note', ['yesterday' => $yesterday])</div>
+    @endif
+
     @if($today['hold'] === 'penalty')
         <div class="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
