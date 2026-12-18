@@ -83,7 +83,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 space-y-5">
             @forelse($bySkill as $skill => $items)
-                <div class="card p-5">
+                <div class="card p-5 scroll-mt-24" id="skill-{{ $skill }}">
                     <div class="flex items-center justify-between mb-3">
                         <h3 class="text-white font-semibold">{{ $skillLabels[$skill] ?? ucfirst($skill) }}</h3>
                         <span class="text-dark-400 text-xs">{{ $items->filter(fn ($c) => $solved->contains($c->id))->count() }} / {{ $items->count() }} solved</span>

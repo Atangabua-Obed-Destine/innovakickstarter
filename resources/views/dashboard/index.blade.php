@@ -612,6 +612,31 @@
                             Outstanding! You're in the top tier of talent.
                         @endif
                     </p>
+
+                    {{-- The road to the next level: finishing the route reaches Intern (CareerCapitalCalculator::curriculumFloor). --}}
+                    @if($trackExperience)
+                        @include('partials.track.styles')
+                        @php
+                            $internAt = (float) (\App\Models\AdminSetting::getTierThresholds()['intern'] ?? 25);
+                            $roadShare = $internAt > 0 ? min(1, app(\App\Services\CareerCapitalCalculator::class)->curriculumFloor($user, $trackExperience->track) / $internAt) : 0;
+                            $internTitle = $trackExperience->levelTitle(\App\Enums\Tier::INTERN);
+                        @endphp
+                        <div class="mt-5 text-left rounded-xl bg-dark-800/60 border border-dark-700/60 p-4" x-data="{ w: 0 }" x-init="setTimeout(() => w = {{ round($roadShare * 100) }}, 300)">
+                            @if($tier === 'rookie')
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="text-white font-medium">Your road to {{ $internTitle }}</span>
+                                    <span class="text-dark-300">{{ round($roadShare * 100) }}%</span>
+                                </div>
+                                <div class="tx-skill-bar mt-2"><span class="block h-full" style="transition: width 1s ease-out" :style="'width: ' + w + '%'"></span></div>
+                                <p class="text-dark-400 text-xs mt-2">Every finished lesson moves this bar. Finish your whole road and you become {{ $internTitle }}.</p>
+                                <a href="{{ route('today.next') }}" class="btn btn-primary btn-sm mt-3 w-full justify-center">Take the next step →</a>
+                            @elseif($tier !== 'elite')
+                                <p class="text-white text-sm font-medium">Next: {{ $trackExperience->levelTitle($tier === 'intern' ? \App\Enums\Tier::PROFESSIONAL : \App\Enums\Tier::ELITE) }}</p>
+                                <p class="text-dark-400 text-xs mt-1">The levels above {{ $internTitle }} come from mock interviews, approved presentations and work beyond the lessons.</p>
+                                <a href="{{ route('growth.index') }}" class="text-primary-400 hover:text-primary-300 text-sm mt-2 inline-block">How to step up →</a>
+                            @endif
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -760,21 +785,48 @@
             $c = $orientationRecord->commitment;
             $goalMonth = !empty($c['goal_month']) ? \Carbon\Carbon::createFromFormat('Y-m', $c['goal_month'])->format('F Y') : null;
         @endphp
-        <div class="card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-                <p class="text-dark-400 text-xs uppercase tracking-wider">✍️ My commitment</p>
-                <p class="text-white font-semibold mt-1">Becoming a {{ $c['goal_role'] ?? '' }}{{ $goalMonth ? ' by ' . $goalMonth : '' }}</p>
-                <p class="text-dark-400 text-sm">{{ $c['weekly_hours'] ?? '?' }} hours a week · ✉️ {{ $orientationRecord->letter_opened_at ? 'letter to your future self opened' : 'letter to your future self sealed until you finish the track' }}</p>
+        @php
+            $pace = app(\App\Services\GrowthService::class)->commitmentPace($user, $trackExperience->track, $c['goal_month'] ?? null);
+            $roadPercent = (int) round(100 * min(1, app(\App\Services\CareerCapitalCalculator::class)->curriculumFloor($user, $trackExperience->track) / max(1, (float) (\App\Models\AdminSetting::getTierThresholds()['intern'] ?? 25))));
+        @endphp
+        <div class="card p-5" x-data="{ letter: false }">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <p class="text-dark-400 text-xs uppercase tracking-wider">✍️ My commitment</p>
+                    <p class="text-white font-semibold mt-1">Becoming a {{ $c['goal_role'] ?? '' }}{{ $goalMonth ? ' by ' . $goalMonth : '' }}</p>
+                    <p class="text-dark-400 text-sm">{{ $c['weekly_hours'] ?? '?' }} hours a week ·
+                        @if($orientationRecord->letter_opened_at)
+                            ✉️ letter to your future self opened
+                        @else
+                            <button type="button" class="underline decoration-dotted underline-offset-2 hover:text-dark-200" @click="letter = !letter" :aria-expanded="letter">✉️ letter to your future self, sealed</button>
+                        @endif
+                    </p>
+                </div>
+                <a href="{{ route('curriculum.orientation') }}" class="btn-secondary whitespace-nowrap">View</a>
             </div>
-            <a href="{{ route('curriculum.orientation') }}" class="btn-secondary whitespace-nowrap">View</a>
+            @unless($orientationRecord->letter_opened_at)
+                <div x-show="letter" x-cloak x-transition class="mt-3 rounded-xl bg-dark-800/60 border border-dark-700/60 p-3 text-sm">
+                    <p class="text-dark-200">🔒 Your letter opens when you finish your road. You are <span class="text-white font-semibold">{{ $roadPercent }}%</span> of the way.</p>
+                    <div class="tx-skill-bar mt-2"><span style="width: {{ $roadPercent }}%"></span></div>
+                </div>
+            @endunless
+            <div class="mt-3 pt-3 border-t border-dark-700/60 text-sm">
+                @switch($pace['state'])
+                    @case('done') <p class="text-green-400">✓ Every lesson on your road is done.</p> @break
+                    @case('start') <p class="text-dark-300">⏱️ Finish a lesson this week and we can tell you if you are on pace{{ $goalMonth ? ' for ' . $goalMonth : '' }}.{{ $pace['need'] ? ' Your goal needs about ' . $pace['need'] . ' ' . Str::plural('lesson', $pace['need']) . ' a week.' : '' }}</p> @break
+                    @case('on') <p class="text-green-400">✅ On pace{{ $goalMonth ? ' for ' . $goalMonth : '' }}: at {{ rtrim(rtrim(number_format($pace['per_week'], 1), '0'), '.') }} {{ Str::plural('lesson', (int) ceil($pace['per_week'])) }} a week you finish around {{ $pace['finish']->format('F Y') }}.</p> @break
+                    @case('behind') <p class="text-amber-300">⚠️ At {{ rtrim(rtrim(number_format($pace['per_week'], 1), '0'), '.') }} {{ Str::plural('lesson', (int) ceil($pace['per_week'])) }} a week you finish around {{ $pace['finish']->format('F Y') }}, after your goal. About {{ $pace['need'] }} {{ Str::plural('lesson', $pace['need']) }} a week gets you there.</p> @break
+                @endswitch
+            </div>
         </div>
     @endif
     @if(count($trackSkills ?? []) >= 3)
-        @include('partials.track.skill-map', ['skills' => $trackSkills, 'experience' => $trackExperience])
+        @include('partials.track.skill-map', ['skills' => $trackSkills, 'experience' => $trackExperience, 'details' => app(\App\Services\SkillMapService::class)->details($user, $trackExperience->track)])
     @endif
 
     @php
-        $feedEvents = $trackExperience ? \App\Models\TrackFeedEvent::with('fellow:id,name')->where('track_id', $trackExperience->track->id)
+        $feedEvents = $trackExperience ? \App\Models\TrackFeedEvent::with('fellow:id,name')->withCount('kudos')
+            ->withExists(['kudos as given_kudos' => fn ($q) => $q->where('fellow_id', $user->id)])->where('track_id', $trackExperience->track->id)
             ->whereHas('fellow', fn ($q) => $q->where('show_in_track_feed', true))->latest()->limit(4)->get() : collect();
     @endphp
     @if($feedEvents->isNotEmpty())
@@ -785,10 +837,21 @@
             </div>
             <div class="space-y-2">
                 @foreach($feedEvents as $event)
-                    <div class="flex items-center gap-3 text-sm">
+                    <div class="flex items-center gap-3 text-sm" x-data="{ given: @js((bool) $event->given_kudos), count: {{ (int) $event->kudos_count }}, busy: false, pop: false }">
                         <span aria-hidden="true">{{ $event->icon() }}</span>
-                        <span class="text-dark-200 flex-1 min-w-0 truncate">{{ $event->title }}</span>
+                        <span class="text-dark-200 flex-1 min-w-0 truncate" title="{{ $event->title }}">{{ $event->title }}</span>
                         <span class="text-dark-500 text-xs flex-shrink-0">{{ $event->created_at->diffForHumans(null, true) }}</span>
+                        @if($event->fellow_id === $user->id)
+                            <span class="text-dark-400 text-xs flex-shrink-0 w-12 text-right" x-show="count > 0" x-text="'👏 ' + count"></span>
+                        @else
+                            <button type="button" class="flex-shrink-0 w-12 rounded-full border text-xs py-1 transition" :disabled="busy"
+                                    :class="given ? 'border-primary-500 text-primary-300 bg-primary-500/15' : 'border-dark-600 text-dark-300 hover:border-dark-400'"
+                                    :aria-pressed="given" aria-label="Give kudos to {{ explode(' ', trim($event->fellow?->name ?? 'them'))[0] }}"
+                                    @click="busy = true; fetch(@js(route('community.kudos', $event)), { method: 'POST', headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content } })
+                                        .then(r => r.json()).then(d => { given = d.given; count = d.count; if (d.given) { pop = true; setTimeout(() => pop = false, 350) } }).finally(() => busy = false)">
+                                <span class="inline-block transition-transform" :class="pop ? 'scale-150' : ''">👏</span><span x-show="count > 0" x-text="' ' + count"></span>
+                            </button>
+                        @endif
                     </div>
                 @endforeach
             </div>

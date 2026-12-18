@@ -203,6 +203,37 @@ class GrowthService
         ];
     }
 
+    /**
+     * Is the fellow on pace for the goal month they chose at orientation? Required lessons left on their road
+     * against how many they finished in the last four weeks.
+     *
+     * @return array{state: 'done'|'start'|'on'|'behind', left: int, per_week: float, finish: ?\Carbon\Carbon, need: ?int}
+     */
+    public function commitmentPace(User $fellow, Track $track, ?string $goalMonth): array
+    {
+        $required = TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)->where('is_required', true)->pluck('id');
+        $routes = app(PathwayService::class)->routes($fellow, $track);
+        $sets = $routes->isEmpty() ? collect([$required->flip()]) : $routes->map(fn ($ids) => $ids->only($required->all()));
+        $done = FellowCurriculumProgress::where('fellow_id', $fellow->id)->where('status', CurriculumStatus::COMPLETED->value)
+            ->whereIn('curriculum_activity_id', $required)->pluck('completed_at', 'curriculum_activity_id');
+        // Before a pathway is chosen: the longest road still ahead, so nothing looks shorter than it is.
+        $left = (int) $sets->map(fn ($ids) => $ids->keys()->reject(fn ($id) => $done->has($id))->count())->max();
+        $perWeek = round($done->filter(fn ($at) => $at && $at->gte(now()->subDays(28)))->count() / 4, 1);
+        $goalEnd = $goalMonth ? \Carbon\Carbon::createFromFormat('Y-m', $goalMonth)->endOfMonth() : null;
+        $weeksToGoal = $goalEnd ? max(1, (int) ceil(now()->diffInDays($goalEnd, false) / 7)) : null;
+        $need = $weeksToGoal ? (int) ceil($left / $weeksToGoal) : null;
+
+        if ($left === 0) {
+            return ['state' => 'done', 'left' => 0, 'per_week' => $perWeek, 'finish' => null, 'need' => null];
+        }
+        if ($perWeek <= 0) {
+            return ['state' => 'start', 'left' => $left, 'per_week' => 0.0, 'finish' => null, 'need' => $need];
+        }
+        $finish = now()->addDays((int) ceil(7 * $left / $perWeek));
+
+        return ['state' => !$goalEnd || $finish->lte($goalEnd) ? 'on' : 'behind', 'left' => $left, 'per_week' => $perWeek, 'finish' => $finish, 'need' => $need];
+    }
+
     /** Active days in each of the last four weeks (Monday to Sunday). */
     protected function pace(User $fellow): array
     {

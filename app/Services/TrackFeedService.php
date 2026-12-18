@@ -97,8 +97,18 @@ class TrackFeedService
         abort_if($event->fellow_id === $fellow->id, 422, "You can't give kudos to yourself.");
         $existing = TrackFeedKudo::where('event_id', $event->id)->where('fellow_id', $fellow->id)->first();
         $existing ? $existing->delete() : TrackFeedKudo::create(['event_id' => $event->id, 'fellow_id' => $fellow->id]);
+        $count = TrackFeedKudo::where('event_id', $event->id)->count();
 
-        return [!$existing, TrackFeedKudo::where('event_id', $event->id)->count()];
+        // Tell the person, once per giver and moment (taking kudos back and giving again doesn't send it twice).
+        if (!$existing && $event->fellow && \Illuminate\Support\Facades\Cache::add("kudos-told:{$event->id}:{$fellow->id}", 1, now()->addDays(60))) {
+            $first = explode(' ', trim($fellow->name))[0];
+            $what = \Illuminate\Support\Str::limit($event->title, 90);
+            \App\Models\Notification::send($event->fellow, \App\Models\Notification::TYPE_ACHIEVEMENT, "👏 {$first} gave you kudos", "For: {$what}",
+                ['action_url' => route('community.index'), 'action_label' => 'See your track']);
+            app(PushService::class)->send($event->fellow, "👏 {$first} gave you kudos", "For: {$what}", route('community.index'), 'kudos-' . $event->id);
+        }
+
+        return [!$existing, $count];
     }
 
     protected function firstName(?User $fellow): string

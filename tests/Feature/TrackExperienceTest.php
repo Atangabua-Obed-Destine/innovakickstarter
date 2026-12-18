@@ -92,6 +92,52 @@ class TrackExperienceTest extends TestCase
         $this->assertSame(0, $skills['statistics']['percent']);
     }
 
+    public function test_each_skill_opens_with_its_next_lesson_practice_and_what_employers_ask(): void
+    {
+        $this->m2->update(['unlock_after_milestone_id' => $this->m1->id]);
+        FellowCurriculumProgress::create(['fellow_id' => $this->fellow->id, 'curriculum_activity_id' => $this->lesson->id, 'status' => CurriculumStatus::COMPLETED, 'points_awarded' => 10, 'completed_at' => now()]);
+        \App\Models\PracticeChallenge::create(['track_id' => $this->track->id, 'slug' => 'py-1', 'title' => 'Loop it', 'skill' => 'python', 'kind' => 'quiz', 'difficulty' => 1,
+            'xp' => 10, 'prompt' => 'Q?', 'options' => ['a', 'b'], 'answer_index' => 0, 'sort' => 1, 'is_active' => true]);
+
+        $d = app(SkillMapService::class)->details($this->fellow, $this->track);
+
+        $this->assertSame('Sales Calculator', $d['python']['next']['title']);
+        $this->assertTrue($d['python']['next']['open']);
+        $this->assertSame(['Loops'], array_column($d['python']['built'], 'title'));
+        $this->assertSame(['total' => 1, 'solved' => 0], array_intersect_key($d['python']['practice'], ['total' => 1, 'solved' => 1]));
+        $this->assertStringEndsWith('#skill-python', $d['python']['practice']['url']);
+        $this->assertSame('Spread', $d['statistics']['next']['title']);
+        $this->assertFalse($d['statistics']['next']['open'], 'Chapter 2 is not open yet.');
+        $this->assertNull($d['statistics']['practice']);
+        $this->assertGreaterThan(0, $d['python']['market']['count'], 'Real adverts ask for Python.');
+        $this->assertGreaterThanOrEqual($d['python']['market']['count'], $d['python']['market']['of']);
+
+        $this->actingAs($this->fellow)->get(route('dashboard'))->assertOk()
+            ->assertSee('Tap a skill to see how to grow it')
+            ->assertSee('Next lesson for it')->assertSee('Open lesson')
+            ->assertSee('🔒 Opens with Chapter 2: Numbers that tell the truth')
+            ->assertSee('junior adverts we read asked for')
+            ->assertSee('✓ Loops')
+            ->assertSee('How to step up');
+
+        // The public portfolio stays a picture: nothing of the fellow's own to open.
+        $this->assertStringNotContainsString('Next lesson for it', view('partials.track.skill-map', ['skills' => app(SkillMapService::class)->forFellow($this->fellow, $this->track),
+            'experience' => TrackExperience::for($this->track)])->render());
+    }
+
+    public function test_the_commitment_says_whether_the_fellow_is_on_pace(): void
+    {
+        $growth = app(\App\Services\GrowthService::class);
+        $this->assertSame('start', $growth->commitmentPace($this->fellow, $this->track, now()->addMonths(6)->format('Y-m'))['state']);
+
+        FellowCurriculumProgress::create(['fellow_id' => $this->fellow->id, 'curriculum_activity_id' => $this->lesson->id, 'status' => CurriculumStatus::COMPLETED, 'points_awarded' => 10, 'completed_at' => now()->subDays(3)]);
+        $far = $growth->commitmentPace($this->fellow, $this->track, now()->addMonths(6)->format('Y-m'));
+        $this->assertSame(['on', 2], [$far['state'], $far['left']]);
+        $near = $growth->commitmentPace($this->fellow, $this->track, now()->format('Y-m'));
+        $this->assertSame('behind', $near['state'], 'One lesson in four weeks does not finish two more this month.');
+        $this->assertGreaterThanOrEqual(1, $near['need']);
+    }
+
     public function test_dashboard_and_curriculum_show_the_track_world(): void
     {
         FellowCurriculumProgress::create(['fellow_id' => $this->fellow->id, 'curriculum_activity_id' => $this->lesson->id, 'status' => CurriculumStatus::AVAILABLE]);

@@ -60,6 +60,15 @@ class TrackCommunityTest extends TestCase
         $this->postJson(route('community.kudos', $event))->assertOk()->assertJson(['given' => true, 'count' => 1]);
         $this->postJson(route('community.kudos', $event))->assertOk()->assertJson(['given' => false, 'count' => 0]);
         $this->actingAs($this->ada)->postJson(route('community.kudos', $event))->assertStatus(422);
+
+        // Ada is told once: taking kudos back and giving it again doesn't send it twice.
+        $this->actingAs($this->ben)->postJson(route('community.kudos', $event))->assertJson(['given' => true]);
+        $told = \App\Models\Notification::where('user_id', $this->ada->id)->where('title', '👏 Ben gave you kudos')->get();
+        $this->assertCount(1, $told);
+        $this->assertSame('For: Ada L. published a Brand post: Brand: Python Concepts Explained', $told[0]->message);
+
+        // And the dashboard feed has the kudos button.
+        $this->get(route('dashboard'))->assertOk()->assertSee('Give kudos to Ada', false);
     }
 
     public function test_fellows_can_hide_themselves_and_level_ups_are_shared(): void
