@@ -37,29 +37,71 @@
     @endif
 
     @if(($online['available'] ?? false))
-        <div class="card p-5 border border-primary-500/30">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        @php
+            $half = (int) (floor($online['balance'] / 2 / 100) * 100);
+            $startAmount = (int) old('amount', $online['balance']);
+        @endphp
+        <div class="card p-5 border border-primary-500/30"
+             x-data="{
+                busy: false,
+                amount: @js($startAmount),
+                balance: @js($online['balance']),
+                minimum: @js($online['minimum']),
+                pct: @js((float) $online['surcharge_percent']),
+                fmt(n) { return Number(n).toLocaleString('en-US') + ' FCFA' },
+                get n() { return Math.floor(Number(this.amount) || 0) },
+                get commission() { return Math.ceil(this.n * this.pct / 100) },
+                get charge() { return this.n + this.commission },
+                get left() { return this.balance - this.n },
+                get problem() {
+                    if (this.n < this.minimum) return 'The smallest online payment is ' + this.fmt(this.minimum) + '.';
+                    if (this.n > this.balance) return 'That is more than you owe. The balance is ' + this.fmt(this.balance) + '.';
+                    if (this.left > 0 && this.left < this.minimum) return 'That would leave only ' + this.fmt(this.left) + ', too little to pay online later. Pay the full ' + this.fmt(this.balance) + ', or at most ' + this.fmt(this.balance - this.minimum) + ' now.';
+                    return '';
+                },
+             }">
+            <h2 class="text-lg font-semibold text-white">Pay now with Mobile Money</h2>
+            <p class="text-dark-300 text-sm mt-1">
+                MTN Mobile Money or Orange Money. You can pay the whole balance or <strong class="text-white">only part of it now</strong>
+                and the rest later, in as many payments as you need.
+                Each payment is confirmed automatically, usually within a minute; no receipt upload needed.
+                @if($fee->billable_type === \App\Models\WeeklyStanding::class) The penalty hold is lifted once the whole penalty is paid. @endif
+            </p>
+            @if($online['sandbox'])
+                <p class="text-amber-400 text-xs mt-1">Test mode: no real money moves.</p>
+            @endif
+
+            <form method="POST" action="{{ route('fees.online.pay', $fee) }}" @submit="if (problem) { $event.preventDefault(); return } busy = true" class="mt-4 space-y-3">
+                @csrf
                 <div>
-                    <h2 class="text-lg font-semibold text-white">Pay now with Mobile Money</h2>
-                    <p class="text-dark-300 text-sm mt-1">
-                        MTN Mobile Money or Orange Money. You will pay
-                        <strong class="text-white">{{ number_format($online['charge']) }} FCFA</strong>@if($online['surcharge'] > 0)
-                            ({{ number_format($online['fee_amount']) }} FCFA + {{ number_format($online['surcharge']) }} FCFA payment commission)@endif.
-                        The payment is confirmed automatically, usually within a minute; no receipt upload needed.
-                        @if($fee->billable_type === \App\Models\WeeklyStanding::class) Paying clears the penalty hold. @endif
+                    <label for="pay-amount" class="block text-sm font-medium text-dark-200 mb-1">How much do you want to pay now? (FCFA)</label>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                        <input id="pay-amount" type="number" name="amount" x-model="amount" min="{{ $online['minimum'] }}" max="{{ $online['balance'] }}" step="1" inputmode="numeric" required
+                               class="form-input w-full sm:w-56 font-medium" aria-describedby="pay-amount-help">
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <button type="button" class="px-3 py-1.5 rounded-full border border-dark-600 text-dark-200 hover:border-primary-500 hover:text-white"
+                                    :class="n === balance && 'border-primary-500 text-white'" @click="amount = balance">All: {{ number_format($online['balance']) }}</button>
+                            @if($half >= $online['minimum'] && $half <= $online['largest_part'])
+                                <button type="button" class="px-3 py-1.5 rounded-full border border-dark-600 text-dark-200 hover:border-primary-500 hover:text-white"
+                                        :class="n === {{ $half }} && 'border-primary-500 text-white'" @click="amount = {{ $half }}">Half: {{ number_format($half) }}</button>
+                            @endif
+                        </div>
+                    </div>
+                    @error('amount')<p class="text-red-400 text-xs mt-1">{{ $message }}</p>@enderror
+                    <p id="pay-amount-help" class="text-xs mt-1" :class="problem ? 'text-red-400' : 'text-dark-400'">
+                        <span x-show="problem" x-text="problem"></span>
+                        <span x-show="!problem">
+                            <span x-show="commission > 0" x-text="'You will pay ' + fmt(charge) + ' (' + fmt(n) + ' + ' + fmt(commission) + ' payment commission). '">@if($online['surcharge'] > 0)You will pay {{ number_format($online['charge']) }} FCFA ({{ number_format($online['fee_amount']) }} FCFA + {{ number_format($online['surcharge']) }} FCFA payment commission). @endif</span>
+                            <span x-show="left > 0">Left to pay after this: <span x-text="fmt(left)"></span>.</span>
+                            <span x-show="left === 0">This pays the whole fee.</span>
+                        </span>
                     </p>
-                    @if($online['sandbox'])
-                        <p class="text-amber-400 text-xs mt-1">Test mode: no real money moves.</p>
-                    @endif
                 </div>
-                <form method="POST" action="{{ route('fees.online.pay', $fee) }}" x-data="{ busy: false }" @submit="busy = true" class="shrink-0">
-                    @csrf
-                    <button type="submit" class="btn btn-primary" :disabled="busy">
-                        <span x-show="!busy">Pay {{ number_format($online['charge']) }} FCFA</span>
-                        <span x-show="busy" style="display:none">Opening the payment page…</span>
-                    </button>
-                </form>
-            </div>
+                <button type="submit" class="btn btn-primary" :disabled="busy || !!problem">
+                    <span x-show="!busy" x-text="'Pay ' + fmt(charge)">Pay {{ number_format($online['charge']) }} FCFA</span>
+                    <span x-show="busy" style="display:none">Opening the payment page…</span>
+                </button>
+            </form>
             @if($openLink)
                 <p class="text-dark-400 text-xs mt-3">
                     You started a payment {{ $openLink->created_at->diffForHumans() }}.

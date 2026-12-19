@@ -260,4 +260,79 @@ class FapshiPaymentTest extends TestCase
 
         $this->actingAs($this->admin)->get(route('admin.integrations.index'))->assertOk()->assertSee('Fapshi (Mobile Money)')->assertSee(route('payments.fapshi.webhook'));
     }
+
+    /** Fapshi fake that hands out a new transId per payment and confirms whatever amount was asked. */
+    protected function fakeFapshiPerPayment(): void
+    {
+        $n = 0;
+        $asked = [];
+        Http::fake(function (HttpRequest $r) use (&$n, &$asked) {
+            if (str_ends_with($r->url(), '/initiate-pay')) {
+                $n++;
+                $asked['TXN' . $n] = [$r['amount'], $r['externalId']];
+
+                return Http::response(['message' => 'Request successful', 'link' => 'https://checkout.fapshi.com/link/' . $n, 'transId' => 'TXN' . $n], 200);
+            }
+            $id = basename(parse_url($r->url(), PHP_URL_PATH));
+            [$amount, $external] = $asked[$id];
+
+            return Http::response(['status' => 'SUCCESSFUL', 'amount' => $amount, 'externalId' => $external, 'transId' => $id, 'medium' => 'mobile money'], 200);
+        });
+    }
+
+    public function test_a_fellow_can_pay_part_of_a_fee_and_the_rest_later(): void
+    {
+        $this->fakeFapshiPerPayment();
+        $penalty = $this->penaltyFor($this->fellow, 1000);
+        $this->penalty->delete();
+
+        $this->actingAs($this->fellow)->get(route('fees.show', $penalty))->assertOk()
+            ->assertSee('only part of it now', false)->assertSee('How much do you want to pay now?')
+            ->assertSee('Half: 500')->assertSee('Pay 1,000 FCFA');
+
+        $this->actingAs($this->fellow)->post(route('fees.online.pay', $penalty), ['amount' => '400'])
+            ->assertRedirect('https://checkout.fapshi.com/link/1');
+        $first = FapshiTransaction::sole();
+        $this->assertSame(400.0, (float) $first->fee_amount);
+        Http::assertSent(fn (HttpRequest $r) => str_ends_with($r->url(), '/initiate-pay') && $r['amount'] === 400);
+
+        $this->actingAs($this->fellow)->get(route('fees.online.return', $first))->assertOk()
+            ->assertSee('Payment received')->assertSee('600 FCFA')->assertSee('The hold stays until the whole penalty is paid');
+        $penalty->refresh();
+        $this->assertSame(Fee::STATUS_PARTIALLY_PAID, $penalty->status);
+        $this->assertSame(600.0, (float) $penalty->balance);
+        $this->assertTrue(app(StandingService::class)->onHold($this->fellow));
+        $this->assertStringContainsString('600 FCFA is still left', Notification::where('user_id', $this->fellow->id)->latest('id')->value('message'));
+
+        // The rest, in a second payment.
+        $this->actingAs($this->fellow)->get(route('fees.show', $penalty))->assertOk()->assertSee('Pay 600 FCFA');
+        $this->actingAs($this->fellow)->post(route('fees.online.pay', $penalty), ['amount' => '600'])
+            ->assertRedirect('https://checkout.fapshi.com/link/2');
+        $second = FapshiTransaction::latest('id')->first();
+        app(\App\Services\Payment\FeeGatewayPayment::class)->syncFromProvider($second);
+
+        $this->assertSame(Fee::STATUS_PAID, $penalty->fresh()->status);
+        $this->assertSame(2, FeePayment::where('fee_id', $penalty->id)->count());
+        $this->assertFalse(app(StandingService::class)->onHold($this->fellow));
+    }
+
+    public function test_part_payment_amounts_that_cannot_work_are_refused(): void
+    {
+        $this->fakeFapshi(['status' => 'CREATED']);
+
+        foreach ([
+            '50' => 'The smallest online payment is 100 FCFA',
+            '600' => 'That is more than you owe',
+            '450' => 'too little to pay online later',
+        ] as $amount => $why) {
+            $this->actingAs($this->fellow)->post(route('fees.online.pay', $this->penalty), ['amount' => $amount])
+                ->assertRedirect(route('fees.show', $this->penalty))
+                ->assertSessionHas('warning', fn ($w) => str_contains($w, $why));
+        }
+        $this->actingAs($this->fellow)->post(route('fees.online.pay', $this->penalty), ['amount' => '1 000.5'])
+            ->assertSessionHasErrors('amount');
+
+        $this->assertSame(0, FapshiTransaction::count());
+        Http::assertNothingSent();
+    }
 }

@@ -39,7 +39,10 @@
 
         @if($status === 'successful')
             <p class="text-dark-300 text-sm mt-5">
-                @if($onHold)
+                @if($fee && $fee->balance > 0 && $fee->status !== \App\Models\Fee::STATUS_WAIVED)
+                    You paid part of this fee. <strong class="text-white">{{ number_format((float) $fee->balance) }} FCFA</strong> is still left to pay; you can pay it from the fee page whenever you are ready.
+                    @if($fee->billable_type === \App\Models\WeeklyStanding::class) The hold stays until the whole penalty is paid. @endif
+                @elseif($onHold)
                     You still have another penalty to pay before the hold is lifted.
                 @elseif($fee?->billable_type === \App\Models\WeeklyStanding::class)
                     The hold is lifted: you can start and submit activities again.

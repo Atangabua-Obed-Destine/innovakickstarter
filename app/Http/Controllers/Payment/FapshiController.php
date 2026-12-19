@@ -28,9 +28,15 @@ class FapshiController extends Controller
     {
         abort_unless((int) $fee->fellow_id === (int) $request->user()->id, 403);
 
-        $result = $this->gateway->initiate($fee, $request->user());
+        // Fellows may pay part of a fee; no amount means the whole balance.
+        $request->validate(['amount' => ['nullable', 'integer', 'min:1']], [
+            'amount.integer' => 'Enter the amount in whole francs, without spaces or dots.',
+        ]);
+        $amount = $request->filled('amount') ? (int) $request->input('amount') : null;
+
+        $result = $this->gateway->initiate($fee, $request->user(), $amount);
         if (!$result['ok']) {
-            return redirect()->route('fees.show', $fee)->with('warning', $result['error']);
+            return redirect()->route('fees.show', $fee)->with('warning', $result['error'])->withInput();
         }
 
         return redirect()->away($result['link']);

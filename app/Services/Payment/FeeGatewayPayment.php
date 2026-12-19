@@ -32,19 +32,25 @@ class FeeGatewayPayment
         protected FeeService $fees,
     ) {}
 
-    /** Whether the fellow can be offered online payment for this fee, and what it would cost. */
-    public function quote(Fee $fee): array
+    /**
+     * Whether the fellow can be offered online payment for this fee, and what
+     * it would cost. $amount is the part of the balance the fellow chose to
+     * pay now (null = the whole balance): fellows may pay a fee in parts.
+     */
+    public function quote(Fee $fee, ?int $amount = null): array
     {
-        $base = (int) ceil(max(0, (float) $fee->balance));
+        $balance = (int) ceil(max(0, (float) $fee->balance));
+        $minimum = $this->client->minimumAmount();
+        $base = $amount ?? $balance;
         $surcharge = (int) ceil($base * $this->client->surchargePercent() / 100);
         $blocker = $this->client->blocker();
         $gatewayOn = $blocker === null;
 
         if ($blocker === null) {
             $blocker = match (true) {
-                in_array($fee->status, [Fee::STATUS_PAID, Fee::STATUS_WAIVED], true) || $base <= 0 => 'Nothing is owed on this fee.',
-                $base < $this->client->minimumAmount() => 'Online payment needs at least ' . $this->client->minimumAmount() . ' FCFA. Upload a receipt instead.',
-                default => null,
+                in_array($fee->status, [Fee::STATUS_PAID, Fee::STATUS_WAIVED], true) || $balance <= 0 => 'Nothing is owed on this fee.',
+                $balance < $minimum => 'Online payment needs at least ' . $minimum . ' FCFA. Upload a receipt instead.',
+                default => $this->amountProblem($balance, $base, $minimum),
             };
         }
 
@@ -53,6 +59,11 @@ class FeeGatewayPayment
             'blocker' => $blocker,
             // Online payment works in general but not for this fee: worth telling the fellow why.
             'gateway_on' => $gatewayOn,
+            'balance' => $balance,
+            'minimum' => $minimum,
+            // The most a part payment may be while leaving enough to pay online later.
+            'largest_part' => max(0, $balance - $minimum),
+            'surcharge_percent' => $this->client->surchargePercent(),
             'fee_amount' => $base,
             'surcharge' => $surcharge,
             'charge' => $base + $surcharge,
@@ -60,16 +71,30 @@ class FeeGatewayPayment
         ];
     }
 
+    /** Why this part payment can't be made, or null when it can. */
+    protected function amountProblem(int $balance, int $amount, int $minimum): ?string
+    {
+        $fcfa = fn (int $n) => number_format($n) . ' FCFA';
+
+        return match (true) {
+            $amount < $minimum => 'The smallest online payment is ' . $fcfa($minimum) . '.',
+            $amount > $balance => 'That is more than you owe. The balance is ' . $fcfa($balance) . '.',
+            $amount < $balance && $balance - $amount < $minimum => 'That would leave only ' . $fcfa($balance - $amount)
+                . ', too little to pay online later. Pay the full ' . $fcfa($balance) . ', or at most ' . $fcfa($balance - $minimum) . ' now.',
+            default => null,
+        };
+    }
+
     /**
-     * Start (or resume) a payment. ['ok' => true, 'link' => ..., 'transaction' => ...]
+     * Start (or resume) a payment of $amount FCFA (null = the whole balance). ['ok' => true, 'link' => ..., 'transaction' => ...]
      * or ['ok' => false, 'error' => message for the fellow].
      */
-    public function initiate(Fee $fee, User $fellow): array
+    public function initiate(Fee $fee, User $fellow, ?int $amount = null): array
     {
         if ((int) $fee->fellow_id !== (int) $fellow->id) {
             return $this->refuse('This fee is not yours.');
         }
-        $quote = $this->quote($fee);
+        $quote = $this->quote($fee, $amount);
         if (!$quote['available']) {
             return $this->refuse($quote['blocker']);
         }
@@ -285,7 +310,8 @@ class FeeGatewayPayment
             $cleared = $fee->billable_type === \App\Models\WeeklyStanding::class && $fee->status === Fee::STATUS_PAID;
             Notification::send($fellow, Notification::TYPE_ACHIEVEMENT, '✅ Payment received',
                 'We received your Mobile Money payment of ' . number_format((float) $transaction->charged_amount) . ' FCFA for "' . $fee->title . '".'
-                . ($cleared ? ' Your penalty is paid: if nothing else is owed, the hold is lifted and you can start and submit activities again.' : ''),
+                . ($cleared ? ' Your penalty is paid: if nothing else is owed, the hold is lifted and you can start and submit activities again.' : '')
+                . ((float) $fee->balance > 0 && $fee->status !== Fee::STATUS_WAIVED ? ' ' . number_format((float) $fee->balance) . ' FCFA is still left to pay on this fee.' : ''),
                 ['action_url' => route('fees.show', $fee), 'action_label' => 'See the receipt']);
         } catch (\Throwable $e) {
             report($e);
