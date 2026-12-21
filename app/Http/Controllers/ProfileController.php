@@ -124,7 +124,7 @@ class ProfileController extends Controller
 
         // Get available tracks for fellows
         $tracks = $user->hasRole('fellow') 
-            ? Track::where('is_active', true)->get()
+            ? Track::openForEnrollment()->orderBy('order')->get()
             : collect();
 
         return view('profile.complete', [
@@ -151,7 +151,12 @@ class ProfileController extends Controller
                 'headline' => ['required', 'string', 'max:150'],
                 'linkedin_url' => ['required', 'url', 'regex:/linkedin\.com/'],
                 'skills' => ['required', 'array', 'min:3', 'max:20'],
-                'track_id' => ['required', 'exists:tracks,id'],
+                // Only tracks with lessons, or the one the fellow is already on.
+                'track_id' => ['required', \Illuminate\Validation\Rule::in(
+                    Track::openForEnrollment()->pluck('id')
+                        ->merge($user->fellowTracks()->pluck('track_id'))
+                        ->map(fn ($id) => (string) $id)->unique()->values()->all()
+                )],
             ]);
         }
 

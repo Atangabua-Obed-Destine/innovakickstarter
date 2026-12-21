@@ -96,9 +96,9 @@
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-dark-400">
                 <p>&copy; {{ date('Y') }} I-NNOVA CMR. All rights reserved.</p>
                 <div class="flex items-center gap-6">
-                    <a href="#" class="hover:text-dark-100 transition-colors">Privacy Policy</a>
-                    <a href="#" class="hover:text-dark-100 transition-colors">Terms of Service</a>
-                    <a href="#" class="hover:text-dark-100 transition-colors">Contact</a>
+                    <a href="{{ url('/') }}" class="hover:text-dark-100 transition-colors">Home</a>
+                    <a href="{{ route('attestation.lookup') }}" class="hover:text-dark-100 transition-colors">Verify an attestation</a>
+                    <a href="mailto:{{ \App\Models\AdminSetting::get('attestation_org_email', 'contact@i-nnovacmr.com') }}" class="hover:text-dark-100 transition-colors">Contact</a>
                 </div>
             </div>
         </footer>

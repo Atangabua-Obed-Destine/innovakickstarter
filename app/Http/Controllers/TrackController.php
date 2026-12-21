@@ -23,7 +23,7 @@ class TrackController extends Controller
      */
     public function index(): View
     {
-        $tracks = Track::where('is_active', true)->get();
+        $tracks = Track::openForEnrollment()->orderBy('order')->get();
 
         return view('tracks.index', [
             'tracks' => $tracks,
@@ -37,7 +37,8 @@ class TrackController extends Controller
     {
         $user = auth()->user();
 
-        $tracks = Track::where('is_active', true)
+        $tracks = Track::openForEnrollment()
+            ->orderBy('order')
             ->withCount('fellows')
             ->get();
 
@@ -72,6 +73,9 @@ class TrackController extends Controller
 
         $user = $request->user();
         $track = Track::findOrFail($validated['track_id']);
+        if (!Track::openForEnrollment()->whereKey($track->id)->exists()) {
+            return back()->with('error', 'This track is not open yet. Please choose one of the tracks shown.');
+        }
 
         // Check if already enrolled (any status)
         $existingEnrollment = FellowTrack::where('fellow_id', $user->id)

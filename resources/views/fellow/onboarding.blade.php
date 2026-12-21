@@ -541,7 +541,7 @@
                     $goalOptions = [
                         ['icon' => '🎓', 'value' => 'first_internship', 'label' => 'Land my first internship',      'desc' => 'You\'re a student or fresh grad looking for real work experience.'],
                         ['icon' => '💼', 'value' => 'first_job',        'label' => 'Land my first full-time job',   'desc' => 'You\'re ready for an entry-level role and need something to prove you\'re hire-ready.'],
-                        ['icon' => '🔄', 'value' => 'career_switch',    'label' => 'Switch to tech (or a new track)','desc' => 'You\'re moving from another field or pivoting between engineering / product / design.'],
+                        ['icon' => '🔄', 'value' => 'career_switch',    'label' => 'Switch to tech (or a new track)','desc' => 'You\'re moving from another field or switching from one tech field to another.'],
                         ['icon' => '🚀', 'value' => 'promotion',        'label' => 'Grow in my current job',         'desc' => 'You want a promotion, senior title, or bigger scope where you already work.'],
                         ['icon' => '💵', 'value' => 'freelance',        'label' => 'Freelance & earn on the side',   'desc' => 'You want paying clients and repeatable freelance gigs.'],
                         ['icon' => '🛠️', 'value' => 'startup',          'label' => 'Launch my own product',          'desc' => 'You\'re building (or want to build) your own app, agency or startup.'],

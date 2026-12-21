@@ -237,6 +237,16 @@ class Track extends Model
     }
 
     /**
+     * Tracks a fellow can choose: active and with a curriculum to follow.
+     * Active tracks without lessons stay assignable by admins but are not offered.
+     */
+    public function scopeOpenForEnrollment($query)
+    {
+        return $query->where('is_active', true)
+            ->whereHas('curriculumActivities', fn ($q) => $q->where('is_active', true));
+    }
+
+    /**
      * Scope to featured tracks.
      */
     public function scopeFeatured($query)
