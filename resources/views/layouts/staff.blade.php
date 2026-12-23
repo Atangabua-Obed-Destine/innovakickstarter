@@ -27,6 +27,7 @@
     <style>[x-cloak] { display: none !important; }</style>
 </head>
 <body class="antialiased" x-data="{ sidebarOpen: false }">
+@include('partials.going')
     <!-- Impersonation Banner -->
     @if(session()->has('impersonate_original_id'))
         <div class="bg-primary-600 text-white px-4 py-2 flex items-center justify-between z-50 relative">

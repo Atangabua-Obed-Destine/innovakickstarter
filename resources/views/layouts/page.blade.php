@@ -19,6 +19,7 @@
     <style>[x-cloak] { display: none !important; }</style>
 </head>
 <body class="portal portal--open antialiased @yield('tone')" x-data>
+@include('partials.going', ['kick' => true])
 @include('portal.icons')
 <header class="open-top"><a href="{{ route('home') }}">@include('portal.i', ['i' => 'logo'])<b>I-NNOVA Kickstarter</b></a>@yield('top')</header>
 <main class="main__in" id="main">@yield('content')</main>

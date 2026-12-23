@@ -41,6 +41,7 @@
     @vite(['resources/css/landing.css', 'resources/js/landing.js'])
 </head>
 <body>
+@include('partials.going', ['kick' => true])
 <a class="skip" href="#main">Skip to the content</a>
 @include('landing.icons')
 

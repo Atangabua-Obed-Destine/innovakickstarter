@@ -123,6 +123,23 @@ class FellowPortalTest extends TestCase
         }
     }
 
+    public function test_every_kind_of_page_shows_that_something_is_loading(): void
+    {
+        foreach ([route('login'), url('/')] as $page) {
+            $this->get($page)->assertOk()->assertSee('id="going"', false);
+        }
+        $this->actingAs($this->fellow)->get(route('curriculum.index'))->assertOk()->assertSee('id="going"', false);
+        $admin = User::factory()->create(['profile_completed_at' => now(), 'role' => 'admin', 'is_active' => true]);
+        $admin->assignRole('admin');
+        $this->actingAs($admin)->get(route('admin.tracks.index'))->assertOk()->assertSee('id="going"', false);
+    }
+
+    /** It once stood inside the folded box of key words, where nobody could see it. */
+    public function test_the_window_of_a_key_word_belongs_to_the_page(): void
+    {
+        $this->assertStringContainsString('document.body.append(pop)', file_get_contents(resource_path('views/partials/lesson/key-words.blade.php')));
+    }
+
     public function test_the_quick_search_knows_the_lessons_and_which_are_open(): void
     {
         $open = $this->lesson(['title' => 'Clean the sales table']);

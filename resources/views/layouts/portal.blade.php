@@ -46,6 +46,7 @@
     <style>[x-cloak] { display: none !important; }</style>
 </head>
 <body class="portal antialiased {{ \App\Support\Portal::tone($myTrack?->name) }}" x-data>
+@include('partials.going', ['kick' => true])
 <a class="skip" href="#main">Skip to the content</a>
 @include('portal.icons')
 

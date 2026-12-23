@@ -18,6 +18,7 @@
     @vite(['resources/css/door.css', 'resources/js/door.js'])
 </head>
 <body class="door">
+@include('partials.going', ['kick' => true])
 <a class="skip" href="#main">Skip to the content</a>
 @include('landing.icons')
 @if(session()->has('impersonate_original_id') && auth()->check())

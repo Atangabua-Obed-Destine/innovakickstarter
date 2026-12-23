@@ -85,7 +85,9 @@
         });
     }
 
+    // The box above is folded most of the time, and nothing inside a folded box can be seen: the window belongs to the page.
     const pop = document.getElementById('gl-pop');
+    document.body.append(pop);
     let current = null;
     function show(btn) {
         const w = info[btn.dataset.k]; if (!w) return;
@@ -101,7 +103,9 @@
         const r = btn.getBoundingClientRect();
         const width = pop.offsetWidth;
         pop.style.left = Math.max(12, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - width - 12)) + 'px';
-        pop.style.top = (window.scrollY + r.bottom + 8) + 'px';
+        // Under the word, or above it when the bottom bar or the edge of the screen is in the way.
+        const bar = document.querySelector('.bar')?.offsetHeight || 0, below = r.bottom + 8 + pop.offsetHeight <= innerHeight - bar - 8;
+        pop.style.top = (window.scrollY + (below || r.top < pop.offsetHeight + 90 ? r.bottom + 8 : r.top - pop.offsetHeight - 8)) + 'px';
     }
     function hide() { pop.hidden = true; current = null; }
     document.addEventListener('click', e => {
