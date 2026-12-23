@@ -116,7 +116,7 @@ class CoachService
         $days = (int) $p->updated_at->copy()->startOfDay()->diffInDays(now()->startOfDay());
         $since = $days === 0 ? 'earlier today' : ($days === 1 ? 'yesterday' : "{$days} days ago");
 
-        return $this->say('paused', 'act', $days >= 2 ? 85 : 60, "Continue at step {$at['n']} of {$at['total']}", "You stopped there {$since} in \"{$this->title($p)}\". Next: " . Str::limit(trim((string) preg_replace('/\s*\bCheck:.*$/s', '', $at['next'])), 100, '…', true),
+        return $this->say('paused', 'act', $days >= 2 ? 85 : 60, "Continue at {$at['at']}", "You stopped there {$since} in \"{$this->title($p)}\". Next: " . Str::limit(trim((string) preg_replace('/\s*\bCheck:.*$/s', '', $at['next'])), 100, '…', true),
             route('curriculum.activity.show', $p->curriculumActivity) . '#step-' . $at['key'], 'Take me there');
     }
 
@@ -372,7 +372,7 @@ class CoachService
             $p = $mine()->where('status', CurriculumStatus::IN_PROGRESS->value)->latest('updated_at')->first();
             $at = $p ? self::place($p) : null;
 
-            return ['text' => "You were away for {$away} days. Nothing is lost: " . ($at && $at['next'] && $p->checked_steps ? "step {$at['n']} of \"{$this->title($p)}\" is where you left it." : 'your work is where you left it.'), 'cheer' => false];
+            return ['text' => "You were away for {$away} days. Nothing is lost: " . ($at && $at['next'] && $p->checked_steps ? "{$at['name']} of \"{$this->title($p)}\" is where you left it." : 'your work is where you left it.'), 'cheer' => false];
         }
         $done = $mine()->where('status', CurriculumStatus::COMPLETED->value)->where('completed_at', '>=', now()->subDays(2))->latest('completed_at')->first();
         if ($done) {
@@ -391,7 +391,8 @@ class CoachService
      */
     public static function place(FellowCurriculumProgress $p): ?array
     {
-        $steps = collect(LessonSteps::parse($p->curriculumActivity?->instructions) ?? [])->where('kind', 'steps')->flatMap(fn ($s) => $s['items'])->values();
+        $lists = collect(LessonSteps::parse($p->curriculumActivity?->instructions) ?? [])->where('kind', 'steps');
+        $steps = $lists->flatMap(fn ($s) => $s['items'])->values();
         if ($steps->isEmpty()) {
             return null;
         }
@@ -400,8 +401,10 @@ class CoachService
         $last = $steps->keys()->last(fn ($i) => isset($done[$steps[$i]['key']])) ?? -1;
         $i = $steps->keys()->first(fn ($i) => $i > $last && !isset($done[$steps[$i]['key']])) ?? $steps->search(fn ($s) => !isset($done[$s['key']]));
 
-        return $i === false ? ['n' => $steps->count(), 'total' => $steps->count(), 'key' => null, 'next' => null]
-            : ['n' => $i + 1, 'total' => $steps->count(), 'key' => str_replace(':', '-', $steps[$i]['key']), 'next' => $steps[$i]['plain']];
+        // "step 4 of 9" only when the lesson has one list. With several, the step is named by its part: "Part 2, question 3".
+        return $i === false ? ['n' => $steps->count(), 'total' => $steps->count(), 'key' => null, 'next' => null, 'name' => null, 'at' => null]
+            : ['n' => $i + 1, 'total' => $steps->count(), 'key' => str_replace(':', '-', $steps[$i]['key']), 'next' => $steps[$i]['plain'], 'name' => $steps[$i]['name'],
+                'at' => $steps[$i]['name'] . ($lists->count() === 1 && str_starts_with($steps[$i]['name'], 'step ') ? " of {$steps->count()}" : '')];
     }
 
     /** The marking part with the lowest score, when it is clearly low. */

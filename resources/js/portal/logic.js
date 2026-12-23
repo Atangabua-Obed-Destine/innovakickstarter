@@ -90,6 +90,18 @@ export function nextStep(steps, ticked) {
     return steps.find((k, i) => i > last && !ticked.includes(k)) ?? steps.find((k) => !ticked.includes(k)) ?? null;
 }
 
+/** Is a question of the lesson answered? Something is written, and a rating has its number. "I don't know" is an answer. (The same rule: LessonAnswers::done.) */
+export const answered = (how, a) => !!String(a?.text ?? '').trim() && (how !== 'rating' || !!a.rate);
+
+/**
+ * Text that was typed on this device but never confirmed, next to what the server has: is it the one to keep? Yes when
+ * the server still has what it had when the typing began; after a change somewhere else, the longer text wins.
+ */
+export function whichText(server, mine) {
+    if (!mine || (mine.text === server.text && (mine.rate ?? null) === (server.rate ?? null))) return false;
+    return mine.from === JSON.stringify(server) || String(mine.text ?? '').length >= server.text.length;
+}
+
 /**
  * What the page can tell about a link before it is sent, without opening it. The commonest slips: a page that only
  * works on the fellow's own computer, the whole repository where one commit is asked, the profile instead of the post.

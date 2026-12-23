@@ -122,3 +122,21 @@ test('questions show code as code and stay safe', () => {
     assert.equal(L.coded('Which prints `<b>`? **Two**'), 'Which prints <code>&lt;b&gt;</code>? <b>Two</b>');
     assert.equal(L.coded(undefined), '');
 });
+
+test('a question is answered when something is written, and a rating has its number too', () => {
+    assert.equal(L.answered('answer', { text: "I don't know yet." }), true);
+    assert.equal(L.answered('answer', { text: '  \n' }), false);
+    assert.equal(L.answered('answer', undefined), false);
+    assert.equal(L.answered('rating', { text: 'I use it at work', rate: null }), false);
+    assert.equal(L.answered('rating', { text: '', rate: 4 }), false);
+    assert.equal(L.answered('rating', { text: 'I use it at work', rate: 4 }), true);
+});
+
+test('text that never arrived comes back, but does not write over something newer', () => {
+    const server = { text: 'It fell by 25%', rate: null };
+    assert.equal(L.whichText(server, { text: 'It fell by 25%', rate: null, from: '{}' }), false); // it did arrive
+    assert.equal(L.whichText(server, { text: 'No', rate: null, from: JSON.stringify(server) }), true); // changed here, from what the server has
+    assert.equal(L.whichText(server, { text: 'It fell', rate: null, from: '{"text":"","rate":null}' }), false); // longer on the other device
+    assert.equal(L.whichText(server, { text: 'It fell by 25%, from 40 to 30', rate: null, from: '{"text":"","rate":null}' }), true);
+    assert.equal(L.whichText(server, null), false);
+});

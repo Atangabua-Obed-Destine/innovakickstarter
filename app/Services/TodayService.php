@@ -232,7 +232,7 @@ class TodayService
         return match (true) {
             !$at => Str::ucfirst($where) . '.',
             $at['next'] === null => 'All steps are ticked. Check your work once and send it.',
-            default => "Step {$at['n']} of {$at['total']}, {$where}.",
+            default => Str::ucfirst($at['at']) . ", {$where}.",
         };
     }
 

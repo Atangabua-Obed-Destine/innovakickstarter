@@ -20,6 +20,12 @@
     $oldFiles = array_values((array) $current?->evidence_files);
     $labNeeded = ($lab['required'] ?? false) && $lab['summary'] && $lab['summary']['found'] < $lab['summary']['total'];
 
+    // Questions answered inside the lesson: they are the written work, or a part of it.
+    $questions = \App\Support\LessonAnswers::parts($activity);
+    $allWriting = $questions && \App\Support\LessonAnswers::areAll($activity);
+    $own = isset($current?->evidence['answers']) ? ($current->evidence['own_text'] ?? '') : $current?->evidence_text;
+    $before = $questions && filled($own) && !isset($current?->evidence['answers']) && \App\Support\LessonAnswers::count($activity, $progress->answers)[0] === 0; // sent before the lesson had boxes
+
     $measured = collect($asked)->every(fn ($t) => $t['result']['whole'] ?? false);
     $asks = array_values(array_filter([
         $asked ? ['key' => 'portal', 'name' => implode(' and ', array_column($asked, 'name')), 'must' => false] : null,
@@ -28,19 +34,20 @@
         $form['live'] ? ['key' => 'live', 'name' => $form['live']['name'], 'must' => false] : null,
         $itch ? ['key' => 'itch', 'name' => 'Your itch.io page', 'must' => true] : null,
         $contract ? ['key' => 'api', 'name' => 'Address of your API', 'must' => true] : null,
-        $form['text'] ? ['key' => 'text', 'name' => 'Written answer', 'must' => false] : null,
+        $questions && !$before ? ['key' => 'answers', 'name' => 'Your answers', 'must' => false] : null,
+        $form['text'] && (!$allWriting || $before) ? ['key' => 'text', 'name' => 'Written answer', 'must' => false] : null,
         $form['files'] ? ['key' => 'files', 'name' => $form['files']['name'], 'must' => false] : null,
         $activity->requires_video ? ['key' => 'video', 'name' => 'Show & Tell video', 'must' => true] : null,
         ['key' => 'ai', 'name' => 'AI tools: yes or no', 'must' => true],
     ]));
     // A lesson that asks for nothing in particular: nothing is "missing" when only one of the fields is used.
     if (($activity->evidence_requirements ?? []) === []) {
-        $asks = array_values(array_filter($asks, fn ($a) => $a['must'] || $a['key'] === 'text'));
+        $asks = array_values(array_filter($asks, fn ($a) => $a['must'] || in_array($a['key'], ['text', 'answers'], true)));
     }
 
     $start = [
         'evidence_url' => (string) old('evidence_url', $current?->evidence_url), 'live_url' => (string) old('live_url', $current?->evidence['live_url'] ?? ''),
-        'evidence_text' => (string) old('evidence_text', $current?->evidence_text), 'reflection' => (string) old('reflection', $current?->submission_notes),
+        'evidence_text' => (string) old('evidence_text', $own), 'reflection' => (string) old('reflection', $current?->submission_notes),
         'video_url' => (string) old('video_url', $current?->show_tell_video['watch'] ?? ''), 'video_public' => (bool) old('video_public'),
         'itch_url' => (string) old('itch_url', $current?->evidence['unity']['itch'] ?? ''), 'api_base_url' => (string) old('api_base_url', $current?->evidence['contract']['base'] ?? ''),
         'ai_used' => (string) old('ai_used'), 'ai_used_how' => (string) old('ai_used_how'), 'keep_files' => $oldFiles !== [] && (bool) old('keep_files', '1'),
@@ -48,6 +55,8 @@
     $config = [
         'key' => 'iks-send-' . $progress->id, 'start' => $start, 'returned' => $errors->any() || session()->has('error'), 'asks' => $asks, 'want' => $form['link']['want'] ?? 'any', 'oldFiles' => count($oldFiles),
         'measured' => $measured, 'lab' => ['found' => (int) ($lab['summary']['found'] ?? 0), 'total' => (int) ($lab['summary']['total'] ?? 0)], 'terminal' => $lab['terminalKey'] ?? null, 'attach' => (bool) old('attach_terminal'),
+        'answers' => ['id' => $activity->id, 'url' => route('curriculum.activity.answer', $activity), 'open' => true,
+            'asks' => (object) ($keys = \App\Support\LessonAnswers::asks($activity)), 'values' => (object) array_intersect_key((array) $progress->answers, $keys)],
         'urls' => ['check' => route('curriculum.precheck', $progress), 'video' => route('curriculum.video-check', $progress)],
     ];
     $lost = collect($marking)->filter(fn ($m) => $m['score'] !== null)->sortBy('score')->first();
@@ -70,7 +79,7 @@
                 <span class="kind">@include('portal.i', ['i' => $kind['icon']]){{ $kind['name'] }}</span>
                 <p>
                     @if($isUpdate) Your {{ $progress->points_awarded }} points stay as they are until a reviewer accepts the new version. It can only go up.
-                    @elseif($due) {{ $late ? 'It was due ' . $due->format('j F') . '. Late work loses ' . ($activity->late_penalty_percent ?? 20) . '% of its points, so send what you have.' : 'Due ' . $due->format('l j F') . '.' }}
+                    @elseif($due) {{ $late ? 'It was due ' . $due->format('j F') . '. ' . (($activity->late_penalty_percent ?? 20) ? 'Late work loses ' . ($activity->late_penalty_percent ?? 20) . '% of its points, so send what you have.' : 'You lose no points for that: send it when it is ready.') : 'Due ' . $due->format('l j F') . '.' }}
                     @endif
                     <span x-show="saved" x-cloak class="faint" x-text="'Saved on this device at ' + saved + '.'"></span>
                 </p>
@@ -93,8 +102,8 @@
 
             @if($asked)
                 <section class="box ask-for" id="f-portal" :class="has('portal') && 'is-ok'">
-                    <h2>@include('portal.i', ['i' => 'check'])Already here, nothing to upload</h2>
-                    <p class="muted">The portal adds these results to your work by itself. Your reviewer sees them.</p>
+                    <h2>@include('portal.i', ['i' => $measured ? 'check' : 'clock']){{ $measured ? 'Already here, nothing to upload' : 'Your results come here by themselves' }}</h2>
+                    <p class="muted">{{ $measured ? 'The portal adds these results to your work by itself. Your reviewer sees them.' : 'Finish what is still open. The result then goes with your work: nothing to upload.' }}</p>
                     @foreach($asked as $t)
                         <div class="step__known {{ $t['result']['whole'] ?? false ? 'is-ok' : '' }}">@include('portal.i', ['i' => $t['result']['whole'] ?? false ? 'check' : $t['icon']])<span>@include('portal.parts.known', ['result' => $t['result'] ?? ['text' => 'Not done yet'], 'small' => $t['name'] . ($t['result'] ? ', ' . $t['result']['at']->format('j F') : '')])</span>@unless($t['result']['whole'] ?? false)<a class="b b--s" href="{{ $t['url'] }}">{{ $t['cta'] }}</a>@endunless</div>
                     @endforeach
@@ -131,7 +140,32 @@
             @if($unity)@include('partials.lesson.unity-check', ['progress' => $progress])@endif
             @if($contract)@include('partials.lesson.api-contract', ['progress' => $progress])@endif
 
-            @if($form['text'])
+            @if($questions)
+                <section class="box ask-for" id="f-answers" :class="has('answers') && 'is-ok'">
+                    <h2>@include('portal.i', ['i' => 'pencil'])Your answers<span class="end faint" x-text="answeredIn(Object.keys(cfg.answers.asks)) + ' of ' + Object.keys(cfg.answers.asks).length"></span></h2>
+                    <p class="muted">{{ $before ? 'This lesson now has a box for each question. What you sent before is still below; you can use the boxes instead.' : 'You wrote them in the lesson, and they go with your work by themselves. Read them once more. You can change them here.' }}</p>
+                    <input type="hidden" name="answers" x-ref="answers" value="{}">
+                    @foreach($questions as $part)
+                        @php $in = array_column($part['items'], 'key'); @endphp
+                        <details class="qas" x-init="$el.open = answeredIn({{ Js::from($in) }}) < {{ count($in) }} && {{ $before ? 'false' : 'true' }}">
+                            <summary><b>{{ $part['title'] }}</b><span class="faint" :class="answeredIn({{ Js::from($in) }}) < {{ count($in) }} && 'weak'" x-text="answeredIn({{ Js::from($in) }}) + ' of {{ count($in) }}'"></span>@include('portal.i', ['i' => 'down', 'ic' => 'fold'])</summary>
+                            <ol>
+                                @foreach($part['items'] as $item)
+                                    <li><div class="lesson-md">{{ \App\Services\LessonToolService::dress($item['html']) }}</div>@include('partials.lesson.answer', ['key' => $item['key'], 'asks' => $item['asks'], 'name' => $item['name'], 'dunno' => $part['alone'], 'alone' => $part['alone'], 'next' => false])</li>
+                                @endforeach
+                            </ol>
+                        </details>
+                    @endforeach
+                </section>
+            @endif
+
+            @if($form['text'] && $allWriting && !$before)
+                <details class="box ask-for ask-for--more" id="f-own" {{ $start['evidence_text'] !== '' ? 'open' : '' }} x-init="if (d.evidence_text.trim()) $el.open = true">
+                    <summary>@include('portal.i', ['i' => 'plus'])<b>Add something in your own words</b><span class="faint">If you like</span>@include('portal.i', ['i' => 'down', 'ic' => 'fold'])</summary>
+                    <textarea class="field mt-3" name="evidence_text" rows="4" maxlength="5000" x-model="d.evidence_text" aria-label="Something to add" placeholder="Anything your reviewer should know that is not in your answers"></textarea>
+                    @error('evidence_text')<p class="tells is-no">{{ $message }}</p>@enderror
+                </details>
+            @elseif($form['text'])
                 <section class="box ask-for" id="f-text" :class="has('text') && 'is-ok'">
                     <h2><label for="evidence_text">@include('portal.i', ['i' => 'pencil'])Written answer</label><span class="end faint" x-text="words ? words + (words === 1 ? ' word' : ' words') : ''"></span></h2>
                     <p class="muted">Four parts make it easy to follow. Press one to add it.</p>

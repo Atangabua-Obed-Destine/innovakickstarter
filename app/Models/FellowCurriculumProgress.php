@@ -103,6 +103,7 @@ class FellowCurriculumProgress extends Model
         'linked_activity_id',
         'linked_interview_id',
         'checked_steps',
+        'answers',
         'catch_up',
     ];
 
@@ -123,6 +124,7 @@ class FellowCurriculumProgress extends Model
             'evidence' => 'array',
             'rubric_scores' => 'array',
             'checked_steps' => 'array',
+            'answers' => 'array',
             'catch_up' => 'boolean',
             'score_awarded' => 'integer',
             'points_awarded' => 'integer',

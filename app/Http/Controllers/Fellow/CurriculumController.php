@@ -464,6 +464,7 @@ class CurriculumController extends Controller
             'ai_used_how' => 'required_if:ai_used,yes|nullable|string|max:1000',
             'attach_terminal' => 'nullable|boolean',
             'terminal_history' => 'nullable|string|max:600000',
+            'answers' => 'nullable|json|max:200000',
             'keep_files' => 'nullable|boolean',
         ], [
             'ai_used.required' => 'Tell us whether you used AI tools for this submission.',
@@ -554,6 +555,19 @@ class CurriculumController extends Controller
         ];
         if ($video) {
             $data['video'] = $video;
+        }
+        // The questions answered inside the lesson. What was typed on the send page a moment ago comes with the form.
+        $activity = $progress->curriculumActivity;
+        if (\App\Support\LessonAnswers::asks($activity)) {
+            $typed = array_filter((array) json_decode($validated['answers'] ?? '[]', true), 'is_array');
+            if ($typed && ($progress->status->canSubmit() || $progress->status === \App\Enums\CurriculumStatus::COMPLETED)) {
+                \App\Support\LessonAnswers::keep($progress, $activity, $typed);
+            }
+            if ($packed = \App\Support\LessonAnswers::pack($activity, $progress->answers)) {
+                $data['answers'] = $packed;
+                $data['own_text'] = $data['evidence_text'];
+                $data['evidence_text'] = trim(\App\Support\LessonAnswers::text($packed) . "\n\n" . $data['evidence_text']);
+            }
         }
         // The typing test, the Base Camp check: the system knows the results, nobody has to take a picture of them.
         if ($measured = app(\App\Services\LessonToolService::class)->evidence($fellow, $progress->curriculumActivity)) {

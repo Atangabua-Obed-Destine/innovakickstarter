@@ -49,7 +49,7 @@ class EvidenceCollector
                 'difficulty' => $activity->difficulty_level?->value ?? (string) $activity->difficulty_level,
                 'points' => (int) $activity->points,
                 'description' => (string) $activity->description,
-                'instructions' => (string) $activity->instructions,
+                'instructions' => \App\Support\LessonSteps::bare($activity->instructions),
                 'reviewer_guide' => (string) $activity->reviewer_guide,
                 'evidence_requirements' => array_values((array) ($activity->evidence_requirements ?? [])),
                 'rubric' => $this->rubric($activity->evaluation_rubric),
@@ -64,6 +64,8 @@ class EvidenceCollector
                 'url' => $evidence['evidence_url'] ?? null,
                 'live_url' => $evidence['live_url'] ?? null, // where the result can be seen, when the lesson asks for the code and the running thing
                 'text' => $evidence['evidence_text'] ?? null,
+                // The questions of the lesson stand in the text too: only the fellow's own words are counted and compared.
+                'own_words' => !empty($evidence['answers']) ? trim(\App\Support\LessonAnswers::own($evidence['answers']) . "\n" . ($evidence['own_text'] ?? '')) : null,
                 'reflection' => $progress->submission_notes,
                 'file_names' => array_map('basename', (array) ($evidence['evidence_files'] ?? [])),
                 'ai_assistance' => $evidence['ai_assistance'] ?? null,

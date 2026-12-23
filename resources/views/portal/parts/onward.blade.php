@@ -8,7 +8,7 @@
     $go = $go ?? null;
     // Opened from a step of a lesson: the way goes back there.
     if (!$go && ($way = app(\App\Services\LessonToolService::class)->back(request()))) {
-        $go = ['icon' => 'book', 'small' => $way['step'] ? 'Back to step ' . $way['step'] . ' of your lesson' : 'Back to your lesson', 'title' => $way['title'], 'note' => 'What you did here is already in it.', 'url' => $way['url'], 'cta' => 'Go back'];
+        $go = ['icon' => 'book', 'small' => $way['step'] ? 'Back to ' . $way['step'] . ' of your lesson' : 'Back to your lesson', 'title' => $way['title'], 'note' => 'What you did here is already in it.', 'url' => $way['url'], 'cta' => 'Go back'];
     }
     if (!$go && ($t = app(\App\Services\TodayService::class)->after($me, (request()->attributes->get('activeTrack') ?? $me->primaryTrack)?->track, $not ?? null))) {
         $go = ['icon' => $t['icon'], 'small' => 'Next today, about ' . $t['minutes'] . ' minutes', 'title' => $t['title'], 'note' => $t['note'], 'url' => $t['url'], 'cta' => $t['cta']];

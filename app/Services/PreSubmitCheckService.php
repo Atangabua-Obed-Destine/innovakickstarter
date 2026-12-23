@@ -71,7 +71,7 @@ class PreSubmitCheckService
             'Also judge how CLEARLY the written evidence and reflection explain the work to a busy, non-technical manager: does it start with the answer, give numbers with units, explain technical words the first time, use short sentences, and say what the result means? Rate it "clear", "okay" or "unclear". List up to 5 technical words or abbreviations they used WITHOUT explaining (exact words from their text; empty list if none). Give one concrete tip that shows how to say one of their own sentences more clearly (never invent findings).',
             'Reply with JSON only: {"ready": true|false, "summary": "one sentence", "items": [{"status": "ok|missing|check", "text": "..."}], "tip": "the single most useful next step", "clarity": {"rating": "clear|okay|unclear", "jargon": ["..."], "tip": "..."}}. At most 7 items.',
         ]);
-        $user = "REQUIREMENTS\n" . implode("\n\n", $requirements) . "\n\nSUBMISSION\n\"\"\"\n" . Str::limit($submission, 6000) . "\n\"\"\"";
+        $user = "REQUIREMENTS\n" . implode("\n\n", $requirements) . "\n\nSUBMISSION\n\"\"\"\n" . Str::limit($submission, 12000) . "\n\"\"\"";
 
         try {
             $result = $this->ai->chat('mentor', ['messages' => [['role' => 'system', 'content' => $system], ['role' => 'user', 'content' => $user]],

@@ -199,7 +199,7 @@ class LessonToolService
      * The lesson this page was opened from, to lead back to it: ?from= and ?step= bring it, the session keeps it while the
      * fellow stays on the pages that belong to it.
      *
-     * @return array{title: string, step: ?int, url: string}|null
+     * @return array{title: string, step: ?string, url: string}|null
      */
     public function back(Request $request): ?array
     {
@@ -219,8 +219,9 @@ class LessonToolService
         }
         $id = $request->query('from');
         if (is_string($id) && Str::isUuid($id) && ($a = TrackCurriculumActivity::find($id, ['id', 'title', 'track_id', 'instructions'])) && $request->user()->isEnrolledIn($a->track_id)) {
-            $step = is_string($request->query('step')) && in_array($request->query('step'), LessonSteps::keys(LessonSteps::parse($a->instructions)), true) ? $request->query('step') : null;
-            $request->session()->put('lesson_way', ['id' => $a->id, 'title' => $a->title, 'step' => $step, 'from' => $request->route()?->getName(), 'at' => now()->timestamp]);
+            $item = collect(LessonSteps::parse($a->instructions) ?? [])->flatMap(fn ($s) => $s['items'])->firstWhere('key', (string) (is_string($request->query('step')) ? $request->query('step') : ''));
+            $step = $item['key'] ?? null;
+            $request->session()->put('lesson_way', ['id' => $a->id, 'title' => $a->title, 'step' => $step, 'name' => $item['name'] ?? null, 'from' => $request->route()?->getName(), 'at' => now()->timestamp]);
         }
         $way = $request->session()->get('lesson_way');
         if (!is_array($way) || $way['at'] < now()->subHours(3)->timestamp) {
@@ -231,7 +232,7 @@ class LessonToolService
             return null;
         }
 
-        return ['title' => $way['title'], 'step' => $way['step'] ? (int) Str::afterLast($way['step'], ':') : null,
+        return ['title' => $way['title'], 'step' => $way['step'] ? ($way['name'] ?? 'step ' . Str::afterLast($way['step'], ':')) : null,
             'url' => route('curriculum.activity.show', $way['id']) . ($way['step'] ? '#step-' . str_replace(':', '-', $way['step']) : '')];
     }
 

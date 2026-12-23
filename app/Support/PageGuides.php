@@ -26,7 +26,7 @@ class PageGuides
         ]],
         'curriculum.activity.show' => ['page' => 'Lesson', 'title' => 'How to do a lesson', 'auto' => true, 'steps' => [
             ['play', 'Press Start', 'You can read before that, but you can only tick steps and send your work after you press Start.'],
-            ['check', 'Tick each step as you finish it', 'Your place is saved, so you can stop and continue another day. It also counts for your weekly bar.'],
+            ['check', 'Do the steps from top to bottom', 'Tick a step when it is done. Where a step has a box, write your answer there and it ticks itself. Everything is saved while you work, so you can stop and continue another day.'],
             ['help', 'Use the "Stuck?" button', 'It is beside each step. Ask for a simpler explanation, a hint, an example, or a person.'],
             ['send', 'Send it when you are ready', 'The page lists what is still missing, and your mentor can read your work before the reviewer does.'],
         ]],

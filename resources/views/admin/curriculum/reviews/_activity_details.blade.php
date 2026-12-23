@@ -55,7 +55,7 @@
                 <span class="text-blue-400">📋</span> Step-by-Step Instructions
             </h3>
             <div class="text-dark-300 text-sm leading-relaxed prose prose-invert max-w-none border-l-2 border-dark-700 pl-4">
-                {!! nl2br(e($activity->instructions)) !!}
+                {!! nl2br(e(\App\Support\LessonSteps::bare($activity->instructions))) !!}
             </div>
         </div>
         @endif

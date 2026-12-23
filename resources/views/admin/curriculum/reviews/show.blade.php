@@ -164,11 +164,19 @@
                 </div>
                 @endif
 
-                @if($progress->evidence_text)
+                @php $answers = $progress->evidence['answers'] ?? []; $written = $answers ? ($progress->evidence['own_text'] ?? null) : $progress->evidence_text; @endphp
+                @if($answers)
                 <div class="mb-4">
-                    <p class="text-dark-500 text-xs font-medium uppercase tracking-wider mb-1">Written Evidence</p>
+                    <p class="text-dark-500 text-xs font-medium uppercase tracking-wider mb-1">Answers</p>
+                    @include('partials.curriculum.answers', ['answers' => $answers])
+                </div>
+                @endif
+
+                @if($written)
+                <div class="mb-4">
+                    <p class="text-dark-500 text-xs font-medium uppercase tracking-wider mb-1">{{ $answers ? 'Added in their own words' : 'Written Evidence' }}</p>
                     <div class="bg-dark-800 rounded-lg p-4 text-dark-300 text-sm">
-                        {!! nl2br(e($progress->evidence_text)) !!}
+                        {!! nl2br(e($written)) !!}
                     </div>
                 </div>
                 @endif

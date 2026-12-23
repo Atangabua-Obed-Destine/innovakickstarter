@@ -1,15 +1,18 @@
 /* Sending a lesson: what is asked and what is there, a draft that is never lost, links and files looked at
    before they go, and Kick's check of the whole. The markup is in fellow/curriculum/submit. */
 import { linkSays, words, partsIn, PARTS } from './logic.js';
+import { answers } from './answers.js';
 
 const MB = 1024 * 1024;
 
 export function send({ keep, token }) {
     return (cfg) => ({
+        ...answers(cfg.answers, { keep, token }, function () { this.sure = false; }),
         cfg, d: { ...cfg.start }, files: [], over: false, fileNote: '', saved: '', restored: false, sure: false, sending: false,
         checking: false, checkError: '', result: null, history: [], attach: false, PARTS,
 
         init() {
+            this.startAnswers();
             // What was typed on this device comes back, unless the server just sent the form back with its own copy.
             let draft = null;
             try { draft = JSON.parse(keep.get(cfg.key) || 'null'); } catch { /* unreadable: start again */ }
@@ -34,7 +37,7 @@ export function send({ keep, token }) {
         get parts() { return partsIn(this.d.evidence_text); },
         has(k) {
             const d = this.d;
-            return { link: () => !!linkSays(d.evidence_url, cfg.want)?.ok, live: () => !!linkSays(d.live_url, 'page')?.ok, text: () => this.words >= 10, files: () => this.files.length > 0 || (cfg.oldFiles > 0 && d.keep_files),
+            return { link: () => !!linkSays(d.evidence_url, cfg.want)?.ok, live: () => !!linkSays(d.live_url, 'page')?.ok, text: () => this.words >= 10, answers: () => Object.keys(cfg.answers.asks).every((x) => this.isAnswered(x)), files: () => this.files.length > 0 || (cfg.oldFiles > 0 && d.keep_files),
                 portal: () => cfg.measured, lab: () => cfg.lab.found >= cfg.lab.total, video: () => !!d.video_url && d.video_public, api: () => !!d.api_base_url, itch: () => !!d.itch_url, ai: () => d.ai_used === 'no' || (d.ai_used === 'yes' && !!d.ai_used_how.trim()) }[k]?.() ?? true;
         },
         get open() { return cfg.asks.filter((a) => !this.has(a.key)); },
@@ -88,8 +91,9 @@ export function send({ keep, token }) {
         /* ---------- Kick reads it first ---------- */
         async check() {
             const d = this.d;
-            if (!`${d.evidence_url}${d.live_url}${d.evidence_text}`.trim() && !this.files.length) { this.checkError = 'Add your work first, then I can look at it.'; return; }
+            if (!`${d.evidence_url}${d.live_url}${d.evidence_text}`.trim() && !this.files.length && !this.answeredIn(Object.keys(cfg.answers.asks))) { this.checkError = 'Add your work first, then I can look at it.'; return; }
             this.checking = true; this.checkError = '';
+            await this.sendAnswers();
             const r = await this.ask(cfg.urls.check, { url: [d.evidence_url, d.live_url].filter(Boolean).join(' and '), text: d.evidence_text, reflection: d.reflection, video: d.video_url, files: this.files.map((f) => f.name) });
             if (r.ok) { this.result = r; this.$nextTick(() => document.getElementById('kick-says')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })); } else this.checkError = r.error;
             this.checking = false;
@@ -108,6 +112,7 @@ export function send({ keep, token }) {
             if (this.needed.length) { e.preventDefault(); this.go(this.needed[0].key); return; }
             // Something the lesson asks for is missing: say it once, then it is the fellow's choice.
             if (this.open.length && !this.sure) { e.preventDefault(); this.sure = true; return; }
+            if (this.$refs.answers) this.$refs.answers.value = this.unsent(); // typed a moment ago: it goes with the form
             this.store(); this.sending = true;
         },
     });

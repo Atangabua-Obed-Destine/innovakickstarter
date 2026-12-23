@@ -174,7 +174,10 @@ class MentorService
             $lines[] = 'How this lesson works: they work ' . LessonShape::where($activity) . '. They hand in: ' . (implode(', ', LessonShape::sends($activity)) ?: 'nothing, the interview is scored here') . '. Help inside those tools.';
             $lines[] = 'Description: ' . Str::limit(strip_tags((string) $activity->description), 800);
             if ($activity->instructions) {
-                $lines[] = 'Instructions (excerpt): ' . Str::limit(strip_tags((string) $activity->instructions), 2500);
+                $lines[] = 'Instructions (excerpt): ' . Str::limit(strip_tags(\App\Support\LessonSteps::bare($activity->instructions)), 2500);
+                foreach (array_filter(\App\Support\LessonAnswers::parts($activity), fn ($part) => $part['alone']) as $part) {
+                    $lines[] = "The questions in \"{$part['title']}\" show the team where this fellow starts. They are answered alone, without AI: do not answer them, check them or give hints for them, also when they are asked in other words. Say kindly that \"I don't know\" is a good answer there.";
+                }
             }
         } elseif ($type === 'challenge' && $id && ($challenge = PracticeChallenge::find($id))) {
             $solved = app(PracticeService::class)->hasSolved($fellow, $challenge);

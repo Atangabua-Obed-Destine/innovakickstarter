@@ -2,15 +2,24 @@
    and the lab beside the steps. The page (activity-show) holds the markup; the server keeps every tick. */
 import { calm } from '../landing/stage.js';
 import { stages, nextStep } from './logic.js';
+import { answers } from './answers.js';
 
 const wide = matchMedia('(min-width: 1180px)');
 const idOf = (key) => `step-${key.replace(/:/g, '-')}`;
 
 export function lesson({ keep, cheer, token }) {
     return (cfg) => ({
+        // An answered question ticks itself. It stays open until the fellow goes on, so nothing folds away while they type.
+        ...answers(cfg.answers, { keep, token }, function (k, done) {
+            if (done === this.isOn(k)) return;
+            this.checked = done ? [...this.checked, k] : this.checked.filter((x) => x !== k);
+            if (done && !this.opened.includes(k)) this.opened = [...this.opened, k];
+        }),
         cfg, checked: cfg.checked, found: cfg.found, opened: [], error: '', away: false, split: false, inLab: false, queue: {},
 
         init() {
+            this.startAnswers();
+            this.opened = [];
             if (cfg.sent) keep.set(`iks-send-${cfg.sent}`, 'null'); // it arrived: the draft on this device is done
             // A lab is worked on beside its steps. The fellow's own choice is remembered.
             this.split = cfg.lab && cfg.doing && wide.matches && keep.get('iks-lab') !== 'below';
@@ -29,8 +38,9 @@ export function lesson({ keep, cheer, token }) {
         countIn(list) { return list.filter((k) => this.checked.includes(k)).length; },
         get count() { return this.countIn(cfg.keys); },
         get pct() { return cfg.keys.length ? Math.round((100 * this.count) / cfg.keys.length) : 0; },
-        get at() { return cfg.canTick && cfg.working ? nextStep(cfg.steps, this.checked) : null; },
-        get number() { return cfg.steps.indexOf(this.at) + 1; },
+        get at() { return cfg.canTick && cfg.working ? this.writing || nextStep(cfg.steps, this.checked) : null; },
+        /** "step 3", or "Part 2, question 3" where the numbers start again */
+        get place() { return cfg.names[this.at] ?? 'the steps'; },
         get stages() { return cfg.working ? stages(cfg.way, this.checked, this.found) : cfg.way; },
         chk(key) {
             const c = cfg.checks.find((x) => x.key === key);
@@ -43,6 +53,8 @@ export function lesson({ keep, cheer, token }) {
         /* ---------- ticking ---------- */
         async toggle(k, el) {
             if (!cfg.canTick) return;
+            if (cfg.answers.asks[k]) { if (this.isOn(k) && this.opened.includes(k)) this.fold(k); else this.box(k); return; } // ticked by its answer
+            this.writing = '';
             const on = !this.isOn(k), before = this.stages.filter((s) => s.state === 'done').length;
             this.checked = on ? [...this.checked, k] : this.checked.filter((x) => x !== k);
             this.opened = this.opened.filter((x) => x !== k);
@@ -70,6 +82,29 @@ export function lesson({ keep, cheer, token }) {
                 if (r && (r.top < 120 || r.top > innerHeight - 160)) next.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
             });
         },
+        /* ---------- questions ---------- */
+        box(k) {
+            const step = document.getElementById(idOf(k));
+            if (this.isOn(k) && !this.opened.includes(k)) this.fold(k);
+            this.$nextTick(() => step.querySelector('.reply textarea')?.focus());
+        },
+        next(k, el) {
+            const step = el.closest('.step');
+            if (!this.isAnswered(k)) {
+                this.need = k;
+                this.shake(step.querySelector('.reply'));
+                if (cfg.answers.asks[k] !== 'rating' || this.ans[k].rate) step.querySelector('.reply textarea').focus();
+                return;
+            }
+            this.keepAnswer(k);
+            const before = stages(cfg.way, this.checked.filter((x) => x !== k), this.found).filter((s) => s.state === 'done').length;
+            this.opened = this.opened.filter((x) => x !== k);
+            this.writing = '';
+            this.praise(before, step.querySelector('.step__b'));
+            // The next question is ready to write in. A rating starts with a tap on its number.
+            if (cfg.answers.asks[this.at] === 'answer') this.$nextTick(() => document.getElementById(idOf(this.at))?.querySelector('.reply textarea')?.focus({ preventScroll: true }));
+        },
+
         fold(k) { this.opened = this.opened.includes(k) ? this.opened.filter((x) => x !== k) : [...this.opened, k]; },
 
         /* ---------- moving around ---------- */

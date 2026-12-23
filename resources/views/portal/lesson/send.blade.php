@@ -4,7 +4,7 @@
     @if($working)
         <div class="box__head">
             <span class="send__i" :class="{ 'is-ok': !openAll, 'is-must': openMust }">@include('portal.i', ['i' => 'send'])</span>
-            <h2 x-text="openMust ? (openMust === 1 ? 'One thing is needed before you send' : openMust + ' things are needed before you send') : (openAll ? 'You can send it. ' + (openAll === 1 ? 'One check is' : openAll + ' checks are') + ' still open' : 'Everything is ready to send')">Before you send</h2>
+            <h2 x-text="openMust ? (openMust === 1 ? 'One thing is needed before you send' : openMust + ' things are needed before you send') : (openAll ? 'Before you send: ' + (openAll === 1 ? 'one thing is' : openAll + ' things are') + ' still open' : 'Everything is ready to send')">Before you send</h2>
         </div>
         <ul class="checks">
             @foreach($desk['checks'] as $c)

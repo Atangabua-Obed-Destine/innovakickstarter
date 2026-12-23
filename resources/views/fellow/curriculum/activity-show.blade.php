@@ -42,7 +42,7 @@
     $sections = collect($lessonSections ?? []);
     $sendText = $sections->first(fn ($s) => $s['kind'] === 'text' && preg_match('/what to submit|submission/i', (string) $s['title']));
     $rest = $sections->reject(fn ($s) => $s === $sendText)->values();
-    $from = $rest->search(fn ($s) => $s['kind'] !== 'text');
+    $from = $rest->search(fn ($s) => $s['kind'] !== 'text' || $s['refers']);
     $learn = $from === false ? $rest : $rest->take($from);
     $work = $from === false ? collect() : $rest->slice($from)->values();
     $allKeys = \App\Support\LessonSteps::keys($lessonSections);
@@ -60,7 +60,7 @@
     $line = match ($state) {
         'open' => implode(' · ', array_filter([$isInterviewActivity ? null : ($stepCount ? $stepCount . ' steps' : null), $activity->deadline_days ? $activity->deadline_days . ' days once you start' : null, $activity->points . ' points'])),
         'going' => Str::ucfirst($dueSays ?? 'take the time you need'),
-        'late' => 'It was due ' . ($due?->format('j F') ?? 'earlier') . '. Late work loses ' . ($activity->late_penalty_percent ?? 20) . '% of its points, so send what you have.',
+        'late' => 'It was due ' . ($due?->format('j F') ?? 'earlier') . '. ' . (($activity->late_penalty_percent ?? 20) ? 'Late work loses ' . ($activity->late_penalty_percent ?? 20) . '% of its points, so send what you have.' : 'You lose no points for that: send it when it is ready.'),
         'waiting' => 'Sent ' . ($progress->submitted_at?->diffForHumans() ?? 'to the reviewers') . ($desk['review'] ? ". Half of the reviews are done within {$desk['review']}." : '. You get a message when it is reviewed.'),
         'back' => 'Reviewed' . ($progress->reviewer ? ' by ' . $progress->reviewer->name : '') . ($progress->reviewed_at ? ' ' . $progress->reviewed_at->diffForHumans() : '') . '. Fix it and send it again.',
         'done' => implode(' · ', array_filter([$progress->score_awarded ? $progress->score_awarded . ' out of 100' : null, $progress->points_awarded ? '+' . $progress->points_awarded . ' points' : null, $progress->reviewed_at?->diffForHumans()])),
@@ -72,6 +72,9 @@
         'steps' => collect($lessonSections)->where('kind', 'steps')->flatMap(fn ($s) => array_column($s['items'], 'key'))->values()->all(),
         'way' => $desk['way'], 'found' => $found, 'working' => $working && $state !== 'back' && !$isInterviewActivity,
         'checks' => array_map(fn ($c) => ['key' => $c['key'], 'done' => $c['done'], 'must' => $c['must'], 'keys' => $c['keys'], 'asks' => $c['asks']], $desk['checks']),
+        'names' => (object) collect($lessonSections)->where('kind', 'steps')->flatMap(fn ($s) => $s['items'])->pluck('name', 'key')->all(),
+        'answers' => ['id' => $activity->id, 'url' => $progress ? route('curriculum.activity.answer', $activity) : null, 'open' => $working && !$isInterviewActivity,
+            'asks' => (object) ($asks = \App\Support\LessonAnswers::asks($activity)), 'values' => (object) array_intersect_key((array) $progress?->answers, $asks)],
         'lab' => $realLab && $opened, 'doing' => $working, 'tools' => $tools !== [], 'id' => $activity->id, 'sent' => $state === 'waiting' || $pendingUpdate ? $progress->id : null,
     ];
 @endphp

@@ -10,6 +10,7 @@ use App\Models\TrackCurriculumActivity;
 use App\Services\FlashReviewService;
 use App\Services\PreSubmitCheckService;
 use App\Services\YouTubeVideoService;
+use App\Support\LessonAnswers;
 use App\Support\LessonSteps;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -31,7 +32,8 @@ class LessonController extends Controller
         $data = $request->validate(['key' => ['required', 'string', 'max:120'], 'done' => ['required', 'boolean']]);
         $progress = $this->openProgress($request, $activity);
         $valid = LessonSteps::keys(LessonSteps::parse($activity->instructions));
-        abort_unless(in_array($data['key'], $valid, true), 422);
+        // A question is ticked by its answer (see answer()), not by hand.
+        abort_unless(in_array($data['key'], $valid, true) && !isset(LessonAnswers::asks($activity)[$data['key']]), 422);
 
         // Fellows tick quickly: lock the row so two ticks arriving together can't overwrite each other.
         $checked = DB::transaction(function () use ($progress, $valid, $data) {
@@ -49,6 +51,24 @@ class LessonController extends Controller
         }
 
         return response()->json(['ok' => true, 'checked' => $checked]);
+    }
+
+    /** What the fellow types under a question of the lesson: kept while they type, and it ticks the question. */
+    public function answer(Request $request, TrackCurriculumActivity $activity)
+    {
+        $data = $request->validate(['key' => ['required', 'string', 'max:120'], 'text' => ['nullable', 'string', 'max:' . LessonAnswers::MAX], 'rate' => ['nullable', 'integer', 'min:1', 'max:5']]);
+        $progress = $this->openProgress($request, $activity);
+        abort_unless(isset(LessonAnswers::asks($activity)[$data['key']]), 422);
+        abort_if($progress->status === CurriculumStatus::AVAILABLE, 409, 'Press Start first, then answer.');
+        // While somebody reads the work it stays as it was sent. Approved work can be improved: the new answers go along with the new version.
+        abort_unless(in_array($progress->status, [CurriculumStatus::IN_PROGRESS, CurriculumStatus::OVERDUE, CurriculumStatus::REJECTED, CurriculumStatus::COMPLETED], true), 409, 'This work is with a reviewer now. You can change it when it comes back.');
+
+        $kept = LessonAnswers::keep($progress, $activity, [$data['key'] => $data]);
+        if ($kept['new']) {
+            app(\App\Services\FellowActivityService::class)->record($request->user(), 'step');
+        }
+
+        return response()->json(['ok' => true, 'done' => in_array($data['key'], $kept['checked'], true), 'checked' => $kept['checked']]);
     }
 
     /** Answer a lesson quick check. It then joins the fellow's spaced daily review. */
@@ -77,10 +97,13 @@ class LessonController extends Controller
             'files.*' => ['string', 'max:200'],
             'video' => ['nullable', 'string', 'max:500'],
         ]);
-        if (trim(($data['url'] ?? '') . ($data['text'] ?? '')) === '' && empty($data['files'])) {
+        $progress->loadMissing('curriculumActivity.track', 'fellow');
+        // What was answered inside the lesson is part of the written work.
+        $packed = LessonAnswers::pack($progress->curriculumActivity, $progress->answers);
+        $data['text'] = trim(LessonAnswers::text($packed) . "\n\n" . ($data['text'] ?? ''));
+        if (trim(($data['url'] ?? '') . $data['text']) === '' && empty($data['files'])) {
             return response()->json(['ok' => false, 'error' => 'Add your link, files or written evidence first, then check.'], 422);
         }
-        $progress->loadMissing('curriculumActivity.track', 'fellow');
 
         return response()->json($checker->check($progress, $data));
     }

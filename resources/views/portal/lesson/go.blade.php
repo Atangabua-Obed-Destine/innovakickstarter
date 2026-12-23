@@ -11,7 +11,7 @@
 @elseif($state === 'back')
     <a class="b b--main {{ $size }}" href="{{ route('curriculum.submit.form', $progress) }}">Fix and send again @include('portal.i', ['i' => 'arrow', 'ic' => 'i-go'])</a>
 @elseif($working)
-    <a class="b b--main {{ $size }}" x-show="at" href="#steps" @click.prevent="go(at)"><span x-text="count ? 'Continue at step ' + number : 'Start with step 1'">Continue</span>@include('portal.i', ['i' => 'arrow', 'ic' => 'i-go'])</a>
+    <a class="b b--main {{ $size }}" x-show="at" href="#steps" @click.prevent="go(at)">@if($big ?? false)<span x-text="(count ? 'Continue at ' : 'Start with ') + place">Continue</span>@else<span class="only-wide" x-text="(count ? 'Continue at ' : 'Start with ') + place">Continue</span><span class="only-phone" x-text="count ? 'Continue' : 'Start'">Continue</span>@endif @include('portal.i', ['i' => 'arrow', 'ic' => 'i-go'])</a>
     <a class="b b--main {{ $size }}" x-show="!at" x-cloak href="#submit" @click="visit($event, '#submit')">Check and send @include('portal.i', ['i' => 'arrow', 'ic' => 'i-go'])</a>
 @elseif($state === 'open' && $orientationRequired)
     <a class="b b--main {{ $size }}" href="{{ route('curriculum.orientation') }}">Start orientation first</a>

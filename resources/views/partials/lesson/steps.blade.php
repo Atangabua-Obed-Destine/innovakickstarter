@@ -38,6 +38,7 @@
             @if(trim((string) $section['intro']) !== '')<div class="lesson-md read">{{ $section['intro'] }}</div>@endif
 
             @if($section['kind'] !== 'text')
+                @php $dunno = $section['alone'] || preg_match("/don['’]t know/iu", html_entity_decode(strip_tags((string) $section['intro']), ENT_QUOTES)); @endphp
                 <ol class="{{ $section['kind'] === 'steps' ? 'stepper' : 'selfs' }}">
                     @foreach($section['items'] as $item)
                         @php
@@ -47,13 +48,14 @@
                         @endphp
                         @if(!empty($item['lead']))<li class="stepper__lead lesson-md">{{ $item['lead'] }}</li>@endif
                         <li class="{{ $isStep ? 'step' : 'self' }}{{ $waits ? ' step--away' : '' }}" id="step-{{ str_replace(':', '-', $key) }}" data-key="{{ $key }}"
-                            :class="{ 'is-done': isOn('{{ $key }}'), 'is-now': at === '{{ $key }}', 'is-open': opened.includes('{{ $key }}') }">
-                            <button type="button" class="step__b" @click="toggle('{{ $key }}', $el)" :disabled="!cfg.canTick" :aria-pressed="isOn('{{ $key }}') ? 'true' : 'false'" aria-label="{{ $isStep ? 'Step' : 'Point' }} {{ $item['n'] }} is done">
+                            @if($item['asks']) {{-- open and answered: only the tick shows, so nothing moves while somebody types --}} :class="{ 'is-done': isOn('{{ $key }}') && !opened.includes('{{ $key }}'), 'is-ticked': isOn('{{ $key }}'), 'is-now': at === '{{ $key }}' }"
+                            @else :class="{ 'is-done': isOn('{{ $key }}'), 'is-now': at === '{{ $key }}', 'is-open': opened.includes('{{ $key }}') }" @endif>
+                            <button type="button" class="step__b" @click="toggle('{{ $key }}', $el)" :disabled="!cfg.canTick" :aria-pressed="isOn('{{ $key }}') ? 'true' : 'false'" aria-label="{{ Str::ucfirst($item['name']) }}{{ $item['asks'] ? ': write your answer' : ' is done' }}">
                                 @if($isStep)<span aria-hidden="true">{{ $item['n'] }}</span>@endif
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
                             </button>
                             @if($isStep)
-                                <button type="button" class="step__fold" x-show="isOn('{{ $key }}')" x-cloak @click="fold('{{ $key }}')" :aria-expanded="opened.includes('{{ $key }}') ? 'true' : 'false'"><span class="when-shut">{{ Str::limit(trim((string) preg_replace(['/\s*\bCheck:.*$/s', '~\s*\(/[a-z-]+\)~'], '', $item['plain'])), 140) }}</span><span class="when-open">Step {{ $item['n'] }}, done</span>@include('portal.i', ['i' => 'down'])</button>
+                                <button type="button" class="step__fold" x-show="isOn('{{ $key }}'){{ $item['asks'] ? " && !opened.includes('{$key}')" : '' }}" x-cloak @click="fold('{{ $key }}')" :aria-expanded="opened.includes('{{ $key }}') ? 'true' : 'false'"><span class="when-shut">{{ Str::limit(trim((string) preg_replace(['/\s*\bCheck:.*$/s', '~\s*\(/[a-z-]+\)~'], '', $item['plain'])), 140) }}@if($item['asks'])<small x-text="brief('{{ $key }}')"></small>@endif</span><span class="when-open">{{ Str::ucfirst($item['name']) }}, {{ $item['asks'] ? 'answered' : 'done' }}</span>@include('portal.i', ['i' => 'down'])</button>
                             @endif
                             <div class="step__in">
                                 <div class="lesson-md read">{{ $isStep ? $markCheck(\App\Services\LessonToolService::dress($item['html'], $pages !== [])) : $item['html'] }}</div>
@@ -67,16 +69,17 @@
                                         @endforeach
                                     </div>
                                 @endif
-                                @if($isStep)
-                                    @php $plain = Str::limit($item['plain'], 300); $n = $item['n']; @endphp
+                                @if($item['asks'])@include('partials.lesson.answer', ['asks' => $item['asks'], 'name' => $item['name'], 'dunno' => $dunno, 'alone' => $section['alone'], 'next' => true])@endif
+                                @if($isStep && !$section['alone'] && $item['asks'] !== 'rating')
+                                    @php $plain = Str::limit($item['plain'], 300); $n = $item['name']; @endphp
                                     <div class="step__low" x-data="{ open: false }">
-                                        <button type="button" class="b b--s step__done" x-show="cfg.canTick && !isOn('{{ $key }}')" @click="toggle('{{ $key }}', $el.closest('.step').querySelector('.step__b'))">@include('portal.i', ['i' => 'check'])Done, next step</button>
+                                        @unless($item['asks'])<button type="button" class="b b--s step__done" x-show="cfg.canTick && !isOn('{{ $key }}')" @click="toggle('{{ $key }}', $el.closest('.step').querySelector('.step__b'))">@include('portal.i', ['i' => 'check'])Done, next step</button>@endunless
                                         <button type="button" class="step__help" @click="open = !open" :aria-expanded="open ? 'true' : 'false'">@include('portal.i', ['i' => 'help'])Stuck?</button>
                                         <div class="chips" x-show="open" x-cloak>
-                                            <button type="button" class="chip" @click="$dispatch('mentor-ask', { message: {{ Js::from("I'm on step {$n} of this lesson: \"{$plain}\". Can you explain this step more simply, with a small example?") }} }); open = false">Explain it more simply</button>
-                                            <button type="button" class="chip" @click="$dispatch('mentor-ask', { message: {{ Js::from("I'm stuck on step {$n}: \"{$plain}\". Give me a hint for the next small thing to try, not the full answer.") }} }); open = false">Give me a hint</button>
-                                            <button type="button" class="chip" @click="$dispatch('mentor-ask', { message: {{ Js::from("For step {$n} (\"{$plain}\"), show me a similar example on different data so I can see the idea, without solving my exercise.") }} }); open = false">Show an example</button>
-                                            <button type="button" class="chip" @click="$dispatch('ask-human', { question: {{ Js::from("About step {$n} of \"{$activity->title}\" (\"" . Str::limit($item['plain'], 120) . '"): ') }}, activity_id: '{{ $activity->id }}', step_key: '{{ $key }}' }); open = false">Ask a person</button>
+                                            <button type="button" class="chip" @click="$dispatch('mentor-ask', { message: {{ Js::from("I'm on {$n} of this lesson: \"{$plain}\". Can you explain this step more simply, with a small example?") }} }); open = false">Explain it more simply</button>
+                                            <button type="button" class="chip" @click="$dispatch('mentor-ask', { message: {{ Js::from("I'm stuck on {$n}: \"{$plain}\". Give me a hint for the next small thing to try, not the full answer.") }} }); open = false">Give me a hint</button>
+                                            <button type="button" class="chip" @click="$dispatch('mentor-ask', { message: {{ Js::from("For {$n} (\"{$plain}\"), show me a similar example on different data so I can see the idea, without solving my exercise.") }} }); open = false">Show an example</button>
+                                            <button type="button" class="chip" @click="$dispatch('ask-human', { question: {{ Js::from("About {$n} of \"{$activity->title}\" (\"" . Str::limit($item['plain'], 120) . '"): ') }}, activity_id: '{{ $activity->id }}', step_key: '{{ $key }}' }); open = false">Ask a person</button>
                                         </div>
                                     </div>
                                 @endif

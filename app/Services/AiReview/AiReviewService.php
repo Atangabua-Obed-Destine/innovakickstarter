@@ -243,7 +243,7 @@ class AiReviewService
         $notes = [];
 
         $words = fn (?string $t) => $t ? count(preg_split('/\s+/u', trim($t), -1, PREG_SPLIT_NO_EMPTY)) : 0;
-        $writtenWords = $words($s['text']) + $words($s['reflection']);
+        $writtenWords = $words($s['own_words'] ?? $s['text']) + $words($s['reflection']);
         $hasUrl = !empty($s['url']) || !empty($package['github']) || !empty($package['links']);
         $hasFiles = !empty($s['file_names']);
         $readableContent = !empty($package['files'])
@@ -301,7 +301,7 @@ class AiReviewService
         $a = $package['activity'];
 
         $ownText = implode("\n", array_filter([
-            $s['text'],
+            $s['own_words'] ?? $s['text'],
             $s['reflection'],
             ...array_column($package['files'], 'content'),
         ]));

@@ -8,6 +8,7 @@ use App\Models\FellowTrack;
 use App\Models\TrackCurriculumActivity;
 use App\Models\User;
 use App\Services\Language\LanguageService;
+use App\Support\LessonAnswers;
 use App\Support\LessonShape;
 use App\Support\LessonSteps;
 use Illuminate\Support\Collection;
@@ -84,7 +85,7 @@ class LessonDeskService
 
         $steps = array_values(array_diff($sections->where('kind', 'steps')->flatMap(fn ($s) => array_column($s['items'], 'key'))->all(), $parts['clean']));
         if ($steps) {
-            $add('steps', 'All steps done', 'You tick them as you work.', $open($steps) === 0, $place && $place['key'] ? '#step-' . $place['key'] : '#steps', false, $steps);
+            $add('steps', 'All steps done', LessonAnswers::asks($a) ? 'A question ticks itself when you answer it.' : 'You tick them as you work.', $open($steps) === 0, $place && $place['key'] ? '#step-' . $place['key'] : '#steps', false, $steps);
         }
         $asks = (array) ($a->lab_checks['checks'] ?? []);
         if ($asks) {

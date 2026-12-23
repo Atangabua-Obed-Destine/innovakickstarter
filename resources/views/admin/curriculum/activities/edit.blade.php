@@ -46,6 +46,7 @@
                 <label for="instructions" class="block text-sm font-medium text-dark-300 mb-2">Detailed Instructions</label>
                 <textarea name="instructions" id="instructions" rows="5"
                           class="w-full bg-dark-800 border border-dark-600 rounded-lg px-4 py-2.5 text-white focus:border-primary-500 focus:ring-1 focus:ring-primary-500">{{ old('instructions', $activity->instructions) }}</textarea>
+                <p class="text-dark-500 text-xs mt-2">A numbered list becomes steps to tick. End a heading with <code>{answers}</code> to give each of its points a box to write in, or with <code>{rating}</code> for a number from 1 to 5 and a sentence. A single step can end with <code>{answer}</code>. Put <code>{answers}</code> behind "What to submit" when these answers are all the writing you want.</p>
             </div>
             <div>
                 <label for="reviewer_guide" class="block text-sm font-medium text-dark-300 mb-2">Reviewer guide <span class="text-dark-500 font-normal">(admins and the AI review only, never shown to fellows)</span></label>

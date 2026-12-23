@@ -64,10 +64,18 @@
         </div>
     @endif
 
-    @if($submission->evidence_text)
+    @php $answers = $submission->evidence['answers'] ?? []; $written = $answers ? ($submission->evidence['own_text'] ?? null) : $submission->evidence_text; @endphp
+    @if($answers)
         <div>
-            <p class="text-dark-500 text-xs font-medium mb-1">Written work</p>
-            <div class="bg-dark-800 rounded-lg p-4 text-dark-200 max-h-96 overflow-y-auto">{!! nl2br(e($submission->evidence_text)) !!}</div>
+            <p class="text-dark-500 text-xs font-medium mb-1">Answers</p>
+            @include('partials.curriculum.answers', ['answers' => $answers])
+        </div>
+    @endif
+
+    @if($written)
+        <div>
+            <p class="text-dark-500 text-xs font-medium mb-1">{{ $answers ? 'Added in their own words' : 'Written work' }}</p>
+            <div class="bg-dark-800 rounded-lg p-4 text-dark-200 max-h-96 overflow-y-auto">{!! nl2br(e($written)) !!}</div>
         </div>
     @endif
 

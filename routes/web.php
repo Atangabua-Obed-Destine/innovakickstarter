@@ -267,6 +267,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
             // Interactive lessons
             Route::post('/activities/{activity}/steps', [\App\Http\Controllers\Fellow\LessonController::class, 'step'])->name('activity.steps')->middleware('throttle:120,1,steps');
+            Route::post('/activities/{activity}/answers', [\App\Http\Controllers\Fellow\LessonController::class, 'answer'])->name('activity.answer')->middleware('throttle:120,1,answers');
             Route::post('/quick-checks/{card}', [\App\Http\Controllers\Fellow\LessonController::class, 'quickCheck'])->name('quick-check')->middleware('throttle:30,1,quick-check');
             Route::post('/progress/{progress}/precheck', [\App\Http\Controllers\Fellow\LessonController::class, 'precheck'])->name('precheck')->middleware('throttle:5,1,precheck');
             Route::post('/progress/{progress}/video-check', [\App\Http\Controllers\Fellow\LessonController::class, 'videoCheck'])->name('video-check')->middleware('throttle:20,1,video-check');
