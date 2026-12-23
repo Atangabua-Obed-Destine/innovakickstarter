@@ -1,500 +1,414 @@
 @php
-    $tones = [
-        'violet' => ['chip' => 'bg-violet-100 text-violet-800', 'ring' => 'hover:ring-violet-300', 'icon' => 'bg-violet-100', 'bar' => 'from-violet-500 to-fuchsia-500', 'link' => 'text-violet-700'],
-        'sky' => ['chip' => 'bg-sky-100 text-sky-800', 'ring' => 'hover:ring-sky-300', 'icon' => 'bg-sky-100', 'bar' => 'from-sky-500 to-cyan-400', 'link' => 'text-sky-700'],
-        'emerald' => ['chip' => 'bg-emerald-100 text-emerald-800', 'ring' => 'hover:ring-emerald-300', 'icon' => 'bg-emerald-100', 'bar' => 'from-emerald-500 to-teal-400', 'link' => 'text-emerald-700'],
-        'amber' => ['chip' => 'bg-amber-100 text-amber-900', 'ring' => 'hover:ring-amber-300', 'icon' => 'bg-amber-100', 'bar' => 'from-amber-400 to-orange-500', 'link' => 'text-amber-800'],
+    $look = [
+        'software-engineering' => ['se', 'code'], 'data-science' => ['ds', 'chart'], 'cybersecurity' => ['cy', 'shield'], 'cloud-engineering' => ['cl', 'cloud'],
     ];
+    $tone = fn (string $slug) => $look[$slug][0] ?? 'se';
+    $kindIcon = ['Lesson' => 'book', 'Project' => 'folder', 'Debug challenge' => 'bug', 'Case study' => 'help', 'Mock interview' => 'mic', 'Write-up' => 'pencil'];
     $applyUrl = route('register');
     $website = $org['website'] ? (str_starts_with($org['website'], 'http') ? $org['website'] : 'https://' . $org['website']) : null;
+    $mail = 'mailto:' . $org['email'] . '?subject=' . rawurlencode('Working with I-NNOVA Kickstarter');
+    $faqs = [
+        ['Do I need experience?', 'No. Every track starts from the beginning, and Base Camp helps you with the basics, typing included. What you need is the will to practise every week.'],
+        ['How much does it cost?', "There is no fixed price. Any fee is agreed with you after your interview. You pay in the portal with MTN Mobile Money or Orange Money, all at once or in parts, and every payment comes with a receipt."],
+        ['Who can apply?', 'Students who need an academic internship, people sent by their company, and anyone who wants to build tech skills on their own.'],
+        ['How long does it last?', 'As long as your internship: from 1 to 12 months. Each track is split into chapters of 14 days.'],
+        ['Is it online?', 'Yes. You work from wherever you are, in your browser. The I-NNOVA team is based in Bamenda, Cameroon.'],
+        ['What do I need?', 'An internet connection, and a laptop or computer for the projects. Many daily tasks, reminders and practice also work on a phone.'],
+        ['What do I get at the end?', 'Real projects in your portfolio, Show & Tell videos, interview practice, and an attestation in English and French that anyone can check online.'],
+    ];
+    $tools = ['python' => 'Python', 'mysql' => 'MySQL', 'laravel' => 'Laravel', 'react' => 'React', 'docker' => 'Docker', 'flutter' => 'Flutter', 'git' => 'Git', 'terraform' => 'Terraform', 'unity' => 'Unity', 'pandas' => 'pandas', 'gnubash' => 'Bash', 'burpsuite' => 'Burp Suite', 'kubernetes' => 'Kubernetes', 'javascript' => 'JavaScript', 'n8n' => 'n8n', 'ansible' => 'Ansible'];
+    // c = a project, 1 / 2 = plain tiles, + = also shown on a phone
+    $pattern = ['c+', '1+', '2+', 'c+', 'c+', '2+', '1+', '2', 'c+', 'c', '2', '1', '2', 'c+', 'c', '1+', '2', 'c', 'c', 'c', '1', '2+', 'c+', 'c'];
 @endphp
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>I-NNOVA Kickstarter (IKS) | Tech internships in Software, Data, Cybersecurity and Cloud</title>
-    <meta name="description" content="Do your internship like a real tech job. Pick Software Engineering, Data Science, Cybersecurity or Cloud Engineering, work on real company projects online, practise interviews, and finish with an attestation anyone can verify. By {{ $org['name'] }}, Bamenda, Cameroon.">
-    <meta name="theme-color" content="#6d28d9">
+    <meta name="description" content="Do your tech internship like a real job. Pick Software Engineering, Data Science, Cybersecurity or Cloud Engineering, build company projects in your browser, practise interviews, and finish with an attestation anyone can verify. By {{ $org['name'] }}, Bamenda, Cameroon.">
+    <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="{{ url('/') }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="I-NNOVA Kickstarter: your internship, done like a real tech job">
-    <meta property="og:description" content="Software Engineering, Data Science, Cybersecurity and Cloud. Real projects, voice interview practice and a verifiable attestation. Fully online, from Cameroon.">
+    <meta property="og:title" content="I-NNOVA Kickstarter: your tech internship, done like a real job">
+    <meta property="og:description" content="Software Engineering, Data Science, Cybersecurity and Cloud. Company projects, voice interview practice and an attestation anyone can verify.">
     <meta property="og:url" content="{{ url('/') }}">
     <meta property="og:image" content="{{ asset('pwa/icon-512.png') }}">
     <link rel="icon" type="image/png" href="{{ asset('pwa/icon-192.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('pwa/apple-touch-icon.png') }}">
-
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700|bricolage-grotesque:600,700,800&display=swap" rel="stylesheet">
-
-    <script>document.documentElement.classList.add('js')</script>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <style>
-        [x-cloak] { display: none !important; }
-        .font-display { font-family: 'Bricolage Grotesque', 'Inter', ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.02em; }
-        .warm-glow {
-            background:
-                radial-gradient(60rem 30rem at 85% -10%, rgba(139, 92, 246, .16), transparent 60%),
-                radial-gradient(40rem 24rem at -10% 20%, rgba(251, 191, 36, .18), transparent 60%);
-        }
-        .dots { background-image: radial-gradient(rgba(120, 53, 15, .10) 1px, transparent 1px); background-size: 22px 22px; }
-        .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-        .js .reveal.in { opacity: 1; transform: none; }
-        @media (prefers-reduced-motion: reduce) {
-            .js .reveal { opacity: 1; transform: none; transition: none; }
-            .float-soft { animation: none !important; }
-        }
-        @keyframes float-soft { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
-        .float-soft { animation: float-soft 6s ease-in-out infinite; }
-        details > summary { list-style: none; }
-        details > summary::-webkit-details-marker { display: none; }
-        details[open] .faq-plus { transform: rotate(45deg); }
-    </style>
+    {{-- Pieces that enter later are hidden only while the script is on its way: if it never arrives, show everything. --}}
+    <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.iksReady)document.documentElement.classList.remove('js')},6000)</script>
+    @vite(['resources/css/landing.css', 'resources/js/landing.js'])
 </head>
-<body class="antialiased font-sans" style="background:#fffaf3;color:#1c1917">
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+@include('landing.icons')
 
-{{-- ============ NAV ============ --}}
-<header x-data="{ open: false, scrolled: false }" @scroll.window="scrolled = window.scrollY > 10"
-        :class="scrolled ? 'bg-white/90 backdrop-blur shadow-sm' : 'bg-transparent'"
-        class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
-    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Main">
-        <a href="{{ url('/') }}" class="flex items-center gap-2.5" aria-label="I-NNOVA Kickstarter home">
-            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-blue-700 shadow-md shadow-violet-500/30">
-                <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </span>
-            <span class="leading-tight">
-                <span class="block font-display text-lg font-extrabold text-stone-900">IKS</span>
-                <span class="block text-[11px] font-medium text-stone-500">I-NNOVA Kickstarter</span>
-            </span>
-        </a>
-
-        <div class="hidden items-center gap-8 text-sm font-medium text-stone-600 lg:flex">
-            <a href="#tracks" class="hover:text-violet-700">Tracks</a>
-            <a href="#inside" class="hover:text-violet-700">What you'll do</a>
-            <a href="#how" class="hover:text-violet-700">How to join</a>
-            <a href="#faq" class="hover:text-violet-700">Questions</a>
-            <a href="#employers" class="hover:text-violet-700">Employers</a>
-        </div>
-
-        <div class="hidden items-center gap-3 lg:flex">
+{{-- ================= NAVIGATION ================= --}}
+<header class="nav">
+    <div class="nav__bar">
+        <a class="brand" href="{{ url('/') }}" aria-label="I-NNOVA Kickstarter, home"><svg><use href="#i-logo"/></svg><span>I-NNOVA Kickstarter</span></a>
+        <nav class="nav__menu" aria-label="Main">
+            <button type="button" class="nav__top" aria-expanded="false" aria-controls="m-tracks">Tracks <svg><use href="#i-caret"/></svg></button>
+            <button type="button" class="nav__top" aria-expanded="false" aria-controls="m-inside">Your internship <svg><use href="#i-caret"/></svg></button>
+            <a class="nav__top" href="#employers">Schools and companies</a>
+            <a class="nav__top" href="{{ route('attestation.lookup') }}">Check an attestation</a>
+        </nav>
+        <div class="nav__side">
             @auth
-                <a href="{{ route('dashboard') }}" class="rounded-full bg-violet-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-violet-700/25 hover:bg-violet-800">Open my portal</a>
+                <a class="btn btn--s btn--ink" href="{{ route('dashboard') }}">Open my portal</a>
             @else
-                <a href="{{ route('login') }}" class="rounded-full px-4 py-2.5 text-sm font-semibold text-stone-700 hover:text-violet-700">Sign in</a>
-                <a href="{{ $applyUrl }}" class="rounded-full bg-violet-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-violet-700/25 hover:bg-violet-800">Apply now</a>
+                <a href="{{ route('login') }}">Sign in</a>
+                <a class="btn btn--s btn--ink" href="{{ $applyUrl }}">Apply now</a>
             @endauth
         </div>
-
-        <button type="button" class="rounded-lg p-2 text-stone-700 lg:hidden" @click="open = !open" :aria-expanded="open.toString()" aria-controls="mobile-menu">
-            <span class="sr-only">Menu</span>
-            <svg x-show="!open" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
-            <svg x-show="open" x-cloak class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-    </nav>
-
-    <div id="mobile-menu" x-show="open" x-cloak x-transition.opacity @click.outside="open = false" class="border-t border-stone-200 bg-white px-4 pb-5 pt-2 shadow-lg lg:hidden">
-        <div class="flex flex-col text-base font-medium text-stone-700" @click="open = false">
-            <a href="#tracks" class="py-3">Tracks</a>
-            <a href="#inside" class="py-3">What you'll do</a>
-            <a href="#how" class="py-3">How to join</a>
-            <a href="#faq" class="py-3">Questions</a>
-            <a href="#employers" class="py-3">Employers</a>
+        <div class="nav__mob">
+            <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" aria-label="{{ auth()->check() ? 'Open my portal' : 'Sign in' }}"><svg><use href="#i-user"/></svg></a>
+            <button type="button" id="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><svg class="i-bars"><use href="#i-bars"/></svg><svg class="i-x"><use href="#i-x"/></svg></button>
         </div>
-        <div class="mt-3 grid grid-cols-2 gap-3">
+    </div>
+
+    <div class="mega" id="m-tracks">
+        <div class="mega__in mega__in--tracks">
+            <div class="mega__tint">
+                @foreach(array_slice($tracks, 0, 2) as $t)
+                    <button type="button" class="mega__big tone-{{ $tone($t['slug']) }}" data-track="{{ $t['slug'] }}"><span class="mega__pic"><i></i></span><span><b>{{ $t['name'] }}</b><span>{{ $t['pitch'] }}</span></span></button>
+                @endforeach
+            </div>
+            <div class="mega__cols">
+                <div>
+                    <p class="label">Protect and run</p>
+                    @foreach(array_slice($tracks, 2) as $t)
+                        <button type="button" class="mega__item tone-{{ $tone($t['slug']) }}" data-track="{{ $t['slug'] }}"><svg><use href="#i-{{ $look[$t['slug']][1] }}"/></svg><span><b>{{ $t['name'] }}</b><span>{{ $t['pitch'] }}</span></span></button>
+                    @endforeach
+                </div>
+                <div>
+                    <p class="label">Directions you can take</p>
+                    @foreach($tracks as $t)
+                        @foreach(array_slice(array_values($t['pathways']), 0, 2) as $p)<button type="button" class="mega__link" data-track="{{ $t['slug'] }}">{{ $p }}</button>@endforeach
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mega" id="m-inside">
+        <div class="mega__in">
+            <div class="mega__cols mega__cols--wide">
+                <div>
+                    <p class="label">What you do</p>
+                    <a class="mega__item" href="#demo"><svg><use href="#i-book"/></svg><span><b>A lesson, start to finish</b><span>Read, try, explain, get reviewed</span></span></a>
+                    <a class="mega__item" href="#interviews"><svg><use href="#i-mic"/></svg><span><b>Mock interviews</b><span>Written questions, spoken answers</span></span></a>
+                    <a class="mega__item" href="#more"><svg><use href="#i-growth"/></svg><span><b>More ways to get ready</b><span>Job Market, key words, portfolio</span></span></a>
+                </div>
+                <div>
+                    <p class="label">Joining</p>
+                    <a class="mega__link" href="#join">How to join</a>
+                    <a class="mega__link" href="#projects">Projects you'll build</a>
+                    <a class="mega__link" href="{{ $applyUrl }}">Apply</a>
+                </div>
+                <div>
+                    <p class="label">Questions</p>
+                    @foreach($faqs as $i => [$q])<a class="mega__link" href="#questions" data-faq="{{ $i }}">{{ $q }}</a>@endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="drawer" id="drawer">
+        <details><summary>Tracks <svg><use href="#i-down"/></svg></summary>@foreach($tracks as $t)<button type="button" data-track="{{ $t['slug'] }}">{{ $t['name'] }}</button>@endforeach</details>
+        <details><summary>Your internship <svg><use href="#i-down"/></svg></summary><a href="#demo">A lesson, start to finish</a><a href="#interviews">Mock interviews</a><a href="#more">More ways to get ready</a><a href="#join">How to join</a><a href="#projects">Projects you'll build</a></details>
+        <details><summary>Questions <svg><use href="#i-down"/></svg></summary>@foreach($faqs as $i => [$q])<a href="#questions" data-faq="{{ $i }}">{{ $q }}</a>@endforeach</details>
+        <details><summary>Schools and companies <svg><use href="#i-down"/></svg></summary><a href="#employers">Work with us</a><a href="{{ route('attestation.lookup') }}">Check an attestation</a></details>
+        <div class="btns">
             @auth
-                <a href="{{ route('dashboard') }}" class="col-span-2 rounded-full bg-violet-700 py-3 text-center font-semibold text-white">Open my portal</a>
+                <a class="btn btn--ink" href="{{ route('dashboard') }}">Open my portal</a>
             @else
-                <a href="{{ route('login') }}" class="rounded-full border border-stone-300 py-3 text-center font-semibold text-stone-800">Sign in</a>
-                <a href="{{ $applyUrl }}" class="rounded-full bg-violet-700 py-3 text-center font-semibold text-white">Apply now</a>
+                <a class="btn btn--soft" href="{{ route('login') }}">Sign in</a><a class="btn btn--ink" href="{{ $applyUrl }}">Apply now</a>
             @endauth
         </div>
     </div>
 </header>
 
-<main>
-{{-- ============ HERO ============ --}}
-<section class="warm-glow relative overflow-hidden pb-20 pt-28 sm:pt-36 lg:pb-28">
-    <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <div>
-            <p class="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900">
-                <span class="inline-flex h-3 w-[18px] overflow-hidden rounded-[2px] ring-1 ring-black/10" aria-hidden="true"><span class="w-1/3 bg-green-600"></span><span class="w-1/3 bg-red-600"></span><span class="w-1/3 bg-yellow-400"></span></span> By {{ $org['name'] }} · fully online
-            </p>
-            <h1 class="font-display mt-5 text-4xl font-extrabold leading-[1.05] text-stone-900 sm:text-5xl lg:text-6xl">
-                Your internship,<br>done like a <span class="relative whitespace-nowrap text-violet-700">real tech job<svg class="absolute -bottom-2 left-0 h-3 w-full text-amber-400" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9c40-6 120-8 196-3" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round"/></svg></span>.
-            </h1>
-            <p class="mt-6 max-w-xl text-lg leading-relaxed text-stone-600">
-                Pick a track, join a company team, and work on its real problems in your browser.
-                Practise interviews out loud, show your work, and finish with an attestation anyone can check online.
-            </p>
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                @auth
-                    <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-violet-700 px-7 py-4 font-semibold text-white shadow-lg shadow-violet-700/25 hover:bg-violet-800">Open my portal <span aria-hidden="true">→</span></a>
-                @else
-                    <a href="{{ $applyUrl }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-violet-700 px-7 py-4 font-semibold text-white shadow-lg shadow-violet-700/25 hover:bg-violet-800">Apply as a fellow <span aria-hidden="true">→</span></a>
-                @endauth
-                <a href="#tracks" class="inline-flex items-center justify-center rounded-full border border-stone-300 bg-white px-7 py-4 font-semibold text-stone-800 hover:border-violet-400 hover:text-violet-700">See the four tracks</a>
-            </div>
-            <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-600">
-                <li class="flex items-center gap-2"><span class="text-emerald-600" aria-hidden="true">✔</span> Academic, company or independent interns</li>
-                <li class="flex items-center gap-2"><span class="text-emerald-600" aria-hidden="true">✔</span> 1 to 12 months</li>
-                <li class="flex items-center gap-2"><span class="text-emerald-600" aria-hidden="true">✔</span> Works on a laptop or phone</li>
-            </ul>
-        </div>
-
-        {{-- Picture of a fellow's day in the portal --}}
-        <div class="relative mx-auto w-full max-w-md sm:pb-20 sm:pt-10 lg:max-w-none" aria-hidden="true">
-            <div class="absolute -right-6 -top-6 h-40 w-40 rounded-full bg-amber-300/40 blur-3xl"></div>
-            <div class="absolute -bottom-10 -left-6 h-48 w-48 rounded-full bg-violet-400/30 blur-3xl"></div>
-
-            <div class="relative rounded-3xl border border-stone-200 bg-white p-5 shadow-2xl shadow-stone-900/10 sm:p-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Today</p>
-                        <p class="font-display text-xl font-bold text-stone-900">Good morning, Brenda 👋</p>
-                    </div>
-                    <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">On track</span>
-                </div>
-                <ul class="mt-5 space-y-3 text-sm">
-                    <li class="flex items-center gap-3 rounded-2xl bg-stone-50 p-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-white">✓</span>
-                        <span class="flex-1"><span class="font-semibold text-stone-800">Lesson:</span> <span class="text-stone-600">Which branch sells the most rice?</span></span>
-                        <span class="rounded-md bg-sky-100 px-2 py-0.5 text-[11px] font-semibold text-sky-800">SQL</span>
-                    </li>
-                    <li class="flex items-center gap-3 rounded-2xl bg-violet-50 p-3 ring-1 ring-violet-200">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-violet-600 text-white">🎙</span>
-                        <span class="flex-1"><span class="font-semibold text-stone-800">Talk it through:</span> <span class="text-stone-600">explain your answer out loud</span></span>
-                        <span class="text-xs font-semibold text-violet-700">Next</span>
-                    </li>
-                    <li class="flex items-center gap-3 rounded-2xl bg-stone-50 p-3">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-stone-300 text-stone-400">3</span>
-                        <span class="flex-1"><span class="font-semibold text-stone-800">Typing practice</span> <span class="text-stone-600">· 10 minutes</span></span>
-                    </li>
-                </ul>
-                <div class="mt-5">
-                    <div class="flex justify-between text-xs font-medium text-stone-500"><span>Weekly bar</span><span>3 of 5 days</span></div>
-                    <div class="mt-1.5 h-2.5 overflow-hidden rounded-full bg-stone-100"><div class="h-full w-3/5 rounded-full bg-gradient-to-r from-violet-500 to-amber-400"></div></div>
-                </div>
-            </div>
-
-            <div class="float-soft absolute bottom-0 -right-3 hidden w-64 rounded-2xl border border-stone-200 bg-stone-900 p-4 font-mono text-xs text-stone-200 shadow-xl sm:block">
-                <p class="text-stone-400"># in your browser, no install</p>
-                <p><span class="text-emerald-400">fellow@nkt</span>:<span class="text-sky-400">~</span>$ grep 502 access.log | wc -l</p>
-                <p class="text-amber-300">137</p>
-            </div>
-            <div class="float-soft absolute -left-6 top-0 hidden rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm shadow-xl sm:block" style="animation-delay:-3s">
-                <p class="font-semibold text-stone-800">Mock interview ✓</p>
-                <p class="text-xs text-stone-500">Answered by voice, reviewed by a mentor</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ============ TRUE NUMBERS ============ --}}
-<section aria-label="IKS in numbers" class="border-y border-stone-200 bg-white">
-    <dl class="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-stone-200 lg:grid-cols-4">
-        <div class="bg-white px-6 py-7 text-center">
-            <dt class="text-sm text-stone-500">Career tracks</dt>
-            <dd class="font-display mt-1 text-3xl font-extrabold text-stone-900">{{ count($tracks) }}</dd>
-        </div>
-        <div class="bg-white px-6 py-7 text-center">
-            <dt class="text-sm text-stone-500">Lessons, labs and projects</dt>
-            <dd class="font-display mt-1 text-3xl font-extrabold text-stone-900">{{ number_format($activityTotal) }}</dd>
-        </div>
-        <div class="bg-white px-6 py-7 text-center">
-            <dt class="text-sm text-stone-500">Real job adverts studied</dt>
-            <dd class="font-display mt-1 text-3xl font-extrabold text-stone-900">{{ number_format($advertTotal) }}</dd>
-        </div>
-        <div class="bg-white px-6 py-7 text-center">
-            <dt class="text-sm text-stone-500">Days in each chapter</dt>
-            <dd class="font-display mt-1 text-3xl font-extrabold text-stone-900">14</dd>
-        </div>
-    </dl>
-</section>
-
-{{-- ============ TRACKS ============ --}}
-<section id="tracks" class="scroll-mt-20 py-20 sm:py-28">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto max-w-2xl text-center">
-            <p class="text-sm font-semibold uppercase tracking-wider text-violet-700">The tracks</p>
-            <h2 class="font-display mt-3 text-3xl font-extrabold text-stone-900 sm:text-4xl">Pick the job you want. We'll walk you there.</h2>
-            <p class="mt-4 text-lg text-stone-600">Each track drops you into a company with real problems to solve, then lets you choose the direction you want to grow in.</p>
-        </div>
-
-        <div class="mt-14 grid gap-6 md:grid-cols-2">
-            @foreach($tracks as $track)
-                @php $t = $tones[$track['tone']]; @endphp
-                <article class="reveal group relative flex flex-col overflow-hidden rounded-3xl border border-stone-200 bg-white p-7 shadow-sm ring-1 ring-transparent transition hover:-translate-y-0.5 hover:shadow-lg {{ $t['ring'] }}">
-                    <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r {{ $t['bar'] }}"></div>
-                    <div class="flex items-start gap-4">
-                        <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl {{ $t['icon'] }}" aria-hidden="true">{{ $track['icon'] }}</span>
-                        <div>
-                            <h3 class="font-display text-2xl font-bold text-stone-900">{{ $track['name'] }}</h3>
-                            <p class="mt-1 font-medium text-stone-700">{{ $track['pitch'] }}</p>
-                        </div>
-                    </div>
-                    <p class="mt-5 text-stone-600">{{ $track['story'] }}</p>
-                    <div class="mt-5">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Choose your direction</p>
-                        <ul class="mt-2 flex flex-wrap gap-2">
-                            @foreach($track['pathways'] as $p)
-                                <li class="rounded-full px-3 py-1 text-xs font-semibold {{ $t['chip'] }}">{{ $p }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                    <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-5 text-sm">
-                        <span class="text-stone-500">Aims at: <span class="font-semibold text-stone-800">{{ $track['first_job'] }}</span></span>
-                        <span class="text-stone-500">
-                            {{ implode(' · ', array_filter([
-                                $track['activities'] > 0 ? number_format($track['activities']) . ' activities' : null,
-                                $track['adverts'] > 0 ? 'built on ' . $track['adverts'] . ' real job adverts' : null,
-                            ])) }}
-                        </span>
-                    </div>
-                </article>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- ============ WHAT YOU'LL DO ============ --}}
-<section id="inside" class="scroll-mt-20 bg-white py-20 sm:py-28">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto max-w-2xl text-center">
-            <p class="text-sm font-semibold uppercase tracking-wider text-violet-700">What you'll do</p>
-            <h2 class="font-display mt-3 text-3xl font-extrabold text-stone-900 sm:text-4xl">Not videos to watch. Work to do.</h2>
-            <p class="mt-4 text-lg text-stone-600">Everything is built so that you practise the job itself, every day, and can prove it at the end.</p>
-        </div>
-
-        {{-- Lesson demo --}}
-        <div class="reveal mt-14 grid items-center gap-10 rounded-[2rem] bg-stone-900 p-6 text-white sm:p-10 lg:grid-cols-2">
-            <div>
-                <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-amber-300">Inside a lesson</span>
-                <h3 class="font-display mt-4 text-2xl font-bold sm:text-3xl">Try it right there in the lesson</h3>
-                <p class="mt-3 text-stone-300">Lessons come with a "Try it here" panel: write Python, SQL or JavaScript, or use a Linux terminal, straight in your browser. Nothing to install before you start.</p>
-                <ul class="mt-6 space-y-3 text-stone-200">
-                    <li class="flex gap-3"><span class="text-amber-300" aria-hidden="true">●</span> Quick checks tell you at once if you've understood.</li>
-                    <li class="flex gap-3"><span class="text-amber-300" aria-hidden="true">●</span> Each chapter ends with a project for the company in your story.</li>
-                    <li class="flex gap-3"><span class="text-amber-300" aria-hidden="true">●</span> Your work is reviewed, with a person making the final call.</li>
-                </ul>
-            </div>
-            <div class="overflow-hidden rounded-2xl bg-stone-950 ring-1 ring-white/10" aria-hidden="true">
-                <div class="flex items-center gap-2 border-b border-white/10 px-4 py-3 text-xs text-stone-400">
-                    <span class="h-3 w-3 rounded-full bg-rose-400"></span><span class="h-3 w-3 rounded-full bg-amber-300"></span><span class="h-3 w-3 rounded-full bg-emerald-400"></span>
-                    <span class="ml-3 rounded-md bg-white/10 px-2 py-0.5 text-white">SQL</span><span>Python</span><span>Terminal</span>
-                </div>
-                <pre class="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed"><span class="text-violet-300">SELECT</span> branch, <span class="text-sky-300">SUM</span>(qty) <span class="text-violet-300">AS</span> bags
-<span class="text-violet-300">FROM</span> sales
-<span class="text-violet-300">WHERE</span> product = <span class="text-amber-300">'Rice 25kg'</span>
-<span class="text-violet-300">GROUP BY</span> branch
-<span class="text-violet-300">ORDER BY</span> bags <span class="text-violet-300">DESC</span>;</pre>
-                <div class="border-t border-white/10 px-5 py-4 font-mono text-[13px]">
-                    <div class="grid grid-cols-2 gap-y-1 text-stone-300"><span class="text-stone-500">branch</span><span class="text-stone-500">bags</span><span>Nkwen</span><span>412</span><span>Mile 4</span><span>318</span><span>Bafoussam</span><span>207</span></div>
-                    <p class="mt-3 text-emerald-400">✓ Correct: Nkwen sells the most.</p>
-                </div>
-            </div>
-        </div>
-
-        {{-- Feature grid --}}
-        @php
-            $features = [
-                ['🎙️', 'Talk it through', 'Each lesson asks you to explain an idea out loud, in your own words. That\'s how you get ready to speak about your work.'],
-                ['💬', 'Speak like a pro', 'Learn the key words of your field and when to use them, so you sound like the job you want.'],
-                ['🧑‍💼', 'Mock interviews', 'Questions come in writing and you answer by voice. No camera needed. A mentor reviews how you did.'],
-                ['📈', 'Job Market', 'See which skills real employers ask for, from adverts in Africa, the UK, the US and remote jobs, and how close you are.'],
-                ['🎬', 'Show & Tell', 'Record a short video of your chapter projects. It becomes part of a portfolio you can share with employers.'],
-                ['✅', 'A clear plan for every day', 'Your Today list says exactly what to do next. The weekly bar shows if you\'re keeping a steady pace.'],
-                ['🤝', 'You\'re never alone', 'Team chapters with a squad, a study partner, small mentor pods, and an "Ask a Human" button when you\'re stuck.'],
-                ['🏕️', 'Base Camp & Practice Lab', 'Strengthen the basics, typing included, then keep sharp with daily challenges, flashcards and a weekly detective case.'],
-                ['📱', 'An app on your phone', 'Install the portal on your phone like an app and get reminders, so a busy day doesn\'t make you fall behind.'],
-            ];
-        @endphp
-        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            @foreach($features as [$icon, $title, $text])
-                <div class="reveal rounded-3xl border border-stone-200 p-6 transition hover:border-violet-300 hover:bg-violet-50/40" style="background:#fffdf9">
-                    <span class="text-3xl" aria-hidden="true">{{ $icon }}</span>
-                    <h3 class="font-display mt-3 text-lg font-bold text-stone-900">{{ $title }}</h3>
-                    <p class="mt-2 text-stone-600">{{ $text }}</p>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- ============ HOW TO JOIN ============ --}}
-<section id="how" class="dots scroll-mt-20 py-20 sm:py-28">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal mx-auto max-w-2xl text-center">
-            <p class="text-sm font-semibold uppercase tracking-wider text-violet-700">How to join</p>
-            <h2 class="font-display mt-3 text-3xl font-extrabold text-stone-900 sm:text-4xl">From application to attestation</h2>
-        </div>
-        @php
-            $steps = [
-                ['Apply online', 'Create your account, choose your track and tell us about your internship: from your school, from your company, or on your own. It takes a few minutes.'],
-                ['Talk with us', 'The I-NNOVA team interviews you and reviews your application. Any fee is agreed with you after the interview. There is no fixed price.'],
-                ['Learn by doing', 'Work through your track one 14-day chapter at a time: lessons, labs, a project and a review, with the team in your story.'],
-                ['Show what you can do', 'Build your portfolio, record your Show & Tell videos and practise interviews until you\'re comfortable.'],
-                ['Get your attestation', 'Finish your internship with an attestation in English and French. Its QR code lets anyone check it online.'],
-            ];
-        @endphp
-        <ol class="mt-14 grid gap-5 md:grid-cols-5">
-            @foreach($steps as $i => [$title, $text])
-                <li class="reveal relative rounded-3xl border border-stone-200 bg-white p-6 shadow-sm">
-                    <span class="font-display flex h-10 w-10 items-center justify-center rounded-full {{ $i === 4 ? 'bg-amber-400 text-stone-900' : 'bg-violet-700 text-white' }} text-lg font-bold">{{ $i + 1 }}</span>
-                    <h3 class="font-display mt-4 text-lg font-bold text-stone-900">{{ $title }}</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-stone-600">{{ $text }}</p>
-                </li>
-            @endforeach
-        </ol>
-        <p class="reveal mx-auto mt-8 max-w-2xl text-center text-sm text-stone-500">
-            Fees, when there are any, are paid in the portal with MTN Mobile Money or Orange Money, all at once or in parts, and every payment comes with a receipt.
-        </p>
-    </div>
-</section>
-
-{{-- ============ VERIFY ============ --}}
-<section class="bg-white py-20 sm:py-24">
-    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <div class="reveal">
-            <p class="text-sm font-semibold uppercase tracking-wider text-violet-700">Proof you can show</p>
-            <h2 class="font-display mt-3 text-3xl font-extrabold text-stone-900 sm:text-4xl">Every attestation can be checked</h2>
-            <p class="mt-4 text-lg text-stone-600">
-                Schools and employers don't have to take anyone's word for it. Each IKS attestation has a reference and a code.
-                Type them here, or scan the QR code on the document, to see whether it is genuine.
-            </p>
-        </div>
-        <form method="POST" action="{{ route('attestation.find') }}" class="reveal rounded-3xl border border-stone-200 p-6 shadow-sm sm:p-8" style="background:#fffaf3">
-            @csrf
-            <h3 class="font-display text-xl font-bold text-stone-900">Check an attestation</h3>
-            <div class="mt-5 grid gap-4 sm:grid-cols-2">
-                <label class="block">
-                    <span class="text-sm font-medium text-stone-700">Reference</span>
-                    <input name="reference" required maxlength="30" autocomplete="off" placeholder="IKS-ATT-2026-0001" class="mt-1 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-stone-900 placeholder:text-stone-400 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200">
-                </label>
-                <label class="block">
-                    <span class="text-sm font-medium text-stone-700">Verification code</span>
-                    <input name="code" required maxlength="12" autocomplete="off" class="mt-1 w-full rounded-xl border border-stone-300 bg-white px-4 py-3 uppercase text-stone-900 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200">
-                </label>
-            </div>
-            <button type="submit" class="mt-5 w-full rounded-full bg-stone-900 py-3 font-semibold text-white hover:bg-stone-800 sm:w-auto sm:px-8">Check it</button>
-        </form>
-    </div>
-</section>
-
-{{-- ============ FAQ ============ --}}
-<section id="faq" class="scroll-mt-20 py-20 sm:py-28">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal text-center">
-            <p class="text-sm font-semibold uppercase tracking-wider text-violet-700">Questions</p>
-            <h2 class="font-display mt-3 text-3xl font-extrabold text-stone-900 sm:text-4xl">What people usually ask</h2>
-        </div>
-        @php
-            $faqs = [
-                ['Who can apply?', 'Students who need an academic internship, people sent by their company, and anyone who wants to build tech skills on their own as an independent fellow.'],
-                ['Do I need experience?', 'No. Every track starts from the beginning, and Base Camp helps you with the basics, typing included. What you need is the will to practise every week.'],
-                ['How long does it last?', 'As long as your internship: from 1 to 12 months. The track is split into chapters of 14 days each.'],
-                ['Is it online?', 'Yes. You work from wherever you are, in your browser. The I-NNOVA team is based in Bamenda, Cameroon.'],
-                ['How much does it cost?', 'There is no fixed price. Any fee is agreed with you after your interview. You pay in the portal with MTN Mobile Money or Orange Money, all at once or in parts.'],
-                ['What do I need?', 'An internet connection and a laptop or computer for the projects. Many daily tasks, reminders and practice also work on a phone.'],
-                ['What do I get at the end?', 'Real projects in your portfolio, Show & Tell videos, interview practice, and an attestation in English and French that anyone can verify online.'],
-            ];
-        @endphp
-        <div class="mt-12 space-y-3">
-            @foreach($faqs as [$q, $a])
-                <details class="reveal group rounded-2xl border border-stone-200 bg-white px-6 py-5 open:shadow-md">
-                    <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-stone-900">
-                        {{ $q }}
-                        <span class="faq-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-100 text-xl text-violet-700 transition-transform" aria-hidden="true">+</span>
-                    </summary>
-                    <p class="mt-3 leading-relaxed text-stone-600">{{ $a }}</p>
-                </details>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- ============ EMPLOYERS ============ --}}
-<section id="employers" class="scroll-mt-20 pb-20 sm:pb-28">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="reveal grid items-center gap-8 rounded-[2rem] border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50 p-8 sm:p-12 lg:grid-cols-3">
-            <div class="lg:col-span-2">
-                <p class="text-sm font-semibold uppercase tracking-wider text-amber-800">For schools and employers</p>
-                <h2 class="font-display mt-3 text-3xl font-extrabold text-stone-900">Work with I-NNOVA</h2>
-                <p class="mt-3 text-lg text-stone-700">
-                    Send us your students or staff for their internship, meet fellows who are ready for a junior role,
-                    or ask us anything about a fellow's attestation. We'll be glad to talk.
-                </p>
-            </div>
-            <div class="flex flex-col gap-3">
-                <a href="mailto:{{ $org['email'] }}?subject={{ rawurlencode('Working with I-NNOVA Kickstarter') }}" class="rounded-full bg-stone-900 px-6 py-4 text-center font-semibold text-white hover:bg-stone-800">Email {{ $org['email'] }}</a>
-                <a href="{{ route('attestation.lookup') }}" class="rounded-full border border-stone-300 bg-white px-6 py-4 text-center font-semibold text-stone-800 hover:border-violet-400 hover:text-violet-700">Verify an attestation</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ============ FINAL CALL ============ --}}
-<section class="relative overflow-hidden bg-violet-800 py-20 text-white sm:py-24">
-    <div class="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-amber-400/30 blur-3xl" aria-hidden="true"></div>
-    <div class="absolute -bottom-24 -left-10 h-80 w-80 rounded-full bg-fuchsia-500/30 blur-3xl" aria-hidden="true"></div>
-    <div class="reveal relative mx-auto max-w-3xl px-4 text-center sm:px-6">
-        <h2 class="font-display text-3xl font-extrabold sm:text-5xl">Start your internship the right way.</h2>
-        <p class="mx-auto mt-5 max-w-xl text-lg text-violet-100">Apply in a few minutes. We'll get back to you about your interview.</p>
-        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+<main id="main">
+{{-- ================= HERO ================= --}}
+<section class="hero">
+    <div class="frame">
+        <h1 class="h1 words" data-in aria-label="Your tech internship, done like a real job"><span style="--w:0">Your</span> <span style="--w:1">tech</span> <span style="--w:2">internship,</span><br><span style="--w:3">done</span> <span style="--w:4">like</span> <span style="--w:5">a</span> <span style="--w:6">real</span> <span style="--w:7">job</span></h1>
+        <div class="hero__form" data-in>
             @auth
-                <a href="{{ route('dashboard') }}" class="rounded-full bg-amber-400 px-8 py-4 font-semibold text-stone-900 shadow-lg hover:bg-amber-300">Open my portal</a>
+                <a class="btn btn--main" style="min-height:54px;border-radius:8px;padding-inline:26px" href="{{ route('dashboard') }}">Open my portal</a>
             @else
-                <a href="{{ $applyUrl }}" class="rounded-full bg-amber-400 px-8 py-4 font-semibold text-stone-900 shadow-lg hover:bg-amber-300">Apply now</a>
-                <a href="{{ route('login') }}" class="rounded-full border border-white/40 px-8 py-4 font-semibold text-white hover:bg-white/10">I already have an account</a>
+                @include('landing.join-form', ['id' => 'email-top'])
             @endauth
+            <a class="btn btn--soft" href="#tracks">See the {{ count($tracks) === 4 ? 'four ' : '' }}tracks</a>
+        </div>
+        <div class="kick__rise" data-in>
+            <svg class="burst" viewBox="0 0 230 144" aria-hidden="true">
+                <rect x="14" y="24" width="10" height="10" fill="#c4a7ff" style="--x:14px;--y:7px;--d:.36s"/><rect x="38" y="42" width="10" height="10" fill="#f59e0b" style="--x:13px;--y:3px;--d:.12s"/><rect x="24" y="62" width="10" height="10" fill="#10b981" style="--x:15px;--y:0px;--d:.48s"/>
+                <rect x="180" y="36" width="10" height="10" fill="#7c3aed" style="--x:-14px;--y:3px;--d:.18s"/><rect x="194" y="58" width="10" height="10" fill="#0ea5e9" style="--x:-12px;--y:-5px;--d:.3s"/><rect x="212" y="26" width="10" height="10" fill="#ff80c8" style="--x:-13px;--y:6px;--d:.6s"/>
+            </svg>
+            <div class="kick__clip"><div>@include('landing.kick', ['id' => 'k1'])</div></div>
+        </div>
+    </div>
+    @include('landing.stripe', ['colours' => ['#7c3aed', '#f59e0b', '#0ea5e9', '#c4a7ff', '#ff80c8', '#10b981']])
+</section>
+
+{{-- ================= DEMO ================= --}}
+<section id="demo" aria-label="A lesson, from start to finish">
+    <h2 class="sr">What a lesson looks like: read it, try it in your browser, explain it out loud, get your project reviewed, then show your work</h2>
+    @include('landing.demo')
+</section>
+<div class="gap"></div>
+
+{{-- ================= TICKER ================= --}}
+<section aria-label="Inside the tracks">
+    <h2 class="sr">Inside the tracks</h2>
+    @php
+        $stats = array_filter([
+            [$activityTotal, 'lessons, labs and projects'], [$advertTotal, 'real job adverts studied'], [14, 'days in each chapter'],
+        ], fn ($s) => $s[0] > 0);
+        $cells = [];
+        foreach ($feed as $i => $f) {
+            if ($i % 4 === 0 && ($s = array_shift($stats))) {
+                $cells[] = ['n' => $s];
+            }
+            $cells[] = $f;
+        }
+        foreach ($stats as $s) {
+            $cells[] = ['n' => $s];
+        }
+    @endphp
+    <div class="ticker" style="--t:{{ max(40, count($cells) * 7) }}s">
+        <div class="ticker__move">
+            @foreach([false, true] as $copy)
+                <ul @if($copy) aria-hidden="true" @endif>
+                    @foreach($cells as $c)
+                        @isset($c['n'])
+                            <li class="ticker__c ticker__c--n"><span class="num" data-count="{{ $c['n'][0] }}">{{ number_format($c['n'][0]) }}</span><span>{{ $c['n'][1] }}</span></li>
+                        @else
+                            <li class="ticker__c tone-{{ $tone($c['slug']) }}"><span><span class="ico"><svg><use href="#i-{{ $kindIcon[$c['kind']] ?? 'book' }}"/></svg></span>{{ $c['kind'] }} <span class="dim">in</span> {{ $c['track'] }}</span><span>{{ $c['title'] }}</span></li>
+                        @endisset
+                    @endforeach
+                </ul>
+            @endforeach
+        </div>
+        @include('landing.play', ['what' => 'the moving list'])
+    </div>
+</section>
+<div class="gap"></div>
+
+{{-- ================= MOCK INTERVIEWS ================= --}}
+<section id="interviews" class="row" style="border-top:1px solid var(--line)">
+    <div class="frame frame--wide paper show">
+        @include('landing.pix')
+        <div class="show__head">
+            <h2 class="h2">Practise the interview<br>before it counts</h2>
+            <p class="lead">Questions come in writing and you answer by voice. No camera needed. A mentor reviews how you did and tells you what to work on.</p>
+            <div class="btns">
+                @auth<a class="btn btn--main" href="{{ route('dashboard') }}">Open my portal</a>@else<a class="btn btn--main" href="{{ $applyUrl }}">Apply as a fellow</a>@endauth
+                <a class="btn btn--soft" href="#join">How to join</a>
+            </div>
+        </div>
+        @include('landing.interview')
+    </div>
+</section>
+
+{{-- ================= TRACKS ================= --}}
+<section id="tracks">
+    <div class="row head"><h2 class="h2 words" data-in aria-label="Pick your track"><span style="--w:0">Pick</span> <span style="--w:1">your</span> <span style="--w:2">track</span></h2></div>
+    <div class="frame frame--wide cells cells--big">
+        @foreach($tracks as $i => $t)
+            <article class="cell tone-{{ $tone($t['slug']) }} {{ $i > 1 ? 'cell--under' : '' }} {{ $i % 2 === 0 ? 'cell--start' : '' }}">
+                <div class="pic paper paper--flat" data-in data-shine style="--fx:{{ $i % 2 ? '16px' : '-16px' }};--fy:0">
+                    <div class="pic__card" aria-hidden="true"><div class="pic__in">@include('landing.track-pic', ['slug' => $t['slug']])</div></div>
+                    <span class="pic__shine"></span>
+                </div>
+                <div class="cell__body">
+                    <h3 class="h3 cell__name"><svg><use href="#i-{{ $look[$t['slug']][1] }}"/></svg>{{ $t['name'] }}</h3>
+                    <p class="lead">{{ $t['pitch'] }}</p>
+                    <div class="btns"><button type="button" class="btn btn--s btn--main" data-track="{{ $t['slug'] }}">See what's inside</button>@guest<a class="btn btn--s btn--soft" href="{{ $applyUrl }}">Apply</a>@endguest</div>
+                </div>
+            </article>
+        @endforeach
+    </div>
+    @include('landing.stripe', ['colours' => ['#c4a7ff', '#ff80c8', '#7dd3fc', '#10b981', '#7dd3fc', '#3b0f86']])
+</section>
+
+{{-- ================= MORE WAYS ================= --}}
+<section id="more">
+    <div class="row head"><h2 class="h2 words" data-in aria-label="More ways to get ready"><span style="--w:0">More</span> <span style="--w:1">ways</span> <span style="--w:2">to</span> <span style="--w:3">get</span> <span style="--w:4">ready</span></h2></div>
+    <div class="frame frame--wide cells">
+        <article class="cell cell--start tone-ds">
+            <div class="pic paper paper--flat" data-in data-shine style="--fx:-16px;--fy:0"><div class="pic__card" aria-hidden="true"><div class="pic__in ui">
+                <p class="ui__h"><span>What employers ask for</span><span class="tag tone-ds">Data jobs</span></p>
+                @foreach($skills as $s)<div class="meter"><div><span>{{ $s['label'] }}</span><span class="dim">{{ $s['percent'] }}%</span></div><u><i style="--v:{{ $s['percent'] }}%"></i></u></div>@endforeach
+            </div></div><span class="pic__shine"></span></div>
+            <div class="cell__body"><h3 class="h4">Job Market</h3><p class="lead">See which skills real job adverts ask for, and how close you are</p></div>
+        </article>
+        <article class="cell tone-se">
+            <div class="pic paper paper--flat" data-in data-shine style="--fx:16px;--fy:0"><div class="pic__card" aria-hidden="true"><div class="pic__in ui">
+                <p class="ui__h"><span>Tell your manager the server is down</span></p>
+                <div class="say"><b class="tone-pk" style="color:var(--t)">Before</b>"Sir, the thing is not working. I don't know why."</div>
+                <div class="say"><b class="tone-cy" style="color:var(--t)">After</b>"The orders page has been down since 8:40. No data is lost. I've found the cause and I'll have it back within 20 minutes."</div>
+                <p class="mt" style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag tone-se">incident</span><span class="tag tone-se">root cause</span><span class="tag tone-se">impact</span></p>
+            </div></div><span class="pic__shine"></span></div>
+            <div class="cell__body"><h3 class="h4">Speak like a pro</h3><p class="lead">Learn the words of your field and say them out loud, until they're yours</p></div>
+        </article>
+        <article class="cell cell--under cell--third cell--start tone-pk">
+            <div class="pic paper paper--flat" data-in data-shine><div class="pic__card" aria-hidden="true"><div class="pic__in ui">
+                <p class="ui__h"><span>Today</span><span class="tag tone-cy">On track</span></p>
+                <p class="tick go">Lesson: GROUP BY</p><p class="tick go">Talk it through</p><p class="tick">Typing, 10 minutes</p>
+                <div class="meter tone-pk"><div><span>Weekly bar</span><span class="dim">3 of 5 days</span></div><u><i style="--v:60%"></i></u></div>
+            </div></div><span class="pic__shine"></span></div>
+            <div class="cell__body"><h3 class="h4">Today</h3><p class="lead">One clear list for the day, with reminders on your phone</p></div>
+        </article>
+        <article class="cell cell--under cell--third tone-cl">
+            <div class="pic paper paper--flat" data-in data-shine><div class="pic__card" aria-hidden="true"><div class="pic__in">
+                <div class="thumb" style="height:120px"><svg style="width:44px;height:44px"><use href="#i-play"/></svg></div>
+                <div class="ui"><p class="ui__h"><span>My first data project</span></p><p class="dim">Show &amp; Tell · 2:40</p></div>
+            </div></div><span class="pic__shine"></span></div>
+            <div class="cell__body"><h3 class="h4">Show &amp; Tell</h3><p class="lead">Record a short video of your projects for your portfolio</p></div>
+        </article>
+        <article class="cell cell--under cell--third tone-in">
+            <div class="pic paper paper--flat" data-in data-shine><div class="pic__card" aria-hidden="true"><div class="pic__in ui">
+                <p class="ui__h"><span>Ask a Human</span></p>
+                <div class="say"><b>You</b>I'm stuck. My query gives the same shop twice.</div>
+                <div class="say" style="background:var(--muted)"><b>Mentor</b>Look at how the names are written. Is it "Nkwen" everywhere?</div>
+            </div></div><span class="pic__shine"></span></div>
+            <div class="cell__body"><h3 class="h4">Ask a Human</h3><p class="lead">A mentor, a squad and a study partner when you're stuck</p></div>
+        </article>
+    </div>
+</section>
+
+{{-- ================= PIXEL BAND + SCHOOLS AND COMPANIES ================= --}}
+<section id="employers">
+    <div class="band" style="border-top:1px solid var(--line)"><div class="frame band__in" data-band aria-hidden="true"><div class="band__grid"></div><div class="band__kick">@include('landing.kick', ['id' => 'k2', 'full' => true])</div></div></div>
+    <div class="row"><div class="frame banner">
+        <h2 class="h2--s">Have students or staff to train? Send them to us</h2>
+        <div class="btns"><a class="btn btn--soft" href="{{ $mail }}">Work with {{ $org['name'] }}</a></div>
+    </div></div>
+</section>
+<div class="gap"></div>
+
+{{-- ================= QUESTIONS + NUMBERS ================= --}}
+<section id="questions" class="row" style="border-top:1px solid var(--line)" aria-label="Questions people ask">
+    <div class="frame talk">
+        <div class="talk__q" data-slides>
+            <span class="talk__mark" aria-hidden="true">?</span>
+            <div class="talk__slides" aria-live="polite">
+                @foreach($faqs as $i => [$q, $a])<div @class(['on' => $i === 0])><h3>{{ $q }}</h3><p>{{ $a }}</p></div>@endforeach
+            </div>
+            <div class="talk__ctl">
+                <button type="button" data-prev aria-label="Previous question"><svg><use href="#i-left"/></svg></button>
+                <div class="talk__dots">@foreach($faqs as $i => [$q])<button type="button" aria-label="{{ $q }}" @if($i === 0) aria-current="true" @endif><i></i></button>@endforeach</div>
+                <button type="button" data-next aria-label="Next question"><svg><use href="#i-right"/></svg></button>
+            </div>
+        </div>
+        <div class="talk__n">
+            <p class="fact"><span class="num num--l" data-count="{{ $projectTotal }}">{{ number_format($projectTotal) }}</span><span>projects to build, across the {{ count($tracks) === 4 ? 'four ' : '' }}tracks</span></p>
+            <p class="fact"><span class="num num--l" data-count="{{ $roadTotal }}">{{ $roadTotal }}</span><span>directions to choose from inside the tracks</span></p>
         </div>
     </div>
 </section>
+<section class="row" aria-label="Tools you'll use">
+    <div class="frame">
+        <div class="ticker tools">
+            @include('landing.tool-icons')
+            <p class="label" style="text-align:center;margin-bottom:22px">Tools you'll use</p>
+            <div class="ticker__move">
+                @foreach([false, true] as $copy)<ul @if($copy) aria-hidden="true" @endif>@foreach($tools as $key => $name)<li><svg><use href="#t-{{ $key }}"/></svg>{{ $name }}</li>@endforeach</ul>@endforeach
+            </div>
+            @include('landing.play', ['what' => 'the moving list of tools'])
+        </div>
+    </div>
+</section>
+<div class="gap"></div>
+
+{{-- ================= HOW TO JOIN ================= --}}
+<section id="join" class="row">
+    <h2 class="sr">How to join</h2>
+    <div class="frame">
+        @include('landing.stripe', ['colours' => ['#d8d3e4', '#bbb5c9', '#7dd3fc', '#ff80c8', '#c4a7ff', '#7c3aed', '#10b981', '#f59e0b'], 'ball' => true])
+        <ol class="join3">
+            <li><p class="label">Step 1</p><h3 class="h4">Apply online</h3><p>Create your account, choose your track and tell us about your internship: from your school, from your company, or on your own.</p>
+                @guest<a class="go-btn" href="{{ $applyUrl }}"><i><svg><use href="#i-arrow"/></svg></i>Apply now</a>@endguest</li>
+            <li><p class="label">Step 2</p><h3 class="h4">Talk with us</h3><p>The I-NNOVA team interviews you and looks at your application. If there is a fee, you agree on it together after the interview.</p>
+                <a class="go-btn" href="#questions" data-faq="1"><i><svg><use href="#i-arrow"/></svg></i>What does it cost?</a></li>
+            <li><p class="label">Step 3</p><h3 class="h4">Work, then prove it</h3><p>Go through your track one 14-day chapter at a time. Finish with an attestation in English and French that anyone can check online.</p>
+                <a class="go-btn" href="{{ route('attestation.lookup') }}"><i><svg><use href="#i-arrow"/></svg></i>Check an attestation</a></li>
+        </ol>
+    </div>
+</section>
+
+{{-- ================= PROJECT BOARD + FINAL CALL ================= --}}
+<section id="projects" class="row">
+    <h2 class="sr">Projects you'll build</h2>
+    <div class="row"><div class="board-top frame" style="border-color:transparent" data-in style="--wait:.2s"><div class="kick__clip"><div>@include('landing.kick', ['id' => 'k3'])</div></div></div></div>
+    <div class="frame">
+        <div class="board" data-board>
+            @php $next = 0; @endphp
+            @foreach($pattern as $p)
+                @php $vis = str_ends_with($p, '+') ? '' : 'only-l'; $card = $p[0] === 'c' ? ($board[$next++] ?? null) : null; @endphp
+                @if($card)
+                    <button type="button" class="tile {{ $vis }} tone-{{ $tone($card['slug']) }}" data-track="{{ $card['slug'] }}"><span class="tile__in"><b data-decode>{{ $card['title'] }}</b><span>{{ $card['chapter'] }}</span><span>{{ $card['track'] }}</span></span></button>
+                @else
+                    <span class="t{{ $p[0] === '2' ? 2 : 1 }} {{ $vis }}"></span>
+                @endif
+            @endforeach
+        </div>
+        <div class="last">
+            <div><p class="label typed" data-in><span data-typed>Your turn</span><i class="block"></i></p><h2 class="h2--s">Start your internship<br>the right way</h2></div>
+            <div>
+                <p class="lead">Apply in a few minutes. We'll get back to you about your interview.</p>
+                @auth
+                    <div class="btns"><a class="btn btn--main" href="{{ route('dashboard') }}">Open my portal</a></div>
+                @else
+                    @include('landing.join-form', ['id' => 'email-end'])
+                @endauth
+            </div>
+        </div>
+    </div>
+</section>
+<div class="gap"></div>
 </main>
 
-{{-- ============ FOOTER ============ --}}
-<footer class="bg-stone-950 text-stone-400">
-    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
-        <div>
-            <div class="flex items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-blue-700">
-                    <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                </span>
-                <span class="font-display text-lg font-bold text-white">I-NNOVA Kickstarter</span>
-            </div>
-            <p class="mt-4 max-w-xs text-sm leading-relaxed">Tech internships in Software Engineering, Data Science, Cybersecurity and Cloud Engineering, run by {{ $org['name'] }}.</p>
+{{-- ================= FOOTER ================= --}}
+<footer class="foot">
+    <div class="foot__in">
+        <div class="foot__lead">
+            <a class="brand" href="{{ url('/') }}"><svg><use href="#i-logo"/></svg><span>I-NNOVA Kickstarter</span></a>
+            <p class="label"><i class="block"></i>Check an attestation</p>
+            <p>Schools and employers can check any IKS attestation online, in a few seconds.</p>
+            <a class="btn btn--s btn--main" href="{{ route('attestation.lookup') }}">Check one</a>
         </div>
-        <div>
-            <h3 class="text-sm font-semibold text-white">On this site</h3>
-            <ul class="mt-4 space-y-2 text-sm">
-                <li><a href="{{ $applyUrl }}" class="hover:text-white">Apply as a fellow</a></li>
-                <li><a href="{{ route('login') }}" class="hover:text-white">Sign in</a></li>
-                <li><a href="#tracks" class="hover:text-white">The tracks</a></li>
-                <li><a href="{{ route('attestation.lookup') }}" class="hover:text-white">Verify an attestation</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="text-sm font-semibold text-white">Contact</h3>
-            <ul class="mt-4 space-y-2 text-sm">
-                <li><a href="mailto:{{ $org['email'] }}" class="hover:text-white">{{ $org['email'] }}</a></li>
-                @if($website)<li><a href="{{ $website }}" class="hover:text-white" rel="noopener">{{ preg_replace('#^https?://#', '', $website) }}</a></li>@endif
-                <li>{{ $org['address'] }}</li>
-            </ul>
-        </div>
+        <nav class="foot__cols" aria-label="Footer">
+            <div><h2 class="label">Tracks</h2><ul>@foreach($tracks as $t)<li><button type="button" data-track="{{ $t['slug'] }}">{{ $t['name'] }}</button></li>@endforeach</ul></div>
+            <div><h2 class="label">Your internship</h2><ul><li><a href="#demo">A lesson, start to finish</a></li><li><a href="#interviews">Mock interviews</a></li><li><a href="#more">More ways to get ready</a></li><li><a href="#join">How to join</a></li>@guest<li><a href="{{ $applyUrl }}">Apply</a></li><li><a href="{{ route('login') }}">Sign in</a></li>@endguest</ul></div>
+            <div><h2 class="label">Questions</h2><ul>@foreach($faqs as $i => [$q])<li><a href="#questions" data-faq="{{ $i }}">{{ $q }}</a></li>@endforeach</ul></div>
+            <div><h2 class="label">Contact</h2><ul><li><a href="mailto:{{ $org['email'] }}">{!! str_replace('@', '<wbr>@', e($org['email'])) !!}</a></li>@if($website)<li><a href="{{ $website }}" rel="noopener">{{ preg_replace('#^https?://#', '', $website) }}</a></li>@endif<li><a href="#employers">Schools and companies</a></li><li><span>{{ $org['address'] }}</span></li></ul></div>
+        </nav>
     </div>
-    <div class="border-t border-white/10 py-6 text-center text-xs">© {{ date('Y') }} {{ $org['name'] }}. All rights reserved.</div>
+    <p class="foot__legal label"><span>© {{ date('Y') }} {{ $org['name'] }}</span></p>
 </footer>
 
-<script>
-    (function () {
-        var items = document.querySelectorAll('.reveal');
-        if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-        }, { rootMargin: '0px 0px -8% 0px' });
-        items.forEach(function (el) { io.observe(el); });
-    })();
-</script>
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+{{-- ================= WHAT'S INSIDE EACH TRACK ================= --}}
+@foreach($tracks as $t)
+    <dialog class="sheet tone-{{ $tone($t['slug']) }}" id="track-{{ $t['slug'] }}" aria-labelledby="th-{{ $t['slug'] }}">
+        <div class="sheet__bar"></div>
+        <form method="dialog"><button class="sheet__x" aria-label="Close"><svg><use href="#i-x"/></svg></button></form>
+        <div class="sheet__in">
+            <h2 class="h2--s" id="th-{{ $t['slug'] }}">{{ $t['name'] }}</h2>
+            <p class="lead">{{ $t['story'] }}</p>
+            <p class="sheet__nums">@if($t['activities'])<span class="tag">{{ number_format($t['activities']) }} activities</span>@endif @if($t['projects'])<span class="tag">{{ $t['projects'] }} {{ Str::plural('project', $t['projects']) }}</span>@endif @if($t['adverts'])<span class="tag">Built on {{ $t['adverts'] }} job adverts</span>@endif<span class="tag">Aims at: {{ $t['first_job'] }}</span></p>
+            @if($t['start'])<h3 class="label sheet__s">Everyone starts with</h3><ol>@foreach($t['start'] as $c)<li>{{ $c }}</li>@endforeach</ol>@endif
+            @if(array_filter(array_column($t['roads'], 'chapters')))
+                <h3 class="label sheet__s">Then you choose a direction</h3>
+                <div class="roads">@foreach($t['roads'] as $r)<div><h4><i class="dot"></i>{{ $r['name'] }}</h4><ul>@foreach($r['chapters'] as $c)<li>{{ $c }}</li>@endforeach</ul></div>@endforeach</div>
+            @endif
+            @if($t['finish'])<h3 class="label sheet__s">And everyone finishes with</h3><ul>@foreach($t['finish'] as $c)<li>{{ $c }}</li>@endforeach</ul>@endif
+            <div class="btns">@guest<a class="btn btn--main" href="{{ $applyUrl }}">Apply as a fellow</a>@endguest<form method="dialog"><button class="btn btn--soft">Close</button></form></div>
+        </div>
+    </dialog>
+@endforeach
 </body>
 </html>

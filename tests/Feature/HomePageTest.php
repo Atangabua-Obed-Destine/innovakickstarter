@@ -28,7 +28,7 @@ class HomePageTest extends TestCase
         AdminSetting::set('attestation_org_email', 'hello@example.test');
 
         $html = $this->get('/')->assertOk()
-            ->assertSee('Your internship,', false)
+            ->assertSee('Your tech internship, done like a real job')
             ->assertSee('Software Engineering')->assertSee('Data Science')->assertSee('Cybersecurity')->assertSee('Cloud Engineering')
             ->assertSee('Nkwen Traders')->assertSee('Wouri Shield')
             ->assertSee('There is no fixed price')

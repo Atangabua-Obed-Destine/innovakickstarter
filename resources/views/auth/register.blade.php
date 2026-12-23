@@ -229,4 +229,12 @@
         </div>
     </div>
 </div>
+{{-- An email typed on the landing page is waiting in this browser: put it in, once. --}}
+<script>
+    try {
+        var saved = sessionStorage.getItem('iks_email'), box = document.getElementById('email');
+        if (saved && box && !box.value) box.value = saved;
+        sessionStorage.removeItem('iks_email');
+    } catch (e) {}
+</script>
 @endsection

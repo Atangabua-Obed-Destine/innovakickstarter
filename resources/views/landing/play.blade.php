@@ -1,0 +1,1 @@
+<button type="button" class="play" data-pause aria-pressed="false" aria-label="Pause {{ $what }}"><svg class="i-pause"><use href="#i-pause"/></svg><svg class="i-play"><use href="#i-start"/></svg></button>
