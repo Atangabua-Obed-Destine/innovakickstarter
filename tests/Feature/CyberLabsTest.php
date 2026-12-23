@@ -145,7 +145,7 @@ class CyberLabsTest extends TestCase
         $page = $this->plain($res->getContent());
         $this->assertStringContainsString('/course-files/cybersecurity/labs/example-ssh-bruteforce.json', $page);
         $this->assertStringContainsString('/course-files/cybersecurity/data/example-incident/auth_log.csv', $page);
-        $html = $res->assertSee('⌨️ Terminal', false)->assertSee('🗄️ SQL', false)
+        $html = $res->assertSee('>Terminal</button>', false)->assertSee('>SQL</button>', false)
             ->assertSee('Example incident: INC-0142 overnight compromise')
             ->assertSee('SSH, sudo and cron events from the Linux web server')
             ->assertSee('iks-terminal.js', false)
@@ -161,7 +161,7 @@ class CyberLabsTest extends TestCase
 
         // A SQL lab opens on the SQL tab.
         $a->update(['lab' => ['type' => 'sql', 'dataset' => 'example-incident']]);
-        $html = $this->get(route('curriculum.activity.show', $a))->assertOk()->assertDontSee('⌨️ Terminal', false)->getContent();
+        $html = $this->get(route('curriculum.activity.show', $a))->assertOk()->assertDontSee('>Terminal</button>', false)->getContent();
         $this->assertStringContainsString('"tab":"sql"', $this->plain($html));
         $this->assertStringContainsString('SELECT * FROM auth_log LIMIT 5;', $html);
     }
@@ -178,7 +178,7 @@ class CyberLabsTest extends TestCase
             $this->assertEquals(['type' => 'iam', 'dataset' => 'example-incident', 'iam' => 'unit-iam-basics'], $a->lab);
             $this->progress($a);
             $res = $this->actingAs($this->fellow)->get(route('curriculum.activity.show', $a))->assertOk()
-                ->assertSee('🔐 IAM simulator', false)->assertSee('🗄️ SQL', false)->assertDontSee('⌨️ Terminal', false)->assertSee('iks-iam.js', false);
+                ->assertSee('>IAM simulator</button>', false)->assertSee('>SQL</button>', false)->assertDontSee('>Terminal</button>', false)->assertSee('iks-iam.js', false);
             $page = $this->plain($res->getContent());
             $this->assertStringContainsString('"tab":"iam"', $page);
             $this->assertStringContainsString('/course-files/cybersecurity/iam/unit-iam-basics.json', $page);
@@ -274,8 +274,8 @@ class CyberLabsTest extends TestCase
         $this->answer($p, 'attacker-ip', '203.0.113.77');
 
         $this->actingAs($this->fellow)->get(route('curriculum.submit.form', $p))->assertOk()
-            ->assertSee('Your lab work')->assertSee('Lab questions: 1 of 5 found')->assertSee('needs every lab question found')
-            ->assertSee('Attach my lab terminal history', false)->assertSee('iks-term:' . $this->fellow->id . ':' . $a->id . ':example-ssh-bruteforce', false);
+            ->assertSee('Your lab work')->assertSee('1 of 5 lab questions found')->assertSee('This lesson needs all of them first.')
+            ->assertSee('Show my reviewer the commands I typed')->assertSee('iks-term:' . $this->fellow->id . ':' . $a->id . ':example-ssh-bruteforce', false);
         $this->post(route('curriculum.submit', $p), ['evidence_text' => 'Found it.', 'ai_used' => 'no'])->assertSessionHas('error', 'Answer every lab question first: 1 of 5 found so far.');
         $this->assertSame(CurriculumStatus::IN_PROGRESS, $p->fresh()->status);
 

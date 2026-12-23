@@ -2,27 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\CurriculumStatus;
 use App\Http\Requests\UpdateProfileRequest;
+use App\Models\FellowCurriculumProgress;
 use App\Models\Track;
 use App\Models\User;
-use App\Services\NotificationService;
+use App\Services\ProfileService;
 use App\Support\PortalHome;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 /**
- * Profile Controller
- * 
- * Handles user profile management including:
- * - Profile viewing and editing
- * - Avatar upload
- * - Public profile display
- * - Profile completion flow
- * 
- * @author IKS Engineering Team
- * @version 1.0
+ * The page about a person: their own view, the editor, the page employers see, and the last step of the application.
  */
 class ProfileController extends Controller
 {
@@ -34,86 +29,57 @@ class ProfileController extends Controller
         return view('public.talent.directory');
     }
 
-    /**
-     * Display the current user's profile.
-     */
-    public function show(Request $request): View
-    {
-        $user = $request->user()->load([
-            'fellowTracks.track',
-            'activities' => fn($q) => $q->where('status', 'approved')->latest()->limit(5),
-        ]);
-
-        return view('profile.show', [
-            'user' => $user,
-        ]);
-    }
-
-    /**
-     * Display the profile edit form.
-     */
-    public function edit(Request $request): View
+    /** My page: for a fellow it is the page employers see, with what is still missing. */
+    public function show(Request $request, ProfileService $profiles): View
     {
         $user = $request->user();
 
-        return view('profile.edit', [
-            'user' => $user,
-        ]);
+        return $user->hasRole('fellow') ? view('profile.show', $profiles->page($user, true)) : view('profile.staff', ['user' => $user]);
     }
 
-    /**
-     * Update the user's profile.
-     */
+    public function edit(Request $request, ProfileService $profiles): View
+    {
+        $user = $request->user();
+        if (!$user->hasRole('fellow')) {
+            return view('profile.staff', ['user' => $user, 'edit' => true]);
+        }
+
+        return view('profile.edit', ['user' => $user, 'can' => $profiles->can($user), 'proved' => $profiles->proved($user), 'headlines' => $profiles->headlines($user), 'starters' => $profiles->starters($user)]);
+    }
+
     public function update(UpdateProfileRequest $request): RedirectResponse
     {
         $user = $request->user();
-        $validated = $request->validated();
+        $data = Arr::except($request->validated(), ['avatar', 'no_photo']);
 
-        // Handle avatar upload
-        if ($request->hasFile('avatar')) {
-            // Delete old avatar
-            if ($user->avatar_url && Storage::disk('public')->exists($user->avatar_url)) {
-                Storage::disk('public')->delete($user->avatar_url);
+        if ($request->hasFile('avatar') || $request->boolean('no_photo')) {
+            $old = $user->avatar_url;
+            $data['avatar_url'] = $request->hasFile('avatar') ? $request->file('avatar')->store('avatars/' . $user->uuid, 'public') : null;
+            if ($old && !str_contains($old, '//')) {
+                Storage::disk('public')->delete($old);
             }
-            
-            $path = $request->file('avatar')->store('avatars/' . $user->uuid);
-            $validated['avatar_url'] = $path;
         }
-
-        // Handle resume upload (for fellows)
-        if ($request->hasFile('resume')) {
-            if ($user->resume_url && Storage::disk('public')->exists($user->resume_url)) {
-                Storage::disk('public')->delete($user->resume_url);
-            }
-            
-            $path = $request->file('resume')->store('resumes/' . $user->uuid);
-            $validated['resume_url'] = $path;
+        if (array_key_exists('skills', $data)) {
+            $data['skills'] = array_merge($user->skills ?? [], ['skills' => $data['skills'] ?? []]);
         }
-
-        // Handle company logo (for recruiters)
-        if ($request->hasFile('company_logo')) {
-            $path = $request->file('company_logo')->store('companies/' . $user->uuid);
-            $validated['company_logo'] = $path;
+        if (array_key_exists('username', $data) && !$data['username']) {
+            unset($data['username']); // the page keeps its address
         }
+        $user->update($data);
 
-        // Check if profile is now complete
-        $wasComplete = $user->profile_completed_at !== null;
-        
-        if (isset($validated['skills'])) {
-            $validated['skills'] = array_merge($user->skills ?? [], [
-                'skills' => $validated['skills']
-            ]);
-        }
-
-        $user->update($validated);
-
-        // Mark profile as complete if all required fields are filled
-        if (!$wasComplete && $this->isProfileComplete($user->fresh())) {
+        if ($user->profile_completed_at === null && $this->isProfileComplete($user->fresh())) {
             $user->update(['profile_completed_at' => now()]);
         }
 
-        return redirect()->route('profile.show')
-            ->with('success', 'Profile updated successfully!');
+        return redirect()->route('profile.show')->with('success', 'Your profile is saved.');
+    }
+
+    /** Show a project first on my page, or put it back. */
+    public function pin(Request $request, FellowCurriculumProgress $progress, ProfileService $profiles): JsonResponse
+    {
+        abort_unless($progress->fellow_id === $request->user()->id && $progress->status === CurriculumStatus::COMPLETED, 404);
+
+        return response()->json(['pinned' => $profiles->pin($request->user(), $progress->id)]);
     }
 
     /**
@@ -270,116 +236,28 @@ class ProfileController extends Controller
         };
     }
 
-    /**
-     * Display a public fellow profile.
-     */
-    public function public(User $user): View
+    /** The page of a fellow for employers, under their own address. */
+    public function public(User $user, ProfileService $profiles): View
     {
-        // Only show public profiles
-        if (!$user->is_public || !$user->hasRole('fellow')) {
-            abort(404);
-        }
+        abort_unless($user->hasRole('fellow') && ($user->is_public || $user->id === auth()->id()), 404);
 
-        $user->load([
-            'fellowTracks.track',
-            'activities' => fn($q) => $q->where('status', 'approved')
-                ->where('is_public', true)
-                ->latest()
-                ->limit(10),
-        ]);
-
-        $primaryTrack = $user->primaryTrack;
-
-        return view('profile.public', [
-            'user' => $user,
-            'primaryTrack' => $primaryTrack,
-        ]);
+        return view('profile.public', $profiles->page($user, false));
     }
 
-    /**
-     * Display a public fellow profile by ID (for directory links).
-     */
-    public function publicById(User $user): View
+    /** The same page, for the links in the directory and on certificates. */
+    public function publicById(User $user, ProfileService $profiles): View
     {
-        // Only show public profiles of fellows
-        if (!$user->is_public || !$user->hasRole('fellow')) {
-            abort(404);
-        }
-
-        // The portfolio: reviewed curriculum work, certificates, skills and presentations.
-        return view('public.portfolio', app(\App\Services\PortfolioService::class)->build($user));
+        return $this->public($user, $profiles);
     }
 
-    /** Previous profile page (kept for reference; replaced by the portfolio above). */
-    protected function legacyPublicById(User $user): View
-    {
-        $user->load([
-            'fellowTracks.track',
-            'activities' => fn($q) => $q->where('status', 'approved')
-                ->where('is_public', true)
-                ->latest()
-                ->limit(10),
-            'interviewSessions' => fn($q) => $q->where('status', 'completed')->latest()->limit(5),
-        ]);
-
-        $primaryTrack = $user->primaryTrack;
-
-        // Calculate career capital breakdown using the service
-        $careerCapitalBreakdown = [];
-        if ($primaryTrack && $primaryTrack->track) {
-            $calculator = app(\App\Services\CareerCapitalCalculator::class);
-            $track = $primaryTrack->track;
-            
-            $careerCapitalBreakdown = [
-                ['name' => 'Technical Skills', 'score' => round($calculator->calculateTechnicalScore($user, $track)), 'color' => 'from-primary-500 to-purple-600', 'desc' => 'Projects & Contributions', 'icon' => 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4'],
-                ['name' => 'Interview Performance', 'score' => round($calculator->calculateInterviewScore($user, $track)), 'color' => 'from-blue-500 to-cyan-600', 'desc' => 'Mock Interview Results', 'icon' => 'M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z'],
-                ['name' => 'Portfolio Quality', 'score' => round($calculator->calculatePortfolioScore($user, $track)), 'color' => 'from-teal-500 to-green-600', 'desc' => 'Showcase Projects', 'icon' => 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10'],
-                ['name' => 'Collaboration', 'score' => round($calculator->calculateCollaborationScore($user, $track)), 'color' => 'from-amber-500 to-orange-600', 'desc' => 'Teamwork & Community', 'icon' => 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z'],
-                ['name' => 'Continuous Learning', 'score' => round($calculator->calculateLearningScore($user, $track)), 'color' => 'from-rose-500 to-pink-600', 'desc' => 'Growth & Certifications', 'icon' => 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253'],
-            ];
-        }
-
-        // Get fellow's skills from activities (tech_stack)
-        $skills = collect();
-        foreach ($user->activities as $activity) {
-            if ($activity->tech_stack) {
-                $skills = $skills->merge(collect($activity->tech_stack));
-            }
-        }
-        $topSkills = $skills->countBy()->sortDesc()->take(10)->keys()->toArray();
-
-        // Get experience from activities
-        $experience = $user->activities
-            ->where('type', 'project')
-            ->take(3)
-            ->map(fn($a) => [
-                'title' => $a->title,
-                'company' => $a->organization ?? 'Personal Project',
-                'period' => $a->created_at->format('M Y'),
-                'desc' => \Illuminate\Support\Str::limit($a->description, 200),
-            ])->toArray();
-
-        return view('public.profile.show', [
-            'fellow' => $user,
-            'primaryTrack' => $primaryTrack,
-            'careerCapitalBreakdown' => $careerCapitalBreakdown,
-            'topSkills' => $topSkills,
-            'experience' => $experience,
-        ]);
-    }
-
-    /**
-     * Toggle profile visibility.
-     */
-    public function toggleVisibility(Request $request): RedirectResponse
+    /** Employers can find and open the page, or not. */
+    public function toggleVisibility(Request $request): JsonResponse|RedirectResponse
     {
         $user = $request->user();
-        $user->update(['is_public' => !$user->is_public]);
+        $user->update(['is_public' => $request->has('on') ? $request->boolean('on') : !$user->is_public]);
 
-        $status = $user->is_public ? 'visible to recruiters' : 'hidden from recruiters';
-
-        return redirect()->route('profile.show')
-            ->with('success', "Your profile is now {$status}.");
+        return $request->expectsJson() ? response()->json(['public' => $user->is_public])
+            : redirect()->route('profile.show')->with('success', $user->is_public ? 'Employers can see your page now.' : 'Only you can see your page now.');
     }
 
     /**

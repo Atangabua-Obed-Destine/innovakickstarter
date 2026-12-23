@@ -82,7 +82,7 @@ class AnnouncementService
     /** The oldest message this person still has to acknowledge (shown as the pop-up). */
     public function pendingFor(User $user): ?AnnouncementRecipient
     {
-        return AnnouncementRecipient::with('announcement.sender:id,name')->where('user_id', $user->id)->whereNull('acknowledged_at')
+        return AnnouncementRecipient::with('announcement.sender:id,name,avatar_url')->where('user_id', $user->id)->whereNull('acknowledged_at')
             ->whereHas('announcement')->orderBy('id')->first();
     }
 

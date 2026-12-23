@@ -1,0 +1,1 @@
+@if($me->avatar)<img src="{{ $me->avatar }}" alt="">@else<span>{{ Str::of($me->name)->trim()->explode(' ')->filter()->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('') }}</span>@endif

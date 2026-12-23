@@ -1,96 +1,67 @@
+{{-- Three questions a day, each checked at once, and what that does to when it comes back (component "cards" in resources/js/portal/ask.js). --}}
 @extends('layouts.app')
 
-@section('title', 'Daily Review')
+@section('title', 'Daily review')
+
+@php $steps = [1 => 'A day', 2 => '3 days', 3 => 'A week', 4 => '2 weeks', 5 => 'A month']; @endphp
 
 @section('content')
-@include('partials.track.styles')
-<style>
-    .fr-card { border-radius: 18px; padding: 24px; background: #0f141d; border: 1px solid color-mix(in srgb, var(--color-primary-500) 35%, transparent); }
-    .fr-opt { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.22); background: rgba(15, 20, 29, 0.6); }
-    .fr-opt:hover:not(:disabled) { border-color: color-mix(in srgb, var(--color-primary-500) 55%, transparent); }
-    .fr-opt.is-picked { border-color: var(--color-primary-500); background: color-mix(in srgb, var(--color-primary-500) 14%, transparent); }
-    .fr-opt.is-right { border-color: rgba(16, 185, 129, .7); background: rgba(16, 185, 129, .12); }
-    .fr-opt.is-wrong { border-color: rgba(239, 68, 68, .7); background: rgba(239, 68, 68, .1); }
-    .fr-progress { display: flex; gap: 6px; } .fr-progress span { flex: 1; height: 5px; border-radius: 999px; background: rgba(148, 163, 184, .2); }
-    .fr-progress span.is-done { background: var(--color-primary-500); }
-</style>
-<div class="max-w-2xl mx-auto space-y-5" x-data="flashReview(@js($cards), {{ $answeredToday }})">
-    <div>
-        <h1 class="text-2xl font-bold text-white">Daily review</h1>
-        <p class="text-dark-400 mt-1">Three quick questions from chapters you've already reached. Cards you get right come back later and later; cards you miss come back tomorrow. That spacing is what makes learning last.</p>
-    </div>
+<div class="page" x-data="cards({{ Js::from(['cards' => $cards, 'steps' => array_values($steps)]) }})" @keydown.window="keys($event)">
+    <header class="ph"><div><h1>Daily review</h1><p>Three quick questions from chapters you have reached. What you know comes back later and later, what you miss comes back tomorrow: that is what makes it last.</p></div></header>
 
-    <template x-if="cards.length && index < cards.length">
-        <div class="space-y-4">
-            <div class="fr-progress"><template x-for="(c, i) in cards" :key="i"><span :class="i < index || (i === index && result) ? 'is-done' : ''"></span></template></div>
-            <div class="fr-card">
-                <p class="text-primary-300 text-xs font-semibold uppercase tracking-wider" x-text="'Chapter ' + card().chapter + ' · question ' + (index + 1) + ' of ' + cards.length"></p>
-                <div class="lesson-md text-white mt-2" style="font-size: 1rem;" x-html="card().question_html"></div>
-                <div class="space-y-2 mt-4">
-                    <template x-for="(opt, i) in card().options_html" :key="i">
-                        <button type="button" class="fr-opt" :disabled="!!result || busy" @click="picked = i" :aria-pressed="picked === i"
-                                :class="result ? (i === result.answer_index ? 'is-right' : (i === picked ? 'is-wrong' : '')) : (i === picked ? 'is-picked' : '')">
-                            <span class="text-dark-400 text-sm" x-text="String.fromCharCode(65 + i) + '.'"></span>
-                            <span class="lesson-md text-sm" x-html="opt"></span>
-                        </button>
+    <div class="two">
+        <div>
+            <template x-if="card">
+                <section class="quizz quizz--wide" aria-live="polite">
+                    <div class="quizz__dots" aria-hidden="true"><template x-for="(c, n) in cards" :key="c.id"><i :class="{ 'is-now': n === i && !result, 'is-ok': log[n] === true, 'is-no': log[n] === false }"></i></template></div>
+                    <p class="faint quizz__n"><span x-text="`Question ${i + 1} of ${cards.length}`"></span><span x-text="({{ Js::from($chapters) }})[card.chapter] ? ` from \u201c${({{ Js::from($chapters) }})[card.chapter]}\u201d` : ''"></span></p>
+                    <div class="quizz__q lesson-md" :key="card.id" x-html="card.question_html"></div>
+                    <div class="quizz__o quizz__o--one"><template x-for="(o, k) in card.options_html" :key="card.id + k">
+                        <button type="button" class="opt" :disabled="!!result || busy" :aria-pressed="picked === k" @click="pick(k)" @dblclick="check()"
+                                :class="result ? (k === result.answer_index ? 'is-right' : (k === picked ? 'is-wrong' : 'is-dim')) : (k === picked && 'is-on')"><i x-text="'ABCDEF'[k]"></i><span class="lesson-md" x-html="o"></span></button>
+                    </template></div>
+                    <template x-if="result">
+                        <div class="quizz__a" :class="!result.correct && 'is-no'">
+                            <b x-text="result.correct ? 'Right' : 'Not this time'"></b><span class="faint" x-show="result.xp" x-text="` +${result.xp} points`"></span>
+                            <div class="lesson-md" x-show="result.explanation_html" x-html="result.explanation_html"></div>
+                            <div class="comes"><p x-text="`It comes back ${back(result.next_due)}.`"></p>
+                                <ol><template x-for="(s, n) in steps" :key="s"><li :class="{ 'is-here': n + 1 === result.box, 'is-past': n + 1 < result.box }"><i></i><span x-text="s"></span></li></template></ol></div>
+                            <button type="button" class="b b--main" @click="next()" x-text="i + 1 < cards.length ? 'Next question' : 'Finish'"></button>
+                        </div>
                     </template>
-                </div>
-                <div class="mt-4" x-show="!result">
-                    <button type="button" class="btn btn-primary" :disabled="picked === null || busy" @click="answer()"
-                            x-text="busy ? 'Checking…' : (picked === null ? 'Choose an answer' : 'Check answer')"></button>
-                    <p class="text-amber-300 text-sm mt-2" x-show="error" x-text="error"></p>
-                </div>
-                <template x-if="result">
-                    <div class="mt-4">
-                        <p class="font-semibold" :class="result.correct ? 'text-green-400' : 'text-amber-300'"
-                           x-text="result.correct ? ('Right!' + (result.xp ? ' +' + result.xp + ' XP' : '') + ' See you again in ' + days(result.next_due) + '.') : 'Not this time. It will come back tomorrow.'"></p>
-                        <div class="lesson-md text-sm mt-2" x-show="result.explanation_html" x-html="result.explanation_html"></div>
-                        <button type="button" class="btn btn-primary mt-4" @click="next()" x-text="index + 1 < cards.length ? 'Next question' : 'Finish'"></button>
+                    <div class="quizz__low" x-show="!result"><span class="faint only-wide">A to D choose, Enter checks.</span><button type="button" class="b b--main" :disabled="picked === null || busy" @click="check()" x-text="busy ? 'Checking' : 'Check my answer'"></button></div>
+                    <p class="tells is-no" x-show="error" x-cloak>@include('portal.i', ['i' => 'alert'])<span x-text="error"></span></p>
+                </section>
+            </template>
+            <div class="page" x-show="over" @if($cards->isNotEmpty()) x-cloak @endif>
+                <section class="box empty">
+                    <div class="empty__kick">@include('landing.kick', ['id' => 'rev'])</div>
+                    @if($cards->isEmpty() && !$memory['total'])
+                        <h2>Nothing to review yet</h2><p>Questions join your review as you reach new chapters and answer the quick checks inside your lessons.</p>
+                    @else
+                        <h2>Review done for today</h2>
+                        <p><span x-show="log.length" x-text="`${right} of ${log.length} right.`"></span> {{ $memory['tomorrow'] ? 'Tomorrow the next ones are ready.' : 'New ones join as you reach new chapters.' }}</p>
+                    @endif
+                </section>
+                @include('portal.parts.onward', ['not' => 'review'])
+            </div>
+        </div>
+
+        <aside>
+            <section class="box box__in">
+                <h2 class="h2">Your memory</h2>
+                @if($memory['total'])
+                    <p class="muted small-t">{{ $memory['total'] }} {{ Str::plural('question', $memory['total']) }} in your review, {{ $memory['sure'] }} of them for two weeks or longer.</p>
+                    <div class="boxes" role="img" aria-label="{{ collect($steps)->map(fn ($s, $b) => $memory['boxes'][$b] . ' come back after ' . lcfirst($s))->implode(', ') }}">
+                        @foreach($steps as $b => $s)<div><b>{{ $memory['boxes'][$b] }}</b><i style="height: {{ max(4, round(86 * $memory['boxes'][$b] / max(1, max($memory['boxes'])))) }}px"></i><span>{{ $s }}</span></div>@endforeach
                     </div>
-                </template>
-            </div>
-        </div>
-    </template>
-
-    <template x-if="!cards.length || index >= cards.length">
-        <div class="fr-card text-center">
-            <p class="text-4xl">✅</p>
-            <p class="text-white text-xl font-semibold mt-2">Review done for today</p>
-            <p class="text-dark-400 mt-1" x-show="score !== null" x-text="score + ' of ' + cards.length + ' right this session.'"></p>
-            <p class="text-dark-400 mt-1" x-show="!cards.length && done === 0">No cards to review yet: they unlock as you reach new chapters.</p>
-            <p class="text-dark-400 mt-1">🔥 Practice streak: {{ $stats['streak'] }} {{ Str::plural('day', $stats['streak']) }}. Come back tomorrow for the next three.</p>
-            <div class="flex flex-wrap justify-center gap-2 mt-4">
-                <a href="{{ route('practice.index') }}" class="btn btn-primary">Go to the Practice Lab</a>
-                <a href="{{ route('dashboard') }}" class="btn btn-secondary">Back to dashboard</a>
-            </div>
-        </div>
-    </template>
+                    <p class="faint small-t">How long each one waits before it comes back.</p>
+                @else
+                    <p class="muted small-t">Every question you answer gets its own place here: from a day, to a week, to a month.</p>
+                @endif
+            </section>
+            <p class="tells">@include('portal.i', ['i' => 'flame'])<span>Practice streak: {{ $stats['streak'] }} {{ Str::plural('day', $stats['streak']) }}</span></p>
+        </aside>
+    </div>
 </div>
-
-@push('scripts')
-<script>
-function flashReview(cards, done) {
-    return {
-        cards, done, index: 0, result: null, picked: null, busy: false, score: null, right: 0, error: '',
-        card() { return this.cards[this.index]; },
-        days(date) { const d = Math.round((new Date(date) - new Date(new Date().toDateString())) / 86400000); return d === 1 ? '1 day' : d + ' days'; },
-        // A tap only selects (it can be changed); "Check answer" submits it.
-        async answer() {
-            if (this.picked === null || this.result || this.busy) return;
-            this.busy = true; this.error = '';
-            try {
-                const res = await fetch(this.card().answer_url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' }, body: JSON.stringify({ option: this.picked }) });
-                if (!res.ok) throw new Error();
-                this.result = await res.json(); if (this.result.correct) this.right++;
-            } catch (e) { this.error = 'Could not check that answer. Try again.'; }
-            finally { this.busy = false; }
-        },
-        next() {
-            this.index++; this.result = null; this.picked = null;
-            if (this.index >= this.cards.length) this.score = this.right;
-        },
-    };
-}
-</script>
-@endpush
 @endsection

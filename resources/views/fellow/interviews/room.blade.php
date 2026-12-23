@@ -1,10 +1,19 @@
+{{-- The interview room. Before: who it is, what comes, how it works, the microphone. Then one question at a time, answered out loud or in an editor. --}}
 @extends('layouts.app')
 
 @section('title', 'Interview room')
+@section('crumb', 'Interview room')
+@section('deep', '1')
 
-@section('content')
 @php
     $b = $briefing;
+    $who = $b['interviewer']['name'] ?? 'Your interviewer';
+    $plain = trim(preg_replace('/^(Mr|Mrs|Ms|Dr)\.?\s+/', '', $who));
+    $initials = collect(explode(' ', $plain))->map(fn ($w) => mb_substr($w, 0, 1))->take(2)->join('');
+    $short = collect(explode(' ', $plain))->last();
+    $manner = Str::of((string) ($b['interviewer']['style'] ?? ''))->before('. ')->finish('.')->toString();
+    $langs = ['javascript' => 'JavaScript', 'typescript' => 'TypeScript', 'python' => 'Python', 'php' => 'PHP', 'dart' => 'Dart', 'sql' => 'SQL', 'bash' => 'Bash', 'yaml' => 'YAML', 'csharp' => 'C#', 'html' => 'HTML', 'css' => 'CSS'];
+    $lang = fn ($l) => $langs[strtolower((string) $l)] ?? ucfirst((string) $l);
     $cfg = [
         'urls' => [
             'begin' => route('interviews.begin', $interview),
@@ -20,228 +29,166 @@
         'begun' => $b['begun'],
         'transcription' => $transcription,
         'sandbox' => $sandbox,
-        'interviewerName' => $b['interviewer']['name'] ?? 'Interviewer',
+        'interviewerName' => $who,
+        'langs' => $langs,
     ];
-    $modeIcon = ['voice' => '🎤 spoken', 'code' => '💻 code editor', 'sql' => '🗄️ SQL editor'];
+    $mode = ['voice' => ['mic', 'you speak'], 'code' => ['code', 'code editor'], 'sql' => ['data', 'SQL editor']];
+    $scenes = ['meet' => 'Who you meet', 'plan' => 'What comes', 'rules' => 'How it works', 'ready' => 'Your microphone'];
 @endphp
-<style>
-    #iks-room:fullscreen { background: #0b1220; overflow-y: auto; padding: 16px; }
-    #iks-room:-webkit-full-screen { background: #0b1220; overflow-y: auto; padding: 16px; }
-    .iks-noselect { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-    .iks-bubble { padding: 12px 14px; border-radius: 14px; font-size: 15px; line-height: 1.55; white-space: normal; word-wrap: break-word; }
-    .iks-editor { width: 100%; min-height: 220px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.5; background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 10px; padding: 12px; tab-size: 2; white-space: pre; overflow: auto; }
-    .iks-text { width: 100%; min-height: 120px; background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-radius: 10px; padding: 12px; font-size: 15px; line-height: 1.5; }
-    .iks-rec { width: 84px; height: 84px; border-radius: 999px; border: none; font-size: 30px; color: #fff; cursor: pointer; flex-shrink: 0; }
-    .iks-pre { white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; background: #0f172a; border-radius: 8px; padding: 10px; color: #cbd5e1; overflow-x: auto; }
-</style>
 
-<div id="iks-room" x-data="interviewRoom(@js($cfg))" class="max-w-3xl mx-auto" style="position: relative;">
+@section('content')
+<div id="iks-room" class="room" x-data="interviewRoom({{ Js::from($cfg) }})" :data-exam="phase === 'interview' ? '' : null">
 
-    {{-- ======================= BRIEFING ======================= --}}
-    <div x-show="phase === 'briefing' || phase === 'resume'" class="space-y-5">
-        <div class="card p-6">
-            <p class="text-dark-400 text-sm">{{ $b['practice'] ? 'Practice interview (does not count)' : 'Chapter mock interview' }}{{ $b['chapter'] ? ' · Chapter ' . ($b['chapter']['chapter'] ?? '') . ': ' . $b['chapter']['title'] : '' }}</p>
-            <h1 class="text-2xl font-bold text-white mt-1">{{ $b['role']['title'] ?? 'Interview' }}</h1>
-            @if(!empty($b['role']['summary']))<p class="text-dark-300 mt-2">{{ $b['role']['summary'] }}</p>@endif
-            <div class="mt-4 p-4 bg-dark-800 rounded-lg">
-                <p class="text-white font-medium">Your interviewer: {{ $b['interviewer']['name'] ?? 'Interviewer' }}</p>
-                <p class="text-dark-400 text-sm">{{ $b['interviewer']['title'] ?? '' }}</p>
-                @if(!empty($b['interviewer']['style']))<p class="text-dark-300 text-sm mt-1">{{ $b['interviewer']['style'] }}</p>@endif
+    {{-- ======================= BEFORE ======================= --}}
+    <div x-show="phase === 'briefing' || phase === 'resume'" class="page read-page">
+        <header><a class="les__up" href="{{ route('interviews.index') }}">@include('portal.i', ['i' => 'left'])Mock interviews</a>
+            <ol class="stages" x-show="phase === 'briefing'">@foreach($scenes as $k => $t)<li :class="{ 'is-now': at === {{ $loop->index }}, 'is-done': at > {{ $loop->index }} }"><button type="button" @click="at = {{ $loop->index }}">@include('portal.i', ['i' => ['meet' => 'user', 'plan' => 'route', 'rules' => 'shield', 'ready' => 'mic'][$k]]){{ $t }}</button></li>@endforeach</ol>
+        </header>
+
+        <section class="box brief">
+            <div class="scene" x-show="phase === 'briefing' && at === 0">
+                <div class="brief__who"><span class="face face--xxl" aria-hidden="true">{{ $initials }}</span><div>
+                    <p class="faint">{{ $b['practice'] ? 'Practice, it does not count' : 'The interview of your chapter' }}{{ $b['chapter'] ? ': ' . $b['chapter']['title'] : '' }}</p>
+                    <h1>You meet {{ $who }}</h1><p class="muted">{{ $b['interviewer']['title'] ?? '' }}</p>@if(mb_strlen($manner) > 3)<p>{{ $manner }}</p>@endif</div></div>
+                <div class="brief__job"><h3>The job: {{ $b['role']['title'] ?? 'your first job in tech' }}</h3>@if(!empty($b['role']['summary']))<p class="muted">{{ $b['role']['summary'] }}</p>@endif</div>
             </div>
-        </div>
 
-        <div class="card p-6">
-            <h2 class="text-lg font-semibold text-white mb-3">The interview</h2>
-            <p class="text-dark-300 text-sm">About {{ $b['minutes'] }} minutes, {{ $b['questions'] }} main questions, one at a time. Each question has its own timer. The interviewer may ask follow-up questions.</p>
-            <ul class="mt-3 space-y-2">
-                @foreach($b['rounds'] as $round)
-                    <li class="flex flex-wrap items-center justify-between gap-2 p-3 bg-dark-800 rounded-lg text-sm">
-                        <span class="text-white">{{ $round['label'] }}</span>
-                        <span class="text-dark-400">{{ $round['count'] }} {{ $round['count'] === 1 ? 'question' : 'questions' }} · {{ $modeIcon[$round['answer_mode']] ?? $round['answer_mode'] }}{{ $round['language'] && $round['answer_mode'] !== 'sql' ? ' (' . $round['language'] . ')' : '' }}</span>
-                    </li>
-                @endforeach
-            </ul>
-            <h3 class="text-white font-medium mt-5 mb-2">What is assessed</h3>
-            <ul class="space-y-1">
-                @foreach($b['rubric'] as $r)
-                    <li class="text-dark-300 text-sm"><span class="text-white">{{ $r['label'] }}</span>{{ $r['what_it_means'] ? ': ' . $r['what_it_means'] : '' }}</li>
-                @endforeach
-            </ul>
-            <p class="text-dark-400 text-sm mt-3">Pass mark: {{ $b['pass_mark'] }}/100. You get a scorecard with what a strong answer contains and what to practise next.</p>
-        </div>
-
-        <div class="card p-6">
-            <h2 class="text-lg font-semibold text-white mb-3">The rules</h2>
-            <ul class="space-y-2 text-dark-300 text-sm">
-                <li>🎤 <b class="text-white">Explain out loud.</b> Press Record, speak, press Stop. Your words appear as text; fix any transcription mistakes, then send. Code and SQL go in an editor (you can run them).</li>
-                <li>🖥️ <b class="text-white">Full screen, no camera.</b> Stay in full screen and on this tab. Leaving full screen or switching tabs is logged with how long you were away.</li>
-                <li>📋 <b class="text-white">No pasting.</b> Paste and drag-and-drop are blocked in every answer box, and copying the interviewer's text is blocked. Attempts are logged.</li>
-                <li>⏱️ <b class="text-white">Each answer is timed</b> by the server. Questions are sent one at a time.</li>
-                <li>🙋 Microphone broken? Use <b class="text-white">"My microphone isn't working"</b> to type instead. Your reviewer will see that you typed.</li>
-                <li>✅ Logged events never fail you on their own: a reviewer looks at them with your answers.</li>
-            </ul>
-        </div>
-
-        <div class="card p-6">
-            <h2 class="text-lg font-semibold text-white mb-2">Test your microphone</h2>
-            <p class="text-dark-400 text-sm">Say a sentence for 3 seconds, for example: "My name is … and I am ready for my interview."</p>
-            <div class="flex flex-wrap items-center gap-3 mt-3">
-                <button type="button" class="btn btn-secondary" @click="micTest()" :disabled="mic.state === 'recording' || mic.state === 'transcribing'"
-                        x-text="mic.state === 'recording' ? 'Listening… ' + mic.count : (mic.state === 'transcribing' ? 'Transcribing…' : 'Record 3 seconds')"></button>
-                <div style="width: 140px; height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden;"><div :style="'height:8px;background:#22c55e;width:' + rec.level + '%'"></div></div>
+            <div class="scene" x-show="phase === 'briefing' && at === 1" x-cloak>
+                <h2>{{ $b['questions'] }} questions in about {{ $b['minutes'] }} minutes</h2>
+                <p class="lead">One at a time, each with its own clock. {{ $short }} may ask back, also about a project of yours.</p>
+                <ol class="rounds-in">@foreach($b['rounds'] as $r)<li style="flex-grow: {{ $r['count'] }}"><i>@include('portal.i', ['i' => $mode[$r['answer_mode']][0] ?? 'pencil'])</i><b>{{ $r['label'] }}</b><small>{{ $r['count'] }} {{ Str::plural('question', $r['count']) }}, {{ $mode[$r['answer_mode']][1] ?? $r['answer_mode'] }}{{ $r['language'] && $r['answer_mode'] === 'code' && !Str::contains($r['label'], $lang($r['language']), true) ? ' (' . $lang($r['language']) . ')' : '' }}</small></li>@endforeach</ol>
+                <h3>What {{ $short }} listens for</h3>
+                <div class="listens">@foreach($b['rubric'] as $r)<details><summary>{{ $r['label'] }}@include('portal.i', ['i' => 'down', 'ic' => 'turn'])</summary><p class="muted">{{ $r['what_it_means'] }}</p></details>@endforeach</div>
+                <p class="tells">@include('portal.i', ['i' => 'target'])<span>The pass mark is {{ $b['pass_mark'] }} of 100. Afterwards you see what a strong answer has, for every question.</span></p>
             </div>
-            <p class="text-dark-200 text-sm mt-3" x-show="mic.text" x-text="'We heard: “' + mic.text + '”'"></p>
-            <p class="text-sm mt-2" style="color:#fca5a5;" x-show="mic.error" x-text="mic.error"></p>
-        </div>
 
-        <div class="card p-6">
-            <template x-if="phase === 'briefing'">
-                <div>
-                    <label class="flex items-start gap-3 text-dark-200 text-sm cursor-pointer">
-                        <input type="checkbox" x-model="consent" style="margin-top: 3px; width: 18px; height: 18px;">
-                        <span>I understand the rules. I will answer on my own, without help, notes from others or AI tools, and I agree that my answers and the logged events are shared with my reviewer.</span>
-                    </label>
-                    <button type="button" class="btn btn-primary mt-4 w-full" style="padding: 14px; font-size: 16px;" :disabled="!consent || busy" @click="start()">
-                        <span x-text="busy ? 'Starting…' : 'Enter full screen and start'"></span>
-                    </button>
+            <div class="scene" x-show="phase === 'briefing' && at === 2" x-cloak>
+                <h2>How it works</h2>
+                <ul class="ways">
+                    @foreach([['mic', 'You speak', 'Press the button, talk, press again. Your words appear, and you can correct what was heard wrong. Then you send.'],
+                        ['split', 'Full screen, no camera', 'Stay in full screen and on this tab. When you leave, it is noted with how long you were away.'],
+                        ['pencil', 'Your own words', 'Pasting is switched off, and so is copying the question. Both are noted.'],
+                        ['clock', 'Every question has a clock', 'When it runs out you can still send what you have.'],
+                        ['help', 'Not knowing is allowed', 'Say what you do know and how you would find out the rest. That is worth more than skipping.']] as [$i, $t, $d])
+                        <li><i>@include('portal.i', ['i' => $i])</i><div><b>{{ $t }}</b><p class="muted">{{ $d }}</p></div></li>
+                    @endforeach
+                </ul>
+                <p class="tells">@include('portal.i', ['i' => 'users'])<span>What is noted never fails you on its own. A person looks at it together with your answers.</span></p>
+            </div>
+
+            <div class="scene" x-show="phase === 'briefing' && at === 3" x-cloak>
+                <h2>Is your microphone listening?</h2>
+                <p class="lead">Say for three seconds: "My name is {{ explode(' ', trim(auth()->user()->name))[0] }}, and I am ready for my interview."</p>
+                <div class="mic">
+                    <button type="button" class="rec rec--s" :class="mic.state === 'recording' && 'is-on'" :style="{ '--l': rec.level / 100 }" @click="micTest()" :disabled="mic.state === 'recording' || mic.state === 'transcribing'" aria-label="Test the microphone">@include('portal.i', ['i' => 'mic'])</button>
+                    <div><p x-show="mic.state === 'idle' && !mic.error" class="muted">Press the microphone to test it.</p><p x-show="mic.state === 'recording'" x-cloak><b x-text="`Speak now: ${mic.count}`"></b></p><p x-show="mic.state === 'transcribing'" x-cloak class="muted">Writing down what I heard…</p>
+                        <p x-show="mic.text" x-cloak class="tells is-ok" style="margin:0">@include('portal.i', ['i' => 'check'])<span x-text="`I heard: &quot;${mic.text}&quot;`"></span></p><p x-show="mic.error" x-cloak class="tells is-no" style="margin:0">@include('portal.i', ['i' => 'alert'])<span x-text="mic.error"></span></p></div>
                 </div>
-            </template>
-            <template x-if="phase === 'resume'">
-                <div>
-                    <p class="text-dark-300 text-sm">Your interview is in progress. The question timer kept running.</p>
-                    <button type="button" class="btn btn-primary mt-4 w-full" style="padding: 14px; font-size: 16px;" :disabled="busy" @click="resume()">Return to full screen and continue</button>
-                </div>
-            </template>
-            <p class="text-sm mt-3" style="color:#fca5a5;" x-show="error" x-text="error"></p>
-            <p class="text-dark-500 text-xs mt-3" x-show="!fsSupported">This browser cannot switch to full screen (for example on an iPhone). You can still take the interview: stay on this page.</p>
-        </div>
+                <label class="pledge"><input type="checkbox" x-model="consent"><span>I answer on my own: no help from others, no notes, no AI tools. My answers and what is noted are shared with my reviewer.</span></label>
+                <p class="tells" x-show="!fsSupported" x-cloak>@include('portal.i', ['i' => 'info'])<span>This browser cannot switch to full screen, for example on an iPhone. You can still take the interview: stay on this page.</span></p>
+            </div>
+
+            <div class="scene" x-show="phase === 'resume'" x-cloak><h1>{{ $short }} is waiting</h1><p class="lead">You are in the middle of the interview, and the clock of the question kept running.</p></div>
+
+            <p class="tells is-no" x-show="error" x-text="error" x-cloak role="alert"></p>
+            <div class="brief__go">
+                <button type="button" class="b" x-show="phase === 'briefing' && at > 0" x-cloak @click="at--">Back</button>
+                <button type="button" class="b b--main b--l" x-show="phase === 'briefing' && at < 3" @click="at++">Next</button>
+                <button type="button" class="b b--main b--l" x-show="phase === 'briefing' && at === 3" x-cloak :disabled="!consent || busy" @click="start()"><span x-text="busy ? 'Starting…' : 'Enter full screen and start'">Enter full screen and start</span></button>
+                <button type="button" class="b b--main b--l" x-show="phase === 'resume'" x-cloak :disabled="busy" @click="resume()">Back to full screen, and go on</button>
+            </div>
+        </section>
     </div>
 
-    {{-- ======================= INTERVIEW ======================= --}}
-    <div x-show="phase === 'interview'" x-cloak class="space-y-4">
-        <div class="flex items-center justify-between gap-3 flex-wrap">
-            <p class="text-dark-400 text-sm" x-show="prompt" x-text="prompt ? ((prompt.kind === 'follow_up' ? 'Follow-up · ' : '') + 'Question ' + prompt.n + ' of ' + prompt.total + (prompt.round_label ? ' · ' + prompt.round_label : '')) : ''"></p>
-            <div class="flex items-center gap-3 text-sm">
-                <span class="text-dark-400" x-show="totalLeft !== null">Interview: <span class="text-white" x-text="clock(totalLeft)"></span></span>
-                <button type="button" class="text-dark-400 hover:text-white" style="text-decoration: underline;" @click="finish('fellow_ended')">End interview</button>
-            </div>
-        </div>
+    {{-- ======================= THE INTERVIEW ======================= --}}
+    <div x-show="phase === 'interview'" x-cloak class="live" :class="prompt && prompt.answer_mode !== 'voice' && 'is-code'">
+        <header class="live__top">
+            <span class="face face--l" aria-hidden="true">{{ $initials }}</span>
+            <div class="live__who"><b>{{ $who }}</b><small x-text="busy ? 'is reading your answer…' : (rec.on ? 'is listening' : (rec.busy ? 'is writing down what you said…' : 'waits for your answer'))"></small></div>
+            <div class="live__n" x-show="prompt"><span x-text="prompt ? `Question ${prompt.n} of ${prompt.total}` : ''"></span><i><template x-for="k in (prompt ? prompt.total : 0)" :key="k"><u :class="{ 'is-done': k < prompt.n, 'is-now': k === prompt.n }"></u></template></i></div>
+            <p class="live__c" x-show="totalLeft !== null"><b x-text="clock(totalLeft)"></b><small>left</small></p>
+            <button type="button" class="b b--s" @click="sure = 'end'">End</button>
+        </header>
 
-        {{-- Conversation (interviewer text cannot be selected or copied) --}}
-        <div x-ref="log" class="space-y-3" style="max-height: 46vh; overflow-y: auto; padding-right: 4px;" @copy="onCopy($event)" @cut="onCopy($event)">
-            <template x-for="(m, i) in messages" :key="i">
-                <div :style="m.role === 'fellow' ? 'display:flex;justify-content:flex-end' : 'display:flex;justify-content:flex-start'">
-                    <div class="iks-bubble" :class="m.role === 'fellow' ? '' : 'iks-noselect'"
-                         :style="m.role === 'fellow' ? 'background:#1e3a5f;color:#e2e8f0;max-width:85%' : 'background:#1e293b;color:#f1f5f9;max-width:92%;border:1px solid #334155'"
-                         @contextmenu="m.role !== 'fellow' && $event.preventDefault()">
-                        <p class="text-xs" style="opacity:.6;margin-bottom:4px" x-text="m.role === 'fellow' ? 'You' + (m.mode === 'typed' ? ' (typed)' : (m.mode === 'voice' ? ' (spoken)' : (m.mode ? ' (' + m.mode + ')' : ''))) : cfg.interviewerName"></p>
-                        <template x-if="m.code"><pre class="iks-pre" style="margin-bottom:6px" x-text="m.code"></pre></template>
-                        <template x-if="m.role === 'fellow'"><span style="white-space: pre-line;" x-text="m.text"></span></template>
+        <div class="live__in">
+            {{-- The conversation (the interviewer's text cannot be selected or copied) --}}
+            <div class="live__log" x-ref="log" @copy="onCopy($event)" @cut="onCopy($event)">
+                <template x-for="(m, i) in messages" :key="i">
+                    <div class="mc-msg" :class="m.role === 'fellow' ? 'mc-user' : 'mc-bot no-pick'" @contextmenu="m.role !== 'fellow' && $event.preventDefault()">
+                        <template x-if="m.code"><pre class="sb-out" x-text="m.code"></pre></template>
+                        <template x-if="m.role === 'fellow'"><span x-text="m.text"></span></template>
                         {{-- Interviewer text: rendered and escaped on the server (code blocks, bold). --}}
-                        <template x-if="m.role !== 'fellow'"><div style="white-space: normal;" x-html="m.html || ''"></div></template>
+                        <template x-if="m.role !== 'fellow'"><div class="lesson-md" x-html="m.html || ''"></div></template>
                     </div>
-                </div>
-            </template>
-        </div>
-
-        {{-- Current question details --}}
-        <template x-if="prompt">
-            <div class="card p-4" style="border: 1px solid #334155;">
-                <div class="flex items-center justify-between gap-3">
-                    <span class="text-dark-400 text-xs" x-text="prompt.answer_mode === 'voice' ? 'Answer out loud' : (prompt.answer_mode === 'sql' ? 'Write SQL (SQLite), then explain if you like' : 'Write code (' + (prompt.language || 'code') + '), then explain if you like')"></span>
-                    <span class="text-sm font-semibold" :style="qLeft <= 0 ? 'color:#f87171' : (qLeft < 30 ? 'color:#fbbf24' : 'color:#e2e8f0')" x-text="'⏱ ' + clock(qLeft)"></span>
-                </div>
-                <p class="text-sm mt-2" style="color:#f87171" x-show="qLeft <= 0">Time is up for this question: send what you have.</p>
-                <template x-if="prompt.setup_html"><div class="iks-noselect mt-3 text-dark-200 text-sm" x-html="prompt.setup_html" @copy="onCopy($event)"></div></template>
+                </template>
+                <div class="mc-msg mc-bot" x-show="busy"><span class="dots"><i></i><i></i><i></i></span></div>
+                <template x-if="prompt && prompt.setup_html"><div class="live__set no-pick lesson-md" x-html="prompt.setup_html" @copy="onCopy($event)"></div></template>
             </div>
-        </template>
 
-        {{-- Code / SQL editor --}}
-        <div x-show="prompt && prompt.answer_mode !== 'voice'" class="space-y-2">
-            <textarea class="iks-editor" x-model="code" spellcheck="false" autocapitalize="off" autocomplete="off"
-                      @keydown="codeKey($event)" @paste="blockPaste($event)" @drop="blockDrop($event)" @dragover.prevent
-                      @beforeinput="beforeInput($event)" @input="burst('code')" aria-label="Code editor"></textarea>
-            <div class="flex flex-wrap items-center gap-3">
-                <button type="button" class="btn btn-secondary" x-show="runnable()" @click="runCode()" :disabled="run.busy" x-text="run.busy ? 'Running…' : '▶ Run'"></button>
-                <span class="text-dark-400 text-xs" x-text="run.status"></span>
-            </div>
-            <template x-if="run.table">
-                <div style="overflow-x: auto;">
-                    <table class="text-sm" style="border-collapse: collapse; min-width: 100%;">
-                        <thead><tr><template x-for="c in run.table.columns"><th class="text-dark-300" style="text-align:left;padding:4px 8px;border-bottom:1px solid #334155" x-text="c"></th></template></tr></thead>
-                        <tbody><template x-for="row in run.table.rows"><tr><template x-for="v in row"><td class="text-dark-200" style="padding:4px 8px;border-bottom:1px solid #1e293b" x-text="v === null ? 'NULL' : v"></td></template></tr></template></tbody>
-                    </table>
-                    <p class="text-dark-500 text-xs mt-1" x-show="run.table.more" x-text="run.table.more"></p>
+            <div class="live__me">
+                {{-- Code or SQL --}}
+                <div x-show="prompt && prompt.answer_mode !== 'voice'" class="live__code">
+                    <p class="faint" x-text="prompt && prompt.answer_mode === 'sql' ? 'Write your SQL here. You can run it.' : `Write your ${cfg.langs[prompt?.language] || 'code'} here.`"></p>
+                    <textarea class="sb-editor" x-model="code" spellcheck="false" autocapitalize="off" autocomplete="off" @keydown="codeKey($event)" @paste="blockPaste($event)" @drop="blockDrop($event)" @dragover.prevent @beforeinput="beforeInput($event)" @input="burst('code')" aria-label="Code editor"></textarea>
+                    <div class="desk__b"><button type="button" class="b" x-show="runnable()" @click="runCode()" :disabled="run.busy" x-text="run.busy ? 'Running…' : 'Run'"></button><span class="faint" x-text="run.status"></span></div>
+                    <template x-if="run.table"><div class="desk__t"><table class="sb-table"><thead><tr><template x-for="(c, i) in run.table.columns" :key="i"><th x-text="c"></th></template></tr></thead><tbody><template x-for="(row, i) in run.table.rows" :key="i"><tr><template x-for="(v, j) in row" :key="j"><td x-text="v === null ? 'NULL' : v"></td></template></tr></template></tbody></table><p class="faint desk__s" x-show="run.table.more" x-text="run.table.more"></p></div></template>
+                    <pre class="sb-out" x-show="run.output" x-text="run.output"></pre>
+                    <pre class="sb-out is-bad" x-show="run.error" x-text="run.error"></pre>
                 </div>
-            </template>
-            <pre class="iks-pre" x-show="run.output" x-text="run.output"></pre>
-            <pre class="iks-pre" style="color:#fca5a5" x-show="run.error" x-text="run.error"></pre>
-        </div>
 
-        {{-- Spoken answer (or explanation of the code) --}}
-        <div x-show="prompt" class="card p-4 space-y-3">
-            <div class="flex items-center gap-4">
-                <button type="button" class="iks-rec" :style="rec.on ? 'background:#dc2626' : 'background:#7c3aed'" x-show="!micOff"
-                        @click="rec.on ? stopRec() : startRec()" :disabled="rec.busy" :aria-label="rec.on ? 'Stop recording' : 'Record'">
-                    <span x-text="rec.busy ? '…' : (rec.on ? '■' : '●')"></span>
-                </button>
-                <div class="flex-1 min-w-0">
-                    <p class="text-white text-sm font-medium" x-text="micOff ? 'Typing mode (logged for your reviewer)' : (rec.on ? 'Recording… ' + clock(rec.seconds) + ' (press Stop when you finish)' : (rec.busy ? 'Transcribing your answer…' : (prompt && prompt.answer_mode !== 'voice' ? 'Optional: explain your code out loud' : 'Press Record and answer out loud')))"></p>
-                    <div x-show="!micOff" style="height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 6px;"><div :style="'height:8px;background:#22c55e;transition:width .1s;width:' + rec.level + '%'"></div></div>
+                {{-- Speaking --}}
+                <div class="live__say">
+                    <div class="live__r">
+                        <button type="button" class="rec" x-show="!micOff" :class="{ 'is-on': rec.on, 'is-late': qLeft <= 0, 'is-low': qLeft > 0 && qLeft < 30 }" :style="{ '--l': rec.level / 100, '--q': prompt ? Math.max(0, qLeft) / Math.max(1, prompt.time_limit_seconds) : 1 }" @click="rec.on ? stopRec() : startRec()" :disabled="rec.busy || busy" :aria-label="rec.on ? 'Stop recording' : 'Record your answer'"><span x-show="!rec.on">@include('portal.i', ['i' => 'mic'])</span><span x-show="rec.on" x-cloak>@include('portal.i', ['i' => 'stop'])</span></button>
+                        <div><b x-text="micOff ? 'You are typing' : (rec.on ? `Recording, ${clock(rec.seconds)}. Press again when you are done.` : (rec.busy ? 'Writing down what you said…' : (answer ? 'Say more, or send it' : (prompt && prompt.answer_mode !== 'voice' ? 'Explain your code out loud, if you like' : 'Press and answer out loud'))))"></b>
+                            <small :class="qLeft <= 0 ? 'is-late' : (qLeft < 30 ? 'is-low' : '')" x-text="qLeft > 0 ? `${clock(qLeft)} left for this question` : 'Time is up for this one: send what you have.'"></small></div>
+                    </div>
+                    <textarea class="field" x-show="answer || micOff" x-model="answer" rows="5" :placeholder="micOff ? 'Type your answer here.' : ''" @keydown="key()" @paste="blockPaste($event)" @drop="blockDrop($event)" @dragover.prevent @beforeinput="beforeInput($event)" @input="burst('answer')" aria-label="Your answer"></textarea>
+                    <p class="faint small-t" x-show="answer && !micOff">Correct words that were heard wrong.</p>
+                    <p class="tells is-no" x-show="error" x-cloak role="alert">@include('portal.i', ['i' => 'alert'])<span x-text="error"></span></p>
+                    <p class="tells is-no" x-show="notice" x-cloak role="status">@include('portal.i', ['i' => 'info'])<span x-text="notice"></span></p>
+                    <div class="live__go"><button type="button" class="b b--main b--l" @click="send(false)" :disabled="!canSend()" x-text="busy ? 'Sending…' : 'Send my answer'"></button>
+                        <button type="button" class="text-link" @click="sure = 'skip'" :disabled="busy || rec.on">I don't know this one</button>
+                        <label class="faint"><input type="checkbox" x-model="micOff" @change="micOff && log('mic_off')"> My microphone isn't working</label></div>
                 </div>
-            </div>
-            <textarea class="iks-text" x-model="answer" :readonly="!micOff && !answer"
-                      :placeholder="micOff ? 'Type your answer here.' : 'Your transcribed answer appears here. You can correct transcription mistakes.'"
-                      @keydown="key()" @paste="blockPaste($event)" @drop="blockDrop($event)" @dragover.prevent
-                      @beforeinput="beforeInput($event)" @input="burst('answer')" aria-label="Your answer"></textarea>
-            <label class="flex items-center gap-2 text-dark-400 text-sm cursor-pointer">
-                <input type="checkbox" x-model="micOff" @change="micOff && log('mic_off')"> My microphone isn't working (type instead)
-            </label>
-            <p class="text-sm" style="color:#fca5a5" x-show="error" x-text="error"></p>
-            <p class="text-sm text-amber-400" x-show="notice" x-text="notice"></p>
-            <div class="flex flex-wrap gap-3">
-                <button type="button" class="btn btn-primary" style="padding: 12px 22px;" @click="send(false)" :disabled="!canSend()" x-text="busy ? 'Sending…' : 'Send answer'"></button>
-                <button type="button" class="btn btn-secondary" @click="skip()" :disabled="busy || rec.on">I don't know: skip</button>
             </div>
         </div>
     </div>
+
+    {{-- Asking first stays inside the room: a browser question box would throw the fellow out of full screen. --}}
+    <div class="sure" x-show="sure" x-cloak @keydown.escape.window="sure = null"><div class="box" role="alertdialog" aria-modal="true" :aria-label="sure === 'end' ? 'End the interview?' : 'Skip this question?'">
+        <h2 x-text="sure === 'end' ? 'End the interview now?' : 'Skip this question?'"></h2>
+        <p class="muted" x-text="sure === 'end' ? 'It is scored on the answers you gave so far.' : 'Saying what you do know, and how you would find out the rest, is almost always worth more.'"></p>
+        <div class="acts"><button type="button" class="b b--main" @click="sure = null" x-text="sure === 'end' ? 'Stay' : 'I will try'"></button><button type="button" class="b" @click="const s = sure; sure = null; s === 'end' ? finish('fellow_ended') : send(true)" x-text="sure === 'end' ? 'End it' : 'Skip it'"></button></div>
+    </div></div>
 
     {{-- ======================= SCORING ======================= --}}
-    <div x-show="phase === 'scoring'" x-cloak class="card p-8 text-center">
-        <p class="text-3xl">⏳</p>
-        <p class="text-white text-lg font-semibold mt-2">Scoring your interview…</p>
-        <p class="text-dark-400 text-sm mt-1">This usually takes a minute. Your scorecard opens by itself.</p>
-        <a :href="cfg.urls.results" class="text-primary-400 hover:text-primary-300 text-sm mt-4 inline-block">Open the results page</a>
-    </div>
+    <div x-show="phase === 'scoring'" x-cloak class="page read-page"><section class="box empty">
+        <div class="empty__kick">@include('landing.kick', ['id' => 'score', 'full' => true])</div>
+        <h2>Well done for finishing it</h2><p>Your scorecard is being written. That takes about a minute, and it opens by itself.</p><span class="dots" style="margin-top:12px"><i></i><i></i><i></i></span>
+        <p style="margin-top:16px"><a :href="cfg.urls.results" class="text-link">Open the results page</a></p>
+    </section></div>
 
-    {{-- Full screen overlay: moved under <body> so it covers the whole window (a transformed
-         parent in the layout would otherwise pin position:fixed to that parent). It only shows
-         when the fellow is out of full screen, so living outside the full-screen element is fine. --}}
+    {{-- Out of full screen: moved under <body> so it covers the whole window. It only shows when the fellow is out of full screen, so living outside the full-screen element is fine. --}}
     <template x-teleport="body">
-        {{-- x-show toggles "display", so the flex centring lives on an inner wrapper. --}}
-        <div x-show="overlay && phase === 'interview'" x-cloak style="position: fixed; inset: 0; z-index: 9999; background: rgba(2,6,23,.96);">
-            <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px;">
-                <div class="card p-6" style="max-width: 420px; width: 100%; text-align: center;">
-                    <p class="text-2xl">🖥️</p>
-                    <p class="text-white font-semibold mt-2">Please return to full screen</p>
-                    <p class="text-dark-400 text-sm mt-2">The interview needs full screen. Time away is logged for your reviewer, and the question timer keeps running.</p>
-                    <button type="button" class="btn btn-primary mt-4 w-full" @click="enterFullscreen()">Return to full screen</button>
-                </div>
-            </div>
-        </div>
+        <div class="sure" x-show="overlay && phase === 'interview'" x-cloak><div class="box">
+            <h2>Come back to full screen</h2>
+            <p class="muted">The interview needs it. The clock of the question keeps running, and time away is noted for your reviewer.</p>
+            <div class="acts"><button type="button" class="b b--main b--l" @click="enterFullscreen()">Return to full screen</button></div>
+        </div></div>
     </template>
 </div>
 @endsection
 
 @push('scripts')
-<script src="{{ asset('course-files/practice/practice-lab.js') }}?v=1"></script>
+<script src="{{ asset('course-files/practice/practice-lab.js') }}?v=2"></script>
 <script>
 function interviewRoom(cfg) {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     return {
         cfg,
         phase: cfg.begun ? 'resume' : 'briefing',
-        consent: false, busy: false, error: '', notice: '', ending: false,
+        at: 0, sure: null, consent: false, busy: false, error: '', notice: '', ending: false,
         fsSupported: !!(document.fullscreenEnabled || document.webkitFullscreenEnabled),
         overlay: false,
         mic: { state: 'idle', text: '', error: '', count: 3 },
@@ -268,6 +215,7 @@ function interviewRoom(cfg) {
                 this.away.blur = null;
             });
             window.addEventListener('pagehide', () => this.beacon());
+            this.$watch('at', () => { scrollTo({ top: 0 }); this.$nextTick(() => this.$root.querySelector('.stages .is-now')?.scrollIntoView({ block: 'nearest', inline: 'center' })); });
             setInterval(() => this.tick(), 1000);
             setInterval(() => { if (this.phase === 'interview' && !document.hidden) this.flush(); }, 60000);
         },
@@ -281,7 +229,14 @@ function interviewRoom(cfg) {
             let data = {}; try { data = await r.json(); } catch (e) {}
             return { ok: r.ok, status: r.status, data };
         },
-        scroll() { this.$nextTick(() => { const el = this.$refs.log; if (el) el.scrollTop = el.scrollHeight; }); },
+        scroll() {
+            this.$nextTick(() => {
+                const el = this.$refs.log, last = el && [...el.querySelectorAll('.mc-bot')].filter(x => x.offsetParent).pop();
+                if (el) el.scrollTop = el.scrollHeight;
+                // On a phone the question and the editor scroll together: start at the question.
+                if (last && el.parentElement.scrollHeight > el.parentElement.clientHeight + 4) el.parentElement.scrollTop = last.offsetTop - el.parentElement.offsetTop - 8;
+            });
+        },
         tick() {
             if (this.phase !== 'interview') return;
             if (this.prompt) this.qLeft--;
@@ -361,7 +316,7 @@ function interviewRoom(cfg) {
             await this.enterFullscreen();
             const r = await this.post(cfg.urls.begin, { consent: 1 });
             this.busy = false;
-            if (!r.ok) { this.error = r.data.message || 'The interview could not start. Please reload the page.'; return; }
+            if (!r.ok) { this.error = r.data.message || 'The interview could not start. Please reload the page.'; if (this.isFullscreen()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
             this.phase = 'interview';
             this.apply(r.data);
             this.askFullscreen();
@@ -546,7 +501,6 @@ function interviewRoom(cfg) {
             if (!this.prompt || this.busy || this.rec.on || this.rec.busy) return false;
             return this.prompt.answer_mode === 'voice' ? this.answer.trim().length > 0 : (this.code.trim().length > 0 || this.answer.trim().length > 0);
         },
-        skip() { if (confirm('Skip this question? Saying what you do know is usually better than skipping.')) this.send(true); },
         async send(skip) {
             if (this.busy) return;
             this.busy = true; this.error = ''; this.notice = '';
@@ -573,14 +527,13 @@ function interviewRoom(cfg) {
         },
         async finish(reason) {
             if (this.ending) return;
-            if (reason !== 'time_up' && !confirm('End the interview now? It will be scored on the answers you gave.')) return;
             this.ending = true;
             const r = await this.post(cfg.urls.finish, { reason, events: this.takeEvents() });
             if (!r.ok && r.data.reason !== 'finished') { this.ending = false; this.error = r.data.message || 'The interview could not be ended. Try again.'; return; }
             this.scoring();
         },
         scoring() {
-            this.ending = true; this.phase = 'scoring'; this.overlay = false; this.prompt = null;
+            this.ending = true; this.phase = 'scoring'; this.overlay = false; this.sure = null; this.prompt = null; scrollTo(0, 0);
             try { if (this.stream) this.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
             try { if (this.isFullscreen()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
             let tries = 0;

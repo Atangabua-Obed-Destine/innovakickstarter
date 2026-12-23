@@ -96,8 +96,13 @@ class TrackExperience
      */
     public function detective(): array
     {
-        $cyber = str_contains((string) $this->track->slug, 'cyber');
+        $cyber = str_contains((string) $this->track->slug, 'cyber') || str_starts_with((string) $this->track->slug, 'cy-');
         $d = is_array($this->config['detective'] ?? null) ? $this->config['detective'] : [];
+        if (str_contains((string) $this->track->slug, 'software') || str_starts_with((string) $this->track->slug, 'se-')) {
+            $d += ['name' => 'Bug Detective', 'blurb' => 'A bug or a strange number in the shop. Read the code, test it, find the cause, earn XP.',
+                'what' => 'Every week something is wrong in the shop: a missing product, a double order, a slow page. Run the code, ask the data, find the cause.',
+                'gives' => 'Practice the way developers work: from a complaint to the line that causes it.'];
+        }
 
         return [
             'name' => $d['name'] ?? ($cyber ? 'Incident Detective' : 'Data Detective'),

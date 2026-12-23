@@ -38,6 +38,7 @@ class OrientationController extends Controller
             'record' => $record,
             'sections' => $this->orientation->sections($track),
             'content' => $content,
+            'letter' => $this->orientation->letter($track),
             'skills' => $this->orientation->skillPaths($track),
             'toolkit' => $this->orientation->toolkit($track),
             'habits' => $this->orientation->habits(),

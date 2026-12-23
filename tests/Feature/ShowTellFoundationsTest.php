@@ -116,7 +116,7 @@ class ShowTellFoundationsTest extends TestCase
         ]);
         $base = ['evidence_text' => 'WHAT I FOUND: the median sale was 12,500 FCFA.', 'ai_used' => 'no'];
 
-        $this->actingAs($this->fellow)->get(route('curriculum.submit.form', $progress))->assertOk()->assertSee('Show &amp; Tell video', false)->assertSee('Use the 4-part structure');
+        $this->actingAs($this->fellow)->get(route('curriculum.submit.form', $progress))->assertOk()->assertSee('Show &amp; Tell video', false)->assertSee('What to say (use these four parts)');
 
         $this->actingAs($this->fellow)->post(route('curriculum.submit', $progress), $base)->assertSessionHasErrors(['video_url', 'video_public']);
         $this->actingAs($this->fellow)->post(route('curriculum.submit', $progress), $base + ['video_url' => 'https://youtu.be/bbbbbbbbbbb', 'video_public' => '1'])->assertSessionHasErrors('video_url');
@@ -160,7 +160,7 @@ class ShowTellFoundationsTest extends TestCase
         $this->actingAs($this->fellow)->get(route('curriculum.activity.show', $this->lesson))->assertOk()->assertSee('Before you start: basics this lesson uses')->assertSee('Averages and ratios');
 
         // Base Camp says where each area is needed next.
-        $this->actingAs($this->fellow)->get(route('base-camp.index'))->assertOk()->assertSee('Needed in Chapter 2');
+        $this->actingAs($this->fellow)->get(route('base-camp.index'))->assertOk()->assertSee('You need this in Chapter 2');
 
         // Once maths is ready, the card disappears.
         FoundationResult::create(['fellow_id' => $this->fellow->id, 'area' => 'maths', 'kind' => 'check', 'score' => 9, 'total' => 10, 'percent' => 90, 'passed' => true]);

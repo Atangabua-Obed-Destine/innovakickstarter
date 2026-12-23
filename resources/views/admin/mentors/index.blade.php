@@ -123,7 +123,7 @@
                                 <div class="flex items-center">
                                     <div class="h-10 w-10 flex-shrink-0">
                                         @if($mentor->avatar_url)
-                                            <img class="h-10 w-10 rounded-full object-cover" src="{{ $mentor->avatar_url }}" alt="">
+                                            <img class="h-10 w-10 rounded-full object-cover" src="{{ $mentor->avatar }}" alt="">
                                         @else
                                             <div class="h-10 w-10 rounded-full bg-primary-500/20 flex items-center justify-center">
                                                 <span class="text-primary-400 font-medium">{{ substr($mentor->name, 0, 1) }}</span>

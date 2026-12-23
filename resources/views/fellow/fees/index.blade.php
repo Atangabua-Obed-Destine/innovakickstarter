@@ -1,96 +1,46 @@
+{{-- What the fellow owes, when, and how to pay it. --}}
 @extends('layouts.app')
 
-@section('title', 'My Fees')
+@section('title', 'Fees')
+
+@php
+    use App\Models\Fee;
+    use App\Support\Portal;
+    $owed = $fees->filter(fn ($f) => $f->balance > 0 && !in_array($f->status, [Fee::STATUS_WAIVED, Fee::STATUS_PAID], true))->sortBy('final_due_date')->values();
+    $over = $fees->diff($owed)->values();
+    $due = fn ($f) => \App\Services\CurriculumPageService::dueIn($f->final_due_date->copy()->endOfDay()) ?? 'Was due on ' . $f->final_due_date->format('j F');
+    $all = (float) $owed->sum('amount_total'); $paid = (float) $owed->sum('amount_paid');
+@endphp
 
 @section('content')
-<div class="space-y-6">
-    <div>
-        <h1 class="text-2xl font-bold text-white">My Fees & Payments</h1>
-        <p class="text-dark-400">Track your assigned fees, upload payment receipts, and download official receipts.</p>
-    </div>
+<div class="page page--mid">
+    <header class="ph"><div><h1>Fees</h1><p>What is open, and what is settled. You can pay in parts.</p></div></header>
 
-    {{-- Summary Band --}}
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div class="rounded-xl bg-gradient-to-br from-blue-600/20 to-blue-800/10 border border-blue-500/20 p-5">
-            <p class="text-blue-400 text-sm font-medium">Total Fees Assigned</p>
-            <p class="text-2xl font-bold text-white mt-1">{{ number_format($summary['total_assigned'], 2) }} CFA</p>
-        </div>
-        <div class="rounded-xl bg-gradient-to-br from-green-600/20 to-green-800/10 border border-green-500/20 p-5">
-            <p class="text-green-400 text-sm font-medium">Total Paid</p>
-            <p class="text-2xl font-bold text-white mt-1">{{ number_format($summary['total_paid'], 2) }} CFA</p>
-        </div>
-        <div class="rounded-xl bg-gradient-to-br from-amber-600/20 to-amber-800/10 border border-amber-500/20 p-5">
-            <p class="text-amber-400 text-sm font-medium">Outstanding Balance</p>
-            <p class="text-2xl font-bold text-white mt-1">{{ number_format($summary['outstanding'], 2) }} CFA</p>
-        </div>
-    </div>
+    @if($locked)
+        @php $sent = $fees->flatMap->payments->where('status', \App\Models\FeePayment::STATUS_SUBMITTED)->isNotEmpty(); @endphp
+        <div class="note note--bad">@include('portal.i', ['i' => 'lock'])<div><p><b>Your lessons are closed for now</b></p><p>{{ $sent ? 'A fee is past its date. The team has your receipt: when they have checked it, everything opens again and nothing is lost.' : 'A fee is past its date. Pay it, or send your receipt, and everything opens again. Nothing you did is lost.' }} <a class="text-link" href="{{ route('help.index') }}">You cannot pay now? Write to the team</a></p></div></div>
+    @endif
 
-    {{-- Fees List --}}
-    <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-        @forelse($fees as $fee)
-            <div class="card p-6 flex flex-col relative overflow-hidden group hover:border-primary-500/50 transition-colors">
-                
-                {{-- Overdue visual marker --}}
-                @if($fee->is_overdue)
-                    <div class="absolute top-0 left-0 w-1 h-full bg-red-500"></div>
-                @endif
+    @if($owed->isNotEmpty())
+        <section class="box owe">
+            <div><p class="faint">{{ $owed->count() === 1 ? $owed[0]->title : $owed->count() . ' open fees together' }}</p><p class="owe__n fig">{{ Portal::money($summary['outstanding']) }}</p>
+                <p class="muted">{{ $paid > 0 ? Portal::money($paid) . ' of ' . Portal::money($all) . ' is paid.' : 'Nothing is paid yet.' }} {{ $due($owed[0]) }}{{ $owed->count() > 1 ? ' for the first one.' : '.' }}</p>
+                @if($all > 0)<span class="meter" style="--v:{{ round(100 * $paid / $all) }}%"><i></i></span>@endif</div>
+            @if($owed->count() === 1)<div class="acts"><a class="b b--main b--l" href="{{ $payOnline ? route('fees.show', $owed[0]) : route('fees.upload', $owed[0]) }}">{{ $payOnline ? 'Pay with Mobile Money' : 'Send my receipt' }}</a><a class="b b--l" href="{{ route('fees.show', $owed[0]) }}">Details</a></div>@endif
+        </section>
+        @if($owed->count() > 1)
+            <section class="box"><ul class="rows">@foreach($owed as $f)
+                <li><div class="rows__r rows__r--pay"><span class="rows__i">@include('portal.i', ['i' => 'wallet'])</span><a class="rows__t" href="{{ route('fees.show', $f) }}"><b>{{ $f->title }}</b><small @class(['is-late' => $f->is_overdue])>{{ $due($f) }}</small></a><span class="rows__e"><b class="fig">{{ Portal::money($f->balance) }}</b></span><a class="b b--s" href="{{ $payOnline ? route('fees.show', $f) : route('fees.upload', $f) }}">{{ $payOnline ? 'Pay' : 'Send a receipt' }}</a></div></li>
+            @endforeach</ul></section>
+        @endif
+    @else
+        <div class="box empty"><div class="empty__kick">@include('landing.kick', ['id' => 'fee', 'full' => true])</div><h2>{{ $fees->isEmpty() ? 'No fees' : 'You owe nothing' }}</h2><p>{{ $fees->isEmpty() ? 'When there is something to pay, it stands here and you get a notification.' : 'Everything is settled. Your receipts are below.' }}</p></div>
+    @endif
 
-                <div class="flex justify-between items-start mb-4">
-                    <div>
-                        <h3 class="text-lg font-semibold text-white">{{ $fee->title }}</h3>
-                        <p class="text-dark-400 text-sm">{{ $fee->billable_label }}</p>
-                    </div>
-                    <span class="badge bg-{{ $fee->status_color }}-600/20 text-{{ $fee->status_color }}-400 border-{{ $fee->status_color }}-500/30 whitespace-nowrap">
-                        {{ $fee->status_label }}
-                    </span>
-                </div>
-
-                <div class="space-y-3 mb-6 flex-1">
-                    <div class="flex justify-between items-center py-2 border-b border-dark-700">
-                        <span class="text-dark-300 text-sm">Total Amount</span>
-                        <span class="text-white font-medium">{{ $fee->formatted_total }}</span>
-                    </div>
-                    <div class="flex justify-between items-center py-2 border-b border-dark-700">
-                        <span class="text-dark-300 text-sm">Paid</span>
-                        <span class="text-green-400 font-medium">{{ $fee->formatted_paid }}</span>
-                    </div>
-                    <div class="flex justify-between items-center py-2">
-                        <span class="text-dark-300 text-sm">Balance</span>
-                        <span class="{{ $fee->balance > 0 ? 'text-amber-400 font-bold' : 'text-dark-400 font-medium' }}">{{ $fee->formatted_balance }}</span>
-                    </div>
-                </div>
-
-                <div class="mt-auto space-y-3">
-                    @if($fee->is_overdue)
-                        <div class="p-2 bg-red-500/10 border border-red-500/20 rounded text-red-400 text-xs flex items-start gap-2">
-                            <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
-                            <p>Payment was due on {{ $fee->final_due_date->format('M j, Y') }}. Please settle your balance.</p>
-                        </div>
-                    @endif
-
-                    <div class="flex gap-2">
-                        <a href="{{ route('fees.show', $fee) }}" class="btn btn-outline flex-1 justify-center text-sm py-2">View Details</a>
-                        @if($fee->balance > 0 && $fee->status !== \App\Models\Fee::STATUS_WAIVED)
-                            @if($payOnline ??= app(\App\Services\Payment\FapshiClient::class)->blocker() === null)
-                                <a href="{{ route('fees.show', $fee) }}" class="btn btn-primary flex-1 justify-center text-sm py-2">Pay with Mobile Money</a>
-                            @else
-                                <a href="{{ route('fees.upload', $fee) }}" class="btn btn-primary flex-1 justify-center text-sm py-2">Upload Receipt</a>
-                            @endif
-                        @endif
-                    </div>
-                </div>
-            </div>
-        @empty
-            <div class="col-span-full card p-12 text-center text-dark-500">
-                <div class="w-16 h-16 rounded-full bg-dark-800 mx-auto flex items-center justify-center mb-4">
-                    <svg class="w-8 h-8 text-dark-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                    </svg>
-                </div>
-                <p class="text-white text-lg font-medium mb-1">No Fees Assigned</p>
-                <p>You have no pending or paid fees assigned to your account at this time.</p>
-            </div>
-        @endforelse
-    </div>
+    @if($over->isNotEmpty())
+        <section class="box"><div class="box__head"><h2>Settled</h2></div><ul class="rows">@foreach($over as $f)
+            <li><a class="rows__r" href="{{ route('fees.show', $f) }}"><span class="rows__i is-done">@include('portal.i', ['i' => 'check'])</span><span class="rows__t"><b>{{ $f->title }}</b><small>{{ $f->status === Fee::STATUS_WAIVED ? 'You do not have to pay this one' : 'Paid: ' . Portal::money($f->amount_paid) }}</small></span><span class="state s-done">{{ $f->status === Fee::STATUS_WAIVED ? 'Waived' : 'Paid' }}</span>@include('portal.i', ['i' => 'arrow'])</a></li>
+        @endforeach</ul></section>
+    @endif
 </div>
 @endsection

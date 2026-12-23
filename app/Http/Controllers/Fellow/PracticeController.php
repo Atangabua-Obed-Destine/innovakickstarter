@@ -19,38 +19,74 @@ class PracticeController extends Controller
         $track = $this->track($request);
         abort_unless($track, 404);
 
-        $challenges = $this->practice->challenges($track);
-        $solved = $this->practice->solvedIds($request->user(), $track);
+        $fellow = $request->user();
+        $flash = app(\App\Services\FlashReviewService::class);
+        $cases = app(\App\Services\DetectiveService::class);
+        $experience = TrackExperience::for($track);
+        $solved = $this->practice->solvedIds($fellow, $track)->flip();
+        $tries = $this->practice->tries($fellow, $track);
+        $met = $this->practice->met($fellow, $track);
+        $labels = collect($experience?->skills() ?? [])->pluck('label', 'key');
+        $daily = $this->practice->dailyChallenge($track);
+
+        // The skills of their lessons come first (the newest lesson on top), the others in the order of the track.
+        $rank = array_flip(array_values(array_unique([...array_keys($met), ...$labels->keys()->all()])));
+        $skills = $this->practice->challenges($track)->groupBy(fn ($c) => $c->skill ?: 'general')->map(fn ($items, $key) => [
+            'key' => $key, 'label' => $labels[$key] ?? \Illuminate\Support\Str::headline($key), 'lesson' => $met[$key] ?? null,
+            'items' => $items->sortBy(fn ($c) => [$c->difficulty, $c->sort])->map(fn ($c) => ['c' => $c, 'is' => \App\Support\Portal::challenge($c),
+                'state' => $solved->has($c->id) ? 'won' : (isset($tries[$c->id]) ? 'tried' : 'new'), 'tries' => $tries[$c->id] ?? 0]),
+            'won' => $items->filter(fn ($c) => $solved->has($c->id))->count(),
+        ])->sortBy(fn ($s) => $rank[$s['key']] ?? 999)->values();
+
+        $weekly = $cases->caseOfTheWeek($track);
+        $days = $this->practice->streakDays($fellow, $track)->flip();
+        $monday = now()->startOfWeek();
 
         return view('fellow.practice.index', [
-            'track' => $track,
-            'experience' => TrackExperience::for($track),
-            'daily' => $this->practice->dailyChallenge($track),
-            'stats' => $this->practice->stats($request->user(), $track),
+            'track' => $track, 'experience' => $experience, 'skills' => $skills, 'daily' => $daily,
+            'picks' => $this->practice->picks($fellow, $track, $flash->currentChapter($fellow, $track)),
+            'stats' => $this->practice->stats($fellow, $track),
             'leaderboard' => $this->practice->leaderboard($track),
-            'bySkill' => $challenges->groupBy(fn ($c) => $c->skill ?: 'general'),
-            'solved' => $solved,
-            'weeklyCase' => app(\App\Services\DetectiveService::class)->caseOfTheWeek($track),
-            'flashLeft' => app(\App\Services\FlashReviewService::class)->todaysCards($request->user(), $track)->count(),
+            'weekly' => $weekly ? ['case' => $weekly, 'found' => $cases->correctKeys($fellow, $weekly)->intersect(collect($weekly->questions)->pluck('key'))->count(), 'total' => count($weekly->questions)] : null,
+            'flashLeft' => $flash->todaysCards($fellow, $track)->count(),
+            'week' => collect(range(0, 6))->map(fn ($n) => $monday->copy()->addDays($n))->map(fn ($d) => ['day' => $d->format('l'), 'on' => $days->has($d->toDateString()), 'today' => $d->isToday(), 'later' => $d->isFuture()]),
+            'round' => $this->round($track),
         ]);
+    }
+
+    /** Kickstart Rounds, in one line: live now, the next one, or past ones to practise. */
+    protected function round(\App\Models\Track $track): ?string
+    {
+        $all = \App\Models\KickstartRound::published()->where('track_id', $track->id)->get();
+        if ($all->isEmpty()) {
+            return null;
+        }
+        $ranked = $all->where('is_warmup', false);
+        $next = $ranked->reject(fn ($r) => $r->hasEnded())->sortBy('starts_at')->first();
+        $past = $ranked->filter(fn ($r) => $r->hasEnded())->count();
+
+        return $next ? ($next->isLive() ? 'A round is live now' : 'Next round: ' . $next->localStart()->format('l j F, H:i') . ', Cameroon time')
+            : ($past ? $past . ' past ' . \Illuminate\Support\Str::plural('round', $past) . ' to practise, with solutions' : 'Try the warm-up and read the guide');
     }
 
     public function show(Request $request, PracticeChallenge $challenge)
     {
         $this->authorizeChallenge($request, $challenge);
         $experience = TrackExperience::for($challenge->track);
-        $solved = $this->practice->hasSolved($request->user(), $challenge);
+        $fellow = $request->user();
+        $solved = $this->practice->hasSolved($fellow, $challenge);
+        $track = $challenge->track;
 
         return view('fellow.practice.show', [
             'challenge' => $challenge,
             'experience' => $experience,
             'solved' => $solved,
             'explanation' => $solved ? $challenge->explanation : null,
-            'isDaily' => $this->practice->dailyChallenge($challenge->track)?->id === $challenge->id,
-            'practiceConfig' => $challenge->track->experience['practice'] ?? [],
-            'workspace' => \App\Support\LabWorkspace::resolve((string) $challenge->track->slug, $challenge->workspace),
-            'next' => $this->practice->challenges($challenge->track)
-                ->first(fn ($c) => $c->id !== $challenge->id && !$this->practice->hasSolved($request->user(), $c)),
+            'isDaily' => $this->practice->dailyChallenge($track)?->id === $challenge->id,
+            'desk' => \App\Support\PracticeDesk::challenge($challenge, $fellow),
+            'tries' => $solved ? 0 : \App\Models\PracticeAttempt::where('challenge_id', $challenge->id)->where('fellow_id', $fellow->id)->count(),
+            'lesson' => $this->practice->met($fellow, $track)[$challenge->skill] ?? null,
+            'next' => $this->practice->after($fellow, $challenge, app(\App\Services\FlashReviewService::class)->currentChapter($fellow, $track)),
         ]);
     }
 

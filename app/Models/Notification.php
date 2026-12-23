@@ -421,7 +421,7 @@ class Notification extends Model
             'Activity Approved!',
             "Your {$activity->type->label()} \"{$activity->title}\" has been approved and added to your Career Capital.",
             [
-                'action_url' => route('fellow.activities.show', $activity),
+                'action_url' => route('activities.show', $activity),
                 'action_label' => 'View Activity',
                 'data' => ['activity_id' => $activity->id],
             ]
@@ -439,8 +439,8 @@ class Notification extends Model
             'Activity Needs Attention',
             "Your {$activity->type->label()} \"{$activity->title}\" was not approved. Reason: {$reason}",
             [
-                'action_url' => route('fellow.activities.edit', $activity),
-                'action_label' => 'Edit Activity',
+                'action_url' => route('activities.show', $activity),
+                'action_label' => 'Read the answer',
                 'data' => ['activity_id' => $activity->id, 'reason' => $reason],
                 'priority' => self::PRIORITY_HIGH,
             ]

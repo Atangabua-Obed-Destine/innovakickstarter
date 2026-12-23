@@ -18,6 +18,7 @@ use App\Models\TrackOrientation;
 use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 
 /**
  * Job-market readiness, built on real job adverts (database/data/job-market/{track}.json,
@@ -183,6 +184,32 @@ class JobMarketService
         ];
     }
 
+    /**
+     * How well the fellow fits each real advert behind the research: the average proof over the skills that advert asks for.
+     * Best fit first, and adverts that name one or two skills last: they say too little. What nobody can measure here (a degree, French) is left out.
+     *
+     * @return array<int, array{title: string, company: string, place: string, near: string, url: string, role: string, few: bool, percent: int, have: string[], growing: string[], missing: string[], also: string[], next: ?array}>
+     */
+    public function fits(array $data, array $proof): array
+    {
+        $skills = collect($data['skills'] ?? [])->keyBy('key');
+        $roles = collect($data['roles'] ?? [])->pluck('title', 'key');
+
+        return collect($data['postings'] ?? [])->map(function ($a) use ($skills, $proof, $roles) {
+            $asked = collect($a['skills'] ?? [])->map(fn ($k) => $skills->get($k))->filter()->unique('key');
+            [$told, $asked] = $asked->partition(fn ($s) => ($s['kind'] ?? 'skill') === 'info');
+            $of = fn ($s) => (float) ($proof[$s['key']]['proof'] ?? 0);
+            $gap = $asked->filter(fn ($s) => !empty($proof[$s['key']]['next']))->sortBy($of)->first();
+
+            return ['title' => (string) $a['title'], 'company' => (string) $a['company'], 'place' => (string) ($a['location'] ?? $a['market']), 'url' => (string) $a['url'], 'role' => (string) ($a['role'] ?? ''), 'job' => (string) $roles->get($a['role'] ?? ''),
+                'near' => preg_match('/camero|yaound|douala|bamenda/iu', ($a['location'] ?? '') . ' ' . $a['company']) ? 'Cameroon' : (string) $a['market'],
+                'few' => $asked->count() < 3, 'percent' => $asked->isEmpty() ? 0 : (int) round(100 * $asked->avg($of)),
+                'have' => $asked->filter(fn ($s) => $of($s) >= 0.999)->pluck('label')->values()->all(), 'growing' => $asked->filter(fn ($s) => $of($s) > 0 && $of($s) < 0.999)->pluck('label')->values()->all(),
+                'missing' => $asked->filter(fn ($s) => $of($s) <= 0)->pluck('label')->values()->all(), 'also' => $told->pluck('label')->values()->all(),
+                'next' => $gap ? ['skill' => $gap['label']] + $proof[$gap['key']]['next'][0] : null];
+        })->sortBy([['few', 'asc'], ['percent', 'desc'], ['title', 'asc']])->values()->all();
+    }
+
     /** The typical hiring loop, each stage with the fellow's evidence. */
     public function interviewLoop(User $fellow, Track $track, ?int $readiness = null): array
     {
@@ -215,18 +242,18 @@ class JobMarketService
         };
         $evidence = [
             'screen' => $status($profileReady && $oriented, $oriented || $profileReady,
-                ($profileReady ? 'Profile headline and bio written' : 'Profile headline/bio missing') . ' · ' . ($oriented ? 'orientation done' : 'orientation not done'),
+                ($profileReady ? 'Profile headline and bio written' : 'Headline or story missing on your profile') . ', ' . ($oriented ? 'orientation done' : 'orientation not done'),
                 'Write a strong headline and bio on your profile: it is your 30-second pitch.'),
-            'online_test' => $status($practiceSolved >= 10, $practiceSolved > 0, "{$practiceSolved} Practice Lab challenges solved (10 = ready)", 'Solve Practice Lab challenges: they work like online tests.'),
+            'online_test' => $status($practiceSolved >= 10, $practiceSolved > 0, "{$practiceSolved} Practice Lab " . Str::plural('challenge', $practiceSolved) . ' solved (10 = ready)', 'Solve Practice Lab challenges: they work like online tests.'),
             'technical' => $status($mock('technical_coding', $done)->count() >= 3 || $sessionPassed('technical_coding') >= 3, $mock('technical_coding', $progress)->isNotEmpty() || $sessionPassed('technical_coding') > 0,
-                $mock('technical_coding', $done)->count() . ' technical mock interviews passed (3 = ready)', 'Pass the technical mock interview at the end of each chapter.'),
-            'take_home' => $status($projects >= 3, $projects > 0, "{$projects} projects approved (3 = ready)", 'Complete chapter projects: they are take-home assignments.'),
+                $mock('technical_coding', $done)->count() . ' technical mock ' . Str::plural('interview', $mock('technical_coding', $done)->count()) . ' passed (3 = ready)', 'Pass the technical mock interview at the end of each chapter.'),
+            'take_home' => $status($projects >= 3, $projects > 0, "{$projects} " . Str::plural('project', $projects) . ' approved (3 = ready)', 'Complete chapter projects: they are take-home assignments.'),
             'case' => $status($caseStudies + $casesSolved + $briefs >= 2, $caseStudies + $casesSolved + $briefs > 0,
-                "{$caseStudies} case studies approved, {$casesSolved} Detective cases solved, {$briefs} employer briefs shortlisted", 'Solve ' . \App\Support\TrackExperience::for($track)->detective()['name'] . ' cases and employer briefs.'),
+                implode(', ', array_filter([$caseStudies ? "{$caseStudies} case " . Str::plural('study', $caseStudies) . ' approved' : null, $casesSolved ? "{$casesSolved} Detective " . Str::plural('case', $casesSolved) . ' solved' : null, $briefs ? "{$briefs} employer " . Str::plural('brief', $briefs) . ' shortlisted' : null])) ?: 'No case solved yet (2 = ready)', 'Solve ' . \App\Support\TrackExperience::for($track)->detective()['name'] . ' cases and employer briefs.'),
             'presentation' => $status($presentations->where('status', Presentation::STATUS_APPROVED)->isNotEmpty(), $presentations->isNotEmpty(),
-                $presentations->where('status', Presentation::STATUS_APPROVED)->count() . ' presentations approved', 'Present your work at Presentation Day.'),
+                $presentations->where('status', Presentation::STATUS_APPROVED)->count() . ' ' . Str::plural('presentation', $presentations->where('status', Presentation::STATUS_APPROVED)->count()) . ' approved', 'Present your work at Presentation Day.'),
             'behavioural' => $status($mock('behavioral', $done)->isNotEmpty() || $sessionPassed('behavioral') > 0, $mock('behavioral', $progress)->isNotEmpty(),
-                ($mock('behavioral', $done)->count() + $sessionPassed('behavioral')) . ' behavioural interviews passed', 'Practise behavioural answers with the STAR method in mock interviews.'),
+                ($behaved = $mock('behavioral', $done)->count() + $sessionPassed('behavioral')) . ' behavioural ' . Str::plural('interview', $behaved) . ' passed', 'Practise behavioural answers with the STAR method in mock interviews.'),
             'final' => $status($readiness >= self::OFFER_READINESS, $readiness >= 50, "Job-ready {$readiness}% ({$this->offerReadinessLabel()} = ready)", 'Close your biggest skill gaps for your target role.'),
         ];
 

@@ -218,7 +218,7 @@ class LanguageService
         return ($preferred->isNotEmpty() ? $preferred : $all)->random();
     }
 
-    /** Answer a practice question. @return array{correct: bool, answer_index: int, explanation: ?string, state: string, became_owned: bool, next_due: ?string} */
+    /** Answer a practice question. @return array{correct: bool, answer_index: int, explanation: ?string, state: string, box: int, became_owned: bool, next_due: ?string} */
     public function answerPractice(User $fellow, LanguageQuestion $question, int $option): array
     {
         $correct = $option === (int) $question->answer_index;
@@ -230,9 +230,44 @@ class LanguageService
             'answer_index' => (int) $question->answer_index,
             'explanation' => $question->explanation,
             'state' => self::state($word),
+            'box' => (int) $word->box,
             'became_owned' => $becameOwned,
             'next_due' => $word->due_on?->toDateString(),
         ];
+    }
+
+    /**
+     * The one thing that takes this fellow's speaking furthest now, and why: the words of the day first (three minutes),
+     * then what the chapter they are in still asks for, then the part of speaking that is weakest.
+     *
+     * @param array $growth from growth()
+     * @return array{kind: string, icon: string, small: string, title: string, why: string, url: string, cta: string}
+     */
+    public function next(array $growth, int $wordsLeft, int $pass = 80): array
+    {
+        $open = collect($growth['chapters'])->filter(fn ($c) => $c['reached'] && !$c['unlocked']);
+        $at = $open->first(fn ($c) => !$c['check_passed'] || ($c['moment'] && !$c['spoken'])) ?? $open->first();
+        if ($wordsLeft > 0) {
+            return ['kind' => 'words', 'icon' => 'words', 'small' => 'Today, about 3 minutes', 'title' => $wordsLeft === 1 ? 'One word is waiting' : "{$wordsLeft} words are waiting",
+                'why' => $growth['owned'] + $growth['learning'] ? 'They come back just before you would forget them, and each time the question goes one step deeper.' : 'Words your chapter uses every day. Each one comes back a few times until it is yours.',
+                'url' => route('language.practice'), 'cta' => 'Practise'];
+        }
+        if ($at && !$at['check_passed'] && $at['words'] > 0) {
+            return ['kind' => 'check', 'icon' => 'target', 'small' => 'Chapter ' . $at['label'], 'title' => 'Check the words of your chapter',
+                'why' => $at['best_percent'] !== null ? "Your best so far is {$at['best_percent']}%. The questions are different every time, and you need {$pass}%." : 'You need it before the chapter project, and it shows which words are not yours yet.',
+                'url' => route('language.check', $at['chapter']), 'cta' => 'Take the check'];
+        }
+        if ($at && $at['moment'] && !$at['spoken']) {
+            return ['kind' => 'moment', 'icon' => 'mic', 'small' => 'Chapter ' . $at['label'] . ', about 5 minutes', 'title' => $at['moment']['title'], 'why' => $at['moment']['task'], 'url' => route('language.moment', $at['chapter']), 'cta' => 'Speak'];
+        }
+        $weak = collect($growth['speaking'])->filter(fn ($d) => ($d['latest'] ?? $d['first']) !== null)->sortBy(fn ($d) => $d['latest'] ?? $d['first'])->first();
+        $spoken = collect($growth['chapters'])->filter(fn ($c) => $c['reached'] && $c['moment'])->last();
+        if ($weak && $spoken && ($weak['latest'] ?? $weak['first']) < 4) {
+            return ['kind' => 'again', 'icon' => 'mic', 'small' => 'Your next step in speaking', 'title' => $spoken['moment']['title'], 'why' => '"' . $weak['label'] . '" is at ' . ($weak['latest'] ?? $weak['first']) . ' of 4, your lowest part. Say this moment again and watch only that.',
+                'url' => route('language.moment', $spoken['chapter']), 'cta' => 'Speak again'];
+        }
+
+        return ['kind' => 'bank', 'icon' => 'words', 'small' => 'Nothing is waiting', 'title' => 'Your words are up to date', 'why' => 'New ones come tomorrow. Until then: cover the meanings in your word bank and see how many you know.', 'url' => route('language.words'), 'cta' => 'Open the word bank'];
     }
 
     /**

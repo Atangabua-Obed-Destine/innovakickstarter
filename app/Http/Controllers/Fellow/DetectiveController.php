@@ -42,8 +42,7 @@ class DetectiveController extends Controller
             'solvers' => $weekly ? $this->detective->solvers($weekly) : collect(),
             'others' => $this->detective->cases($case->track)->reject(fn ($c) => $c->id === $case->id)
                 ->map(fn ($c) => ['case' => $c, 'solved' => $this->detective->isSolved($fellow, $c), 'weekly' => $weekly?->id === $c->id]),
-            'practiceConfig' => $case->track->experience['practice'] ?? [],
-            'workspace' => \App\Support\LabWorkspace::resolve((string) $case->track->slug, $case->workspace),
+            'desk' => \App\Support\PracticeDesk::case($case, $fellow),
             'xpNow' => $weekly?->id === $case->id ? $case->xp : (int) round($case->xp / 2),
         ]);
     }

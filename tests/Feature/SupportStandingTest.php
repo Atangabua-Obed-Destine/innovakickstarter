@@ -130,8 +130,8 @@ class SupportStandingTest extends TestCase
         $this->actingAs($this->fellow);
         $this->post(route('curriculum.activity.start', $this->lesson))->assertRedirect(route('standing.show'));
         $this->postJson(route('typing.arena.join'))->assertStatus(423)->assertJson(['hold' => true]);
-        $this->get(route('curriculum.index'))->assertOk()->assertSee('Progress on hold');
-        $this->get(route('standing.show'))->assertOk()->assertSee('Penalty to settle')->assertSee('500 FCFA');
+        $this->get(route('curriculum.index'))->assertOk()->assertSee('Your progress is on hold');
+        $this->get(route('standing.show'))->assertOk()->assertSee('Your progress is on hold')->assertSee('500 FCFA');
         $w3->fee->update(['final_due_date' => now()->subDays(5)]); // even overdue, a penalty never locks the whole platform
         $this->get(route('dashboard'))->assertOk();
 

@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers\Fellow;
 
+use App\Enums\CurriculumStatus;
 use App\Http\Controllers\Controller;
+use App\Models\FellowCurriculumProgress;
 use App\Models\Presentation;
+use App\Services\Language\LanguageService;
 use App\Services\PresentationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 /**
@@ -24,13 +28,43 @@ class PresentationController extends Controller
             ->latest('submitted_at')
             ->get();
 
-        return view('fellow.presentations.index', compact('presentations'));
+        $track = $this->track($request);
+
+        return view('fellow.presentations.index', [
+            'presentations' => $presentations, 'track' => $track, 'speaks' => $track && app(LanguageService::class)->content($track) !== null,
+            'next' => $track ? $this->ready($request, $track, $presentations) : null,
+        ]);
+    }
+
+    /** The best approved project of the last months that was not presented yet. */
+    protected function ready(Request $request, $track, $presentations): ?FellowCurriculumProgress
+    {
+        return FellowCurriculumProgress::with('curriculumActivity')->where('fellow_id', $request->user()->id)->where('status', CurriculumStatus::COMPLETED)->where('score_awarded', '>=', 75)
+            ->whereHas('curriculumActivity', fn ($q) => $q->where('track_id', $track->id)->where('type', 'project')->where('title', 'like', 'Project:%'))
+            ->orderByDesc('completed_at')->limit(5)->get()
+            ->reject(fn ($p) => $presentations->contains(fn ($x) => str_contains(mb_strtolower($x->title), mb_strtolower(Str::after($p->curriculumActivity->title, ': ')))))
+            ->sortByDesc('score_awarded')->first();
+    }
+
+    protected function track(Request $request)
+    {
+        return ($request->attributes->get('activeTrack') ?? $request->user()->primaryTrack)?->track;
     }
 
     public function create(Request $request)
     {
+        if (\App\Support\Portal::hold($request->user())) {
+            return redirect()->route('presentations.index'); // the page says why, before anything is written
+        }
+
+        // From an approved project: its title and its link are already there.
+        $work = $request->filled('about') ? FellowCurriculumProgress::with('curriculumActivity')->where('fellow_id', $request->user()->id)->where('status', CurriculumStatus::COMPLETED)
+            ->where('curriculum_activity_id', (string) $request->query('about'))->first() : null;
+        $link = $work && preg_match('#^https?://#', (string) $work->evidence_url) ? $work->evidence_url : null;
+
         return view('fellow.presentations.form', [
-            'presentation' => new Presentation(['presented_at' => now()]),
+            'presentation' => new Presentation(['presented_at' => now()] + ($work ? ['title' => Str::after($work->curriculumActivity->title, 'Project: '), 'kind' => 'project_demo', 'links' => $link ? ['repository' => $link] : null] : [])),
+            'track' => $this->track($request),
             'tracks' => $this->tracks($request),
             'defaultTrackId' => $request->attributes->get('activeTrack')?->track_id ?? $request->user()->primaryTrack?->track_id,
         ]);
@@ -42,7 +76,7 @@ class PresentationController extends Controller
         $presentation = $this->service->submit($request->user(), $data, $request->file('files', []));
 
         return redirect()->route('presentations.show', $presentation)
-            ->with('success', 'Presentation submitted. The I-NNOVA team will review it.');
+            ->with('success', 'Sent. The team looks at it and writes back.');
     }
 
     public function show(Request $request, Presentation $presentation)
@@ -62,6 +96,7 @@ class PresentationController extends Controller
 
         return view('fellow.presentations.form', [
             'presentation' => $presentation,
+            'track' => $presentation->track,
             'tracks' => $this->tracks($request),
             'defaultTrackId' => $presentation->track_id,
         ]);
@@ -79,7 +114,7 @@ class PresentationController extends Controller
         }
 
         return redirect()->route('presentations.show', $presentation)
-            ->with('success', 'Presentation updated and sent for review.');
+            ->with('success', 'Sent again. The team looks at it and writes back.');
     }
 
     public function file(Request $request, Presentation $presentation, int $index)

@@ -1,74 +1,33 @@
+{{-- Every day the fellow clocked in: one square per session, and the hours when a month is opened. --}}
 @extends('layouts.app')
 
-@section('title', 'My Attendance Records')
+@section('title', 'Attendance')
+
+@php
+    $says = ['present' => ['On time', 's-done'], 'late' => ['Late', 's-go'], 'absent' => ['Not there', 's-back']];
+    $of = fn ($s) => $says[$s] ?? ['Excused', 's-wait'];
+    $there = ($counts['present'] ?? 0) + ($counts['late'] ?? 0);
+@endphp
 
 @section('content')
-<div class="space-y-6">
-    <div>
-        <h1 class="text-2xl font-bold text-white">My Attendance</h1>
-        <p class="text-dark-400 mt-1">View your daily clock-in records and attendance status.</p>
-    </div>
+<div class="page">
+    <header class="ph"><div><h1>Attendance</h1><p>The days you clocked in with the QR code. When a session is open, the button to scan stands on your home page.</p></div></header>
 
-    <div class="card border border-dark-700 bg-dark-800">
-        <div class="px-6 py-5 border-b border-dark-700">
-            <h2 class="font-semibold text-white">Attendance History</h2>
-        </div>
-        
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-                <thead>
-                    <tr class="bg-dark-900/50">
-                        <th class="px-6 py-4 text-xs font-medium text-dark-300 uppercase tracking-wider">Date</th>
-                        <th class="px-6 py-4 text-xs font-medium text-dark-300 uppercase tracking-wider">Clock In</th>
-                        <th class="px-6 py-4 text-xs font-medium text-dark-300 uppercase tracking-wider">Clock Out</th>
-                        <th class="px-6 py-4 text-xs font-medium text-dark-300 uppercase tracking-wider">Status</th>
-                        <th class="px-6 py-4 text-xs font-medium text-dark-300 uppercase tracking-wider">Notes</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-dark-700">
-                    @forelse($records as $record)
-                        <tr class="hover:bg-dark-700/50 transition-colors">
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="text-white font-medium">{{ $record->session->date->format('M d, Y') }}</span>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-dark-300">
-                                {{ $record->clock_in_time ? $record->clock_in_time->format('h:i:s A') : '-' }}
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-dark-300">
-                                {{ $record->clock_out_time ? $record->clock_out_time->format('h:i:s A') : '-' }}
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                @if($record->status === 'present')
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Present</span>
-                                @elseif($record->status === 'absent')
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20">Absent</span>
-                                @elseif($record->status === 'late')
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">Late</span>
-                                @else
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">On Leave</span>
-                                @endif
-                            </td>
-                            <td class="px-6 py-4 text-sm text-dark-400 max-w-[200px] truncate">
-                                {{ $record->admin_notes ?? '-' }}
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="5" class="px-6 py-12 text-center text-dark-400">
-                                <svg class="w-12 h-12 mx-auto mb-4 text-dark-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                <p class="text-lg font-medium text-white mb-1">No attendance records found</p>
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-        
-        @if($records->hasPages())
-            <div class="px-6 py-4 border-t border-dark-700">
-                {{ $records->links() }}
-            </div>
-        @endif
-    </div>
+    @if(!$total)
+        <div class="box empty"><div class="empty__kick">@include('landing.kick', ['id' => 'att', 'full' => true])</div><h2>No days here yet</h2><p>When the team opens a session, you scan the code on their screen and the day stands here.</p><a class="b b--main" href="{{ route('dashboard') }}">Back to my day</a></div>
+    @else
+        <section class="box came"><div class="dial dial--l" style="--v:{{ round($there / $total, 3) }}" data-seen><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18"/><circle class="dial__v" cx="22" cy="22" r="18"/></svg><b>{{ (int) round(100 * $there / $total) }}%</b></div>
+            <div><h2>You were there on {{ $there }} of {{ $total }} {{ Str::plural('day', $total) }}</h2>
+                <p class="came__l">@foreach($counts->sortKeysDesc() as $status => $n)<span><i class="{{ $of($status)[1] }}"></i>{{ $n }} {{ Str::lower($of($status)[0]) }}</span>@endforeach</p></div></section>
+
+        @foreach($months as $month => $list)
+            <details class="box more came__m">
+                <summary><b>{{ \Carbon\Carbon::parse($month . '-01')->format('F Y') }}</b><span class="came__s" aria-label="{{ $list->count() }} days">@foreach($list->reverse() as $r)<i class="{{ $of($r->status)[1] }}" data-tip="{{ $r->session->date->format('D j M') }}: {{ Str::lower($of($r->status)[0]) }}"></i>@endforeach</span>@include('portal.i', ['i' => 'down', 'ic' => 'turn'])</summary>
+                <ul class="rows">@foreach($list as $r)
+                    <li><div class="rows__r"><span class="rows__t"><b>{{ $r->session->date->format('l j') }}</b><small>@if($r->clock_in_time){{ $r->clock_in_time->format('H:i') }}{{ $r->clock_out_time ? ' to ' . $r->clock_out_time->format('H:i') : ', and no scan when leaving' }}@else No scan @endif @if($r->admin_notes)<br>{{ $r->admin_notes }}@endif</small></span><span class="state {{ $of($r->status)[1] }}">{{ $of($r->status)[0] }}</span></div></li>
+                @endforeach</ul>
+            </details>
+        @endforeach
+    @endif
 </div>
 @endsection

@@ -84,6 +84,30 @@ class OrientationService
         return is_array($track->experience['orientation'] ?? null) ? $track->experience['orientation'] : [];
     }
 
+    /**
+     * The manager's letter as a few messages of about three sentences, cut only between paragraphs. A line that is only
+     * bold is a heading and starts a new message.
+     *
+     * @return string[] markdown
+     */
+    public function letter(Track $track): array
+    {
+        $text = $this->content($track)['welcome'] ?? "Welcome to the **{$track->name}** track.\n\nEvery expert in this field started exactly where you are today. What made them senior was not talent: it was many small problems solved well, explained clearly, week after week.\n\nToday I show you the whole road, how the program works, and how to plan your weeks. Take your time.";
+        $parts = [];
+        foreach (preg_split('/\n\s*\n/', trim($text)) as $block) {
+            $n = count($parts) - 1;
+            $heading = (bool) preg_match('/^\*\*[^*]+\*\*$/', trim($block));
+            $list = (bool) preg_match('/^\s*[-*]\s/', $block);
+            if ($n >= 0 && !$heading && ($list || mb_strlen($parts[$n]) < 140 || mb_strlen($parts[$n]) + mb_strlen($block) < 420)) {
+                $parts[$n] .= "\n\n" . $block;
+            } else {
+                $parts[] = $block;
+            }
+        }
+
+        return $parts;
+    }
+
     public function markSection(TrackOrientation $record, string $section): void
     {
         $done = $record->sections_done ?? [];
@@ -163,7 +187,7 @@ class OrientationService
 
     // ------------------------------------------------------------------ toolkit
 
-    /** How the program works, limited to what this track actually has. */
+    /** How the program works, limited to what this track actually has. Icons are the portal's; group: work, practice, help or after. */
     public function toolkit(Track $track): array
     {
         $activities = TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)->get(['type', 'deadline_days', 'grace_period_days', 'late_penalty_percent']);
@@ -177,41 +201,41 @@ class OrientationService
         $types = $activities->map(fn ($a) => $a->type?->value)->unique();
 
         $cards = [
-            ['icon' => '🗺️', 'name' => 'Chapters & activities', 'what' => 'Chapters open one after another. Every activity shows its steps, what to submit and how it is graded.', 'gives' => 'A clear path: you always know what to learn next.'],
-            ['icon' => '⏰', 'name' => 'Deadlines', 'what' => "An activity's clock starts when it opens for you, not when you press Start. Most give you about {$deadline} days, plus {$grace} grace " . ($grace === 1 ? 'day' : 'days') . ". Late work loses {$penalty} of its points but can still be submitted.", 'gives' => 'The rhythm of a real job, where work has due dates.'],
-            ['icon' => '🧑‍⚖️', 'name' => 'Reviews by the I-NNOVA team', 'what' => 'The team checks every submission against its grading criteria and writes feedback. Work sent back can be fixed and resubmitted.', 'gives' => 'Honest feedback from people who know what employers expect.'],
-            ['icon' => '📈', 'name' => 'Career Capital score', 'what' => 'A 0-100 score of how job-ready you are: technical skills (' . round($weights['technical']) . '%), interviews (' . round($weights['interview']) . '%), portfolio (' . round($weights['portfolio']) . '%), collaboration (' . round($weights['collaboration']) . '%) and continuous learning (' . round($weights['learning']) . '%). Your level rises at 25, 50 and 75: ' . ($experience?->levelTitle(Tier::INTERN) ?? 'Intern') . ', ' . ($experience?->levelTitle(Tier::PROFESSIONAL) ?? 'Professional') . ', ' . ($experience?->levelTitle(Tier::ELITE) ?? 'Elite') . '.', 'gives' => 'One number recruiters understand, backed by reviewed work.'],
-            ['icon' => '🤖', 'name' => $mentor['name'] . ', your AI mentor', 'what' => 'Ask about any lesson, error message or idea. Press "Stuck?" on a step to ask about exactly that step. It gives hints and questions, not answers.', 'gives' => 'Help at 2 a.m., without anyone doing the work for you.'],
-            ['icon' => '🧠', 'name' => 'Explain it back', 'what' => 'Explain a lesson\'s key idea in plain words; the mentor tells you what was clear and what was missing.', 'gives' => 'If you can explain it simply, you really understand it.'],
-            ['icon' => '🤝', 'name' => 'Review partners & community', 'what' => 'You are paired with another fellow on team activities, and your track\'s feed shows what classmates finish. Give kudos, ask for help.', 'gives' => 'Nobody gets a tech job alone; teamwork is part of your score.'],
-            ['icon' => '🎤', 'name' => 'Presentation Day', 'what' => 'Present what you built or learned. The team scores it, and it can raise several parts of your Career Capital at once.', 'gives' => 'Practice speaking about your work, the skill seniors use most.'],
-            ['icon' => '✨', 'name' => 'Using AI tools', 'what' => 'ChatGPT, Copilot or Gemini are allowed when you say how you used them. You may be asked to explain your work, so only submit what you understand.', 'gives' => 'Learn to use AI the way good professionals do: openly and with judgement.'],
-            ['icon' => '💼', 'name' => 'Employer briefs', 'what' => 'Real challenges posted by companies. Submit a solution; shortlisted and winning work appears on your portfolio.', 'gives' => 'Work for real clients before your first job.'],
-            ['icon' => '🎓', 'name' => 'Certificates & public portfolio', 'what' => 'Finish every activity of a skill to earn a verifiable certificate. Your approved projects build a public portfolio page you can share.', 'gives' => 'Proof of skill that employers can check in one click.'],
+            ['icon' => 'route', 'group' => 'work', 'name' => 'Chapters and lessons', 'what' => 'Chapters open one after another. Every lesson shows its steps, what to send and how it is graded.', 'gives' => 'A clear path: you always know what to learn next.'],
+            ['icon' => 'clock', 'group' => 'work', 'name' => 'Deadlines', 'what' => "A lesson's clock starts when it opens for you, not when you press Start. Most give you about {$deadline} days, plus {$grace} grace " . ($grace === 1 ? 'day' : 'days') . ". Late work loses {$penalty} of its points but can still be submitted.", 'gives' => 'The rhythm of a real job, where work has due dates.'],
+            ['icon' => 'talk', 'group' => 'work', 'name' => 'Reviews by the I-NNOVA team', 'what' => 'The team checks every submission against its grading criteria and writes feedback. Work sent back can be fixed and resubmitted.', 'gives' => 'Honest feedback from people who know what employers expect.'],
+            ['icon' => 'growth', 'group' => 'after', 'name' => 'Career Capital score', 'what' => 'A 0-100 score of how job-ready you are: technical skills (' . round($weights['technical']) . '%), interviews (' . round($weights['interview']) . '%), portfolio (' . round($weights['portfolio']) . '%), collaboration (' . round($weights['collaboration']) . '%) and continuous learning (' . round($weights['learning']) . '%). Your level rises at 25, 50 and 75: ' . ($experience?->levelTitle(Tier::INTERN) ?? 'Intern') . ', ' . ($experience?->levelTitle(Tier::PROFESSIONAL) ?? 'Professional') . ', ' . ($experience?->levelTitle(Tier::ELITE) ?? 'Elite') . '.', 'gives' => 'One number recruiters understand, backed by reviewed work.'],
+            ['icon' => 'spark', 'group' => 'help', 'name' => $mentor['name'] . ', your AI mentor', 'what' => 'Ask about any lesson, error message or idea. Press "Stuck?" on a step to ask about exactly that step. It gives hints and questions, not answers.', 'gives' => 'Help at 2 a.m., without anyone doing the work for you.'],
+            ['icon' => 'mic', 'group' => 'practice', 'name' => 'Explain it back', 'what' => 'Explain a lesson\'s key idea in plain words; the mentor tells you what was clear and what was missing.', 'gives' => 'If you can explain it simply, you really understand it.'],
+            ['icon' => 'users', 'group' => 'help', 'name' => 'Review partners & community', 'what' => 'You are paired with another fellow on team activities, and your track\'s feed shows what classmates finish. Give kudos, ask for help.', 'gives' => 'Nobody gets a tech job alone; teamwork is part of your score.'],
+            ['icon' => 'play', 'group' => 'after', 'name' => 'Presentation Day', 'what' => 'Present what you built or learned. The team scores it, and it can raise several parts of your Career Capital at once.', 'gives' => 'Practice speaking about your work, the skill seniors use most.'],
+            ['icon' => 'spark', 'group' => 'work', 'name' => 'Using AI tools', 'what' => 'ChatGPT, Copilot or Gemini are allowed when you say how you used them. You may be asked to explain your work, so only submit what you understand.', 'gives' => 'Learn to use AI the way good professionals do: openly and with judgement.'],
+            ['icon' => 'bag', 'group' => 'after', 'name' => 'Employer briefs', 'what' => 'Real challenges posted by companies. Submit a solution; shortlisted and winning work appears on your portfolio.', 'gives' => 'Work for real clients before your first job.'],
+            ['icon' => 'award', 'group' => 'after', 'name' => 'Certificates & public portfolio', 'what' => 'Finish every activity of a skill to earn a verifiable certificate. Your approved projects build a public portfolio page you can share.', 'gives' => 'Proof of skill that employers can check in one click.'],
         ];
 
         $bar = app(StandingService::class)->settings();
         if ($bar['enabled']) {
-            array_splice($cards, 2, 0, [['icon' => '📏', 'name' => 'The weekly bar', 'what' => "Every week: be active on {$bar['active_days']} days, practise on {$bar['practice_days']} days and make {$bar['progress_actions']} curriculum "
+            array_splice($cards, 2, 0, [['icon' => 'ruler', 'group' => 'work', 'name' => 'The weekly bar', 'what' => "Every week: be active on {$bar['active_days']} days, practise on {$bar['practice_days']} days and make {$bar['progress_actions']} curriculum "
                 . ($bar['progress_actions'] === 1 ? 'action' : 'actions') . '. Miss it once: a warning.' . ($bar['fee'] > 0 ? ' Miss it ' . ($bar['fee_from'] === 2 ? 'twice in a row' : "{$bar['fee_from']} weeks in a row") . ': a ' . number_format($bar['fee']) . ' FCFA penalty, and starting or submitting work waits until it is paid.' : ''),
                 'gives' => 'The steady rhythm that gets people hired. Serious reasons can always be excused by the team.']]);
         }
-        $cards[] = ['icon' => '⛺', 'name' => 'Base Camp', 'what' => 'A 15-minute skills check (typing, computer basics, maths, reading, spreadsheets), then short lessons for anything that needs a boost, alongside your first chapters.', 'gives' => 'Nobody gets left behind because of a missing basic.'];
-        $cards[] = ['icon' => '⌨️', 'name' => 'Typing trainer & Arena', 'what' => 'Lessons from the home row to real code from your track, a daily 5-minute drill, and live races against classmates in your league.', 'gives' => 'Typing fast frees your mind for thinking.'];
-        $cards[] = ['icon' => '🙋', 'name' => 'Ask a human', 'what' => 'When AI hints are not enough, send your question to the I-NNOVA team from any lesson. A person answers.', 'gives' => 'You are never alone with a problem.'];
+        $cards[] = ['icon' => 'tent', 'group' => 'practice', 'name' => 'Base Camp', 'what' => 'A 15-minute skills check (typing, computer basics, maths, reading, spreadsheets), then short lessons for anything that needs a boost, alongside your first chapters.', 'gives' => 'Nobody gets left behind because of a missing basic.'];
+        $cards[] = ['icon' => 'keys', 'group' => 'practice', 'name' => 'Typing trainer & Arena', 'what' => 'Lessons from the home row to real code from your track, a daily 5-minute drill, and live races against classmates in your league.', 'gives' => 'Typing fast frees your mind for thinking.'];
+        $cards[] = ['icon' => 'help', 'group' => 'help', 'name' => 'Ask a person', 'what' => 'When AI hints are not enough, send your question to the I-NNOVA team from any lesson. A person answers.', 'gives' => 'You are never alone with a problem.'];
 
         if ($types->contains('mock_interview')) {
-            array_splice($cards, 8, 0, [['icon' => '🎙️', 'name' => 'Mock interviews', 'what' => 'Practice interviews on what you just learned, with an AI interviewer or a person. Retry as often as you need.', 'gives' => 'No surprises in a real interview.']]);
+            array_splice($cards, 8, 0, [['icon' => 'mic', 'group' => 'practice', 'name' => 'Mock interviews', 'what' => 'Practice interviews on what you just learned, with an AI interviewer or a person. Retry as often as you need.', 'gives' => 'No surprises in a real interview.']]);
         }
         if (FlashCard::where('track_id', $track->id)->where('is_active', true)->exists()) {
-            $cards[] = ['icon' => '🔁', 'name' => 'Daily review', 'what' => 'Three quick questions a day from chapters you have reached. Wrong answers come back tomorrow; right ones come back later and later.', 'gives' => 'What you learn in Chapter 1 is still there in Chapter 8.'];
+            $cards[] = ['icon' => 'cards', 'group' => 'practice', 'name' => 'Daily review', 'what' => 'Three quick questions a day from chapters you have reached. Wrong answers come back tomorrow; right ones come back later and later.', 'gives' => 'What you learn in Chapter 1 is still there in Chapter 8.'];
         }
         if (PracticeChallenge::where('track_id', $track->id)->exists()) {
-            $cards[] = ['icon' => '🧪', 'name' => 'Practice Lab', 'what' => 'Short hands-on challenges you solve right in the browser, checked instantly, with a daily challenge and a weekly leaderboard.', 'gives' => 'Hours of practice, the only way skills stick.'];
+            $cards[] = ['icon' => 'flask', 'group' => 'practice', 'name' => 'Practice Lab', 'what' => 'Short hands-on challenges you solve right in the browser, checked instantly, with a daily challenge and a weekly leaderboard.', 'gives' => 'Hours of practice, the only way skills stick.'];
         }
         if (DetectiveCase::where('track_id', $track->id)->exists()) {
             $d = \App\Support\TrackExperience::for($track)->detective();
-            $cards[] = ['icon' => '🕵️', 'name' => $d['name'], 'what' => $d['what'], 'gives' => $d['gives']];
+            $cards[] = ['icon' => 'search', 'group' => 'practice', 'name' => $d['name'], 'what' => $d['what'], 'gives' => $d['gives']];
         }
 
         return $cards;
@@ -256,20 +280,20 @@ class OrientationService
     protected function baseQuizBank(string $mentor): array
     {
         return [
-            ['key' => 'clock', 'question' => "When does an activity's deadline start counting?",
-                'options' => ['When I press Start', 'When the activity opens (unlocks) for me', 'When my review partner starts it', 'After the team reviews my previous activity'],
-                'answer' => 1, 'explain' => 'The clock starts when the activity opens for you, so don\'t wait to press Start.'],
+            ['key' => 'clock', 'question' => "When do the days of a lesson start counting?",
+                'options' => ['When I press Start', 'When the lesson opens for me', 'When my review partner starts it', 'After the team reviews my last lesson'],
+                'answer' => 1, 'explain' => 'The clock starts when the lesson opens for you, so don\'t wait to press Start.'],
             ['key' => 'late', 'question' => 'You missed a deadline by one day. What should you do?',
-                'options' => ['Nothing: the activity is closed now', 'Skip it and move to the next activity', 'Submit it anyway: you lose the late penalty but keep most of the points', 'Wait for the team to reset the deadline'],
-                'answer' => 2, 'explain' => 'Late work loses the late penalty shown on the activity, but it can still be submitted, even after the grace period. Never skip it.'],
+                'options' => ['Nothing: the lesson is closed now', 'Skip it and move to the next lesson', 'Submit it anyway: you lose the late penalty but keep most of the points', 'Wait for the team to reset the deadline'],
+                'answer' => 2, 'explain' => 'Late work loses the late penalty shown on the lesson, but it can still be submitted, even after the grace period. Never skip it.'],
             ['key' => 'ai', 'question' => 'Can you use AI tools like ChatGPT for your work?',
                 'options' => ['No, never', 'Yes, but I say how I used them, and I must be able to explain my work', 'Yes, and there is no need to mention it', 'Only for written posts'],
                 'answer' => 1, 'explain' => 'AI tools are allowed when you are open about how you used them. You may be asked to explain your work, so only submit what you understand.'],
             ['key' => 'score', 'question' => 'What does your Career Capital score show?',
-                'options' => ['How many activities I finished', 'My attendance at sessions', 'How job-ready I am across technical skills, interviews, portfolio, collaboration and continuous learning', 'My daily review streak'],
+                'options' => ['How many lessons I finished', 'My attendance at sessions', 'How job-ready I am across technical skills, interviews, portfolio, collaboration and continuous learning', 'My daily review streak'],
                 'answer' => 2, 'explain' => 'It is a 0-100 picture of job readiness across five areas, built from reviewed work, interviews, presentations and more.'],
             ['key' => 'stuck', 'question' => 'You have been stuck on one step for 40 minutes. What is the best next move?',
-                'options' => ['Ask for a hint: press "Stuck?" to ask ' . $mentor . ', or ask your partner or the community', 'Keep trying alone until the deadline', 'Skip the activity', 'Copy a full solution from the internet'],
+                'options' => ['Ask for a hint: press "Stuck?" to ask ' . $mentor . ', or ask your partner or the community', 'Keep trying alone until the deadline', 'Skip the lesson', 'Copy a full solution from the internet'],
                 'answer' => 0, 'explain' => 'Asking early is a professional habit. A hint keeps the learning yours; a copied solution doesn\'t.'],
         ];
     }
@@ -342,7 +366,7 @@ class OrientationService
     /** Staff-card number, e.g. "IKS-DS-0042". */
     public function staffNumber(User $fellow, Track $track): string
     {
-        $code = collect(preg_split('/[\s\/-]+/', $track->name))->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
+        $code = collect(preg_split('/[\s\/-]+/', $track->name))->filter(fn ($w) => preg_match('/^\pL/u', $w))->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('');
 
         return 'IKS-' . $code . '-' . str_pad((string) $fellow->id, 4, '0', STR_PAD_LEFT);
     }

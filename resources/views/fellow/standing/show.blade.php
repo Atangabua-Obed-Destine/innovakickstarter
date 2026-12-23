@@ -1,137 +1,89 @@
+{{-- The weekly bar: three small targets, what each day gave, and what happens after a missed week. --}}
 @extends('layouts.app')
 
-@section('title', 'My weekly bar')
+@section('title', 'Weekly bar')
 
-@section('content')
 @php
     $fee = number_format($settings['fee']) . ' FCFA';
-    $stateInfo = [
-        'good' => ['✅', 'Good standing', 'text-green-400', 'You are meeting the weekly bar. Keep the rhythm.'],
-        'warning' => ['⚠️', 'Warning', 'text-amber-300', 'You missed last week\'s bar. Meet it this week to clear the warning.' . ($settings['fee'] > 0 ? " Missing it again means a {$fee} penalty and a hold on your progress." : '')],
-        'hold' => ['⛔', 'On hold', 'text-red-400', 'Starting and submitting activities, interviews and races are on hold until your penalty is paid or waived by the team. You can still learn, review and ask for help.'],
-        'at_risk' => ['🚨', 'Final warning', 'text-red-400', 'You have missed the weekly bar several weeks in a row. Your place in the program is at risk and the team will review it. Please contact them.'],
+    $says = [
+        'good' => ['s-done', 'In good standing'], 'warning' => ['s-go', 'Warning'], 'hold' => ['s-back', 'On hold'], 'at_risk' => ['s-back', 'Final warning'],
     ][$state];
+    $does = [
+        'active' => ['flame', 'Learn on ' . $settings['active_days'] . ' days', 'A lesson step, a review, practice or a question to the mentor. Logging in is not enough.', route('today.next'), 'Next task'],
+        'practice' => ['code', 'Practise on ' . $settings['practice_days'] . ' days', 'Daily review, Practice Lab, a case, typing or Base Camp.', route('practice.index'), 'Practise'],
+        'progress' => ['book', 'Move your road forward ' . ($settings['progress_actions'] === 1 ? 'once' : $settings['progress_actions'] . ' times'), 'Start a lesson, tick its steps or send work.', route('curriculum.index'), 'Open a lesson'],
+    ];
     $days = collect(range(0, 6))->map(fn ($i) => $week['week_start']->copy()->addDays($i));
+    $end = $week['week_start']->copy()->endOfWeek();
+    $online = app(\App\Services\Payment\FapshiClient::class)->blocker() === null;
 @endphp
-<style>
-    .sb-meter { height: 12px; border-radius: 99px; background: rgba(148,163,184,.15); overflow: hidden; }
-    .sb-meter > div { height: 100%; border-radius: 99px; transition: width .4s; }
-    .sb-day { flex: 1; text-align: center; padding: 10px 4px; border-radius: 12px; background: rgba(15,20,29,.6); border: 1px solid rgba(148,163,184,.12); }
-    .sb-day.on { background: color-mix(in srgb, var(--color-primary-600) 25%, #0f141d); border-color: color-mix(in srgb, var(--color-primary-400) 55%, transparent); }
-    .sb-day.today { outline: 2px solid var(--color-primary-400); }
-</style>
-<div class="max-w-4xl mx-auto space-y-5">
-    <div class="card p-6">
-        <div class="flex flex-wrap items-start justify-between gap-4">
-            <div>
-                <p class="text-primary-300 text-xs font-bold uppercase tracking-wider">📏 My weekly bar</p>
-                <h1 class="text-2xl font-bold text-white mt-1">This week{{ $week['met'] ? ': bar met! 🎉' : '' }}</h1>
-                <p class="text-dark-400 text-sm">{{ $week['week_start']->format('j M') }} to {{ $week['week_start']->copy()->endOfWeek()->format('j M') }} · {{ $week['days_left'] }} {{ Str::plural('day', $week['days_left']) }} left</p>
-            </div>
-            <div class="text-right">
-                <p class="text-2xl">{{ $stateInfo[0] }} <span class="{{ $stateInfo[2] }} font-bold text-lg">{{ $stateInfo[1] }}</span></p>
-                <p class="text-dark-400 text-sm max-w-sm">{{ $stateInfo[3] }}</p>
-            </div>
-        </div>
-        @unless($week['enabled'])
-            <p class="mt-4 p-3 rounded-lg bg-primary-500/10 text-primary-200 text-sm">The weekly bar starts counting from the week of {{ $week['starts_on']->format('j F Y') }}. Until then, use this page to build the habit: nothing is counted yet.</p>
-        @endunless
 
-        <div class="grid md:grid-cols-3 gap-4 mt-5">
-            @foreach($week['items'] as $item)
-                @php $pct = $item['need'] > 0 ? min(100, $item['have'] / $item['need'] * 100) : 100; @endphp
-                <div class="p-4 rounded-xl bg-dark-800/60 border border-dark-700">
-                    <div class="flex items-center justify-between">
-                        <p class="text-white font-semibold">{{ $item['met'] ? '✅' : '⏳' }} {{ $item['label'] }}</p>
-                        <p class="text-white font-bold">{{ $item['have'] }}<span class="text-dark-400 font-normal">/{{ $item['need'] }}</span></p>
-                    </div>
-                    <div class="sb-meter mt-3"><div style="width: {{ $pct }}%; background: {{ $item['met'] ? '#22c55e' : 'var(--color-primary-500)' }}"></div></div>
-                    <p class="text-dark-500 text-xs mt-2">{{ $item['hint'] }}</p>
-                </div>
-            @endforeach
-        </div>
+@section('content')
+<div class="page">
+    <header class="ph"><div><h1>Weekly bar</h1><p>Three small targets, from Monday to Sunday. They keep your rhythm, also in a busy week.</p></div>
+        <div class="ph__go"><span class="state {{ $says[0] }}">{{ $says[1] }}</span></div></header>
 
-        <div class="flex gap-2 mt-5">
-            @foreach($days as $d)
-                @php $kinds = $week['by_day'][$d->toDateString()] ?? null; @endphp
-                <div class="sb-day {{ $kinds ? 'on' : '' }} {{ $d->isToday() ? 'today' : '' }}" title="{{ $kinds ? implode(', ', array_keys($kinds)) : 'no activity' }}">
-                    <p class="text-dark-400 text-xs">{{ $d->format('D') }}</p>
-                    <p class="text-lg">{{ $kinds ? '🔥' : ($d->isFuture() ? '·' : '–') }}</p>
-                </div>
-            @endforeach
-        </div>
-    </div>
+    @unless($week['enabled'])
+        <div class="note note--info">@include('portal.i', ['i' => 'calendar'])<div><p><b>Counting starts on {{ $week['starts_on']->format('j F Y') }}.</b> Use the weeks before to build the habit. Nothing you miss now counts.</p></div></div>
+    @endunless
+    @if($state === 'warning')
+        <div class="note note--warn">@include('portal.i', ['i' => 'alert'])<div><p><b>You missed last week.</b> Meet the bar this week and the warning is gone.{{ $settings['fee'] > 0 ? " A second week in a row costs {$fee} and puts your progress on hold." : '' }}</p></div></div>
+    @elseif($state === 'at_risk')
+        <div class="note note--bad">@include('portal.i', ['i' => 'alert'])<div><p><b>You missed several weeks in a row.</b> The team will look at your place in the program. Write to them today: they would rather help you than lose you.</p></div><a class="b" href="{{ route('help.index') }}">Write to the team</a></div>
+    @endif
 
     @if($penalties->isNotEmpty())
-        <div class="card p-6 border border-red-500/30">
-            <h2 class="text-white font-semibold text-lg">⛔ Penalty to settle</h2>
-            @php $payOnline = app(\App\Services\Payment\FapshiClient::class)->blocker() === null; @endphp
-            <p class="text-dark-300 text-sm mt-1">
-                @if($payOnline)
-                    Tap <strong class="text-white">Pay now</strong>, then pay with MTN Mobile Money or Orange Money: it is confirmed automatically and the hold is lifted within minutes. You can still upload a receipt instead.
-                @else
-                    Pay through the Fees page (Mobile Money or bank, then upload the receipt).
-                @endif
-                If you had a serious reason (illness, no internet, family), contact the team: they can waive it.
-            </p>
-            <div class="space-y-2 mt-4">
-                @foreach($penalties as $p)
-                    <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-lg bg-dark-800">
-                        <span class="text-dark-200">{{ $p->title }} · <strong class="text-white">{{ number_format((float) $p->balance) }} FCFA</strong> due</span>
-                        <a href="{{ route('fees.show', $p) }}" class="btn-primary text-sm">Pay now</a>
-                    </div>
+        <section class="box">
+            <div class="box__head"><h2>Your progress is on hold</h2></div>
+            <p class="box__in muted" style="padding-bottom:4px">You can still learn, review and ask for help. Lessons, interviews and races start again {{ $online ? 'a few minutes after you pay with MTN Mobile Money or Orange Money' : 'when your payment is confirmed' }}. Were you ill or without internet, or did your family need you? Tell the team: they can take the penalty away.</p>
+            <ul class="rows">@foreach($penalties as $p)<li><div class="rows__r"><span class="rows__i">@include('portal.i', ['i' => 'wallet'])</span><span class="rows__t"><b>{{ number_format((float) $p->balance) }} FCFA</b><small>{{ $p->title }}</small></span><a class="b b--main" href="{{ route('fees.show', $p) }}">Pay now</a></div></li>@endforeach
+                <li><a class="rows__r" href="{{ route('help.index') }}"><span class="rows__i">@include('portal.i', ['i' => 'help'])</span><span class="rows__t"><b>I had a serious reason</b><small>Write to the team</small></span>@include('portal.i', ['i' => 'right'])</a></li></ul>
+        </section>
+    @endif
+
+    <div class="two">
+        <div><section class="box">
+            <div class="box__head"><h2>{{ $week['met'] ? 'This week is done' : 'This week' }}</h2><span class="end faint">{{ $week['week_start']->format($week['week_start']->month === $end->month ? 'j' : 'j F') }} to {{ $end->format('j F') }}, {{ $week['days_left'] === 1 ? 'last day' : $week['days_left'] . ' days left' }}</span></div>
+            @if($week['met'])
+                <div class="wonit"><span aria-hidden="true">@include('landing.kick', ['id' => 'met', 'full' => true])</span><p><b>You met the bar.</b> Everything you do until Sunday is extra.</p></div>
+            @endif
+            <ul class="rows">
+                @foreach($week['items'] as $item)
+                    @php [$icon, $what, $how, $url, $cta] = $does[$item['key']]; $n = max(1, $item['need']); @endphp
+                    <li><div class="rows__r bar-r"><span class="rows__i {{ $item['met'] ? 'is-done' : '' }}">@include('portal.i', ['i' => $item['met'] ? 'check' : $icon])</span>
+                        <span class="rows__t"><b>{{ $what }}</b><small>{{ $item['need'] === 0 ? 'Nothing is open for you to work on, so this one is free this week.' : $how }}</small></span>
+                        @if($item['need'] > 0)<span class="dabs" role="img" aria-label="{{ min($item['have'], $item['need']) }} of {{ $item['need'] }}">@for($k = 0; $k < $n; $k++)<i class="{{ $k < $item['have'] ? 'is-on' : '' }}">@if($k < $item['have'])@include('portal.i', ['i' => 'check'])@endif</i>@endfor</span>@endif
+                        @if(!$item['met'])<a class="b {{ $loop->first || $week['items'][0]['met'] ? 'b--main' : '' }}" href="{{ $url }}">{{ $cta }}</a>@endif</div></li>
                 @endforeach
-            </div>
-        </div>
-    @endif
+            </ul>
+            <ol class="seven">
+                @foreach($days as $d)
+                    @php $kinds = $week['by_day'][$d->toDateString()] ?? null; $did = collect(array_keys($kinds ?? []))->map(fn ($k) => \App\Services\HomeService::DID[$k] ?? null)->filter()->unique(); @endphp
+                    <li class="{{ $kinds ? 'is-on' : '' }} {{ $d->isToday() ? 'is-now' : '' }} {{ $d->isFuture() ? 'is-far' : '' }}" data-tip="{{ $d->format('l') }}: {{ $kinds ? $did->implode(', ') : ($d->isFuture() ? 'still to come' : ($d->isToday() ? 'nothing yet' : 'nothing')) }}"><small>{{ $d->format('D') }}</small><i>@if($kinds)@include('portal.i', ['i' => 'flame'])@else{{ $d->format('j') }}@endif</i><span>{{ $did->take(2)->implode(', ') }}</span></li>
+                @endforeach
+            </ol>
+        </section></div>
 
-    <div class="card p-6">
-        <h2 class="text-white font-semibold text-lg">How the weekly bar works</h2>
-        <div class="grid md:grid-cols-2 gap-4 mt-3 text-sm text-dark-300">
-            <div>
-                <p class="text-white font-medium">Every week (Monday to Sunday)</p>
-                <ul class="list-disc list-inside mt-1 space-y-1">
-                    <li>Be active on at least <strong class="text-white">{{ $settings['active_days'] }}</strong> days</li>
-                    <li>Practise on at least <strong class="text-white">{{ $settings['practice_days'] }}</strong> days (review, quick checks, Practice Lab, typing, Base Camp)</li>
-                    <li>Make at least <strong class="text-white">{{ $settings['progress_actions'] }}</strong> curriculum {{ Str::plural('action', $settings['progress_actions']) }} (start or submit work, tick lesson steps)</li>
-                </ul>
-                <p class="mt-2">Logging in alone doesn't count: only real learning does.</p>
-            </div>
-            <div>
-                <p class="text-white font-medium">If you miss it</p>
-                <ul class="list-disc list-inside mt-1 space-y-1">
-                    <li>{{ $settings['fee_from'] > 1 ? 'First miss: a warning.' : 'Each miss: a penalty.' }}</li>
-                    @if($settings['fee'] > 0)<li>{{ $settings['fee_from'] === 2 ? 'Second week in a row' : 'Week ' . $settings['fee_from'] . ' in a row' }}: a <strong class="text-white">{{ $fee }}</strong> penalty, and your progress is on hold until it is paid. Each further week adds another {{ $fee }}.</li>@endif
-                    <li>After that: a final warning, and the team reviews your place in the program.</li>
-                    <li>Meet the bar once and the count starts again from zero.</li>
-                </ul>
-                <p class="mt-2">Your first week in the program never counts, and if nothing is open for you to work on, the curriculum part is waived.</p>
-            </div>
-        </div>
+        <aside>
+            @if($history->isNotEmpty())
+                <section class="box box__in">
+                    <h2 class="h2">Past weeks</h2>
+                    <ul class="wks">@foreach($history->reverse() as $h)
+                        @php $is = $h->exempt ? 'free' : ($h->met ? 'met' : 'miss'); $end = ['warning' => ', a warning', 'fee' => ', a penalty', 'final' => ', a final warning'][$h->action] ?? ''; @endphp
+                        <li class="is-{{ $is }}" tabindex="0" data-tip="{{ $h->week_start->format('j M') }}: {{ ['free' => 'excused by the team', 'met' => 'met', 'miss' => 'missed' . $end][$is] }}. {{ $h->active_days }} active, {{ $h->practice_days }} practice{{ $h->progress_waived ? '' : ', ' . $h->progress_actions . ' in the curriculum' }}">@include('portal.i', ['i' => ['free' => 'pause', 'met' => 'check', 'miss' => 'x'][$is]])</li>@endforeach</ul>
+                    <p class="muted small-t">{{ $history->where('met', true)->count() }} of the last {{ $history->count() }} weeks met.</p>
+                </section>
+            @endif
+            <section class="box box__in">
+                <h2 class="h2">If you miss a week</h2>
+                <ol class="numbered">
+                    <li>{{ $settings['fee_from'] > 1 ? 'The first time is a warning.' : 'Each miss costs a penalty.' }}</li>
+                    @if($settings['fee'] > 0)<li>{{ $settings['fee_from'] === 2 ? 'The second week in a row' : "Week {$settings['fee_from']} in a row" }} costs {{ $fee }}, and your progress is on hold until it is paid.</li>@endif
+                    <li>After that the team looks at your place in the program.</li>
+                </ol>
+                <p class="muted small-t" style="margin-top:12px">One good week and the count starts again from zero. Your first week never counts. If something serious happened, <a class="text-link" href="{{ route('help.index') }}">tell the team</a>: they can excuse a week.</p>
+            </section>
+        </aside>
     </div>
-
-    @if($history->isNotEmpty())
-        <div class="card p-6">
-            <h2 class="text-white font-semibold text-lg">Past weeks</h2>
-            <div class="overflow-x-auto mt-3">
-                <table class="w-full text-sm">
-                    <thead><tr class="text-dark-400 text-left"><th class="py-2">Week of</th><th>Active</th><th>Practice</th><th>Curriculum</th><th>Result</th></tr></thead>
-                    <tbody class="text-dark-200">
-                        @foreach($history as $h)
-                            <tr class="border-t border-dark-700">
-                                <td class="py-2">{{ $h->week_start->format('j M Y') }}</td>
-                                <td>{{ $h->active_days }}</td><td>{{ $h->practice_days }}</td><td>{{ $h->progress_waived ? 'waived' : $h->progress_actions }}</td>
-                                <td>
-                                    @if($h->exempt)<span class="text-dark-300">Excused</span>
-                                    @elseif($h->met)<span class="text-green-400">✅ Met</span>
-                                    @else<span class="text-amber-300">{{ ['warning' => '⚠️ Missed (warning)', 'fee' => '⛔ Missed (penalty)', 'final' => '🚨 Missed (final warning)'][$h->action] ?? 'Missed' }}</span>@endif
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    @endif
 </div>
 @endsection

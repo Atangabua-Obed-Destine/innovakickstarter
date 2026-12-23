@@ -1,162 +1,43 @@
+{{-- A classmate's work at the left, what the lesson asked for and your review at the right. --}}
 @extends('layouts.app')
 
-@section('title', 'Peer Review')
+@php
+    $a = $progress->curriculumActivity;
+    $first = explode(' ', trim($progress->fellow->name ?? 'your classmate'))[0];
+    $kind = \App\Support\LessonShape::kind($a);
+    $asks = collect((array) $a->evaluation_rubric)->map(fn ($c) => ['name' => trim((string) ($c['criterion'] ?? '')), 'says' => $c['description'] ?? null])->filter(fn ($c) => $c['name'] !== '');
+    $says = [1 => 'Not there yet', 2 => 'Nearly', 3 => 'Good: it does what was asked', 4 => 'Strong', 5 => 'Excellent'];
+@endphp
+
+@section('title', "Review {$first}'s work")
 
 @section('content')
-<div class="max-w-3xl mx-auto space-y-6">
-    <!-- Header -->
-    <div>
-        <div class="flex items-center gap-2 text-dark-400 text-sm mb-2">
-            <a href="{{ route('curriculum.index') }}" class="hover:text-white transition">Curriculum</a>
-            <span>/</span>
-            <span class="text-primary-400">Peer Review</span>
-        </div>
-        <h1 class="text-2xl font-bold text-white">Peer Review</h1>
-        <p class="text-dark-400 mt-1">Review {{ $progress->fellow->name ?? 'your partner' }}'s submission</p>
-    </div>
+<div class="page" x-data="{ rating: {{ (int) old('rating', 0) }}, says: {{ Js::from($says) }}, text: {{ Js::from((string) old('feedback', '')) }},
+        start(t) { this.text = (this.text.trim() ? this.text.trimEnd() + '\n' : '') + t; this.$nextTick(() => { const f = this.$refs.f; f.focus(); f.setSelectionRange(f.value.length, f.value.length); }); } }">
+    <header class="ph"><div><h1>Review {{ $first }}'s work</h1><p>{{ $a->title }}. {{ $kind['name'] }}, sent {{ $progress->submitted_at?->diffForHumans() }}. Fifteen honest minutes help {{ $first }}, and seeing how someone else solved it helps you.</p></div></header>
 
-    @if(session('error'))
-    <div class="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-400">{{ session('error') }}</div>
-    @endif
-
-    <!-- Submission Info -->
-    <div class="card p-6">
-        <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 text-lg font-bold">
-                {{ strtoupper(substr($progress->fellow->name ?? 'P', 0, 1)) }}
-            </div>
-            <div class="flex-1 min-w-0">
-                <h3 class="text-white font-semibold">{{ $progress->fellow->name ?? 'Partner' }}</h3>
-                <p class="text-dark-400 text-sm mt-0.5">{{ $progress->curriculumActivity->title }}</p>
-                <div class="flex items-center gap-3 mt-2 text-xs text-dark-500">
-                    <span>{{ $progress->curriculumActivity->type?->icon() }} {{ $progress->curriculumActivity->type?->label() }}</span>
-                    <span>•</span>
-                    <span>{{ $progress->curriculumActivity->difficulty_level?->icon() }} {{ $progress->curriculumActivity->difficulty_level?->label() }}</span>
-                    <span>•</span>
-                    <span>Submitted {{ $progress->submitted_at?->diffForHumans() ?? '' }}</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Partner's Evidence -->
-    <div class="card p-6">
-        <h3 class="text-white font-semibold mb-4">Submitted Evidence</h3>
-
-        @if($progress->evidence_url)
-        <div class="mb-4">
-            <p class="text-dark-500 text-xs font-medium uppercase tracking-wider mb-1">URL</p>
-            <a href="{{ $progress->evidence_url }}" target="_blank" rel="noopener"
-               class="text-primary-400 hover:text-primary-300 text-sm break-all">
-                {{ $progress->evidence_url }}
-            </a>
-        </div>
-        @endif
-
-        @if($progress->evidence_text)
-        <div class="mb-4">
-            <p class="text-dark-500 text-xs font-medium uppercase tracking-wider mb-1">Written Evidence</p>
-            <div class="bg-dark-800 rounded-lg p-4 text-dark-300 text-sm leading-relaxed">
-                {!! nl2br(e($progress->evidence_text)) !!}
-            </div>
-        </div>
-        @endif
-
-        @if($progress->evidence_files && count($progress->evidence_files) > 0)
-        <div class="mb-4">
-            <p class="text-dark-500 text-xs font-medium uppercase tracking-wider mb-2">Files</p>
-            <div class="space-y-2">
-                @foreach($progress->evidence_files as $file)
-                <a href="{{ asset('storage/' . $file) }}" target="_blank"
-                   class="flex items-center gap-2 text-primary-400 hover:text-primary-300 text-sm bg-dark-800 rounded-lg px-4 py-2">
-                    📄 {{ basename($file) }}
-                </a>
-                @endforeach
-            </div>
-        </div>
-        @endif
-
-        @if($progress->reflection)
+    <div class="two two--read">
         <div>
-            <p class="text-dark-500 text-xs font-medium uppercase tracking-wider mb-1">Reflection</p>
-            <div class="bg-dark-800 rounded-lg p-4 text-dark-300 text-sm italic">
-                {!! nl2br(e($progress->reflection)) !!}
-            </div>
+            <section class="box"><div class="box__head"><h2>What {{ $first }} sent</h2><a class="text-link end" href="{{ route('curriculum.activity.show', $a) }}">Open the lesson</a></div>
+                <div class="box__in">@include('partials.curriculum.submission', ['submission' => $progress, 'activity' => $a, 'kind' => 'progress', 'fileId' => $progress->id, 'peer' => true])</div></section>
         </div>
-        @endif
+        <aside>
+            <form class="box box__in review" action="{{ route('curriculum.peer-review.submit', $progress) }}" method="POST">
+                @csrf
+                @if($asks->isNotEmpty())
+                    <details class="review__asks"><summary class="ends"><b>What the lesson asks for</b>@include('portal.i', ['i' => 'down', 'ic' => 'fold'])</summary><ul class="dots-in">@foreach($asks as $c)<li><b>{{ $c['name'] }}</b>@if($c['says'])<small>{{ $c['says'] }}</small>@endif</li>@endforeach</ul></details>
+                @endif
+                <fieldset><legend>How good is it?</legend>
+                    <div class="rate">@foreach($says as $n => $s)<label :class="rating >= {{ $n }} && 'is-on'" title="{{ $s }}"><input type="radio" class="sr" name="rating" value="{{ $n }}" x-model.number="rating" required><span>{{ $n }}</span></label>@endforeach</div>
+                    <p class="faint" x-text="says[rating] ?? 'Three means it does what was asked.'">Three means it does what was asked.</p>
+                </fieldset>
+                <label><b>Tell {{ $first }} what you saw</b>
+                    <textarea class="field" name="feedback" rows="6" maxlength="2000" x-ref="f" x-model="text" placeholder="Name one thing that works and one thing to do better."></textarea></label>
+                <div class="chips" style="margin-top:8px"><button type="button" class="chip" @click="start('What works well: ')">What works</button><button type="button" class="chip" @click="start('I did not understand ')">What I did not understand</button><button type="button" class="chip" @click="start('Next time, try to ')">What to do better</button></div>
+                @error('feedback')<p class="tells is-no">{{ $message }}</p>@enderror
+                <button type="submit" class="b b--main b--l" style="width:100%;margin-top:16px" :disabled="!rating">Send my review</button>
+            </form>
+        </aside>
     </div>
-
-    <!-- Review Form -->
-    <form action="{{ route('curriculum.peer-review.submit', $progress) }}" method="POST" class="space-y-6">
-        @csrf
-
-        <div class="card p-6">
-            <h3 class="text-white font-semibold mb-4">Your Review</h3>
-
-            {{-- Star Rating --}}
-            <div class="mb-6">
-                <label class="block text-sm font-medium text-dark-300 mb-3">Rating *</label>
-                <div class="flex items-center gap-2" id="star-rating">
-                    @for($i = 1; $i <= 5; $i++)
-                    <button type="button" data-rating="{{ $i }}"
-                            class="star-btn text-3xl transition hover:scale-110 {{ $i <= 3 ? 'text-amber-400' : 'text-dark-600' }}">
-                        ★
-                    </button>
-                    @endfor
-                    <span id="rating-label" class="text-dark-400 text-sm ml-3">Good</span>
-                </div>
-                <input type="hidden" name="rating" id="rating-input" value="{{ old('rating', 3) }}">
-            </div>
-
-            {{-- Feedback --}}
-            <div>
-                <label for="feedback" class="block text-sm font-medium text-dark-300 mb-2">Feedback</label>
-                <textarea name="feedback" id="feedback" rows="5"
-                          placeholder="Share constructive feedback: What did they do well? Any suggestions for improvement?"
-                          class="w-full bg-dark-800 border border-dark-600 rounded-lg px-4 py-2.5 text-white placeholder-dark-500 focus:border-primary-500 focus:ring-1 focus:ring-primary-500">{{ old('feedback') }}</textarea>
-                <p class="text-dark-500 text-xs mt-1">Be constructive and specific. Your feedback helps your partner grow</p>
-            </div>
-        </div>
-
-        {{-- Guidelines --}}
-        <div class="card p-4 bg-dark-800/50">
-            <div class="flex items-start gap-3">
-                <span class="text-xl">💡</span>
-                <div class="text-sm text-dark-400">
-                    <p class="font-medium text-dark-300 mb-1">Review Guidelines</p>
-                    <ul class="space-y-0.5 text-xs">
-                        <li>• Focus on the quality of work and effort shown</li>
-                        <li>• Be specific about what was done well</li>
-                        <li>• Provide actionable suggestions for improvement</li>
-                        <li>• Rating of 3+ means the work meets expectations</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <div class="flex items-center gap-3">
-            <a href="{{ route('curriculum.index') }}" class="btn-secondary">Cancel</a>
-            <button type="submit" class="btn-primary">Submit Review</button>
-        </div>
-    </form>
 </div>
-
-<script>
-const labels = { 1: 'Needs Work', 2: 'Below Average', 3: 'Good', 4: 'Great', 5: 'Excellent!' };
-const ratingInput = document.getElementById('rating-input');
-const ratingLabel = document.getElementById('rating-label');
-
-document.querySelectorAll('.star-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-        const rating = parseInt(this.dataset.rating);
-        ratingInput.value = rating;
-        ratingLabel.textContent = labels[rating];
-
-        document.querySelectorAll('.star-btn').forEach((b, i) => {
-            b.classList.toggle('text-amber-400', i < rating);
-            b.classList.toggle('text-dark-600', i >= rating);
-        });
-    });
-});
-</script>
 @endsection

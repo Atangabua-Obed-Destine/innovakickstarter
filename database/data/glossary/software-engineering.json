@@ -714,7 +714,7 @@
     "blockers"
    ],
    "definition": "Something that stops your work from moving forward until someone else acts, such as missing access, a broken setup or an unanswered question.",
-   "example": "No laptop this week was a blocker for the setup activity, so the fellow told the team through Ask a human.",
+   "example": "No laptop this week was a blocker for the setup activity, so the fellow told the team through Ask a person.",
    "use_when": "Use it when you cannot continue on your own. Say it early, with what you need and from whom.",
    "pro_says": "I have a blocker: GitHub 2FA codes aren't arriving, so I can't push. I need ten minutes with someone who has set up an authenticator app.",
    "mistake": "Waiting two days in silence, or calling every hard task a blocker. A blocker needs someone else to act; a hard problem is yours to work on first.",

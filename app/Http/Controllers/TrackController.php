@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Tier;
 use App\Models\FellowTrack;
 use App\Models\Track;
+use App\Services\HomeService;
+use App\Support\TrackExperience;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -18,41 +21,21 @@ use Illuminate\View\View;
  */
 class TrackController extends Controller
 {
-    /**
-     * Display all active tracks.
-     */
-    public function index(): View
+    /** The fellow's own tracks with how far they are, what they asked for, and the other tracks. */
+    public function index(Request $request, HomeService $home): View
     {
-        $tracks = Track::openForEnrollment()->orderBy('order')->get();
+        $user = $request->user();
+        $all = FellowTrack::where('fellow_id', $user->id)->with('track')->orderByDesc('is_primary')->orderBy('created_at')->get()->filter(fn ($ft) => $ft->track);
+        [$mine, $asked] = $all->partition(fn ($ft) => $ft->isApproved());
+        $others = Track::openForEnrollment()->whereNotIn('id', $all->pluck('track_id'))->orderBy('order')->with(['milestones' => fn ($q) => $q->where('is_active', true)])->get();
 
         return view('tracks.index', [
-            'tracks' => $tracks,
-        ]);
-    }
-
-    /**
-     * Display available tracks for selection.
-     */
-    public function select(): View
-    {
-        $user = auth()->user();
-
-        $tracks = Track::openForEnrollment()
-            ->orderBy('order')
-            ->withCount('fellows')
-            ->get();
-
-        // Map track_id => enrollment (any status) so the view can render context
-        $existingByTrack = FellowTrack::where('fellow_id', $user->id)
-            ->get()
-            ->keyBy('track_id');
-
-        $hasAnyTrack = $existingByTrack->isNotEmpty();
-
-        return view('tracks.select', [
-            'tracks' => $tracks,
-            'existingByTrack' => $existingByTrack,
-            'hasAnyTrack' => $hasAnyTrack,
+            'mine' => $mine->map(fn ($ft) => ['enrolment' => $ft, 'level' => $home->level($user, $ft->track)])->values(),
+            'asked' => $asked->values(),
+            'others' => $others->map(fn ($t) => ['track' => $t, 'info' => HomeController::TRACKS[$t->slug] ?? [], 'level' => TrackExperience::for($t)?->levelTitle(Tier::INTERN),
+                'shared' => $t->milestones->takeWhile(fn ($m) => empty($m->pathways))->count()]),
+            'active' => ($request->attributes->get('activeTrack') ?? $user->activeTrack())?->track_id,
+            'switches' => $this->switchesThisQuarter($user),
         ]);
     }
 
@@ -82,14 +65,22 @@ class TrackController extends Controller
             ->where('track_id', $track->id)
             ->first();
 
+        // The team asked something, or said not now: the fellow can answer and ask again.
+        if ($existingEnrollment && in_array($existingEnrollment->status, [FellowTrack::STATUS_NEEDS_REVISION, FellowTrack::STATUS_REJECTED], true)) {
+            $request->validate(['motivation' => ['required', 'string', 'min:10', 'max:1000']], ['motivation.required' => 'Write your answer first.', 'motivation.min' => 'Write one full sentence, so the team understands you.']);
+            $existingEnrollment->update(['status' => FellowTrack::STATUS_PENDING, 'motivation' => $validated['motivation'], 'requested_at' => now()]);
+            $this->tellAdmins($user, $track, $existingEnrollment);
+
+            return redirect()->route('tracks.index')->with('success', 'Sent. A person of the team reads it and writes back.');
+        }
+
         if ($existingEnrollment) {
             $msg = match ($existingEnrollment->status) {
-                FellowTrack::STATUS_PENDING        => 'Your enrollment for this track is already pending review.',
-                FellowTrack::STATUS_NEEDS_REVISION => 'This track enrollment needs your revision. Contact admin for details.',
-                FellowTrack::STATUS_REJECTED       => 'Your enrollment for this track was previously rejected.',
-                default                            => 'You are already enrolled in this track.',
+                FellowTrack::STATUS_PENDING => 'Your request for this track is already with the team.',
+                default => 'This is already one of your tracks.',
             };
-            return redirect()->route('tracks.select')->with('info', $msg);
+
+            return redirect()->route('tracks.index')->with('info', $msg);
         }
 
         $hasAnyTrack = FellowTrack::where('fellow_id', $user->id)->exists();
@@ -127,22 +118,30 @@ class TrackController extends Controller
 
         if ($isFirstTrack) {
             return redirect()->route('dashboard')
-                ->with('success', "You've enrolled in the {$track->name} track! Start building your Career Capital now.");
+                ->with('success', "{$track->name} is your track now. Your first day starts here.");
         }
 
-        // Notify admins
-        \App\Models\User::role('admin')->get()->each(function ($admin) use ($user, $track, $enrollment) {
-            \App\Models\Notification::create([
-                'user_id' => $admin->id,
-                'type' => 'track_enrollment_request',
-                'title' => 'New track enrollment request',
-                'message' => "{$user->name} requested to enroll in {$track->name}.",
-                'action_url' => route('admin.track-enrollments.show', $enrollment),
-            ]);
-        });
+        $this->tellAdmins($user, $track, $enrollment);
 
-        return redirect()->route('dashboard')
-            ->with('success', "Your request to enroll in {$track->name} was sent for admin review.");
+        return redirect()->route('tracks.index')->with('success', "Your request for {$track->name} is with the team. You get a notification when they answer.");
+    }
+
+    /** The team hears of a new request, and of an answer to their question. */
+    protected function tellAdmins(\App\Models\User $user, Track $track, FellowTrack $enrollment): void
+    {
+        \App\Models\User::role('admin')->get()->each(fn ($admin) => \App\Models\Notification::create([
+            'user_id' => $admin->id,
+            'type' => 'track_enrollment_request',
+            'title' => 'New track enrollment request',
+            'message' => "{$user->name} requested to enroll in {$track->name}.",
+            'action_url' => route('admin.track-enrollments.show', $enrollment),
+        ]));
+    }
+
+    /** How often the main track changed in this quarter (two changes are allowed). */
+    protected function switchesThisQuarter(\App\Models\User $user): int
+    {
+        return \App\Models\AuditLog::where('fellow_id', $user->id)->where('action', 'track_switch')->where('created_at', '>=', now()->firstOfQuarter())->count();
     }
 
     /**
@@ -169,27 +168,21 @@ class TrackController extends Controller
             ->first();
 
         if (!$targetFellowTrack) {
-            return back()->with('error', 'You must be enrolled in a track before switching to it.');
+            return back()->with('error', 'This is not one of your tracks yet.');
         }
 
         if (!$targetFellowTrack->isApproved()) {
-            return back()->with('error', 'This track enrollment is still awaiting admin approval.');
+            return back()->with('error', 'The team has not answered your request for this track yet.');
         }
 
         // Check if it's already the primary
         if ($targetFellowTrack->is_primary) {
-            return back()->with('info', 'This is already your primary track.');
+            return back()->with('info', 'This is already your main track.');
         }
 
-        // Check quarterly switch limit (max 2 per quarter)
-        $quarterStart = now()->firstOfQuarter();
-        $switchCount = \App\Models\AuditLog::where('fellow_id', $user->id)
-            ->where('action', 'track_switch')
-            ->where('created_at', '>=', $quarterStart)
-            ->count();
-
-        if ($switchCount >= 2) {
-            return back()->with('error', 'You can only switch your primary track twice per quarter. Please wait until next quarter.');
+        // The main track can change twice per quarter.
+        if ($this->switchesThisQuarter($user) >= 2) {
+            return back()->with('error', 'You can change your main track twice per quarter. You can change it again next quarter.');
         }
 
         // Perform the switch in a transaction
@@ -222,7 +215,7 @@ class TrackController extends Controller
         $trackName = $targetFellowTrack->track?->name ?? 'selected track';
 
         return redirect()->route('dashboard')
-            ->with('success', "Primary track switched to {$trackName}! Dashboard data updated.");
+            ->with('success', "{$trackName} is your main track now.");
     }
 
     /**
@@ -251,7 +244,7 @@ class TrackController extends Controller
             if ($request->expectsJson()) {
                 return response()->json(['error' => 'Not enrolled in this track.'], 422);
             }
-            return back()->with('error', 'You must be enrolled in a track to switch to it.');
+            return back()->with('error', 'This is not one of your tracks yet.');
         }
 
         // Store in session — the ResolveActiveTrack middleware reads this
@@ -267,28 +260,6 @@ class TrackController extends Controller
             ]);
         }
 
-        return back()->with('success', "Switched to {$trackName}. All pages now show data for this track.");
-    }
-
-    /**
-     * Display a single track.
-     */
-    public function show(Track $track): View
-    {
-        $user = request()->user();
-        $enrollment = null;
-
-        if ($user) {
-            $enrollment = FellowTrack::where('fellow_id', $user->id)
-                ->where('track_id', $track->id)
-                ->first();
-        }
-
-        return view('tracks.show', [
-            'track' => $track->load(['activities' => function ($q) {
-                $q->where('status', 'approved')->latest()->limit(10);
-            }]),
-            'enrollment' => $enrollment,
-        ]);
+        return back()->with('success', "You are in {$trackName} now.");
     }
 }

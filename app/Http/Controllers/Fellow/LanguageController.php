@@ -52,12 +52,15 @@ class LanguageController extends Controller
             return redirect()->route('language.words');
         }
 
+        $growth = $this->language->growth($request->user(), $track);
+        $settings = $this->language->settings($track);
+
         return view('fellow.language.index', [
             'track' => $track,
             'content' => $this->language->content($track),
-            'growth' => $this->language->growth($request->user(), $track),
-            'settings' => $this->language->settings($track),
-            'dailyLeft' => $this->language->dailyWords($request->user(), $track)->count(),
+            'growth' => $growth,
+            'settings' => $settings,
+            'next' => $this->language->next($growth, $this->language->dailyWords($request->user(), $track)->count(), (int) $settings['pass_percent']),
             'advertsTotal' => app(\App\Services\GlossaryService::class)->advertsTotal($track),
         ]);
     }
@@ -101,12 +104,13 @@ class LanguageController extends Controller
         return view('fellow.language.practice', [
             'track' => $track,
             'items' => $daily->map(fn ($d) => [
+                'id' => $d['question']->id,
                 'term' => $d['term']['term'],
                 'state' => $d['state'],
                 'type' => $d['question']->type,
                 'question_html' => (string) LessonMarkdown::render($d['question']->question),
                 'options_html' => array_map(fn ($o) => (string) LessonMarkdown::render($o), $d['question']->options),
-                'url' => route('language.practice.answer', $d['question']),
+                'answer_url' => route('language.practice.answer', $d['question']),
                 'card' => collect($d['term'])->only(['term', 'definition', 'example', 'use_when', 'pro_says', 'mistake', 'not_to_confuse'])->all(),
             ])->values(),
             'growth' => $this->language->growth($request->user(), $track),
@@ -186,7 +190,10 @@ class LanguageController extends Controller
         $content = $this->language->content($track);
         $past = LanguageSpeech::moments()->where('fellow_id', $request->user()->id)->where('track_id', $track->id)->where('chapter', $chapter)->latest('id')->take(10)->get();
 
+        $growth = $this->language->growth($request->user(), $track);
+
         return view('fellow.language.moment', [
+            'here' => collect($growth['chapters'])->firstWhere('chapter', $chapter),
             'track' => $track, 'moment' => $moment, 'content' => $content, 'past' => $past, 'label' => $this->language->label($request->user(), $track, $chapter),
             'terms' => $this->language->terms($track)->filter(fn ($t) => in_array(mb_strtolower($t['term']), array_map('mb_strtolower', (array) ($moment['terms'] ?? [])), true))->values(),
             'canTranscribe' => app(WhisperTranscriber::class)->available(),

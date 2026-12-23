@@ -54,6 +54,14 @@ class KickstartAttempt extends Model
         return $this->status === 'open' && now()->lte($this->deadline_at->copy()->addSeconds(self::GRACE_SECONDS));
     }
 
+    /** Every download has its own name, so a second try is not run on the first file by mistake. */
+    public function fileName(): string
+    {
+        $p = $this->testSet->problem;
+
+        return "{$p->letter}-{$this->testSet->kind}-" . substr($this->id, -4) . ".{$p->input_extension}";
+    }
+
     public function secondsLeft(): int
     {
         return max(0, (int) now()->diffInSeconds($this->deadline_at, false));

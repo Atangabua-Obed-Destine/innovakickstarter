@@ -1,0 +1,2 @@
+{{-- The time until a round starts. @param \Carbon\Carbon $to  @param bool|null $reload load the page again at the start --}}
+<div class="count" role="timer" x-data="until({ left: {{ max(0, (int) now()->diffInSeconds($to, false)) }}, reload: {{ ($reload ?? true) ? 'true' : 'false' }} })"><template x-for="p in parts" :key="p.unit[0] + p.unit[1]"><span><b x-text="p.n"></b><small x-text="p.unit"></small></span></template></div>

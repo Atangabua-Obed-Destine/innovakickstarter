@@ -241,7 +241,7 @@ class KickstartRoundsTest extends TestCase
         $this->assertSame(5, $live->firstWhere('name', 'Ada Lovelace')['score']);
         $this->assertSame('pending', $live->firstWhere('name', 'Ada Lovelace')['cells'][$this->large->id]['state']);
         $page = $this->actingAs($this->ada)->get(route('rounds.show', $this->round))->assertOk();
-        $this->has($page, 'Sum it', 'Scoreboard', 'Submitted. Large inputs are judged when the round ends', 'judged when the round ends');
+        $this->has($page, 'Sum it', 'Scoreboard', 'judged when the round ends');
         $this->hasNot($page, 'SECRET-ANALYSIS');
 
         // After the end (and the grace minute) results are final.
@@ -256,7 +256,7 @@ class KickstartRoundsTest extends TestCase
         $this->assertFalse(app(KickstartService::class)->finalize($this->round->fresh()), 'only once');
 
         $after = $this->actingAs($this->ada)->get(route('rounds.show', $this->round))->assertOk();
-        $this->has($after, 'SECRET-ANALYSIS', 'Practice mode', 'Your score', '14 pts');
+        $this->has($after, 'SECRET-ANALYSIS', 'The problems stay open to practise', '14');
 
         // Disqualifying removes the badge and re-ranks.
         $this->actingAs($this->admin)->post(route('admin.rounds.disqualify', $ada), ['reason' => 'Copied the large solution from a friend.'])->assertRedirect();
@@ -329,7 +329,7 @@ class KickstartRoundsTest extends TestCase
         $this->has($this->actingAs($this->ada)->get(route('rounds.show', $upcoming))->assertOk(), 'Register', 'My pledge');
         $this->hasNot($this->actingAs($this->ada)->get(route('rounds.show', $upcoming)), 'Sum it');
         $this->has($this->actingAs($this->ada)->get(route('practice.index'))->assertOk(), 'Kickstart Rounds');
-        $this->has($this->actingAs($this->ada)->get(route('dashboard')), 'Kickstart Rounds', 'LIVE');
+        $this->has($this->actingAs($this->ada)->get(route('dashboard')), 'Kickstart Rounds', 'Live now');
 
         $this->has($this->actingAs($this->admin)->get(route('admin.rounds.index'))->assertOk(), 'Kickstart Round 1', 'Draft', 'Upcoming', 'Live now');
         $this->has($this->actingAs($this->admin)->get(route('admin.rounds.show', $draft))->assertOk(), 'Publish', 'Sum it', '3 inputs');
@@ -485,6 +485,6 @@ class KickstartRoundsTest extends TestCase
         $this->assertSame(1, $results['placings']->count());
 
         $this->ada->forceFill(['is_public' => true])->save();
-        $this->has($this->get(route('public.profile.show', $this->ada))->assertOk(), 'Kickstart Rounds', '#1 in the Rookie division', '✓ Verified', 'Scored in 1 ranked round');
+        $this->has($this->get(route('public.profile.show', $this->ada))->assertOk(), 'Kickstart Rounds', 'in the Rookie division', 'explained these solutions to the team', 'Points in 1 timed round');
     }
 }

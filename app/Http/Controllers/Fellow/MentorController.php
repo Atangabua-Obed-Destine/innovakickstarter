@@ -21,7 +21,8 @@ class MentorController extends Controller
         $track = $request->attributes->get('activeTrack')?->track ?? $request->user()->primaryTrack?->track;
         abort_unless($track, 404);
 
-        return view('fellow.mentor.index', ['track' => $track, 'persona' => $this->mentor->persona($track)]);
+        return view('fellow.mentor.index', ['track' => $track, 'persona' => $this->mentor->persona($track), 'ask' => \Illuminate\Support\Str::limit((string) $request->query('ask'), 600, ''),
+            'starters' => $this->mentor->starters($request->user(), $track), 'live' => app(\App\Services\KickstartService::class)->inLiveRound($request->user())]);
     }
 
     public function history(Request $request)

@@ -1,45 +1,39 @@
+{{-- Everything the portal told the fellow: messages of the team first, then the rest by day. The team itself sees notifications.staff. --}}
 @extends('layouts.app')
 
 @section('title', 'Notifications')
 
+@php
+    use App\Support\Portal;
+    $day = fn ($d) => $d->isToday() ? 'Today' : ($d->isYesterday() ? 'Yesterday' : ($d->gt(now()->subDays(6)->startOfDay()) ? $d->format('l') : $d->format($d->isSameYear(now()) ? 'j F' : 'j F Y')));
+    $plain = fn ($t) => trim(preg_replace('/^[\p{Extended_Pictographic}\x{FE0F}\x{200D}\s]+/u', '', (string) $t)) ?: $t;
+    $days = $notifications->getCollection()->groupBy(fn ($n) => $n->created_at->toDateString());
+    $team = $messages->filter(fn ($r) => $r->announcement);
+@endphp
+
 @section('content')
-<div class="max-w-3xl mx-auto space-y-6">
-    <h1 class="text-2xl font-bold text-white">Notifications</h1>
+<div class="page page--mid">
+    <header class="ph"><div><h1>Notifications</h1></div></header>
 
-    @if($messages->isNotEmpty())
-        <div class="card p-5">
-            <h2 class="text-white font-semibold mb-3">💬 Messages from the team</h2>
-            @foreach($messages as $r)
-                @php $a = $r->announcement; @endphp
-                @continue(!$a)
-                <div class="py-3 border-b border-dark-700/60 last:border-0" x-data="{ more: false }">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <button type="button" class="text-left text-white font-medium hover:text-primary-400" @click="more = !more">{{ $a->kind !== 'message' ? '⚠️ ' : '' }}{{ $a->title }}</button>
-                        <span class="text-xs text-dark-500">{{ $a->created_at->format('j M Y') }}{{ $r->acknowledged_at ? '' : ' · not confirmed yet' }}</span>
-                    </div>
-                    <div x-show="more" x-cloak class="mt-2 text-sm text-dark-200 whitespace-pre-line">{{ $a->body }}@if($a->action_url)
-
-<a href="{{ $a->action_url }}" class="text-primary-400">{{ $a->action_label ?: 'Open' }} →</a>@endif</div>
-                </div>
-            @endforeach
-        </div>
+    @if($team->isNotEmpty())
+        <section class="box" aria-labelledby="nt-team"><div class="box__head"><h2 id="nt-team">Messages from the team</h2></div>
+            <ul class="rows">@foreach($team as $r)
+                @php $a = $r->announcement; $serious = $a->kind !== 'message'; @endphp
+                <li><details class="more" @if(!$r->acknowledged_at) open @endif><summary class="rows__r"><span class="rows__i {{ $serious ? 'is-hot' : '' }}">@include('portal.i', ['i' => $serious ? 'alert' : 'mail'])</span><span class="rows__t"><b>{{ $a->title }}</b><small>{{ $a->sender?->name ?? 'The team' }}, {{ $a->created_at->format('j M Y') }}</small></span>@if(!$r->acknowledged_at)<span class="state s-go">Not confirmed</span>@endif @include('portal.i', ['i' => 'down', 'ic' => 'turn'])</summary>
+                    <div class="more__in"><p>{{ $a->body }}</p>@if($a->action_url)<p><a class="b b--s" href="{{ $a->action_url }}">{{ $a->action_label ?: 'Open' }}</a></p>@endif</div></details></li>
+            @endforeach</ul></section>
     @endif
 
-    <div class="card p-5">
-        <h2 class="text-white font-semibold mb-3">🔔 All notifications</h2>
-        @forelse($notifications as $n)
-            <div class="py-3 border-b border-dark-700/60 last:border-0">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <p class="text-white text-sm font-medium">{{ $n->title }}</p>
-                    <span class="text-xs text-dark-500">{{ $n->created_at->diffForHumans() }}</span>
-                </div>
-                @if($n->message)<p class="text-sm text-dark-300 mt-1">{{ $n->message }}</p>@endif
-                @if($n->action_url)<a href="{{ $n->action_url }}" class="text-xs text-primary-400 hover:text-primary-300">{{ $n->action_text ?: 'Open' }} →</a>@endif
-            </div>
-        @empty
-            <p class="text-dark-400 text-sm">You're all caught up.</p>
-        @endforelse
-        <div class="mt-3">{{ $notifications->links() }}</div>
-    </div>
+    @forelse($days as $date => $list)
+        <section class="feedday"><h2 class="h2">{{ $day(\Carbon\Carbon::parse($date)) }}</h2>
+            <ul class="box rows">@foreach($list as $n)
+                <li class="{{ $n->is_read ? '' : 'is-new' }}">@if($n->action_url)<a class="rows__r" href="{{ $n->action_url }}">@else<div class="rows__r">@endif
+                    <span class="rows__i">@include('portal.i', ['i' => Portal::noteIcon($n->icon)])</span><span class="rows__t"><b>{{ $plain($n->title) }}</b>@if($n->message)<small>{{ $n->message }}</small>@endif<small class="faint">{{ $n->created_at->isToday() ? $n->created_at->diffForHumans() : $n->created_at->format('H:i') }}</small></span>@if($n->action_url)@include('portal.i', ['i' => 'arrow'])@endif
+                    @if($n->action_url)</a>@else</div>@endif</li>
+            @endforeach</ul></section>
+    @empty
+        @if($team->isEmpty())<div class="box empty"><div class="empty__kick">@include('landing.kick', ['id' => 'nt', 'full' => true])</div><h2>All quiet</h2><p>When your work is reviewed or somebody answers you, it stands here.</p><a class="b b--main" href="{{ route('dashboard') }}">Back to my day</a></div>@endif
+    @endforelse
+    @if($notifications->hasPages())<nav class="acts" aria-label="More pages">@if($notifications->previousPageUrl())<a class="b" href="{{ $notifications->previousPageUrl() }}">Newer</a>@endif @if($notifications->nextPageUrl())<a class="b" href="{{ $notifications->nextPageUrl() }}">Older</a>@endif</nav>@endif
 </div>
 @endsection

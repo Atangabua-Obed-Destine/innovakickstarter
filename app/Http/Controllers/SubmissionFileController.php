@@ -7,7 +7,7 @@ use App\Models\FellowCurriculumProgress;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
-/** Opens a file attached to a submission (or to an update of approved work): only for its fellow and for admins. */
+/** Opens a file attached to a submission (or to an update of approved work): only for its fellow, the classmate who was asked to review it, and admins. */
 class SubmissionFileController extends Controller
 {
     public function show(Request $request, string $kind, string $id, int $index)
@@ -18,7 +18,8 @@ class SubmissionFileController extends Controller
             default => abort(404),
         };
         $user = $request->user();
-        abort_unless($submission->fellow_id === $user->id || $user->hasRole('admin'), 403);
+        $reviewer = $submission instanceof FellowCurriculumProgress && $submission->peerReviews()->where('reviewer_id', $user->id)->exists();
+        abort_unless($submission->fellow_id === $user->id || $reviewer || $user->hasRole('admin'), 403);
 
         // Files of the version before an accepted update stay reachable from the update's history.
         $files = $request->boolean('previous') && $submission instanceof CurriculumSubmissionUpdate

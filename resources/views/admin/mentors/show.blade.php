@@ -46,7 +46,7 @@
         <div class="card p-6">
             <div class="text-center">
                 @if($mentor->avatar_url)
-                    <img class="h-24 w-24 rounded-full mx-auto object-cover" src="{{ $mentor->avatar_url }}" alt="">
+                    <img class="h-24 w-24 rounded-full mx-auto object-cover" src="{{ $mentor->avatar }}" alt="">
                 @else
                     <div class="h-24 w-24 rounded-full bg-violet-500/20 mx-auto flex items-center justify-center">
                         <span class="text-3xl text-violet-400 font-medium">{{ substr($mentor->name, 0, 1) }}</span>

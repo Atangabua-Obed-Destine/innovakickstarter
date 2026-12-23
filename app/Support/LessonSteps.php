@@ -20,6 +20,20 @@ class LessonSteps
      */
     public static function parse(?string $markdown): ?array
     {
+        // One page asks for the same lesson several times (its steps, its stages, where the fellow stopped).
+        $id = md5((string) $markdown);
+        if (!array_key_exists($id, self::$read)) {
+            self::$read = array_slice(self::$read, -7, null, true) + [$id => self::sections($markdown)];
+        }
+
+        return self::$read[$id];
+    }
+
+    /** @var array<string, ?array> the last few lessons read in this request */
+    private static array $read = [];
+
+    protected static function sections(?string $markdown): ?array
+    {
         $lines = preg_split('/\R/', (string) $markdown);
         $raw = [];
         $current = ['title' => null, 'lines' => []];

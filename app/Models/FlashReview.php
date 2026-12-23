@@ -13,4 +13,9 @@ class FlashReview extends Model
     {
         return ['due_on' => 'date', 'last_reviewed_on' => 'date'];
     }
+
+    public function card(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(FlashCard::class, 'card_id');
+    }
 }

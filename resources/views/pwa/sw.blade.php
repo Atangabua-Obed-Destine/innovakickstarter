@@ -52,9 +52,9 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // Built files have a new name in every version, so a kept copy is always right.
+  // Built files and the libraries in vendor/ have a new name in every version, so a kept copy is always right.
   // Lesson files, videos and everything else go straight to the network.
-  if (!/^(build\/assets|pwa)\//.test(path) || request.headers.has('range')) { return; }
+  if (!/^(build\/assets|pwa|vendor)\//.test(path) || request.headers.has('range')) { return; }
 
   event.respondWith(caches.open(CACHE).then(function (cache) {
     return cache.match(request).then(function (kept) {

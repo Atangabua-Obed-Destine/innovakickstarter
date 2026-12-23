@@ -37,6 +37,8 @@ class InterviewController extends Controller
 
         $counted = $sessions->filter(fn ($s) => $s->status === InterviewStatus::COMPLETED && $s->score !== null && !$s->is_practice);
         $track = $this->track($request);
+        $milestone = $track ? $this->engine->currentMilestone($user, $track) : null;
+        $history = app(\App\Services\Interview\InterviewHistoryService::class);
 
         return view('fellow.interviews.index', [
             'active' => $sessions->filter(fn ($s) => in_array($s->status, [InterviewStatus::IN_PROGRESS, InterviewStatus::PENDING, InterviewStatus::SCHEDULED], true))->values(),
@@ -47,7 +49,11 @@ class InterviewController extends Controller
                 'practice' => $sessions->where('is_practice', true)->where('status', InterviewStatus::COMPLETED)->count(),
             ],
             'track' => $track,
-            'practiceMilestone' => $track ? $this->engine->currentMilestone($user, $track) : null,
+            'practiceMilestone' => $milestone,
+            'persona' => $track ? (app(\App\Services\Interview\BlueprintService::class)->forTrack($track)['interviewer'] ?? null) : null,
+            'trend' => $history->trend($sessions),
+            'parts' => $history->parts($sessions),
+            'chapter' => $history->chapter($user, $milestone),
             'practiceLeft' => max(0, InterviewEngine::PRACTICE_PER_DAY - $this->engine->practiceCountToday($user)),
         ]);
     }

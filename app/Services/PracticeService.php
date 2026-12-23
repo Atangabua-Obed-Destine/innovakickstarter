@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Enums\CurriculumStatus;
+use App\Models\FellowCurriculumProgress;
 use App\Models\PracticeAttempt;
 use App\Models\PracticeChallenge;
 use App\Models\Track;
@@ -9,6 +11,7 @@ use App\Models\User;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 /**
  * Practice Lab: daily challenge, answer checking, XP, practice streak and the
@@ -34,24 +37,86 @@ class PracticeService
         return $challenges->values()[$index];
     }
 
-    /**
-     * One challenge to suggest today: the daily one when it suits the fellow's chapter and is still
-     * unsolved, otherwise the first unsolved one at their level (easy in the first chapters).
-     */
+    /** One challenge to suggest today: the best pick for this fellow, or the daily one when nothing is left to solve. */
     public function suggested(User $fellow, Track $track, int $chapter): ?PracticeChallenge
     {
-        $daily = $this->dailyChallenge($track);
-        if (!$daily) {
-            return null;
-        }
-        $level = $chapter <= 3 ? 1 : ($chapter <= 6 ? 2 : 3);
-        $solved = $this->solvedIds($fellow, $track);
-        if ($daily->difficulty <= $level && !$solved->contains($daily->id)) {
-            return $daily;
-        }
-        $skip = (array) ($track->experience['practice']['not_daily_skills'] ?? []);
+        return $this->picks($fellow, $track, $chapter)[0]['challenge'] ?? $this->dailyChallenge($track);
+    }
 
-        return $this->challenges($track)->first(fn ($c) => $c->difficulty <= $level && !in_array($c->skill, $skip, true) && !$solved->contains($c->id)) ?? $daily;
+    /**
+     * Up to three challenges that fit this fellow now, each with the reason in one sentence. First today's
+     * challenge when it uses something they have met, then the skills of their newest lessons, then one they
+     * nearly had, then the easiest one left. Never harder than their chapter, as long as there is a choice.
+     *
+     * @return array<int, array{challenge: PracticeChallenge, why: string}>
+     */
+    public function picks(User $fellow, Track $track, int $chapter): array
+    {
+        $solved = $this->solvedIds($fellow, $track);
+        $left = $this->challenges($track)->reject(fn ($c) => $solved->contains($c->id));
+        $level = $chapter <= 3 ? 1 : ($chapter <= 6 ? 2 : 3);
+        $met = $this->met($fellow, $track);
+        // Skills of one pathway only: offered when the fellow has met them in a lesson.
+        $skip = array_diff((array) ($track->experience['practice']['not_daily_skills'] ?? []), array_keys($met));
+        $fits = $left->filter(fn ($c) => $c->difficulty <= $level && !in_array($c->skill, $skip, true));
+        $daily = $this->dailyChallenge($track);
+        $tries = $this->tries($fellow, $track);
+        $from = fn ($c) => isset($met[$c->skill]) ? 'It uses the same skill as your lesson "' . Str::limit($met[$c->skill], 60) . '".' : null;
+
+        $picks = collect();
+        if ($daily && $fits->contains('id', $daily->id) && (!$met || isset($met[$daily->skill]))) {
+            $picks->push(['challenge' => $daily, 'why' => trim(($from($daily) ?? 'A good first one.') . ' Today it gives half as many points again.')]);
+        }
+        $order = array_flip(array_keys($met));
+        foreach ($fits->filter(fn ($c) => isset($met[$c->skill]))->sortBy(fn ($c) => [$order[$c->skill], $c->difficulty, $c->sort])->unique('skill')->take(3) as $c) {
+            $picks->push(['challenge' => $c, 'why' => isset($tries[$c->id]) ? "You tried it {$tries[$c->id]} " . Str::plural('time', $tries[$c->id]) . ' before. With fresh eyes it often works.' : $from($c)]);
+        }
+        foreach ($left->filter(fn ($c) => isset($tries[$c->id])) as $c) {
+            $picks->push(['challenge' => $c, 'why' => "You tried it {$tries[$c->id]} " . Str::plural('time', $tries[$c->id]) . ' before. With fresh eyes it often works.']);
+        }
+        foreach (($fits->isNotEmpty() ? $fits : $left)->sortBy(fn ($c) => [$c->difficulty, $c->sort]) as $c) {
+            $picks->push(['challenge' => $c, 'why' => $c->difficulty === 1 ? 'Short and friendly: a good way to warm up.' : 'The next one in your track.']);
+        }
+
+        return $picks->unique(fn ($p) => $p['challenge']->id)->take(3)->values()->all();
+    }
+
+    /**
+     * The skills of the lessons this fellow has opened, the newest first, each with the lesson that used it last.
+     *
+     * @return array<string, string> skill key => lesson title
+     */
+    public function met(User $fellow, Track $track): array
+    {
+        $out = [];
+        $rows = FellowCurriculumProgress::where('fellow_id', $fellow->id)->whereNotIn('status', [CurriculumStatus::LOCKED->value, CurriculumStatus::AVAILABLE->value])
+            ->whereHas('curriculumActivity', fn ($q) => $q->where('track_id', $track->id)->where('is_active', true)->whereNotNull('skills'))
+            ->with('curriculumActivity:id,title,skills')->orderByDesc('updated_at')->get();
+        foreach ($rows as $p) {
+            foreach ((array) $p->curriculumActivity->skills as $key) {
+                $out[$key] ??= $p->curriculumActivity->title;
+            }
+        }
+
+        return $out;
+    }
+
+    /** Challenges tried but not solved yet: how often. @return array<string, int> */
+    public function tries(User $fellow, Track $track): array
+    {
+        return PracticeAttempt::where('fellow_id', $fellow->id)->whereIn('challenge_id', PracticeChallenge::where('track_id', $track->id)->pluck('id'))
+            ->selectRaw('challenge_id, COUNT(*) as n, MAX(correct) as won')->groupBy('challenge_id')->get()
+            ->reject(fn ($r) => (bool) $r->won)->mapWithKeys(fn ($r) => [$r->challenge_id => (int) $r->n])->all();
+    }
+
+    /** After a challenge: the next one of the same skill that is not solved, else the best pick for the fellow. */
+    public function after(User $fellow, PracticeChallenge $challenge, int $chapter): ?PracticeChallenge
+    {
+        $solved = $this->solvedIds($fellow, $challenge->track);
+        $same = $this->challenges($challenge->track)->filter(fn ($c) => $c->skill === $challenge->skill && $c->id !== $challenge->id && !$solved->contains($c->id));
+
+        return $same->sortBy(fn ($c) => [abs($c->difficulty - $challenge->difficulty), $c->sort])->first()
+            ?? collect($this->picks($fellow, $challenge->track, $chapter))->pluck('challenge')->first(fn ($c) => $c->id !== $challenge->id);
     }
 
     public function challenges(Track $track): Collection

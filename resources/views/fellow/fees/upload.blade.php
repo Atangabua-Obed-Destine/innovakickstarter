@@ -1,152 +1,48 @@
+{{-- Telling the team about a payment: how much, how, when, and the picture (component "receipt" in resources/js/portal/me.js). --}}
 @extends('layouts.app')
 
-@section('title', 'Upload Payment Receipt')
+@section('title', 'Send a receipt')
+@section('crumb', 'Send a receipt')
+@section('deep', '1')
+
+@php
+    use App\Support\Portal;
+    $parts = $fee->plan_type === \App\Models\Fee::PLAN_INSTALLMENTS ? $fee->installments->filter(fn ($p) => $p->balance > 0) : collect();
+    $part = $parts->firstWhere('id', old('installment_id', $preselectedInstallment));
+    $cfg = ['amount' => (int) old('amount', ceil(($part ?? $parts->first())?->balance ?? $fee->balance)), 'method' => old('method', ''), 'day' => old('payment_date', today()->toDateString()), 'part' => (string) ($part?->id ?? ''), 'balance' => (int) ceil($fee->balance)];
+@endphp
 
 @section('content')
-<div class="space-y-6 max-w-4xl mx-auto">
-    <div>
-        <nav class="text-sm text-dark-400 mb-2">
-            <a href="{{ route('dashboard') }}" class="hover:text-white">Dashboard</a>
-            <span class="mx-2">›</span>
-            <a href="{{ route('fees.index') }}" class="hover:text-white">My Fees</a>
-            <span class="mx-2">›</span>
-            <a href="{{ route('fees.show', $fee) }}" class="hover:text-white">Fee Details</a>
-            <span class="mx-2">›</span>
-            <span class="text-dark-300">Upload Receipt</span>
-        </nav>
-        <h1 class="text-2xl font-bold text-white">Upload Payment Receipt</h1>
-        <p class="text-dark-400">Submit proof of your payment for verification.</p>
-    </div>
+<form action="{{ route('fees.upload.store', $fee) }}" method="POST" enctype="multipart/form-data" class="page page--form" x-data="receipt({{ Js::from($cfg) }})" @submit="sending = true" @paste.window="paste($event)">
+    @csrf
+    <header class="ph"><div><h1>Send a receipt</h1><p>For {{ $fee->title }}. You owe {{ Portal::money($fee->balance) }}.</p></div></header>
+    @if($errors->any())<div class="note note--bad" role="alert">@include('portal.i', ['i' => 'alert'])<div>@foreach($errors->all() as $e)<p>{{ $e }}</p>@endforeach</div></div>@endif
 
-    @if($errors->any())
-        <div class="bg-red-500/10 border border-red-500/30 rounded-lg p-4">
-            <ul class="text-red-400 text-sm space-y-1">
-                @foreach($errors->all() as $error)
-                    <li>• {{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+    <section class="box ask-for">
+        <h2>Your receipt</h2>
+        <p class="muted">A screenshot of the message is fine. The amount and the reference must be easy to read.</p>
+        <label class="dropbox" :class="over && 'is-over'" x-show="!files.length" @dragover.prevent="over = true" @dragleave="over = false" @drop.prevent="over = false; one($event.dataTransfer.files)">
+            <input type="file" name="receipt_file" x-ref="files" class="sr" accept=".jpg,.jpeg,.png,.pdf" @change="one($event.target.files)">
+            @include('portal.i', ['i' => 'camera', 'ic' => 'i--l'])<span><b>Choose the picture</b><span class="only-mouse"> or drop it here</span><small>JPG, PNG or PDF, 5 MB at most</small></span></label>
+        <template x-for="x in files" :key="x.name"><figure class="slip"><template x-if="x.see"><img :src="x.see" alt="Your receipt"></template><figcaption><b x-text="x.name"></b><small x-text="x.size"></small><button type="button" class="b b--s" @click="drop(0)">Choose another one</button></figcaption></figure></template>
+        <p class="tells is-no" x-show="note" x-cloak x-text="note"></p>
+    </section>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        {{-- Left: Fee Context --}}
-        <div class="md:col-span-1 space-y-4">
-            <div class="card p-5 bg-blue-600/10 border-blue-500/30">
-                <h3 class="text-blue-400 font-medium text-sm mb-1">Paying Towards</h3>
-                <p class="text-white font-bold text-lg leading-tight">{{ $fee->title }}</p>
-                <div class="mt-4 pt-4 border-t border-blue-500/20 space-y-2">
-                    <div class="flex justify-between text-sm">
-                        <span class="text-blue-300/70">Total Fee:</span>
-                        <span class="text-white font-medium">{{ $fee->formatted_total }}</span>
-                    </div>
-                    <div class="flex justify-between text-sm">
-                        <span class="text-blue-300/70">Amount Due:</span>
-                        <span class="text-white font-bold">{{ $fee->formatted_balance }}</span>
-                    </div>
-                </div>
-            </div>
+    <section class="box ask-for">
+        <h2>What you paid</h2>
+        @if($parts->isNotEmpty())
+            <fieldset class="kinds"><legend class="lab-l">For which part?</legend>
+                <label class="chip chip--in"><input type="radio" name="installment_id" value="" x-model="part" @change="amount = {{ (int) ceil($parts->first()->balance) }}">The next open one</label>
+                @foreach($parts as $p)<label class="chip chip--in"><input type="radio" name="installment_id" value="{{ $p->id }}" x-model="part" @change="amount = {{ (int) ceil($p->balance) }}">Part {{ $p->sequence }}: {{ number_format($p->balance) }}</label>@endforeach</fieldset>
+        @endif
+        <div class="pair"><div><label class="lab-l" for="rc-n">Amount</label><span class="payin__f"><input id="rc-n" class="field fig" type="number" name="amount" min="1" step="1" inputmode="numeric" required x-model="amount"><i>FCFA</i></span></div>
+            <div><label class="lab-l" for="rc-d">Day of the payment</label><input id="rc-d" class="field" type="date" name="payment_date" max="{{ today()->toDateString() }}" required x-model="day"></div></div>
+        <fieldset class="kinds"><legend class="lab-l">How did you pay?</legend>
+            @foreach(\App\Models\FeePayment::paymentMethods() as $value => $label)<label class="chip chip--in"><input type="radio" name="method" value="{{ $value }}" required x-model="method">{{ $value === 'cash' ? 'Cash at the office' : $label }}</label>@endforeach</fieldset>
+        <div class="pair"><div x-show="method !== 'cash'"><label class="lab-l" for="rc-r">Reference of the payment</label><input id="rc-r" class="field" name="reference" maxlength="100" value="{{ old('reference') }}" placeholder="In the message of the payment"></div>
+            <div><label class="lab-l" for="rc-t">Anything the team should know?</label><input id="rc-t" class="field" name="notes" maxlength="500" value="{{ old('notes') }}" placeholder="You can leave this empty"></div></div>
+    </section>
 
-            <div class="card p-5 border-dark-700">
-                <h3 class="text-white font-medium text-sm mb-3">Accepted Methods</h3>
-                <ul class="space-y-2 text-sm text-dark-300">
-                    <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-yellow-400"></div> MTN Mobile Money</li>
-                    <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-orange-500"></div> Orange Money</li>
-                    <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-green-500"></div> Bank Transfer</li>
-                    <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-blue-500"></div> Cash (At Office)</li>
-                </ul>
-            </div>
-        </div>
-
-        {{-- Right: Upload Form --}}
-        <div class="md:col-span-2">
-            <div class="card p-6">
-                <form action="{{ route('fees.upload.store', $fee) }}" method="POST" enctype="multipart/form-data" class="space-y-5" x-data="{ fileName: '' }">
-                    @csrf
-                    
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                            <label class="block text-sm font-medium text-dark-300 mb-1">Amount Paid (CFA) *</label>
-                            <input type="number" name="amount" value="{{ old('amount', $fee->balance) }}" class="form-input w-full font-medium" min="1" step="1" required>
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-dark-300 mb-1">Payment Date *</label>
-                            <input type="date" name="payment_date" value="{{ old('payment_date', date('Y-m-d')) }}" class="form-input w-full" max="{{ date('Y-m-d') }}" required>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div>
-                            <label class="block text-sm font-medium text-dark-300 mb-1">Payment Method *</label>
-                            <select name="method" class="form-input w-full" required>
-                                <option value="">-- Select Method --</option>
-                                @foreach(\App\Models\FeePayment::paymentMethods() as $val => $label)
-                                    <option value="{{ $val }}" {{ old('method') === $val ? 'selected' : '' }}>{{ $label }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        @if($fee->plan_type === 'installments' && $fee->installments->count() > 0)
-                            <div>
-                                <label class="block text-sm font-medium text-dark-300 mb-1">Applying To Installment</label>
-                                <select name="installment_id" class="form-input w-full">
-                                    <option value="">Auto-allocate</option>
-                                    @foreach($fee->installments->where('status', '!=', \App\Models\FeeInstallment::STATUS_PAID) as $inst)
-                                        <option value="{{ $inst->id }}" {{ (old('installment_id') == $inst->id || $preselectedInstallment == $inst->id) ? 'selected' : '' }}>
-                                            {{ $inst->label }} ({{ number_format($inst->balance, 2) }} due)
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        @else
-                            <div>
-                                <label class="block text-sm font-medium text-dark-300 mb-1">Transaction Ref (Optional)</label>
-                                <input type="text" name="reference" value="{{ old('reference') }}" class="form-input w-full" placeholder="e.g. TXN-12345">
-                            </div>
-                        @endif
-                    </div>
-
-                    @if($fee->plan_type === 'installments')
-                        <div>
-                            <label class="block text-sm font-medium text-dark-300 mb-1">Transaction Ref (Optional)</label>
-                            <input type="text" name="reference" value="{{ old('reference') }}" class="form-input w-full" placeholder="e.g. TXN-12345">
-                        </div>
-                    @endif
-
-                    <div>
-                        <label class="block text-sm font-medium text-dark-300 mb-1">Upload Receipt File *</label>
-                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-dark-600 border-dashed rounded-xl hover:border-primary-500/50 transition-colors bg-dark-800/50">
-                            <div class="space-y-1 text-center">
-                                <svg class="mx-auto h-12 w-12 text-dark-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
-                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                                <div class="flex text-sm text-dark-300 justify-center">
-                                    <label for="receipt_file" class="relative cursor-pointer bg-dark-900 rounded-md font-medium text-primary-400 hover:text-primary-300 focus-within:outline-none px-2 py-0.5">
-                                        <span>Select a file</span>
-                                        <input id="receipt_file" name="receipt_file" type="file" class="sr-only" required accept=".jpg,.jpeg,.png,.pdf" @change="fileName = $refs.fileInput.files[0].name" x-ref="fileInput">
-                                    </label>
-                                    <p class="pl-1">or drag and drop</p>
-                                </div>
-                                <p class="text-xs text-dark-500">PNG, JPG, PDF up to 5MB</p>
-                                <p x-show="fileName" class="text-sm font-medium text-green-400 mt-2" x-text="'Selected: ' + fileName"></p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-medium text-dark-300 mb-1">Additional Notes</label>
-                        <textarea name="notes" class="form-input w-full" rows="2" placeholder="Any details we should know?">{{ old('notes') }}</textarea>
-                    </div>
-
-                    <div class="pt-4 border-t border-dark-700 flex justify-end gap-3">
-                        <a href="{{ route('fees.show', $fee) }}" class="btn btn-outline">Cancel</a>
-                        <button type="submit" class="btn btn-primary">
-                            Submit for Verification
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
+    <div class="saver"><p x-text="missing || 'You sent ' + fcfa(amount) + '. Ready to go to the team.'">Add the picture and the amount.</p><a class="b" href="{{ route('fees.show', $fee) }}">Cancel</a><button class="b b--main" :disabled="!!missing || sending" x-text="sending ? 'Sending…' : 'Send it to the team'">Send it to the team</button></div>
+</form>
 @endsection

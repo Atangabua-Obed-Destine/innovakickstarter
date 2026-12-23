@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Track;
 use App\Models\TrackMilestone;
 use App\Services\PathwayService;
+use App\Services\RoadService;
 use Illuminate\Http\Request;
 
 /**
@@ -26,11 +27,12 @@ class PathwayController extends Controller
         $track = $this->track($request);
         abort_unless($track && $this->pathways->hasPathways($track), 404);
         $fellow = $request->user();
-        $chapters = TrackMilestone::where('track_id', $track->id)->where('is_active', true)->orderBy('sequence_order')->get();
+        $chapters = TrackMilestone::where('track_id', $track->id)->where('is_active', true)->orderBy('sequence_order')
+            ->with(['curriculumActivities' => fn ($q) => $q->where('is_active', true)->orderBy('sequence_order')])->get();
 
         return view('fellow.curriculum.pathway', [
             'track' => $track,
-            'definitions' => $this->pathways->definitions($track),
+            'forks' => array_map(fn ($d) => $this->fork($d, $chapters), $this->pathways->definitions($track)),
             'quiz' => (array) ($track->experience['pathway_quiz'] ?? []),
             'chapters' => $chapters,
             'major' => $this->pathways->major($fellow, $track),
@@ -38,6 +40,20 @@ class PathwayController extends Controller
             'stacks' => (array) ($this->pathways->enrolment($fellow, $track)?->stacks ?? []),
             'coreComplete' => $this->pathways->coreComplete($fellow, $track),
         ]);
+    }
+
+    /** One pathway as the page shows it: what employers say, what you build, with what, and for which jobs. */
+    private function fork(array $d, $chapters): array
+    {
+        $own = $chapters->filter(fn ($c) => in_array($d['key'], (array) $c->pathways, true))->values();
+        // "Asked for in 32 of the 64 real adverts": the same number as a bar.
+        preg_match('/(\d+) of the (\d+)/', (string) ($d['demand'] ?? ''), $n);
+
+        return $d + ['stack' => '', 'alternatives' => [], 'summary' => '', 'demand' => '', 'why' => '', 'roles' => [], 'requirements' => '', 'certification' => ''] + [
+            'share' => $n && (int) $n[2] ? ['n' => (int) $n[1], 'of' => (int) $n[2]] : null,
+            'chapters' => $own->map(fn ($c) => ['title' => RoadService::name($c), 'lessons' => $c->curriculumActivities->count()])->all(),
+            'builds' => $own->flatMap(fn ($c) => RoadService::projects($c->curriculumActivities))->unique()->take(4)->values()->all(),
+        ];
     }
 
     public function store(Request $request)

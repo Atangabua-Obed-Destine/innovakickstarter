@@ -44,7 +44,7 @@ Route::get('/talent', [ProfileController::class, 'directory'])->name('public.tal
 Route::get('/talent/{user:username}', [ProfileController::class, 'public'])->name('talent.profile');
 
 // Public Profile Show (by ID - for directory links)
-Route::get('/profile/{user}', [ProfileController::class, 'publicById'])->name('public.profile.show');
+Route::get('/profile/{user}', [ProfileController::class, 'publicById'])->name('public.profile.show')->where('user', '(?!edit$)[^/]+'); // /profile/edit is the fellow's own page
 
 // Public Receipt Verification (no auth needed)
 Route::get('/certificates/{certificate}', function (\App\Models\SkillCertificate $certificate) {
@@ -130,6 +130,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile/toggle-visibility', [ProfileController::class, 'toggleVisibility'])->name('profile.toggle-visibility');
+    Route::post('/profile/pin/{progress}', [ProfileController::class, 'pin'])->name('profile.pin');
 
     // Leave Impersonation
     Route::post('/leave-impersonation', function () {
@@ -153,6 +154,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/read-all', [\App\Http\Controllers\NotificationController::class, 'readAll'])->name('notifications.mark-all-read');
     Route::post('/messages/{recipient}/acknowledge', [\App\Http\Controllers\AnnouncementController::class, 'acknowledge'])->name('announcements.acknowledge')->middleware('throttle:60,1');
+    Route::post('/portal/look', [\App\Http\Controllers\Fellow\PortalController::class, 'look'])->name('portal.look')->middleware(['role:fellow', 'throttle:60,1,portal-look']); // dark or light, also while the lessons are closed
 
     /*
     |--------------------------------------------------------------------------
@@ -189,15 +191,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Dashboard
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/today/next', [DashboardController::class, 'nextTask'])->name('today.next');
+        Route::get('/portal/lessons', [\App\Http\Controllers\Fellow\PortalController::class, 'lessons'])->name('portal.lessons')->middleware('throttle:30,1,portal-lessons');
+        Route::post('/portal/welcome', [\App\Http\Controllers\Fellow\PortalController::class, 'welcomed'])->name('portal.welcomed')->middleware('throttle:10,1,portal-welcome');
         Route::post('/push/devices', [\App\Http\Controllers\PushController::class, 'store'])->name('push.store');
         Route::post('/push/devices/remove', [\App\Http\Controllers\PushController::class, 'destroy'])->name('push.destroy');
         Route::get('/dashboard/stats', [DashboardController::class, 'stats'])->name('dashboard.stats');
-        Route::get('/dashboard/score-breakdown', [DashboardController::class, 'scoreBreakdown'])->name('dashboard.score-breakdown');
-        Route::get('/dashboard/track-comparison', [DashboardController::class, 'trackComparison'])->name('dashboard.track-comparison');
+        // Older pages that became part of another one: their links in notifications and bookmarks still work.
+        Route::get('/dashboard/score-breakdown', fn () => redirect()->route('growth.index'))->name('dashboard.score-breakdown');
+        Route::get('/dashboard/track-comparison', fn () => redirect()->route('tracks.index'))->name('dashboard.track-comparison');
 
-        // Activities
-        Route::resource('activities', ActivityController::class);
-        Route::post('/activities/{activity}/complete', [ActivityController::class, 'complete'])->name('activities.complete');
+        // Work logged before the curriculum existed: fellows can look back at it. New work goes in a lesson, a talk in Presentations.
+        Route::get('/activities', [ActivityController::class, 'index'])->name('activities.index');
+        Route::get('/activities/create', fn () => redirect()->route('presentations.create'))->name('activities.create');
+        Route::get('/activities/{activity}', [ActivityController::class, 'show'])->name('activities.show');
 
         // Interviews - Static routes MUST come before resource/parameterized routes
         // Practice: same engine and room, the fellow's own track and chapter; never counts.
@@ -228,14 +234,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/interviews/{interview}/score-status', [\App\Http\Controllers\InterviewRoomController::class, 'scoreStatus'])->name('interviews.score-status')->middleware('throttle:60,1');
 
         // Weekly Progress
-        Route::get('/weekly-progress', [\App\Http\Controllers\WeeklyProgressController::class, 'index'])->name('weekly-progress.index');
-        Route::get('/weekly-progress/submit', [\App\Http\Controllers\WeeklyProgressController::class, 'create'])->name('weekly-progress.submit');
-        Route::post('/weekly-progress', [\App\Http\Controllers\WeeklyProgressController::class, 'store'])->name('weekly-progress.store');
+        // The weekly check-in asked for what the portal already knows: the weekly bar shows it.
+        Route::get('/weekly-progress', fn () => redirect()->route('standing.show'))->name('weekly-progress.index');
+        Route::get('/weekly-progress/submit', fn () => redirect()->route('standing.show'))->name('weekly-progress.submit');
 
         // Track selection
         // Track selection & switching
         Route::get('/tracks', [\App\Http\Controllers\TrackController::class, 'index'])->name('tracks.index');
-        Route::get('/tracks/select', [\App\Http\Controllers\TrackController::class, 'select'])->name('tracks.select');
+        Route::get('/tracks/select', [\App\Http\Controllers\TrackController::class, 'index'])->name('tracks.select');
         Route::post('/tracks/enroll', [\App\Http\Controllers\TrackController::class, 'enroll'])->name('tracks.enroll');
         Route::post('/tracks/switch-primary', [\App\Http\Controllers\TrackController::class, 'switchPrimary'])->name('tracks.switch-primary');
         Route::post('/tracks/switch-active', [\App\Http\Controllers\TrackController::class, 'switchActive'])->name('tracks.switch-active');
@@ -349,6 +355,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // My growth: level, what changed, how to step up
         Route::get('/my-growth', [\App\Http\Controllers\Fellow\GrowthController::class, 'index'])->name('growth.index');
+        Route::post('/my-growth/goal', [\App\Http\Controllers\Fellow\GrowthController::class, 'goal'])->name('growth.goal')->middleware('throttle:20,1');
 
         // Speak like a pro: professional language (words, checks, spoken workplace moments, growth)
         Route::prefix('speak')->name('language.')->controller(\App\Http\Controllers\Fellow\LanguageController::class)->group(function () {
@@ -373,6 +380,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/attempts/{attempt}/submit', 'submit')->name('submit')->middleware('throttle:30,1');
             Route::get('/{round}', 'show')->name('show');
             Route::post('/{round}/register', 'register')->name('register')->middleware('throttle:10,1');
+            Route::get('/{round}/calendar', 'calendar')->name('calendar');
             Route::get('/{round}/sample/{problem}', 'sample')->name('sample');
             Route::post('/{round}/sets/{set}/start', 'start')->name('start')->middleware('throttle:30,1');
         });

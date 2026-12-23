@@ -1,87 +1,67 @@
+{{-- Base Camp: the basics every track counts on, what of them is ready, and short lessons for the rest. --}}
 @extends('layouts.app')
 
 @section('title', 'Base Camp')
 
-@section('content')
 @php
     $ready = collect($status)->where('ready', true)->count();
     $total = count($status);
+    // The area to open first: one that a coming lesson needs, else the first one that is not ready.
+    $weak = collect($status)->filter(fn ($a) => $a['checked'] && !$a['ready']);
+    $first = $weak->sortBy(fn ($a) => $upcoming[$a['key']]['chapter'] ?? 99)->first()['key'] ?? null;
 @endphp
-<style>
-    .bc-hero { border-radius: 18px; padding: 24px; background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--color-primary-600) 30%, #0f141d), #0f141d 60%); border: 1px solid color-mix(in srgb, var(--color-primary-500) 35%, transparent); }
-    .bc-area { border-radius: 16px; padding: 18px; background: rgba(15,20,29,.6); border: 1px solid rgba(148,163,184,.14); }
-    .bc-area.ready { border-color: rgba(34,197,94,.45); }
-    .bc-area.boost { border-color: rgba(251,191,36,.45); }
-    .bc-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; white-space: nowrap; flex-shrink: 0; }
-    .bc-lesson { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; font-size: 14px; color: rgb(203 213 225); background: rgba(11,15,22,.5); }
-    .bc-lesson:hover { color: #fff; background: rgba(148,163,184,.1); }
-</style>
-<div class="max-w-5xl mx-auto space-y-5">
-    <div class="bc-hero">
-        <p class="text-primary-300 text-xs font-bold uppercase tracking-wider">⛺ Base Camp</p>
-        <h1 class="text-2xl font-bold text-white mt-1">Strong foundations, so no chapter feels too steep</h1>
-        <p class="text-dark-300 mt-2 max-w-3xl">Every track assumes a few basics: typing, using a computer, everyday maths, reading instructions and spreadsheets. Base Camp checks them in about 15 minutes, then gives you short lessons for anything that needs a boost. It runs alongside Chapters 1-2: you never have to wait to start.</p>
-        <div class="flex flex-wrap items-center gap-3 mt-4">
-            @if(!$checkTaken)
-                <a href="{{ route('base-camp.check') }}" class="btn-primary px-6 py-3">Take the skills check (15 min) →</a>
-                <span class="text-dark-400 text-sm">No pressure: it only tells us where to help you.</span>
-            @else
-                <span class="text-white font-semibold">{{ $ready }} of {{ $total }} areas ready</span>
-                <a href="{{ route('base-camp.check') }}" class="btn-secondary text-sm">Retake the check</a>
-            @endif
-        </div>
-    </div>
 
-    <div class="grid md:grid-cols-2 gap-4">
+@section('content')
+<div class="page">
+    <header class="ph">
+        <div><h1>Base Camp</h1><p>Every track counts on a few basics: typing, using a computer, everyday maths, reading instructions and spreadsheets. Ten minutes a day here make your chapters easier. It runs beside them: you never have to wait.</p></div>
+        @if($checkTaken)<div class="ph__go"><a class="b" href="{{ route('base-camp.check') }}">Take the check again</a></div>@endif
+    </header>
+
+    @if(!$checkTaken)
+        <section class="box asker">
+            <span class="asker__k">@include('landing.kick', ['id' => 'camp'])</span>
+            <div><h2>Where do you stand?</h2><p class="muted">A check of about 15 minutes. It is not an exam and does not touch your score: it shows which basics are worth a look.</p></div>
+            <a class="b b--main b--l" href="{{ route('base-camp.check') }}">Take the skills check</a>
+        </section>
+    @else
+        <div class="camp__sum"><span class="meter" style="--v: {{ round(100 * $ready / max(1, $total)) }}%"><i></i></span><p><b>{{ $ready }} of {{ $total }}</b> ready{{ $ready === $total ? '. You have a strong base.' : '' }}</p></div>
+    @endif
+
+    <section class="box camp">
         @foreach($status as $a)
-            @php $cls = !$a['checked'] ? '' : ($a['ready'] ? 'ready' : 'boost'); @endphp
-            <div class="bc-area {{ $cls }}">
-                <div class="flex items-start justify-between gap-3">
-                    <div>
-                        <p class="text-white font-semibold text-lg">{{ $a['icon'] }} {{ $a['title'] }}</p>
-                        <p class="text-dark-400 text-sm">{{ $a['summary'] }}</p>
-                    </div>
-                    @if(!$a['checked'])
-                        <span class="bc-pill bg-dark-700 text-dark-300">Not checked yet</span>
-                    @elseif($a['ready'])
-                        <span class="bc-pill bg-green-500/20 text-green-400">Ready ✓</span>
+            @php
+                $need = $upcoming[$a['key']] ?? null;
+                [$cls, $says] = !$a['checked'] ? ['s-lock', 'Not checked yet'] : ($a['ready'] ? ['s-done', 'Ready'] : ['s-go', 'Worth a look']);
+                $left = collect($a['lessons'])->reject(fn ($l) => in_array($l['key'], $a['lessons_done'], true));
+            @endphp
+            <details @if($a['key'] === $first) open @endif>
+                <summary class="rows__r"><span class="rows__i {{ $a['ready'] ? 'is-done' : '' }}">@include('portal.i', ['i' => $a['ready'] ? 'check' : \App\Support\Portal::areaIcon($a['key'])])</span>
+                    <span class="rows__t"><b>{{ $a['title'] }}</b><small>{{ $a['summary'] }}</small></span>
+                    @if($a['best'])<span class="rows__e only-wide"><b>{{ str_replace(' wpm · ', ' words a minute, ', $a['best']) }}</b>your best</span>@endif
+                    <span class="state {{ $cls }}">{{ $says }}</span>@include('portal.i', ['i' => 'down', 'ic' => 'fold'])</summary>
+                <div class="camp__in">
+                    @if($need)<a class="hint" href="{{ route('curriculum.activity.show', $need['id']) }}">@include('portal.i', ['i' => 'pin'])<span class="hint__t">You need this in Chapter {{ $need['chapter'] }}: <b>{{ $need['title'] }}</b></span></a>@endif
+                    <p class="faint">Ready means {{ $a['target'] }}.</p>
+                    @if($a['key'] === 'typing')
+                        <div class="acts"><a class="b b--main" href="{{ route('typing.index') }}">Open the typing trainer</a><a class="b" href="{{ route('typing.practice', 'test') }}">One minute test</a></div>
                     @else
-                        <span class="bc-pill bg-amber-500/20 text-amber-300">Needs a boost</span>
+                        <ul class="camp__l">
+                            @foreach($a['lessons'] as $l)
+                                @php $done = in_array($l['key'], $a['lessons_done'], true); @endphp
+                                <li><a href="{{ route('base-camp.lesson', [$a['key'], $l['key']]) }}"><i class="lsn {{ $done ? 's-done' : 's-open' }}">@include('portal.i', ['i' => $done ? 'check' : 'book'])</i><span>{{ $l['title'] }}</span><small>{{ $l['minutes'] }} min</small></a></li>
+                            @endforeach
+                        </ul>
+                        <div class="acts">
+                            @if($left->isNotEmpty() && !$a['test_passed'])<a class="b b--main" href="{{ route('base-camp.lesson', [$a['key'], $left->first()['key']]) }}">{{ count($a['lessons_done']) ? 'Next lesson' : 'Start with the first lesson' }}</a>@endif
+                            <a class="b {{ $left->isEmpty() && !$a['test_passed'] ? 'b--main' : '' }}" href="{{ route('base-camp.test', $a['key']) }}">{{ $a['test_passed'] ? 'Take the test again' : 'Take the test' }}</a>
+                            @if($a['test_passed'])<span class="tells is-ok" style="margin:0">@include('portal.i', ['i' => 'award'])<span>Badge earned</span></span>@endif
+                        </div>
                     @endif
                 </div>
-                <p class="text-dark-300 text-sm mt-3">
-                    @if($a['best'])Your best: <strong class="text-white">{{ $a['best'] }}</strong> · @endif
-                    Target: {{ $a['target'] }}
-                </p>
-                @if(!empty($upcoming[$a['key']]))
-                    <a href="{{ route('curriculum.activity.show', $upcoming[$a['key']]['id']) }}" class="block text-sm mt-2 {{ $a['ready'] ? 'text-dark-400' : 'text-amber-200' }} hover:text-white">
-                        📍 Needed in Chapter {{ $upcoming[$a['key']]['chapter'] }}: {{ \Illuminate\Support\Str::limit($upcoming[$a['key']]['title'], 60) }}
-                    </a>
-                @endif
-                @if($a['key'] === 'typing')
-                    <div class="flex flex-wrap gap-2 mt-3">
-                        <a href="{{ route('typing.index') }}" class="btn-primary text-sm">Typing trainer →</a>
-                        <a href="{{ route('typing.practice', 'test') }}" class="btn-secondary text-sm">1-minute test</a>
-                    </div>
-                @else
-                    <div class="space-y-1 mt-3">
-                        @foreach($a['lessons'] as $i => $l)
-                            <a href="{{ route('base-camp.lesson', [$a['key'], $l['key']]) }}" class="bc-lesson">
-                                <span>{{ in_array($l['key'], $a['lessons_done'], true) ? '✅' : '📘' }}</span>
-                                <span class="flex-1">{{ $l['title'] }}</span>
-                                <span class="text-dark-500 text-xs">{{ $l['minutes'] }} min</span>
-                            </a>
-                        @endforeach
-                    </div>
-                    <div class="flex items-center gap-3 mt-3">
-                        <a href="{{ route('base-camp.test', $a['key']) }}" class="{{ $a['ready'] ? 'btn-secondary' : 'btn-primary' }} text-sm">{{ $a['test_passed'] ? 'Retake the module test' : 'Module test' }}</a>
-                        @if($a['test_passed'])<span class="text-green-400 text-sm">🏅 Badge earned</span>@endif
-                    </div>
-                @endif
-            </div>
+            </details>
         @endforeach
-    </div>
-
-    <p class="text-dark-500 text-sm text-center">Stuck on something basic? That's exactly what the team is for: use 🙋 <a class="text-primary-400" href="{{ route('help.index') }}">Ask a human</a>.</p>
+    </section>
+    <p class="muted">Stuck on something basic? Everybody was once. <a class="text-link" href="{{ route('help.index') }}">Ask a person</a>, that is what the team is for.</p>
 </div>
 @endsection

@@ -83,9 +83,9 @@ class PortfolioAndCertificatesTest extends TestCase
         $this->approveAll();
 
         $html = $this->get(route('public.profile.show', $this->fellow))->assertOk()
-            ->assertSee('Ada Lovelace')->assertSee('Intern · Data Science') // every lesson approved: finishing the track reaches Intern
-            ->assertSee('Project: Sales Calculator')->assertSee('Chapter 2: Learning the language of data')
-            ->assertSee("Ada's Data Analyst skills")
+            ->assertSee('Ada Lovelace')->assertSeeInOrder(['Intern', 'Data Science']) // every lesson approved: finishing the track reaches Intern
+            ->assertSee('Sales Calculator')->assertSee('Chapter 2: Learning the language of data')
+            ->assertSee('Skills proved by reviewed work')
             ->assertSee('https://github.com/ada/sales-calculator', false)
             ->assertSee('https://www.linkedin.com/in/ada', false)
             ->getContent();

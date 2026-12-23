@@ -90,9 +90,7 @@ class CurriculumPageService
         $deadline = $p?->deadline_at;
         $left = null;
         if ($deadline && $kind !== 'fix') {
-            $hours = (int) now()->diffInHours($deadline, false);
-            $left = $hours < 0 ? 'Past the deadline: submit as soon as you can (late penalty applies)'
-                : ($hours < 24 ? 'Due in ' . max(1, $hours) . ' ' . ($hours === 1 ? 'hour' : 'hours') : 'Due in ' . intdiv($hours, 24) . ' ' . (intdiv($hours, 24) === 1 ? 'day' : 'days'));
+            $left = self::dueIn($deadline) ?? 'Past the deadline: submit as soon as you can (late penalty applies)';
         }
 
         return [
@@ -130,7 +128,7 @@ class CurriculumPageService
     public function classmates(User $fellow, Track $track, Collection $milestones): array
     {
         $fellowIds = FellowTrack::where('track_id', $track->id)->where('fellow_id', '!=', $fellow->id)->pluck('fellow_id');
-        $people = User::whereIn('id', $fellowIds)->where('show_in_track_feed', true)->get(['id', 'name'])->keyBy('id');
+        $people = User::whereIn('id', $fellowIds)->where('show_in_track_feed', true)->get(['id', 'name', 'avatar_url', 'is_public'])->keyBy('id');
         $activityIds = $milestones->flatMap(fn ($m) => ($m->curriculumActivities ?? collect())->pluck('id'));
         if ($people->isEmpty() || $activityIds->isEmpty()) {
             return ['chapters' => [], 'finished' => [], 'activities' => []];
@@ -173,7 +171,7 @@ class CurriculumPageService
     {
         $parts = preg_split('/\s+/', trim($u->name));
 
-        return ['first' => $parts[0] ?? '', 'initials' => mb_strtoupper(mb_substr($parts[0] ?? '', 0, 1) . mb_substr($parts[1] ?? '', 0, 1))];
+        return ['id' => $u->id, 'first' => $parts[0] ?? '', 'initials' => mb_strtoupper(mb_substr($parts[0] ?? '', 0, 1) . mb_substr($parts[1] ?? '', 0, 1)), 'photo' => $u->avatar, 'open' => (bool) $u->is_public];
     }
 
     /** Small extras for the next-step card: daily review left and this week's case. */
@@ -189,5 +187,17 @@ class CurriculumPageService
         }
 
         return $out;
+    }
+
+    /** "Due in 3 days", or null when the date is behind us. One wording for every page. */
+    public static function dueIn(\Carbon\CarbonInterface $deadline): ?string
+    {
+        $minutes = now()->diffInMinutes($deadline, false);
+        if ($minutes < 0) {
+            return null;
+        }
+        $hours = max(1, (int) floor($minutes / 60));
+
+        return 'Due in ' . ($hours < 24 ? $hours . ' ' . \Illuminate\Support\Str::plural('hour', $hours) : intdiv($hours, 24) . ' ' . \Illuminate\Support\Str::plural('day', intdiv($hours, 24)));
     }
 }

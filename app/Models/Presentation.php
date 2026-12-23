@@ -103,6 +103,12 @@ class Presentation extends Model
         };
     }
 
+    /** The colour of the status in the fellow portal. */
+    public function tone(): string
+    {
+        return [self::STATUS_APPROVED => 's-done', self::STATUS_CHANGES_REQUESTED => 's-back', self::STATUS_REJECTED => 's-back'][$this->status] ?? 's-wait';
+    }
+
     public function statusBadgeClass(): string
     {
         return match ($this->status) {

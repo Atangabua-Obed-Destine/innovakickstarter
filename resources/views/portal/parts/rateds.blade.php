@@ -1,0 +1,2 @@
+{{-- The parts of a spoken answer, each 1 to 4. Inside Alpine. @param string $of the list, for example result.scores  @param string $say what stands behind the dots --}}
+<ul class="rateds"><template x-for="s in {{ $of }}" :key="s.label"><li><span x-text="s.label"></span><i role="img" :aria-label="`${s.score} of 4`"><template x-for="n in 4" :key="n"><u :class="n <= s.score && 'is-on'"></u></template></i><small x-text="{{ $say }}"></small></li></template></ul>

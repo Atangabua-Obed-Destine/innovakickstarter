@@ -11,12 +11,14 @@ class AttendanceController extends Controller
 {
     public function index(Request $request)
     {
-        $records = AttendanceRecord::with('session')
-            ->where('fellow_id', $request->user()->id)
-            ->orderBy('created_at', 'desc')
-            ->paginate(15);
+        $records = AttendanceRecord::with('session')->where('fellow_id', $request->user()->id)->get()
+            ->filter(fn ($r) => $r->session?->date)->sortByDesc(fn ($r) => $r->session->date)->values();
 
-        return view('fellow.attendance.index', compact('records'));
+        return view('fellow.attendance.index', [
+            'months' => $records->groupBy(fn ($r) => $r->session->date->format('Y-m')),
+            'counts' => $records->countBy('status'),
+            'total' => $records->count(),
+        ]);
     }
 
     public function clockIn(Request $request)
@@ -30,7 +32,7 @@ class AttendanceController extends Controller
             ->first();
 
         if (!$session) {
-            return back()->with('error', 'Invalid or expired QR code. Please scan the current code on the screen.');
+            return back()->with('error', 'That code is not valid any more. Scan the one on the screen now.');
         }
 
         // Check if already clocked in
@@ -39,7 +41,7 @@ class AttendanceController extends Controller
             ->first();
 
         if ($existingRecord) {
-            return back()->with('error', 'You have already clocked in for this session.');
+            return back()->with('error', 'You are clocked in already.');
         }
 
         AttendanceRecord::create([
@@ -49,7 +51,7 @@ class AttendanceController extends Controller
             'status' => 'present',
         ]);
 
-        return back()->with('success', 'Successfully clocked in!');
+        return back()->with('success', 'You are clocked in. Have a good day.');
     }
 
     public function clockOut(Request $request)
@@ -63,7 +65,7 @@ class AttendanceController extends Controller
             ->first();
 
         if (!$session) {
-            return back()->with('error', 'Invalid or expired QR code. Please scan the current code on the screen.');
+            return back()->with('error', 'That code is not valid any more. Scan the one on the screen now.');
         }
 
         $record = AttendanceRecord::where('session_id', $session->id)
@@ -71,17 +73,17 @@ class AttendanceController extends Controller
             ->first();
 
         if (!$record) {
-            return back()->with('error', 'You have not clocked in for this session.');
+            return back()->with('error', 'You did not clock in today, so you cannot clock out.');
         }
 
         if ($record->clock_out_time) {
-            return back()->with('error', 'You have already clocked out.');
+            return back()->with('error', 'You clocked out already.');
         }
 
         $record->update([
             'clock_out_time' => now(),
         ]);
 
-        return back()->with('success', 'Successfully clocked out!');
+        return back()->with('success', 'You are clocked out. See you next time.');
     }
 }

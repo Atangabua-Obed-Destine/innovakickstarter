@@ -100,7 +100,7 @@ class ProfessionalLanguageTest extends TestCase
         $this->get(route('curriculum.submit.form', $this->progress))->assertRedirect(route('curriculum.activity.show', $this->project))
             ->assertSessionHas('error', fn ($m) => str_contains($m, 'key-word check') && str_contains($m, 'spoken moment'));
         $this->post(route('curriculum.submit', $this->progress), ['ai_used' => 'no'])->assertRedirect(route('curriculum.activity.show', $this->project));
-        $this->get(route('curriculum.activity.show', $this->project))->assertOk()->assertSee('Speak like a pro: Chapter 1');
+        $this->get(route('curriculum.activity.show', $this->project))->assertOk()->assertSee('Key-word check passed')->assertSee('Spoken moment recorded');
 
         // A failed check (7 of 10) does not open the gate; the explanations are shown.
         $this->get(route('language.check', 1));

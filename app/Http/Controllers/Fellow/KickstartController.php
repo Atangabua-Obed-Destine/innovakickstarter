@@ -9,6 +9,7 @@ use App\Models\KickstartProblem;
 use App\Models\KickstartRound;
 use App\Models\KickstartTestSet;
 use App\Services\KickstartService;
+use App\Support\Portal;
 use Illuminate\Http\Request;
 use RuntimeException;
 
@@ -23,10 +24,10 @@ class KickstartController extends Controller
         abort_unless($track, 404);
 
         $rounds = $this->rounds->roundsFor($track->id);
-        $entries = KickstartEntry::where('fellow_id', $request->user()->id)->whereIn('round_id', $rounds->pluck('id'))->get()->keyBy('round_id');
         foreach ($rounds->filter(fn ($r) => $r->hasEnded() && !$r->finalized_at) as $r) {
             $this->rounds->finalize($r);
         }
+        $entries = KickstartEntry::where('fellow_id', $request->user()->id)->whereIn('round_id', $rounds->pluck('id'))->get()->keyBy('round_id');
 
         return view('fellow.rounds.index', [
             'track' => $track,
@@ -36,6 +37,7 @@ class KickstartController extends Controller
             'upcoming' => $rounds->filter(fn ($r) => $r->state() === 'upcoming')->sortBy('starts_at')->values(),
             'past' => $rounds->filter(fn ($r) => $r->hasEnded() && !$r->is_warmup)->values(),
             'warmup' => $rounds->firstWhere('is_warmup', true),
+            'crowd' => $this->crowd($rounds->pluck('id')->all()),
         ]);
     }
 
@@ -48,7 +50,7 @@ class KickstartController extends Controller
 
         return view('fellow.rounds.guide', [
             'track' => $track,
-            'isData' => $track->slug === 'data-science',
+            'isData' => $this->isData($track),
             'warmup' => $rounds->firstWhere('is_warmup', true),
             'next' => $rounds->reject(fn ($r) => $r->is_warmup || $r->hasEnded())->sortBy('starts_at')->first(),
         ]);
@@ -88,6 +90,9 @@ class KickstartController extends Controller
             'rankedStates' => $practiceMode && $ranked ? $this->rounds->setStates($this->rounds->attemptsFor($entry, false)->load('testSet')) : ($ranked ? $states : []),
             'standings' => $standings,
             'myRow' => $entry ? $standings->first(fn ($r) => $r['entry']->id === $entry->id) : null,
+            'isData' => $this->isData($round->track),
+            'crowd' => $this->crowd([$round->id])[$round->id] ?? 0,
+            'warmup' => $round->is_warmup ? null : $this->rounds->roundsFor($round->track_id)->firstWhere('is_warmup', true),
         ]);
     }
 
@@ -106,6 +111,20 @@ class KickstartController extends Controller
         }
 
         return redirect()->route('rounds.show', $round)->with('success', "You're in: {$entry->divisionLabel()} division. Good luck!");
+    }
+
+    /** The round as a calendar entry, with a reminder an hour before. */
+    public function calendar(Request $request, KickstartRound $round)
+    {
+        $this->authorizeRound($request, $round);
+        abort_if($round->is_warmup, 404);
+        $utc = fn ($t) => $t->copy()->utc()->format('Ymd\THis\Z');
+        $lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//I-NNOVA//Kickstart Rounds//EN', 'BEGIN:VEVENT', "UID:round-{$round->id}@innovakickstarter.com",
+            'DTSTAMP:' . $utc(now()), 'DTSTART:' . $utc($round->starts_at), 'DTEND:' . $utc($round->endsAt()),
+            'SUMMARY:' . addcslashes($round->title, ',;\\'), 'URL:' . route('rounds.show', $round),
+            'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' . addcslashes($round->title, ',;\\'), 'TRIGGER:-PT1H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''];
+
+        return response(implode("\r\n", $lines), 200, ['Content-Type' => 'text/calendar; charset=utf-8', 'Content-Disposition' => 'attachment; filename="kickstart-round.ics"']);
     }
 
     public function sample(Request $request, KickstartRound $round, KickstartProblem $problem)
@@ -143,6 +162,7 @@ class KickstartController extends Controller
             'submit_url' => route('rounds.submit', $attempt),
             'deadline' => $attempt->deadline_at->toIso8601String(),
             'seconds_left' => $attempt->secondsLeft(),
+            'file' => $attempt->fileName(),
         ]);
     }
 
@@ -157,12 +177,10 @@ class KickstartController extends Controller
         } catch (RuntimeException $e) {
             abort(404, $e->getMessage());
         }
-        $p = $attempt->testSet->problem;
-        $name = $p->letter . '-' . $attempt->testSet->kind . '-' . substr($attempt->id, 0, 6) . '.' . $p->input_extension;
 
         return response($data, 200, [
             'Content-Type' => 'text/plain; charset=utf-8',
-            'Content-Disposition' => 'attachment; filename="' . $name . '"',
+            'Content-Disposition' => 'attachment; filename="' . $attempt->fileName() . '"',
             'Cache-Control' => 'no-store',
         ]);
     }
@@ -192,7 +210,21 @@ class KickstartController extends Controller
             return $back->with('error', $e->getMessage());
         }
 
-        return $back->with($result['status'] === 'wrong' ? 'error' : 'success', $attempt->testSet->problem->letter . ' ' . $attempt->testSet->label() . ': ' . $result['message']);
+        // The page shows the verdict where the input was; `verdict` keeps it from being said twice.
+        return $back->with('verdict', ['set' => $attempt->test_set_id, 'status' => $result['status']])
+            ->with($result['status'] === 'wrong' ? 'error' : 'success', $attempt->testSet->problem->letter . ' ' . $attempt->testSet->label() . ': ' . $result['message']);
+    }
+
+    /** Data tracks answer questions about a file; the others write a program that reads test cases. */
+    protected function isData(\App\Models\Track $track): bool
+    {
+        return Portal::tone($track->name) === 'tone-ds';
+    }
+
+    /** How many fellows take part in each round. @return array<string, int> */
+    protected function crowd(array $roundIds): array
+    {
+        return KickstartEntry::whereIn('round_id', $roundIds)->whereIn('division', ['rookie', 'open'])->selectRaw('round_id, count(*) as n')->groupBy('round_id')->pluck('n', 'round_id')->all();
     }
 
     protected function authorizeRound(Request $request, KickstartRound $round): void

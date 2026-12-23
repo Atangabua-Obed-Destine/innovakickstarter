@@ -11,10 +11,12 @@ use App\Models\Language\LanguageSpeech;
 use App\Models\LessonFeedback;
 use App\Models\Track;
 use App\Models\TrackCurriculumActivity;
+use App\Models\TrackOrientation;
 use App\Models\User;
 use App\Services\Language\LanguageService;
 use App\Services\Language\LessonTalkService;
 use App\Support\TrackExperience;
+use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -55,7 +57,8 @@ class GrowthService
             'strong' => collect($marks)->filter(fn ($l) => $l === 'strong')->keys()->map(fn ($id) => $lessons->get($id))->filter()->values(),
             'voice' => $this->voice($track, $speeches),
             'potential' => $this->potential($reviewed),
-            'pace' => $this->pace($fellow),
+            'goal' => $this->goal($fellow, $track),
+            'capital' => $this->capitalParts($fellow, $track),
             'fit' => $this->fit($fellow, $track, $skills, $speeches),
         ];
     }
@@ -78,7 +81,7 @@ class GrowthService
             $ids = ($m->curriculumActivities ?? collect())->where('is_required', true)->pluck('id');
             $n = $ids->filter(fn ($id) => $done->has($id))->count();
             $finished = $ids->isNotEmpty() && $n === $ids->count();
-            $c = ['number' => $numbers[$m->id] ?? $i + 1, 'title' => preg_replace('/^Chapter\s+\d+\s*[:·.-]\s*/i', '', (string) ($m->story['chapter'] ?? $m->title)),
+            $c = ['id' => $m->id, 'number' => $numbers[$m->id] ?? $i + 1, 'title' => preg_replace('/^Chapter\s+\d+\s*[:·.-]\s*/i', '', (string) ($m->story['chapter'] ?? $m->title)),
                 'done' => $n, 'total' => $ids->count(), 'percent' => $ids->count() ? (int) round(100 * $n / $ids->count()) : 0, 'finished' => $finished, 'current' => !$finished && $current === null];
             $current = $c['current'] ? $c : $current;
 
@@ -110,37 +113,38 @@ class GrowthService
         $step = app(OrientationService::class)->isRequired($fellow, $track->id) ? null : $this->page->stepFor($fellow, $track);
         $skillNames = collect(TrackExperience::for($track)->skills())->pluck('label', 'key');
         if ($step === null) {
-            $out[] = ['icon' => '🪪', 'title' => 'Do your orientation', 'why' => 'Your growth starts to count when Chapter 1 opens.', 'url' => route('curriculum.orientation'), 'cta' => 'Start'];
+            $out[] = ['icon' => 'user', 'title' => 'Do your orientation', 'why' => 'Your growth starts to count when Chapter 1 opens.', 'url' => route('curriculum.orientation'), 'cta' => 'Start'];
         } elseif ($step['kind'] === 'fix') {
-            $out[] = ['icon' => '🛠️', 'title' => 'Fix and send again: ' . $step['title'], 'why' => 'You already did most of the work. The advice tells you the part that is missing.', 'url' => $step['url'], 'cta' => 'Open'];
+            $out[] = ['icon' => 'back', 'title' => 'Fix and send again: ' . Str::after($step['title'], 'Project: '), 'why' => 'You already did most of the work. The advice tells you the part that is missing.', 'url' => $step['url'], 'cta' => 'Open'];
         }
         if ($id = array_search('shaky', $marks, true)) {
             if ($lessons->has($id) && $step && ($step['activity']->id ?? null) !== $id) {
-                $out[] = ['icon' => '🔁', 'title' => 'Go back once to: ' . $lessons[$id]->title, 'why' => 'Your answers show one idea there is not clear yet. Later lessons use it.', 'url' => route('curriculum.activity.show', $id), 'cta' => 'Look again'];
+                $out[] = ['icon' => 'eye', 'title' => 'Go back once to: ' . $lessons[$id]->title, 'why' => 'Your answers show one idea there is not clear yet. Later lessons use it.', 'url' => route('curriculum.activity.show', $id), 'cta' => 'Look again'];
             }
         }
         if ($step && in_array($step['kind'], ['continue', 'start'], true)) {
             $grows = $skillNames->only((array) $step['activity']->skills)->take(2)->implode(' and ');
-            $out[] = ['icon' => '📚', 'title' => ($step['kind'] === 'start' ? 'Start: ' : 'Finish: ') . $step['title'], 'why' => ($grows ? "It builds {$grows}" : 'It moves you along your chapter') . " and is worth up to {$step['points']} points.", 'url' => $step['url'], 'cta' => 'Open'];
+            $out[] = ['icon' => 'book', 'title' => ($step['kind'] === 'start' ? 'Start: ' : 'Finish: ') . $step['title'], 'why' => ($grows ? "It builds {$grows}" : 'It moves you along your chapter') . " and is worth up to {$step['points']} points.", 'url' => $step['url'], 'cta' => 'Open'];
         } elseif ($step && in_array($step['kind'], ['pathway', 'unopened'], true)) {
-            $out[] = ['icon' => '🧭', 'title' => $step['title'], 'why' => 'Your next chapter waits for this.', 'url' => $step['url'], 'cta' => 'Open'];
+            $out[] = ['icon' => 'route', 'title' => $step['title'], 'why' => 'Your next chapter waits for this.', 'url' => $step['url'], 'cta' => 'Open'];
         }
         if ($lesson = $this->talks->waiting($fellow, $track)) {
             $focus = $this->talks->focus($fellow, $track);
-            $out[] = ['icon' => '🎙️', 'title' => "Tell {$this->talks->talk($lesson)['from']['name']} about: {$lesson->title}", 'why' => "Work on one thing: {$focus['label']}.", 'url' => route('curriculum.activity.show', $lesson) . '#talk', 'cta' => 'Talk'];
+            $out[] = ['icon' => 'mic', 'title' => "Tell {$this->talks->talk($lesson)['from']['name']} about: {$lesson->title}", 'why' => "Work on one thing: {$focus['label']}.", 'url' => route('curriculum.activity.show', $lesson) . '#talk', 'cta' => 'Talk'];
         }
 
         return array_slice($out, 0, 3);
     }
 
-    /** Each skill now and 30 days ago. */
+    /** Each skill now and 30 days ago, with the lessons that built it and the one that grows it next. */
     protected function skillsNow(User $fellow, Track $track): array
     {
         $before = collect($this->skills->forFellow($fellow, $track, now()->subDays(30)))->keyBy('key');
+        $more = $this->skills->details($fellow, $track);
 
         // The reviewers' score for professional communication has its own place on the page (how you speak, and your best).
         return collect($this->skills->forFellow($fellow, $track))->where('total', '>', 0)->where('label', '!=', 'Professional communication')
-            ->map(fn ($s) => $s + ['before' => (int) ($before[$s['key']]['percent'] ?? 0)])
+            ->map(fn ($s) => $s + ['before' => (int) ($before[$s['key']]['percent'] ?? 0), 'more' => $more[$s['key']] ?? null])
             ->sortByDesc('percent')->values()->all();
     }
 
@@ -198,7 +202,9 @@ class GrowthService
         $weak = collect($criteria)->filter(fn ($s) => count($s) >= 2)->map(fn ($s) => (int) round(array_sum($s) / count($s)))->sort();
 
         return [
-            'ready' => true, 'best' => (int) $best->score_awarded, 'best_title' => $best->curriculumActivity?->title, 'usual' => $usual, 'gap' => max(0, (int) $best->score_awarded - $usual), 'count' => $n,
+            // The last seven, and the best one in front when it is older.
+            'ready' => true, 'last' => $reviewed->take(-7)->prepend($best)->unique('id')->map(fn ($p) => ['title' => (string) $p->curriculumActivity?->title, 'score' => (int) $p->score_awarded, 'best' => $p->is($best), 'when' => $p->completed_at?->format('j M'), 'url' => route('curriculum.activity.show', $p->curriculum_activity_id)])->values()->all(),
+            'best' => (int) $best->score_awarded, 'best_title' => $best->curriculumActivity?->title, 'usual' => $usual, 'gap' => max(0, (int) $best->score_awarded - $usual), 'count' => $n,
             'weak' => $weak->isNotEmpty() && $weak->first() < 85 ? ['label' => $weak->keys()->first(), 'score' => $weak->first()] : null,
         ];
     }
@@ -207,7 +213,7 @@ class GrowthService
      * Is the fellow on pace for the goal month they chose at orientation? Required lessons left on their road
      * against how many they finished in the last four weeks.
      *
-     * @return array{state: 'done'|'start'|'on'|'behind', left: int, per_week: float, finish: ?\Carbon\Carbon, need: ?int}
+     * @return array{state: 'done'|'start'|'on'|'behind', left: int, per_week: float, finish: ?Carbon, need: ?int}
      */
     public function commitmentPace(User $fellow, Track $track, ?string $goalMonth): array
     {
@@ -219,7 +225,7 @@ class GrowthService
         // Before a pathway is chosen: the longest road still ahead, so nothing looks shorter than it is.
         $left = (int) $sets->map(fn ($ids) => $ids->keys()->reject(fn ($id) => $done->has($id))->count())->max();
         $perWeek = round($done->filter(fn ($at) => $at && $at->gte(now()->subDays(28)))->count() / 4, 1);
-        $goalEnd = $goalMonth ? \Carbon\Carbon::createFromFormat('Y-m', $goalMonth)->endOfMonth() : null;
+        $goalEnd = $goalMonth ? Carbon::createFromFormat('Y-m-d', $goalMonth . '-01')->endOfMonth() : null;
         $weeksToGoal = $goalEnd ? max(1, (int) ceil(now()->diffInDays($goalEnd, false) / 7)) : null;
         $need = $weeksToGoal ? (int) ceil($left / $weeksToGoal) : null;
 
@@ -234,17 +240,52 @@ class GrowthService
         return ['state' => !$goalEnd || $finish->lte($goalEnd) ? 'on' : 'behind', 'left' => $left, 'per_week' => $perWeek, 'finish' => $finish, 'need' => $need];
     }
 
-    /** Active days in each of the last four weeks (Monday to Sunday). */
-    protected function pace(User $fellow): array
+    /**
+     * The goal month the fellow promised at orientation, the pace it needs, and the letter to themselves.
+     * What the letter says stays closed until they open it.
+     */
+    protected function goal(User $fellow, Track $track): array
     {
-        $from = now()->startOfWeek()->subWeeks(3);
-        $days = FellowActivityDay::where('fellow_id', $fellow->id)->whereDate('day', '>=', $from->toDateString())->get(['day', 'kinds']);
+        $record = TrackOrientation::where('fellow_id', $fellow->id)->where('track_id', $track->id)->first();
+        $promise = $record?->commitment ?? [];
+        $month = preg_match('/^\d{4}-\d{2}$/', (string) ($promise['goal_month'] ?? '')) ? $promise['goal_month'] : null;
+        $why = trim((string) ($promise['why'] ?? ''));
 
-        return collect(range(3, 0))->map(function ($ago) use ($days) {
-            $start = now()->startOfWeek()->subWeeks($ago);
+        return $this->commitmentPace($fellow, $track, $month) + [
+            'month' => $month, 'hours' => (int) ($promise['weekly_hours'] ?? 0) ?: null,
+            'letter' => $record?->completed_at && $why !== '' ? ['can' => app(OrientationService::class)->letterCanOpen($fellow, $track), 'text' => $record->letter_opened_at ? $why : null,
+                'on' => isset($promise['signed_at']) ? Carbon::parse($promise['signed_at'])->format('j F Y') : null] : null,
+        ];
+    }
 
-            return ['label' => $ago === 0 ? 'This week' : $start->format('j M'), 'days' => $days->filter(fn ($d) => $d->day->between($start, $start->copy()->endOfWeek()))->count()];
-        })->all();
+    /**
+     * The five kinds of work behind the score, with what raises each. Until the first level up the score is
+     * the share of the road that is finished, so the page says that first.
+     */
+    protected function capitalParts(User $fellow, Track $track): array
+    {
+        $b = $this->capital->getScoreBreakdown($fellow, $track);
+        $floor = $this->capital->curriculumFloor($fellow, $track);
+        $how = [
+            'technical' => ['code', 'Technical work', 'Projects and hands-on lessons', route('curriculum.index')],
+            'interview' => ['talk', 'Interviews', 'Mock interviews and research lessons', route('interviews.index')],
+            'portfolio' => ['folder', 'Portfolio', 'Case studies, posts and presentations', route('presentations.index')],
+            'collaboration' => ['users', 'Work with others', 'Reviews and team work you present', route('presentations.index')],
+            'learning' => ['book', 'Learning', 'Reflections, workshops and talks', route('presentations.index')],
+        ];
+
+        return [
+            'total' => $b['total'], 'by_road' => $b['total'] > 0 && $floor >= $b['total'] - .001,
+            'parts' => collect($how)->map(fn ($h, $key) => ['icon' => $h[0], 'label' => $h[1], 'how' => $h[2], 'url' => $h[3], 'score' => (float) $b['categories'][$key]['score'], 'weight' => (int) round($b['categories'][$key]['weight'])])->sortByDesc('weight')->values()->all(),
+        ];
+    }
+
+    /** A new goal month. The first one stays on record: a plan that changes is still a plan. */
+    public function moveGoal(User $fellow, Track $track, string $month): void
+    {
+        $record = TrackOrientation::where('fellow_id', $fellow->id)->where('track_id', $track->id)->whereNotNull('completed_at')->firstOrFail();
+        $promise = $record->commitment ?? [];
+        $record->update(['commitment' => ['goal_month' => $month, 'first_goal_month' => $promise['first_goal_month'] ?? $promise['goal_month'] ?? $month] + $promise]);
     }
 
     /**

@@ -9,19 +9,23 @@ use App\Support\PageGuides;
 
 /**
  * Decides which window, if any, opens on this page: never more than one per page.
- * A message from the team comes first, then the page's guide (first visit only),
+ * A message from the team comes first, then the welcome (home, until it was read or closed), then the page's guide (first visit only),
  * then the daily "today" window (once a day, only while nothing is done yet).
  */
 class FellowPromptService
 {
     public function __construct(protected AnnouncementService $announcements, protected TodayService $today) {}
 
-    /** @return array{type: 'guide'|'today', plan?: array}|null Opening it also records it as seen. */
+    /** @return array{type: 'welcome'|'guide'|'today', fresh?: bool, plan?: array}|null Opening a guide or the day's plan also records it as seen; the welcome is recorded when it is finished or closed. */
     public function open(User $fellow, ?string $route, ?Track $track): ?array
     {
         $guide = PageGuides::for($route);
         if (!$guide || $this->announcements->pendingCount($fellow) > 0) {
             return null;
+        }
+
+        if ($route === 'dashboard' && $track && !$this->seen($fellow, 'welcome')) {
+            return ['type' => 'welcome', 'fresh' => app(OrientationService::class)->isRequired($fellow, $track)];
         }
 
         if ($guide['auto'] && !$this->seen($fellow, "guide:{$route}")) {
@@ -48,6 +52,14 @@ class FellowPromptService
     protected function seen(User $fellow, string $key): ?\Carbon\CarbonInterface
     {
         return FellowPrompt::where('fellow_id', $fellow->id)->where('key', $key)->first()?->seen_at;
+    }
+
+    /** The welcome shows the places and the day, so the guide of home and today's window are not needed on top of it. */
+    public function welcomed(User $fellow): void
+    {
+        foreach (['welcome', 'guide:dashboard', 'today'] as $key) {
+            $this->mark($fellow, $key);
+        }
     }
 
     protected function mark(User $fellow, string $key): void

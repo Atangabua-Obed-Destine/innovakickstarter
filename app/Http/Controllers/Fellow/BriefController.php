@@ -34,19 +34,21 @@ class BriefController extends Controller
     {
         abort_unless(EmployerBrief::visibleTo($request->user())->whereKey($brief->id)->exists(), 404);
         if (!$brief->acceptsSubmissions()) {
-            return back()->with('error', 'This brief is no longer accepting submissions.');
+            return back()->with('error', 'This task is closed. No more answers can be sent.');
         }
+        $url = trim((string) $request->input('url'));
+        $request->merge(['url' => $url !== '' && !preg_match('#^[a-z][a-z0-9+.-]*:#i', $url) ? 'https://' . $url : $url]);
         $data = $request->validate([
             'url' => ['required', 'url', 'max:500'],
             'notes' => ['required', 'string', 'min:80', 'max:3000'],
-        ], ['notes.min' => 'Explain your approach and main finding in a few sentences (at least 80 characters).']);
+        ], ['url.url' => 'That is not a whole link. Copy it from the address bar: it starts with https://', 'notes.min' => 'Write a little more: what you did, what you found, and what the company should do.']);
 
         $existing = BriefSubmission::where('brief_id', $brief->id)->where('fellow_id', $request->user()->id)->first();
         if ($existing && $existing->status !== 'submitted') {
-            return back()->with('error', 'Your submission has already been reviewed.');
+            return back()->with('error', 'The team already read your answer, so it cannot change any more.');
         }
         BriefSubmission::updateOrCreate(['brief_id' => $brief->id, 'fellow_id' => $request->user()->id], $data + ['status' => 'submitted']);
 
-        return redirect()->route('briefs.show', $brief)->with('success', $existing ? 'Submission updated.' : 'Submitted! The I-NNOVA team will review it after the deadline.');
+        return redirect()->route('briefs.show', $brief)->with('success', $existing ? 'Your change is saved.' : 'Your answer is in. The team reads all of them after the last day.');
     }
 }

@@ -70,7 +70,7 @@ class LessonController extends Controller
         abort_unless($progress->fellow_id === $request->user()->id, 403);
         abort_unless($progress->status->canSubmit() || $progress->status === \App\Enums\CurriculumStatus::COMPLETED, 422);
         $data = $request->validate([
-            'url' => ['nullable', 'string', 'max:500'],
+            'url' => ['nullable', 'string', 'max:1010'], // the link, and a second one when the lesson asks for the live page too
             'text' => ['nullable', 'string', 'max:5000'],
             'reflection' => ['nullable', 'string', 'max:2000'],
             'files' => ['nullable', 'array', 'max:5'],

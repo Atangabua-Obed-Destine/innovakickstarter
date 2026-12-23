@@ -35,7 +35,7 @@
     <div class="card p-4">
         <form method="GET" action="{{ route('admin.track-enrollments.index') }}" class="flex flex-col lg:flex-row gap-3">
             <input type="text" name="search" value="{{ $filters['search'] ?? '' }}"
-                   placeholder="Search fellow by name or email..." class="form-input flex-1">
+                   placeholder="Search fellow by name or email..." class="form-input flex-1 lg:min-w-64">
             <select name="track_id" class="form-input w-full lg:w-48">
                 <option value="">All tracks</option>
                 @foreach($tracks as $t)
@@ -86,7 +86,7 @@
                             <td class="py-4 px-4">
                                 <p class="text-dark-200 font-medium">{{ $e->track?->name }}</p>
                                 @if($e->track?->category)
-                                    <p class="text-dark-500 text-xs">{{ ucfirst($e->track->category) }}</p>
+                                    <p class="text-dark-500 text-xs">{{ $e->track->category->label() }}</p>
                                 @endif
                             </td>
                             <td class="py-4 px-4 max-w-xs">

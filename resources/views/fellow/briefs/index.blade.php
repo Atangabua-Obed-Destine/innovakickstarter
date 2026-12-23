@@ -1,42 +1,39 @@
+{{-- Tasks from employers: the open ones first, then what the fellow answered before. --}}
 @extends('layouts.app')
 
-@section('title', 'Employer Briefs')
+@section('title', 'Employer briefs')
+
+@php
+    $tone = ['submitted' => 's-wait', 'shortlisted' => 's-done', 'winner' => 's-done', 'not_selected' => ''];
+    $open = $briefs->filter->acceptsSubmissions()->sortBy(fn ($b) => [$mine->has($b->id) ? 1 : 0, $b->deadline_on])->values();
+    $over = $briefs->reject->acceptsSubmissions()->sortByDesc('deadline_on')->values();
+@endphp
 
 @section('content')
-@include('partials.track.styles')
-<div class="max-w-4xl mx-auto space-y-6">
-    <div>
-        <h1 class="text-2xl font-bold text-white">💼 Employer briefs</h1>
-        <p class="text-dark-400 mt-1">Short, real challenges from employers. Submit your solution before the deadline: the I-NNOVA team shortlists the best ones, and shortlisted work goes on your portfolio and to the employer.</p>
-    </div>
+<div class="page">
+    <header class="ph"><div><h1>Employer briefs</h1><p>A company has a small, real problem. You solve it, and the best answers go to the company and on your profile.</p></div></header>
 
-    @forelse($briefs as $brief)
-        @php $mineHere = $mine->get($brief->id); @endphp
-        <a href="{{ route('briefs.show', $brief) }}" class="card p-5 block hover:bg-dark-800/50 transition">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                <div class="min-w-0">
-                    <p class="text-dark-400 text-xs uppercase tracking-wider">{{ $brief->company_name }} · {{ $brief->track?->name ?? 'All tracks' }}</p>
-                    <p class="text-white font-semibold text-lg mt-1">{{ $brief->title }}</p>
-                    <p class="text-dark-300 text-sm mt-1">{{ \App\Support\LessonMarkdown::plain($brief->summary, 180) }}</p>
-                </div>
-                <div class="flex flex-col items-start sm:items-end gap-2 flex-shrink-0">
-                    @if($mineHere)
-                        <span class="badge {{ $mineHere->badgeClass() }}">{{ \App\Models\BriefSubmission::STATUSES[$mineHere->status] }}</span>
-                    @endif
-                    @if($brief->acceptsSubmissions())
-                        <span class="text-sm text-green-400">Open · due {{ $brief->deadline_on->format('j M') }}</span>
-                    @else
-                        <span class="text-sm text-dark-500">Closed</span>
-                    @endif
-                    @if($brief->reward)<span class="tx-chip">🏆 {{ $brief->reward }}</span>@endif
-                </div>
-            </div>
-        </a>
-    @empty
-        <div class="card p-10 text-center">
-            <p class="text-white font-semibold">No briefs right now</p>
-            <p class="text-dark-400 text-sm mt-2">When an employer shares a challenge for your track, it will appear here and you'll get a notification.</p>
+    @if($open->isNotEmpty())
+        <div class="tcards {{ $open->count() === 1 ? 'is-mine' : '' }}">
+            @foreach($open as $b)
+                @php $sent = $mine->get($b->id); $left = (int) now()->startOfDay()->diffInDays($b->deadline_on, false); @endphp
+                <a class="box tcard tcard--go" href="{{ route('briefs.show', $b) }}">
+                    <div class="tcard__top"><span class="tcard__i">@include('portal.i', ['i' => 'bag'])</span><div><p class="faint small-t">{{ $b->company_name }}{{ $b->track ? '' : ', for every track' }}</p><h2>{{ $b->title }}</h2></div></div>
+                    <p class="muted">{{ \App\Support\LessonMarkdown::plain($b->summary, 190) }}</p>
+                    <p class="tcard__b"><span class="state {{ $sent ? 's-wait' : ($left <= 3 ? 's-go' : 's-open') }}">{{ $sent ? 'Your answer is in' : ($left === 0 ? 'Last day today' : $left . ' ' . Str::plural('day', $left) . ' left') }}</span>@if($b->reward)<span>@include('portal.i', ['i' => 'award']){{ $b->reward }}</span>@endif</p>
+                </a>
+            @endforeach
         </div>
-    @endforelse
+    @else
+        <div class="box empty"><div class="empty__kick">@include('landing.kick', ['id' => 'br', 'full' => true])</div><h2>No open task right now</h2><p>When a company has one for {{ auth()->user()->primaryTrack?->track?->name ?? 'your track' }}, you get a notification. Until then, the adverts show what companies ask for.</p><a class="b b--main" href="{{ route('career.index') }}">Open the Job Market</a></div>
+    @endif
+
+    @if($over->isNotEmpty())
+        <section class="box"><div class="box__head"><h2>Earlier</h2></div>
+            <ul class="rows">@foreach($over as $b)
+                @php $sent = $mine->get($b->id); @endphp
+                <li><a class="rows__r" href="{{ route('briefs.show', $b) }}"><span class="rows__i {{ in_array($sent?->status, ['winner', 'shortlisted']) ? 'is-done' : '' }}">@include('portal.i', ['i' => 'bag'])</span><span class="rows__t"><b>{{ $b->title }}</b><small>{{ $b->company_name }}, closed on {{ $b->deadline_on->format('j F') }}</small></span>@if($sent)<span class="state {{ $tone[$sent->status] ?? '' }}">{{ $sent->status === 'submitted' ? 'Being read' : \App\Models\BriefSubmission::STATUSES[$sent->status] }}</span>@endif @include('portal.i', ['i' => 'arrow'])</a></li>
+            @endforeach</ul></section>
+    @endif
 </div>
 @endsection

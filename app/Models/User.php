@@ -47,6 +47,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected $fillable = [
         'show_in_track_feed',
+        'look',
         'uuid',
         'name',
         'email',
@@ -535,16 +536,15 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
-     * Get avatar URL or generate placeholder.
+     * Where the photo is, or null: pages show the initials then. No outside service is told anybody's name.
      */
-    public function getAvatarAttribute(): string
+    public function getAvatarAttribute(): ?string
     {
-        if ($this->avatar_url) {
-            return $this->avatar_url;
+        if (!$this->avatar_url) {
+            return null;
         }
-        // Generate UI Avatars placeholder
-        return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . 
-               '&background=7C3AED&color=fff&size=128';
+
+        return preg_match('#^(https?:)?//#i', $this->avatar_url) ? $this->avatar_url : asset('storage/' . $this->avatar_url);
     }
 
     /**

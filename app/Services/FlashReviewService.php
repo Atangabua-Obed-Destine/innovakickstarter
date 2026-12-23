@@ -66,6 +66,19 @@ class FlashReviewService
             ->whereIn('card_id', FlashCard::where('track_id', $track->id)->pluck('id'))->get();
     }
 
+    /**
+     * How well the questions sit: how many wait a day, three days, a week, two weeks or a month before they come back.
+     *
+     * @return array{boxes: array<int, int>, total: int, sure: int, tomorrow: int} box => questions; sure = two weeks or longer
+     */
+    public function memory(User $fellow, Track $track): array
+    {
+        $mine = FlashReview::where('fellow_id', $fellow->id)->whereIn('card_id', FlashCard::where('track_id', $track->id)->where('is_active', true)->pluck('id'))->get(['box', 'due_on']);
+        $boxes = array_map(fn ($b) => $mine->where('box', $b)->count(), array_combine(array_keys(self::INTERVALS), array_keys(self::INTERVALS)));
+
+        return ['boxes' => $boxes, 'total' => $mine->count(), 'sure' => $boxes[4] + $boxes[5], 'tomorrow' => $mine->filter(fn ($r) => $r->due_on->lte(now()->startOfDay()->addDay()))->count()];
+    }
+
     /** The cards still to answer today (up to SESSION_SIZE in total per day). */
     public function todaysCards(User $fellow, Track $track): Collection
     {

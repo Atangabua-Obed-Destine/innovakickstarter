@@ -112,17 +112,16 @@ class TrackExperienceTest extends TestCase
         $this->assertGreaterThan(0, $d['python']['market']['count'], 'Real adverts ask for Python.');
         $this->assertGreaterThanOrEqual($d['python']['market']['count'], $d['python']['market']['of']);
 
-        $this->actingAs($this->fellow)->get(route('dashboard'))->assertOk()
-            ->assertSee('Tap a skill to see how to grow it')
-            ->assertSee('Next lesson for it')->assertSee('Open lesson')
-            ->assertSee('🔒 Opens with Chapter 2: Numbers that tell the truth')
-            ->assertSee('junior adverts we read asked for')
-            ->assertSee('✓ Loops')
+        $this->actingAs($this->fellow)->get(route('growth.index'))->assertOk()
+            ->assertSee('Grows next with')->assertSee('Sales Calculator')
+            ->assertSee('Chapter 2: Numbers that tell the truth')
+            ->assertSee('of the job adverts we studied ask for')
+            ->assertSee('Loops')
             ->assertSee('How to step up');
 
-        // The public portfolio stays a picture: nothing of the fellow's own to open.
-        $this->assertStringNotContainsString('Next lesson for it', view('partials.track.skill-map', ['skills' => app(SkillMapService::class)->forFellow($this->fellow, $this->track),
-            'experience' => TrackExperience::for($this->track)])->render());
+        // The public page is for employers: nothing of the fellow's own next steps on it.
+        $this->fellow->update(['is_public' => true]);
+        $this->get(route('public.profile.show', $this->fellow))->assertOk()->assertDontSee('Grows next with');
     }
 
     public function test_the_commitment_says_whether_the_fellow_is_on_pace(): void
@@ -144,15 +143,14 @@ class TrackExperienceTest extends TestCase
 
         $this->actingAs($this->fellow)->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('--color-primary-500:#14b8a6', false)
+            ->assertSee('tone-ds', false)
             ->assertSee('Junior Data Analyst')
-            ->assertSee('Mrs. Ngum Esther')
-            ->assertSee('My Data Analyst skills');
+            ->assertSee('Mrs. Ngum Esther, your manager');
 
         $this->get(route('curriculum.index'))
             ->assertOk()
-            ->assertSee('Your journey at Nkwen Traders Ltd.')
-            ->assertSee('Chapter 1: Learning the language of data')
+            ->assertSee('Your journey at')->assertSee('Nkwen Traders Ltd.')
+            ->assertSeeInOrder(['Chapter 1', 'Learning the language of data'])
             ->assertSee('<strong>weekly sales calculator</strong>', false);
     }
 

@@ -102,7 +102,7 @@ class ApiContractTest extends TestCase
         $p = FellowCurriculumProgress::create(['fellow_id' => $fellow->id, 'curriculum_activity_id' => $a->id, 'status' => CurriculumStatus::IN_PROGRESS, 'started_at' => now()]);
         $this->fakeApi();
 
-        $this->actingAs($fellow)->get(route('curriculum.submit.form', $p))->assertOk()->assertSee('Your deployed API')->assertSee('5 checks');
+        $this->actingAs($fellow)->get(route('curriculum.submit.form', $p))->assertOk()->assertSee('Address of your API')->assertSee('5 checks');
         // "Check my API" runs in the background and the page polls the result (the queue is synchronous in tests).
         $start = $this->actingAs($fellow)->postJson(route('curriculum.contract-check', $p), ['url' => self::BASE])->assertOk()->assertJsonPath('pending', true);
         $this->actingAs($fellow)->getJson($start->json('poll'))->assertOk()->assertJsonPath('passed', 5);

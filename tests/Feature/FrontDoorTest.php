@@ -432,4 +432,30 @@ class FrontDoorTest extends TestCase
         $this->assertStringContainsString('switched off', session('errors')->first('email'));
         $this->assertGuest();
     }
+
+    // ─── The fellow's own pages ──────────────────────────────────
+
+    public function test_a_fellow_can_open_and_save_their_profile(): void
+    {
+        \Spatie\Permission\Models\Permission::findOrCreate('edit-own-profile', 'web');
+        Role::findByName('fellow')->givePermissionTo('edit-own-profile');
+        $user = $this->applicant(InternshipProfile::STATUS_ACTIVE, ['approved_start_date' => now()->subDay(), 'approved_end_date' => now()->addMonth()], ['is_public' => true]);
+
+        $this->actingAs($user)->get('/profile/edit')->assertOk()->assertSee('Save Changes');
+        $this->patch('/profile', ['name' => 'Amina B. Fon', 'phone' => '699000000', 'is_public' => '0'])->assertSessionHasNoErrors()->assertRedirect(route('profile.show'));
+        $this->assertSame(['Amina B. Fon', '699000000', false], [$user->fresh()->name, $user->fresh()->phone, (bool) $user->fresh()->is_public]);
+
+        // The public page of somebody still has its own address.
+        $user->update(['is_public' => true]);
+        auth()->logout();
+        $this->get(route('public.profile.show', $user))->assertOk();
+    }
+
+    public function test_earned_badges_are_shown_with_their_names(): void
+    {
+        $user = $this->applicant(InternshipProfile::STATUS_ACTIVE, ['approved_start_date' => now()->subDay(), 'approved_end_date' => now()->addMonth()]);
+        \App\Models\FellowBadge::create(['fellow_id' => $user->id, 'badge_type' => 'milestone', 'badge_name' => 'Completed: Chapter 1', 'badge_description' => 'All lessons done.', 'earned_at' => now(), 'track_id' => $this->ds->id]);
+
+        $this->actingAs($user)->get(route('curriculum.badges'))->assertOk()->assertSee('Completed: Chapter 1')->assertSee('All lessons done.');
+    }
 }

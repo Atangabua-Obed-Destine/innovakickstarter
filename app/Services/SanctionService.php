@@ -40,8 +40,8 @@ class SanctionService
             // Suspended or removed fellows are signed out, so they read the reason at sign-in instead.
             if (in_array($level, [FellowSanction::WARNING, FellowSanction::HOLD], true)) {
                 [$title, $body] = $level === FellowSanction::WARNING
-                    ? ['Formal warning from the team', "You have received a formal warning.\n\nReason: {$reason}\n\nThis is recorded on your file. If it happens again, the next step can be a hold on your progress or a suspension. If you think this is a mistake, reply through 🙋 Ask a human."]
-                    : ["Your progress is on hold{$until}", "The team has put your progress on hold{$until}.\n\nReason: {$reason}\n\nYou can still read lessons, review and ask for help, but you cannot start or submit activities, interviews or competitions until the hold ends. Talk to the team through 🙋 Ask a human."];
+                    ? ['Formal warning from the team', "You have received a formal warning.\n\nReason: {$reason}\n\nThis is recorded on your file. If it happens again, the next step can be a hold on your progress or a suspension. If you think this is a mistake, reply through 🙋 Ask a person."]
+                    : ["Your progress is on hold{$until}", "The team has put your progress on hold{$until}.\n\nReason: {$reason}\n\nYou can still read lessons, review and ask for help, but you cannot start or submit activities, interviews or competitions until the hold ends. Talk to the team through 🙋 Ask a person."];
                 $a = $this->announcements->send($admin, 'fellow', (string) $fellow->id, $title, $body, Announcement::KIND_SANCTION);
                 $s->update(['announcement_id' => $a->id]);
             }

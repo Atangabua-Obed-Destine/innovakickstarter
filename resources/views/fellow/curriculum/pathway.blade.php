@@ -1,144 +1,148 @@
+{{--
+    Choosing a pathway. The answers to the questions move the pathways at once; one pathway is open at a time,
+    and what you choose is said again in one line before you save it (component "fork" in resources/js/portal/fork.js).
+    @param array $forks from PathwayController::fork()
+--}}
 @extends('layouts.app')
 
-@section('title', 'Choose your pathway')
+@section('title', $major ? 'Your pathway' : 'Choose your pathway')
 
-@section('content')
 @php
-    $byPathway = collect($definitions)->mapWithKeys(fn ($d) => [$d['key'] => $chapters->filter(fn ($c) => in_array($d['key'], (array) $c->pathways, true))->values()]);
-    $words = (array) ($track->experience['pathway_words'] ?? []) + [
-        'intro' => 'Software is a family of jobs.',
+    // A track may bring its own words; without them it is at least named for what it is.
+    $words = (array) ($track->experience['pathway_words'] ?? []) + (\App\Support\Portal::tone($track->name) === 'tone-cy' ? [
+        'intro' => 'Security is a family of jobs.', 'tools_label' => 'You work with:', 'stack_title' => 'Which tools will you work with?',
+        'stack_help' => 'The recommended tools have starter files, reviewer guides and full mentor support. Other tools are allowed: your work is checked on what it shows.',
+    ] : []) + [
+        'intro' => ['tone-ds' => 'Data work is a family of jobs.', 'tone-cl' => 'Cloud work is a family of jobs.'][\App\Support\Portal::tone($track->name)] ?? 'Software is a family of jobs.',
         'tools_label' => 'You build with:',
         'stack_title' => 'Which stack will you build in?',
         'stack_help' => 'The recommended stack has starter files, reviewer guides and full mentor support. Another stack is allowed: your projects are checked on what they do, and lessons show the equivalent code.',
     ];
-    $sharedAfter = $chapters->filter(fn ($c) => empty($c->pathways) && $c->sequence_order > ($chapters->whereNotNull('pathways')->min('sequence_order') ?? PHP_INT_MAX));
+    $own = $chapters->filter(fn ($c) => !empty($c->pathways));
+    $after = $chapters->filter(fn ($c) => empty($c->pathways) && $c->sequence_order > ($own->min('sequence_order') ?? PHP_INT_MAX));
+    $names = collect($forks)->pluck('title', 'key');
+    $cfg = ['quiz' => array_values($quiz), 'names' => $names, 'major' => $major, 'minors' => $minors, 'stacks' => (object) $stacks, 'first' => $forks[0]['key'] ?? null];
 @endphp
-<div class="max-w-5xl mx-auto space-y-6" x-data="pathwayChooser(@js($major), @js($minors), @js($quiz), @js(collect($definitions)->pluck('key')), @js($stacks))">
-    <div>
-        <a href="{{ route('curriculum.index') }}" class="text-dark-400 hover:text-white text-sm">← Curriculum</a>
-        <h1 class="text-2xl font-bold text-white mt-2">🧭 Choose your pathway</h1>
-        <p class="text-dark-300 mt-1 max-w-3xl">{{ $words['intro'] }} After the shared core, you go deep in <b class="text-white">one pathway</b>: that is what employers hire juniors for. You can add chapters from another pathway as a <b class="text-white">minor</b>, and you can change your mind later: finished work is always kept.</p>
-        @unless($coreComplete)
-            <p class="text-amber-300 text-sm mt-2">You can choose now. Your pathway chapters open when you finish the shared core.</p>
-        @endunless
-    </div>
 
-    @if(count($quiz))
-    <div class="card p-6" x-show="!quizDone || retake" x-cloak>
-        <h2 class="text-white font-semibold text-lg">Not sure? Answer {{ count($quiz) }} quick questions</h2>
-        <div class="space-y-4 mt-4">
-            <template x-for="(q, qi) in quiz" :key="qi">
-                <div>
-                    <p class="text-dark-100 text-sm font-medium" x-text="(qi + 1) + '. ' + q.question"></p>
-                    <div class="flex flex-wrap gap-2 mt-2">
-                        <template x-for="(o, oi) in q.options" :key="oi">
-                            <button type="button" class="pw-opt" :class="answers[qi] === oi && 'is-on'" @click="answers[qi] = oi" x-text="o.text"></button>
-                        </template>
-                    </div>
-                </div>
-            </template>
+@section('content')
+<form method="POST" action="{{ route('curriculum.pathway.store') }}" class="page" x-data="fork({{ Js::from($cfg) }})">
+    @csrf
+    <header class="ph">
+        <div>
+            <h1>{{ $major ? 'Your pathway: ' . ($names[$major] ?? $major) : 'Choose your pathway' }}</h1>
+            <p>{{ $words['intro'] }} After the shared chapters you go deep in one pathway, because that is what employers hire juniors for. You can change your mind later: finished work is always kept.</p>
+            @unless($coreComplete)<p class="tells">@include('portal.i', ['i' => 'clock'])<span>You can choose now. Your pathway chapters open when you finish the shared core.</span></p>@endunless
         </div>
-        <button type="button" class="btn-primary mt-5" :disabled="answers.filter(a => a !== null).length < quiz.length" @click="score()">See my suggestion</button>
-    </div>
-    <div class="card p-5" x-show="suggestion" x-cloak style="border-color: rgba(99,102,241,.5);">
-        <p class="text-white">✨ Your answers point to <b x-text="titles[suggestion]"></b>. It is only a suggestion: read the pathways below and choose what excites you.</p>
-        <button type="button" class="text-primary-400 text-sm mt-1" @click="retake = true; suggestion = null">Retake the quiz</button>
-    </div>
+    </header>
+
+    @if($quiz)
+        <section class="box asker" x-show="!asking && !over" @if($major) hidden @endif>
+            <span class="asker__k">@include('landing.kick', ['id' => 'ask'])</span>
+            <div><h2>Not sure which one?</h2><p class="muted">Answer {{ count($quiz) }} short questions. The pathways move while you answer.</p></div>
+            <button type="button" class="b b--main" @click="begin()">Find my fit</button>
+        </section>
+        <section class="quizz quizz--wide" x-show="asking" x-cloak aria-live="polite">
+            <div class="quizz__dots" aria-hidden="true"><template x-for="(q, i) in quiz" :key="i"><i :class="{ 'is-now': i === n, 'is-set': answers[i] !== null }"></i></template></div>
+            <template x-for="(q, i) in quiz" :key="i"><div x-show="i === n">
+                <h2 class="quizz__q" x-text="q.question"></h2>
+                <div class="quizz__o"><template x-for="(o, k) in q.options" :key="k"><button type="button" class="opt" :class="answers[i] === k && 'is-on'" @click="say(k)"><i x-text="'ABCDEF'[k]"></i><span x-text="o.text"></span></button></template></div>
+            </div></template>
+            <div class="quizz__low"><button type="button" class="text-link" x-show="n > 0" @click="n--">Back one question</button><button type="button" class="faint" @click="asking = false">Stop the questions</button></div>
+        </section>
+        <section class="box asker is-found" id="fits" x-show="over && !asking" x-cloak>
+            <span class="asker__k">@include('landing.kick', ['id' => 'fit'])</span>
+            <div>
+                <h2><span x-text="best.length > 1 ? 'Two or more are equally close: ' : 'Your answers point to '"></span><b x-text="list(best)"></b></h2>
+                <ul class="asker__why"><template x-for="t in fit.why.slice(0, 3)" :key="t"><li>@include('portal.i', ['i' => 'check'])<span>You said: "<span x-text="t"></span>"</span></li></template></ul>
+                <p class="faint">It is a suggestion, not a test. Read it, compare it, and take what excites you.</p>
+            </div>
+            <button type="button" class="text-link" @click="begin()">Answer again</button>
+        </section>
     @endif
 
-    <form method="POST" action="{{ route('curriculum.pathway.store') }}" class="space-y-6">
-        @csrf
-        <div class="grid gap-4" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
-            @foreach($definitions as $d)
-                <label class="pw-card" :class="{ 'is-chosen': choice === @js($d['key']), 'is-suggested': suggestion === @js($d['key']) }">
-                    <input type="radio" name="pathway" value="{{ $d['key'] }}" x-model="choice" class="sr-only">
-                    <div class="flex items-start justify-between gap-2">
-                        <p class="text-white text-lg font-semibold">{{ $d['icon'] ?? '' }} {{ $d['title'] }}</p>
-                        <span class="pw-pill" x-show="choice === @js($d['key'])">Chosen</span>
-                        <span class="pw-pill" style="background: rgba(99,102,241,.2); color: #c7d2fe;" x-show="choice !== @js($d['key']) && suggestion === @js($d['key'])">Suggested</span>
+    <div class="forks">
+        <div class="forks__l" role="tablist" aria-label="Pathways">
+            @foreach($forks as $f)
+                <button type="button" role="tab" class="fork" id="tab-{{ $f['key'] }}" aria-controls="fork-{{ $f['key'] }}" :aria-selected="at === '{{ $f['key'] }}'" :class="{ 'is-at': at === '{{ $f['key'] }}', 'is-mine': choice === '{{ $f['key'] }}' }" @click="open('{{ $f['key'] }}')">
+                    <span class="fork__i">@include('portal.i', ['i' => \App\Support\Portal::forkIcon($f['key']), 'ic' => 'i--l'])</span>
+                    <span class="fork__t"><b>{{ $f['title'] }}</b>
+                        <small x-show="!said">{{ $f['share'] ? $f['share']['n'] . ' of ' . $f['share']['of'] . ' adverts' : count($f['chapters']) . ' ' . Str::plural('chapter', count($f['chapters'])) }}</small>
+                        <span class="fork__fit" x-show="said" x-cloak><span class="meter is-seen" :style="`--v: ${100 * score('{{ $f['key'] }}') / quiz.length}%`"><i></i></span><small x-text="`${score('{{ $f['key'] }}')} of ${said}`"></small></span>
+                    </span>
+                    <span class="state s-done" x-show="choice === '{{ $f['key'] }}'" @if($major !== $f['key']) x-cloak @endif>{{ $major === $f['key'] ? 'Yours' : 'Chosen' }}</span>
+                    <span class="state s-here" x-show="choice !== '{{ $f['key'] }}' && best.includes('{{ $f['key'] }}')" x-cloak>Fits you</span>
+                </button>
+            @endforeach
+        </div>
+
+        <div class="forks__r">
+            @foreach($forks as $f)
+                @php $all = array_merge([$f['stack']], (array) $f['alternatives']); @endphp
+                <section class="box forkin" id="fork-{{ $f['key'] }}" role="tabpanel" aria-labelledby="tab-{{ $f['key'] }}" x-show="at === '{{ $f['key'] }}'" @if(($major ?? $forks[0]['key']) !== $f['key']) x-cloak @endif>
+                    <div class="forkin__top"><h2>{{ $f['title'] }}</h2><p>{{ $f['summary'] }}</p></div>
+
+                    @if($f['demand'])
+                        <div class="forkin__ask">
+                            <h3>What employers say</h3>
+                            @if($f['share'])<span class="ticks" aria-hidden="true">@for($i = 0; $i < $f['share']['of']; $i++)<i @if($i < $f['share']['n']) class="on" @endif></i>@endfor</span>@endif
+                            <p>{{ $f['demand'] }}</p>
+                            @if($f['why'])<details><summary class="text-link">Why these tools</summary><p>{{ $f['why'] }}</p></details>@endif
+                        </div>
+                    @endif
+
+                    <div class="forkin__two">
+                        <div>
+                            <h3>Your chapters</h3>
+                            <ol class="forkin__c">@foreach($f['chapters'] as $c)<li><span>{{ $c['title'] }}</span>@if($c['lessons'])<small>{{ $c['lessons'] }} lessons</small>@endif</li>@endforeach</ol>
+                            @if($after->isNotEmpty())<p class="faint">Then everyone comes back together: {{ $after->map(fn ($c) => \App\Services\RoadService::name($c))->implode(', ') }}.</p>@endif
+                        </div>
+                        <div>
+                            @if($f['builds'])<h3>What you build</h3><ul class="dots-in">@foreach($f['builds'] as $b)<li>{{ $b }}</li>@endforeach</ul>@endif
+                            @if($f['roles'])<h3>Jobs it leads to</h3><ul class="dots-in">@foreach($f['roles'] as $r)<li>{{ $r }}</li>@endforeach</ul>@endif
+                        </div>
                     </div>
-                    <p class="text-dark-300 text-sm mt-1">{{ $d['summary'] ?? '' }}</p>
-                    <p class="text-sm mt-3"><span class="text-dark-400">{{ $words['tools_label'] }}</span> <b class="text-white">{{ $d['stack'] ?? '' }}</b></p>
-                    @if(!empty($d['alternatives']))<p class="text-dark-400 text-xs mt-1">Also allowed: {{ implode(', ', $d['alternatives']) }}</p>@endif
-                    @if(!empty($d['demand']))<p class="text-emerald-300 text-xs mt-2">📈 {{ $d['demand'] }}</p>@endif
-                    @if(!empty($d['requirements']))<p class="text-amber-300 text-xs mt-2">💻 {{ $d['requirements'] }}</p>@endif
-                    <ul class="mt-3 space-y-1 text-sm text-dark-200">
-                        @foreach($byPathway[$d['key']] as $c)
-                            <li>📘 {{ $c->title }}</li>
-                        @endforeach
-                    </ul>
-                    @if(!empty($d['roles']))<p class="text-dark-400 text-xs mt-3">Junior roles: {{ implode(' · ', $d['roles']) }}</p>@endif
-                </label>
+
+                    <div class="forkin__tools">
+                        @if($f['alternatives'])
+                            <h3>{{ $words['stack_title'] }}</h3>
+                            <div class="chips" role="radiogroup" aria-label="{{ $words['stack_title'] }}">
+                                @foreach($all as $s)
+                                    <label class="chip" :class="(choice === '{{ $f['key'] }}' && stack ? stack : {{ Js::from($f['stack']) }}) === {{ Js::from($s) }} && 'is-on'"><input type="radio" class="sr" value="{{ $s }}" :name="choice === '{{ $f['key'] }}' ? 'stack' : ''" :checked="choice === '{{ $f['key'] }}' && (stack || {{ Js::from($f['stack']) }}) === {{ Js::from($s) }}" @change="pick('{{ $f['key'] }}'); $nextTick(() => stack = {{ Js::from($s) }})">{{ $s }}@if($loop->first) (recommended)@endif</label>
+                                @endforeach
+                            </div>
+                            <p class="faint">{{ $words['stack_help'] }}</p>
+                        @elseif($f['stack'])
+                            <h3>{{ rtrim($words['tools_label'], ':') }}</h3><p>{{ $f['stack'] }}</p>
+                        @endif
+                        @if($f['requirements'])<p class="tells">@include('portal.i', ['i' => 'alert'])<span>{{ $f['requirements'] }}</span></p>@endif
+                        @if($f['certification'])<p class="tells">@include('portal.i', ['i' => 'award'])<span>{{ $f['certification'] }}</span></p>@endif
+                    </div>
+
+                    <div class="forkin__go">
+                        <label class="b b--main b--l" x-show="choice !== '{{ $f['key'] }}'"><input type="radio" name="pathway" value="{{ $f['key'] }}" class="sr" x-model="choice">Choose {{ $f['title'] }}</label>
+                        <p x-show="choice === '{{ $f['key'] }}'" @if($major !== $f['key']) x-cloak @endif class="tells is-ok">@include('portal.i', ['i' => 'check'])<span>{{ $f['title'] }} is your choice. {{ $major === $f['key'] ? '' : 'Save it in the bar below.' }}</span></p>
+                    </div>
+                </section>
             @endforeach
         </div>
+    </div>
 
-        {{-- Only a question when the pathway has more than one answer. --}}
-        <div class="card p-6" x-show="choice && @js(collect($definitions)->filter(fn ($d) => !empty($d['alternatives']))->pluck('key')->values()).includes(choice)" x-cloak>
-            <h2 class="text-white font-semibold">{{ $words['stack_title'] }}</h2>
-            <p class="text-dark-400 text-sm mt-1">{{ $words['stack_help'] }}</p>
-            @foreach($definitions as $d)
-                <div class="flex flex-wrap gap-2 mt-3" x-show="choice === @js($d['key'])">
-                    @foreach(array_merge([$d['stack'] ?? ''], (array) ($d['alternatives'] ?? [])) as $i => $s)
-                        <label class="pw-opt" :class="stack === @js($s) && 'is-on'">
-                            <input type="radio" class="sr-only" value="{{ $s }}" x-model="stack" :name="choice === @js($d['key']) ? 'stack' : ''">
-                            {{ $s }}{{ $i === 0 ? ' (recommended)' : '' }}
-                        </label>
-                    @endforeach
-                </div>
-            @endforeach
-        </div>
-
-        <div class="card p-6" x-show="choice" x-cloak>
-            <h2 class="text-white font-semibold">Add a minor (optional)</h2>
-            <p class="text-dark-400 text-sm mt-1">Take chapters from another pathway alongside yours. They count for your Career Capital and job readiness, but never block your own pathway.</p>
-            <div class="grid gap-2 mt-3" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
-                @foreach($chapters->whereNotNull('pathways') as $c)
-                    <label class="pw-minor" x-show="choice && !@js((array) $c->pathways).includes(choice)">
-                        <input type="checkbox" name="minors[]" value="{{ $c->id }}" x-model="minorIds" class="accent-primary-500">
-                        <span class="text-dark-100 text-sm">{{ $c->title }}</span>
-                        <span class="text-dark-500 text-xs">{{ collect($definitions)->whereIn('key', (array) $c->pathways)->pluck('title')->implode(', ') }}</span>
-                    </label>
+    @if($own->isNotEmpty())
+        <section class="box extras" x-show="choice" @unless($major) x-cloak @endunless>
+            <div class="box__head"><h2>Add a chapter from another pathway</h2><span class="end">Optional</span></div>
+            <p class="box__in muted">It counts for your points and your job readiness, and it never holds up your own pathway. You can add one later too.</p>
+            <ul class="extras__l">
+                @foreach($own as $c)
+                    <li x-show="choice && !{{ Js::from(array_values((array) $c->pathways)) }}.includes(choice)"><label><input type="checkbox" name="minors[]" value="{{ $c->id }}" x-model="extras"><span><b>{{ \App\Services\RoadService::name($c) }}</b><small>{{ $names->only((array) $c->pathways)->implode(', ') }} · {{ $c->curriculumActivities->count() }} lessons</small></span></label></li>
                 @endforeach
-            </div>
-        </div>
+            </ul>
+        </section>
+    @endif
 
-        @if($sharedAfter->isNotEmpty())
-            <p class="text-dark-400 text-sm">After your pathway, everyone comes back together: {{ $sharedAfter->pluck('title')->implode(' → ') }}.</p>
-        @endif
-
-        <div class="flex items-center gap-3">
-            <button type="submit" class="btn-primary" :disabled="!choice" x-text="@js($major) ? 'Save changes' : 'Choose this pathway'"></button>
-            <a href="{{ route('curriculum.index') }}" class="btn-secondary">Back</a>
-        </div>
-    </form>
-</div>
-
-<style>
-    .pw-card { display: block; cursor: pointer; padding: 1.1rem 1.2rem; border-radius: 1rem; background: rgba(255,255,255,.03); border: 2px solid rgba(255,255,255,.08); transition: border-color .15s, background .15s; }
-    .pw-card:hover { border-color: rgba(129,140,248,.45); }
-    .pw-card.is-suggested { border-color: rgba(129,140,248,.6); }
-    .pw-card.is-chosen { border-color: #10b981; background: rgba(16,185,129,.07); }
-    .pw-pill { font-size: .72rem; padding: .15rem .55rem; border-radius: 999px; background: rgba(16,185,129,.2); color: #6ee7b7; white-space: nowrap; }
-    .pw-opt { cursor: pointer; font-size: .85rem; padding: .4rem .8rem; border-radius: .6rem; color: #e4e4ea; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
-    .pw-opt.is-on { background: rgba(99,102,241,.25); border-color: #818cf8; color: #fff; }
-    .pw-minor { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; padding: .55rem .75rem; border-radius: .6rem; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); cursor: pointer; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-</style>
-<script>
-function pathwayChooser(major, minors, quiz, keys, stacks) {
-    return {
-        choice: major, minorIds: minors, quiz, answers: quiz.map(() => null), suggestion: null, quizDone: !!major, retake: false,
-        stack: (major && stacks[major]) || '',
-        titles: @js(collect($definitions)->pluck('title', 'key')),
-        init() { this.$watch('choice', () => { this.stack = stacks[this.choice] || ''; }); },
-        score() {
-            const t = Object.fromEntries(keys.map(k => [k, 0]));
-            this.answers.forEach((a, qi) => { const o = this.quiz[qi].options[a]; (o.pathways || [o.pathway]).forEach(p => { if (p in t) t[p]++; }); });
-            this.suggestion = keys.reduce((best, k) => t[k] > t[best] ? k : best, keys[0]);
-            if (!this.choice) this.choice = this.suggestion;
-            this.retake = false; this.quizDone = true;
-        },
-    };
-}
-</script>
+    <div class="saver" x-show="choice" @unless($major) x-cloak @endunless>
+        <p><b x-text="names[choice]"></b><span x-show="extras.length" x-text="` and ${extras.length} extra ${extras.length === 1 ? 'chapter' : 'chapters'}`"></span></p>
+        <a class="b" href="{{ route('curriculum.index') }}">{{ $major ? 'Leave it as it is' : 'Not now' }}</a>
+        <button type="submit" class="b b--main">{{ $major ? 'Save changes' : 'Choose this pathway' }}</button>
+    </div>
+</form>
 @endsection

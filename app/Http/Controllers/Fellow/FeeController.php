@@ -30,9 +30,7 @@ class FeeController extends Controller
     {
         $user = auth()->user();
 
-        $fees = Fee::with(['installments', 'payments' => function ($q) {
-            $q->where('status', FeePayment::STATUS_VERIFIED);
-        }])
+        $fees = Fee::with('payments')
         ->where('fellow_id', $user->id)
         ->orderByDesc('created_at')
         ->get();
@@ -44,7 +42,7 @@ class FeeController extends Controller
                                      ->sum(fn ($f) => $f->balance),
         ];
 
-        return view('fellow.fees.index', compact('fees', 'summary'));
+        return view('fellow.fees.index', compact('fees', 'summary') + ['locked' => \App\Support\PortalAccess::hasOverdueFees($user), 'payOnline' => app(\App\Services\Payment\FapshiClient::class)->blocker() === null]);
     }
 
     /**
@@ -65,7 +63,7 @@ class FeeController extends Controller
             ->where('created_at', '>', now()->subDay())
             ->latest('id')->first();
 
-        return view('fellow.fees.show', compact('fee', 'online', 'openLink'));
+        return view('fellow.fees.show', compact('fee', 'online', 'openLink') + ['locked' => \App\Support\PortalAccess::hasOverdueFees(auth()->user())]);
     }
 
     /**
@@ -79,7 +77,7 @@ class FeeController extends Controller
 
         if ($fee->balance <= 0) {
             return redirect()->route('fees.show', $fee)
-                ->with('warning', 'This fee is already fully paid or waived.');
+                ->with('warning', 'Nothing is owed on this fee any more.');
         }
 
         $fee->load('installments');
@@ -107,13 +105,16 @@ class FeeController extends Controller
             'reference'      => 'nullable|string|max:100',
             'receipt_file'   => 'required|file|mimes:jpeg,png,jpg,pdf|max:5120', // 5MB max
             'notes'          => 'nullable|string|max:500',
+        ], [
+            'amount.*' => 'Write how much you paid, in francs.', 'method.*' => 'Choose how you paid.', 'payment_date.*' => 'The day of the payment is today or earlier.',
+            'receipt_file.required' => 'Add the picture of your receipt.', 'receipt_file.mimes' => 'The receipt is a picture (JPG or PNG) or a PDF.', 'receipt_file.*' => 'The file of the receipt can have 5 MB at most.',
         ]);
 
         // Validate installment belongs to fee
         if (!empty($validated['installment_id'])) {
             $validInstallment = $fee->installments()->where('id', $validated['installment_id'])->exists();
             if (!$validInstallment) {
-                return back()->withErrors(['installment_id' => 'Invalid installment selected.'])->withInput();
+                return back()->withErrors(['installment_id' => 'Choose a part of this fee.'])->withInput();
             }
         }
 
@@ -124,7 +125,7 @@ class FeeController extends Controller
         $this->feeService->submitPaymentReceipt($fee, $validated, auth()->user());
 
         return redirect()->route('fees.show', $fee)
-            ->with('success', 'Your payment receipt has been uploaded successfully and is pending verification.');
+            ->with('success', 'Your receipt is with the team. You get a notification when they have checked it.');
     }
 
     /**

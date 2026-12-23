@@ -1,733 +1,255 @@
+{{--
+    The first day ("Chapter 0"): nine short scenes at the track's company. One scene is on the page at a time; the list at
+    the left (a line of dots on a phone) shows the way. Component "firstday" in resources/js/portal/first-day.js.
+    Everything track-specific comes from tracks.experience.orientation, the rest from the track's real curriculum.
+--}}
 @extends('layouts.app')
 
-@section('title', 'Orientation · ' . $track->name)
+@section('title', 'Your first day')
+@section('crumb', 'Your first day')
+@section('deep', '1')
 
-@section('content')
-@include('partials.track.styles')
 @php
     $fellow = auth()->user();
-    $manager = $experience?->manager();
-    $levels = [
-        'rookie' => $experience?->levelTitle(\App\Enums\Tier::ROOKIE) ?? 'Rookie',
-        'intern' => $experience?->levelTitle(\App\Enums\Tier::INTERN) ?? 'Intern',
-    ];
-    $skillLabels = collect($skills)->pluck('label', 'key');
-    $meta = [
-        'welcome' => ['icon' => '🪪', 'label' => 'Day one'],
-        'day' => ['icon' => '⏰', 'label' => 'A day in the job'],
-        'myths' => ['icon' => '🔍', 'label' => 'Myth or fact'],
-        'ladder' => ['icon' => '🪜', 'label' => 'The career ladder'],
-        'skills' => ['icon' => '🌌', 'label' => 'What seniors master'],
-        'toolkit' => ['icon' => '🧰', 'label' => 'Your toolkit'],
-        'plan' => ['icon' => '🗓️', 'label' => 'Plan your weeks'],
-        'quiz' => ['icon' => '✅', 'label' => 'The rules'],
-        'commit' => ['icon' => '✍️', 'label' => 'Your commitment'],
-    ];
+    $first = explode(' ', trim($fellow->name))[0];
+    $boss = $experience?->manager() ?? ['name' => 'The I-NNOVA team', 'title' => 'I-NNOVA Kickstarter', 'initials' => 'IK'];
+    $company = $experience?->company();
+    $at = $company ? ' at ' . rtrim($company, '.') : ''; // "Ltd." at the end of a sentence has one full stop
+    $role = $experience?->role() ?? 'professional';
+    $level = fn (\App\Enums\Tier $t) => $experience?->levelTitle($t) ?? $t->label();
+    $names = ['welcome' => 'Your staff card', 'day' => 'A day in the job', 'myths' => 'Myth or fact', 'ladder' => 'Where it can lead', 'skills' => 'What seniors can do', 'toolkit' => 'How it works here', 'plan' => 'Your weeks', 'quiz' => 'The rules', 'commit' => 'Your promise'];
+    $groups = ['work' => 'How the work goes', 'practice' => 'Where you practise', 'help' => 'Who helps you', 'after' => 'What you get'];
     $cfg = [
-        'sections' => $sections,
-        'done' => array_values(array_intersect($record->sections_done ?? [], $sections)),
-        'completed' => (bool) $record->completed_at,
-        'quizPassed' => (bool) $record->quiz_passed_at,
-        'day' => $content['day'] ?? [],
-        'myths' => $content['myths'] ?? [],
-        'ladder' => array_reverse($content['ladder'] ?? []),
-        'skills' => $skills,
-        'skillLabels' => $skillLabels,
-        'toolkit' => $toolkit,
-        'plan' => $plan,
-        'quiz' => $quiz,
-        'defaults' => $defaults,
-        'letterCanOpen' => $letterCanOpen,
-        'letterOpened' => (bool) $record->letter_opened_at,
-        'urls' => [
-            'section' => route('curriculum.orientation.section'),
-            'quiz' => route('curriculum.orientation.quiz'),
-            'complete' => route('curriculum.orientation.complete'),
-            'letter' => route('curriculum.orientation.letter'),
-            'curriculum' => route('curriculum.index'),
-        ],
-        'csrf' => csrf_token(),
+        'sections' => $sections, 'done' => array_values(array_intersect($record->sections_done ?? [], $sections)), 'names' => $names,
+        'completed' => (bool) $record->completed_at, 'quizPassed' => (bool) $record->quiz_passed_at,
+        'day' => $content['day'] ?? [], 'myths' => $content['myths'] ?? [], 'ladder' => array_reverse($content['ladder'] ?? []), 'skills' => $skills, 'skillLabels' => collect($skills)->pluck('label', 'key'),
+        'plan' => $plan, 'quiz' => $quiz, 'defaults' => $defaults, 'letterCanOpen' => $letterCanOpen, 'bubbles' => count($letter), 'groups' => array_keys($groups),
+        'urls' => ['section' => route('curriculum.orientation.section'), 'quiz' => route('curriculum.orientation.quiz'), 'complete' => route('curriculum.orientation.complete'), 'letter' => route('curriculum.orientation.letter')],
     ];
 @endphp
-<style>
-    [x-cloak] { display: none !important; }
-    .or-rail { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
-    .or-dot { flex: 1 0 auto; min-width: 44px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px; border-radius: 12px; border: 1px solid rgba(148,163,184,.15);
-        background: rgba(15,20,29,.5); color: rgb(148 163 184); font-size: 11px; transition: all .2s; }
-    .or-dot .ic { font-size: 18px; filter: grayscale(1); opacity: .6; transition: all .2s; }
-    .or-dot.done .ic, .or-dot.on .ic { filter: none; opacity: 1; }
-    .or-dot.done { border-color: color-mix(in srgb, var(--color-primary-500) 35%, transparent); color: var(--color-primary-200); }
-    .or-dot.on { border-color: var(--color-primary-400); background: color-mix(in srgb, var(--color-primary-600) 22%, #0f141d); color: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary-500) 18%, transparent); }
-    .or-dot:disabled { cursor: not-allowed; }
-    .or-stage { animation: or-in .35s ease both; }
-    @keyframes or-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    .or-h { font-size: 1.5rem; font-weight: 800; color: #fff; line-height: 1.25; }
-    .or-kicker { color: var(--color-primary-300); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 
-    /* Staff card */
-    .idc { position: relative; width: 100%; max-width: 340px; border-radius: 18px; overflow: hidden; color: #0f172a; background: #f8fafc;
-        box-shadow: 0 24px 50px rgba(0,0,0,.45); transform-style: preserve-3d; animation: idc-in .9s cubic-bezier(.2,.8,.2,1) both; }
-    @keyframes idc-in { from { opacity: 0; transform: perspective(800px) rotateY(-70deg) translateY(20px); } to { opacity: 1; transform: perspective(800px) rotateY(0); } }
-    .idc-top { padding: 14px 18px; color: #fff; background: linear-gradient(135deg, var(--color-primary-600), var(--color-primary-900)); display: flex; align-items: center; justify-content: space-between; }
-    .idc-photo { width: 76px; height: 76px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; color: #fff;
-        background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-800)); border: 3px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
-    .idc-row { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: .08em; }
-    .idc-val { font-size: 14px; font-weight: 700; color: #0f172a; }
-    .idc-bar { height: 26px; background: repeating-linear-gradient(90deg, #0f172a 0 2px, transparent 2px 4px, #0f172a 4px 5px, transparent 5px 8px); opacity: .8; border-radius: 3px; }
-    .idc-stamp { position: absolute; right: 18px; bottom: 14px; background: rgba(248,250,252,.85); padding: 4px 10px; border: 3px solid; border-radius: 8px; font-weight: 900; font-size: 13px; letter-spacing: .08em; transform: rotate(-12deg); }
-    .idc-stamp.pending { color: #d97706; border-color: #d97706; opacity: .75; }
-    .idc-stamp.ok { color: #16a34a; border-color: #16a34a; animation: stamp .5s cubic-bezier(.2,1.6,.4,1) both; }
-    @keyframes stamp { from { opacity: 0; transform: rotate(-12deg) scale(2.4); } to { opacity: 1; transform: rotate(-12deg) scale(1); } }
-    .or-letter p { animation: or-in .6s ease both; }
-    .or-letter p:nth-child(2) { animation-delay: .15s; } .or-letter p:nth-child(3) { animation-delay: .3s; } .or-letter p:nth-child(4) { animation-delay: .45s; } .or-letter p:nth-child(5) { animation-delay: .6s; }
-
-    /* Day */
-    .tl { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px; }
-    .tl button { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 14px; border-radius: 14px; border: 1px solid rgba(148,163,184,.18); background: rgba(15,20,29,.55); color: rgb(203 213 225); }
-    .tl button .t { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: rgb(148 163 184); }
-    .tl button.seen { border-color: color-mix(in srgb, var(--color-primary-500) 40%, transparent); }
-    .tl button.on { border-color: var(--color-primary-400); background: color-mix(in srgb, var(--color-primary-600) 24%, #0f141d); color: #fff; transform: translateY(-2px); }
-    .tl-card { border-radius: 16px; padding: 20px; background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary-700) 25%, #0f141d), #0f141d); border: 1px solid color-mix(in srgb, var(--color-primary-500) 30%, transparent); }
-
-    /* Myths */
-    .myth { border-radius: 18px; padding: 26px; text-align: center; background: radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, var(--color-primary-700) 30%, #0f141d), #0f141d); border: 1px solid rgba(148,163,184,.18); }
-    .myth-claim { font-size: 1.3rem; font-weight: 700; color: #fff; line-height: 1.4; }
-    .myth-btn { padding: 12px 26px; border-radius: 14px; font-weight: 700; font-size: 1rem; border: 2px solid; transition: transform .1s; }
-    .myth-btn:active { transform: scale(.96); }
-    .myth-no { color: #fca5a5; border-color: rgba(248,113,113,.6); } .myth-no:hover { background: rgba(239,68,68,.1); }
-    .myth-yes { color: #86efac; border-color: rgba(74,222,128,.6); } .myth-yes:hover { background: rgba(34,197,94,.1); }
-    .cc-muted { color: #64748b; } .cc-body { color: #334155; } .cc-line { border-top: 1px solid #cbd5e1; }
-
-    /* Ladder */
-    .rung { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; text-align: left; border: 1px solid rgba(148,163,184,.16); background: rgba(15,20,29,.55); transition: all .2s; }
-    .rung:hover { border-color: color-mix(in srgb, var(--color-primary-400) 60%, transparent); }
-    .rung.on { border-color: var(--color-primary-400); background: color-mix(in srgb, var(--color-primary-600) 22%, #0f141d); }
-    .rung.beyond { border-style: dashed; }
-    .rung-ic { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; background: rgba(148,163,184,.1); flex-shrink: 0; }
-    .flag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
-    .finish-line { display: flex; align-items: center; gap: 8px; color: #fbbf24; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 6px 0; }
-    .finish-line::before, .finish-line::after { content: ''; flex: 1; height: 2px; background: repeating-linear-gradient(90deg, #fbbf24 0 8px, transparent 8px 14px); }
-
-    /* Constellation */
-    .cons { width: 100%; max-width: 420px; margin: 0 auto; display: block; }
-    .cons .node { cursor: pointer; }
-    .cons .node circle { transition: all .2s; }
-    .cons .node:hover circle.c, .cons .node.on circle.c { r: 36; }
-    .cons line { stroke: color-mix(in srgb, var(--color-primary-400) 35%, transparent); stroke-width: 1.5; stroke-dasharray: 4 4; }
-    .cons .node.on line { stroke: var(--color-primary-300); }
-    .ch-strip { display: flex; gap: 4px; }
-    .ch-strip span { flex: 1; text-align: center; padding: 6px 0; border-radius: 8px; font-size: 12px; font-weight: 700; background: rgba(148,163,184,.08); color: rgb(100 116 139); transition: all .25s; }
-    .ch-strip span.hit { background: var(--color-primary-500); color: #fff; transform: translateY(-2px); box-shadow: 0 6px 14px color-mix(in srgb, var(--color-primary-500) 35%, transparent); }
-
-    /* Toolkit flip cards */
-    .flip { perspective: 900px; height: 190px; cursor: pointer; }
-    .flip-in { position: relative; width: 100%; height: 100%; transition: transform .55s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; }
-    .flip.on .flip-in { transform: rotateY(180deg); }
-    .flip-f, .flip-b { position: absolute; inset: 0; border-radius: 16px; padding: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid rgba(148,163,184,.18); }
-    .flip-f { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; background: rgba(15,20,29,.7); }
-    .flip-b { transform: rotateY(180deg); overflow-y: auto; background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary-700) 35%, #0f141d), #0f141d); border-color: color-mix(in srgb, var(--color-primary-500) 40%, transparent); }
-
-    /* Plan */
-    .seg { display: flex; height: 38px; border-radius: 10px; overflow: hidden; gap: 2px; }
-    .seg div { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; background: color-mix(in srgb, var(--color-primary-600) 70%, #0f141d); }
-    .seg div:nth-child(even) { background: color-mix(in srgb, var(--color-primary-500) 70%, #0f141d); }
-    .or-range { width: 100%; accent-color: var(--color-primary-500); }
-    .daypick button { width: 46px; padding: 8px 0; border-radius: 10px; font-size: 13px; font-weight: 600; border: 1px solid rgba(148,163,184,.2); color: rgb(148 163 184); }
-    .daypick button.on { background: var(--color-primary-600); border-color: var(--color-primary-500); color: #fff; }
-
-    /* Quiz & commitment */
-    .qz-opt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,.2); cursor: pointer; color: rgb(226 232 240); font-size: 14px; }
-    .qz-opt.picked { border-color: var(--color-primary-400); background: color-mix(in srgb, var(--color-primary-600) 14%, transparent); }
-    .or-input { color-scheme: dark; width: 100%; background: #0b0f16; border: 1px solid rgba(148,163,184,.25); border-radius: 10px; padding: 10px 12px; color: #fff; }
-    .or-input:focus { outline: none; border-color: var(--color-primary-500); }
-    .commit-card { border-radius: 18px; padding: 22px; color: #0f172a; background: #fdfcf7; box-shadow: 0 20px 40px rgba(0,0,0,.4); position: relative; }
-    .commit-card .sig { font-family: 'Segoe Script', 'Brush Script MT', 'Lucida Handwriting', cursive; font-size: 24px; color: #1e3a8a; min-height: 34px; }
-    .envelope { border-radius: 14px; padding: 18px; display: flex; align-items: center; gap: 14px; background: #f5efe0; color: #3f3a2e; border: 1px solid #e5dcc3; }
-    .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
-    .confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
-    @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .9; } }
-</style>
-
-<div class="max-w-5xl mx-auto space-y-5" x-data="orientation(@js($cfg))" x-init="start()">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-        <a href="{{ route('curriculum.index') }}" class="text-dark-400 hover:text-white text-sm">← My curriculum</a>
-        <span class="text-dark-400 text-sm">{{ $experience?->emblem() }} {{ $track->name }} · Chapter 0</span>
-    </div>
-    @if(session('warning'))<div class="p-4 rounded-xl border bg-amber-500/10 border-amber-500/30 text-amber-300">{{ session('warning') }}</div>@endif
-
-    {{-- Progress rail --}}
-    <div class="card p-4">
-        <div class="flex items-center justify-between mb-3">
-            <p class="text-white font-semibold">Orientation <span class="text-dark-400 font-normal text-sm" x-text="'· ' + doneCount() + ' of ' + sections.length + ' done'"></span></p>
-            <span class="text-dark-400 text-xs" x-show="!completed">{{ $required ? 'Chapter 1 opens when you finish' : 'Recommended for everyone in the track' }}</span>
-            <span class="text-green-400 text-xs font-semibold" x-show="completed" x-cloak>✓ Complete</span>
-        </div>
-        <div class="or-rail">
-            @foreach($sections as $s)
-                <button type="button" class="or-dot" :class="{ on: step === '{{ $s }}', done: isDone('{{ $s }}') }" :disabled="!canVisit('{{ $s }}')" @click="go('{{ $s }}')" title="{{ $meta[$s]['label'] }}">
-                    <span class="ic">{{ $meta[$s]['icon'] }}</span><span class="hidden sm:block">{{ $meta[$s]['label'] }}</span>
-                </button>
+@section('content')
+<div class="fday" x-data="firstday({{ Js::from($cfg) }})" @keydown.window="keys($event)">
+    <aside class="fday__way" :class="step === sections[0] && 'is-first'">
+        <p class="fday__say"><b>Your first day{{ $at }}</b><span class="faint" x-text="completed ? 'Finished. Look at it again any time.' : `${doneCount()} of ${sections.length} done`">{{ count($cfg['done']) }} of {{ count($sections) }} done</span></p>
+        <nav aria-label="The scenes of your first day">
+            @foreach($sections as $n => $s)
+                <button type="button" class="fday__s" :class="{ 'is-done': isDone('{{ $s }}'), 'is-now': step === '{{ $s }}' }" :disabled="!canVisit('{{ $s }}')" :aria-current="step === '{{ $s }}' ? 'step' : null" @click="go('{{ $s }}')" aria-label="{{ $n + 1 }}. {{ $names[$s] }}">
+                    <i><span x-show="!isDone('{{ $s }}')">{{ $n + 1 }}</span><span x-show="isDone('{{ $s }}')" x-cloak>@include('portal.i', ['i' => 'check'])</span></i><b>{{ $names[$s] }}</b></button>
             @endforeach
-        </div>
+        </nav>
+        @if($required)<p class="faint fday__why">Chapter 1 opens when you finish. You can stop and come back: your place is kept.</p>@endif
+    </aside>
+
+    <div class="fday__stage" x-ref="stage">
+        @if(session('warning'))<div class="note note--warn">@include('portal.i', ['i' => 'info'])<div><p>{{ session('warning') }}</p></div></div>@endif
+
+        {{-- 1. The manager's letter, as messages, and the staff card --}}
+        <section x-show="step === 'welcome'" class="scene">
+            <h1 tabindex="-1">Welcome{{ $experience?->team() ? ' to the ' . $experience->team() : '' }}, {{ $first }}</h1>
+            <div class="scene__two">
+                <div class="chatty">
+                    <div class="chatty__who"><span class="face face--l">{{ $boss['initials'] }}</span><span><b>{{ $boss['name'] }}</b><small>{{ $boss['title'] }}</small></span></div>
+                    @foreach($letter as $n => $part)<div class="chatty__b lesson-md" x-show="read > {{ $n }}" @if($n) x-cloak @endif>{{ \App\Support\LessonMarkdown::render($part) }}</div>@endforeach
+                    <div class="chatty__b chatty__dots" x-show="writing" x-cloak><span class="dots"><i></i><i></i><i></i></span></div>
+                    <div class="chatty__do" x-show="read < bubbles && !writing"><button type="button" class="b" @click="more()">Go on</button><button type="button" class="text-link" @click="read = bubbles">Show the whole letter</button></div>
+                </div>
+                <div class="card-in">
+                    <div class="idc" :class="completed && 'is-ok'">
+                        <div class="idc__top"><b>{{ $company ?? 'I-NNOVA Kickstarter' }}</b><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M13 2 5 13.500h5L9 22l8-11.500h-5z"/></svg></div>
+                        <div class="idc__in">
+                            <span class="face idc__pic">@if($fellow->avatar ?? null)<img src="{{ $fellow->avatar }}" alt="">@else{{ $fellow->initials ?? mb_substr($first, 0, 1) }}@endif</span>
+                            <p class="idc__n">{{ $fellow->name }}</p><p class="idc__r">{{ $level(\App\Enums\Tier::ROOKIE) }}</p>
+                            <dl><div><dt>Team</dt><dd>{{ $experience?->team() ?? $track->name }}</dd></div><div><dt>Staff number</dt><dd>{{ $staffNumber }}</dd></div><div><dt>First day</dt><dd>{{ $startedOn->format('j M Y') }}</dd></div><div><dt>Next level</dt><dd>{{ $level(\App\Enums\Tier::INTERN) }}</dd></div></dl>
+                        </div>
+                        <span class="idc__stamp" x-text="completed ? 'ON THE TEAM' : 'ORIENTATION PENDING'">ORIENTATION PENDING</span>
+                    </div>
+                    @if($classmates->isNotEmpty())<p class="faint">{{ $classmates->take(3)->join(', ', ' and ') }}{{ $classmates->count() > 3 ? ' and others' : '' }} already {{ $classmates->count() === 1 ? 'has' : 'have' }} theirs.</p>@endif
+                    <button type="button" class="b b--main b--l" @click="next()">Take my staff card</button>
+                </div>
+            </div>
+        </section>
+
+        {{-- 2. A day in the job --}}
+        @if(in_array('day', $sections, true))
+        <section x-show="step === 'day'" x-cloak class="scene">
+            <h2 tabindex="-1">What does a {{ $role }} do all day?</h2>
+            <p class="lead">Walk through one real working day{{ $at }}. You practise all of it in this track.</p>
+            <div class="sched">
+                <div class="sched__l" role="group" aria-label="The day">
+                    <template x-for="(m, i) in day" :key="i"><button type="button" :class="{ 'is-on': at.day === i, 'is-seen': seen.day.includes(i) }" :aria-pressed="at.day === i" @click="look('day', i)"><time x-text="m.time"></time><span x-text="m.title"></span></button></template>
+                </div>
+                <template x-for="i in [at.day]" :key="i">
+                    <article class="story">
+                        <p class="story__e" aria-hidden="true" x-text="day[i].icon"></p>
+                        <p class="faint" x-text="day[i].time"></p><h3 x-text="day[i].title"></h3><p x-text="day[i].story"></p>
+                        <p class="story__l" x-show="day[i].lesson" x-text="day[i].lesson"></p>
+                        <p class="tells" x-show="day[i].chapter">@include('portal.i', ['i' => 'book'])<span x-text="`You learn this in Chapter ${day[i].chapter}${chapterName(day[i].chapter)}`"></span></p>
+                        <button type="button" class="b" x-show="i + 1 < day.length" @click="look('day', i + 1)"><span x-text="`Next: ${day[i + 1]?.time}`"></span> @include('portal.i', ['i' => 'arrow', 'ic' => 'i-go'])</button>
+                    </article>
+                </template>
+            </div>
+            @include('fellow.curriculum._first-day-ends', ['can' => "seen.day.length >= day.length || isDone('day')", 'step' => 'day', 'why' => '`${seen.day.length} of ${day.length} moments`'])
+        </section>
+        @endif
+
+        {{-- 3. Myth or fact --}}
+        @if(in_array('myths', $sections, true))
+        <section x-show="step === 'myths'" x-cloak class="scene">
+            <h2 tabindex="-1">Myth or fact?</h2>
+            <p class="lead">People say many things about this job. What do you think?</p>
+            <div class="quizz">
+                <div class="quizz__dots" aria-hidden="true"><template x-for="(m, i) in myths" :key="i"><i :class="{ 'is-ok': mythLog[i] === true, 'is-no': mythLog[i] === false, 'is-now': i === mythIndex }"></i></template></div>
+                <template x-if="mythIndex < myths.length">
+                    <div>
+                        <template x-for="i in [mythIndex]" :key="i"><p class="quizz__q" x-text="myths[i].claim"></p></template>
+                        <div class="quizz__two" x-show="mythAnswer === null"><button type="button" class="b b--l" @click="answerMyth(false)">@include('portal.i', ['i' => 'x'])Myth</button><button type="button" class="b b--l" @click="answerMyth(true)">@include('portal.i', ['i' => 'check'])Fact</button></div>
+                        <div x-show="mythAnswer !== null" class="quizz__a" :class="mythAnswer === myths[mythIndex].truth ? 'is-ok' : 'is-no'" role="status">
+                            <b x-text="(mythAnswer === myths[mythIndex].truth ? 'Right. ' : 'Not quite. ') + (myths[mythIndex].truth ? 'It is a fact.' : 'It is a myth.')"></b><p x-text="myths[mythIndex].explain"></p>
+                            <button type="button" class="b b--main" @click="nextMyth()" x-text="mythIndex + 1 < myths.length ? 'Next' : 'See how I did'"></button></div>
+                    </div>
+                </template>
+                <template x-if="mythIndex >= myths.length">
+                    <div class="quizz__end"><span class="empty__kick">@include('landing.kick', ['id' => 'myth'])</span><p class="quizz__q" x-text="`${mythLog.filter(Boolean).length} of ${myths.length} right`"></p>
+                        <p class="muted" x-text="mythLog.filter(Boolean).length >= myths.length - 1 ? 'You already do what professionals do: you question what everybody believes.' : 'That is why we start here. Now you know more than most people who apply for this job.'"></p>
+                        <button type="button" class="text-link" @click="mythIndex = 0; mythLog = []; mythAnswer = null">Play again</button></div>
+                </template>
+            </div>
+            @include('fellow.curriculum._first-day-ends', ['can' => "mythIndex >= myths.length || isDone('myths')", 'why' => '`${Math.min(mythIndex, myths.length)} of ${myths.length}`'])
+        </section>
+        @endif
+
+        {{-- 4. The career ladder --}}
+        @if(in_array('ladder', $sections, true))
+        <section x-show="step === 'ladder'" x-cloak class="scene">
+            <h2 tabindex="-1">From your first day to the top</h2>
+            <p class="lead">Every senior climbed these steps. Press one to see what people there do all day.</p>
+            <div class="stairs-in">
+                <div class="stairs" role="group" aria-label="The levels">
+                    <template x-for="(r, i) in ladder" :key="i"><button type="button" :style="`--n:${ladder.length - 1 - i}`" :class="{ 'is-on': at.ladder === i, 'is-seen': seen.ladder.includes(i), 'is-beyond': isBeyond(i) }" :aria-pressed="at.ladder === i" @click="look('ladder', i)">
+                        <span aria-hidden="true" x-text="r.icon"></span><span><b x-text="r.title"></b><small x-text="r.years"></small></span>
+                        <em x-show="r.marker === 'you'">You, today</em><em class="is-goal" x-show="r.marker === 'finish'">The end of this program</em></button></template>
+                </div>
+                <template x-for="i in [at.ladder]" :key="i">
+                    <article class="story">
+                        <h3 x-text="ladder[i].title"></h3><p class="faint" x-text="ladder[i].years"></p>
+                        <h4>What they do</h4><p x-text="ladder[i].does"></p><h4>What people trust them with</h4><p x-text="ladder[i].trusted"></p>
+                        <div class="story__box" x-show="ladder[i].program"><b x-text="isBeyond(i) ? 'What you plant here' : 'In this program'"></b><p x-text="ladder[i].program"></p></div>
+                    </article>
+                </template>
+            </div>
+            @if(!empty($content['ladder_note']))<p class="faint">{{ $content['ladder_note'] }}</p>@endif
+            @include('fellow.curriculum._first-day-ends', ['can' => "seen.ladder.length >= Math.min(3, ladder.length) || isDone('ladder')", 'step' => 'ladder', 'why' => "seen.ladder.length < 3 ? `Look at \${3 - seen.ladder.length} more` : ''"])
+        </section>
+        @endif
+
+        {{-- 5. What seniors can do --}}
+        @if(in_array('skills', $sections, true))
+        <section x-show="step === 'skills'" x-cloak class="scene">
+            <h2 tabindex="-1">What a senior can do, and where you learn it</h2>
+            <p class="lead">These {{ count($skills) }} skills make a senior {{ $role }}. Press the ones you are curious about.</p>
+            <div class="skills" role="group" aria-label="The skills">
+                @foreach($skills as $i => $s)<button type="button" :class="{ 'is-on': at.skills === {{ $i }}, 'is-seen': seen.skills.includes({{ $i }}) }" :aria-pressed="at.skills === {{ $i }}" @click="look('skills', {{ $i }})">{{ $s['label'] }}</button>@endforeach
+            </div>
+            <template x-for="i in [at.skills]" :key="i">
+                <article class="story">
+                    <h3 x-text="skills[i].label"></h3><p class="muted" x-text="skills[i].description"></p>
+                    <template x-if="skills[i].senior"><div><h4>A senior can</h4><p x-text="skills[i].senior"></p></div></template>
+                    <h4>Where you train it</h4>
+                    <div class="heat"><template x-for="c in plan.chapters" :key="c.number"><span :class="'l' + heat(i, c.number)" :data-tip="heatSays(i, c)" tabindex="0" x-text="c.number"></span></template></div>
+                    <ul class="story__ul"><template x-for="(a, j) in skills[i].activities.slice(0, 4)" :key="j"><li><span class="faint" x-text="'Chapter ' + a.chapter"></span><span x-text="a.title"></span></li></template></ul>
+                    <p class="faint" x-show="skills[i].activities.length > 4" x-text="`and ${skills[i].activities.length - 4} more lessons`"></p>
+                    <p class="faint" x-show="!skills[i].activities.length">This one grows in the whole track.</p>
+                </article>
+            </template>
+            @include('fellow.curriculum._first-day-ends', ['can' => "seen.skills.length >= Math.min(3, skills.length) || isDone('skills')", 'step' => 'skills', 'why' => "seen.skills.length < 3 ? `Look at \${3 - seen.skills.length} more` : ''"])
+        </section>
+        @endif
+
+        {{-- 6. How it works here --}}
+        <section x-show="step === 'toolkit'" x-cloak class="scene">
+            <h2 tabindex="-1">How it works here</h2>
+            <p class="lead">Four things to know. Press a line to read more.</p>
+            <div class="tabs-in tabs-in--l" role="group" aria-label="What to look at">@foreach($groups as $k => $g)<button type="button" :class="{ 'is-on': group === '{{ $k }}' }" :aria-pressed="group === '{{ $k }}'" @click="group = '{{ $k }}'; look('groups', '{{ $k }}')">{{ $g }}<span x-show="seen.groups.includes('{{ $k }}') && group !== '{{ $k }}'">@include('portal.i', ['i' => 'check'])</span></button>@endforeach</div>
+            @foreach($groups as $k => $g)
+                <div class="tools" x-show="group === '{{ $k }}'" @unless($loop->first) x-cloak @endunless>
+                    @foreach(collect($toolkit)->where('group', $k) as $t)<details @if($loop->first) open @endif><summary><i>@include('portal.i', ['i' => $t['icon']])</i><b>{{ $t['name'] }}</b>@include('portal.i', ['i' => 'down', 'ic' => 'turn'])</summary><p>{{ $t['what'] }}</p><p class="tells">@include('portal.i', ['i' => 'arrow'])<span>{{ $t['gives'] }}</span></p></details>@endforeach
+                    @if($k === 'work')<div class="habits"><div><h3>What works</h3><ul>@foreach($habits['do'] as $h)<li>@include('portal.i', ['i' => 'check']){{ $h['text'] }}</li>@endforeach</ul></div><div class="is-no"><h3>What makes people fall behind</h3><ul>@foreach($habits['avoid'] as $h)<li>@include('portal.i', ['i' => 'x']){{ $h['text'] }}</li>@endforeach</ul></div></div>@endif
+                </div>
+            @endforeach
+            @include('fellow.curriculum._first-day-ends', ['can' => "seen.groups.length >= groups.length || isDone('toolkit')", 'why' => '`${seen.groups.length} of ${groups.length}`', 'step' => 'groups'])
+        </section>
+
+        {{-- 7. The weeks --}}
+        <section x-show="step === 'plan'" x-cloak class="scene">
+            <h2 tabindex="-1">How much time can you give this?</h2>
+            <p class="lead">{{ count($plan['chapters']) }} chapters, planned over about {{ $plan['weeks'] }} weeks. The required work is about {{ $plan['total_hours'] }} hours.</p>
+            <div class="weeks">
+                <div>
+                    <label for="fd-hours"><b>Hours a week</b><output x-text="form.weekly_hours"></output></label>
+                    <input id="fd-hours" type="range" min="2" max="30" step="1" :style="`--h:${form.weekly_hours}`" x-model.number="form.weekly_hours">
+                    <p><b>My study days</b></p>
+                    <div class="weeks__d" role="group" aria-label="My study days"><template x-for="d in days" :key="d.k"><button type="button" :class="form.study_days.includes(d.k) && 'is-on'" :aria-pressed="form.study_days.includes(d.k)" @click="toggleDay(d.k)"><i :style="`height:${form.study_days.includes(d.k) ? Math.min(100, 18 + 14 * form.weekly_hours / form.study_days.length) : 6}%`"></i><span x-text="d.l"></span></button></template></div>
+                    <p class="faint" x-show="form.study_days.length" x-text="`About ${perDay()} on each day.`"></p>
+                </div>
+                <div class="weeks__r" :class="paceOk() ? 'is-ok' : 'is-no'" role="status">
+                    <p class="weeks__n"><b x-text="weeksNeeded()"></b> weeks</p><p x-text="`to finish the required work, so around ${endMonth()}.`"></p>
+                    <p class="tells"><span x-show="paceOk()">@include('portal.i', ['i' => 'check'])</span><span x-show="!paceOk()">@include('portal.i', ['i' => 'alert'])</span><span x-text="paceOk() ? 'You keep up with the dates, with some time left to practise.' : `The dates are planned for ${plan.pace} hours a week. With less, lessons go past their date.`"></span></p>
+                </div>
+            </div>
+            <div class="road-seg" aria-hidden="true"><template x-for="c in plan.chapters" :key="c.number"><i :style="'flex:' + Math.max(1, c.days)" :data-tip="`Chapter ${c.number}: ${c.title}, about ${c.hours} hours`" x-text="c.number"></i></template></div>
+            <p class="faint">Each block is a chapter, as long as its planned days. These are rough numbers: what counts most is coming back regularly.</p>
+            @include('fellow.curriculum._first-day-ends', ['can' => 'form.study_days.length', 'why' => "form.study_days.length ? '' : 'Choose at least one day'", 'say' => 'This is my plan'])
+        </section>
+
+        {{-- 8. The rules, one question at a time --}}
+        <section x-show="step === 'quiz'" x-cloak class="scene">
+            <h2 tabindex="-1">The rules, so nothing surprises you later</h2>
+            <p class="lead" x-show="!quizPassed">{{ count($quiz) }} short questions. A wrong answer comes back until it is right.</p>
+            <div class="quizz" x-show="!quizPassed">
+                <div class="quizz__dots" aria-hidden="true"><template x-for="q in quiz" :key="q.key"><i :class="{ 'is-ok': results[q.key]?.correct, 'is-now': asked?.key === q.key, 'is-set': answers[q.key] !== undefined && !results[q.key] }"></i></template></div>
+                <template x-for="q in [asked].filter(Boolean)" :key="q.key">
+                    <div><p class="quizz__q" x-text="q.question"></p><p class="quizz__again" x-show="results[q.key] && !results[q.key].correct && answers[q.key] === undefined">Not quite last time. Read them again.</p>
+                        <div class="quizz__o"><template x-for="(o, i) in q.options" :key="i"><button type="button" class="opt" :disabled="busy" @click="choose(q, i)"><i x-text="'ABCDE'[i]"></i><span x-text="o"></span></button></template></div></div>
+                </template>
+                <p class="muted" x-show="busy" role="status">Checking your answers...</p><p class="quizz__again" x-show="quizError" x-text="quizError" role="alert"></p>
+            </div>
+            <div class="quizz quizz__end" x-show="quizPassed" x-cloak><span class="empty__kick">@include('landing.kick', ['id' => 'rules'])</span><p class="quizz__q">All correct</p><p class="muted">You know the rules better than most people on their first day.</p>
+                <ul class="quizz__why"><template x-for="q in quiz.filter((x) => results[x.key]?.explain)" :key="q.key"><li>@include('portal.i', ['i' => 'check'])<span x-text="results[q.key].explain"></span></li></template></ul></div>
+            @include('fellow.curriculum._first-day-ends', ['can' => 'quizPassed', 'why' => "quizPassed ? '' : `\${Object.keys(answers).length} of \${quiz.length} answered`"])
+        </section>
+
+        {{-- 9. The promise --}}
+        <section x-show="step === 'commit'" x-cloak class="scene">
+            <h2 tabindex="-1">A promise to yourself</h2>
+            <p class="lead">Write down what you want. Your letter is closed until you finish the track; then you open it and see how far you came.</p>
+            <div class="scene__two scene__two--even">
+                <form class="promise" @submit.prevent="commit()">
+                    <label>The job I am working towards<input class="field" x-model="form.goal_role" maxlength="120" required></label>
+                    <label>By<input type="month" class="field" x-model="form.goal_month" :min="minMonth" required></label>
+                    <label>A letter to myself: why I do this, and what I want to be true at the end<textarea class="field" rows="6" x-model="form.why" maxlength="2000" placeholder="Dear me," required></textarea><small x-text="form.why.trim().length < 40 ? `A little more: ${40 - form.why.trim().length} letters` : 'It stays closed until you finish the track.'"></small></label>
+                    <label>Sign with your full name<input class="field" x-model="form.signature" maxlength="120" placeholder="{{ $fellow->name }}" autocomplete="name" required></label>
+                    <p class="quizz__again" x-show="commitError" x-text="commitError" role="alert"></p>
+                    <p class="tells" x-show="saved" x-cloak role="status">@include('portal.i', ['i' => 'check'])<span>Your promise is saved.</span></p>
+                    <div class="fday__ends"><button type="button" class="b" @click="back()">Back</button><span class="faint" x-show="!quizPassed">The rules come first.</span><button type="submit" class="b b--main b--l" :disabled="busy || !quizPassed || form.why.trim().length < 40 || !form.signature.trim()" x-text="busy ? 'Saving...' : (completed ? 'Save my changes' : 'Sign it')">Sign it</button></div>
+                </form>
+                <div class="promise__side">
+                    <div class="paper"><p class="paper__s">{{ $track->name }}</p>
+                        <p class="paper__t">I, <b x-text="form.signature.trim() || {{ Js::from($fellow->name) }}"></b>, become a <b x-text="form.goal_role || '...'"></b> by <b x-text="monthLabel()"></b>.</p>
+                        <p>I study <b x-text="form.weekly_hours"></b> hours a week, on <span x-text="dayList()"></span>. When I am stuck, I ask. When I learn something, I explain it.</p>
+                        <p class="paper__sig" x-text="form.signature" aria-hidden="true"></p><p class="paper__s">{{ now()->format('j F Y') }}</p></div>
+                    <button type="button" class="text-link" @click="go('plan')">Change my hours or days</button>
+                    <div class="env" x-show="completed" x-cloak><span>@include('portal.i', ['i' => 'mail', 'ic' => 'i--l'])</span><div><b x-text="letterText ? 'Your letter' : 'Your letter is closed'"></b><p x-show="!letterText" x-text="letterCanOpen ? 'You finished the track. You can open it now.' : 'It opens when you finish every required lesson.'"></p><p class="whitespace-pre-line" x-show="letterText" x-text="letterText"></p></div><button type="button" class="b b--main" x-show="letterCanOpen && !letterText" @click="openLetter()">Open it</button></div>
+                </div>
+            </div>
+        </section>
     </div>
 
-    {{-- ========================= 1. WELCOME ========================= --}}
-    <section x-show="step === 'welcome'" class="or-stage card p-6 sm:p-8">
-        <div class="grid md:grid-cols-2 gap-8 items-start">
-            <div class="flex flex-col items-center gap-4">
-                <div class="idc">
-                    <div class="idc-top">
-                        <span class="font-bold">{{ $experience?->company() ?? 'I-NNOVA Kickstarter' }}</span>
-                        <span class="text-2xl">{{ $experience?->emblem() }}</span>
-                    </div>
-                    <div class="p-5">
-                        <div class="flex items-center gap-4">
-                            <div class="idc-photo">{{ mb_strtoupper(mb_substr($fellow->name, 0, 1) . mb_substr(explode(' ', trim($fellow->name))[1] ?? '', 0, 1)) }}</div>
-                            <div class="min-w-0">
-                                <p class="idc-row">Name</p>
-                                <p class="idc-val truncate">{{ $fellow->name }}</p>
-                                <p class="idc-row mt-2">Role</p>
-                                <p class="idc-val">{{ $levels['rookie'] }}</p>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-2 gap-3 mt-4">
-                            <div><p class="idc-row">Team</p><p class="idc-val text-sm">{{ $experience?->team() ?? $track->name }}</p></div>
-                            <div><p class="idc-row">Staff no.</p><p class="idc-val text-sm">{{ $staffNumber }}</p></div>
-                            <div><p class="idc-row">Started</p><p class="idc-val text-sm">{{ $startedOn->format('j M Y') }}</p></div>
-                            <div><p class="idc-row">Next level</p><p class="idc-val text-sm">{{ $levels['intern'] }}</p></div>
-                        </div>
-                        <div class="idc-bar mt-4"></div>
-                    </div>
-                    <span class="idc-stamp pending" x-show="!completed">ORIENTATION PENDING</span>
-                    <span class="idc-stamp ok" x-show="completed" x-cloak>ONBOARDED ✓</span>
-                </div>
-                @if($classmates->isNotEmpty())
-                    <p class="text-dark-400 text-sm text-center">👋 {{ $classmates->take(3)->implode(', ') }}{{ $classmates->count() > 3 ? ' and others' : '' }} already finished orientation.</p>
-                @endif
-            </div>
-            <div>
-                <p class="or-kicker">Day one</p>
-                <h1 class="or-h mt-1">Welcome{{ $experience?->team() ? ' to the ' . $experience->team() : '' }}, {{ explode(' ', trim($fellow->name))[0] }}.</h1>
-                <div class="flex items-center gap-3 mt-5">
-                    <div class="tx-avatar">{{ $manager['initials'] ?? 'IK' }}</div>
-                    <div>
-                        <p class="text-white font-semibold text-sm">{{ $manager['name'] ?? 'The I-NNOVA team' }}</p>
-                        <p class="text-dark-400 text-xs">{{ $manager['title'] ?? 'I-NNOVA Kickstarter' }}</p>
-                    </div>
-                </div>
-                <div class="lesson-md or-letter mt-4">
-                    {{ \App\Support\LessonMarkdown::render($content['welcome'] ?? "Welcome to the **{$track->name}** track.\n\nEvery expert in this field started exactly where you are today. What made them senior was not talent: it was many small problems solved well, explained clearly, week after week.\n\nThis orientation shows you the whole road, how the program works, and how to plan your weeks. Take your time.") }}
-                </div>
-                <button type="button" class="btn-primary px-6 py-3 mt-6" @click="next()">Accept my staff card →</button>
-            </div>
-        </div>
-    </section>
-
-    {{-- ========================= 2. DAY IN THE LIFE ========================= --}}
-    @if(in_array('day', $sections, true))
-    <section x-show="step === 'day'" x-cloak class="or-stage card p-6 sm:p-8">
-        <p class="or-kicker">A day in the job</p>
-        <h2 class="or-h mt-1">What does a {{ $experience?->role() ?? 'professional' }} actually do all day?</h2>
-        <p class="text-dark-300 mt-2">Tap each moment of a real working day{{ $experience?->company() ? ' at ' . $experience->company() : '' }}. Every skill you see is one you'll practise in this track.</p>
-        <div class="tl mt-5">
-            <template x-for="(m, i) in day" :key="i">
-                <button type="button" :class="{ on: dayIndex === i, seen: daySeen.includes(i) }" @click="openMoment(i)">
-                    <span class="text-xl" x-text="m.icon || '•'"></span>
-                    <span class="t" x-text="m.time"></span>
-                </button>
-            </template>
-        </div>
-        <template x-if="dayIndex !== null">
-            <div class="tl-card mt-4 or-stage" :key="dayIndex">
-                <div class="flex items-start gap-4">
-                    <div class="text-4xl" x-text="day[dayIndex].icon"></div>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-dark-400 font-mono text-sm" x-text="day[dayIndex].time"></p>
-                        <h3 class="text-white text-xl font-bold" x-text="day[dayIndex].title"></h3>
-                        <p class="text-dark-200 mt-2" x-text="day[dayIndex].story"></p>
-                        <div class="flex flex-wrap gap-2 mt-3">
-                            <span class="tx-chip" x-show="day[dayIndex].skill" x-text="'🎯 Skill: ' + (skillLabels[day[dayIndex].skill] || day[dayIndex].skill)"></span>
-                            <span class="tx-chip" x-show="day[dayIndex].chapter" x-text="'📘 You learn this in Chapter ' + day[dayIndex].chapter + chapterName(day[dayIndex].chapter)"></span>
-                        </div>
-                        <p class="text-primary-200 text-sm mt-3 italic" x-show="day[dayIndex].lesson" x-text="'💡 ' + day[dayIndex].lesson"></p>
-                    </div>
-                </div>
-            </div>
-        </template>
-        <p class="text-dark-400 text-sm mt-4" x-show="dayIndex === null">👆 Start with the first moment of the day.</p>
-        <div class="flex items-center justify-between mt-6">
-            <button type="button" class="btn-secondary" @click="back()">← Back</button>
-            <div class="flex items-center gap-3">
-                <span class="text-dark-400 text-sm" x-text="daySeen.length + ' / ' + day.length + ' moments'"></span>
-                <button type="button" class="btn-primary" :disabled="daySeen.length < day.length && !isDone('day')" @click="next()">Continue →</button>
-            </div>
-        </div>
-    </section>
-    @endif
-
-    {{-- ========================= 3. MYTHS ========================= --}}
-    @if(in_array('myths', $sections, true))
-    <section x-show="step === 'myths'" x-cloak class="or-stage card p-6 sm:p-8">
-        <p class="or-kicker">Myth or fact?</p>
-        <h2 class="or-h mt-1">Let's clear up a few things people believe about this job.</h2>
-        <div class="mt-6" x-show="mythIndex < myths.length">
-            <div class="myth">
-                <p class="text-dark-400 text-sm" x-text="'Claim ' + (mythIndex + 1) + ' of ' + myths.length"></p>
-                <p class="myth-claim mt-3" x-text="myths[mythIndex]?.claim"></p>
-                <div class="flex justify-center gap-4 mt-6" x-show="mythAnswer === null">
-                    <button type="button" class="myth-btn myth-no" @click="answerMyth(false)">🙅 Myth</button>
-                    <button type="button" class="myth-btn myth-yes" @click="answerMyth(true)">✅ Fact</button>
-                </div>
-                <div class="mt-5" x-show="mythAnswer !== null" x-cloak>
-                    <p class="text-lg font-bold" :class="mythAnswer === myths[mythIndex]?.truth ? 'text-green-400' : 'text-amber-300'"
-                       x-text="(mythAnswer === myths[mythIndex]?.truth ? 'Spot on! ' : 'Not quite. ') + 'It\'s a ' + (myths[mythIndex]?.truth ? 'FACT.' : 'MYTH.')"></p>
-                    <p class="text-dark-200 mt-2 max-w-xl mx-auto" x-text="myths[mythIndex]?.explain"></p>
-                    <button type="button" class="btn-primary mt-5" @click="nextMyth()" x-text="mythIndex + 1 < myths.length ? 'Next claim →' : 'See my score'"></button>
-                </div>
-            </div>
-        </div>
-        <div class="mt-6 myth" x-show="mythIndex >= myths.length" x-cloak>
-            <p class="text-5xl">🧠</p>
-            <p class="myth-claim mt-3" x-text="'You got ' + mythScore + ' of ' + myths.length + ' right.'"></p>
-            <p class="text-dark-300 mt-2" x-text="mythScore >= myths.length - 1 ? 'You already think like an analyst: question what everyone believes.' : 'That\'s exactly why we start here. Good analysts check what everyone believes.'"></p>
-            <button type="button" class="text-primary-300 text-sm mt-4 hover:text-white" @click="mythIndex = 0; mythScore = 0; mythAnswer = null">Play again</button>
-        </div>
-        <div class="flex items-center justify-between mt-6">
-            <button type="button" class="btn-secondary" @click="back()">← Back</button>
-            <button type="button" class="btn-primary" :disabled="mythIndex < myths.length && !isDone('myths')" @click="next()">Continue →</button>
-        </div>
-    </section>
-    @endif
-
-    {{-- ========================= 4. LADDER ========================= --}}
-    @if(in_array('ladder', $sections, true))
-    <section x-show="step === 'ladder'" x-cloak class="or-stage card p-6 sm:p-8">
-        <p class="or-kicker">The career ladder</p>
-        <h2 class="or-h mt-1">From your first day to the top of the field</h2>
-        <p class="text-dark-300 mt-2">Every senior climbed these same rungs. Tap each one to see what people at that level do, and how this program gets you started.</p>
-        <div class="grid md:grid-cols-2 gap-6 mt-6">
-            <div class="space-y-2">
-                <template x-for="(r, i) in ladder" :key="r.key || i">
-                    <div>
-                        <div class="finish-line" x-show="r.marker === 'finish'">🏁 Program finish line</div>
-                        <button type="button" class="rung" :class="{ on: rungIndex === i, beyond: isBeyond(i) }" @click="openRung(i)">
-                            <span class="rung-ic" x-text="r.icon || '•'"></span>
-                            <span class="flex-1 min-w-0">
-                                <span class="block text-white font-semibold" x-text="r.title"></span>
-                                <span class="block text-dark-400 text-xs" x-text="r.years"></span>
-                            </span>
-                            <span class="flag bg-primary-500/20 text-primary-300" x-show="r.marker === 'you'">📍 You are here</span>
-                            <span class="flag bg-amber-500/20 text-amber-300" x-show="r.marker === 'finish'">Your goal</span>
-                            <span class="text-green-400" x-show="rungSeen.includes(i)">✓</span>
-                        </button>
-                    </div>
-                </template>
-                <p class="text-dark-500 text-xs mt-2">{{ $content['ladder_note'] ?? '' }}</p>
-            </div>
-            <div>
-                <template x-if="rungIndex !== null">
-                    <div class="tl-card or-stage" :key="'r' + rungIndex">
-                        <p class="text-4xl" x-text="ladder[rungIndex].icon"></p>
-                        <h3 class="text-white text-xl font-bold mt-2" x-text="ladder[rungIndex].title"></h3>
-                        <p class="text-dark-400 text-sm" x-text="ladder[rungIndex].years"></p>
-                        <p class="text-primary-300 text-xs font-semibold uppercase tracking-wider mt-4">What they do</p>
-                        <p class="text-dark-200 mt-1" x-text="ladder[rungIndex].does"></p>
-                        <p class="text-primary-300 text-xs font-semibold uppercase tracking-wider mt-4">Trusted with</p>
-                        <p class="text-dark-200 mt-1" x-text="ladder[rungIndex].trusted"></p>
-                        <div class="mt-4 p-3 rounded-lg bg-dark-800/70" x-show="ladder[rungIndex].program">
-                            <p class="text-amber-300 text-xs font-semibold uppercase tracking-wider" x-text="isBeyond(rungIndex) ? '🌱 Seeds you plant in the program' : '🎓 In this program'"></p>
-                            <p class="text-dark-200 text-sm mt-1" x-text="ladder[rungIndex].program"></p>
-                        </div>
-                    </div>
-                </template>
-                <div class="tl-card text-center" x-show="rungIndex === null">
-                    <p class="text-4xl">🪜</p>
-                    <p class="text-dark-300 mt-2">Start at the bottom: that's you, today.</p>
-                </div>
-            </div>
-        </div>
-        <div class="flex items-center justify-between mt-6">
-            <button type="button" class="btn-secondary" @click="back()">← Back</button>
-            <div class="flex items-center gap-3">
-                <span class="text-dark-400 text-sm" x-text="rungSeen.length + ' / ' + ladder.length + ' levels explored'"></span>
-                <button type="button" class="btn-primary" :disabled="rungSeen.length < Math.min(3, ladder.length) && !isDone('ladder')" @click="next()">Continue →</button>
-            </div>
-        </div>
-    </section>
-    @endif
-
-    {{-- ========================= 5. SKILLS ========================= --}}
-    @if(in_array('skills', $sections, true))
-    <section x-show="step === 'skills'" x-cloak class="or-stage card p-6 sm:p-8">
-        <p class="or-kicker">What seniors master</p>
-        <h2 class="or-h mt-1">Everything a senior can do, and where you'll start learning it</h2>
-        <p class="text-dark-300 mt-2">Tap a star. You'll see what a senior can do with that skill, and the exact chapters and activities in your curriculum that train it.</p>
-        <div class="grid md:grid-cols-2 gap-6 mt-6 items-center">
-            <svg class="cons" viewBox="0 0 400 400" role="img" aria-label="Skill constellation">
-                <defs>
-                    <radialGradient id="or-glow"><stop offset="0%" stop-color="var(--color-primary-400)" stop-opacity=".55"/><stop offset="100%" stop-color="var(--color-primary-400)" stop-opacity="0"/></radialGradient>
-                </defs>
-                <circle cx="200" cy="200" r="70" fill="url(#or-glow)"/>
-                <circle cx="200" cy="200" r="40" fill="var(--color-primary-700)" stroke="var(--color-primary-300)" stroke-width="2"/>
-                <text x="200" y="196" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Senior</text>
-                <text x="200" y="212" text-anchor="middle" fill="#fff" font-size="10">{{ \Illuminate\Support\Str::limit($experience?->role() ?? $track->name, 16) }}</text>
-                {{-- Drawn on the server: Alpine's x-for doesn't work inside SVG. --}}
-                @foreach($skills as $i => $s)
-                    @php
-                        $angle = -M_PI / 2 + $i * 2 * M_PI / max(1, count($skills));
-                        $x = round(200 + 150 * cos($angle), 1);
-                        $y = round(200 + 150 * sin($angle), 1);
-                    @endphp
-                    <g class="node" :class="{ on: skillIndex === {{ $i }} }" @click="openSkill({{ $i }})" tabindex="0" @keydown.enter="openSkill({{ $i }})" role="button" aria-label="{{ $s['label'] }}">
-                        <line x1="200" y1="200" x2="{{ $x }}" y2="{{ $y }}"></line>
-                        <circle cx="{{ $x }}" cy="{{ $y }}" r="38" fill="url(#or-glow)" x-show="skillIndex === {{ $i }}"></circle>
-                        <circle class="c" cx="{{ $x }}" cy="{{ $y }}" r="32" :fill="skillSeen.includes({{ $i }}) ? 'var(--color-primary-600)' : '#1a212d'" stroke="var(--color-primary-400)" stroke-width="2"></circle>
-                        @php
-                            $words = preg_split('/\s+/', trim($s['label']));
-                            $lines = mb_strlen($s['label']) > 9 && count($words) > 1 ? [array_shift($words), implode(' ', $words)] : [$s['label']];
-                            $size = max(array_map('mb_strlen', $lines)) > 10 ? 8 : 10;
-                        @endphp
-                        <text x="{{ $x }}" y="{{ $y + (count($lines) > 1 ? -2 : 4) }}" text-anchor="middle" fill="#fff" font-size="{{ $size }}" font-weight="700">
-                            @foreach($lines as $li => $line)<tspan x="{{ $x }}" dy="{{ $li ? 11 : 0 }}">{{ $line }}</tspan>@endforeach
-                        </text>
-                    </g>
-                @endforeach
-            </svg>
-            <div>
-                <template x-if="skillIndex !== null">
-                    <div class="tl-card or-stage" :key="'s' + skillIndex">
-                        <h3 class="text-white text-xl font-bold" x-text="skills[skillIndex].label"></h3>
-                        <p class="text-dark-400 text-sm" x-text="skills[skillIndex].description"></p>
-                        <template x-if="skills[skillIndex].senior">
-                            <div class="mt-4">
-                                <p class="text-primary-300 text-xs font-semibold uppercase tracking-wider">A senior can...</p>
-                                <p class="text-dark-100 mt-1" x-text="skills[skillIndex].senior"></p>
-                            </div>
-                        </template>
-                        <p class="text-primary-300 text-xs font-semibold uppercase tracking-wider mt-4">Where you'll train it</p>
-                        <div class="ch-strip mt-2">
-                            <template x-for="c in plan.chapters" :key="c.number">
-                                <span :class="skills[skillIndex].chapters.includes(c.number) && 'hit'" :title="c.title" x-text="c.number"></span>
-                            </template>
-                        </div>
-                        <ul class="mt-3 space-y-1 text-sm text-dark-200">
-                            <template x-for="(a, j) in skills[skillIndex].activities.slice(0, 6)" :key="j">
-                                <li><span class="text-dark-500" x-text="'Ch ' + a.chapter + ' · '"></span><span x-text="a.title"></span></li>
-                            </template>
-                        </ul>
-                        <p class="text-dark-500 text-xs mt-2" x-show="skills[skillIndex].activities.length > 6" x-text="'+ ' + (skills[skillIndex].activities.length - 6) + ' more activities'"></p>
-                        <p class="text-dark-500 text-xs mt-2" x-show="!skills[skillIndex].activities.length">This skill grows across the whole track.</p>
-                    </div>
-                </template>
-                <div class="tl-card text-center" x-show="skillIndex === null">
-                    <p class="text-4xl">✨</p>
-                    <p class="text-dark-300 mt-2">{{ count($skills) }} skills make a senior {{ $experience?->role() ?? 'professional' }}. Tap one to begin.</p>
-                </div>
-            </div>
-        </div>
-        <div class="flex items-center justify-between mt-6">
-            <button type="button" class="btn-secondary" @click="back()">← Back</button>
-            <div class="flex items-center gap-3">
-                <span class="text-dark-400 text-sm" x-text="skillSeen.length + ' / ' + skills.length + ' skills explored'"></span>
-                <button type="button" class="btn-primary" :disabled="skillSeen.length < Math.min(3, skills.length) && !isDone('skills')" @click="next()">Continue →</button>
-            </div>
-        </div>
-    </section>
-    @endif
-
-    {{-- ========================= 6. TOOLKIT ========================= --}}
-    <section x-show="step === 'toolkit'" x-cloak class="or-stage card p-6 sm:p-8">
-        <p class="or-kicker">Your toolkit</p>
-        <h2 class="or-h mt-1">How the program works for you</h2>
-        <p class="text-dark-300 mt-2">Flip the cards. Each one is something you'll use, and what it does for your career.</p>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-6">
-            <template x-for="(t, i) in toolkit" :key="i">
-                <div class="flip" :class="flipped.includes(i) && 'on'" @click="flip(i)" @keydown.enter="flip(i)" tabindex="0" role="button" :aria-label="t.name">
-                    <div class="flip-in">
-                        <div class="flip-f">
-                            <span class="text-4xl" x-text="t.icon"></span>
-                            <span class="text-white font-semibold" x-text="t.name"></span>
-                            <span class="text-dark-500 text-xs">Tap to flip</span>
-                        </div>
-                        <div class="flip-b">
-                            <p class="text-white font-semibold text-sm" x-text="t.icon + ' ' + t.name"></p>
-                            <p class="text-dark-200 text-sm mt-1" x-text="t.what"></p>
-                            <p class="text-primary-200 text-sm mt-2" x-text="'→ ' + t.gives"></p>
-                        </div>
-                    </div>
-                </div>
-            </template>
-        </div>
-        <div class="grid md:grid-cols-2 gap-4 mt-8">
-            <div class="tl-card">
-                <p class="text-white font-semibold">🌟 Habits that work</p>
-                <ul class="mt-3 space-y-2">
-                    @foreach($habits['do'] as $h)<li class="text-dark-200 text-sm flex gap-2"><span>{{ $h['icon'] }}</span><span>{{ $h['text'] }}</span></li>@endforeach
-                </ul>
-            </div>
-            <div class="tl-card" style="background: linear-gradient(135deg, rgba(127,29,29,.25), #0f141d); border-color: rgba(248,113,113,.3);">
-                <p class="text-white font-semibold">🚧 Traps that make fellows fall behind</p>
-                <ul class="mt-3 space-y-2">
-                    @foreach($habits['avoid'] as $h)<li class="text-dark-200 text-sm flex gap-2"><span>{{ $h['icon'] }}</span><span>{{ $h['text'] }}</span></li>@endforeach
-                </ul>
-            </div>
-        </div>
-        <div class="flex items-center justify-between mt-6">
-            <button type="button" class="btn-secondary" @click="back()">← Back</button>
-            <div class="flex items-center gap-3">
-                <span class="text-dark-400 text-sm" x-text="flipped.length + ' / ' + toolkit.length + ' cards flipped'"></span>
-                <button type="button" class="btn-primary" :disabled="flipped.length < Math.min(5, toolkit.length) && !isDone('toolkit')" @click="next()">Continue →</button>
-            </div>
-        </div>
-    </section>
-
-    {{-- ========================= 7. PLAN ========================= --}}
-    <section x-show="step === 'plan'" x-cloak class="or-stage card p-6 sm:p-8">
-        <p class="or-kicker">Plan your weeks</p>
-        <h2 class="or-h mt-1">How much time will you give this?</h2>
-        <p class="text-dark-300 mt-2" x-text="'The track has ' + plan.chapters.length + ' chapters planned over about ' + plan.weeks + ' weeks. The required work is roughly ' + plan.total_hours + ' hours: about ' + plan.pace + ' hours a week to keep up with deadlines.'"></p>
-        <div class="seg mt-5" aria-hidden="true">
-            <template x-for="c in plan.chapters" :key="c.number">
-                <div :style="'flex:' + Math.max(1, c.days)" :title="'Chapter ' + c.number + ': ' + c.title + ' · about ' + c.hours + ' h'" x-text="c.number"></div>
-            </template>
-        </div>
-        <p class="text-dark-500 text-xs mt-1">Each block is a chapter, sized by its planned days. Hover for the estimated hours.</p>
-
-        <div class="grid md:grid-cols-2 gap-6 mt-6">
-            <div>
-                <label class="text-white font-semibold" for="or-hours">Hours I can study each week: <span class="text-primary-300" x-text="form.weekly_hours"></span></label>
-                <input id="or-hours" type="range" min="2" max="30" step="1" class="or-range mt-3" x-model.number="form.weekly_hours">
-                <p class="text-white font-semibold mt-5">My study days</p>
-                <div class="daypick flex flex-wrap gap-2 mt-2">
-                    <template x-for="d in days" :key="d.k">
-                        <button type="button" :class="form.study_days.includes(d.k) && 'on'" @click="toggleDay(d.k)" x-text="d.l"></button>
-                    </template>
-                </div>
-            </div>
-            <div class="tl-card" :style="paceOk() ? '' : 'border-color: rgba(251,191,36,.45)'">
-                <p class="text-5xl font-extrabold text-white" x-text="weeksNeeded() + ' weeks'"></p>
-                <p class="text-dark-300 text-sm">to finish the required work at <span x-text="form.weekly_hours"></span> hours a week</p>
-                <p class="mt-3 font-semibold" :class="paceOk() ? 'text-green-400' : 'text-amber-300'"
-                   x-text="paceOk() ? '✅ You keep pace with the ' + plan.weeks + '-week plan, with some time for practice.' : '⚠️ That is slower than the ' + plan.weeks + '-week plan, so deadlines would pile up. Aim for at least ' + plan.pace + ' hours.'"></p>
-                <p class="text-dark-300 text-sm mt-3" x-show="form.study_days.length" x-text="'≈ ' + perDay() + ' on each of your ' + form.study_days.length + ' study days.'"></p>
-                <p class="text-dark-500 text-xs mt-3">Estimates are rough: some fellows are faster, some slower. What matters most is showing up regularly.</p>
-            </div>
-        </div>
-        <div class="flex items-center justify-between mt-6">
-            <button type="button" class="btn-secondary" @click="back()">← Back</button>
-            <button type="button" class="btn-primary" :disabled="!form.study_days.length" @click="next()">This is my plan →</button>
-        </div>
-    </section>
-
-    {{-- ========================= 8. QUIZ ========================= --}}
-    <section x-show="step === 'quiz'" x-cloak class="or-stage card p-6 sm:p-8">
-        <p class="or-kicker">The rules</p>
-        <h2 class="or-h mt-1">A few questions to make sure nothing surprises you later</h2>
-        <p class="text-dark-300 mt-2">Get them all right to continue. You can try again as often as you need.</p>
-        <div class="space-y-5 mt-6">
-            <template x-for="(q, qi) in quiz" :key="q.key">
-                <div class="tl-card" :style="quizResults[q.key] ? (quizResults[q.key].correct ? 'border-color: rgba(34,197,94,.5)' : 'border-color: rgba(248,113,113,.5)') : ''">
-                    <p class="text-white font-semibold" x-text="(qi + 1) + '. ' + q.question"></p>
-                    <div class="space-y-2 mt-3">
-                        <template x-for="(o, oi) in q.options" :key="oi">
-                            <label class="qz-opt" :class="quizAnswers[q.key] === oi && 'picked'">
-                                <input type="radio" :name="'q-' + q.key" class="mt-1 accent-primary-500" :value="oi" @change="quizAnswers[q.key] = oi; delete quizResults[q.key]" :checked="quizAnswers[q.key] === oi" :disabled="quizPassed">
-                                <span x-text="o"></span>
-                            </label>
-                        </template>
-                    </div>
-                    <p class="text-green-400 text-sm mt-2" x-show="quizResults[q.key]?.correct" x-text="'✅ ' + (quizResults[q.key]?.explain || 'Right!')"></p>
-                    <p class="text-red-300 text-sm mt-2" x-show="quizResults[q.key] && !quizResults[q.key].correct">Not quite. Read the options again and pick another.</p>
-                </div>
-            </template>
-        </div>
-        <p class="text-amber-300 text-sm mt-3" x-show="quizError" x-text="quizError"></p>
-        <div class="flex items-center justify-between mt-6">
-            <button type="button" class="btn-secondary" @click="back()">← Back</button>
-            <button type="button" class="btn-primary" x-show="!quizPassed" :disabled="busy || Object.keys(quizAnswers).length < quiz.length" @click="submitQuiz()" x-text="busy ? 'Checking...' : 'Check my answers'"></button>
-            <button type="button" class="btn-primary" x-show="quizPassed" x-cloak @click="next()">All correct, continue →</button>
-        </div>
-    </section>
-
-    {{-- ========================= 9. COMMITMENT ========================= --}}
-    <section x-show="step === 'commit'" x-cloak class="or-stage card p-6 sm:p-8">
-        <p class="or-kicker">Your commitment</p>
-        <h2 class="or-h mt-1">Make a promise to yourself</h2>
-        <p class="text-dark-300 mt-2">People who write down a clear goal and a plan are far more likely to follow through. Your letter stays sealed until you finish the track; then you can open it and see how far you came.</p>
-        <div class="grid md:grid-cols-2 gap-6 mt-6">
-            <form class="space-y-4" @submit.prevent="commit()">
-                <div>
-                    <label class="text-dark-300 text-sm">The role I'm working towards</label>
-                    <input class="or-input mt-1" x-model="form.goal_role" maxlength="120" required>
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="text-dark-300 text-sm">By (month)</label>
-                        <input type="month" class="or-input mt-1" x-model="form.goal_month" :min="minMonth" required>
-                    </div>
-                    <div>
-                        <label class="text-dark-300 text-sm">Hours per week</label>
-                        <input type="number" min="2" max="60" class="or-input mt-1" x-model.number="form.weekly_hours" required>
-                    </div>
-                </div>
-                <div>
-                    <label class="text-dark-300 text-sm">✉️ A letter to my future self: why I'm doing this, and what I want to be true when I finish</label>
-                    <textarea class="or-input mt-1" rows="6" x-model="form.why" maxlength="2000" placeholder="Dear future me, ..." required></textarea>
-                    <p class="text-dark-500 text-xs mt-1" x-text="form.why.trim().length < 40 ? (40 - form.why.trim().length) + ' more characters' : 'Sealed until you complete the track.'"></p>
-                </div>
-                <div>
-                    <label class="text-dark-300 text-sm">Sign with your full name</label>
-                    <input class="or-input mt-1" x-model="form.signature" maxlength="120" placeholder="{{ $fellow->name }}" required>
-                </div>
-                <p class="text-amber-300 text-sm" x-show="commitError" x-text="commitError"></p>
-                <div class="flex items-center justify-between pt-2">
-                    <button type="button" class="btn-secondary" @click="back()">← Back</button>
-                    <button type="submit" class="btn-primary px-6 py-3" :disabled="busy || !quizPassed || form.why.trim().length < 40 || !form.signature.trim()"
-                            x-text="busy ? 'Saving...' : (completed ? 'Update my commitment' : 'Sign and start Chapter 1 🚀')"></button>
-                </div>
-                <p class="text-dark-500 text-xs" x-show="!quizPassed">Pass the rules quiz first.</p>
-            </form>
-            <div class="space-y-4">
-                <div class="commit-card">
-                    <p class="text-xs uppercase tracking-widest cc-muted">My commitment · {{ $track->name }}</p>
-                    <p class="text-lg font-bold mt-2">I, <span x-text="form.signature || '{{ $fellow->name }}'"></span>, am becoming a <span x-text="form.goal_role || '...'"></span> by <span x-text="monthLabel()"></span>.</p>
-                    <p class="mt-2 cc-body">I will study <strong x-text="form.weekly_hours"></strong> hours a week, on <span x-text="dayList()"></span>. When I'm stuck, I'll ask. When I learn something, I'll explain it.</p>
-                    <div class="sig mt-4" x-text="form.signature"></div>
-                    <p class="text-xs cc-muted cc-line pt-1 mt-1">Signature · {{ now()->format('j F Y') }}</p>
-                </div>
-                <div class="envelope">
-                    <span class="text-4xl">✉️</span>
-                    <div class="flex-1">
-                        <p class="font-semibold" x-text="letterText ? 'Your letter, opened' : 'Letter to your future self'"></p>
-                        <p class="text-sm" x-show="!letterText" x-text="letterCanOpen ? 'You finished the track. You can open it now!' : 'Sealed until you complete every required activity of the track.'"></p>
-                        <p class="text-sm mt-2 whitespace-pre-line" x-show="letterText" x-text="letterText"></p>
-                    </div>
-                    <button type="button" class="btn-primary text-sm px-3 py-2" x-show="letterCanOpen && !letterText" @click="openLetter()">Open</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ========================= CELEBRATION ========================= --}}
-    <div x-show="celebrate" x-cloak class="fixed inset-0 flex items-center justify-center p-4" style="z-index: 80; background: rgba(3,7,18,.82);">
-        <div class="card p-8 max-w-md w-full text-center or-stage">
-            <p class="text-6xl">🎉</p>
-            <h2 class="or-h mt-3">You're officially on the team!</h2>
-            <p class="text-dark-300 mt-2">Your staff card is stamped. Chapter 1 is open, and your first activity is waiting for you.</p>
-            <a :href="urls.curriculum" class="btn-primary px-6 py-3 mt-6 inline-block">Go to Chapter 1 →</a>
-        </div>
-    </div>
-    <div class="confetti" x-ref="confetti" aria-hidden="true"></div>
+    <dialog class="win guide fday__won" x-ref="won" aria-labelledby="won-t">
+        <div class="empty__kick" style="width:112px">@include('landing.kick', ['id' => 'won', 'full' => true])</div>
+        <h2 id="won-t">You are on the team, {{ $first }}!</h2><p class="muted">Your staff card is stamped and Chapter 1 is open. {{ $boss['name'] }} has your first task ready.</p>
+        <footer><a class="b" href="{{ route('dashboard') }}">Home</a><a class="b b--main" href="{{ route('today.next') }}">Open my first lesson @include('portal.i', ['i' => 'arrow', 'ic' => 'i-go'])</a></footer>
+    </dialog>
 </div>
-@if($track)
-    @include('partials.mentor.chat', ['track' => $track, 'contextType' => 'general', 'contextId' => null])
-@endif
+@include('partials.mentor.chat', ['track' => $track, 'contextType' => 'general', 'contextId' => null])
 @endsection
-
-@push('scripts')
-<script>
-function orientation(cfg) {
-    const order = cfg.sections;
-    return {
-        ...cfg, step: order[0], busy: false,
-        dayIndex: null, daySeen: [],
-        mythIndex: 0, mythAnswer: null, mythScore: 0,
-        rungIndex: null, rungSeen: [],
-        skillIndex: null, skillSeen: [],
-        flipped: [],
-        quizAnswers: {}, quizResults: {}, quizError: '',
-        form: Object.assign({}, cfg.defaults, { study_days: [...cfg.defaults.study_days] }),
-        commitError: '', celebrate: false, letterText: '',
-        minMonth: new Date().toISOString().slice(0, 7),
-        days: [{ k: 'mon', l: 'Mon' }, { k: 'tue', l: 'Tue' }, { k: 'wed', l: 'Wed' }, { k: 'thu', l: 'Thu' }, { k: 'fri', l: 'Fri' }, { k: 'sat', l: 'Sat' }, { k: 'sun', l: 'Sun' }],
-        start() {
-            // Resume at the first section not done yet (or the commitment when everything is done).
-            const firstOpen = order.find(s => !this.done.includes(s));
-            this.step = this.completed ? order[0] : (firstOpen || order[order.length - 1]);
-        },
-        isDone(s) { return this.done.includes(s); },
-        doneCount() { return order.filter(s => this.done.includes(s)).length; },
-        canVisit(s) { const i = order.indexOf(s); return this.completed || i === 0 || order.slice(0, i).every(x => this.done.includes(x)); },
-        go(s) { if (this.canVisit(s)) { this.step = s; window.scrollTo({ top: 0, behavior: 'smooth' }); } },
-        markDone(s) {
-            if (!this.done.includes(s)) this.done.push(s);
-            if (s === 'quiz' || s === 'commit') return;
-            fetch(cfg.urls.section, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': cfg.csrf }, body: JSON.stringify({ section: s }) }).catch(() => {});
-        },
-        next() {
-            this.markDone(this.step);
-            const i = order.indexOf(this.step);
-            if (i + 1 < order.length) this.go(order[i + 1]);
-        },
-        back() { const i = order.indexOf(this.step); if (i > 0) this.go(order[i - 1]); },
-        chapterName(n) { const c = this.plan.chapters[n - 1]; return c ? ': ' + c.title : ''; },
-        openMoment(i) { this.dayIndex = i; if (!this.daySeen.includes(i)) this.daySeen.push(i); },
-        answerMyth(v) { this.mythAnswer = v; if (v === this.myths[this.mythIndex].truth) this.mythScore++; },
-        nextMyth() { this.mythIndex++; this.mythAnswer = null; },
-        isBeyond(i) { const f = this.ladder.findIndex(r => r.marker === 'finish'); return f >= 0 && i < f; },
-        openRung(i) { this.rungIndex = i; if (!this.rungSeen.includes(i)) this.rungSeen.push(i); },
-        pos(i) { const n = this.skills.length, a = -Math.PI / 2 + i * 2 * Math.PI / n; return { x: 200 + 150 * Math.cos(a), y: 200 + 150 * Math.sin(a) }; },
-        openSkill(i) { this.skillIndex = i; if (!this.skillSeen.includes(i)) this.skillSeen.push(i); },
-        flip(i) { if (this.flipped.includes(i)) this.flipped = this.flipped.filter(x => x !== i); else this.flipped.push(i); },
-        weeksNeeded() { return Math.max(1, Math.ceil(this.plan.total_hours / Math.max(1, this.form.weekly_hours))); },
-        paceOk() { return this.form.weekly_hours >= this.plan.pace; },
-        perDay() { const h = this.form.weekly_hours / Math.max(1, this.form.study_days.length); return h >= 1 ? (Math.round(h * 2) / 2) + ' hours' : Math.round(h * 60) + ' minutes'; },
-        toggleDay(k) { this.form.study_days = this.form.study_days.includes(k) ? this.form.study_days.filter(x => x !== k) : [...this.form.study_days, k]; },
-        dayList() {
-            const names = this.days.filter(d => this.form.study_days.includes(d.k)).map(d => d.l);
-            return names.length ? (names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0]) : '...';
-        },
-        monthLabel() {
-            if (!this.form.goal_month) return '...';
-            const [y, m] = this.form.goal_month.split('-').map(Number);
-            return new Date(y, m - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-        },
-        async submitQuiz() {
-            this.busy = true; this.quizError = '';
-            try {
-                const res = await fetch(cfg.urls.quiz, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': cfg.csrf }, body: JSON.stringify({ answers: this.quizAnswers }) });
-                const d = await res.json();
-                if (!res.ok) throw new Error();
-                this.quizResults = d.results;
-                if (d.passed) { this.quizPassed = true; this.markDone('quiz'); }
-                else { this.quizError = Object.values(d.results).filter(r => !r.correct).length + ' to fix. Change those answers and check again.'; }
-            } catch (e) { this.quizError = 'Could not check right now. Try again.'; }
-            this.busy = false;
-        },
-        async commit() {
-            this.busy = true; this.commitError = '';
-            try {
-                const res = await fetch(cfg.urls.complete, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': cfg.csrf }, body: JSON.stringify(this.form) });
-                const d = await res.json().catch(() => ({}));
-                if (!res.ok || !d.ok) {
-                    this.commitError = d.error || (d.errors ? Object.values(d.errors).flat()[0] : 'Could not save. Try again.');
-                } else {
-                    const first = !this.completed;
-                    this.completed = true; this.markDone('commit');
-                    if (first) { this.celebrate = true; this.confetti(); } else { this.commitError = ''; alert('Your commitment was updated.'); }
-                }
-            } catch (e) { this.commitError = 'No connection. Try again.'; }
-            this.busy = false;
-        },
-        async openLetter() {
-            const res = await fetch(cfg.urls.letter, { method: 'POST', headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': cfg.csrf } });
-            const d = await res.json().catch(() => ({}));
-            if (d.ok) this.letterText = d.why;
-        },
-        confetti() {
-            const box = this.$refs.confetti, colors = ['#14b8a6', '#2dd4bf', '#fbbf24', '#f472b6', '#60a5fa', '#a78bfa', '#ffffff'];
-            for (let i = 0; i < 90; i++) {
-                const p = document.createElement('i');
-                p.style.left = Math.random() * 100 + 'vw';
-                p.style.background = colors[i % colors.length];
-                p.style.animationDuration = (2.2 + Math.random() * 2.2) + 's';
-                p.style.animationDelay = (Math.random() * .6) + 's';
-                p.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
-                box.appendChild(p);
-            }
-            setTimeout(() => { box.innerHTML = ''; }, 5500);
-        },
-    };
-}
-</script>
-@endpush

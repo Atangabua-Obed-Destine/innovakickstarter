@@ -222,12 +222,13 @@ class TodayAndGuidesTest extends TestCase
     {
         $this->oriented();
         $this->actingAs($this->fellow);
-        $guideOpen = 'x-data="{ open: true }" x-show="open" x-cloak';
+        FellowPrompt::create(['fellow_id' => $this->fellow->id, 'key' => 'welcome', 'seen_at' => now()]);
+        $guideOpen = 'id="guide" data-auto';
         $daily = 'id="today-window-title"';
 
         // First visit: the guide, and no daily window (the list is right behind it).
         $this->get(route('dashboard'))->assertOk()->assertSee('id="today"', false)->assertSee($guideOpen, false)->assertDontSee($daily, false);
-        $this->get(route('dashboard'))->assertDontSee($guideOpen, false)->assertDontSee($daily, false)->assertSee('How your dashboard works');
+        $this->get(route('dashboard'))->assertDontSee($guideOpen, false)->assertDontSee($daily, false)->assertSee('id="guide"', false);
 
         // Next day: the daily window, once.
         $this->travel(1)->days();
@@ -249,7 +250,7 @@ class TodayAndGuidesTest extends TestCase
         $this->get(route('curriculum.activity.show', $this->lesson))->assertOk()->assertDontSee('id="today-window-title"', false);
 
         app(AnnouncementService::class)->send(null, 'fellow', (string) $this->fellow->id, 'Hello', 'Read this.');
-        $this->get(route('dashboard'))->assertSee('id="team-message-title"', false)->assertDontSee('x-data="{ open: true }" x-show="open" x-cloak', false);
+        $this->get(route('dashboard'))->assertSee('id="team-message-title"', false)->assertDontSee('id="guide" data-auto', false);
         $this->assertFalse(FellowPrompt::where('key', 'guide:dashboard')->exists(), 'The guide waits for the next page.');
     }
 
@@ -263,12 +264,10 @@ class TodayAndGuidesTest extends TestCase
     public function test_the_dashboard_says_what_a_notification_is_about(): void
     {
         \App\Models\Notification::send($this->fellow, 'system', 'Your work was reviewed', 'Read the feedback and send it again.', ['action_url' => url('/curriculum'), 'action_label' => 'See feedback']);
-        $html = $this->actingAs($this->fellow)->get(route('dashboard'))->assertOk()->getContent();
-        $card = substr($html, strpos($html, '<!-- Notifications -->') ?: 0);
-        $this->assertStringContainsString('Your work was reviewed', $card);
-        $this->assertStringContainsString('See feedback', $card);
+        $html = $this->actingAs($this->fellow)->get(route('dashboard'))->assertOk()->assertSee('Your work was reviewed')->assertSee('Read the feedback and send it again.')->getContent();
+        $this->get(route('notifications.index'))->assertOk()->assertSee('Your work was reviewed')->assertSee(url('/curriculum'), false);
         $this->assertStringNotContainsString('Log Activity', $html);
-        foreach (['app.webmanifest', 'install-card', 'Install the app'] as $part) {
+        foreach (['app.webmanifest', 'data-app-install', 'Install the app'] as $part) {
             $this->assertStringContainsString($part, $html, 'A fellow can install the portal as an app.');
         }
     }

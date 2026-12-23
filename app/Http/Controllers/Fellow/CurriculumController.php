@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\FellowCurriculumProgress;
 use App\Models\Track;
 use App\Models\TrackCurriculumActivity;
+use App\Models\User;
 use App\Services\AccountabilityService;
 use App\Services\CurriculumService;
 use App\Services\StreakService;
@@ -85,48 +86,6 @@ class CurriculumController extends Controller
         // Get full dashboard data
         $dashboard = $this->curriculumService->getFellowCurriculumDashboard($fellow, $track);
 
-        // Get streak summary
-        $streakSummary = $this->streakService->getStreakSummary($fellow, $track);
-
-        // Get accountability partner
-        $partner = $this->accountabilityService->getPartner($fellow, $track);
-
-        // Peer reviews waiting for me
-        $peerReviews = $this->curriculumService->getPeerReviewsForFellow($fellow, $track);
-
-        // Leaderboard: Top 5 fellows in this track based on their track score
-        $leaderboard = \App\Models\User::whereHas('fellowTracks', fn($q) => $q->where('track_id', $track->id))
-            ->with(['fellowTracks' => fn($q) => $q->where('track_id', $track->id)])
-            ->get()
-            ->sortByDesc(fn($u) => $u->fellowTracks->first()->score ?? 0)
-            ->take(5);
-
-        // Determine Active Milestone
-        $activeMilestone = null;
-        if (isset($dashboard['milestones'])) {
-            foreach ($dashboard['milestones'] as $milestone) {
-                $msActivities = $milestone->curriculumActivities ?? collect();
-                if ($msActivities->isEmpty()) continue;
-
-                $msProgress = $dashboard['progress']->whereIn('curriculum_activity_id', $msActivities->pluck('id'));
-                $msCompleted = $msProgress->where('status', 'completed')->count();
-                $msTotal = $msActivities->count();
-
-                $isUnlocked = $milestone->isUnlockedFor($fellow);
-                $isComplete = $msTotal > 0 && $msCompleted === $msTotal;
-
-                if ($isUnlocked && !$isComplete) {
-                    $activeMilestone = $milestone;
-                    break;
-                }
-            }
-            
-            // If all are completed, the active is the last one
-            if (!$activeMilestone && $dashboard['milestones']->isNotEmpty()) {
-                $activeMilestone = $dashboard['milestones']->last();
-            }
-        }
-
         $orientation = app(\App\Services\OrientationService::class);
         $orientationRequired = $orientation->isRequired($fellow, $track);
         $page = app(\App\Services\CurriculumPageService::class);
@@ -153,22 +112,19 @@ class CurriculumController extends Controller
             $nextStep['why'] = $market->whyItMatters($track, $nextStep['activity']);
         }
 
-        return view('fellow.curriculum.index', array_merge($dashboard, [
+        $currentId = $currentIndex === null ? null : (!empty($nextStep['activity']) ? $nextStep['activity']->milestone_id : $milestones->values()[$currentIndex]->id);
+
+        return view('fellow.curriculum.index', [
+            'milestones' => $milestones,
+            'pathwayInfo' => $pathwayInfo,
             'career' => $career,
-            'currentMilestoneId' => $currentIndex !== null ? $milestones->values()[$currentIndex]->id : null,
             'orientationRequired' => $orientationRequired,
             'orientationDone' => $orientation->isComplete($fellow, $track),
             'nextStep' => $nextStep,
-            'classmates' => $page->classmates($fellow, $track, $milestones),
-            'extras' => $page->extras($fellow, $track),
-            'streakSummary' => $streakSummary,
-            'partner' => $partner,
-            'peerReviews' => $peerReviews,
-            'leaderboard' => $leaderboard,
-            'activeMilestone' => $activeMilestone,
             'currentTrack' => $track,
-            'lessonMarks' => app(\App\Services\UnderstandingService::class)->marks($fellow, $track),
-        ]));
+            'road' => app(\App\Services\RoadService::class)->road($fellow, $track, $dashboard, $currentId, $page->classmates($fellow, $track, $milestones),
+                app(\App\Services\UnderstandingService::class)->marks($fellow, $track)),
+        ]);
     }
 
     // ==========================================
@@ -284,7 +240,33 @@ class CurriculumController extends Controller
         $understanding = $started ? app(\App\Services\UnderstandingService::class)->forLesson($fellow, $activity, $progress) : null;
         $changed = $progress?->status === \App\Enums\CurriculumStatus::COMPLETED ? app(\App\Services\GrowthService::class)->changedBy($fellow, $activity) : [];
 
-        return view('fellow.curriculum.activity-show', compact('talk', 'talkFocus', 'talkHistory', 'understanding', 'changed', 'activity', 'progress', 'linkedInterviews', 'interviewStanding', 'reviewPartner', 'lessonSections', 'quickChecks', 'orientationRequired', 'colabUrl', 'sandbox', 'isOpen', 'why', 'stakeholder', 'foundationNeeds', 'glossary', 'squadChapter', 'squad', 'squadWaiting', 'labQuestions'));
+        // Can it be started, and if not, why.
+        [$canStart, $lockReason] = $this->canStart($fellow, $activity, $progress);
+        $desk = app(\App\Services\LessonDeskService::class)->forLesson($fellow, $activity, $progress, compact('understanding', 'canStart'));
+
+        return view('fellow.curriculum.activity-show', compact('desk', 'canStart', 'lockReason', 'talk', 'talkFocus', 'talkHistory', 'understanding', 'changed', 'activity', 'progress', 'linkedInterviews', 'interviewStanding', 'reviewPartner', 'lessonSections', 'quickChecks', 'orientationRequired', 'colabUrl', 'sandbox', 'isOpen', 'why', 'stakeholder', 'foundationNeeds', 'glossary', 'squadChapter', 'squad', 'squadWaiting', 'labQuestions'));
+    }
+
+    /** @return array{0: bool, 1: ?string} can the fellow start this lesson now, and the reason when not */
+    protected function canStart(User $fellow, TrackCurriculumActivity $activity, ?FellowCurriculumProgress $progress): array
+    {
+        if ($progress && $progress->status !== \App\Enums\CurriculumStatus::AVAILABLE && $progress->status !== \App\Enums\CurriculumStatus::LOCKED) {
+            return [false, null];
+        }
+        try {
+            if ($progress?->status !== \App\Enums\CurriculumStatus::LOCKED && $activity->isAvailableFor($fellow)) {
+                return [true, null];
+            }
+
+            return [false, match (true) {
+                !$activity->milestone->isUnlockedFor($fellow) => app(\App\Services\PathwayService::class)->waitsForChoice($fellow, $activity->milestone)
+                    ? 'This chapter comes after your pathway. Choose your pathway on the Curriculum page and complete its chapters first.' : 'It opens when the chapter before it is finished.',
+                !$activity->prerequisitesMet($fellow) => 'It builds on another lesson. Finish that one first.',
+                default => 'It opens when the lesson before it is approved.',
+            }];
+        } catch (\Exception $e) {
+            return [false, null];
+        }
     }
 
     /** All key words of the fellow's track, grouped by the chapter that introduces them. */
@@ -336,7 +318,7 @@ class CurriculumController extends Controller
 
             return redirect()
                 ->route('curriculum.activity.show', $activity)
-                ->with('success', 'Activity started! Good luck.');
+                ->with('success', 'Lesson started. Good luck!');
         } catch (\Exception $e) {
             return redirect()
                 ->back()
@@ -395,12 +377,15 @@ class CurriculumController extends Controller
             return redirect()->route('curriculum.activity.show', $progress->curriculumActivity)
                 ->with('info', 'Your update is already waiting for review. You can send another one after it is reviewed.');
         }
-        $evidenceTypes = $progress->curriculumActivity->evidence_requirements ?? [];
         $lab = $this->labForSubmit($progress);
         // The fellow's last submission, to start from (an update, or a resubmission after "revision needed").
         $current = is_array($progress->evidence) && $progress->evidence ? $progress : null;
 
-        return view('fellow.curriculum.submit', compact('progress', 'evidenceTypes', 'lab', 'isUpdate', 'current'));
+        $marking = app(\App\Services\LessonDeskService::class)->marking($fellow, $progress->curriculumActivity, $progress, $isUpdate ? 'done' : 'back');
+        $sendText = collect(\App\Support\LessonSteps::parse($progress->curriculumActivity->instructions) ?? [])
+            ->first(fn ($s) => $s['kind'] === 'text' && preg_match('/what to submit|submission/i', (string) $s['title']));
+
+        return view('fellow.curriculum.submit', compact('progress', 'lab', 'isUpdate', 'current', 'marking', 'sendText'));
     }
 
     /**
@@ -420,7 +405,7 @@ class CurriculumController extends Controller
         ]));
 
         return redirect()->route('curriculum.activity.show', $progress->curriculumActivity)
-            ->with('error', 'Before you submit this chapter project, ' . implode(' and ', $missing) . '. You will find both in the "Speak like a pro" card on this page.');
+            ->with('error', 'Before you submit this chapter project, ' . implode(' and ', $missing) . '. You find both in the list at the end of this page.');
     }
 
     /** Lab results and the terminal session key for the submit page (null when the activity has no lab). */
@@ -458,6 +443,7 @@ class CurriculumController extends Controller
 
         $validated = $request->validate([
             'evidence_url' => 'nullable|url|max:500',
+            'live_url' => 'nullable|url:http,https|max:500',
             'evidence_text' => 'nullable|string|max:5000',
             'evidence_files' => 'nullable|array|max:5',
             'evidence_files.*' => 'file|max:10240',
@@ -545,6 +531,7 @@ class CurriculumController extends Controller
 
         $data = [
             'evidence_url' => $validated['evidence_url'] ?? null,
+            'live_url' => $validated['live_url'] ?? null,
             'evidence_text' => $validated['evidence_text'] ?? null,
             'evidence_files' => !empty($uploadedFiles) ? $uploadedFiles : null,
             'reflection' => $validated['reflection'] ?? null,
@@ -582,7 +569,7 @@ class CurriculumController extends Controller
             }
 
             return redirect()->route('curriculum.activity.show', $progress->curriculumActivity)
-                ->with('success', 'Update sent for review. Your approved work and points stay as they are until a reviewer accepts it.');
+                ->with('success', 'Your new version is with the reviewers. Your approved work and points stay as they are until one accepts it.');
         }
 
         try {
@@ -596,7 +583,7 @@ class CurriculumController extends Controller
 
             return redirect()
                 ->route('curriculum.activity.show', $progress->curriculumActivity)
-                ->with('success', 'Activity submitted for review!');
+                ->with('success', 'Sent. You get a message when your work is reviewed.');
         } catch (\Exception $e) {
             return redirect()
                 ->back()
@@ -700,8 +687,12 @@ class CurriculumController extends Controller
     {
         $fellow = Auth::user();
         $badges = $fellow->badges()->orderBy('earned_at', 'desc')->get();
+        $track = request()->attributes->get('activeTrack')?->track ?? $fellow->primaryTrack?->track;
+        // The wall shows what is earned and, in the same row, what comes next: the chapters of the fellow's own road.
+        $chapters = $track ? collect(app(\App\Services\HomeService::class)->chapter($fellow, $track)['chapters'] ?? []) : collect();
+        $streak = $track ? \App\Models\FellowStreak::where('fellow_id', $fellow->id)->where('track_id', $track->id)->first() : null;
 
-        return view('fellow.curriculum.badges', compact('badges'));
+        return view('fellow.curriculum.badges', compact('badges', 'chapters', 'streak'));
     }
 
     /**

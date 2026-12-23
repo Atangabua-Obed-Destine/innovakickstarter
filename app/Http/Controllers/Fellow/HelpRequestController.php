@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers\Fellow;
 
+use App\Enums\CurriculumStatus;
 use App\Http\Controllers\Controller;
+use App\Models\FellowCurriculumProgress;
 use App\Models\FellowTrack;
 use App\Models\HelpRequest;
 use App\Models\Notification;
 use App\Models\TrackCurriculumActivity;
 use App\Models\User;
 use App\Services\FellowActivityService;
+use App\Services\MentorService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -17,7 +20,16 @@ class HelpRequestController extends Controller
 {
     public function index(Request $request)
     {
-        return view('fellow.help.index', ['requests' => HelpRequest::where('fellow_id', $request->user()->id)->with('activity:id,title', 'answerer:id,name')->latest()->get()]);
+        $fellow = $request->user();
+        $track = ($request->attributes->get('activeTrack') ?? $fellow->primaryTrack)?->track;
+        $lesson = $track ? FellowCurriculumProgress::where('fellow_id', $fellow->id)->whereIn('status', [CurriculumStatus::IN_PROGRESS->value, CurriculumStatus::REJECTED->value])
+            ->whereHas('curriculumActivity', fn ($q) => $q->where('track_id', $track->id))->with('curriculumActivity:id,title')->latest('updated_at')->first()?->curriculumActivity : null;
+
+        return view('fellow.help.index', [
+            'requests' => HelpRequest::where('fellow_id', $fellow->id)->with('activity:id,title', 'answerer:id,name')->latest()->get(),
+            'about' => $lesson ? $lesson->only(['id', 'title']) : null,
+            'mentor' => $track ? app(MentorService::class)->persona($track) : null,
+        ]);
     }
 
     public function store(Request $request)

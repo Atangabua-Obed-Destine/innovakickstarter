@@ -1,52 +1,26 @@
 {{--
-    "Ask a human". Inline form, or a modal opened from anywhere with:
+    Ask a person from the team. In the page, or as a window opened from anywhere with
     $dispatch('ask-human', { question: '...', activity_id: '...', step_key: '...' })
     @param bool $inline
+    @param array|null $about  id and title of the lesson the question may be about (only in the page)
 --}}
-@php $inline = $inline ?? false; @endphp
-@once
-@push('scripts')
-<script>
-function askHuman(cfg) {
-    return {
-        open: cfg.inline, question: '', activityId: null, stepKey: null, busy: false, sent: '', error: '',
-        show(d) { this.question = (d && d.question) || ''; this.activityId = (d && d.activity_id) || null; this.stepKey = (d && d.step_key) || null; this.sent = ''; this.error = ''; this.open = true;
-            this.$nextTick(() => this.$refs.q && this.$refs.q.focus()); },
-        async send() {
-            this.busy = true; this.error = '';
-            try {
-                const res = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': cfg.csrf },
-                    body: JSON.stringify({ question: this.question, activity_id: this.activityId, step_key: this.stepKey }) });
-                const d = await res.json().catch(() => ({}));
-                if (res.ok && d.ok) { this.sent = d.message; this.question = ''; if (cfg.inline) setTimeout(() => window.location.reload(), 900); }
-                else this.error = d.error || (d.errors ? Object.values(d.errors).flat()[0] : 'Could not send. Try again.');
-            } catch (e) { this.error = 'No connection. Try again.'; }
-            this.busy = false;
-        },
-    };
-}
-</script>
-@endpush
-@endonce
-<div x-data="askHuman(@js(['url' => route('help.store'), 'csrf' => csrf_token(), 'inline' => $inline]))" @ask-human.window="show($event.detail)">
-    <div x-show="open" x-cloak @keydown.escape.window="if (!{{ $inline ? 'true' : 'false' }}) open = false"
-         class="{{ $inline ? 'mt-4' : 'fixed inset-0 flex items-center justify-center p-4' }}" style="{{ $inline ? '' : 'z-index: 85; background: rgba(3,7,18,.75);' }}">
-        <div class="{{ $inline ? '' : 'card p-6 w-full max-w-lg' }}" @click.stop>
-            @unless($inline)
-                <div class="flex items-center justify-between">
-                    <h3 class="text-white font-semibold text-lg">🙋 Ask a human</h3>
-                    <button type="button" class="text-dark-400 hover:text-white text-xl" @click="open = false" aria-label="Close">×</button>
-                </div>
-                <p class="text-dark-400 text-sm mt-1">A person from the I-NNOVA team will answer, usually within a day. You'll get a notification.</p>
-            @endunless
-            <textarea x-ref="q" x-model="question" rows="5" maxlength="2000" class="w-full mt-3 bg-dark-800 border border-dark-600 rounded-lg px-4 py-2.5 text-white placeholder-dark-500 focus:border-primary-500"
-                      placeholder="What are you trying to do? What did you try? What happened (copy any error message)?"></textarea>
-            <p class="text-amber-300 text-sm mt-2" x-show="error" x-text="error"></p>
-            <p class="text-green-400 text-sm mt-2" x-show="sent" x-text="sent"></p>
-            <div class="flex items-center justify-between gap-3 mt-3">
-                <a href="{{ route('help.index') }}" class="text-primary-400 hover:text-primary-300 text-sm">My questions and answers →</a>
-                <button type="button" class="btn-primary" :disabled="busy || question.trim().length < 15" @click="send()" x-text="busy ? 'Sending...' : 'Send to the team'"></button>
-            </div>
-        </div>
+@php
+    $inline = $inline ?? false; $id = $inline ? 'ask-in' : 'ask-win';
+    $eg = ['tone-ds' => 'group my sales by branch', 'tone-cy' => 'find the failed logins in the log file', 'tone-cl' => 'connect to my server with SSH', 'tone-se' => 'put my page online'][\App\Support\Portal::tone((request()->attributes->get('activeTrack') ?? auth()->user()->primaryTrack)?->track?->name)];
+@endphp
+<div x-data="askperson({{ Js::from(['url' => route('help.store'), 'csrf' => csrf_token(), 'inline' => $inline, 'about' => $inline ? ($about ?? null) : null]) }})" @unless($inline) @ask-human.window="show($event.detail)" @endunless>
+    @unless($inline)<dialog class="win askwin" x-ref="win" aria-labelledby="{{ $id }}-t" @click="if ($event.target === $el) $el.close()">
+        <div class="box__head"><h2 id="{{ $id }}-t">Ask a person</h2><button type="button" class="end" @click="$refs.win.close()" aria-label="Close">@include('portal.i', ['i' => 'x'])</button></div>@endunless
+    <div class="askin" x-show="!sent">
+        @unless($inline)<p class="muted">Somebody from the team answers, usually within a day. You get a message.</p>@endunless
+        @if($inline && ($about ?? null))<label class="tick"><input type="checkbox" x-model="on"><span>It is about my lesson "{{ $about['title'] }}"</span></label>@endif
+        <label><b>What do you want to do?</b><textarea class="field" rows="2" x-ref="want" x-model="want" maxlength="1200" placeholder="For example: {{ $eg }}"></textarea></label>
+        <label><b>What did you try?</b><textarea class="field" rows="2" x-model="tried" maxlength="600" placeholder="The steps, or the part of the lesson"></textarea></label>
+        <label><b>What do you see?</b><textarea class="field" rows="2" x-model="saw" maxlength="600" placeholder="The error message, copied exactly"></textarea></label>
+        <p class="tells is-no" x-show="error" x-cloak role="alert">@include('portal.i', ['i' => 'alert'])<span x-text="error"></span></p>
+        <div class="acts"><button type="button" class="b b--main" @click="send()" :disabled="busy || text.length < 15" x-text="busy ? 'Sending…' : 'Send to the team'"></button>
+            @unless($inline)<a class="text-link" href="{{ route('help.index') }}">My questions and answers</a>@endunless</div>
     </div>
+    <div class="empty" x-show="sent" x-cloak role="status"><span class="empty__kick">@include('landing.kick', ['id' => $id])</span><h3>It is with the team</h3><p x-text="sent"></p>@unless($inline)<div class="acts acts--mid"><button type="button" class="b" @click="$refs.win.close()">Go on</button></div>@endunless</div>
+    @unless($inline)</dialog>@endunless
 </div>

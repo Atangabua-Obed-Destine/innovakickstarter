@@ -85,7 +85,7 @@
                         <tr class="hover:bg-dark-800/30 transition-colors">
                             <td class="px-6 py-4">
                                 <div class="flex items-center gap-3">
-                                    <img src="{{ $user->avatar }}" alt="{{ $user->name }}" class="w-10 h-10 rounded-full">
+                                    @if($user->avatar)<img src="{{ $user->avatar }}" alt="" class="w-10 h-10 rounded-full object-cover">@else<span class="w-10 h-10 rounded-full bg-primary-600/20 text-primary-300 flex items-center justify-center text-sm font-semibold flex-shrink-0">{{ $user->initials }}</span>@endif
                                     <div>
                                         <p class="font-medium text-white">{{ $user->name }}</p>
                                         <p class="text-xs text-dark-400">{{ $user->email }}</p>

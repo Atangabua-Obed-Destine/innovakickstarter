@@ -1,179 +1,96 @@
+{{-- Speak like a pro: one next step, the ladder of workplace skills, and how the fellow's own speaking and words grow. --}}
 @extends('layouts.app')
+
 @section('title', 'Speak like a pro')
-@section('content')
-@include('fellow.language._styles')
+
 @php
     $g = $growth;
     $labels = $content['rating_labels'] ?? [];
-    $maxWeek = max(1, collect($g['weeks'])->max('owned'));
-    $nextChapter = collect($g['chapters'])->first(fn ($c) => $c['reached'] && !$c['unlocked']);
+    $most = max(1, collect($g['weeks'])->max('owned'));
+    [$near, $far] = $g['chapters']->partition(fn ($c) => $c['reached']);
+    $here = $near->first(fn ($c) => !$c['unlocked']);
+    $now = $far->first();
+    // The first two sentences; the whole text is in the guide.
+    $lead = implode(' ', array_slice(preg_split('/(?<=[.!?])\s+/u', trim($content['intro'] ?? '')), 0, 2));
+    $share = fn ($c) => ($c['check_passed'] ? 1 : 0) + ($c['spoken'] || !$c['moment'] ? 1 : 0) + ($c['own_percent'] >= $settings['own_percent'] ? 1 : 0);
 @endphp
-<div class="max-w-5xl mx-auto space-y-5">
-    <div class="flex flex-wrap items-end justify-between gap-3">
+
+@section('content')
+<div class="page">
+    <header class="ph"><div><h1>{{ $content['title'] ?? 'Speak like a pro' }}</h1><p>{{ $lead }}</p></div>
+        <div class="ph__go"><a class="b" href="{{ route('language.guide') }}">@include('portal.i', ['i' => 'book'])How professionals talk</a><a class="b" href="{{ route('language.words') }}">@include('portal.i', ['i' => 'words'])Word bank</a></div></header>
+
+    <div class="two">
         <div>
-            <p class="sp-label">{{ $track->name }}</p>
-            <h1 class="text-2xl font-bold text-white">🎙️ {{ $content['title'] ?? 'Speak like a pro' }}</h1>
-            <p class="text-dark-400 mt-1" style="max-width: 46rem;">{{ $content['intro'] ?? '' }}</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-            <a href="{{ route('language.guide') }}" class="sp-btn-ghost">📖 How professionals talk</a>
-            <a href="{{ route('language.words') }}" class="sp-btn-ghost">📚 Word bank</a>
-        </div>
-    </div>
+            <section class="box pick">
+                <div class="pick__in"><p class="pick__s">{{ $next['small'] }}</p><h2>{{ $next['title'] }}</h2><p class="muted">{{ $next['why'] }}</p>
+                    <div class="acts"><a class="b b--main b--l" href="{{ $next['url'] }}">{{ $next['cta'] }}</a></div></div>
+                <span class="pick__k">@include('landing.kick', ['id' => 'pro', 'full' => true])</span>
+            </section>
 
-    {{-- The four numbers that show real growth --}}
-    <div class="sp-grid">
-        <div class="sp-card sp-card-accent">
-            <p class="sp-label">Words you own</p>
-            <p class="sp-kpi mt-1">{{ $g['owned'] }} <small>of {{ $g['total'] }}</small></p>
-            <div class="sp-bar mt-2"><span style="width: {{ $g['total'] ? round(100 * $g['owned'] / $g['total']) : 0 }}%"></span></div>
-            <p class="sp-muted mt-2">{{ $g['owned_this_week'] ? '+' . $g['owned_this_week'] . ' this week. ' : '' }}{{ $g['learning'] }} more on the way.</p>
-        </div>
-        <div class="sp-card">
-            <p class="sp-label">Real job adverts</p>
-            <p class="sp-kpi mt-1">{{ $g['advert_percent'] }}%</p>
-            <div class="sp-bar sp-bar-amber mt-2"><span style="width: {{ $g['advert_percent'] }}%"></span></div>
-            <p class="sp-muted mt-2">of the professional words that {{ $advertsTotal ?: 'real' }} entry-level job adverts use, weighted by how often they use them. You own {{ $g['advert_owned'] }} of {{ $g['advert_words'] }}.</p>
-        </div>
-        <div class="sp-card">
-            <p class="sp-label">Workplace skills unlocked</p>
-            <p class="sp-kpi mt-1">{{ $g['unlocked'] }} <small>of {{ count($g['chapters']) }}</small></p>
-            <p class="sp-muted mt-2">A skill unlocks when you pass the chapter's key-word check, speak its workplace moment, and own {{ $settings['own_percent'] }}% of its words.</p>
-        </div>
-        <div class="sp-card">
-            <p class="sp-label">Times you've spoken</p>
-            <p class="sp-kpi mt-1">{{ $g['speeches'] }}</p>
-            <p class="sp-muted mt-2">Every spoken moment is rated on the same six-part standard, so you can see yourself improve.</p>
-        </div>
-    </div>
-
-    {{-- Today --}}
-    <div class="sp-card sp-card-accent flex flex-wrap items-center justify-between gap-4">
-        <div>
-            <p class="text-white font-semibold text-lg">
-                @if($dailyLeft > 0) 🔤 Today's words: {{ $dailyLeft }} to go @else ✅ Today's words are done @endif
-            </p>
-            <p class="sp-muted mt-1">A few words a day, every day. Each time a word comes back, the question goes deeper: what it means, then how to use it, then when to choose it, then how a professional says it.</p>
-        </div>
-        @if($dailyLeft > 0)
-            <a href="{{ route('language.practice') }}" class="btn btn-primary">Practise now</a>
-        @elseif($nextChapter)
-            <a href="{{ route('language.moment', $nextChapter['chapter']) }}" class="btn btn-secondary">Practise speaking</a>
-        @endif
-    </div>
-
-    {{-- Chapters: the ladder of workplace skills --}}
-    <div class="sp-card">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 class="text-white font-semibold text-lg">Your ladder of workplace skills</h2>
-            <p class="sp-muted">Before each chapter project: pass the key-word check ({{ $settings['pass_percent'] }}%) and speak the moment once.</p>
-        </div>
-        @foreach($g['chapters'] as $c)
-            <div class="sp-row" style="{{ $c['reached'] ? '' : 'opacity: .55;' }}">
-                <div>
-                    <p class="sp-label">Chapter {{ $c['label'] }}</p>
-                    <p class="text-white font-medium">{{ $c['unlocked'] ? '🏅' : ($c['reached'] ? '🎯' : '🔒') }} {{ $c['capability'] ?? $c['title'] }}</p>
-                    @if($c['unlocked'])<span class="sp-pill sp-pill-ok mt-1">Unlocked</span>@endif
-                </div>
-                <div>
-                    <p class="sp-muted">Words: <b class="text-white">{{ $c['owned'] }}</b> of {{ $c['words'] }} owned</p>
-                    <div class="sp-bar mt-1"><span style="width: {{ $c['own_percent'] }}%"></span></div>
-                </div>
-                <div>
-                    @if(!$c['reached'])
-                        <span class="sp-pill sp-pill-lock">🔒 Key-word check</span>
-                    @elseif($c['check_passed'])
-                        <span class="sp-pill sp-pill-ok">✓ Check {{ $c['best_percent'] }}%</span>
-                        <a href="{{ route('language.check', $c['chapter']) }}" class="sp-muted" style="margin-left: 6px;">retake</a>
-                    @else
-                        <a href="{{ route('language.check', $c['chapter']) }}" class="sp-btn-sm">Take the check{{ $c['best_percent'] !== null ? ' (best ' . $c['best_percent'] . '%)' : '' }}</a>
-                    @endif
-                </div>
-                <div>
-                    @if(!$c['moment'])
-                        <span class="sp-muted">No spoken moment</span>
-                    @elseif(!$c['reached'])
-                        <span class="sp-pill sp-pill-lock">🔒 {{ $c['moment']['title'] }}</span>
-                    @elseif($c['spoken'])
-                        <a href="{{ route('language.moment', $c['chapter']) }}" class="sp-pill sp-pill-ok">✓ {{ $c['moment']['title'] }}: {{ $labels[(string) max(1, (int) round($c['best_speech']))] ?? '' }}</a>
-                    @else
-                        <a href="{{ route('language.moment', $c['chapter']) }}" class="sp-btn-sm">🎙️ {{ $c['moment']['title'] }}</a>
-                    @endif
-                </div>
-            </div>
-        @endforeach
-    </div>
-
-    <div class="grid gap-5" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
-        {{-- Words owned over time --}}
-        <div class="sp-card">
-            <h2 class="text-white font-semibold">Words you own, week by week</h2>
-            <p class="sp-muted mt-1">A word counts as yours when you get it right on two different days, or get it right and use it well when you speak.</p>
-            <div class="sp-chart mt-4">
-                @foreach($g['weeks'] as $w)
-                    <div><i>{{ $w['owned'] }}</i><b style="height: {{ max(2, round(90 * $w['owned'] / $maxWeek)) }}%"></b><span>{{ $w['label'] }}</span></div>
-                @endforeach
-            </div>
-        </div>
-
-        {{-- Speaking: first vs latest --}}
-        <div class="sp-card">
-            <h2 class="text-white font-semibold">How you speak: first time vs now</h2>
-            @if(!$g['first_speech'])
-                <p class="sp-muted mt-2">Speak your first workplace moment to see your starting point. Everyone starts somewhere; what matters is the line going up.</p>
-            @else
-                <p class="sp-muted mt-1">Grey: your first moment. Colour: {{ $g['latest_speech'] ? 'your latest' : 'speak again to compare' }}. Each part is rated 1 to 4.</p>
-                <div class="sp-dims mt-3">
-                    @foreach($g['speaking'] as $d)
-                        @php $now = $d['latest'] ?? $d['first']; @endphp
-                        <div class="sp-dim">
-                            <span>{{ $d['label'] }}</span>
-                            <div class="sp-dots">@for($i = 1; $i <= 4; $i++)<span class="{{ $i <= $now ? 'on' : ($i <= $d['first'] ? 'first' : '') }}"></span>@endfor</div>
-                            <span class="{{ $d['latest'] !== null && $d['latest'] > $d['first'] ? 'text-green-400' : 'text-dark-400' }}">{{ $d['latest'] !== null && $d['latest'] !== $d['first'] ? ($d['latest'] > $d['first'] ? '+' : '') . ($d['latest'] - $d['first']) : '' }}</span>
-                        </div>
+            <section>
+                <h2 class="h2">Your ladder of workplace skills</h2>
+                <p class="muted small-t" style="margin:2px 0 12px">Each chapter gives you one. It is yours when you pass the word check, say it out loud, and own {{ $settings['own_percent'] }}% of its words.</p>
+                <div class="box ladder">
+                    @foreach($near as $c)
+                        <details {{ $here && $here['chapter'] === $c['chapter'] ? 'open' : '' }} class="{{ $c['unlocked'] ? 'is-done' : '' }}">
+                            <summary><i class="ladder__i">@include('portal.i', ['i' => $c['unlocked'] ? 'check' : 'target'])</i><span class="ladder__t"><small>Chapter {{ $c['label'] }}</small><b>{{ $c['capability'] ?? $c['title'] }}</b></span>
+                                <span class="pips" role="img" aria-label="{{ $share($c) }} of 3 done">@for($k = 0; $k < 3; $k++)<u class="{{ $k < $share($c) ? 'is-on' : '' }}"></u>@endfor</span>@include('portal.i', ['i' => 'down', 'ic' => 'turn'])</summary>
+                            <ul class="ladder__in">
+                                <li>@include('portal.i', ['i' => $c['check_passed'] ? 'check' : 'target', 'ic' => $c['check_passed'] ? 'is-ok' : ''])<span><b>Word check</b><small>{{ $c['best_percent'] !== null ? 'Your best: ' . $c['best_percent'] . '%.' : 'Ten questions on the words of this chapter.' }} You need {{ $settings['pass_percent'] }}%.</small></span><a class="{{ $c['check_passed'] ? 'text-link' : 'b' }}" href="{{ route('language.check', $c['chapter']) }}">{{ $c['check_passed'] ? 'Again' : ($c['best_percent'] !== null ? 'Try again' : 'Take it') }}</a></li>
+                                @if($c['moment'])<li>@include('portal.i', ['i' => $c['spoken'] ? 'check' : 'mic', 'ic' => $c['spoken'] ? 'is-ok' : ''])<span><b>{{ $c['moment']['title'] }}</b><small>{{ $c['spoken'] ? 'Said out loud. Your best: ' . mb_strtolower($labels[(string) max(1, (int) round($c['best_speech']))] ?? '') . '.' : 'Say it out loud, once is enough.' }}</small></span><a class="{{ $c['spoken'] ? 'text-link' : 'b' }}" href="{{ route('language.moment', $c['chapter']) }}">{{ $c['spoken'] ? 'Again' : 'Speak' }}</a></li>@endif
+                                <li>@include('portal.i', ['i' => $c['own_percent'] >= $settings['own_percent'] ? 'check' : 'words', 'ic' => $c['own_percent'] >= $settings['own_percent'] ? 'is-ok' : ''])<span><b>{{ $c['owned'] }} of {{ $c['words'] }} words are yours</b><span class="meter" style="--v: {{ $c['own_percent'] }}%"><i></i></span></span><a class="text-link" href="{{ route('language.words', ['chapter' => $c['chapter']]) }}">See them</a></li>
+                            </ul>
+                        </details>
                     @endforeach
+                    @if($now)
+                        <details class="is-far"><summary><i class="ladder__i">@include('portal.i', ['i' => 'lock'])</i><span class="ladder__t"><small>Chapter {{ $now['label'] }}, opens when you get there</small><b>{{ $now['capability'] ?? $now['title'] }}</b></span>@if($far->count() > 1)<span class="faint">{{ $far->count() - 1 }} more</span>@include('portal.i', ['i' => 'down', 'ic' => 'turn'])@endif</summary>
+                            @if($far->count() > 1)<ul class="ladder__far">@foreach($far->slice(1) as $c)<li><small>Chapter {{ $c['label'] }}</small>{{ $c['capability'] ?? $c['title'] }}</li>@endforeach</ul>@endif</details>
+                    @endif
                 </div>
-                @if($g['latest_speech'])
-                    <div class="flex flex-wrap gap-4 mt-4 sp-muted">
-                        @if($g['first_speech']->wpm && $g['latest_speech']->wpm)<span>Pace: {{ $g['first_speech']->wpm }} → <b class="text-white">{{ $g['latest_speech']->wpm }}</b> words/min</span>@endif
-                        @if($g['first_speech']->mode === 'voice' && $g['latest_speech']->mode === 'voice')<span>Filler words: {{ $g['first_speech']->fillers }} → <b class="text-white">{{ $g['latest_speech']->fillers }}</b></span>@endif
-                    </div>
-                    <details class="mt-3">
-                        <summary class="text-primary-300 text-sm" style="cursor: pointer;">Read your first and latest side by side</summary>
-                        <div class="grid gap-3 mt-3" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
-                            <div><p class="sp-label">First · {{ $g['first_speech']->created_at->format('j M') }}</p><p class="sp-quote mt-1">{{ $g['first_speech']->transcript }}</p></div>
-                            <div><p class="sp-label">Latest · {{ $g['latest_speech']->created_at->format('j M') }}</p><p class="sp-quote sp-quote-strong mt-1">{{ $g['latest_speech']->transcript }}</p></div>
-                        </div>
-                    </details>
+            </section>
+
+            <section class="box box__in">
+                <h2 class="h2">How you speak{{ $g['latest_speech'] ? ': your first time and now' : '' }}</h2>
+                @if(!$g['first_speech'])
+                    <p class="muted" style="margin-top:4px">Say your first workplace moment and you see your starting point here: six parts, each from 1 to 4. Everybody starts low somewhere.</p>
+                @else
+                    <ul class="rateds rateds--two">@foreach($g['speaking'] as $d)@php $v = $d['latest'] ?? $d['first']; $up = $d['latest'] !== null ? $d['latest'] - $d['first'] : 0; @endphp
+                        @if($v !== null)<li><span>{{ $d['label'] }}</span><i role="img" aria-label="{{ $v }} of 4{{ $up ? ', ' . $d['first'] . ' the first time' : '' }}">@for($n = 1; $n <= 4; $n++)<u class="{{ $n <= $v ? ($n > $d['first'] ? 'is-new' : 'is-on') : ($n <= $d['first'] ? 'is-was' : '') }}"></u>@endfor</i><small class="{{ $up > 0 ? 'is-up' : '' }}">{{ $up > 0 ? "+{$up}" : ($up < 0 ? $up : $labels[(string) $v] ?? '') }}</small></li>@endif
+                    @endforeach</ul>
+                    @if($g['latest_speech'])
+                        <p class="tells">@include('portal.i', ['i' => 'mic'])<span>You have spoken {{ $g['speeches'] }} times.@if($g['first_speech']->wpm && $g['latest_speech']->wpm) Your pace went from {{ $g['first_speech']->wpm }} to {{ $g['latest_speech']->wpm }} words a minute{{ $g['first_speech']->mode === 'voice' && $g['latest_speech']->mode === 'voice' ? ", filler words from {$g['first_speech']->fillers} to {$g['latest_speech']->fillers}" : '' }}.@endif</span></p>
+                        <details class="fold-in"><summary class="text-link">Read your first and your latest side by side</summary><div class="sayings sayings--two">
+                            <p class="saying"><small>{{ $g['first_speech']->created_at->format('j F') }}</small>{{ $g['first_speech']->transcript }}</p><p class="saying is-strong"><small>{{ $g['latest_speech']->created_at->format('j F') }}</small>{{ $g['latest_speech']->transcript }}</p></div></details>
+                    @endif
                 @endif
-            @endif
-        </div>
-    </div>
-
-    <div class="grid gap-5" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
-        {{-- Words employers use most --}}
-        <div class="sp-card">
-            <h2 class="text-white font-semibold">The words employers use most</h2>
-            <p class="sp-muted mt-1">From {{ $advertsTotal ?: 'real' }} real entry-level job adverts (US, UK, remote and Africa). Green ones are already yours.</p>
-            <div class="flex flex-wrap gap-2 mt-3">
-                @foreach($g['top_advert_words'] as $w)
-                    <span class="sp-chip {{ $w['owned'] ? 'owned' : '' }}">{{ $w['owned'] ? '✓' : '' }} {{ $w['term'] }} <span class="text-dark-500">· {{ $w['adverts'] }}</span></span>
-                @endforeach
-            </div>
+            </section>
         </div>
 
-        {{-- Reviewers --}}
-        <div class="sp-card">
-            <h2 class="text-white font-semibold">What reviewers say about your communication</h2>
-            @if($g['reviewed']['average'] === null)
-                <p class="sp-muted mt-2">Every chapter project is scored on communication by a reviewer ({{ $g['reviewed']['total'] }} projects). Your scores will appear here: they are the proof employers trust most.</p>
-            @else
-                <p class="sp-kpi mt-1">{{ $g['reviewed']['average'] }}<small>/100 average</small></p>
-                <ul class="sp-list mt-2">
-                    @foreach($g['reviewed']['scores'] as $s)<li>{{ $s['title'] }}: <b class="text-white">{{ $s['score'] }}</b></li>@endforeach
-                </ul>
+        <aside>
+            <section class="box box__in">
+                <h2 class="h2">Words that are yours</h2>
+                <p class="big-n"><b>{{ $g['owned'] }}</b> of {{ $g['total'] }}@if($g['owned_this_week'])<span class="state s-done">+{{ $g['owned_this_week'] }} this week</span>@endif</p>
+                @if($g['owned'])<div class="weeksbar" role="img" aria-label="Words you own, week by week: {{ collect($g['weeks'])->pluck('owned')->implode(', ') }}">@foreach($g['weeks'] as $w)<i style="height: {{ max(3, round(100 * $w['owned'] / $most)) }}%" data-tip="Week of {{ $w['label'] }}: {{ $w['owned'] }}"></i>@endforeach</div>@endif
+                <p class="faint small-t">A word is yours when you get it right on two different days, or once, and then use it well when you speak.{{ $g['learning'] ? " {$g['learning']} more " . ($g['learning'] === 1 ? 'is' : 'are') . ' on the way.' : '' }}</p>
+            </section>
+            @if($g['top_advert_words']->isNotEmpty())
+                <section class="box box__in">
+                    <h2 class="h2">What employers write</h2>
+                    <p class="muted small-t" style="margin-top:4px">From {{ $advertsTotal ?: 'real' }} real adverts for a first job. You own {{ $g['advert_owned'] }} of their {{ $g['advert_words'] }} words.</p>
+                    <div class="wordsaid">@foreach($g['top_advert_words'] as $w)<span class="state {{ $w['owned'] ? 's-done' : '' }}" data-tip="In {{ $w['adverts'] }} adverts">@if($w['owned'])@include('portal.i', ['i' => 'check'])@endif{{ $w['term'] }}</span>@endforeach</div>
+                </section>
             @endif
-        </div>
+            <section class="box box__in">
+                <h2 class="h2">What reviewers say</h2>
+                @if($g['reviewed']['average'] === null)
+                    <p class="muted small-t" style="margin-top:4px">A person scores your communication on every chapter project{{ $g['reviewed']['total'] ? ', ' . $g['reviewed']['total'] . ' in all' : '' }}. Employers trust that most, so those scores come here.</p>
+                @else
+                    <p class="big-n"><b>{{ $g['reviewed']['average'] }}</b> of 100 on average</p>
+                    <ul class="bars">@foreach($g['reviewed']['scores'] as $s)<li><span>{{ $s['title'] }}</span><b>{{ $s['score'] }}</b><i><u style="width: {{ $s['score'] }}%"></u></i></li>@endforeach</ul>
+                @endif
+            </section>
+        </aside>
     </div>
 </div>
 @endsection

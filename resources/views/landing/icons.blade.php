@@ -16,7 +16,7 @@
         ];
     @endphp
     @foreach($lines as $name => $d)
-        <symbol id="i-{{ $name }}" viewBox="0 0 24 24"><path d="{{ $d }}" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-{{ $name }}" viewBox="0 0 24 24"><path d="{{ $d }}" fill="none" stroke="currentColor" style="stroke-width:var(--sw,1.7)" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     @endforeach
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
     <symbol id="i-start" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>

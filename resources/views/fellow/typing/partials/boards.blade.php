@@ -1,39 +1,22 @@
-{{-- This week's typing boards: fastest per league, most improved, most race wins. --}}
-<div class="grid md:grid-cols-3 gap-5">
-    <div class="card p-6">
-        <h3 class="text-white font-semibold">⚡ Fastest this week</h3>
-        @forelse($leagues as $key => $l)
-            @if(!empty($boards['fastest'][$key]))
-                <p class="text-dark-400 text-xs uppercase tracking-wider mt-4">{{ $l['icon'] }} {{ $l['label'] }}</p>
-                <ol class="mt-1 space-y-1">
-                    @foreach($boards['fastest'][$key] as $i => $r)
-                        <li class="flex justify-between text-sm {{ $r['id'] === auth()->id() ? 'text-primary-300 font-semibold' : 'text-dark-200' }}"><span>{{ $i + 1 }}. {{ $r['name'] }}</span><span>{{ $r['wpm'] }} wpm</span></li>
-                    @endforeach
-                </ol>
-            @endif
-        @empty
-        @endforelse
-        @if(empty(array_filter($boards['fastest'] ?? [])))<p class="text-dark-500 text-sm mt-3">Nobody has typed this week yet. Be the first!</p>@endif
+{{-- This week's boards, one at a time: who improved most, the fastest of your own league, and who won races. --}}
+@php
+    $mine = $mine ?? 'bronze';
+    $lists = [
+        'improved' => ['Improved', collect($boards['improved'])->map(fn ($r) => ['name' => $r['name'], 'id' => $r['id'], 'says' => '+' . $r['gain']]), 'Your best this week against where you started. Everybody can win this one.'],
+        'fastest' => ['Fastest', collect($boards['fastest'][$mine] ?? [])->map(fn ($r) => ['name' => $r['name'], 'id' => $r['id'], 'says' => $r['wpm']]), 'Words a minute this week in your league, ' . $leagues[$mine]['label'] . '.'],
+        'wins' => ['Races', collect($boards['wins'])->map(fn ($r) => ['name' => $r['name'], 'id' => $r['id'], 'says' => $r['wins']]), 'Races won in the arena this week.'],
+    ];
+@endphp
+<section class="box" x-data="{ at: 'improved' }">
+    <div class="box__head"><h2>This week</h2></div>
+    <div class="box__in">
+        <div class="tabs-in tabs-in--even" role="group" aria-label="Boards">@foreach($lists as $k => [$name])<button type="button" :class="at === '{{ $k }}' && 'is-on'" :aria-pressed="at === '{{ $k }}'" @click="at = '{{ $k }}'">{{ $name }}</button>@endforeach</div>
+        @foreach($lists as $k => [$name, $rows, $says])
+            <div x-show="at === '{{ $k }}'" @if($k !== 'improved') x-cloak @endif>
+                <p class="faint small-t">{{ $says }}</p>
+                @if($rows->isEmpty())<p class="muted small-t">Nobody yet this week. Be the first.</p>
+                @else<ol class="board">@foreach($rows as $i => $r)<li class="{{ $r['id'] === auth()->id() ? 'is-me' : '' }}"><i>{{ $i + 1 }}</i><span>{{ $r['id'] === auth()->id() ? 'You' : $r['name'] }}</span><b>{{ $r['says'] }}</b></li>@endforeach</ol>@endif
+            </div>
+        @endforeach
     </div>
-    <div class="card p-6">
-        <h3 class="text-white font-semibold">📈 Most improved</h3>
-        <p class="text-dark-500 text-xs">Best this week compared with where you started.</p>
-        <ol class="mt-3 space-y-1">
-            @forelse($boards['improved'] as $i => $r)
-                <li class="flex justify-between text-sm {{ $r['id'] === auth()->id() ? 'text-primary-300 font-semibold' : 'text-dark-200' }}"><span>{{ $i + 1 }}. {{ $r['name'] }}</span><span>+{{ $r['gain'] }} wpm</span></li>
-            @empty
-                <li class="text-dark-500 text-sm">Practise this week to appear here. Every fellow can win this one.</li>
-            @endforelse
-        </ol>
-    </div>
-    <div class="card p-6">
-        <h3 class="text-white font-semibold">🏆 Race wins this week</h3>
-        <ol class="mt-3 space-y-1">
-            @forelse($boards['wins'] as $i => $r)
-                <li class="flex justify-between text-sm {{ $r['id'] === auth()->id() ? 'text-primary-300 font-semibold' : 'text-dark-200' }}"><span>{{ $i + 1 }}. {{ $r['name'] }}</span><span>{{ $r['wins'] }} {{ Str::plural('win', $r['wins']) }}</span></li>
-            @empty
-                <li class="text-dark-500 text-sm">No races won yet this week.</li>
-            @endforelse
-        </ol>
-    </div>
-</div>
+</section>

@@ -17,45 +17,24 @@ class MentorshipPodController extends Controller
         $pod = $user->activeMentorshipPod();
 
         if (!$pod) {
-            return redirect()->route('dashboard')->with('error', 'You are not currently assigned to an active Mentorship Pod.');
+            return redirect()->route('dashboard')->with('error', 'You are not in a pod right now.');
         }
 
         $pod->load(['track', 'lead', 'activeMembers.fellow']);
-        $isLead = $pod->isLead($user);
+        $home = app(\App\Services\HomeService::class);
+        $people = $pod->activeMembers->pluck('fellow')->filter();
+        $done = \App\Models\FellowCurriculumProgress::whereIn('fellow_id', $people->pluck('id'))->where('status', \App\Enums\CurriculumStatus::COMPLETED->value)
+            ->where('completed_at', '>=', now()->startOfWeek())->selectRaw('fellow_id, count(*) as n')->groupBy('fellow_id')->pluck('n', 'fellow_id');
+        $last = \App\Models\TrackFeedEvent::where('track_id', $pod->track_id)->whereIn('fellow_id', $people->where('show_in_track_feed', true)->pluck('id'))
+            ->withCount('kudos')->withExists(['kudos as given_kudos' => fn ($q) => $q->where('fellow_id', $user->id)])->latest()->get()->groupBy('fellow_id')->map->first();
 
-        // Map and rank members
-        $members = $pod->activeMembers->map(function ($member) use ($pod) {
-            $fellow = $member->fellow;
-            // Get the specific track enrollment for this pod
-            $track = \App\Models\FellowTrack::where('fellow_id', $fellow->id)
-                ->where('track_id', $pod->track_id)
-                ->first();
-            
-            return (object) [
-                'id' => $fellow->id,
-                'name' => $fellow->name,
-                'avatar' => $fellow->avatar,
-                'is_lead' => $pod->isLead($fellow),
-                'joined_at' => $member->joined_at,
-                'days_in_program' => $track ? $track->days_in_track : 0,
-                'score' => $track ? $track->score : 0,
-                'formatted_score' => $track ? $track->formatted_score : '0.0%',
-                'tier' => $track && $track->tierEnum ? [
-                    'label' => $track->tierEnum->label(),
-                    'color' => $track->tierEnum->hexColor(),
-                    'icon' => $track->tierEnum->icon(),
-                ] : null,
-                'score_breakdown' => $track ? $track->score_breakdown : null,
-            ];
-        })->sortByDesc('score')->values();
+        // The lead first, then by name: a pod is a team, not a race.
+        $members = $people->sortBy(fn ($f) => [$pod->isLead($f) ? 0 : 1, $f->name])->map(fn ($f) => [
+            'user' => $f, 'me' => $f->id === $user->id, 'lead' => $pod->isLead($f), 'level' => $home->level($f, $pod->track)['name'],
+            'week' => $home->week($f), 'lessons' => (int) ($done[$f->id] ?? 0), 'last' => $last->get($f->id),
+        ])->values();
 
-        // Calculate rankings
-        $members = $members->map(function ($member, $index) {
-            $member->rank = $index + 1;
-            return $member;
-        });
-
-        return view('fellow.mentorship-pod.show', compact('pod', 'isLead', 'members'));
+        return view('fellow.mentorship-pod.show', ['pod' => $pod, 'isLead' => $pod->isLead($user), 'members' => $members, 'track' => $pod->track]);
     }
 
     /**
@@ -92,12 +71,12 @@ class MentorshipPodController extends Controller
                 Notification::create([
                     'user_id' => $memberId,
                     'type' => 'pod_named',
-                    'title' => 'Your Pod has a name! 🎉',
-                    'message' => "Your Pod Lead has named your pod: {$pod->display_name}. Go check it out!",
-                    'icon' => 'sparkles',
+                    'title' => 'Your pod has a name',
+                    'message' => "Your pod is called {$pod->display_name} now. Have a look.",
+                    'icon' => 'users',
                     'color' => 'primary',
                     'action_url' => route('mentorship-pod.show'),
-                    'action_text' => 'View Pod',
+                    'action_text' => 'See your pod',
                 ]);
             }
         }
@@ -106,6 +85,6 @@ class MentorshipPodController extends Controller
             return response()->json(['message' => 'Pod branding updated successfully.', 'pod' => $pod]);
         }
 
-        return back()->with('success', 'Pod branding updated successfully.');
+        return back()->with('success', 'Your team page is saved.');
     }
 }

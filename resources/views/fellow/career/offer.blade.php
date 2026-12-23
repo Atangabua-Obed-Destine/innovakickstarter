@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Your mock job offer')
+@section('crumb', 'Your mock job offer')
+@section('deep', '1')
 
 @section('content')
 @php
@@ -12,29 +14,23 @@
     $passed = collect($hiringLoop)->where('status', 'passed')->pluck('name');
 @endphp
 <style>
-    .of-paper { position: relative; max-width: 760px; margin: 0 auto; background: #fdfcf7; color: #1f2937; border-radius: 6px; padding: 48px 56px; box-shadow: 0 30px 60px rgba(0,0,0,.45); overflow: hidden; }
-    .of-paper::before { content: 'MOCK OFFER'; position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%) rotate(-24deg); font-size: 96px; font-weight: 900; color: rgba(13,148,136,.07); letter-spacing: .06em; white-space: nowrap; pointer-events: none; }
-    .of-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid var(--color-primary-600); padding-bottom: 14px; }
+    .of-paper { position: relative; max-width: 760px; background: #fff; color: #221c31; border-radius: 6px; padding: 48px 56px; box-shadow: var(--shade); overflow: hidden; line-height: 1.6; }
+    .of-paper::before { content: 'MOCK OFFER'; position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%) rotate(-24deg); font-size: 96px; font-weight: 800; color: rgba(124, 58, 237, .06); white-space: nowrap; pointer-events: none; }
+    .of-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; border-bottom: 2px solid #7c3aed; padding-bottom: 14px; }
     .of-sig { font-family: 'Segoe Script', 'Brush Script MT', cursive; font-size: 26px; color: #1e3a8a; }
-    .of-paper h2 { font-size: 20px; font-weight: 800; margin-top: 20px; }
-    .of-paper li { margin: 3px 0; }
-    .of-confetti i { position: fixed; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: of-fall linear forwards; z-index: 50; }
-    @keyframes of-fall { to { transform: translateY(105vh) rotate(720deg); } }
-    @media print { nav, header, aside, .of-noprint { display: none !important; } .of-paper { box-shadow: none; } }
-    @media (max-width: 640px) { .of-paper { padding: 28px 20px; } .of-paper::before { font-size: 56px; } }
+    .of-paper h2 { font-size: 18px; font-weight: 700; margin-top: 20px; } .of-paper li { margin: 3px 0; } .of-paper a { color: #6d28d9; text-decoration: underline; }
+    @media print { body > :not(main), .bar, .of-noprint { display: none !important; } .of-paper { box-shadow: none; } }
+    @media (max-width: 640px) { .of-paper { padding: 28px 20px; } .of-paper::before { font-size: 52px; } }
 </style>
-<div class="space-y-5" x-data x-init="(() => { const c = ['#14b8a6','#fbbf24','#f472b6','#60a5fa','#a78bfa']; for (let i = 0; i < 80; i++) { const p = document.createElement('i'); p.style.left = Math.random()*100+'vw'; p.style.background = c[i%5]; p.style.animationDuration = (2+Math.random()*2)+'s'; p.style.animationDelay = Math.random()*.6+'s'; $refs.c.appendChild(p); } setTimeout(() => $refs.c.innerHTML = '', 5000); })()">
-    <div class="of-confetti of-noprint" x-ref="c" aria-hidden="true"></div>
-    <div class="flex flex-wrap items-center justify-between gap-3 max-w-3xl mx-auto of-noprint">
-        <a href="{{ route('career.index') }}" class="text-dark-400 hover:text-white">← Job Market</a>
-        <button type="button" onclick="window.print()" class="btn-secondary text-sm">🖨️ Print / save as PDF</button>
-    </div>
+<div class="page">
+    <header class="ph of-noprint" data-cheer="offer-{{ $track->id }}"><div><h1>You are ready for this job</h1><p>This letter is practice. The work behind it is real, and so are the next steps in it.</p></div>
+        <div class="ph__go"><button type="button" class="b" onclick="window.print()">Print or save as PDF</button></div></header>
 
     <div class="of-paper">
         <div class="of-head">
             <div>
-                <p style="font-size: 22px; font-weight: 800; color: var(--color-primary-700)">{{ $experience?->emblem() }} {{ $company }}</p>
-                <p style="font-size: 12px; color: #6b7280">{{ $experience?->team() ?? $track->name }} · A training company of I-NNOVA Kickstarter</p>
+                <p style="font-size: 22px; font-weight: 700; color: #6d28d9">{{ $company }}</p>
+                <p style="font-size: 12px; color: #6b7280">{{ $experience?->team() ?? $track->name }}, a training company of I-NNOVA Kickstarter</p>
             </div>
             <p style="font-size: 13px; color: #6b7280; text-align: right">{{ $enrolment->offer_unlocked_at->format('j F Y') }}<br>Ref. MOCK-{{ str_pad((string) $fellow->id, 4, '0', STR_PAD_LEFT) }}</p>
         </div>
@@ -54,8 +50,8 @@
 
         <h2>Your next steps (the real ones)</h2>
         <ol style="list-style: decimal; padding-left: 20px">
-            <li>Make your <a href="{{ route('public.profile.show', $fellow) }}" style="color: var(--color-primary-700); text-decoration: underline">portfolio</a> public and add its link to your CV and LinkedIn.</li>
-            <li>Find 5 real junior adverts and check each with "You vs a job advert"; apply to the ones above 70%.</li>
+            <li>Make your <a href="{{ route('profile.show') }}">portfolio</a> public and add its link to your CV and LinkedIn.</li>
+            <li>Find 5 real junior adverts and check each with <a href="{{ route('career.index', ['tab' => 'advert']) }}">You vs a job advert</a>; apply to the ones above 70%.</li>
             <li>Close the gaps that remain{{ $ready['gap'] ? ', starting with ' . $ready['gap']['label'] : '' }}.</li>
             <li>Ask the I-NNOVA team for a referral or a recruiter introduction.</li>
         </ol>

@@ -8,15 +8,15 @@
     <title>No connection - {{ config('pwa.name') }}</title>
     <style>
         * { box-sizing: border-box; }
-        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #0f172a; color: #cbd5e1;
+        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #0c0a12; color: #b9b3c9;
             font: 16px/1.55 Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-        main { width: 100%; max-width: 440px; background: #1e293b; border: 1px solid #334155; border-radius: 18px; padding: 28px 24px; text-align: center; }
+        main { width: 100%; max-width: 440px; background: #14111c; border: 1px solid #2a2438; border-radius: 16px; padding: 30px 24px; text-align: center; }
         img { width: 64px; height: 64px; border-radius: 16px; }
-        h1 { color: #fff; font-size: 1.35rem; margin: 16px 0 8px; }
+        h1 { color: #f3f0fa; font-weight: 600; font-size: 1.35rem; margin: 16px 0 8px; }
         p { margin: 0 0 14px; }
-        button { width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: #7c3aed; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+        button { width: 100%; min-height: 48px; border: 0; border-radius: 8px; background: #7c3aed; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
         button:focus-visible { outline: 3px solid #c4b5fd; outline-offset: 2px; }
-        .status { color: #94a3b8; font-size: .9rem; margin: 14px 0 0; }
+        .status { color: #8d86a0; font-size: .9rem; margin: 14px 0 0; }
     </style>
 </head>
 <body>

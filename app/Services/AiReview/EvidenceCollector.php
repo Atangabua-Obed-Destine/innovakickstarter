@@ -62,6 +62,7 @@ class EvidenceCollector
                     ? (int) $progress->started_at->diffInMinutes($progress->submitted_at) : null,
                 'late' => (bool) $progress->late_penalty_applied,
                 'url' => $evidence['evidence_url'] ?? null,
+                'live_url' => $evidence['live_url'] ?? null, // where the result can be seen, when the lesson asks for the code and the running thing
                 'text' => $evidence['evidence_text'] ?? null,
                 'reflection' => $progress->submission_notes,
                 'file_names' => array_map('basename', (array) ($evidence['evidence_files'] ?? [])),
@@ -148,6 +149,9 @@ class EvidenceCollector
         $urls = [];
         if ($package['submission']['url']) {
             $urls[] = $package['submission']['url'];
+        }
+        if ($package['submission']['live_url']) {
+            $urls[] = $package['submission']['live_url'];
         }
         foreach ([$package['submission']['text'], $package['submission']['reflection']] as $text) {
             preg_match_all('#https?://[^\s<>"\')\]]+#i', (string) $text, $m);

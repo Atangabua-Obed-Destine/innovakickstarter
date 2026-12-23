@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\FlashCard;
 use App\Services\FlashReviewService;
 use App\Services\PracticeService;
+use App\Services\RoadService;
 use App\Support\LessonMarkdown;
 use Illuminate\Http\Request;
 
@@ -29,7 +30,8 @@ class FlashReviewController extends Controller
                 'options_html' => array_map(fn ($o) => (string) LessonMarkdown::render($o), $c->options),
                 'answer_url' => route('flash-review.answer', $c),
             ])->values(),
-            'answeredToday' => $this->review->answeredToday($request->user(), $track)->count(),
+            'chapters' => $track->milestones()->where('is_active', true)->get()->mapWithKeys(fn ($m) => [(int) $m->sequence_order => RoadService::name($m)]),
+            'memory' => $this->review->memory($request->user(), $track),
             'stats' => app(PracticeService::class)->stats($request->user(), $track),
         ]);
     }

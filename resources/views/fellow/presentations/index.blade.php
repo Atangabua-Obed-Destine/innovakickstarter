@@ -1,45 +1,48 @@
+{{-- The fellow's presentations, what to present next, and five minutes that work for their track. --}}
 @extends('layouts.app')
 
-@section('title', 'My Presentations')
+@section('title', 'Presentations')
+
+@php $done = $presentations->where('status', \App\Models\Presentation::STATUS_APPROVED); $num = fn ($n) => rtrim(rtrim(number_format((float) $n, 1), '0'), '.'); @endphp
 
 @section('content')
-<div class="max-w-4xl mx-auto space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+@php $hold = \App\Support\Portal::hold(auth()->user()); @endphp
+<div class="page">
+    <header class="ph"><div><h1>Presentations</h1><p>You showed your work to people: a demo, a talk or a workshop. The team reviews it, and what they approve lifts your Career Capital and goes on your profile.</p></div>
+        @if($presentations->isNotEmpty() && !$hold)<div class="ph__go"><a class="b b--main" href="{{ route('presentations.create') }}">@include('portal.i', ['i' => 'plus'])Add a presentation</a></div>@endif</header>
+
+    @include('portal.parts.hold')
+    <div class="two">
         <div>
-            <h1 class="text-2xl font-bold text-white">My Presentations</h1>
-            <p class="text-dark-400 mt-1">Project demos, workshops and talks you gave. The I-NNOVA team reviews each one, and approved presentations add to your Career Capital.</p>
+            @if($presentations->isEmpty())
+                <section class="box empty"><div class="empty__kick">@include('landing.kick', ['id' => 'pr', 'full' => true])</div>
+                    <h2>Your first five minutes on stage</h2>
+                    <p>Show a project on Presentation Day, in your school or to your team. Then add it here with a photo, your slides or a recording.</p>
+                    @unless($hold)<a class="b b--main" href="{{ route('presentations.create') }}">Add a presentation</a>@endunless</section>
+            @else
+                <section class="box"><ul class="rows">
+                    @foreach($presentations as $p)
+                        <li><a class="rows__r" href="{{ route('presentations.show', $p) }}"><span class="rows__i {{ $p->status === 'approved' ? 'is-done' : '' }}">@include('portal.i', ['i' => ['approved' => 'check', 'changes_requested' => 'back'][$p->status] ?? 'play'])</span>
+                            <span class="rows__t"><b>{{ $p->title }}</b><small>{{ $p->kindLabel() }} at {{ $p->event_name }}, {{ $p->presented_at?->format('j M Y') }}</small></span>
+                            @if($p->status === 'approved' && $p->category_boosts)<span class="rows__e only-wide"><b>+{{ $num(array_sum($p->category_boosts)) }}</b></span>@endif
+                            <span class="state {{ $p->tone() }}">{{ $p->statusLabel() }}</span></a></li>
+                    @endforeach
+                </ul></section>
+            @endif
+            @if($next && !$hold)
+                <a class="box onward onward--big is-still" href="{{ route('presentations.create', ['about' => $next->curriculum_activity_id]) }}">
+                    <span class="onward__i">@include('portal.i', ['i' => 'spark', 'ic' => 'i--l'])</span>
+                    <span class="onward__t"><small>Ready to present, approved with {{ $next->score_awarded }} out of 100</small><b>{{ $next->curriculumActivity->title }}</b><span>Show it to people, then add it here.</span></span>
+                    <span class="onward__go">Use it @include('portal.i', ['i' => 'arrow'])</span></a>
+            @endif
         </div>
-        <a href="{{ route('presentations.create') }}" class="btn btn-primary whitespace-nowrap">+ Submit a presentation</a>
+        <aside>
+            <section class="box box__in">
+                <h2 class="h2">Five minutes, five things</h2>
+                <ol class="numbered">@foreach(\App\Support\Portal::demo($track?->slug) as $line)<li>{{ $line }}</li>@endforeach</ol>
+                @if($speaks)<p class="muted small-t" style="margin-top:12px">Say it out loud once before the day. <a class="text-link" href="{{ route('language.index') }}">Practise speaking</a></p>@endif
+            </section>
+        </aside>
     </div>
-
-    @if(session('success'))
-        <div class="p-4 bg-green-500/10 border border-green-500/30 rounded-xl text-green-400">{{ session('success') }}</div>
-    @endif
-
-    @forelse($presentations as $presentation)
-        <a href="{{ route('presentations.show', $presentation) }}" class="card p-5 block hover:bg-dark-800/50 transition">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <p class="text-white font-semibold">{{ $presentation->title }}</p>
-                    <p class="text-dark-400 text-sm mt-1">
-                        {{ $presentation->kindLabel() }} · {{ $presentation->event_name }} · {{ $presentation->presented_at?->format('M j, Y') }}
-                        · {{ $presentation->track?->name }}
-                    </p>
-                </div>
-                <div class="flex items-center gap-3">
-                    @if($presentation->status === \App\Models\Presentation::STATUS_APPROVED && $presentation->category_boosts)
-                        <span class="text-green-400 text-sm">+{{ rtrim(rtrim(number_format(array_sum($presentation->category_boosts), 1), '0'), '.') }} across {{ count($presentation->category_boosts) }} {{ Str::plural('category', count($presentation->category_boosts)) }}</span>
-                    @endif
-                    <span class="badge {{ $presentation->statusBadgeClass() }}">{{ $presentation->statusLabel() }}</span>
-                </div>
-            </div>
-        </a>
-    @empty
-        <div class="card p-10 text-center">
-            <p class="text-white font-semibold">No presentations yet</p>
-            <p class="text-dark-400 text-sm mt-2">Gave a project demo, workshop or talk? Submit it with your slides, recording or repository so the team can review it.</p>
-            <a href="{{ route('presentations.create') }}" class="btn btn-primary mt-5 inline-flex">Submit your first presentation</a>
-        </div>
-    @endforelse
 </div>
 @endsection

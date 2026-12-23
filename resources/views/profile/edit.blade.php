@@ -1,128 +1,91 @@
+{{-- Changing my profile. The card on the right is what employers see, and it changes while you type (component "aboutme" in resources/js/portal/me.js). --}}
 @extends('layouts.app')
 
-@section('title', 'Edit Profile')
+@section('title', 'Change my profile')
+@section('crumb', 'Change my profile')
+@section('deep', '1')
+
+@php
+    $starts = ['immediate' => 'Can start now', '2_weeks' => 'Can start in 2 weeks', '1_month' => 'Can start in 1 month', '3_months' => 'Can start in 3 months'];
+    $ideas = ['Excel', 'Typing', 'Internet research', 'Teamwork', 'Writing', 'Public speaking', 'English', 'French', 'Customer service'];
+    $bare = fn ($v) => preg_replace('#^https?://(www\.)?#i', '', (string) $v);
+    $cfg = ['data' => ['name' => old('name', $user->name) ?? '', 'headline' => old('headline', $user->headline) ?? '', 'bio' => old('bio', $user->bio) ?? '', 'location' => old('location', $user->location) ?? '',
+            'github_url' => $bare(old('github_url', $user->github_url)), 'linkedin_url' => $bare(old('linkedin_url', $user->linkedin_url)), 'portfolio_url' => $bare(old('portfolio_url', $user->portfolio_url)),
+            'username' => old('username', $user->username) ?? '', 'availability' => array_key_exists((string) old('availability', $user->availability), $starts) ? old('availability', $user->availability) : 'immediate',
+            'open_to_opportunities' => (bool) old('open_to_opportunities', $user->open_to_opportunities), 'is_public' => (bool) old('is_public', $user->is_public)],
+        'can' => array_values(array_filter((array) old('skills', $can), 'is_string')), 'proved' => $proved, 'ideas' => $ideas, 'photo' => $user->avatar, 'starts' => $starts];
+@endphp
 
 @section('content')
-<div class="max-w-4xl mx-auto space-y-6">
-    <!-- Header -->
-    <div class="flex items-center justify-between">
+<form class="page" action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data" x-data="aboutme({{ Js::from($cfg) }})" @submit="sending = true">
+    @csrf @method('PATCH')
+    <header class="ph"><div><h1>Change my profile</h1></div></header>
+    @if($errors->any())<div class="note note--bad" role="alert">@include('portal.i', ['i' => 'alert'])<div>@foreach($errors->all() as $e)<p>{{ $e }}</p>@endforeach</div></div>@endif
+
+    <div class="two two--read edits">
         <div>
-            <h1 class="text-2xl font-bold text-white">Edit Profile</h1>
-            <p class="text-dark-400 mt-1">Update your personal information and career preferences.</p>
+            <section class="box ask-for">
+                <h2>You</h2>
+                <div class="photo"><label class="face who__face" for="f-photo" @dragover.prevent @drop.prevent="pick($event.dataTransfer.files[0])"><img :src="photo" alt="" x-show="photo" x-cloak><span x-show="!photo" x-text="letters"></span></label>
+                    <div><input type="file" id="f-photo" name="avatar" class="sr" accept="image/jpeg,image/png,image/webp" x-ref="photo" @change="pick($event.target.files[0])"><div class="acts"><label class="b" for="f-photo">@include('portal.i', ['i' => 'camera'])<span x-text="photo ? 'Another photo' : 'Add a photo'">Add a photo</span></label><button type="button" class="b" x-show="photo" x-cloak @click="drop()">Remove</button></div>
+                        <p class="faint small-t">Daylight, no filter, you alone. It is cut to a square.</p><p class="tells is-no" x-show="note" x-cloak x-text="note" role="alert"></p></div>
+                    <input type="hidden" name="no_photo" :value="noPhoto ? 1 : 0" value="0"></div>
+                <label class="lab-l" for="f-name">Name</label>
+                <input id="f-name" class="field" name="name" maxlength="255" required x-model="d.name" autocomplete="name">
+                <label class="lab-l" for="f-headline">You in one line</label>
+                <input id="f-headline" class="field" name="headline" maxlength="150" x-model="d.headline" placeholder="Computer science student in Bamenda">
+                @if($headlines)<div class="chips">@foreach($headlines as $h)<button type="button" class="chip" x-show="d.headline !== {{ Js::from($h) }}" @click="d.headline = {{ Js::from($h) }}">{{ $h }}</button>@endforeach</div>@endif
+                <label class="lab-l" for="f-bio">Your story</label>
+                <textarea id="f-bio" class="field" name="bio" rows="5" maxlength="2000" x-ref="bio" x-model="d.bio" placeholder="What you study or do, what you built, what you look for."></textarea>
+                <div class="chips">@foreach($starters as $word => $text)<button type="button" class="chip" @click="begin({{ Js::from($text) }})">{{ $word }}</button>@endforeach</div>
+                <label class="lab-l" for="f-location">Town and country</label>
+                <input id="f-location" class="field" name="location" maxlength="255" x-model="d.location" placeholder="Bamenda, Cameroon">
+            </section>
+
+            <section class="box ask-for">
+                <h2><label for="f-skill">What you can do</label></h2>
+                <p class="muted">Press what is true. @if($proved)The first ones come from your own lessons.@endif</p>
+                <div class="chips"><template x-for="x in ideas" :key="x"><button type="button" class="chip" :class="can.includes(x) && 'is-on'" :aria-pressed="String(can.includes(x))" @click="toggle(x)" x-text="x"></button></template></div>
+                <div class="ask"><input id="f-skill" class="field" maxlength="60" x-model="more" @keydown.enter.prevent="add()" placeholder="Something else"><button type="button" class="b" @click="add()">Add</button></div>
+                <template x-for="x in can" :key="x"><input type="hidden" name="skills[]" :value="x"></template><input type="hidden" name="skills[]" value="">
+            </section>
+
+            <section class="box ask-for">
+                <h2>Your pages</h2>
+                @foreach([['github_url', 'GitHub', 'github.com/your-name', 'git'], ['linkedin_url', 'LinkedIn', 'linkedin.com/in/your-name', 'linked']] as [$f, $label, $like, $fn])
+                    <label class="lab-l" for="f-{{ $f }}">{{ $label }}</label>
+                    <input id="f-{{ $f }}" class="field" name="{{ $f }}" maxlength="255" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" x-model.debounce.300ms="d.{{ $f }}" placeholder="{{ $like }}">
+                    <p class="tells" :class="{{ $fn }}()?.ok ? 'is-ok' : 'is-no'" x-show="{{ $fn }}()" x-cloak><span x-text="{{ $fn }}()?.text"></span> <button type="button" class="text-link" x-show="{{ $fn }}()?.fix" @click="d.{{ $f }} = {{ $fn }}().fix" x-text="{{ $fn }}()?.fix"></button></p>
+                @endforeach
+                <label class="lab-l" for="f-portfolio_url">Your own website</label>
+                <input id="f-portfolio_url" class="field" name="portfolio_url" maxlength="255" inputmode="url" autocapitalize="off" x-model="d.portfolio_url" placeholder="Leave it empty if you have none">
+                <label class="lab-l" for="f-username">The address of this page</label>
+                <div class="addr"><span>{{ preg_replace('#^https?://#', '', url('/talent')) }}/</span><input id="f-username" class="field" name="username" maxlength="50" pattern="[A-Za-z0-9_\-]{3,50}" autocapitalize="off" spellcheck="false" x-model="d.username"></div>
+                <p class="faint small-t" x-show="d.username !== {{ Js::from($user->username ?? '') }}" x-cloak>Links you shared before stop working.</p>
+            </section>
+
+            <section class="box ask-for">
+                <h2>Work</h2>
+                <label class="tick"><input type="hidden" name="is_public" value="0"><input type="checkbox" id="f-is_public" name="is_public" value="1" x-model="d.is_public"><span>Employers can open this page<small>When it is off, only you and the team see it.</small></span></label>
+                <label class="tick"><input type="hidden" name="open_to_opportunities" value="0"><input type="checkbox" name="open_to_opportunities" value="1" x-model="d.open_to_opportunities"><span>I look for a job or an internship</span></label>
+                <div x-show="d.open_to_opportunities"><label class="lab-l" for="f-availability">When can you start?</label><select id="f-availability" class="field" name="availability" x-model="d.availability">@foreach(['immediate' => 'Now', '2_weeks' => 'In 2 weeks', '1_month' => 'In 1 month', '3_months' => 'In 3 months'] as $v => $l)<option value="{{ $v }}">{{ $l }}</option>@endforeach</select></div>
+            </section>
+
+            <section class="box ask-for">
+                <h2>Only for the team</h2>
+                <label class="lab-l" for="f-phone">Phone or WhatsApp</label>
+                <input id="f-phone" class="field" type="tel" name="phone" maxlength="50" value="{{ old('phone', $user->phone) }}" autocomplete="tel">
+                <p class="muted" style="margin-top:12px">Your email is {{ $user->email }}. <a class="text-link" href="{{ route('help.index') }}">Ask the team</a> if it has to change.</p>
+            </section>
         </div>
-        <a href="{{ route('profile.show') }}" class="btn btn-secondary">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            Cancel
-        </a>
+
+        <aside class="only-wide"><div class="preview" aria-hidden="true"><p class="faint small-t">What employers see</p>
+            <div class="box who"><div class="who__top"><span class="face who__face"><img :src="photo" alt="" x-show="photo" x-cloak><span x-show="!photo" x-text="letters"></span></span><div><p class="who__n" x-text="d.name || 'Your name'"></p><p class="who__line" x-text="d.headline" x-show="d.headline"></p></div></div>
+                <p class="who__bio" x-text="d.bio || 'Your story comes here.'" :class="d.bio || 'faint'"></p>
+                <ul class="who__facts"><li x-show="d.location">@include('portal.i', ['i' => 'pin'])<span x-text="d.location"></span></li><li x-show="d.open_to_opportunities">@include('portal.i', ['i' => 'calendar'])<span x-text="start"></span></li><li x-show="git()?.ok">@include('portal.i', ['i' => 'code'])<span class="cut" x-text="git()?.text"></span></li><li x-show="linked()?.ok">@include('portal.i', ['i' => 'link'])<span class="cut" x-text="linked()?.text"></span></li></ul>
+                <p class="chips"><template x-for="x in can" :key="x"><span class="chip chip--still" x-text="x"></span></template></p></div></div></aside>
     </div>
 
-    <form method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="space-y-6">
-        @csrf
-        @method('PATCH')
-
-        <!-- Personal Information -->
-        <div class="card p-6">
-            <h3 class="text-lg font-semibold text-white mb-4">Personal Information</h3>
-            <div class="grid md:grid-cols-2 gap-4">
-                <div>
-                    <label for="name" class="block text-sm font-medium text-dark-300 mb-1">Full Name</label>
-                    <input type="text" name="name" id="name" value="{{ old('name', $user->name) }}" 
-                           class="w-full px-4 py-2 bg-dark-800 border border-dark-700 rounded-lg text-white placeholder-dark-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent" required>
-                    @error('name') <p class="text-red-400 text-sm mt-1">{{ $message }}</p> @enderror
-                </div>
-                <div>
-                    <label for="username" class="block text-sm font-medium text-dark-300 mb-1">Username</label>
-                    <input type="text" name="username" id="username" value="{{ old('username', $user->username) }}" 
-                           class="w-full px-4 py-2 bg-dark-800 border border-dark-700 rounded-lg text-white placeholder-dark-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
-                    @error('username') <p class="text-red-400 text-sm mt-1">{{ $message }}</p> @enderror
-                </div>
-                <div>
-                    <label for="email" class="block text-sm font-medium text-dark-300 mb-1">Email</label>
-                    <input type="email" name="email" id="email" value="{{ old('email', $user->email) }}" 
-                           class="w-full px-4 py-2 bg-dark-800 border border-dark-700 rounded-lg text-white placeholder-dark-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent" required>
-                    @error('email') <p class="text-red-400 text-sm mt-1">{{ $message }}</p> @enderror
-                </div>
-                <div>
-                    <label for="phone" class="block text-sm font-medium text-dark-300 mb-1">Phone</label>
-                    <input type="text" name="phone" id="phone" value="{{ old('phone', $user->phone) }}" 
-                           class="w-full px-4 py-2 bg-dark-800 border border-dark-700 rounded-lg text-white placeholder-dark-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
-                    @error('phone') <p class="text-red-400 text-sm mt-1">{{ $message }}</p> @enderror
-                </div>
-                <div>
-                    <label for="location" class="block text-sm font-medium text-dark-300 mb-1">Location</label>
-                    <input type="text" name="location" id="location" value="{{ old('location', $user->location) }}" placeholder="e.g. Douala, Cameroon"
-                           class="w-full px-4 py-2 bg-dark-800 border border-dark-700 rounded-lg text-white placeholder-dark-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
-                    @error('location') <p class="text-red-400 text-sm mt-1">{{ $message }}</p> @enderror
-                </div>
-                <div>
-                    <label for="availability" class="block text-sm font-medium text-dark-300 mb-1">Availability</label>
-                    <select name="availability" id="availability"
-                            class="w-full px-4 py-2 bg-dark-800 border border-dark-700 rounded-lg text-white focus:ring-2 focus:ring-primary-500 focus:border-transparent">
-                        <option value="full-time" {{ old('availability', $user->availability) === 'full-time' ? 'selected' : '' }}>Full-time</option>
-                        <option value="part-time" {{ old('availability', $user->availability) === 'part-time' ? 'selected' : '' }}>Part-time</option>
-                        <option value="freelance" {{ old('availability', $user->availability) === 'freelance' ? 'selected' : '' }}>Freelance</option>
-                        <option value="not-available" {{ old('availability', $user->availability) === 'not-available' ? 'selected' : '' }}>Not Available</option>
-                    </select>
-                </div>
-            </div>
-            <div class="mt-4">
-                <label for="bio" class="block text-sm font-medium text-dark-300 mb-1">Bio</label>
-                <textarea name="bio" id="bio" rows="4" placeholder="Tell us about yourself..."
-                          class="w-full px-4 py-2 bg-dark-800 border border-dark-700 rounded-lg text-white placeholder-dark-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent">{{ old('bio', $user->bio) }}</textarea>
-                @error('bio') <p class="text-red-400 text-sm mt-1">{{ $message }}</p> @enderror
-            </div>
-        </div>
-
-        <!-- Links & Social -->
-        <div class="card p-6">
-            <h3 class="text-lg font-semibold text-white mb-4">Links & Social</h3>
-            <div class="grid md:grid-cols-2 gap-4">
-                <div>
-                    <label for="linkedin_url" class="block text-sm font-medium text-dark-300 mb-1">LinkedIn URL</label>
-                    <input type="url" name="linkedin_url" id="linkedin_url" value="{{ old('linkedin_url', $user->linkedin_url) }}" placeholder="https://linkedin.com/in/..."
-                           class="w-full px-4 py-2 bg-dark-800 border border-dark-700 rounded-lg text-white placeholder-dark-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
-                </div>
-                <div>
-                    <label for="github_url" class="block text-sm font-medium text-dark-300 mb-1">GitHub URL</label>
-                    <input type="url" name="github_url" id="github_url" value="{{ old('github_url', $user->github_url) }}" placeholder="https://github.com/..."
-                           class="w-full px-4 py-2 bg-dark-800 border border-dark-700 rounded-lg text-white placeholder-dark-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
-                </div>
-                <div>
-                    <label for="portfolio_url" class="block text-sm font-medium text-dark-300 mb-1">Portfolio URL</label>
-                    <input type="url" name="portfolio_url" id="portfolio_url" value="{{ old('portfolio_url', $user->portfolio_url) }}" placeholder="https://..."
-                           class="w-full px-4 py-2 bg-dark-800 border border-dark-700 rounded-lg text-white placeholder-dark-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
-                </div>
-            </div>
-        </div>
-
-        <!-- Privacy -->
-        <div class="card p-6">
-            <h3 class="text-lg font-semibold text-white mb-4">Privacy Settings</h3>
-            <label class="flex items-center gap-3 cursor-pointer">
-                <input type="hidden" name="is_public" value="0">
-                <input type="checkbox" name="is_public" value="1" {{ old('is_public', $user->is_public) ? 'checked' : '' }}
-                       class="w-5 h-5 rounded border-dark-600 bg-dark-800 text-primary-500 focus:ring-primary-500">
-                <div>
-                    <p class="text-dark-200 font-medium">Public Profile</p>
-                    <p class="text-dark-500 text-sm">Make your profile visible to recruiters and the public talent directory.</p>
-                </div>
-            </label>
-            <label class="flex items-center gap-3 cursor-pointer mt-4">
-                <input type="hidden" name="open_to_opportunities" value="0">
-                <input type="checkbox" name="open_to_opportunities" value="1" {{ old('open_to_opportunities', $user->open_to_opportunities) ? 'checked' : '' }}
-                       class="w-5 h-5 rounded border-dark-600 bg-dark-800 text-primary-500 focus:ring-primary-500">
-                <div>
-                    <p class="text-dark-200 font-medium">Open to Opportunities</p>
-                    <p class="text-dark-500 text-sm">Let recruiters know you're actively looking for roles.</p>
-                </div>
-            </label>
-        </div>
-
-        <!-- Submit -->
-        <div class="flex justify-end gap-3">
-            <a href="{{ route('profile.show') }}" class="btn btn-secondary">Cancel</a>
-            <button type="submit" class="btn btn-primary">Save Changes</button>
-        </div>
-    </form>
-</div>
+    <div class="saver"><p x-text="wrong || (dirty ? 'Not saved yet.' : 'Nothing changed yet.')"></p><a class="b" href="{{ route('profile.show') }}" @click="dirty = false">Cancel</a><button class="b b--main" :disabled="!!wrong || sending">Save Changes</button></div>
+</form>
 @endsection

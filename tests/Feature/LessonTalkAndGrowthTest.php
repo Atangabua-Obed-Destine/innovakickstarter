@@ -205,7 +205,7 @@ class LessonTalkAndGrowthTest extends TestCase
         $this->assertStringContainsString('90 out of 100', $g['line']);
         $this->get(route('curriculum.activity.show', $this->lesson))->assertOk()->assertSee('What this work added to your skills');
         // The lesson waits for a talk: it is a step up and a task for today.
-        $this->assertStringContainsString('Lists, Tuples & Loops', collect($g['steps'])->firstWhere('icon', '🎙️')['title']);
+        $this->assertStringContainsString('Lists, Tuples & Loops', collect($g['steps'])->firstWhere('icon', 'mic')['title']);
         \App\Models\TrackOrientation::create(['fellow_id' => $this->fellow->id, 'track_id' => $this->track->id, 'completed_at' => now()]);
         $this->app->forgetInstance(TodayService::class); // kept for one request only
         $this->assertNotNull(collect(app(TodayService::class)->plan($this->fellow, $this->track)['tasks'])->firstWhere('key', 'talk'));

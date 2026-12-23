@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Fellow;
 use App\Http\Controllers\Controller;
 use App\Models\FellowTrack;
 use App\Models\TrackFeedEvent;
+use App\Services\CurriculumService;
 use App\Services\TrackFeedService;
-use App\Support\TrackExperience;
 use Illuminate\Http\Request;
 
 /** The track community feed: what fellows in your track achieved, with kudos. */
@@ -19,10 +19,18 @@ class CommunityController extends Controller
         $track = $request->attributes->get('activeTrack')?->track ?? $request->user()->primaryTrack?->track;
         abort_unless($track, 404);
 
+        $user = $request->user();
+        $show = isset(TrackFeedService::SHOW[$request->query('show')]) ? $request->query('show') : null;
+
         return view('fellow.community.index', [
             'track' => $track,
-            'experience' => TrackExperience::for($track),
-            'events' => $this->feed->feed($track, $request->user()),
+            'user' => $user,
+            'show' => $show,
+            'events' => $this->feed->feed($track, $user, 20, $show),
+            'counts' => $this->feed->counts($track, $user),
+            'around' => $this->feed->around($user, $track),
+            'received' => $this->feed->received($user, $track),
+            'review' => app(CurriculumService::class)->getPeerReviewsForFellow($user, $track),
             'fellowCount' => FellowTrack::where('track_id', $track->id)->count(),
         ]);
     }

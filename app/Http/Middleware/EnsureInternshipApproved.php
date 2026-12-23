@@ -29,11 +29,11 @@ class EnsureInternshipApproved
         // Check for overdue fees past grace period (blocks all fellows, regardless of type)
         // Weekly-bar penalties only hold curriculum progress (EnsureNoPenaltyHold), never the whole platform.
         if (\App\Support\PortalAccess::hasOverdueFees($user)) {
-            if ($request->routeIs('fees.*', 'logout', 'profile.*', 'verification.*')) {
+            // Asking the team and reading what they wrote stay open: that is how a fellow who cannot pay gets out of here.
+            if ($request->routeIs('fees.*', 'help.*', 'notifications.*', 'logout', 'profile.*', 'verification.*')) {
                 return $next($request);
             }
-            return redirect()->route('fees.index')
-                ->with('warning', 'Your access is restricted due to overdue fees. Please settle your balance or upload a payment receipt to restore full access.');
+            return redirect()->route('fees.index'); // the page itself says why, and what opens the portal again
         }
 
         // Independent (or unset) fellows don't need internship approval.

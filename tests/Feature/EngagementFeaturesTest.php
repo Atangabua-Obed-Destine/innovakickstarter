@@ -156,7 +156,7 @@ class EngagementFeaturesTest extends TestCase
         $this->assertSame('winner', $submission->fresh()->status);
         $this->assertSame(1, TrackFeedEvent::where('type', 'brief')->count());
 
-        $this->get(route('public.profile.show', $this->fellow))->assertOk()->assertSee('Employer challenges')->assertSee('Rainy season stock plan');
+        $this->get(route('public.profile.show', $this->fellow))->assertOk()->assertSee('Rainy season stock plan')->assertSee('Winner');
 
         // Fellows can't change a reviewed submission.
         $this->actingAs($this->fellow)->post(route('briefs.submit', $brief), ['url' => 'https://github.com/ada/v2', 'notes' => str_repeat('x', 90)])->assertSessionHas('error');

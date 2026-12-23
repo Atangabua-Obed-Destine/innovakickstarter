@@ -14,7 +14,7 @@ return [
 
     'name' => 'IKS Career Capital',
     'short_name' => 'IKS',
-    'theme_color' => '#0f172a',
+    'theme_color' => '#08070d',
 
     // Phone notifications (App\Services\PushService). Off until both keys are in .env; make them with
     // `php artisan push:keys` (it writes them to .env and never prints them).

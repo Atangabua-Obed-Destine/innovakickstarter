@@ -21,7 +21,7 @@
         <div class="flex items-start gap-6">
             <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary-600 to-accent-600 flex items-center justify-center text-2xl font-bold text-white flex-shrink-0">
                 @if($mentor->avatar_url)
-                    <img src="{{ $mentor->avatar_url }}" alt="{{ $mentor->name }}" class="w-full h-full object-cover rounded-2xl">
+                    <img src="{{ $mentor->avatar }}" alt="{{ $mentor->name }}" class="w-full h-full object-cover rounded-2xl">
                 @else
                     {{ strtoupper(substr($mentor->name, 0, 2)) }}
                 @endif

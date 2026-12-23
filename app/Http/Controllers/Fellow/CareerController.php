@@ -43,7 +43,7 @@ class CareerController extends Controller
         return view('fellow.career.index', [
             'track' => $track, 'experience' => TrackExperience::for($track), 'data' => $data, 'proof' => $proof, 'ready' => $ready, 'roles' => $roles,
             'hiringLoop' => $this->market->interviewLoop($fellow, $track, $ready['percent']),
-            'checks' => $checks, 'current' => $request->query('check') ? $checks->firstWhere('id', (int) $request->query('check')) : null,
+            'fits' => $this->market->fits($data, $proof), 'checks' => $checks, 'current' => $request->query('check') ? $checks->firstWhere('id', (int) $request->query('check')) : null,
             'enrolment' => $this->market->enrolment($fellow, $track),
             'tab' => $request->query('tab', $request->query('check') ? 'advert' : 'map'),
         ]);
@@ -56,7 +56,7 @@ class CareerController extends Controller
         $data = $request->validate(['role' => ['required', 'string', 'in:' . implode(',', $keys)]]);
         $this->market->enrolment($request->user(), $track)?->update(['career_role' => $data['role']]);
 
-        return redirect()->route('career.index')->with('success', 'Target role updated.');
+        return redirect()->route('career.index')->with('success', 'Your score and your gaps follow this job now.');
     }
 
     public function advert(Request $request, JobAdvertService $adverts)

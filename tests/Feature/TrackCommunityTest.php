@@ -56,7 +56,7 @@ class TrackCommunityTest extends TestCase
         $this->assertSame('Ada L. published a Brand post: Brand: Python Concepts Explained', $event->title);
         $this->assertSame('https://www.linkedin.com/posts/ada-python-123', $event->url);
 
-        $this->actingAs($this->ben)->get(route('community.index'))->assertOk()->assertSee('Ada L. published a Brand post')->assertSee('linkedin.com/posts/ada-python-123', false);
+        $this->actingAs($this->ben)->get(route('community.index'))->assertOk()->assertSee('Ada L.')->assertSee('Python Concepts Explained')->assertSee('linkedin.com/posts/ada-python-123', false);
         $this->postJson(route('community.kudos', $event))->assertOk()->assertJson(['given' => true, 'count' => 1]);
         $this->postJson(route('community.kudos', $event))->assertOk()->assertJson(['given' => false, 'count' => 0]);
         $this->actingAs($this->ada)->postJson(route('community.kudos', $event))->assertStatus(422);
@@ -79,8 +79,8 @@ class TrackCommunityTest extends TestCase
         $this->actingAs($this->ada)->post(route('community.visibility'), ['show_in_track_feed' => 0])->assertRedirect();
         $this->assertFalse($this->ada->fresh()->show_in_track_feed);
 
-        $this->actingAs($this->ben)->get(route('community.index'))->assertOk()->assertDontSee('Ada L. is now');
-        $this->actingAs($this->ada)->get(route('community.index'))->assertOk()->assertSee('Ada L. is now')->assertSee('You are hidden from this feed.');
+        $this->actingAs($this->ben)->get(route('community.index'))->assertOk()->assertDontSee('Junior Data Analyst');
+        $this->actingAs($this->ada)->get(route('community.index'))->assertOk()->assertSee('Junior Data Analyst')->assertSee('You are hidden from this feed.');
 
         // Recording the same achievement twice keeps one event.
         app(TrackFeedService::class)->levelUp($this->ada, $this->track, 'intern');

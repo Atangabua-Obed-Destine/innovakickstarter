@@ -77,7 +77,7 @@ class ReviewPartnerTest extends TestCase
         $this->assertStringContainsString('https://github.com/ben', Notification::where('user_id', $ada->id)->where('title', 'You have a review partner')->value('message'));
 
         $this->actingAs($ada)->get(route('curriculum.activity.show', $this->review))
-            ->assertOk()->assertSee('Your review partner')->assertSee('Ben')->assertSee('https://github.com/ben', false);
+            ->assertOk()->assertSee('Your review partner is Ben')->assertSee('https://github.com/ben', false);
         $this->assertSame('Ben', app(ReviewPartnerService::class)->partnerFor($ada, $this->review)->name);
     }
 

@@ -10,53 +10,35 @@
     $foundCount = collect($questions)->where('found', true)->count();
     $hint = ['ip' => 'An IP address, like 192.0.2.10', 'number' => 'A number', 'hash_lower' => 'A hash (hex)', 'case_insensitive' => 'Your answer (any case)'];
 @endphp
-@once
-<style>
-    .lq-item { padding: 14px; border-radius: 12px; background: rgba(15, 20, 29, .6); border: 1px solid rgba(148, 163, 184, .15); }
-    .lq-item.is-found { border-color: rgba(16, 185, 129, .5); }
-    .lq-input { font-size: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    @media (min-width: 640px) { .lq-input { font-size: 14px; } }
-</style>
-@endonce
-<div id="lab-questions" class="card p-6" x-data="{ found: {{ $foundCount }}, total: {{ count($questions) }} }" @lab-found.window="found = Math.max(found, $event.detail.found)">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-white font-semibold text-lg flex items-center gap-2"><span>🚩</span> Lab questions</h3>
-        <span class="text-sm" :class="found === total ? 'text-green-400' : 'text-dark-300'" x-text="found + ' of ' + total + ' found' + (found === total ? ' 🎉' : '')"></span>
-    </div>
-    <p class="text-dark-400 text-sm mt-1">
-        Investigate in the lab, then type what you found. Each answer is checked on the server: you only learn "found" or "not yet", so keep digging when it says not yet.
-        Flags look like <code>IKS{...}</code>.
-        @if($activity->lab_required)<span class="text-amber-300">Find all of them before you submit.</span>@endif
-    </p>
+<section id="lab-questions" class="box" @lab-found.window="found = Math.max(found, $event.detail.found)">
+    <div class="box__head"><h2>Lab questions</h2><span class="end" x-text="found + ' of {{ count($questions) }} found'">{{ $foundCount }} of {{ count($questions) }} found</span></div>
+    <p class="steps__say">Look in the lab, then type what you found. The answer is checked at once: you learn "found" or "not yet", never the answer. Flags look like <code>IKS{...}</code>.@if($activity->lab_required && $canAnswer) <b>Find all of them before you send your work.</b>@endif</p>
     @unless($canAnswer)
-        <p class="text-amber-300 text-sm mt-2">{{ $progress && $progress->status->canSubmit() ? 'Start the activity to answer the lab questions.' : 'Lab answers are closed for this activity.' }}</p>
+        <p class="steps__say weak">{{ $progress && $progress->status->canSubmit() ? 'Start the lesson to answer the lab questions.' : 'The answers of this lesson are closed.' }}</p>
     @endunless
-
-    <div class="space-y-3 mt-4">
+    <ol class="asks">
         @foreach($questions as $i => $q)
-            <div class="lq-item" :class="done && 'is-found'"
-                 x-data="labQuestion(@js(['url' => $progress ? route('curriculum.lab-answer', $progress) : null, 'key' => $q['key'], 'found' => $q['found'], 'foundAt' => $q['found_at'], 'attempts' => $q['attempts'], 'csrf' => csrf_token()]))">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <p class="text-white text-sm font-medium">{{ $q['label'] ?: 'Question ' . ($i + 1) }}</p>
-                    @if($q['points'])<span class="text-dark-400 text-xs">{{ $q['points'] }} pts</span>@endif
+            <li :class="done && 'is-done'" x-data="labQuestion({{ Js::from(['url' => $progress ? route('curriculum.lab-answer', $progress) : null, 'key' => $q['key'], 'found' => $q['found'], 'foundAt' => $q['found_at'], 'attempts' => $q['attempts'], 'csrf' => csrf_token()]) }})">
+                <i aria-hidden="true"><svg class="i"><use :href="done ? '#i-check' : '#i-flag'"/></svg></i>
+                <div>
+                    <p class="asks__t"><b>{{ $q['label'] ?: 'Question ' . ($i + 1) }}</b>@if($q['points'])<span class="faint">{{ $q['points'] }} points</span>@endif</p>
+                    <div class="lesson-md">{{ \App\Support\LessonMarkdown::render($q['prompt']) }}</div>
+                    <p class="asks__ok" x-show="done" @if(!$q['found']) x-cloak @endif>Found<span class="faint" x-text="foundAt ? ' · ' + new Date(foundAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : ''"></span></p>
+                    @if($canAnswer)
+                        <form class="ask" x-show="!done" @submit.prevent="check()" @if($q['found']) x-cloak @endif>
+                            <input type="text" x-model="value" maxlength="{{ \App\Services\LabCheckService::MAX_ANSWER }}" autocomplete="off" autocapitalize="off" spellcheck="false" class="field field--code"
+                                   aria-label="Your answer to {{ $q['label'] ?: 'question ' . ($i + 1) }}" placeholder="{{ $hint[$q['normalize']] ?? 'Your answer' }}">
+                            <button type="submit" class="b" :disabled="busy || !value.trim()" x-text="busy ? 'Checking…' : 'Check'">Check</button>
+                        </form>
+                        <p class="asks__no" x-show="state === 'no'" x-cloak role="status">Not yet. Look at the evidence again.<span class="faint" x-show="attempts" x-text="' ' + attempts + (attempts === 1 ? ' try' : ' tries') + ' so far.'"></span></p>
+                        <p class="weak" x-show="error" x-text="error" x-cloak role="alert"></p>
+                        <button type="button" class="text-link" x-show="!done && attempts >= 3" @if($q['attempts'] < 3 || $q['found']) x-cloak @endif @click="$dispatch('mentor-ask', { message: {{ Js::from('In the lab I am looking for: "' . \App\Support\LessonMarkdown::plain($q['prompt'], 300) . '". I tried several times. Give me one hint about where to look or which command helps, not the answer.') }} })">Three tries is the moment for a hint. Ask {{ $mentor['short'] ?? 'your mentor' }}</button>
+                    @endif
                 </div>
-                <div class="lesson-md text-sm mt-1">{{ \App\Support\LessonMarkdown::render($q['prompt']) }}</div>
-                <p class="text-green-400 text-sm font-semibold mt-2" x-show="done" @if(!$q['found']) x-cloak @endif>✓ Found<span class="text-dark-400 font-normal" x-text="foundAt ? ' · ' + new Date(foundAt).toLocaleString() : ''"></span></p>
-                @if($canAnswer)
-                    <form class="flex flex-col sm:flex-row gap-2 mt-2" x-show="!done" @submit.prevent="check()" @if($q['found']) x-cloak @endif>
-                        <input type="text" x-model="value" maxlength="{{ \App\Services\LabCheckService::MAX_ANSWER }}" autocomplete="off" autocapitalize="off" spellcheck="false"
-                               aria-label="Your answer to {{ $q['label'] ?: 'question ' . ($i + 1) }}" placeholder="{{ $hint[$q['normalize']] ?? 'Your answer' }}"
-                               class="lq-input w-full bg-dark-800 border border-dark-600 rounded-lg px-4 py-2.5 text-white placeholder-dark-500 focus:border-primary-500 focus:ring-1 focus:ring-primary-500">
-                        <button type="submit" class="btn-secondary flex-shrink-0" :disabled="busy || !value.trim()" x-text="busy ? 'Checking...' : 'Check'"></button>
-                    </form>
-                    <p class="text-amber-300 text-sm mt-2" x-show="state === 'no'" x-cloak>Not yet. Look at the evidence again.</p>
-                    <p class="text-red-300 text-sm mt-2" x-show="error" x-text="error" x-cloak></p>
-                    <p class="text-dark-500 text-xs mt-1" x-show="attempts && !done" x-text="attempts + (attempts === 1 ? ' try' : ' tries') + ' so far'" @if(!$q['attempts']) x-cloak @endif></p>
-                @endif
-            </div>
+            </li>
         @endforeach
-    </div>
-</div>
+    </ol>
+</section>
 
 @once
 @push('scripts')

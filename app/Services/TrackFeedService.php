@@ -10,8 +10,10 @@ use App\Models\TrackFeedKudo;
 use App\Models\TrackMilestone;
 use App\Models\User;
 use App\Support\TrackExperience;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\QueryException;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Collection;
 
 /**
  * The track community feed. Events are recorded once per achievement; fellows
@@ -21,6 +23,13 @@ use Illuminate\Pagination\LengthAwarePaginator;
 class TrackFeedService
 {
     public const STREAK_MILESTONES = [7, 14, 30, 60, 100];
+
+    /** What the community page can be narrowed to => the kinds of moments. */
+    public const SHOW = [
+        'work' => ['What they built', ['project', 'presentation', 'detective', 'brief']],
+        'posts' => ['Posts to read', ['brand_post']],
+        'steps' => ['Steps forward', ['chapter', 'level_up', 'certificate', 'orientation', 'practice_streak']],
+    ];
 
     public function record(User $fellow, string $trackId, string $type, string $title, ?string $body = null, ?string $url = null, ?string $subjectKey = null): ?TrackFeedEvent
     {
@@ -80,15 +89,66 @@ class TrackFeedService
         }
     }
 
-    public function feed(Track $track, User $viewer, int $perPage = 20): LengthAwarePaginator
+    public function feed(Track $track, User $viewer, int $perPage = 20, ?string $show = null): LengthAwarePaginator
     {
-        return TrackFeedEvent::with('fellow:id,name')
+        return $this->seen($track, $viewer)
+            ->with('fellow:id,name,avatar_url,is_public')
             ->withCount('kudos')
             ->withExists(['kudos as given_kudos' => fn ($q) => $q->where('fellow_id', $viewer->id)])
-            ->where('track_id', $track->id)
-            ->whereHas('fellow', fn ($q) => $q->where('show_in_track_feed', true)->orWhere('id', $viewer->id))
+            ->when($show && isset(self::SHOW[$show]), fn ($q) => $q->whereIn('type', self::SHOW[$show][1]))
             ->latest()
-            ->paginate($perPage);
+            ->paginate($perPage)->withQueryString();
+    }
+
+    /** The moments this fellow may see in the track. */
+    protected function seen(Track $track, User $viewer): Builder
+    {
+        return TrackFeedEvent::where('track_id', $track->id)
+            ->whereHas('fellow', fn ($q) => $q->where('show_in_track_feed', true)->orWhere('id', $viewer->id));
+    }
+
+    /** How many moments each filter would show; a filter without any is left out. @return array<string, int> */
+    public function counts(Track $track, User $viewer): array
+    {
+        $types = $this->seen($track, $viewer)->selectRaw('type, count(*) as n')->groupBy('type')->pluck('n', 'type');
+
+        return array_filter(array_map(fn ($s) => (int) $types->only($s[1])->sum(), self::SHOW));
+    }
+
+    /**
+     * Who applauded the fellow, the newest first.
+     *
+     * @return array{total: int, last: Collection<int, array{name: string, person: ?User, what: string}>}
+     */
+    public function received(User $fellow, Track $track): array
+    {
+        $kudos = TrackFeedKudo::with(['fellow:id,name,avatar_url', 'event'])
+            ->whereHas('event', fn ($q) => $q->where('fellow_id', $fellow->id)->where('track_id', $track->id))->latest();
+
+        return ['total' => (clone $kudos)->count(), 'last' => $kudos->limit(4)->get()->map(fn ($k) => [
+            'name' => explode(' ', trim((string) $k->fellow?->name))[0] ?: 'A classmate', 'person' => $k->fellow, 'what' => $k->event->said()['what'],
+        ])];
+    }
+
+    /**
+     * The classmates around the fellow on the road: in the same chapter now, and already past it (they had the same questions).
+     *
+     * @return array{chapter: ?string, here: array, past: array}
+     */
+    public function around(User $fellow, Track $track): array
+    {
+        $milestones = app(CurriculumService::class)->fellowRoute($fellow, $track)['milestones']->filter(fn ($m) => ($m->pathway_role ?? null) !== 'minor')->values();
+        $page = app(CurriculumPageService::class);
+        $mine = FellowCurriculumProgress::where('fellow_id', $fellow->id)->where('status', \App\Enums\CurriculumStatus::COMPLETED->value)->pluck('curriculum_activity_id')->flip();
+        $at = $page->currentChapterIndex($milestones, $mine);
+        $all = $page->classmates($fellow, $track, $milestones);
+        if ($at === null) {
+            return ['chapter' => null, 'here' => $all['finished'], 'past' => []];
+        }
+        $past = $milestones->slice($at + 1)->reverse()->flatMap(fn ($m) => $all['chapters'][$m->id] ?? [])->all();
+
+        return ['chapter' => preg_replace('/^Chapter\s+\d+\s*[:·.-]\s*/i', '', (string) ($milestones[$at]->story['chapter'] ?? $milestones[$at]->title)),
+            'here' => $all['chapters'][$milestones[$at]->id] ?? [], 'past' => [...$all['finished'], ...$past]];
     }
 
     /** Toggle kudos; you can't give kudos to yourself. Returns [given, count]. */

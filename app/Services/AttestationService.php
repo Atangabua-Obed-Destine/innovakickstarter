@@ -62,7 +62,7 @@ class AttestationService
                 'passed' => $owing->isEmpty(),
                 'detail' => $owing->isEmpty()
                     ? 'No outstanding balance'
-                    : number_format($owing->sum->balance) . ' CFA outstanding on ' . $owing->count() . ' fee(s)',
+                    : \App\Support\Portal::money($owing->sum->balance) . ' is open on ' . $owing->count() . ' ' . \Illuminate\Support\Str::plural('fee', $owing->count()),
             ],
         ];
 

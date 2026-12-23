@@ -93,7 +93,7 @@
             <section class="card p-6">
                 <div class="flex items-start gap-5">
                     @if($fellow?->avatar_url)
-                        <img src="{{ \Illuminate\Support\Facades\Storage::url($fellow->avatar_url) }}"
+                        <img src="{{ $fellow->avatar }}"
                              alt="{{ $fellow->name }}"
                              class="w-20 h-20 rounded-2xl object-cover">
                     @else

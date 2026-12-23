@@ -128,7 +128,7 @@ class PathwayTest extends TestCase
             $ready = app(\App\Services\JobMarketService::class)->readiness($u->fresh(), $this->track);
             $this->assertSame(['screens'], array_column($ready['beyond'], 'key'));
             $this->assertSame(100, $ready['percent']);
-            $this->actingAs($u)->get(route('career.index'))->assertOk()->assertSee('Taught in another pathway');
+            $this->actingAs($u)->get(route('career.index'))->assertOk()->assertSee('Another pathway teaches it');
 
             // A minor from that pathway brings the skill back into the score.
             $v = $this->fellow('backend', ['front']);
@@ -273,17 +273,17 @@ class PathwayTest extends TestCase
         // A frontend fellow: core M1, their frontend chapter M2 (not its track order 3), team chapter M5.
         $u = $this->fellow('frontend');
         $html = $this->actingAs($u)->get(route('curriculum.index'))->assertOk()->getContent();
-        $label = fn (string $code) => preg_match('#>M(\d+)</span>\s*<h3[^>]*>\s*' . preg_quote("Chapter {$code}", '#') . '\s*</h3>#', $html, $mm) ? (int) $mm[1] : null;
+        $label = fn (string $code) => preg_match('#>Chapter (\d+)</p>\s*<h2[^>]*>\s*' . preg_quote("Chapter {$code}", '#') . '\s*</h2>#', $html, $mm) ? (int) $mm[1] : null;
         $this->assertSame(1, $label('core'));
         $this->assertSame(2, $label('front'));
         $this->assertSame(5, $label('team'));
 
-        // A minor is outside the route: labelled "Minor", not given a number that repeats one on the route.
+        // A minor is outside the route: called an extra chapter, not given a number that repeats one on the route.
         $v = $this->fellow('frontend', ['back']);
         $html = $this->actingAs($v)->get(route('curriculum.index'))->assertOk()->getContent();
         $this->assertSame(2, $label('front'));
         $this->assertNull($label('back'));
-        $this->assertMatchesRegularExpression('#>Minor</span>\s*<h3[^>]*>\s*Chapter back\s*</h3>#', $html);
+        $this->assertMatchesRegularExpression('#>Extra chapter</p>\s*<h2[^>]*>\s*Chapter back\s*</h2>#', $html);
     }
 
     public function test_score_and_skills_are_measured_against_the_fellows_own_route(): void
@@ -336,7 +336,7 @@ class PathwayTest extends TestCase
         $this->track->update(['experience' => $x]);
         app()->forgetScopedInstances();
         $this->actingAs($u)->get(route('curriculum.pathway'))->assertOk()->assertSee('Data work is a family of jobs.')->assertSee('Which tools will you use?')
-            ->assertSee('You build with:')->assertDontSee('Software is a family of jobs.');
+            ->assertSee('You build with')->assertDontSee('Software is a family of jobs.');
 
         $pathways = app(\App\Services\PathwayService::class);
         $this->assertSame('Machine Learning', $pathways->title($this->track->fresh(), 'ml'));

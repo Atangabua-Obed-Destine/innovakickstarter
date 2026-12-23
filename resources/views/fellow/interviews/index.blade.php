@@ -1,113 +1,104 @@
+{{-- Mock interviews: who interviews you, practise now, how your scores move, and every interview so far. --}}
 @extends('layouts.app')
 
-@section('title', 'Mock Interviews')
+@section('title', 'Mock interviews')
+
+@php
+    $perDay = \App\Services\Interview\InterviewEngine::PRACTICE_PER_DAY;
+    $S = \App\Enums\InterviewStatus::class;
+    $says = function ($s) use ($S) {
+        if ($s->status === $S::CANCELLED) return $s->cancellation_reason === 'abandoned' ? 'Not finished, does not count' : 'Cancelled';
+        if ($s->status === $S::NO_SHOW) return 'You were not there';
+        if ($s->score === null) return $s->scoring_status === 'queued' ? 'Being scored now' : 'Not scored';
+        return $s->hire_signal ? \App\Services\Interview\BlueprintService::signalLabel($s->hire_signal) : 'Scored';
+    };
+    $who = $persona['name'] ?? null;
+    $first = $who ? collect(explode(' ', preg_replace('/^(Mr|Mrs|Ms|Dr)\.?\s+/', '', $who)))->last() : null;
+    $initials = $who ? collect(explode(' ', preg_replace('/^(Mr|Mrs|Ms|Dr)\.?\s+/', '', $who)))->map(fn ($w) => mb_substr($w, 0, 1))->take(2)->join('') : '';
+    $weak = $parts[0] ?? null;
+@endphp
 
 @section('content')
-@php
-    $label = function ($s) {
-        if ($s->status === \App\Enums\InterviewStatus::CANCELLED && $s->cancellation_reason === 'abandoned') return 'Abandoned';
-        if ($s->status === \App\Enums\InterviewStatus::COMPLETED && $s->score === null) return $s->scoring_status === 'queued' ? 'Scoring…' : 'Not scored';
-        return $s->status?->label() ?? 'Pending';
-    };
-@endphp
-<div class="space-y-6">
-    <div>
-        <h1 class="text-2xl font-bold text-white">Mock Interviews</h1>
-        <p class="text-dark-400 mt-1">Real interview loops at your level: the interviewer writes, you answer out loud, code and SQL in an editor.</p>
-    </div>
+@php $hold = \App\Support\Portal::hold(auth()->user()); @endphp
+<div class="page">
+    <header class="ph"><div><h1>Mock interviews</h1><p>The kind of interview employers really hold, at your level. You read the question, answer out loud, and get a scorecard that says what a strong answer has.</p></div></header>
 
-    @foreach (['success' => 'green', 'error' => 'red', 'info' => 'blue'] as $key => $color)
-        @if (session($key))
-            <div class="p-4 rounded-lg border bg-{{ $color }}-600/10 border-{{ $color }}-500/30 text-{{ $color }}-400">{{ session($key) }}</div>
-        @endif
-    @endforeach
+    <div class="two">
+        <div>
+            <section class="box pick">
+                <div class="pick__in">
+                    @if($who)<div class="meet"><span class="face face--xl" aria-hidden="true">{{ $initials }}</span><div><b>{{ $who }}</b><small>{{ $persona['title'] ?? 'Your interviewer' }}</small></div></div>@endif
+                    <h2>{{ $practiceMilestone ? 'Practise on what you know so far' : 'Practise an interview' }}</h2>
+                    <p class="muted">@if($track){{ $practiceMilestone ? 'Questions up to "' . $practiceMilestone->title . '". ' : '' }}The same room and the same scorecard as the real one, but it never counts. Nobody else sees a bad day.@else Choose your track first: the questions follow your chapter.@endif</p>
+                    <p class="bench__facts"><span class="kind">@include('portal.i', ['i' => 'mic'])A microphone</span><span>a quiet place</span><span>full screen</span><span>{{ $practiceLeft }} of {{ $perDay }} practice interviews left today</span></p>
+                    @if($track && $hold)@include('portal.parts.hold')@elseif($track && $practiceLeft > 0)<form class="acts" method="POST" action="{{ route('interviews.practice') }}">@csrf<button type="submit" class="b b--main b--l">Start a practice interview</button></form>@elseif($track)<p class="tells">@include('portal.i', ['i' => 'moon'])<span>That was enough for one day. Read your scorecards again, and come back tomorrow.</span></p>@endif
+                </div>
+                <span class="pick__k">@include('landing.kick', ['id' => 'talk', 'full' => true])</span>
+            </section>
 
-    <div class="grid sm:grid-cols-3 gap-4">
-        <div class="card p-5"><p class="text-dark-400 text-sm">Scored interviews</p><p class="text-2xl font-bold text-white">{{ $stats['completed'] }}</p></div>
-        <div class="card p-5"><p class="text-dark-400 text-sm">Average score</p><p class="text-2xl font-bold text-white">{{ $stats['average'] !== null ? $stats['average'] . '/100' : '—' }}</p></div>
-        <div class="card p-5"><p class="text-dark-400 text-sm">Practice interviews done</p><p class="text-2xl font-bold text-white">{{ $stats['practice'] }}</p></div>
-    </div>
-
-    <div class="card p-6">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
-                <h2 class="text-lg font-semibold text-white">Practice interview</h2>
-                <p class="text-dark-400 text-sm mt-1">
-                    @if($track)
-                        {{ $track->name }}{{ $practiceMilestone ? ' · ' . $practiceMilestone->title : '' }}. Same room and scorecard as a chapter interview, but it never counts toward Career Capital or your curriculum.
-                    @else
-                        Choose your track first: practice follows your current chapter.
-                    @endif
-                </p>
-                <p class="text-dark-500 text-xs mt-1">{{ $practiceLeft }} of {{ \App\Services\Interview\InterviewEngine::PRACTICE_PER_DAY }} practice interviews left today. You need a microphone; full screen is required.</p>
-            </div>
-            @if($track && $practiceLeft > 0)
-                <form method="POST" action="{{ route('interviews.practice') }}">
-                    @csrf
-                    <button type="submit" class="btn btn-primary">🎤 Start a practice interview</button>
-                </form>
+            @if($active->isNotEmpty())
+                <section>
+                    <h2 class="h2">Waiting for you</h2>
+                    <ul class="box rows">
+                        @foreach($active as $s)
+                            @php $ai = $s->mode === \App\Enums\InterviewMode::AI; $began = !empty($s->plan['begun_at']); $planned = $s->status === $S::SCHEDULED && $s->scheduled_at; @endphp
+                            <li><div class="rows__r"><span class="rows__i">@include('portal.i', ['i' => $ai ? 'mic' : 'users'])</span>
+                                <span class="rows__t"><b>{{ $s->title ?? 'Mock interview' }}</b><small>@if($ai){{ $s->is_practice ? 'Practice. ' : '' }}{{ $began ? 'You are in the middle of it' : 'Ready when you are' }}@elseif($planned)With {{ $s->interviewer?->name ?? 'a mentor' }}, {{ $s->scheduled_at->format('l j F, H:i') }}@else With a mentor, waiting for the team to schedule it @endif</small></span>
+                                @if($ai && $s->status === $S::IN_PROGRESS && $s->engine_version)<a class="b b--main" href="{{ route('interviews.room', $s) }}">{{ $began ? 'Go on' : 'Open the room' }}</a>
+                                @elseif($planned && $s->meeting_link)<a class="b b--main" href="{{ $s->meeting_link }}" target="_blank" rel="noopener">Join</a><a class="b" href="{{ route('interviews.show', $s) }}">Details</a>
+                                @else<a class="b" href="{{ route('interviews.show', $s) }}">Details</a>@endif</div></li>
+                        @endforeach
+                    </ul>
+                </section>
             @endif
+
+            <section>
+                <h2 class="h2">Your interviews</h2>
+                @if($past->isNotEmpty())
+                    <ul class="box rows">
+                        @foreach($past as $s)
+                            @php $pass = (int) ($s->scorecard['pass_mark'] ?? $s->context['pass_mark'] ?? 70); $ok = $s->score !== null && (float) $s->score >= $pass; @endphp
+                            <li><a class="rows__r" href="{{ route('interviews.show', $s) }}"><span class="rows__i {{ $ok ? 'is-done' : '' }}">@include('portal.i', ['i' => $ok ? 'check' : ($s->mode === \App\Enums\InterviewMode::AI ? 'mic' : 'users')])</span>
+                                <span class="rows__t"><b>{{ $s->title ?? 'Mock interview' }}</b><small>{{ ($s->completed_at ?? $s->created_at)?->format('j F Y') }}{{ $s->is_practice ? ', practice' : '' }}. {{ $says($s) }}</small></span>
+                                @if($s->score !== null)<span class="rows__e"><b>{{ round((float) $s->score) }}</b>of 100</span>@endif</a></li>
+                        @endforeach
+                    </ul>
+                @else
+                    <div class="box empty"><h3>No interview yet</h3><p>The first one is always the hardest. In practice it costs you nothing.</p></div>
+                @endif
+            </section>
         </div>
-    </div>
 
-    <div class="card p-6">
-        <h2 class="text-lg font-semibold text-white mb-3">How chapter interviews work</h2>
-        <ul class="space-y-1 text-dark-300 text-sm">
-            <li>• Each chapter ends with a mock interview activity. Start it from the activity page.</li>
-            <li>• One question at a time, each timed. The interviewer may ask follow-up questions, and about your own project.</li>
-            <li>• Explain out loud: your answer is transcribed and you can fix transcription mistakes before sending.</li>
-            <li>• Full screen, no camera. Leaving full screen, switching tabs and pasting are logged for your reviewer.</li>
-            <li>• Passed? A reviewer checks the interview. Not passed? Retake after 24 hours with new questions.</li>
-        </ul>
-    </div>
-
-    @if($active->isNotEmpty())
-    <div class="card p-6">
-        <h2 class="text-lg font-semibold text-white mb-3">Open interviews</h2>
-        <div class="space-y-3">
-            @foreach($active as $s)
-                <div class="flex flex-wrap items-center justify-between gap-3 p-4 bg-dark-800 rounded-lg">
-                    <div>
-                        <p class="text-white font-medium">{{ $s->title ?? 'Mock interview' }} @if($s->is_practice)<span class="text-amber-400 text-xs">(practice)</span>@endif</p>
-                        <p class="text-dark-400 text-xs">
-                            @if($s->mode === \App\Enums\InterviewMode::AI)
-                                AI interviewer · {{ empty($s->plan['begun_at']) ? 'not started yet' : 'in progress' }}
-                            @elseif($s->status === \App\Enums\InterviewStatus::SCHEDULED && $s->scheduled_at)
-                                With {{ $s->interviewer?->name ?? 'a mentor' }} · {{ $s->scheduled_at->format('D j M, g:i A') }}
-                            @else
-                                With a mentor · waiting for the team to schedule it
-                            @endif
-                        </p>
-                    </div>
-                    @if($s->mode === \App\Enums\InterviewMode::AI && $s->status === \App\Enums\InterviewStatus::IN_PROGRESS && $s->engine_version)
-                        <a href="{{ route('interviews.room', $s) }}" class="btn btn-primary">Open</a>
-                    @else
-                        <a href="{{ route('interviews.show', $s) }}" class="btn btn-secondary">Details</a>
-                    @endif
-                </div>
-            @endforeach
-        </div>
-    </div>
-    @endif
-
-    <div class="card p-6">
-        <h2 class="text-lg font-semibold text-white mb-3">Past interviews</h2>
-        @forelse($past as $s)
-            <a href="{{ route('interviews.show', $s) }}" class="flex flex-wrap items-center justify-between gap-3 p-4 bg-dark-800 rounded-lg mb-2 hover:bg-dark-700 transition">
-                <div>
-                    <p class="text-white font-medium">{{ $s->title ?? 'Mock interview' }} @if($s->is_practice)<span class="text-amber-400 text-xs">(practice)</span>@endif</p>
-                    <p class="text-dark-400 text-xs">{{ ($s->completed_at ?? $s->created_at)?->format('D j M Y') }} · {{ $label($s) }}</p>
-                </div>
-                <div class="text-right">
-                    @if($s->score !== null)
-                        <p class="text-white font-bold">{{ round((float) $s->score) }}/100</p>
-                        @if($s->hire_signal)<p class="text-dark-400 text-xs">{{ \App\Services\Interview\BlueprintService::signalLabel($s->hire_signal) }}</p>@endif
-                    @endif
-                </div>
-            </a>
-        @empty
-            <p class="text-dark-400 text-sm">No interviews yet.</p>
-        @endforelse
+        <aside>
+            @if($chapter)
+                <section class="box side"><div class="box__head"><h2>In your chapter</h2></div><div class="box__in">
+                    <p><b class="ink">{{ $chapter['activity']->title }}</b></p>
+                    <p class="muted small-t">{{ ['done' => 'You passed it. Well done.', 'open' => 'It is open. This one counts for Chapter ' . $chapter['chapter'] . '.', 'later' => 'It comes at the end of Chapter ' . $chapter['chapter'] . '. This one counts.'][$chapter['state']] }}</p>
+                    @if($chapter['state'] !== 'done')<p class="small-t"><a class="text-link" href="{{ route('curriculum.activity.show', $chapter['activity']) }}">Open the lesson</a></p>@endif
+                </div></section>
+            @endif
+            @if(count($trend) > 1)
+                @php $line = $trend[count($trend) - 1]['pass']; $up = $trend[count($trend) - 1]['score'] - $trend[0]['score']; @endphp
+                <section class="box side"><div class="box__head"><h2>How your scores move</h2></div><div class="box__in">
+                    <div class="speed speed--s"><span class="speed__t" style="bottom: {{ $line }}%"><i>{{ $line }}</i></span>@foreach($trend as $t)<a href="{{ $t['url'] }}" class="{{ $t['passed'] ? 'is-over' : '' }}" style="height: {{ max(4, $t['score']) }}%" data-tip="{{ $t['score'] }} of 100, {{ $t['date'] }}{{ $t['practice'] ? ', practice' : '' }}" aria-label="{{ $t['title'] }}: {{ $t['score'] }} of 100"></a>@endforeach</div>
+                    <p class="muted small-t">{{ $up >= 5 ? "{$up} points more than your first one here." : ($up <= -5 ? 'The last one was harder. That happens: the questions grow with your chapters.' : 'Steady. The next step up usually comes from one part, see below.') }} The line is the pass mark.</p>
+                </div></section>
+            @endif
+            @if($weak)
+                <section class="box side"><div class="box__head"><h2>Where to win points</h2></div><div class="box__in">
+                    <ul class="bars">@foreach($parts as $p)<li class="{{ $loop->first ? 'is-low' : '' }}"><span>{{ $p['label'] }}</span><b>{{ $p['score'] }}</b><i><u style="width: {{ max(3, $p['score']) }}%"></u></i></li>@endforeach</ul>
+                    <p class="muted small-t">Across your last interviews, <b class="ink">{{ Str::lower($weak['label']) }}</b> has the most room.{{ $weak['says'] ? ' Now: ' . rtrim(Str::lcfirst($weak['says']), '.') . '.' : '' }}</p>
+                </div></section>
+            @endif
+            <section class="box side"><div class="box__head"><h2>What it is like</h2></div><div class="box__in"><ul class="dots-in">
+                <li>One question at a time, each with its own clock.</li>
+                <li>{{ $first ? "{$first} may ask back" : 'The interviewer may ask back' }}, also about your own project.</li>
+                <li>You speak, your words appear, and you can fix what was heard wrong.</li>
+                <li>Code and SQL have an editor, and you can run them.</li>
+                <li>No camera. Leaving full screen and pasting are noted for your reviewer.</li>
+                <li>Not passed? You can try again after 24 hours, with new questions.</li>
+            </ul></div></section>
+        </aside>
     </div>
 </div>
 @endsection

@@ -206,7 +206,7 @@ class Fee extends Model
      */
     public function getFormattedTotalAttribute(): string
     {
-        return number_format((float) $this->amount_total, 2) . ' ' . $this->currency;
+        return \App\Support\Portal::money($this->amount_total);
     }
 
     /**
@@ -214,7 +214,7 @@ class Fee extends Model
      */
     public function getFormattedPaidAttribute(): string
     {
-        return number_format((float) $this->amount_paid, 2) . ' ' . $this->currency;
+        return \App\Support\Portal::money($this->amount_paid);
     }
 
     /**
@@ -222,7 +222,7 @@ class Fee extends Model
      */
     public function getFormattedBalanceAttribute(): string
     {
-        return number_format($this->balance, 2) . ' ' . $this->currency;
+        return \App\Support\Portal::money($this->balance);
     }
 
     /**

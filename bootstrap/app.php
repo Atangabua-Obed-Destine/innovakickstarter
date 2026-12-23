@@ -41,7 +41,10 @@ return Application::configure(basePath: dirname(__DIR__))
                 return redirect()->route('home');
             }
             if (!$request->is('login', 'register', 'forgot-password', 'reset-password')) {
-                return null;
+                // A lesson left open over night: back to it with everything that was written still in the form.
+                return $request->user() ? back()->withInput($request->except('_token', 'password', 'current_password', 'password_confirmation'))->with('warning', $e->getStatusCode() === 419
+                    ? 'This page was open for a long time, so it was loaded again. What you wrote is still here: press the button once more. Files have to be added again.'
+                    : 'That was a lot in a short time. Wait a minute, then try again.') : null;
             }
 
             return back()->withInput($request->except('password', '_token'))->withErrors(['email' => $e->getStatusCode() === 419

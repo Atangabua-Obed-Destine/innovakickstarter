@@ -3,13 +3,16 @@
 namespace App\Services;
 
 use App\Models\FellowActivityDay;
+use App\Models\FellowCurriculumProgress;
 use App\Models\FellowDayPlan;
 use App\Models\Track;
 use App\Models\TrackCurriculumActivity;
 use App\Models\User;
 use App\Services\Language\LanguageService;
+use App\Support\LessonShape;
 use App\Support\TrackExperience;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 
 /**
  * The fellow's short list for today: the next lesson, the daily review, one practice
@@ -43,6 +46,12 @@ class TodayService
         }
 
         return $this->plans[$fellow->id . ':' . $track->id] ??= $this->build($fellow, $track);
+    }
+
+    /** The next open task of today, without the one the fellow is just doing: where a finished practice page leads to. */
+    public function after(User $fellow, ?Track $track, ?string $not = null): ?array
+    {
+        return collect($this->plan($fellow, $track)['tasks'] ?? [])->first(fn ($t) => !$t['done'] && $t['key'] !== $not);
     }
 
     /** How many of today's tasks are left, for the menu badge (kept for 10 minutes, dropped when the fellow does something). */
@@ -193,7 +202,7 @@ class TodayService
     protected function learn(User $fellow, Track $track, array $kinds, ?string $hold, bool $orientation): ?array
     {
         if ($orientation) {
-            return $this->task('learn', '🪪', 'Do your orientation', 'See the whole path and plan your weeks. Chapter 1 opens when you finish.', 20, route('curriculum.orientation'), 'Start', false);
+            return $this->task('learn', 'flag', 'Do your orientation', 'See the whole path and plan your weeks. Chapter 1 opens when you finish.', 20, route('curriculum.orientation'), 'Start', false);
         }
 
         $done = (bool) array_intersect(array_keys($kinds), FellowActivityService::PROGRESS);
@@ -204,12 +213,26 @@ class TodayService
         }
 
         return match ($step['kind']) {
-            'fix' => $this->task('learn', '🛠️', 'Fix and send again: ' . $step['title'], 'A reviewer left feedback. Read it, improve your work, then submit again.', 20, $step['url'], 'Open', $done),
-            'continue' => $this->task('learn', '📚', 'Continue your lesson: ' . $step['title'], ($step['deadline'] ? $step['deadline'] . '. ' : '') . 'Do a few steps and tick them.', 20, $step['url'], $done ? 'Keep going' : 'Continue', $done),
-            'start' => $this->task('learn', '📚', ($done ? 'Next lesson: ' : 'Start your next lesson: ') . $step['title'], $done ? 'You already moved forward today. Open the next one if you have time.' : 'Open it, press Start, and do the first steps.', 20, $step['url'], 'Open', $done),
-            'pathway' => $this->task('learn', '🧭', 'Choose your pathway', 'Your next chapter opens as soon as you choose.', 10, $step['url'], 'Choose', false),
-            'unopened' => $this->task('learn', '📚', 'Open your curriculum', 'Your first lesson is waiting there.', 20, $step['url'], 'Open', $done),
+            'fix' => $this->task('learn', 'pencil', 'Fix and send again: ' . $step['title'], 'A reviewer left feedback. Read it, improve your work, then submit again.', 20, $step['url'], 'Open', $done),
+            'continue' => $this->task('learn', 'book', 'Continue your lesson: ' . $step['title'], ($step['deadline'] ? $step['deadline'] . '. ' : '') . $this->whereAt($fellow, $step['activity']), 20, $step['url'], $done ? 'Keep going' : 'Continue', $done),
+            'start' => $this->task('learn', 'book', ($done ? 'Next lesson: ' : 'Start your next lesson: ') . $step['title'], $done ? 'You already moved forward today. Open the next one if you have time.' : 'You work ' . LessonShape::where($step['activity']) . '. Press Start and do the first steps.', 20, $step['url'], 'Open', $done),
+            'pathway' => $this->task('learn', 'route', 'Choose your pathway', 'Your next chapter opens as soon as you choose.', 10, $step['url'], 'Choose', false),
+            'unopened' => $this->task('learn', 'book', 'Open your first lesson', 'Chapter 1 is ready for you.', 20, route('today.next'), 'Open', $done),
             default => null, // everything is with the reviewers, or the track is finished
+        };
+    }
+
+    /** "Step 4 of 9, in a notebook in Google Colab." */
+    protected function whereAt(User $fellow, TrackCurriculumActivity $activity): string
+    {
+        $row = FellowCurriculumProgress::where('fellow_id', $fellow->id)->where('curriculum_activity_id', $activity->id)->first();
+        $at = $row ? CoachService::place($row->setRelation('curriculumActivity', $activity)) : null;
+        $where = LessonShape::where($activity);
+
+        return match (true) {
+            !$at => Str::ucfirst($where) . '.',
+            $at['next'] === null => 'All steps are ticked. Check your work once and send it.',
+            default => "Step {$at['n']} of {$at['total']}, {$where}.",
         };
     }
 
@@ -220,7 +243,7 @@ class TodayService
             return null;
         }
 
-        return $this->task('review', '🧠', 'Daily review', $left ? "{$left} quick " . ($left === 1 ? 'question' : 'questions') . ' from chapters you already know.' : 'Done. New questions tomorrow.',
+        return $this->task('review', 'cards', 'Daily review', $left ? "{$left} quick " . ($left === 1 ? 'question' : 'questions') . ' from chapters you already know.' : 'Done. New questions tomorrow.',
             2, route('flash-review.index'), 'Start', $left === 0);
     }
 
@@ -228,10 +251,10 @@ class TodayService
     {
         $pick = $this->practice->suggested($fellow, $track, $this->flash->currentChapter($fellow, $track));
         if ($pick && !empty($kinds['practice'])) {
-            return $this->task('practice', '💻', 'One practice challenge', 'Done for today.', 10, route('practice.index'), 'Try another', true);
+            return $this->task('practice', 'flask', 'One practice challenge', 'Done for today.', 10, route('practice.index'), 'Try another', true);
         }
 
-        return $pick ? $this->task('practice', '💻', 'One practice challenge: ' . $pick->title, 'Try it in your browser. A wrong answer still counts as practice.',
+        return $pick ? $this->task('practice', 'flask', 'One practice challenge: ' . $pick->title, 'Try it in your browser. A wrong answer still counts as practice.',
             10, route('practice.show', $pick), 'Try it', false) : null;
     }
 
@@ -239,7 +262,7 @@ class TodayService
     {
         $waiting = $this->curriculum->getPeerReviewsForFellow($fellow, $track)->first();
 
-        return $waiting ? $this->task('peer', '🤝', 'Review a classmate\'s work', 'Someone is waiting for your feedback before they can move on.', 15,
+        return $waiting ? $this->task('peer', 'users', 'Review a classmate\'s work', 'Someone is waiting for your feedback before they can move on.', 15,
             route('curriculum.peer-review.form', $waiting), 'Review', false) : null;
     }
 
@@ -248,21 +271,21 @@ class TodayService
     {
         $talks = app(Language\LessonTalkService::class);
         if (!empty($kinds['speak'])) {
-            return $this->task('talk', '🎙️', 'Talk with your team', 'Done for today. Your next talk is in your next lesson.', 3, route('growth.index'), 'See my growth', true);
+            return $this->task('talk', 'mic', 'Talk with your team', 'Done for today. Your next talk is in your next lesson.', 3, route('growth.index'), 'See my growth', true);
         }
         $lesson = $talks->waiting($fellow, $track);
 
-        return $lesson ? $this->task('talk', '🎙️', "Tell {$talks->talk($lesson)['from']['name']} about: {$lesson->title}", 'Answer one question out loud. If you can explain it, you know it.', 3,
+        return $lesson ? $this->task('talk', 'mic', "Tell {$talks->talk($lesson)['from']['name']} about: {$lesson->title}", 'Answer one question out loud. If you can explain it, you know it.', 3,
             route('curriculum.activity.show', $lesson) . '#talk', 'Talk', false) : null;
     }
 
     protected function baseCamp(array $gaps, array $kinds): array
     {
         if ($gaps === ['skills check']) {
-            return $this->task('base_camp', '⛺', 'Take your skills check', 'It finds the basics you may need help with, so no chapter feels too hard.', 15, route('base-camp.check'), 'Start', false);
+            return $this->task('base_camp', 'tent', 'Take your skills check', 'It finds the basics you may need help with, so no chapter feels too hard.', 15, route('base-camp.check'), 'Start', false);
         }
 
-        return $this->task('base_camp', '⛺', 'A short Base Camp lesson', 'To strengthen: ' . implode(', ', $gaps) . '.', 10, route('base-camp.index'), 'Open',
+        return $this->task('base_camp', 'tent', 'A short Base Camp lesson', 'To strengthen: ' . implode(', ', $gaps) . '.', 10, route('base-camp.index'), 'Open',
             !empty($kinds['base_camp']) || !empty($kinds['typing']));
     }
 
@@ -276,6 +299,6 @@ class TodayService
             return null;
         }
 
-        return $this->task('words', '🗣️', 'Professional words', $left ? "{$left} " . ($left === 1 ? 'word' : 'words') . ' that employers use.' : 'Done. New words tomorrow.', 3, route('language.practice'), 'Practise', $left === 0);
+        return $this->task('words', 'words', 'Professional words', $left ? "{$left} " . ($left === 1 ? 'word' : 'words') . ' that employers use.' : 'Done. New words tomorrow.', 3, route('language.practice'), 'Practise', $left === 0);
     }
 }

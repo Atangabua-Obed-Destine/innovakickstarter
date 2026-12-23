@@ -13,7 +13,7 @@
         </button>
     </div>
     <div class="st-meta">
-        <p class="text-white text-sm font-medium truncate">🎬 {{ $video['title'] ?? 'Show & Tell video' }}</p>
+        <p class="text-white text-sm font-medium truncate">{{ $video['title'] ?? 'Show & Tell video' }}</p>
         <p class="text-dark-400 text-xs">
             @if(!empty($video['channel']))
                 @if(!empty($video['channel_url']))<a href="{{ $video['channel_url'] }}" target="_blank" rel="noopener" class="hover:text-white">{{ $video['channel'] }}</a>@else{{ $video['channel'] }}@endif ·
@@ -30,7 +30,7 @@
 </div>
 @once
 <style>
-    .st-video { border-radius: .85rem; overflow: hidden; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); }
+    .st-video { border-radius: .85rem; overflow: hidden; background: var(--panel-2, rgba(255,255,255,.03)); border: 1px solid var(--line, rgba(255,255,255,.08)); }
     .st-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
     .st-frame iframe, .st-poster, .st-poster img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .st-poster { cursor: pointer; padding: 0; background: #000; }

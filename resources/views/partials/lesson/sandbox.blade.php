@@ -36,41 +36,19 @@
         'py' => $pyStart, 'sql' => $sqlStart,
     ];
 @endphp
-@once
-<style>
-    .sb-tabs button { padding: 6px 14px; border-radius: 99px; font-size: 13px; color: rgb(148 163 184); border: 1px solid transparent; }
-    .sb-tabs button.on { color: #fff; background: color-mix(in srgb, var(--color-primary-600) 30%, transparent); border-color: color-mix(in srgb, var(--color-primary-500) 45%, transparent); }
-    .sb-editor { width: 100%; min-height: 170px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.55; tab-size: 4;
-        background: #0b0f16; color: #e2e8f0; border: 1px solid rgba(148,163,184,.25); border-radius: 10px; padding: 12px; resize: vertical; white-space: pre; }
-    .sb-editor:focus { outline: none; border-color: var(--color-primary-500); }
-    .sb-out { background: #0b0f16; border: 1px solid rgba(148,163,184,.15); border-radius: 10px; padding: 10px 12px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px;
-        color: #cbd5e1; white-space: pre; overflow-x: auto; max-height: 360px; overflow-y: auto; }
-    .sb-preview { width: 100%; height: 320px; background: #fff; border-radius: 10px; border: 1px solid rgba(148,163,184,.25); }
-    .sb-cells { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
-    .sb-cell { text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(148,163,184,.18); background: rgba(15,20,29,.6); font-size: 13px; color: rgb(203 213 225); }
-    .sb-cell:hover { border-color: var(--color-primary-400); color: #fff; }
-    .sb-table { border-collapse: collapse; font-size: 12.5px; }
-    .sb-table th, .sb-table td { border: 1px solid rgba(148,163,184,.18); padding: 4px 8px; text-align: left; white-space: nowrap; }
-    .sb-table th { color: #fff; background: rgba(148,163,184,.08); }
-    .ls-stuck-btn { font-size: 12px; color: rgb(148 163 184); border: 1px solid rgba(148,163,184,.25); border-radius: 99px; padding: 2px 10px; }
-    .ls-stuck-btn:hover { color: #fff; border-color: var(--color-primary-400); }
-</style>
-@endonce
-<div id="try-it" class="card p-6" x-data="lessonSandbox(@js($cfg))" @sandbox-load.window="load($event.detail)">
+<section id="try-it" class="box lab" x-data="lessonSandbox({{ Js::from($cfg) }})" @sandbox-load.window="load($event.detail)">
     <span hidden data-langs="{{ implode(',', $langs) }}"></span>
-    <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-            <h3 class="text-white font-semibold text-lg flex items-center gap-2"><span>🧪</span> Try it here</h3>
-            <p class="text-dark-400 text-sm">{{ $terminal || $dataset || $iam ? 'Investigate right in the lesson: the lab machine and its logs run in your browser. Nothing to install, nothing touches a real server.' : "Run code right in the lesson, on the course data. Nothing to install; your work isn't graded here." }}</p>
+    <div class="box__head lab__head">
+        <h2>{{ ($realLab ?? false) ? 'The lab' : 'Try it here' }}</h2>
+        <div class="tabs-in" role="tablist">
+            @foreach(array_filter(['terminal' => $terminal ? 'Terminal' : null, 'iam' => $iam ? 'IAM simulator' : null, 'web' => in_array('web', $langs, true) ? 'Web page' : null, 'python' => in_array('python', $langs, true) ? 'Python' : null, 'sql' => $sandbox['sqlTables'] ? 'SQL' : null]) as $k => $name)
+                <button type="button" role="tab" data-lab-tab="{{ $k }}" :aria-selected="tab === '{{ $k }}' ? 'true' : 'false'" @click="tab = '{{ $k }}'">{{ $name }}</button>
+            @endforeach
         </div>
-        <div class="sb-tabs flex flex-wrap gap-1">
-            @if($terminal)<button type="button" :class="tab === 'terminal' && 'on'" @click="tab = 'terminal'">⌨️ Terminal</button>@endif
-            @if($iam)<button type="button" :class="tab === 'iam' && 'on'" @click="tab = 'iam'">🔐 IAM simulator</button>@endif
-            @if(in_array('web', $langs, true))<button type="button" :class="tab === 'web' && 'on'" @click="tab = 'web'">🌐 Web (HTML · CSS · JS)</button>@endif
-            @if(in_array('python', $langs, true))<button type="button" :class="tab === 'python' && 'on'" @click="tab = 'python'">🐍 Python</button>@endif
-            @if($sandbox['sqlTables'])<button type="button" :class="tab === 'sql' && 'on'" @click="tab = 'sql'">🗄️ SQL</button>@endif
-        </div>
+        @if($realLab ?? false)<button type="button" class="icon icon--bare only-wide" @click="side(!split)" :data-tip="split ? 'Put the lab under the steps' : 'Keep the lab beside the steps'" :aria-label="split ? 'Put the lab under the steps' : 'Keep the lab beside the steps'">@include('portal.i', ['i' => 'split'])</button>@endif
     </div>
+    <p class="steps__say lab__say">{{ $terminal || $dataset || $iam ? 'The lab machine and its logs run in your browser. Nothing to install, and nothing touches a real server.' : "Run code right here, on the data of the course. Nothing to install, and nothing here is graded." }}</p>
+    <div class="lab__in">
 
     {{-- TERMINAL: a simulated Linux machine (scenario JSON), entirely in the browser --}}
     @if($terminal)
@@ -91,7 +69,7 @@
     {{-- WEB: HTML/CSS/JS with live preview (sandboxed iframe) and console --}}
     @if(in_array('web', $langs, true))
     <div x-show="tab === 'web'" x-cloak class="mt-4 space-y-3">
-        <div class="sb-tabs flex gap-1">
+        <div class="tabs-in" style="width: fit-content">
             <button type="button" :class="webPane === 'html' && 'on'" @click="webPane = 'html'">HTML</button>
             <button type="button" :class="webPane === 'css' && 'on'" @click="webPane = 'css'">CSS</button>
             <button type="button" :class="webPane === 'js' && 'on'" @click="webPane = 'js'">JavaScript</button>
@@ -100,12 +78,12 @@
         <textarea class="sb-editor" x-show="webPane === 'css'" x-cloak x-model="web.css" spellcheck="false" aria-label="CSS" @keydown.tab.prevent="indent($event)" @keydown.ctrl.enter.prevent="runWeb()" @keydown.meta.enter.prevent="runWeb()"></textarea>
         <textarea class="sb-editor" x-show="webPane === 'js'" x-cloak x-model="web.js" spellcheck="false" aria-label="JavaScript" @keydown.tab.prevent="indent($event)" @keydown.ctrl.enter.prevent="runWeb()" @keydown.meta.enter.prevent="runWeb()"></textarea>
         <div class="flex flex-wrap items-center gap-2">
-            <button type="button" class="btn-primary text-sm px-4 py-2" @click="runWeb()">▶ Run <span class="opacity-60 text-xs">(Ctrl+Enter)</span></button>
+            <button type="button" class="btn-primary text-sm px-4 py-2" @click="runWeb()">Run</button>
             <span class="text-dark-400 text-xs">Your page runs in a safe box. <code>await</code> works at the top level of your JavaScript. Practice API: <code>{{ url('/api/course/nkwen') }}</code></span>
         </div>
         <iframe x-ref="preview" class="sb-preview" title="Preview of your page" sandbox="allow-scripts allow-modals" x-show="ranWeb"></iframe>
         <div class="sb-out" x-show="logs.length" x-cloak><template x-for="(l, i) in logs" :key="i"><div :style="l.kind === 'error' ? 'color:#fca5a5' : (l.kind === 'warn' ? 'color:#fcd34d' : '')" x-text="(l.kind === 'error' ? '✖ ' : '› ') + l.text"></div></template></div>
-        <div x-show="logs.some(l => l.kind === 'error')" x-cloak><button type="button" class="ls-stuck-btn" @click="explainWebError()">🆘 Explain this error</button></div>
+        <div x-show="logs.some(l => l.kind === 'error')" x-cloak><button type="button" class="ls-stuck-btn" @click="explainWebError()">Explain this error</button></div>
     </div>
     @endif
 
@@ -114,7 +92,7 @@
         @if($sandbox['notebook'])
             <div class="rounded-xl border border-dark-700 p-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <p class="text-dark-200 text-sm">📓 <span class="text-white font-medium">Starter notebook</span>: load any of its code cells, then run.</p>
+                    <p class="text-dark-200 text-sm"><span class="text-white font-medium">Starter notebook</span>: load any of its code cells, then run.</p>
                     <div class="flex gap-2">
                         <button type="button" class="btn-secondary text-xs px-3 py-1.5" @click="toggleCells()" x-text="showCells ? 'Hide cells' : 'Show cells'"></button>
                         @if($colabUrl)<a href="{{ $colabUrl }}" target="_blank" rel="noopener" class="btn-secondary text-xs px-3 py-1.5">Open in Colab ↗</a>@endif
@@ -133,9 +111,9 @@
         @endif
         <textarea class="sb-editor" x-model="py" spellcheck="false" aria-label="Python code" @keydown.tab.prevent="indent($event)" @keydown.ctrl.enter.prevent="runPy()" @keydown.meta.enter.prevent="runPy()"></textarea>
         <div class="flex flex-wrap items-center gap-2">
-            <button type="button" class="btn-primary text-sm px-4 py-2" @click="runPy()" :disabled="running">▶ Run <span class="opacity-60 text-xs">(Ctrl+Enter)</span></button>
-            <button type="button" class="btn-secondary text-xs px-3 py-1.5" x-show="running" @click="stop()">■ Stop</button>
-            <button type="button" class="btn-secondary text-xs px-3 py-1.5" x-show="!running" @click="reset()" title="Forget all variables">↺ Reset variables</button>
+            <button type="button" class="btn-primary text-sm px-4 py-2" @click="runPy()" :disabled="running">Run</button>
+            <button type="button" class="btn-secondary text-xs px-3 py-1.5" x-show="running" @click="stop()">Stop</button>
+            <button type="button" class="btn-secondary text-xs px-3 py-1.5" x-show="!running" @click="reset()" title="Forget all variables">Reset variables</button>
             <span class="text-dark-400 text-xs" x-text="status"></span>
         </div>
         <p class="text-dark-500 text-xs">Variables stay between runs, like a notebook. The very first run downloads Python and its libraries (up to 30 MB, once; on a slow connection this can take a minute or two). Your browser keeps them.</p>
@@ -146,7 +124,7 @@
                 <template x-for="(img, i) in out.images" :key="i"><img :src="'data:image/png;base64,' + img" alt="Chart from your code" class="rounded-lg bg-white max-w-full"></template>
                 <div class="sb-out" x-show="out.error" x-text="out.error" style="color:#fca5a5"></div>
                 <div x-show="out.error" class="flex flex-wrap gap-2">
-                    <button type="button" class="ls-stuck-btn" @click="explainError()">🆘 Explain this error</button>
+                    <button type="button" class="ls-stuck-btn" @click="explainError()">Explain this error</button>
                 </div>
                 <p class="text-dark-500 text-xs" x-show="!out.stdout && !out.value && !out.error && !out.images.length">Ran with no output. Tip: put a variable name on the last line to see it.</p>
             </div>
@@ -158,7 +136,7 @@
     <div x-show="tab === 'sql'" x-cloak class="mt-4 space-y-3">
         @if($dataset)
             <div class="rounded-xl border border-dark-700 p-3 space-y-2">
-                <p class="text-white text-sm font-medium">🗂️ {{ $dataset['title'] }}</p>
+                <p class="text-white text-sm font-medium">{{ $dataset['title'] }}</p>
                 @if($dataset['description'])<p class="text-dark-400 text-sm">{{ $dataset['description'] }}</p>@endif
                 <div class="space-y-1">
                     @foreach($dataset['info'] as $t)
@@ -176,7 +154,7 @@
         @endif
         <textarea class="sb-editor" x-model="sql" spellcheck="false" aria-label="SQL query" @keydown.tab.prevent="indent($event)" @keydown.ctrl.enter.prevent="runSql()" @keydown.meta.enter.prevent="runSql()"></textarea>
         <div class="flex items-center gap-2">
-            <button type="button" class="btn-primary text-sm px-4 py-2" @click="runSql()" :disabled="running">▶ Run query</button>
+            <button type="button" class="btn-primary text-sm px-4 py-2" @click="runSql()" :disabled="running">Run query</button>
             <span class="text-dark-400 text-xs" x-text="status"></span>
         </div>
         <template x-if="sqlOut">
@@ -194,6 +172,7 @@
     </div>
     @endif
 </div>
+</section>
 
 @once
 @push('scripts')
@@ -313,7 +292,7 @@ function lessonSandbox(cfg) {
             else if (d.lang === 'sql' && cfg.tables && Object.keys(cfg.tables).length) { this.tab = 'sql'; this.sql = d.code; }
             else if (['js', 'html', 'css'].includes(d.lang) && cfg.langs.includes('web')) { this.tab = 'web'; this.webPane = d.lang; this.web[d.lang] = d.code; }
             else { this.tab = 'python'; this.py = d.code; }
-            this.$el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (!document.querySelector('.les.is-split')) document.getElementById('try-it').scrollIntoView({ behavior: 'smooth', block: 'start' });
         },
         explainError() {
             if (!this.out || !this.out.error) return;
@@ -337,7 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (/language-json\b/.test(cls) && langs.includes('iam') && code.textContent.includes('"Statement"')) {
             const b = document.createElement('button');
             b.type = 'button';
-            b.textContent = '▶ Try it in the IAM simulator';
+            b.textContent = 'Try it in the IAM simulator';
             b.className = 'ls-stuck-btn';
             b.style.marginTop = '6px';
             b.addEventListener('click', () => window.dispatchEvent(new CustomEvent('sandbox-load', { detail: { lang: 'iam-policy', code: code.textContent } })));
@@ -352,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lang === 'bash' && (!langs.includes('terminal') || code.textContent.trim().includes('\n'))) return;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = '▶ Try it';
+        btn.textContent = 'Try it in the lab';
         btn.className = 'ls-stuck-btn';
         btn.style.marginTop = '6px';
         btn.addEventListener('click', () => window.dispatchEvent(new CustomEvent('sandbox-load', { detail: { lang, code: code.textContent } })));

@@ -1,37 +1,40 @@
+{{-- Ask a person from the team, and every question so far with its answer. --}}
 @extends('layouts.app')
 
-@section('title', 'Ask a human')
+@section('title', 'Ask a person')
 
 @section('content')
-<div class="max-w-3xl mx-auto space-y-5">
-    <div class="card p-6">
-        <p class="text-primary-300 text-xs font-bold uppercase tracking-wider">🙋 Ask a human</p>
-        <h1 class="text-2xl font-bold text-white mt-1">The I-NNOVA team is here to help</h1>
-        <p class="text-dark-300 mt-1">When the AI hints are not enough, ask a person. Say what you tried and where you are stuck: the more specific, the faster the help.</p>
-        @include('partials.help.ask', ['inline' => true])
-    </div>
-
-    <div class="card p-6">
-        <h2 class="text-white font-semibold text-lg">My questions</h2>
-        <div class="space-y-3 mt-3">
-            @forelse($requests as $r)
-                <div class="p-4 rounded-xl bg-dark-800/70 border border-dark-700">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-dark-400 text-xs">{{ $r->created_at->format('j M, H:i') }}{{ $r->activity ? ' · ' . $r->activity->title : '' }}</span>
-                        <span class="text-xs font-semibold {{ $r->status === 'answered' ? 'text-green-400' : 'text-amber-300' }}">{{ $r->status === 'answered' ? 'Answered' : 'Waiting for the team' }}</span>
-                    </div>
-                    <p class="text-dark-100 mt-2 whitespace-pre-line">{{ $r->question }}</p>
-                    @if($r->answer)
-                        <div class="mt-3 p-3 rounded-lg bg-primary-500/10 border border-primary-500/20">
-                            <p class="text-primary-300 text-xs font-semibold">{{ $r->answerer?->name ?? 'The team' }} · {{ $r->answered_at?->diffForHumans() }}</p>
-                            <div class="lesson-md mt-1">{{ \App\Support\LessonMarkdown::render($r->answer) }}</div>
-                        </div>
-                    @endif
-                </div>
-            @empty
-                <p class="text-dark-500">No questions yet. Asking for help is a professional skill: don't wait until you are frustrated.</p>
-            @endforelse
+<div class="page">
+    <header class="ph"><div><h1>Ask a person</h1><p>Hints are not enough, or it is not about a lesson at all? Write to the team. The clearer you say it, the faster you go on.</p></div></header>
+    <div class="two">
+        <div>
+            <section class="box askbox">@include('partials.help.ask', ['inline' => true, 'about' => $about])</section>
+            <section>
+                <h2 class="h2">My questions</h2>
+                @if($requests->isEmpty())
+                    <div class="box empty"><h3>No question yet</h3><p>Asking in time is what professionals do. Twenty minutes stuck is the moment, not two days.</p></div>
+                @else
+                    <ul class="box talks">
+                        @foreach($requests as $r)
+                            <li>
+                                <p class="talks__h"><span class="faint">{{ $r->created_at->format('j F, H:i') }}</span>@if($r->activity)<a class="text-link" href="{{ route('curriculum.activity.show', $r->activity) }}">{{ $r->activity->title }}</a>@endif<span class="state {{ $r->status === 'answered' ? 's-done' : 's-wait' }}">{{ $r->status === 'answered' ? 'Answered' : 'With the team' }}</span></p>
+                                <div class="mc-msg mc-user"><span>{{ $r->question }}</span></div>
+                                @if($r->answer)<div class="talks__a"><span class="face" aria-hidden="true">{{ $r->answerer ? collect(explode(' ', $r->answerer->name))->map(fn ($w) => mb_substr($w, 0, 1))->take(2)->join('') : 'IK' }}</span><div class="mc-msg mc-bot"><div class="lesson-md">{{ \App\Support\LessonMarkdown::render($r->answer) }}</div></div></div><p class="faint small-t talks__w">{{ $r->answerer?->name ?? 'The team' }}, {{ $r->answered_at?->diffForHumans() }}</p>@endif
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </section>
         </div>
+        <aside>
+            @if($mentor)<section class="box side"><div class="box__head"><h2>Faster, for lessons</h2></div><div class="box__in"><div class="meet"><span class="face face--l" aria-hidden="true">{{ $mentor['initials'] }}</span><div><b>{{ $mentor['name'] }}</b><small>AI mentor, answers at once</small></div></div><div class="acts"><a class="b" href="{{ route('ai-mentor.index') }}">Ask {{ $mentor['short'] }}</a></div></div></section>@endif
+            <section class="box side"><div class="box__head"><h2>What to write here</h2></div><div class="box__in"><ul class="dots-in">
+                <li>You are stuck, and the hints did not help.</li>
+                <li>You think a review or a mark is not right.</li>
+                <li>Fees, attendance, a certificate, or a week you cannot work.</li>
+                <li>Something in the portal is broken.</li>
+            </ul></div></section>
+        </aside>
     </div>
 </div>
 @endsection

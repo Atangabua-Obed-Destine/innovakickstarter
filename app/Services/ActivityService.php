@@ -136,8 +136,8 @@ class ActivityService
                 'Activity Needs Revision',
                 "Your {$activity->type->label()} \"{$activity->title}\" needs some changes: {$feedback}",
                 [
-                    'action_url' => route('fellow.activities.edit', $activity),
-                    'action_label' => 'Edit Activity',
+                    'action_url' => route('activities.show', $activity),
+                    'action_label' => 'Read the answer',
                     'priority' => Notification::PRIORITY_HIGH,
                 ]
             );

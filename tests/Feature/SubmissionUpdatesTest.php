@@ -92,9 +92,9 @@ class SubmissionUpdatesTest extends TestCase
 
         $this->get(route('curriculum.submit.form', $this->progress))
             ->assertOk()
-            ->assertSee('Send my update for review')
-            ->assertSee('https://github.com/fellow/groupby-v1')
-            ->assertSee('Keep the files I sent last time');
+            ->assertSee('Send the new version')
+            ->assertSee('groupby-v1')
+            ->assertSee('Keep the file')->assertSee('from last time');
     }
 
     public function test_an_update_waits_for_review_and_the_approved_work_and_points_stay(): void

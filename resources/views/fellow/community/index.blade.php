@@ -1,74 +1,89 @@
+{{-- The classmates: who stands next to you on the road, what they finished, and applause (the [data-clap] buttons in resources/js/portal.js). --}}
 @extends('layouts.app')
 
-@section('title', 'Track Community')
+@section('title', 'Community')
+
+@php
+    use App\Services\TrackFeedService as Feed;
+    $icons = ['chapter' => 'flag', 'project' => ['tone-ds' => 'chart', 'tone-cy' => 'shield', 'tone-cl' => 'cloud'][\App\Support\Portal::tone($track->slug)] ?? 'code', 'brand_post' => 'pencil', 'presentation' => 'play', 'level_up' => 'growth', 'practice_streak' => 'flame', 'certificate' => 'award', 'detective' => 'search', 'brief' => 'bag', 'orientation' => 'users'];
+    $day = fn ($d) => $d->isToday() ? 'Today' : ($d->isYesterday() ? 'Yesterday' : ($d->gt(now()->subDays(6)->startOfDay()) ? $d->format('l') : $d->format($d->isSameYear(now()) ? 'j F' : 'j F Y')));
+    $days = $events->getCollection()->groupBy(fn ($e) => $e->created_at->toDateString())->map(fn ($list) => $list->groupBy('fellow_id'));
+    $youtube = app(\App\Services\YouTubeVideoService::class);
+    $first = fn ($u) => explode(' ', trim((string) $u?->name))[0] ?: 'A classmate';
+    $short = fn ($u) => ($p = preg_split('/\s+/', trim((string) $u?->name))) && isset($p[1]) ? $p[0] . ' ' . mb_substr($p[1], 0, 1) . '.' : ($p[0] ?: 'A classmate');
+    $here = $around['here']; $past = $around['past'];
+@endphp
 
 @section('content')
-@include('partials.track.styles')
-<style>
-    .cf-item { display: flex; gap: 14px; padding: 16px; border-radius: 14px; background: rgba(15, 20, 29, 0.55); border: 1px solid rgba(148, 163, 184, 0.12); }
-    .cf-icon { width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 20px;
-        background: color-mix(in srgb, var(--color-primary-500) 18%, transparent); }
-    .cf-kudos { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 13px; border: 1px solid rgba(148, 163, 184, 0.25); color: rgb(203 213 225); }
-    .cf-kudos.is-given { border-color: var(--color-primary-500); color: var(--color-primary-300); background: color-mix(in srgb, var(--color-primary-500) 14%, transparent); }
-    @keyframes cf-pop { 50% { transform: scale(1.25); } }
-    .cf-kudos.is-given .cf-clap { display: inline-block; animation: cf-pop .3s ease-out; }
-</style>
-<div class="max-w-3xl mx-auto space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+<div class="page">
+    <header class="ph"><div><h1>Your classmates</h1><p>{{ $fellowCount }} {{ Str::plural('fellow', $fellowCount) }} in {{ $track->name }}. See what they finished, and tell them when it is good.</p></div></header>
+
+    <div class="two">
         <div>
-            <h1 class="text-2xl font-bold text-white">{{ $experience?->emblem() }} {{ $track->name }} community</h1>
-            <p class="text-dark-400 mt-1">What the {{ $fellowCount }} fellows in your track are achieving. Cheer each other on: give kudos, and comment on their Brand posts.</p>
+            @if($job = $review->first())
+                <section class="box callout"><span class="rows__i">@include('portal.i', ['i' => 'eye'])</span><div><h2>A classmate waits for your review</h2><p>{{ $job->curriculumActivity?->title }}. They can only go on when you have looked at it. It takes about 15 minutes.</p></div><a class="b b--main" href="{{ route('curriculum.peer-review.form', $job) }}">Look at it</a></section>
+            @endif
+
+            @if(count($counts) > 1)
+                <nav class="tabs-in" aria-label="Show"><a href="{{ route('community.index') }}" class="{{ $show ? '' : 'is-on' }}">Everything</a>@foreach($counts as $key => $n)<a href="{{ route('community.index', ['show' => $key]) }}" class="{{ $show === $key ? 'is-on' : '' }}">{{ Feed::SHOW[$key][0] }} <span class="faint">{{ $n }}</span></a>@endforeach</nav>
+            @endif
+
+            @forelse($days as $date => $people)
+                <section class="feedday"><h2 class="h2">{{ $day(\Carbon\Carbon::parse($date)) }}</h2>
+                    <ul class="box">
+                        @foreach($people as $list)
+                            @php $who = $list->first()->fellow; $me = $who?->id === $user->id; @endphp
+                            <li class="mate">
+                                @if($who?->is_public && !$me)<a class="face face--l" href="{{ route('public.profile.show', $who) }}" aria-label="The page of {{ $first($who) }}">@include('portal.face', ['me' => $who])</a>@else<span class="face face--l" aria-hidden="true">@if($who)@include('portal.face', ['me' => $who])@endif</span>@endif
+                                <div class="mate__in"><p class="mate__who"><b>{{ $short($who) }}</b>@if($me)<span class="faint">You</span>@endif</p>
+                                    <ul>
+                                        @foreach($list as $e)
+                                            @php $said = $e->said(); $video = $youtube->videoId($e->url); @endphp
+                                            <li><span class="mate__i" aria-hidden="true">@include('portal.i', ['i' => $icons[$e->type] ?? 'check'])</span>
+                                                <div class="mate__t"><p>@if($said['did'])<span class="muted">{{ $said['did'] }}</span> @endif<b>{{ $said['what'] }}</b></p>
+                                                    @if($e->type === 'presentation' && $e->body)<p class="faint small-t">{{ $e->body }}</p>@endif
+                                                    @if($e->url && !$video)<a class="text-link small-t" href="{{ $e->url }}" target="_blank" rel="noopener noreferrer nofollow">{{ $e->type === 'brand_post' ? ($me ? 'Open the post' : 'Read it and leave a comment') : ($e->type === 'certificate' ? 'See the certificate' : 'See the work') }}</a>@endif
+                                                    @if($video)<div class="mate__v">@include('partials.lesson.show-tell-video', ['video' => ['id' => $video, 'title' => $me ? 'You explain it' : $first($who) . ' explains it', 'watch' => "https://www.youtube.com/watch?v={$video}", 'embed' => "https://www.youtube-nocookie.com/embed/{$video}?rel=0", 'thumb' => "https://i.ytimg.com/vi/{$video}/hqdefault.jpg"]])</div>@endif</div>
+                                                @if($me)@if($e->kudos_count)<span class="state">👏 {{ $e->kudos_count }}</span>@endif
+                                                @else<button type="button" class="clap" data-clap="{{ route('community.kudos', $e) }}" aria-pressed="{{ $e->given_kudos ? 'true' : 'false' }}" aria-label="Give kudos to {{ $first($who) }}"><span aria-hidden="true">👏</span><b>{{ $e->kudos_count ?: '' }}</b></button>@endif</li>
+                                        @endforeach
+                                    </ul></div></li>
+                        @endforeach
+                    </ul></section>
+            @empty
+                <div class="box empty"><div class="empty__kick">@include('landing.kick', ['id' => 'com', 'full' => true])</div><h2>{{ $show ? 'Nothing of this kind yet' : 'The first line here can be yours' }}</h2><p>Finish a project or a chapter, and your classmates see it on this page.</p><a class="b b--main" href="{{ route('curriculum.index') }}">Open my Curriculum</a></div>
+            @endforelse
+
+            @if($events->hasPages())<nav class="acts" aria-label="More pages">@if($events->previousPageUrl())<a class="b" href="{{ $events->previousPageUrl() }}">Newer</a>@endif @if($events->nextPageUrl())<a class="b" href="{{ $events->nextPageUrl() }}">Older</a>@endif</nav>@endif
         </div>
-        <form method="POST" action="{{ route('community.visibility') }}" class="flex items-center gap-2 text-sm">
-            @csrf
-            <input type="hidden" name="show_in_track_feed" value="{{ auth()->user()->show_in_track_feed ? 0 : 1 }}">
-            <span class="text-dark-400">{{ auth()->user()->show_in_track_feed ? 'You appear in this feed.' : 'You are hidden from this feed.' }}</span>
-            <button type="submit" class="text-primary-400 hover:text-primary-300 underline">{{ auth()->user()->show_in_track_feed ? 'Hide me' : 'Show me' }}</button>
-        </form>
-    </div>
 
-    @if(session('success'))
-        <div class="p-4 bg-green-500/10 border border-green-500/30 rounded-xl text-green-400">{{ session('success') }}</div>
-    @endif
-
-    <div class="space-y-3">
-        @forelse($events as $event)
-            <div class="cf-item" x-data="{ given: @js((bool) $event->given_kudos), count: {{ (int) $event->kudos_count }}, busy: false }">
-                <div class="cf-icon" aria-hidden="true">{{ $event->icon() }}</div>
-                <div class="flex-1 min-w-0">
-                    <p class="text-white">{{ $event->title }}</p>
-                    @if($event->body)<p class="text-dark-400 text-sm mt-0.5">{{ $event->body }}</p>@endif
-                    @php $ytId = app(\App\Services\YouTubeVideoService::class)->videoId($event->url); @endphp
-                    @if($ytId)
-                        <div class="mt-2" style="max-width: 420px;">
-                            @include('partials.lesson.show-tell-video', ['video' => ['id' => $ytId, 'title' => null,
-                                'watch' => "https://www.youtube.com/watch?v={$ytId}", 'embed' => "https://www.youtube-nocookie.com/embed/{$ytId}?rel=0", 'thumb' => "https://i.ytimg.com/vi/{$ytId}/hqdefault.jpg"]])
-                        </div>
+        <aside>
+            @if($here || $past)
+                <section class="box box__in nearby">
+                    @if($here)
+                        <h2 class="h2">{{ $around['chapter'] ? 'In your chapter now' : 'They finished it all, like you' }}</h2>@if($around['chapter'])<p class="faint small-t">{{ $around['chapter'] }}</p>@endif
+                        <ul class="nearby__l">@foreach(array_slice($here, 0, 8) as $f)<li>@if($f['open'])<a href="{{ route('public.profile.show', $f['id']) }}"><span class="face">@include('portal.mini')</span>{{ $f['first'] }}</a>@else<span class="face">@include('portal.mini')</span>{{ $f['first'] }}@endif</li>@endforeach</ul>
+                        @if(count($here) > 8)<p class="faint small-t">and {{ count($here) - 8 }} more</p>@endif
                     @endif
-                    <div class="flex flex-wrap items-center gap-3 mt-2">
-                        <span class="text-dark-500 text-xs">{{ $event->created_at->diffForHumans() }}</span>
-                        @if($event->url)
-                            <a href="{{ $event->url }}" target="_blank" rel="noopener noreferrer nofollow" class="text-primary-400 hover:text-primary-300 text-sm">View →</a>
-                        @endif
-                        @if($event->fellow_id === auth()->id())
-                            <span class="text-dark-400 text-sm" x-show="count > 0" x-text="'👏 ' + count + ' kudos'"></span>
-                        @else
-                            <button type="button" class="cf-kudos" :class="given ? 'is-given' : ''" :disabled="busy"
-                                    @click="busy = true; fetch('{{ route('community.kudos', $event) }}', { method: 'POST', headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' } })
-                                        .then(r => r.json()).then(d => { given = d.given; count = d.count; }).finally(() => busy = false)">
-                                <span class="cf-clap">👏</span> <span x-text="given ? 'Kudos given' : 'Kudos'"></span><span x-show="count > 0" x-text="' · ' + count"></span>
-                            </button>
-                        @endif
-                    </div>
-                </div>
-            </div>
-        @empty
-            <div class="card p-10 text-center">
-                <p class="text-white font-semibold">Nothing here yet</p>
-                <p class="text-dark-400 text-sm mt-2">When fellows finish chapters, projects, Brand posts or presentations, they show up here.</p>
-            </div>
-        @endforelse
+                    @if($past)
+                        <h2 class="h2">{{ $here ? 'Already past it' : 'Already past your chapter' }}</h2><p class="faint small-t">They had the same questions as you.</p>
+                        <ul class="nearby__l">@foreach(array_slice($past, 0, 6) as $f)<li>@if($f['open'])<a href="{{ route('public.profile.show', $f['id']) }}"><span class="face">@include('portal.mini')</span>{{ $f['first'] }}</a>@else<span class="face">@include('portal.mini')</span>{{ $f['first'] }}@endif</li>@endforeach</ul>
+                        @if(count($past) > 6)<p class="faint small-t">and {{ count($past) - 6 }} more</p>@endif
+                    @endif
+                </section>
+            @endif
+
+            <section class="box box__in"><h2 class="h2">Applause for you</h2>
+                @if($received['total'])
+                    <p class="applause"><b class="fig">{{ $received['total'] }}</b> <span aria-hidden="true">👏</span></p>
+                    <ul class="nearby__k">@foreach($received['last'] as $k)<li><span class="face face--s">@if($k['person'])@include('portal.face', ['me' => $k['person']])@endif</span><span><b>{{ $k['name'] }}</b> for {{ $k['what'] }}</span></li>@endforeach</ul>
+                @else<p class="muted">Nobody yet. What you finish shows here, and people clap for people who clap for them.</p>@endif
+            </section>
+
+            <section class="box box__in"><h2 class="h2">What they see of you</h2>
+                <form method="POST" action="{{ route('community.visibility') }}">@csrf<input type="hidden" name="show_in_track_feed" value="{{ $user->show_in_track_feed ? 0 : 1 }}">
+                    <button class="who__open flip" role="switch" aria-checked="{{ $user->show_in_track_feed ? 'true' : 'false' }}"><i></i><span><b>{{ $user->show_in_track_feed ? 'You appear in this feed.' : 'You are hidden from this feed.' }}</b><small>{{ $user->show_in_track_feed ? 'Finished chapters, projects and posts. Never scores, and never work that came back.' : 'Turn it on, and classmates can cheer for you.' }}</small></span></button></form></section>
+        </aside>
     </div>
-    {{ $events->links() }}
 </div>
 @endsection

@@ -177,7 +177,7 @@ class InteractiveCurriculumTest extends TestCase
             'tip' => 'Add two sentences comparing mean and median.'])]]]])]);
         $this->actingAs($this->fellow);
 
-        $this->get(route('curriculum.submit.form', $progress))->assertOk()->assertSee('Check my work first');
+        $this->get(route('curriculum.submit.form', $progress))->assertOk()->assertSee('Let me read it first');
         $this->postJson(route('curriculum.precheck', $progress), ['url' => '', 'text' => ''])->assertStatus(422);
         $this->postJson(route('curriculum.precheck', $progress), ['url' => 'https://github.com/ada/innova-data-science/blob/main/m1/median.ipynb', 'text' => 'My median is 2.'])
             ->assertOk()->assertJson(['ok' => true, 'ready' => false, 'tip' => 'Add two sentences comparing mean and median.'])
@@ -197,8 +197,8 @@ class InteractiveCurriculumTest extends TestCase
         FellowTrack::create(['fellow_id' => $hidden->id, 'track_id' => $this->track->id, 'status' => 'approved', 'is_primary' => true, 'score' => 0, 'tier' => 'rookie', 'started_at' => now()]);
 
         $this->actingAs($this->fellow)->get(route('curriculum.index'))->assertOk()
-            ->assertSee('Your next step')->assertSee('Mean vs Median')->assertSee('Due in 1 day')
-            ->assertSee('1 classmate is here')->assertSee('1 classmate done · Grace')
+            ->assertSee('Mean vs Median')->assertSee('Due in 1 day')
+            ->assertSee('is in this chapter now')->assertSee('Grace finished it')
             ->assertDontSee('Hidden');
     }
 }

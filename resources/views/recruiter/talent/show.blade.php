@@ -20,7 +20,7 @@
                 <!-- Avatar -->
                 <div class="flex-shrink-0">
                     @if($talent->avatar_url)
-                        <img src="{{ Storage::url($talent->avatar_url) }}" alt="{{ $talent->name }}" class="w-28 h-28 rounded-full object-cover ring-4 ring-dark-900">
+                        <img src="{{ $talent->avatar }}" alt="{{ $talent->name }}" class="w-28 h-28 rounded-full object-cover ring-4 ring-dark-900">
                     @else
                         <div class="w-28 h-28 rounded-full bg-gradient-to-br from-primary-500 to-blue-600 flex items-center justify-center text-white font-bold text-4xl ring-4 ring-dark-900">
                             {{ $talent->initials }}

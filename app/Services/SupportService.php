@@ -62,7 +62,7 @@ class SupportService
         if ($stuck->isNotEmpty()) {
             $p = $stuck->sortBy('started_at')->first();
             $out[] = ['key' => 'stuck', 'label' => 'Stuck on an activity', 'detail' => '"' . ($p->curriculumActivity?->title ?? 'activity') . '" started ' . $p->started_at->diffForHumans(), 'weight' => 2,
-                'nudge' => 'Stuck on "' . ($p->curriculumActivity?->title ?? 'your activity') . '"? Press 🆘 Stuck? on the step that blocks you, or use 🙋 Ask a human: the team will answer.'];
+                'nudge' => 'Stuck on "' . ($p->curriculumActivity?->title ?? 'your activity') . '"? Press 🆘 Stuck? on the step that blocks you, or use 🙋 Ask a person: the team will answer.'];
         }
 
         // 3. Work sent back twice.
@@ -91,7 +91,7 @@ class SupportService
             ->where(fn ($q) => $q->where('content', 'like', "I'm stuck on step%")->orWhere('content', 'like', "I'm on step%"))->count();
         if ($stuckPresses >= 4) {
             $out[] = ['key' => 'stuck_presses', 'label' => 'Asking for help often', 'detail' => "{$stuckPresses} \"Stuck?\" questions this week", 'weight' => 1,
-                'nudge' => 'You are asking good questions. If the AI hints aren\'t enough, press 🙋 Ask a human: a person from the team will help.'];
+                'nudge' => 'You are asking good questions. If the AI hints aren\'t enough, press 🙋 Ask a person: a person from the team will help.'];
         }
 
         // 7. Base Camp gaps after Chapter 2.

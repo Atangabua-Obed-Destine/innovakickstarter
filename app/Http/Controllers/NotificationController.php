@@ -15,13 +15,13 @@ class NotificationController extends Controller
     {
         $user = $request->user();
         $notifications = $user->notifications()->latest()->paginate(30);
-        $messages = AnnouncementRecipient::with('announcement.sender:id,name')->where('user_id', $user->id)->latest('id')->limit(30)->get();
+        $messages = AnnouncementRecipient::with('announcement.sender:id,name,avatar_url')->where('user_id', $user->id)->latest('id')->limit(30)->get();
 
         if (!$request->session()->has('impersonate_original_id')) {
             $user->notifications()->where('is_read', false)->update(['is_read' => true, 'read_at' => now()]);
         }
 
-        return view('notifications.index', compact('notifications', 'messages'));
+        return view(\App\Support\Portal::frames($user, $request) ? 'notifications.index' : 'notifications.staff', compact('notifications', 'messages'));
     }
 
     public function readAll(Request $request)
