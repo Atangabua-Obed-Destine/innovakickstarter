@@ -6,6 +6,7 @@
     @param \App\Models\TrackCurriculumActivity $activity
     @param \Illuminate\Support\Collection $quickChecks
     @param bool $canTick
+    @param array $tools  the pages of the portal each step sends the fellow to (App\Services\LessonToolService::forSteps)
     @param bool $folded  the work is sent or approved: the steps are there to look back at
 --}}
 @php
@@ -39,19 +40,33 @@
             @if($section['kind'] !== 'text')
                 <ol class="{{ $section['kind'] === 'steps' ? 'stepper' : 'selfs' }}">
                     @foreach($section['items'] as $item)
-                        @php $key = $item['key']; $isStep = $section['kind'] === 'steps'; @endphp
+                        @php
+                            $key = $item['key']; $isStep = $section['kind'] === 'steps';
+                            $pages = $isStep ? ($tools[$key] ?? []) : [];
+                            $waits = collect($pages)->contains(fn ($t) => $t['asks'] && !($t['result']['whole'] ?? false)); // the step is done on another page
+                        @endphp
                         @if(!empty($item['lead']))<li class="stepper__lead lesson-md">{{ $item['lead'] }}</li>@endif
-                        <li class="{{ $isStep ? 'step' : 'self' }}" id="step-{{ str_replace(':', '-', $key) }}" data-key="{{ $key }}"
+                        <li class="{{ $isStep ? 'step' : 'self' }}{{ $waits ? ' step--away' : '' }}" id="step-{{ str_replace(':', '-', $key) }}" data-key="{{ $key }}"
                             :class="{ 'is-done': isOn('{{ $key }}'), 'is-now': at === '{{ $key }}', 'is-open': opened.includes('{{ $key }}') }">
                             <button type="button" class="step__b" @click="toggle('{{ $key }}', $el)" :disabled="!cfg.canTick" :aria-pressed="isOn('{{ $key }}') ? 'true' : 'false'" aria-label="{{ $isStep ? 'Step' : 'Point' }} {{ $item['n'] }} is done">
                                 @if($isStep)<span aria-hidden="true">{{ $item['n'] }}</span>@endif
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
                             </button>
                             @if($isStep)
-                                <button type="button" class="step__fold" x-show="isOn('{{ $key }}')" x-cloak @click="fold('{{ $key }}')" :aria-expanded="opened.includes('{{ $key }}') ? 'true' : 'false'"><span>{{ Str::limit(trim((string) preg_replace('/\s*\bCheck:.*$/s', '', $item['plain'])), 140) }}</span>@include('portal.i', ['i' => 'down'])</button>
+                                <button type="button" class="step__fold" x-show="isOn('{{ $key }}')" x-cloak @click="fold('{{ $key }}')" :aria-expanded="opened.includes('{{ $key }}') ? 'true' : 'false'"><span class="when-shut">{{ Str::limit(trim((string) preg_replace(['/\s*\bCheck:.*$/s', '~\s*\(/[a-z-]+\)~'], '', $item['plain'])), 140) }}</span><span class="when-open">Step {{ $item['n'] }}, done</span>@include('portal.i', ['i' => 'down'])</button>
                             @endif
                             <div class="step__in">
-                                <div class="lesson-md read">{{ $isStep ? $markCheck($item['html']) : $item['html'] }}</div>
+                                <div class="lesson-md read">{{ $isStep ? $markCheck(\App\Services\LessonToolService::dress($item['html'], $pages !== [])) : $item['html'] }}</div>
+                                @if($pages)
+                                    <div class="step__away">
+                                        @foreach($pages as $t)
+                                            @if($t['result'])<div class="step__known {{ $t['result']['whole'] ? 'is-ok' : '' }}">@include('portal.i', ['i' => $t['result']['whole'] ? 'check' : 'clock'])<span>@include('portal.parts.known', ['result' => $t['result'], 'small' => $t['name'] . ', ' . ($t['result']['at']->isToday() ? 'today' : ($t['result']['at']->isYesterday() ? 'yesterday' : $t['result']['at']->format('j F'))) . '. ' . ($t['result']['whole'] ? 'It goes with your work by itself.' : 'Some parts are still open.')])</span></div>@endif
+                                            @if($t['tells'])<p class="step__known">@include('portal.i', ['i' => 'info'])<span>{{ $t['tells'] }}</span></p>@endif
+                                            <a class="b {{ $t['asks'] && !($t['result']['whole'] ?? false) ? 'b--main' : '' }}" href="{{ $t['url'] }}">@include('portal.i', ['i' => $t['icon']]){{ $t['cta'] }}@include('portal.i', ['i' => 'arrow', 'ic' => 'i-go'])</a>
+                                            @if($t['asks'] && !$t['result'])<p class="faint">Your result comes back to this step by itself. You need no screenshot.@if($t['key'] === 'typing-test')<span class="on-touch"> This one needs a real keyboard.</span>@endif</p>@endif
+                                        @endforeach
+                                    </div>
+                                @endif
                                 @if($isStep)
                                     @php $plain = Str::limit($item['plain'], 300); $n = $item['n']; @endphp
                                     <div class="step__low" x-data="{ open: false }">

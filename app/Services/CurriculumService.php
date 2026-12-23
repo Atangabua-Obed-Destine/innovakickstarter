@@ -147,7 +147,10 @@ class CurriculumService
         $milestones = $this->curriculumRepository->getMilestonesForTrack($track);
         $initialized = 0;
 
-        DB::transaction(function () use ($fellow, $milestones, &$initialized) {
+        app(PathwayService::class)->reading(fn () => DB::transaction(function () use ($fellow, $milestones, &$initialized) {
+            // What is there already stays as it is: only new lessons need a look at what must come before them.
+            $there = FellowCurriculumProgress::where('fellow_id', $fellow->id)
+                ->whereIn('curriculum_activity_id', $milestones->flatMap(fn ($m) => $m->curriculumActivities->pluck('id')))->pluck('curriculum_activity_id')->flip();
             foreach ($milestones as $milestone) {
                 // Check if this milestone is unlocked for the fellow
                 if (!$milestone->isUnlockedFor($fellow)) {
@@ -157,6 +160,10 @@ class CurriculumService
                 foreach ($milestone->curriculumActivities as $activity) {
                     // Role-specific work in a shared chapter (pathway tracks) only for fellows it applies to.
                     if (!app(PathwayService::class)->activityApplies($fellow, $activity)) {
+                        continue;
+                    }
+                    if ($there->has($activity->id)) {
+                        $initialized++;
                         continue;
                     }
                     // Check prerequisites
@@ -181,7 +188,7 @@ class CurriculumService
 
             // Initialize streak record
             $this->streakService->getOrCreateStreak($fellow, $milestones->first()?->track);
-        });
+        }));
 
         return $initialized;
     }
@@ -1068,32 +1075,8 @@ class CurriculumService
         $streak = $this->curriculumRepository->getOrCreateStreak($fellow, $track);
         $badges = $this->curriculumRepository->getFellowBadges($fellow);
 
-        // Map progress to activities for easy lookup
-        $progressMap = $progress->keyBy('curriculum_activity_id');
-
-        // Build milestone data with progress info
-        $milestonesWithProgress = $milestones->map(function ($milestone) use ($fellow, $progressMap) {
-            $activities = $milestone->curriculumActivities->map(function ($activity) use ($progressMap) {
-                $activityProgress = $progressMap->get($activity->id);
-                return [
-                    'activity' => $activity,
-                    'progress' => $activityProgress,
-                    'status' => $activityProgress?->status ?? CurriculumStatus::LOCKED,
-                ];
-            });
-
-            return [
-                'milestone' => $milestone,
-                'activities' => $activities,
-                'is_unlocked' => $milestone->isUnlockedFor($fellow),
-                'is_completed' => $milestone->isCompletedBy($fellow),
-                'completion_pct' => $milestone->getCompletionPercentage($fellow),
-            ];
-        });
-
         return [
             'milestones' => $milestones,
-            'milestonesWithProgress' => $milestonesWithProgress,
             'progress' => $progress,
             'stats' => $stats,
             'totalPoints' => $stats['total_points'] ?? 0,

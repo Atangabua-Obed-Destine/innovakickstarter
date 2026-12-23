@@ -18,6 +18,8 @@ export function lesson({ keep, cheer, token }) {
             const top = document.querySelector('.les__top'), lab = document.querySelector('.les__lab');
             new IntersectionObserver(([e]) => { this.away = !e.isIntersecting; }, { rootMargin: '-90px 0px 0px' }).observe(top);
             if (lab) new IntersectionObserver(([e]) => { this.inLab = e.isIntersecting; }, { rootMargin: '-45% 0px -45%' }).observe(lab);
+            // Back with the back button from a page a step sent you to: the result that came in is only on a fresh page.
+            if (cfg.tools) addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
             // A link into a folded part opens it first.
             this.$nextTick(() => { if (location.hash.length > 1) this.visit(null, location.hash); });
         },

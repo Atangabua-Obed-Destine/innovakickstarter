@@ -1,49 +1,62 @@
-{{-- "Something is happening": a thin bar at the top as soon as a link, a button or a form was pressed, a turning ring on what was pressed,
-     and words when it takes long. First thing in <body> and written here in full, so it works before every other file has arrived.
-     @param bool $kick the mascot brings the words (pages of fellows and visitors) --}}
+{{-- "Something is happening": the moment a link, a button or a form is pressed, a bar runs at the top, what was pressed gets a turning ring,
+     and the loading screen comes over the page until the next one is there. It says more when it takes long. First thing in <body> and written
+     here in full, so it works before every other file has arrived.
+     @param bool $kick the mascot waits with you (pages of fellows and visitors) --}}
 @php $kick = $kick ?? false; @endphp
 <div id="going" popover="manual" class="is-here"><i></i>
-    <div class="going__says" role="status" hidden>@if($kick)<span class="going__k">@include('landing.kick', ['id' => 'going'])</span>@endif<p><b></b><span></span></p><button type="button" hidden>Try again</button></div></div>
+    <div class="going__over"><div class="going__box" role="status">@if($kick)<span class="going__k">@include('landing.kick', ['id' => 'going'])</span>@else<span class="going__o"></span>@endif<p><b>One moment</b><span></span></p><button type="button" hidden>Try again</button></div></div></div>
 <style>
     #going { position: fixed; inset: 0 0 auto 0; width: 100%; height: 0; max-width: none; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: inherit; z-index: 200; pointer-events: none; display: block; }
-    #going > i { position: absolute; left: 0; top: 0; width: 100%; height: 3px; transform: scaleX(0); transform-origin: 0 50%; opacity: 0; background: linear-gradient(90deg, #7c3aed, #a78bfa 60%, #fbbf24); }
+    #going > i { position: absolute; z-index: 1; left: 0; top: env(safe-area-inset-top, 0px); width: 100%; height: 4px; transform: scaleX(0); transform-origin: 0 50%; opacity: 0; background: linear-gradient(90deg, #7c3aed, #a78bfa 60%, #fbbf24); }
     #going.is-here > i { animation: going-on 12s .2s cubic-bezier(.1, .7, .3, 1) both; }
     #going.is-go > i { animation: going-go 20s cubic-bezier(.08, .7, .25, 1) both; }
     #going.is-end > i { animation: none; opacity: 0; transform: scaleX(1); transition: transform .18s ease-out, opacity .25s .16s; }
     @keyframes going-go { 0% { transform: scaleX(.02); opacity: 1; } 100% { transform: scaleX(.93); opacity: 1; } }
     @keyframes going-on { 0% { transform: scaleX(.6); opacity: 1; } 100% { transform: scaleX(.96); opacity: 1; } }
-    .going__says { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 32px); padding: 10px 18px 10px 12px; border-radius: 16px; background: #1b1626; color: #f4f1fb; border: 1px solid #3a3150; box-shadow: 0 16px 50px rgba(8, 7, 13, .45); font-size: 14.5px; line-height: 1.4; pointer-events: auto; animation: going-up .3s cubic-bezier(.2, .8, .2, 1); }
-    .going__says[hidden], .going__says button[hidden] { display: none; }
-    .going__says p { margin: 0; } .going__says b { display: block; font-weight: 640; } .going__says p > span { color: #b9b1cc; } .going__k { width: 46px; flex: none; } .going__k svg { display: block; width: 100%; height: auto; animation: going-hop 1.3s ease-in-out infinite; }
-    .going__says button { flex: none; min-height: 36px; padding: 0 14px; border-radius: 8px; background: #7c3aed; color: #fff; font-weight: 600; cursor: pointer; border: 0; }
-    @media (max-width: 1023px) { .portal .going__says { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); } }
-    @keyframes going-up { from { opacity: 0; transform: translate(-50%, 14px); } } @keyframes going-hop { 0%, 100% { transform: none; } 50% { transform: translateY(-5px); } } @keyframes going-turn { to { transform: rotate(1turn); } }
+    /* The loading screen. Its start is written in CSS, so it comes even while the browser is busy. A page that is there within a blink never shows it. */
+    .going__over { --gv: rgba(8, 7, 13, .8); --gc: #1b1626; --gi: #f4f1fb; --gs: #b9b1cc; --gl: #3a3150; position: fixed; inset: 0; display: none; place-items: center; padding: 24px; background: var(--gv); pointer-events: auto; cursor: progress; }
+    [data-look=light] .going__over { --gv: rgba(247, 246, 251, .84); --gc: #fff; --gi: #17121f; --gs: #5d5669; --gl: #e3dff0; }
+    #going.is-over .going__over { display: grid; animation: going-in .12s .04s ease-out both; }
+    .going__box { display: grid; justify-items: center; gap: 12px; width: 236px; max-width: 100%; padding: 22px 20px 20px; border-radius: 20px; background: var(--gc); color: var(--gi); border: 1px solid var(--gl); box-shadow: 0 24px 70px rgba(8, 7, 13, .35); font-size: 14.5px; line-height: 1.45; text-align: center; }
+    .going__box p { margin: 0; } .going__box b { display: block; font-size: 16px; font-weight: 640; } .going__box b::after { content: ''; display: inline-block; width: 1.2em; text-align: left; animation: going-dots 1.2s steps(1) infinite; } .is-still .going__box b::after { display: none; } .going__box p > span:not(:empty) { display: block; margin-top: 4px; color: var(--gs); }
+    .going__k { width: 76px; } .going__k svg { display: block; width: 100%; height: auto; animation: going-hop 1s ease-in-out infinite; } .is-still .going__k svg { animation: none; }
+    .going__o { width: 40px; height: 40px; border: 4px solid var(--gl); border-top-color: #7c3aed; border-radius: 50%; animation: going-turn .8s linear infinite; } .is-still .going__o { animation: none; }
+    .going__box button { min-height: 40px; padding: 0 18px; border-radius: 10px; background: #7c3aed; color: #fff; font-weight: 600; cursor: pointer; border: 0; } .going__box button[hidden] { display: none; }
+    @keyframes going-in { from { opacity: 0; } } @keyframes going-hop { 0%, 100% { transform: none; } 50% { transform: translateY(-7px); } } @keyframes going-turn { to { transform: rotate(1turn); } } @keyframes going-dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
     [data-going] { cursor: progress; } a[data-going]:not(.b), button[data-going]:not(.b) { opacity: .65; transition: opacity .2s; } button[data-going] { pointer-events: none; }
     .b[data-going] .i-go { display: none; } .b[data-going]::after { content: ''; width: 14px; height: 14px; margin-left: 2px; flex: none; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: going-turn .7s linear infinite; }
-    @media (prefers-reduced-motion: reduce) { #going > i, .going__k svg, .going__says { animation-duration: .01s !important; animation-iteration-count: 1 !important; } .b[data-going]::after { animation-duration: 2.4s !important; } }
+    @media (prefers-reduced-motion: reduce) { #going > i, .going__k svg { animation-duration: .01s !important; animation-iteration-count: 1 !important; } .b[data-going]::after { animation-duration: 2.4s !important; } }
 </style>
 <script>
     (function (w, d) {
-        var box = d.getElementById('going'), says = box.querySelector('.going__says'), again = says.querySelector('button'), timers = [], what = null, leaving = false, pressed = 0, asking = 0;
-        var files = /(\/(download|export|calendar|receipt|letter|input|results\.pdf)|\.(pdf|zip|ics|csv|ipynb|xlsx?|docx?|pptx?|png|jpe?g|svg|mp4))$/i; // these arrive as a file: the page stays
+        var box = d.getElementById('going'), over = box.querySelector('.going__over'), again = over.querySelector('button'), timers = [], what = null, leaving = false, pressed = 0, asking = 0, since = 0;
+        var files = /(\/(download|export|calendar|receipt|letter|input|answer|results\.pdf)|\/(files?|sample)\/.+|\.(pdf|zip|ics|csv|ipynb|xlsx?|docx?|pptx?|png|jpe?g|svg|mp4))$/i; // these arrive as a file: the page stays
         function top() { try { if (box.matches(':popover-open')) { box.hidePopover(); } box.showPopover(); } catch (e) { /* an older browser shows it all the same */ } }
         function later(f, ms) { timers.push(setTimeout(f, ms)); }
-        function quiet() { timers.forEach(clearTimeout); timers = []; leaving = false; says.hidden = again.hidden = true; if (what) { what.removeAttribute('data-going'); what = null; } }
-        function say(a, b, link) { says.querySelector('b').textContent = a; says.querySelector('p > span').textContent = b; again.hidden = !link; again.onclick = function () { location.href = link; }; says.hidden = false; top(); }
+        function quiet() { timers.forEach(clearTimeout); timers = []; leaving = false; again.hidden = true; say('One moment', ''); if (what) { what.removeAttribute('data-going'); what = null; } }
+        /** @param link offers "Try again"; @param still nothing is on its way */
+        function say(a, b, link, still) { over.querySelector('b').textContent = a; over.querySelector('p > span').textContent = b; again.hidden = !link; again.onclick = function () { location.href = link; }; box.classList.toggle('is-still', !!still); }
         function end() { if (box.className === '') { return; } quiet(); box.className = 'is-end'; later(function () { box.className = ''; }, 500); }
         /** @param el what was pressed; @param link where it leads; @param sends 'words', 'files' or nothing */
         function go(el, link, sends) {
-            quiet(); leaving = true; what = el || null; box.className = ''; box.getBoundingClientRect(); top();
-            later(function () { box.className = 'is-go'; if (what) { what.setAttribute('data-going', ''); } }, 60);
+            var ours = !link || new URL(link, location.href).origin === location.origin; // another site may open beside this one: only the bar then
+            quiet(); leaving = true; since = Date.now(); what = el || null; if (what) { what.setAttribute('data-going', ''); }
+            box.className = ''; box.getBoundingClientRect(); top(); box.className = 'is-go' + (ours ? ' is-over' : '');
+            if (sends === 'files') { say('Sending your files', 'Big files take a while. Keep this page open.'); }
             later(function () {
-                if (navigator.onLine === false) { say('You are offline', 'Check your internet, then try again.', link); }
-                else if (sends === 'files') { say('Sending your files', 'Big files take a while. Keep this page open.'); }
-                else if (sends) { say('Still working on it', 'Keep this page open.'); }
-                else { say('One moment', 'The page is on its way. Your internet is slow right now.'); }
+                if (navigator.onLine === false) { say('You are offline', 'Check your internet, then try again.', link, true); }
+            }, 300);
+            later(function () {
+                if (navigator.onLine === false) { say('You are offline', 'Check your internet, then try again.', link, true); }
+                else if (sends) { if (sends !== 'files') { say('Still working on it', 'Keep this page open.'); } }
+                else { say('Nearly there', 'Your internet is slow right now. The page is on its way.'); }
             }, 3500);
             if (!sends) { later(function () { say('This takes long', 'Wait a little more, or try again.', link); }, 12000); }
             later(end, sends ? 120000 : 45000);
         }
+        // Never a prison: after a few seconds a press beside the box, or Escape at any time, gives the page back.
+        over.addEventListener('click', function (e) { e.stopPropagation(); if (e.target === over && Date.now() - since > 3500) { end(); } });
+        d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && leaving) { end(); } });
         function leaves(url) { return /^https?:$/.test(url.protocol) && !files.test(url.pathname) && !(url.hash && url.origin + url.pathname + url.search === location.origin + location.pathname + location.search); }
 
         ['click', 'submit', 'change'].forEach(function (n) { d.addEventListener(n, function () { pressed = Date.now(); }, true); }); // before the page's own scripts hear it
@@ -75,7 +88,7 @@
             w.fetch = function () {
                 var asked = Date.now() - pressed < 400, t, p = real.apply(w, arguments);
                 if (!asked) { return p; }
-                asking++; t = setTimeout(function () { if (box.className === '') { top(); box.className = 'is-go'; } }, 350);
+                asking++; t = setTimeout(function () { if (box.className === '') { top(); box.className = 'is-go'; } }, 120);
                 var done = function () { clearTimeout(t); if (--asking === 0 && !leaving && box.className === 'is-go') { end(); } };
                 p.then(done, done);
                 return p;

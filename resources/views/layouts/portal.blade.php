@@ -108,6 +108,7 @@
                 @endforeach
             </nav>
         @endif
+        @if($way = app(\App\Services\LessonToolService::class)->back(request()))@include('portal.parts.way-back')@endif
         <div class="main__in">@yield('content')</div>
     </div>
 </main>

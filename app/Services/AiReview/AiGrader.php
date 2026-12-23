@@ -151,6 +151,9 @@ PROMPT;
             . ($s['minutes_from_start_to_submit'] !== null ? " ({$s['minutes_from_start_to_submit']} minutes later)" : '');
         $ai = $s['ai_assistance'];
         $lines[] = 'AI tools disclosed: ' . ($ai === null ? 'not answered' : (($ai['used'] ?? false) ? 'yes: ' . ($ai['how'] ?? '') : 'no'));
+        if (!empty($s['portal_results'])) {
+            $lines[] = "Results measured by the platform itself (they replace screenshots; never ask for a picture of them):\n" . \App\Services\LessonToolService::lines($s['portal_results']);
+        }
         if (!empty($s['update_of_approved_work'])) {
             $u = $s['update_of_approved_work'];
             $lines[] = "\n=== THIS IS AN UPDATE TO WORK ALREADY APPROVED ===";

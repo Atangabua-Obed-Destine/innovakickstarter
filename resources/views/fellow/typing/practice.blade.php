@@ -36,7 +36,7 @@
             <p class="faint" x-show="saved && best" x-text="`Your best: ${Math.round(best)} words a minute.`"></p>
             <p class="tells is-no" x-show="error" x-text="error"></p>
             <div class="acts acts--mid"><button type="button" class="b" @click="restart()">Try again</button>
-                @if($nextLesson)<a class="b b--main" href="{{ route('typing.practice', ['lesson', $nextLesson['key']]) }}">Next lesson: {{ $nextLesson['title'] }}</a>@else<a class="b b--main" href="{{ route('typing.arena') }}">Race a classmate</a>@endif</div>
+                @if($nextLesson)<a class="b b--main" href="{{ route('typing.practice', ['lesson', $nextLesson['key']]) }}">Next lesson: {{ $nextLesson['title'] }}</a>@else<a class="b {{ app(\App\Services\LessonToolService::class)->back(request()) ? '' : 'b--main' }}" href="{{ route('typing.arena') }}">Race a classmate</a>@endif</div>
         </section>
         @include('portal.parts.onward', ['not' => 'base_camp'])
     </div></template>

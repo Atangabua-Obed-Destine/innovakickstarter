@@ -72,7 +72,7 @@
         'steps' => collect($lessonSections)->where('kind', 'steps')->flatMap(fn ($s) => array_column($s['items'], 'key'))->values()->all(),
         'way' => $desk['way'], 'found' => $found, 'working' => $working && $state !== 'back' && !$isInterviewActivity,
         'checks' => array_map(fn ($c) => ['key' => $c['key'], 'done' => $c['done'], 'must' => $c['must'], 'keys' => $c['keys'], 'asks' => $c['asks']], $desk['checks']),
-        'lab' => $realLab && $opened, 'doing' => $working, 'id' => $activity->id, 'sent' => $state === 'waiting' || $pendingUpdate ? $progress->id : null,
+        'lab' => $realLab && $opened, 'doing' => $working, 'tools' => $tools !== [], 'id' => $activity->id, 'sent' => $state === 'waiting' || $pendingUpdate ? $progress->id : null,
     ];
 @endphp
 
@@ -99,7 +99,7 @@
                     <div class="lesson-md learn__lead">{{ \App\Support\LessonMarkdown::render($activity->description) }}</div>
                     @foreach($learn as $s)
                         @if($s['title'])<h3>{{ $s['title'] }}</h3>@endif
-                        <div class="lesson-md">{{ $s['intro'] }}{{ $s['outro'] }}</div>
+                        <div class="lesson-md">{{ \App\Services\LessonToolService::dress($s['intro']) }}{{ \App\Services\LessonToolService::dress($s['outro']) }}</div>
                     @endforeach
                     @if(!$lessonSections && $activity->instructions)
                         <div class="lesson-md" id="steps">{{ \App\Support\LessonMarkdown::render($activity->instructions) }}</div>

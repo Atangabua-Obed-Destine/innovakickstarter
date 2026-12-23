@@ -128,6 +128,13 @@
                 </div>
                 @endif
 
+                @if(!empty($progress->evidence['portal']))
+                <div class="mb-4">
+                    <p class="text-dark-500 text-xs font-medium uppercase tracking-wider mb-1">Measured by the portal (no screenshot needed)</p>
+                    @include('partials.lesson.portal-results', ['results' => $progress->evidence['portal']])
+                </div>
+                @endif
+
                 @php $labEvidence = $progress->evidence['lab'] ?? null; @endphp
                 @if($progress->curriculumActivity?->hasLabChecks() || !empty($labEvidence['terminal_history']))
                 <div class="mb-4">

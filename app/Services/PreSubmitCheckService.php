@@ -58,6 +58,10 @@ class PreSubmitCheckService
             "Reflection:\n" . (trim((string) ($draft['reflection'] ?? '')) ?: '(empty)'),
         ]));
 
+        if ($measured = LessonToolService::lines(app(LessonToolService::class)->evidence($fellow, $activity))) {
+            $submission .= "\nAttached by the platform itself (no screenshot needed):\n" . $measured;
+        }
+
         $company = TrackExperience::for($activity->track)?->company();
         $system = implode("\n", [
             'You help a beginner check a submission BEFORE they send it for review' . ($company ? " (course setting: {$company})" : '') . '.',

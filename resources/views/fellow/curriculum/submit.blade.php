@@ -20,7 +20,9 @@
     $oldFiles = array_values((array) $current?->evidence_files);
     $labNeeded = ($lab['required'] ?? false) && $lab['summary'] && $lab['summary']['found'] < $lab['summary']['total'];
 
+    $measured = collect($asked)->every(fn ($t) => $t['result']['whole'] ?? false);
     $asks = array_values(array_filter([
+        $asked ? ['key' => 'portal', 'name' => implode(' and ', array_column($asked, 'name')), 'must' => false] : null,
         $labNeeded || ($lab['summary']['total'] ?? 0) ? ['key' => 'lab', 'name' => 'Lab questions', 'must' => (bool) ($lab['required'] ?? false)] : null,
         $form['link'] ? ['key' => 'link', 'name' => $form['link']['name'], 'must' => $unity] : null,
         $form['live'] ? ['key' => 'live', 'name' => $form['live']['name'], 'must' => false] : null,
@@ -45,7 +47,7 @@
     ];
     $config = [
         'key' => 'iks-send-' . $progress->id, 'start' => $start, 'returned' => $errors->any() || session()->has('error'), 'asks' => $asks, 'want' => $form['link']['want'] ?? 'any', 'oldFiles' => count($oldFiles),
-        'lab' => ['found' => (int) ($lab['summary']['found'] ?? 0), 'total' => (int) ($lab['summary']['total'] ?? 0)], 'terminal' => $lab['terminalKey'] ?? null, 'attach' => (bool) old('attach_terminal'),
+        'measured' => $measured, 'lab' => ['found' => (int) ($lab['summary']['found'] ?? 0), 'total' => (int) ($lab['summary']['total'] ?? 0)], 'terminal' => $lab['terminalKey'] ?? null, 'attach' => (bool) old('attach_terminal'),
         'urls' => ['check' => route('curriculum.precheck', $progress), 'video' => route('curriculum.video-check', $progress)],
     ];
     $lost = collect($marking)->filter(fn ($m) => $m['score'] !== null)->sortBy('score')->first();
@@ -86,6 +88,16 @@
                     <h2 class="box__t">{{ $back ? 'What your reviewer asks for' : 'What your reviewer said' }}</h2>
                     <div class="says-it mt-3">{!! nl2br(e($progress->review_notes)) !!}</div>
                     @if($lost && $lost['score'] < 70)<p class="weak">@include('portal.i', ['i' => 'spark'])<span>"{{ $lost['name'] }}" had {{ $lost['score'] }} out of 100: this is where most points are waiting.</span></p>@endif
+                </section>
+            @endif
+
+            @if($asked)
+                <section class="box ask-for" id="f-portal" :class="has('portal') && 'is-ok'">
+                    <h2>@include('portal.i', ['i' => 'check'])Already here, nothing to upload</h2>
+                    <p class="muted">The portal adds these results to your work by itself. Your reviewer sees them.</p>
+                    @foreach($asked as $t)
+                        <div class="step__known {{ $t['result']['whole'] ?? false ? 'is-ok' : '' }}">@include('portal.i', ['i' => $t['result']['whole'] ?? false ? 'check' : $t['icon']])<span>@include('portal.parts.known', ['result' => $t['result'] ?? ['text' => 'Not done yet'], 'small' => $t['name'] . ($t['result'] ? ', ' . $t['result']['at']->format('j F') : '')])</span>@unless($t['result']['whole'] ?? false)<a class="b b--s" href="{{ $t['url'] }}">{{ $t['cta'] }}</a>@endunless</div>
+                    @endforeach
                 </section>
             @endif
 

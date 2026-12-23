@@ -35,7 +35,7 @@ export function send({ keep, token }) {
         has(k) {
             const d = this.d;
             return { link: () => !!linkSays(d.evidence_url, cfg.want)?.ok, live: () => !!linkSays(d.live_url, 'page')?.ok, text: () => this.words >= 10, files: () => this.files.length > 0 || (cfg.oldFiles > 0 && d.keep_files),
-                lab: () => cfg.lab.found >= cfg.lab.total, video: () => !!d.video_url && d.video_public, api: () => !!d.api_base_url, itch: () => !!d.itch_url, ai: () => d.ai_used === 'no' || (d.ai_used === 'yes' && !!d.ai_used_how.trim()) }[k]?.() ?? true;
+                portal: () => cfg.measured, lab: () => cfg.lab.found >= cfg.lab.total, video: () => !!d.video_url && d.video_public, api: () => !!d.api_base_url, itch: () => !!d.itch_url, ai: () => d.ai_used === 'no' || (d.ai_used === 'yes' && !!d.ai_used_how.trim()) }[k]?.() ?? true;
         },
         get open() { return cfg.asks.filter((a) => !this.has(a.key)); },
         get needed() { return this.open.filter((a) => a.must); },

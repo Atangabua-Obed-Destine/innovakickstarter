@@ -78,8 +78,11 @@ class CurriculumController extends Controller
      */
     protected function showForTrack(Track $track)
     {
-        $fellow = Auth::user();
+        return app(\App\Services\PathwayService::class)->reading(fn () => $this->roadOf(Auth::user(), $track));
+    }
 
+    protected function roadOf(User $fellow, Track $track)
+    {
         // Initialize curriculum if needed
         $this->curriculumService->initializeFellowCurriculum($fellow, $track);
 
@@ -174,6 +177,13 @@ class CurriculumController extends Controller
         // Interactive lesson: steps to tick, quick checks, the starter notebook and a code sandbox.
         $isOpen = $progress && $progress->status !== \App\Enums\CurriculumStatus::LOCKED;
         $lessonSections = \App\Support\LessonSteps::parse($activity->instructions);
+        // Pages of the portal the steps send the fellow to, with the results that are already there.
+        \App\Services\LessonToolService::arrived(request(), $activity);
+        $toolbox = app(\App\Services\LessonToolService::class);
+        $tools = $isOpen ? $toolbox->forSteps($fellow, $activity, $lessonSections) : [];
+        if ($tools && in_array($progress->status, [\App\Enums\CurriculumStatus::IN_PROGRESS, \App\Enums\CurriculumStatus::OVERDUE, \App\Enums\CurriculumStatus::REJECTED], true)) {
+            $toolbox->tick($progress, $tools);
+        }
         $quickChecks = $isOpen ? app(\App\Services\FlashReviewService::class)->quickChecks($fellow, $activity) : collect();
         $orientationRequired = app(\App\Services\OrientationService::class)->isRequired($fellow, $activity->track_id);
         $colabUrl = null;
@@ -244,7 +254,7 @@ class CurriculumController extends Controller
         [$canStart, $lockReason] = $this->canStart($fellow, $activity, $progress);
         $desk = app(\App\Services\LessonDeskService::class)->forLesson($fellow, $activity, $progress, compact('understanding', 'canStart'));
 
-        return view('fellow.curriculum.activity-show', compact('desk', 'canStart', 'lockReason', 'talk', 'talkFocus', 'talkHistory', 'understanding', 'changed', 'activity', 'progress', 'linkedInterviews', 'interviewStanding', 'reviewPartner', 'lessonSections', 'quickChecks', 'orientationRequired', 'colabUrl', 'sandbox', 'isOpen', 'why', 'stakeholder', 'foundationNeeds', 'glossary', 'squadChapter', 'squad', 'squadWaiting', 'labQuestions'));
+        return view('fellow.curriculum.activity-show', compact('desk', 'tools', 'canStart', 'lockReason', 'talk', 'talkFocus', 'talkHistory', 'understanding', 'changed', 'activity', 'progress', 'linkedInterviews', 'interviewStanding', 'reviewPartner', 'lessonSections', 'quickChecks', 'orientationRequired', 'colabUrl', 'sandbox', 'isOpen', 'why', 'stakeholder', 'foundationNeeds', 'glossary', 'squadChapter', 'squad', 'squadWaiting', 'labQuestions'));
     }
 
     /** @return array{0: bool, 1: ?string} can the fellow start this lesson now, and the reason when not */
@@ -385,7 +395,9 @@ class CurriculumController extends Controller
         $sendText = collect(\App\Support\LessonSteps::parse($progress->curriculumActivity->instructions) ?? [])
             ->first(fn ($s) => $s['kind'] === 'text' && preg_match('/what to submit|submission/i', (string) $s['title']));
 
-        return view('fellow.curriculum.submit', compact('progress', 'lab', 'isUpdate', 'current', 'marking', 'sendText'));
+        $asked = app(\App\Services\LessonToolService::class)->asked($fellow, $progress->curriculumActivity);
+
+        return view('fellow.curriculum.submit', compact('progress', 'lab', 'isUpdate', 'current', 'marking', 'sendText', 'asked'));
     }
 
     /**
@@ -542,6 +554,10 @@ class CurriculumController extends Controller
         ];
         if ($video) {
             $data['video'] = $video;
+        }
+        // The typing test, the Base Camp check: the system knows the results, nobody has to take a picture of them.
+        if ($measured = app(\App\Services\LessonToolService::class)->evidence($fellow, $progress->curriculumActivity)) {
+            $data['portal'] = $measured;
         }
         if ($contractResult) {
             $data['contract'] = ['ok' => true, 'pending' => true, 'base' => $contractResult['base']];

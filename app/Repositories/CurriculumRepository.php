@@ -58,7 +58,9 @@ class CurriculumRepository extends BaseRepository implements CurriculumRepositor
                   ->orderBy('sequence_order')
                   ->withCount('comments');
             }])
-            ->get();
+            ->get()
+            // Everything here belongs to this track: nobody has to look it up again for each lesson.
+            ->each(fn ($m) => $m->setRelation('track', $track)->curriculumActivities->each->setRelation('track', $track));
     }
 
     /**

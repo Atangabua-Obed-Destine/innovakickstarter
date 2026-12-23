@@ -29,6 +29,44 @@ use Illuminate\Support\Collection;
  */
 class PathwayService
 {
+    /** @var array<string, bool>|null which chapters are complete, while a page only reads (see reading()) */
+    protected ?array $complete = null;
+
+    /** @var array<string, Collection> the chapters of a track in order, for the same time */
+    protected array $chapters = [];
+
+    /**
+     * Run $read while each chapter's "complete for this fellow" is looked up once. A chapter is open when all the ones
+     * before it are complete, so a page that lists the chapters asks the same questions over and over. Only for code
+     * that completes no lesson: outside of it every answer comes fresh from the database.
+     */
+    public function reading(\Closure $read): mixed
+    {
+        $outer = $this->complete;
+        $this->complete ??= [];
+        try {
+            return $read();
+        } finally {
+            $this->complete = $outer;
+            $this->chapters = $outer === null ? [] : $this->chapters;
+        }
+    }
+
+    /** The open chapters of a track in order: looked up once while a page only reads. */
+    protected function chaptersOf(string $trackId, ?Track $track = null): Collection
+    {
+        $look = fn () => TrackMilestone::where('track_id', $trackId)->where('is_active', true)->orderBy('sequence_order')->get();
+        $all = $this->complete === null ? $look() : $this->chapters[$trackId] ??= $look();
+
+        return $track ? $all->each->setRelation('track', $track) : $all;
+    }
+
+    /** Is the chapter complete for this fellow? $look asks the database. */
+    public function complete(User $fellow, TrackMilestone $milestone, \Closure $look): bool
+    {
+        return $this->complete === null ? $look() : $this->complete[$fellow->id . ':' . $milestone->id] ??= $look();
+    }
+
     /** @var array<string, ?FellowTrack> */
     private array $enrolments = [];
 
@@ -126,6 +164,9 @@ class PathwayService
     public function requiredIdsIn(User $fellow, TrackMilestone $milestone): Collection
     {
         $acts = $milestone->curriculumActivities()->where('is_required', true)->where('is_active', true)->get(['id', 'pathways', 'track_id']);
+        if ($milestone->relationLoaded('track')) {
+            $acts->each->setRelation('track', $milestone->track);
+        }
         $acts = $acts->filter(fn ($a) => $this->activityApplies($fellow, $a));
         $catchUp = FellowCurriculumProgress::where('fellow_id', $fellow->id)->whereIn('curriculum_activity_id', $acts->pluck('id'))
             ->where('catch_up', true)->where('status', '!=', CurriculumStatus::COMPLETED->value)->pluck('curriculum_activity_id')->flip();
@@ -137,7 +178,7 @@ class PathwayService
     public function milestones(User $fellow, Track $track): Collection
     {
         return TrackMilestone::where('track_id', $track->id)->where('is_active', true)->orderBy('sequence_order')->get()
-            ->map(fn ($m) => $m->setAttribute('pathway_role', $this->role($fellow, $m)))
+            ->each->setRelation('track', $track)->map(fn ($m) => $m->setAttribute('pathway_role', $this->role($fellow, $m)))
             ->filter(fn ($m) => $m->pathway_role !== null)->values();
     }
 
@@ -184,7 +225,7 @@ class PathwayService
      */
     public function chapterNumber(TrackMilestone $milestone, ?Collection $all = null, ?string $pathway = null): int
     {
-        $all ??= TrackMilestone::where('track_id', $milestone->track_id)->where('is_active', true)->orderBy('sequence_order')->get();
+        $all ??= $this->chaptersOf($milestone->track_id);
         $before = $all->filter(fn ($m) => $m->sequence_order < $milestone->sequence_order);
         $shared = $before->filter(fn ($m) => empty($m->pathways))->count();
         $tags = (array) ($milestone->pathways ?? []);
@@ -210,8 +251,7 @@ class PathwayService
         $track = $milestone->relationLoaded('track') ? $milestone->track : Track::find($milestone->track_id);
 
         return $track && $this->hasPathways($track) && !$this->major($fellow, $track)
-            && TrackMilestone::where('track_id', $track->id)->where('is_active', true)->where('sequence_order', '<', $milestone->sequence_order)
-                ->get(['id', 'pathways'])->contains(fn ($m) => !empty($m->pathways));
+            && $this->chaptersOf($track->id, $track)->contains(fn ($m) => $m->sequence_order < $milestone->sequence_order && !empty($m->pathways));
     }
 
     /** Is this pathway-track chapter unlocked for the fellow? */
@@ -221,8 +261,8 @@ class PathwayService
         if ($role === null) {
             return false;
         }
-        $earlier = TrackMilestone::where('track_id', $milestone->track_id)->where('is_active', true)
-            ->where('sequence_order', '<', $milestone->sequence_order)->orderBy('sequence_order')->get();
+        $earlier = $this->chaptersOf($milestone->track_id, $milestone->relationLoaded('track') ? $milestone->track : null)
+            ->filter(fn ($m) => $m->sequence_order < $milestone->sequence_order);
         // Shared chapters after the pathways wait until a pathway is chosen: without one, no pathway chapter
         // would count and the fellow would jump from the shared core straight to the end.
         if ($role === 'core' && $this->waitsForChoice($fellow, $milestone)) {
@@ -242,7 +282,7 @@ class PathwayService
     /** Is the shared core (all untagged chapters before the first pathway chapter) complete? */
     public function coreComplete(User $fellow, Track $track): bool
     {
-        foreach (TrackMilestone::where('track_id', $track->id)->where('is_active', true)->orderBy('sequence_order')->get() as $m) {
+        foreach ($this->chaptersOf($track->id, $track) as $m) {
             if (!empty($m->pathways)) {
                 return true;
             }

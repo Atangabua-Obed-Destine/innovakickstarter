@@ -67,6 +67,7 @@ class EvidenceCollector
                 'reflection' => $progress->submission_notes,
                 'file_names' => array_map('basename', (array) ($evidence['evidence_files'] ?? [])),
                 'ai_assistance' => $evidence['ai_assistance'] ?? null,
+                'portal_results' => $evidence['portal'] ?? null, // typing test, Base Camp check: measured by the platform
                 // Backend projects: the automatic API contract check (IKS called the deployed API).
                 'api_contract_check' => !empty($evidence['contract']['results']) ? [
                     'passed' => $evidence['contract']['passed'], 'total' => $evidence['contract']['total'],

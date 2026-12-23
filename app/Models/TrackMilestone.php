@@ -244,6 +244,12 @@ class TrackMilestone extends Model
     public function isCompletedBy(User $fellow): bool
     {
         $pathways = app(\App\Services\PathwayService::class);
+
+        return $pathways->complete($fellow, $this, fn () => $this->lookCompletedBy($fellow, $pathways));
+    }
+
+    protected function lookCompletedBy(User $fellow, \App\Services\PathwayService $pathways): bool
+    {
         $requiredActivities = $pathways->hasPathways($this->track)
             ? $pathways->requiredIdsIn($fellow, $this)
             : $this->curriculumActivities()

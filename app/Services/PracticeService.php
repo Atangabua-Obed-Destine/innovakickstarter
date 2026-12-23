@@ -201,12 +201,15 @@ class PracticeService
         ['explanations', 'track_curriculum_activities', 'curriculum_activity_id', 'answered_on'],
     ];
 
+    /** @var array<string, ?bool> the tables that are there: asked once, not for every number on a page */
+    private static array $there = [];
+
     /** Union of all XP rows for a track: fellow_id, xp, day, correct. */
     public function ledger(Track $track): \Illuminate\Database\Query\Builder
     {
         $query = null;
         foreach (self::XP_SOURCES as [$table, $parent, $fk, $day]) {
-            if (!\Illuminate\Support\Facades\Schema::hasTable($table)) {
+            if (!(self::$there[$table] ??= \Illuminate\Support\Facades\Schema::hasTable($table) ?: null)) {
                 continue;
             }
             $part = DB::table($table)->join("{$parent} as p", 'p.id', '=', "{$table}.{$fk}")->where('p.track_id', $track->id)

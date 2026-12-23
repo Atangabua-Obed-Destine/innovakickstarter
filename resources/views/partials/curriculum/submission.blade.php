@@ -18,7 +18,8 @@
     $contract = $submission->evidence['contract'] ?? null;
     $unity = $submission->evidence['unity'] ?? null;
     $lab = $submission->evidence['lab'] ?? null;
-    $nothing = !$submission->evidence_url && empty($submission->evidence['live_url']) && !$submission->evidence_text && !$files && !$submission->show_tell_video && !$contract && !$unity;
+    $measured = $submission->evidence['portal'] ?? null;
+    $nothing = !$submission->evidence_url && empty($submission->evidence['live_url']) && !$submission->evidence_text && !$files && !$submission->show_tell_video && !$contract && !$unity && !$measured;
 @endphp
 <div class="space-y-4 text-sm">
     @if($submission->evidence_url)
@@ -53,6 +54,13 @@
         <div>
             <p class="text-dark-500 text-xs font-medium mb-1">API contract</p>
             @include('partials.lesson.api-contract', ['result' => $contract])
+        </div>
+    @endif
+
+    @if($measured)
+        <div>
+            <p class="text-dark-500 text-xs font-medium mb-1">Measured by the portal</p>
+            @include('partials.lesson.portal-results', ['results' => $measured])
         </div>
     @endif
 
