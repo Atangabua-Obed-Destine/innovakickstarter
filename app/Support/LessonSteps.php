@@ -132,7 +132,10 @@ class LessonSteps
     protected static function dedent(array $lines): string
     {
         $first = array_shift($lines);
-        $rest = array_map(fn ($l) => preg_replace('/^(\s{2,4}|\t)/', '', $l), $lines);
+        // Remove the indentation the step's lines share (2 to 4 spaces), never more: code inside keeps its own.
+        $indents = array_map(fn ($l) => strspn($l, ' '), array_filter($lines, fn ($l) => trim($l) !== '' && $l[0] !== "\t"));
+        $shared = $indents ? max(0, min(4, min($indents))) : 4;
+        $rest = array_map(fn ($l) => str_starts_with($l, "\t") ? substr($l, 1) : substr($l, min($shared, strspn($l, ' '))), $lines);
 
         return trim(implode("\n", array_merge([$first], $rest)));
     }
