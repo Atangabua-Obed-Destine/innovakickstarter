@@ -1,10 +1,10 @@
-{{-- In <head> of the login page and the fellow portal. --}}
+{{-- In <head> of the login page ($light) and the fellow portal. --}}
 @if(config('pwa.enabled'))
     <link rel="manifest" href="{{ route('pwa.manifest') }}">
-    <meta name="theme-color" content="{{ config('pwa.theme_color') }}">
+    @unless($light ?? false)<meta name="theme-color" content="{{ config('pwa.theme_color') }}">@endunless
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-status-bar-style" content="{{ ($light ?? false) ? 'default' : 'black' }}">
     <meta name="apple-mobile-web-app-title" content="{{ config('pwa.short_name') }}">
     <link rel="apple-touch-icon" href="{{ \App\Http\Controllers\PwaController::icon('apple-touch-icon.png') }}">
 @endif

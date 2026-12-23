@@ -6,6 +6,7 @@ use App\Http\Requests\UpdateProfileRequest;
 use App\Models\Track;
 use App\Models\User;
 use App\Services\NotificationService;
+use App\Support\PortalHome;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -118,9 +119,13 @@ class ProfileController extends Controller
     /**
      * Display the profile completion form (for new users).
      */
-    public function complete(Request $request): View
+    public function complete(Request $request): View|RedirectResponse
     {
         $user = $request->user();
+
+        if ($this->profileStepIsOver($user)) {
+            return redirect(PortalHome::url($user));
+        }
 
         // Get available tracks for fellows
         $tracks = $user->hasRole('fellow') 
@@ -134,23 +139,46 @@ class ProfileController extends Controller
     }
 
     /**
+     * Until the team has decided, an applicant may come back to change their track. After that the
+     * track belongs to a running internship: it changes only through the team (track enrolments).
+     */
+    protected function profileStepIsOver(User $user): bool
+    {
+        return $user->profile_completed_at && !($user->hasRole('fellow') && $user->internshipProfile?->isOpenForChanges());
+    }
+
+    /**
      * Store completed profile.
      */
     public function storeComplete(Request $request): RedirectResponse
     {
         $user = $request->user();
 
+        if ($this->profileStepIsOver($user)) {
+            return redirect(PortalHome::url($user))->with('warning', 'Your track is set. Write to the I-NNOVA team to change it.');
+        }
+
+        // People copy "linkedin.com/in/name" without https://
+        foreach (['linkedin_url', 'github_url'] as $field) {
+            $url = trim((string) $request->input($field));
+            $request->merge([$field => $url !== '' && !preg_match('#^[a-z][a-z0-9+.-]*:#i', $url) ? 'https://' . $url : ($url ?: null)]);
+        }
+
         // Validate based on role
         $rules = [
             'bio' => ['required', 'string', 'min:50', 'max:2000'],
             'location' => ['required', 'string', 'max:255'],
+            'github_url' => ['nullable', 'url:http,https', 'max:255', 'regex:#^https?://(www\.)?github\.com/.+#i'],
+            'availability' => ['nullable', 'string', 'in:immediate,2_weeks,1_month,3_months'],
         ];
 
         if ($user->hasRole('fellow')) {
             $rules = array_merge($rules, [
                 'headline' => ['required', 'string', 'max:150'],
-                'linkedin_url' => ['required', 'url', 'regex:/linkedin\.com/'],
+                // Not everybody has a LinkedIn page when they apply: it can be added later in My profile.
+                'linkedin_url' => ['nullable', 'url:http,https', 'max:255', 'regex:#^https?://([a-z]{2,3}\.)?linkedin\.com/.+#i'],
                 'skills' => ['required', 'array', 'min:3', 'max:20'],
+                'skills.*' => ['string', 'max:60'],
                 // Only tracks with lessons, or the one the fellow is already on.
                 'track_id' => ['required', \Illuminate\Validation\Rule::in(
                     Track::openForEnrollment()->pluck('id')
@@ -167,7 +195,16 @@ class ProfileController extends Controller
             ]);
         }
 
-        $validated = $request->validate($rules);
+        $validated = $request->validate($rules, [
+            'track_id.*' => 'Choose your track.',
+            'headline.*' => 'Write one line about you, for example "Computer science student in Bamenda".',
+            'bio.required' => 'Tell us a little about yourself.',
+            'bio.min' => 'Tell us a little more: at least :min characters.',
+            'location.*' => 'Write your town and country.',
+            'skills.*' => 'Choose or write at least 3 things you can already do.',
+            'linkedin_url.*' => 'This is not a LinkedIn address. Example: linkedin.com/in/your-name',
+            'github_url.*' => 'This is not a GitHub address. Example: github.com/your-name',
+        ]);
 
         // Update user profile
         $updateData = [
@@ -175,11 +212,16 @@ class ProfileController extends Controller
             'location' => $validated['location'],
             'headline' => $validated['headline'] ?? null,
             'linkedin_url' => $validated['linkedin_url'] ?? null,
-            'github_url' => $request->input('github_url'),
-            'availability' => $request->input('availability', 'immediate'),
+            'github_url' => $validated['github_url'] ?? null,
+            'availability' => $validated['availability'] ?? 'immediate',
             'open_to_opportunities' => $request->boolean('open_to_opportunities'),
             'profile_completed_at' => now(),
         ];
+
+        // The box says "show my profile to employers", so it decides exactly that.
+        if ($user->hasRole('fellow')) {
+            $updateData['is_public'] = $request->boolean('open_to_opportunities');
+        }
 
         if ($user->hasRole('fellow') && isset($validated['skills'])) {
             $updateData['skills'] = array_merge($user->skills ?? [], [

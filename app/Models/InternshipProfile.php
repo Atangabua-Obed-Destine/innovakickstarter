@@ -130,6 +130,12 @@ class InternshipProfile extends Model
 
     // ─── Relationships ───────────────────────────────────────────
 
+    /** Until the team has decided, the fellow may still change what they sent. */
+    public function isOpenForChanges(): bool
+    {
+        return in_array($this->status, [self::STATUS_PENDING, self::STATUS_NEEDS_REVISION], true);
+    }
+
     /**
      * Get the fellow (user) this internship profile belongs to.
      */

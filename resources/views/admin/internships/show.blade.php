@@ -513,7 +513,7 @@
                                 <span class="text-sm text-white font-medium">Assign a fee with this approval</span>
                             </label>
 
-                            <div x-show="assignFee" x-transition.opacity class="space-y-3">
+                            <fieldset x-show="assignFee" :disabled="!assignFee" x-transition.opacity class="space-y-3">
                                 <template x-for="(fee, index) in fees" :key="index">
                                     <div class="bg-dark-800/50 p-3 rounded-lg border border-dark-700 relative">
                                         <button type="button" @click="fees.splice(index, 1)" x-show="fees.length > 1" class="absolute top-2 right-2 text-dark-400 hover:text-red-400">&times;</button>
@@ -534,7 +534,7 @@
                                     </div>
                                 </template>
                                 <button type="button" @click="fees.push({ title: '', amount: '', due_date: '{{ date('Y-m-d') }}' })" class="text-primary-400 text-sm hover:underline">+ Add another fee line</button>
-                            </div>
+                            </fieldset>
                         </div>
 
                         <button type="submit" class="btn btn-primary w-full mt-4">Confirm approval</button>

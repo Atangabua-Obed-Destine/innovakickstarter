@@ -129,11 +129,11 @@ class User extends Authenticatable implements MustVerifyEmail
      * Determine if the user has verified their email address.
      *
      * Returns true unconditionally when the admin has disabled the
-     * `email_verification_required` platform setting.
+     * `email_verification_required` platform setting, or when no email can leave the server.
      */
     public function hasVerifiedEmail(): bool
     {
-        if (!AdminSetting::get('email_verification_required', true)) {
+        if (!\App\Support\MailSetup::confirmsAddresses()) {
             return true;
         }
 

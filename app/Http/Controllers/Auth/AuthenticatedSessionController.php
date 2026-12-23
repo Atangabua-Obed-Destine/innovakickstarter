@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
-use App\Enums\UserRole;
+use App\Support\PortalHome;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -54,8 +54,7 @@ class AuthenticatedSessionController extends Controller
             'user_agent' => $request->userAgent(),
         ]);
 
-        // Redirect based on role
-        return $this->redirectByRole($user);
+        return redirect()->intended(PortalHome::url($user));
     }
 
     /**
@@ -81,21 +80,5 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('home');
-    }
-
-    /**
-     * Redirect user based on their role.
-     */
-    protected function redirectByRole($user): RedirectResponse
-    {
-        $redirectRoute = match ($user->role) {
-            UserRole::ADMIN => 'admin.dashboard',
-            UserRole::MENTOR => 'mentor.dashboard',
-            UserRole::RECRUITER => 'recruiter.dashboard',
-            UserRole::CLIENT => 'readiness.home',
-            default => 'dashboard',
-        };
-
-        return redirect()->intended(route($redirectRoute));
     }
 }

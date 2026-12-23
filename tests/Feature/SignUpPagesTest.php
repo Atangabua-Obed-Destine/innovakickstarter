@@ -29,8 +29,8 @@ class SignUpPagesTest extends TestCase
     public function test_sign_up_page_has_no_old_tracks_dead_links_or_fake_buttons(): void
     {
         $html = $this->get(route('register'))->assertOk()
-            ->assertSee('a real tech job')
-            ->assertSee('Any fee is agreed after the interview')
+            ->assertSee('Create your account')
+            ->assertSee('Any fee is agreed')
             ->getContent();
 
         foreach (['Full-Stack, Product, Design', 'No credit card', 'Talent Marketplace', 'Google', 'GitHub', 'Terms of Service'] as $gone) {
@@ -45,9 +45,11 @@ class SignUpPagesTest extends TestCase
 
         $html = $this->get(route('login'))->assertOk()
             ->assertSee('Forgot password?')
-            ->assertSee('The I-NNOVA team can set a new password for you')
-            ->assertSee('mailto:help@example.test', false)
+            ->assertSee(route('password.request'), false)
             ->getContent();
+
+        // Until emails leave the server, the team sends the private link.
+        $this->get(route('password.request'))->assertOk()->assertSee('mailto:help@example.test', false)->assertDontSee('name="email"', false);
 
         foreach (['Google', 'GitHub', 'Talent Marketplace', 'System Design'] as $gone) {
             $this->assertStringNotContainsString($gone, $html, "The login page still says '{$gone}'.");

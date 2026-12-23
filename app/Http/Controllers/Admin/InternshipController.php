@@ -95,6 +95,11 @@ class InternshipController extends Controller
             InternshipProfile::STATUS_WITHDRAWN,
         ]), 403, 'This profile has already been processed.');
 
+        // Approved without a fee: the empty fee lines of the form do not count.
+        if (!$request->boolean('assign_fee')) {
+            $request->offsetUnset('fees');
+        }
+
         $validated = $request->validate([
             'approved_start_date' => ['required', 'date'],
             'approved_end_date' => ['required', 'date', 'after:approved_start_date'],

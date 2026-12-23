@@ -282,7 +282,7 @@ class InternshipAttestationTest extends TestCase
         $this->actingAs($independent)
             ->get(route('fellow.onboarding'))
             ->assertOk()
-            ->assertSee('Independent Fellowship Details');
+            ->assertSee('name="supervisor_name"', false);
 
         $this->actingAs($independent)
             ->postJson(route('fellow.onboarding.save-internship'), [

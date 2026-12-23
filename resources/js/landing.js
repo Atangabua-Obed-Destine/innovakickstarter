@@ -2,34 +2,10 @@
    Everything that moves by itself stops when it is off screen, when its pause button is pressed,
    and when the visitor asks for less motion. */
 import { countAt, decodeAt, neighbours, share, bar, clock } from './landing/motion.js';
+import { $, $$, calm, whenSeen, loop, runFor, watchKicks } from './landing/stage.js';
 
-const $ = (sel, root = document) => root.querySelector(sel);
-const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COLOURS = ['#7c3aed', '#c4a7ff', '#0ea5e9', '#7dd3fc', '#10b981', '#f59e0b', '#ff80c8', 'linear-gradient(20deg,#ff80c8,#c4a7ff 55%,#fcd34d)', 'linear-gradient(200deg,#7dd3fc,#c4a7ff 60%,#ff80c8)'];
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
-
-window.iksReady = true;
-
-/* ---------- seen / on screen ---------- */
-function whenSeen(items, run, margin = '0px 0px -12% 0px') {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), { rootMargin: margin });
-    items.forEach((el) => io.observe(el));
-}
-/** A frame loop that only runs while its element is on screen. */
-function loop(el, step) {
-    let id = 0, last = 0;
-    const frame = (now) => { step(Math.min(100, now - last), now); last = now; id = requestAnimationFrame(frame); };
-    new IntersectionObserver(([e]) => {
-        cancelAnimationFrame(id);
-        if (e.isIntersecting) { last = performance.now(); id = requestAnimationFrame(frame); }
-    }).observe(el);
-}
-function runFor(ms, step, done) {
-    const from = performance.now();
-    const frame = (now) => { const t = now - from; step(t); if (t < ms) requestAnimationFrame(frame); else if (done) done(); };
-    requestAnimationFrame(frame);
-}
 
 whenSeen($$('[data-in]'), (el) => el.classList.add('in'));
 
@@ -130,23 +106,7 @@ $$('[data-shine]').forEach((el) => el.addEventListener('pointermove', (e) => {
     s.setProperty('--mx', `${e.clientX - r.left}px`); s.setProperty('--my', `${e.clientY - r.top}px`);
 }));
 
-/* ---------- Kick looks at the pointer ---------- */
-const kicks = $$('.kick').map((el) => ({ el, x: 0, y: 0 }));
-const pointer = { x: innerWidth / 2, y: innerHeight * 0.4, moved: -1e9 };
-addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.moved = performance.now(); }, { passive: true });
-if (!calm) {
-    kicks.forEach((k, n) => loop(k.el, (dt, now) => {
-        const r = k.el.getBoundingClientRect();
-        const watching = now - pointer.moved < 4000;
-        // with no pointer about, it looks around by itself now and then
-        const tx = watching ? (pointer.x - r.left - r.width / 2) / (innerWidth * 0.35) : Math.sin(now / 1900 + n) * Math.sin(now / 5300) * 1.1;
-        const ty = watching ? (pointer.y - r.top - r.height * 0.6) / (innerHeight * 0.4) : -0.15 + Math.sin(now / 2700 + n) * 0.25;
-        const pull = 1 - Math.pow(0.004, dt / 1000);
-        k.x += (Math.max(-1, Math.min(1, tx)) - k.x) * pull;
-        k.y += (Math.max(-1, Math.min(1, ty)) - k.y) * pull;
-        k.el.style.setProperty('--gx', k.x.toFixed(3)); k.el.style.setProperty('--gy', k.y.toFixed(3));
-    }));
-}
+watchKicks();
 
 /* ---------- the moving demo ---------- */
 $$('[data-demo]').forEach((demo) => {

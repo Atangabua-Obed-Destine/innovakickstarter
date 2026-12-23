@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Fellow;
 
 use App\Enums\FellowType;
 use App\Http\Controllers\Controller;
+use App\Models\AdminSetting;
 use App\Models\InternshipProfile;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -14,109 +15,68 @@ use Illuminate\Validation\Rules\Enum;
 use Illuminate\View\View;
 
 /**
- * Fellow Onboarding Controller
- * 
- * Handles the multi-step onboarding wizard for new fellows.
- * Supports three fellow types: Academic Intern, Corporate Intern,
- * and Independent Fellow, each with different data collection needs.
- * 
- * Steps:
- *   1. Welcome (information only)
- *   2. Fellow Type selection
- *   3. Internship Details (conditional — academic/corporate only)
- *   4. Profile completion
- *   5. Goals selection
- *   6. All Set
- * 
- * @author IKS Engineering Team
- * @version 1.0
+ * A fellow's application, right after sign-up: how they join, their internship, how to reach them and
+ * their goals. The last step (track and profile) is ProfileController::complete.
+ * Once it is sent, the same address shows where the application stands.
  */
 class OnboardingController extends Controller
 {
-    /**
-     * Display the onboarding wizard.
-     */
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
         $user = $request->user();
-        $internshipProfile = $user->internshipProfile;
+        $profile = $user->internshipProfile;
+        $canEdit = !$profile || $profile->isOpenForChanges();
+        $editing = $canEdit && $request->boolean('edit');
+
+        if ($user->onboarding_completed_at && $profile && !$editing) {
+            // The last step is on its own page; a decision from the team is shown even before it is done.
+            return !$user->profile_completed_at && $canEdit && $profile->status !== InternshipProfile::STATUS_NEEDS_REVISION
+                ? redirect()->route('profile.complete')
+                : view('fellow.application', [
+                    'user' => $user,
+                    'profile' => $profile,
+                    'canEdit' => $canEdit,
+                    'track' => $user->primaryTrack?->track,
+                    'orgEmail' => (string) AdminSetting::get('attestation_org_email', 'contact@i-nnovacmr.com'),
+                ]);
+        }
 
         return view('fellow.onboarding', [
             'user' => $user,
-            'internshipProfile' => $internshipProfile,
-            'fellowTypes' => FellowType::cases(),
+            'internshipProfile' => $profile,
+            'editing' => $editing,
+            'step' => match (true) {
+                !$user->fellow_type => 'type',
+                !$profile || $editing || $profile->status === InternshipProfile::STATUS_NEEDS_REVISION => 'details',
+                !$user->phone => 'contact',
+                default => 'goals',
+            },
             'academicLevels' => InternshipProfile::ACADEMIC_LEVELS,
             'predefinedDurations' => InternshipProfile::PREDEFINED_DURATIONS,
-            'internshipStatusBanner' => $this->buildStatusBanner($internshipProfile),
         ]);
     }
 
-    /**
-     * Build a status banner payload for the onboarding page based on the
-     * current internship profile review state. Null when nothing to show.
-     */
-    protected function buildStatusBanner(?InternshipProfile $profile): ?array
+    protected function decided(Request $request): ?JsonResponse
     {
-        if (!$profile) {
-            return null;
-        }
+        $profile = $request->user()->internshipProfile;
 
-        return match ($profile->status) {
-            InternshipProfile::STATUS_PENDING => [
-                'tone' => 'amber',
-                'icon' => '⏳',
-                'title' => 'Awaiting admin review',
-                'message' => 'An admin will verify your institution, supervisor and letter, then confirm the official duration. In the meantime, please complete the rest of your onboarding steps below.',
-            ],
-            InternshipProfile::STATUS_NEEDS_REVISION => [
-                'tone' => 'orange',
-                'icon' => '✏️',
-                'title' => 'Please revise your submission',
-                'message' => $profile->review_notes ?: 'The admin has asked for some updates. Please review your details and resubmit.',
-            ],
-            InternshipProfile::STATUS_REJECTED => [
-                'tone' => 'red',
-                'icon' => '⛔',
-                'title' => 'Internship not approved',
-                'message' => $profile->review_notes ?: 'Your internship profile was rejected. Contact the admin for next steps.',
-            ],
-            InternshipProfile::STATUS_APPROVED => [
-                'tone' => 'blue',
-                'icon' => '✅',
-                'title' => 'Approved — starts ' . optional($profile->approved_start_date)->format('M j, Y'),
-                'message' => 'Your internship is approved. Access opens on '
-                    . optional($profile->approved_start_date)->format('M j, Y')
-                    . '. Please complete any remaining onboarding steps below to proceed to your dashboard.',
-            ],
-            InternshipProfile::STATUS_ACTIVE => [
-                'tone' => 'emerald',
-                'icon' => '🟢',
-                'title' => 'Internship active',
-                'message' => ($profile->days_remaining ?? 0) . ' days remaining until '
-                    . optional($profile->approved_end_date)->format('M j, Y') . '.',
-            ],
-            InternshipProfile::STATUS_COMPLETED => [
-                'tone' => 'dark',
-                'icon' => '🏁',
-                'title' => 'Internship completed',
-                'message' => 'Your approved internship period has ended'
-                    . ($profile->approved_end_date ? ' on ' . $profile->approved_end_date->format('M j, Y') : '')
-                    . '. Your internship attestation is available from the link below once it has been issued.',
-                'action_url' => route('fellow.attestation.show'),
-                'action_text' => 'View my attestation',
-            ],
-            default => null,
-        };
+        return $profile && !$profile->isOpenForChanges()
+            ? response()->json(['success' => false, 'message' => 'Your application has already been decided, so these details are locked. Write to the I-NNOVA team if something is wrong.'], 422)
+            : null;
     }
 
     /**
-     * Save fellow type selection (Step 2).
+     * How they join (first step).
      */
     public function saveFellowType(Request $request): JsonResponse
     {
+        if ($locked = $this->decided($request)) {
+            return $locked;
+        }
+
         $validated = $request->validate([
             'fellow_type' => ['required', new Enum(FellowType::class)],
-        ]);
+        ], ['fellow_type.*' => 'Choose how you are joining us.']);
 
         $user = $request->user();
         $user->update(['fellow_type' => $validated['fellow_type']]);
@@ -130,7 +90,7 @@ class OnboardingController extends Controller
     }
 
     /**
-     * Save internship details (Step 3 — academic/corporate only).
+     * The internship (second step).
      */
     public function saveInternshipDetails(Request $request): JsonResponse
     {
@@ -144,11 +104,17 @@ class OnboardingController extends Controller
             ], 422);
         }
 
-        // Build validation rules based on fellow type
+        if ($locked = $this->decided($request)) {
+            return $locked;
+        }
+
+        // Somebody who joins on their own has no school or supervisor: both questions are optional for them.
+        $own = $fellowType === FellowType::INDEPENDENT;
+        $needed = $own ? 'nullable' : 'required';
         $rules = [
-            'institution_name' => 'required|string|max:255',
+            'institution_name' => "{$needed}|string|max:255",
             'department' => 'nullable|string|max:255',
-            'supervisor_name' => 'required|string|max:255',
+            'supervisor_name' => "{$needed}|string|max:255",
             'supervisor_email' => 'nullable|email|max:255',
             'supervisor_phone' => 'nullable|string|max:50',
             'duration_type' => 'required|in:predefined,custom',
@@ -169,7 +135,24 @@ class OnboardingController extends Controller
         // Internship letter upload
         $rules['internship_letter'] = 'nullable|file|mimes:pdf,doc,docx,jpg,jpeg,png|max:5120'; // 5MB max
 
-        $validated = $request->validate($rules);
+        $place = $fellowType === FellowType::CORPORATE ? 'your company' : 'your school';
+        $validated = $request->validate($rules, [
+            'institution_name.required' => "Write the name of {$place}.",
+            'supervisor_name.required' => 'Write the name of the person who follows your internship.',
+            'supervisor_email.email' => 'This email address is not complete.',
+            'academic_level.*' => 'Choose your level.',
+            'duration_type.*' => 'Choose how long your internship lasts.',
+            'predefined_duration_months.*' => 'Choose how long your internship lasts.',
+            'start_date.required_if' => 'Choose the first day.',
+            'start_date.after_or_equal' => 'The first day can not be in the past.',
+            'start_date.date' => 'Choose the first day.',
+            'end_date.required_if' => 'Choose the last day.',
+            'end_date.after' => 'The last day must come after the first day.',
+            'end_date.date' => 'Choose the last day.',
+            'internship_letter.mimes' => 'The letter must be a PDF, a Word file or a photo (JPG or PNG).',
+            'internship_letter.max' => 'This file is bigger than 5 MB. Take a smaller photo or a PDF.',
+            'internship_letter.uploaded' => 'This file did not arrive. It may be bigger than 5 MB: try a smaller one.',
+        ]);
 
         // Handle file upload
         $letterPath = null;
@@ -181,9 +164,10 @@ class OnboardingController extends Controller
         // Create or update internship profile
         $profileData = [
             'type' => $fellowType->value,
-            'institution_name' => $validated['institution_name'],
+            // Both names appear on the attestation, so they are never left blank.
+            'institution_name' => ($validated['institution_name'] ?? null) ?: 'Personal project',
             'department' => $validated['department'] ?? null,
-            'supervisor_name' => $validated['supervisor_name'],
+            'supervisor_name' => ($validated['supervisor_name'] ?? null) ?: 'I-NNOVA CMR team',
             'supervisor_email' => $validated['supervisor_email'] ?? null,
             'supervisor_phone' => $validated['supervisor_phone'] ?? null,
             'duration_type' => $validated['duration_type'],
@@ -191,12 +175,8 @@ class OnboardingController extends Controller
             'start_date' => $validated['start_date'] ?? null,
             'end_date' => $validated['end_date'] ?? null,
             'notes' => $validated['notes'] ?? null,
+            'status' => InternshipProfile::STATUS_PENDING,
         ];
-
-        $existingProfile = InternshipProfile::where('user_id', $user->id)->first();
-        if (!$existingProfile || !in_array($existingProfile->status, [InternshipProfile::STATUS_APPROVED, InternshipProfile::STATUS_ACTIVE])) {
-            $profileData['status'] = InternshipProfile::STATUS_PENDING;
-        }
 
         // Academic-specific fields
         if ($fellowType->requiresAcademicFields()) {
@@ -222,13 +202,18 @@ class OnboardingController extends Controller
     }
 
     /**
-     * Save profile information (Step 4).
+     * Name and phone number (third step).
      */
     public function saveProfile(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'phone' => 'nullable|string|max:50',
+            'name' => 'required|string|min:2|max:255',
+            // The team calls or writes on WhatsApp to plan the interview.
+            'phone' => ['required', 'string', 'max:50', 'regex:/^[+\d][\d\s().-]{7,}$/'],
+        ], [
+            'name.*' => 'Write your full name.',
+            'phone.required' => 'Write a phone number, so we can reach you for your interview.',
+            'phone.*' => 'Write the full number, for example 6 77 12 34 56 or +237 677 123 456.',
         ]);
 
         $request->user()->update($validated);
@@ -240,7 +225,7 @@ class OnboardingController extends Controller
     }
 
     /**
-     * Save goal selections (Step 5).
+     * Goals (fourth step).
      */
     public function saveGoals(Request $request): JsonResponse
     {
@@ -257,7 +242,7 @@ class OnboardingController extends Controller
             'primary_goal' => 'nullable|string|in:' . implode(',', $allowedGoals),
             'goal_timeline' => 'nullable|string|in:' . implode(',', $allowedTimelines),
             'goal_success_vision' => 'nullable|string|max:250',
-        ]);
+        ], ['goals.*' => 'Choose at least one goal, or say you are still exploring.']);
 
         $exploring = (bool) ($validated['exploring'] ?? false);
         $goals = $validated['goals'] ?? [];
@@ -290,7 +275,7 @@ class OnboardingController extends Controller
     }
 
     /**
-     * Complete onboarding (Step 6).
+     * The first four steps are done; the last one is the profile page.
      */
     public function complete(Request $request): JsonResponse
     {
@@ -302,8 +287,7 @@ class OnboardingController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Onboarding complete! Now let\'s complete your profile.',
-            'redirect' => route('profile.complete'),
+            'redirect' => route($user->profile_completed_at ? 'dashboard' : 'profile.complete'),
         ]);
     }
 }

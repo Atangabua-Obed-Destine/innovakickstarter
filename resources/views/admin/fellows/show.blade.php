@@ -44,7 +44,7 @@
                 @endif
             </div>
             <p class="text-dark-400 text-sm mt-1">
-                {{ $fellow->email }}@if($fellow->phone) · <a href="tel:{{ $fellow->phone }}" class="hover:text-white">{{ $fellow->phone }}</a> · <a href="https://wa.me/{{ preg_replace('/\D/', '', $fellow->phone) }}" target="_blank" rel="noopener" class="text-green-400 hover:text-green-300">WhatsApp</a>@endif
+                {{ $fellow->email }}@if($fellow->phone) · <a href="tel:{{ $fellow->phone }}" class="hover:text-white">{{ $fellow->phone }}</a> · <a href="{{ \App\Support\WhatsApp::link($fellow->phone) ?? 'tel:' . $fellow->phone }}" target="_blank" rel="noopener" class="text-green-400 hover:text-green-300">WhatsApp</a>@endif
             </p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -54,6 +54,10 @@
             <form action="{{ route('admin.fellows.impersonate', $fellow) }}" method="POST">
                 @csrf
                 <button type="submit" class="btn btn-ghost" title="See the platform exactly as this fellow sees it">👁️ Sign in as</button>
+            </form>
+            <form action="{{ route('admin.fellows.password-link', $fellow) }}" method="POST">
+                @csrf
+                <button type="submit" class="btn btn-ghost" title="For a fellow who forgot their password: makes a private link you send to them">🔑 New password link</button>
             </form>
             @if($fellow->is_active)
                 <button type="button" class="btn btn-ghost text-red-400" @click="modal = 'off'">Switch off</button>
@@ -65,6 +69,20 @@
             @endif
         </div>
     </div>
+
+    @if(session('password_link'))
+        @php $waText = "Hello {$fellow->name}, here is your private link to choose a new IKS password. It works once, for 24 hours. Don't share it:\n" . session('password_link'); @endphp
+        <div class="card p-5 border border-primary-500/40" x-data="{ copied: false }">
+            <h2 class="text-white font-semibold">Send this link to {{ $fellow->name }}</h2>
+            <p class="text-dark-300 text-sm mt-1">They open it and choose a new password themselves. It works once, for 24 hours, and replaces any link made before. Make sure you are really talking to {{ $fellow->name }}: whoever has the link can enter the account.</p>
+            <input type="text" readonly value="{{ session('password_link') }}" class="form-input w-full mt-3 text-sm" x-ref="link" @focus="$el.select()" aria-label="Private link">
+            <div class="mt-3 flex flex-wrap gap-2">
+                <button type="button" class="btn btn-primary btn-sm" @click="$refs.link.select(); navigator.clipboard?.writeText($refs.link.value).then(() => copied = true)" x-text="copied ? 'Copied' : 'Copy the link'">Copy the link</button>
+                @if($wa = \App\Support\WhatsApp::link($fellow->phone, $waText))<a class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer" href="{{ $wa }}">Send by WhatsApp</a>@endif
+                <a class="btn btn-secondary btn-sm" href="mailto:{{ $fellow->email }}?subject={{ rawurlencode('Your new IKS password') }}&body={{ rawurlencode($waText) }}">Send by email</a>
+            </div>
+        </div>
+    @endif
 
     {{-- What needs attention --}}
     @if($o['flags'])

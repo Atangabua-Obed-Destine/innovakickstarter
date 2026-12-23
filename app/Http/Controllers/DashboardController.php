@@ -31,14 +31,6 @@ class DashboardController extends Controller
         protected WeeklyProgressService $weeklyProgressService
     ) {}
 
-    /**
-     * Display the fellow onboarding page.
-     */
-    public function onboarding(): View
-    {
-        return view('fellow.onboarding');
-    }
-
     /** The "Next" button: straight to the fellow's next open task for today, or to the list when nothing is open. */
     public function nextTask(Request $request, \App\Services\TodayService $today): RedirectResponse
     {

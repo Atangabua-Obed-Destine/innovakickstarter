@@ -43,6 +43,14 @@ class RoleMiddleware
             return redirect()->route('readiness.home');
         }
 
+        // "/dashboard" is where the installed app and old links open. It is the fellows' page: send everyone else to their own.
+        if ($request->routeIs('dashboard')) {
+            $home = \App\Support\PortalHome::url($user);
+            if ($home !== route('dashboard')) {
+                return redirect()->to($home);
+            }
+        }
+
         // User doesn't have required role
         abort(403, 'You do not have permission to access this resource.');
     }

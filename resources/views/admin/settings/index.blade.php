@@ -582,6 +582,7 @@
                         <div>
                             <div class="text-white font-medium">Require email verification</div>
                             <p class="text-dark-400 text-sm mt-1">When enabled, new users must click a verification link before accessing their dashboard. Uncheck to auto-verify all sign-ups and bypass the verification screen.</p>
+                            @unless(\App\Support\MailSetup::works())<p class="text-amber-400 text-sm mt-1">This server does not send emails yet, so this has no effect for now: nobody could receive the link.</p>@endunless
                         </div>
                     </label>
                 </div>

@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\FeeController as AdminFeeController;
 use App\Http\Controllers\Fellow\FeeController as FellowFeeController;
 use App\Http\Controllers\AttestationVerificationController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Fellow\AttestationController as FellowAttestationController;
@@ -70,9 +71,15 @@ Route::middleware('throttle:30,1')->group(function () {
 
 Route::middleware('guest')->group(function () {
     Route::get('register', [RegisteredUserController::class, 'create'])->name('register');
-    Route::post('register', [RegisteredUserController::class, 'store'])->middleware('throttle:5,1');
+    // These limits are per network: a whole class or office can share one internet address.
+    // Guessing one person's password is stopped much earlier, per account, in LoginRequest.
+    Route::post('register', [RegisteredUserController::class, 'store'])->middleware('throttle:30,1');
     Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
-    Route::post('login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:5,1');
+    Route::post('login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:60,1');
+    Route::get('forgot-password', [PasswordController::class, 'request'])->name('password.request');
+    Route::post('forgot-password', [PasswordController::class, 'email'])->name('password.email')->middleware('throttle:6,1');
+    Route::get('reset-password/{token}', [PasswordController::class, 'edit'])->name('password.reset');
+    Route::post('reset-password', [PasswordController::class, 'update'])->name('password.store')->middleware('throttle:10,1');
 });
 
 Route::middleware('auth')->group(function () {
@@ -547,6 +554,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         })->name('fellows.impersonate');
         
         Route::post('/fellows/{user}/toggle-status', [AdminController::class, 'toggleFellowStatus'])->name('fellows.toggle-status');
+        Route::post('/fellows/{user}/password-link', [\App\Http\Controllers\Admin\PasswordLinkController::class, 'store'])->name('fellows.password-link')->middleware('throttle:20,1');
 
         // Following fellows up: notes and follow-ups, pop-up messages with read receipts, sanctions
         Route::prefix('rounds')->name('rounds.')->controller(\App\Http\Controllers\Admin\KickstartController::class)->group(function () {

@@ -41,6 +41,20 @@ class LoginRequest extends FormRequest
         ];
     }
 
+    /** Phones write a capital first letter and add a space after a suggestion. */
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['email' => Str::lower(trim((string) $this->input('email')))]);
+    }
+
+    public function messages(): array
+    {
+        return [
+            'email.*' => 'Write the email address you signed up with.',
+            'password.required' => 'Write your password.',
+        ];
+    }
+
     /**
      * Attempt to authenticate the request's credentials.
      *
@@ -61,7 +75,7 @@ class LoginRequest extends FormRequest
             ]);
 
             throw ValidationException::withMessages([
-                'email' => trans('auth.failed'),
+                'email' => 'This email and password do not match. Check both and try again.',
             ]);
         }
 
@@ -93,10 +107,7 @@ class LoginRequest extends FormRequest
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'email' => trans('auth.throttle', [
-                'seconds' => $seconds,
-                'minutes' => ceil($seconds / 60),
-            ]),
+            'email' => "Too many tries. Wait {$seconds} seconds, then try again.",
         ]);
     }
 

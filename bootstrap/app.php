@@ -26,9 +26,26 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
         // Fapshi posts its webhook without a session; it is checked by its secret instead.
         $middleware->validateCsrfTokens(except: ['payments/fapshi/webhook']);
+        // Somebody already signed in who opens the login or sign-up page goes to their own home.
+        $middleware->redirectUsersTo(fn ($request) => \App\Support\PortalHome::url($request->user()));
         // Sign out switched-off and suspended accounts at once, not only at their next sign-in.
         $middleware->web(append: [\App\Http\Middleware\EnsureAccountUsable::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // A sign-in page left open for hours, or too many tries at once: go back to the form with a sentence, not an error page.
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpException $e, \Illuminate\Http\Request $request) {
+            if (!in_array($e->getStatusCode(), [419, 429], true) || !$request->isMethod('POST') || $request->expectsJson()) {
+                return null;
+            }
+            if ($e->getStatusCode() === 419 && $request->is('logout')) {
+                return redirect()->route('home');
+            }
+            if (!$request->is('login', 'register', 'forgot-password', 'reset-password')) {
+                return null;
+            }
+
+            return back()->withInput($request->except('password', '_token'))->withErrors(['email' => $e->getStatusCode() === 419
+                ? 'This page was open for a long time, so it was refreshed. Please try again.'
+                : 'Too many tries from this network. Wait a minute, then try again.']);
+        });
     })->create();

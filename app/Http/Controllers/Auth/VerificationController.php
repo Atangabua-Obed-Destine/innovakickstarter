@@ -3,7 +3,8 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Models\AdminSetting;
+use App\Support\MailSetup;
+use App\Support\PortalHome;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,8 +22,8 @@ class VerificationController extends Controller
      */
     public function notice(Request $request): View|RedirectResponse
     {
-        if (!AdminSetting::get('email_verification_required', true)) {
-            return redirect()->intended(route('dashboard'));
+        if (!MailSetup::confirmsAddresses()) {
+            return redirect()->intended(PortalHome::url($request->user()));
         }
 
         return view('auth.verify-email');
@@ -35,8 +36,8 @@ class VerificationController extends Controller
     {
         $request->fulfill();
 
-        return redirect()->intended(route('dashboard'))
-            ->with('success', 'Email verified successfully!');
+        return redirect()->intended(PortalHome::url($request->user()))
+            ->with('success', 'Your email address is confirmed.');
     }
 
     /**
@@ -46,6 +47,6 @@ class VerificationController extends Controller
     {
         $request->user()->sendEmailVerificationNotification();
 
-        return back()->with('message', 'Verification link sent!');
+        return back()->with('status', 'We sent you a new link. Look in your spam folder too.');
     }
 }
