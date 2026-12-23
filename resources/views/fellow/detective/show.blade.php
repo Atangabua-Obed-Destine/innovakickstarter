@@ -33,6 +33,7 @@
     .pl-out { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; white-space: pre-wrap; background: #0b0f16; border-radius: 10px; padding: 10px; color: #cbd5e1; max-height: 240px; overflow: auto; }
     .pl-table { width: 100%; border-collapse: collapse; font-size: 12px; } .pl-table th, .pl-table td { border-bottom: 1px solid rgba(148,163,184,.15); padding: 4px 8px; text-align: left; }
     .dd-q { padding: 16px; border-radius: 14px; background: rgba(15, 20, 29, 0.6); border: 1px solid rgba(148, 163, 184, 0.15); }
+    .dd-q, .dd-opt { overflow-wrap: anywhere; } .dd-opt code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; color: rgb(226 232 240); }
     .dd-q.is-done { border-color: rgba(16, 185, 129, .5); }
     .dd-opt { display: flex; gap: 8px; align-items: flex-start; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,.2); cursor: pointer; }
     .dd-opt.is-picked { border-color: var(--color-primary-500); background: color-mix(in srgb, var(--color-primary-500) 12%, transparent); }
@@ -54,7 +55,7 @@
         @endif
     </div>
 
-    <div class="grid lg:grid-cols-3 gap-5">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {{-- Sandbox --}}
         <div class="card p-5 space-y-3 lg:col-span-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -127,7 +128,7 @@
                             @foreach($q['options'] as $i => $option)
                                 <label class="dd-opt" :class="value === '{{ $i }}' ? 'is-picked' : ''">
                                     <input type="radio" value="{{ $i }}" x-model="value" class="accent-primary-500 mt-1">
-                                    <span class="text-dark-200 text-sm">{{ $option }}</span>
+                                    <span class="text-dark-200 text-sm">{!! preg_replace('/`([^`]+)`/', '<code>$1</code>', e($option)) !!}</span>
                                 </label>
                             @endforeach
                         @endif

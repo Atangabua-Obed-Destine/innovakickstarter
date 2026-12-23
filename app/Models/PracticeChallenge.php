@@ -13,7 +13,7 @@ class PracticeChallenge extends Model
     use HasUuids;
 
     /** "flag": a security lab challenge answered by a string (a flag IKS{...}, an IP, a count...), checked like lab questions. */
-    public const KINDS = ['sql' => 'SQL', 'python' => 'Python', 'javascript' => 'JavaScript', 'quiz' => 'Quick question', 'flag' => 'Security lab'];
+    public const KINDS = ['sql' => 'SQL', 'python' => 'Python', 'javascript' => 'JavaScript', 'quiz' => 'Quick question', 'flag' => 'Hands-on lab'];
 
     protected $fillable = [
         'track_id', 'slug', 'title', 'skill', 'kind', 'difficulty', 'xp', 'prompt', 'starter_code', 'setup', 'hint',

@@ -301,7 +301,7 @@ class CyberLabsTest extends TestCase
         $this->artisan('practice:import', ['file' => $file])->assertSuccessful();
         $c = PracticeChallenge::where('slug', 'c2-ip')->firstOrFail();
         $this->assertSame('ip', $c->normalize);
-        $this->assertSame('Security lab', $c->kindLabel());
+        $this->assertSame('Hands-on lab', $c->kindLabel());
         $this->assertStringNotContainsString('198.51.100.23', json_encode(DB::table('practice_challenges')->get()));
 
         $html = $this->actingAs($this->fellow)->get(route('practice.show', $c))->assertOk()->assertSee('Your answer')->assertSee('Example incident: INC-0142', false)->getContent();
