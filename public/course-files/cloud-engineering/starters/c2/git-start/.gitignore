@@ -1,0 +1,21 @@
+# .gitignore for innova-cloud: files Git must never track.
+# One pattern per line. A line starting with # is a comment.
+
+# Secrets and settings with passwords
+.env
+# TODO 1: also ignore every file that starts with .env. (like .env.local), but NOT .env.example
+#         Hint: a line starting with ! means "do not ignore this one".
+
+# TODO 2: private keys: files ending in .pem or .key, and SSH private keys named id_rsa or id_ed25519
+#         (but never ignore .pub files: public keys are safe).
+
+# Cloud credentials
+.aws/
+
+# TODO 3: Terraform state and folders (Chapter 7): *.tfstate, *.tfstate.*, the .terraform/ folder
+
+# Python and editor junk
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store

@@ -1,0 +1,12 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicReadPromoPage",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "TODO: the one action a visitor needs",
+      "Resource": "TODO: only the objects of arn:aws:s3:::BUCKET_NAME"
+    }
+  ]
+}

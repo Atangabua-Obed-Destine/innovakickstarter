@@ -1,0 +1,32 @@
+# Data layer recovery lab: Nkwen Orders database (synthetic data).
+#   nkt-db         = the "production" server. MySQL 8.4 writes binary logs by default (binlog.000001, ...).
+#   nkt-tools      = a small container with mysqlbinlog. It can only READ the binary logs of nkt-db.
+#   nkt-db-restore = an EMPTY server where you rebuild the data. Never restore over production.
+# Needs about 1 GB of free RAM. Start: docker compose up -d   Clean up: docker compose down -v
+services:
+  nkt-db:
+    image: mysql:8.4
+    container_name: nkt-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${LAB_DB_PASSWORD:-lab-only}
+    volumes:
+      - nkt-data:/var/lib/mysql
+  nkt-tools:
+    build:
+      context: .
+      dockerfile: Dockerfile.tools
+    container_name: nkt-tools
+    depends_on:
+      - nkt-db
+    volumes:
+      - nkt-data:/var/lib/mysql:ro
+  nkt-db-restore:
+    image: mysql:8.4
+    container_name: nkt-db-restore
+    environment:
+      MYSQL_ROOT_PASSWORD: ${LAB_DB_PASSWORD:-lab-only}
+    volumes:
+      - restore-data:/var/lib/mysql
+volumes:
+  nkt-data:
+  restore-data:

@@ -1,0 +1,7 @@
+# Secrets and local settings: never commit
+secrets/
+.env
+*.env
+!.env.example
+__pycache__/
+*.pyc

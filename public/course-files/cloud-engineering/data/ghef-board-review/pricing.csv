@@ -1,0 +1,37 @@
+service,item,unit,usd,fcfa,model
+AmazonEC2,"t3.small Linux, af-south-1",hour,0.0272,16.32,on_demand
+AmazonEC2,"t3.small Linux, af-south-1",hour,0.0196,11.76,savings_plan_1y_no_upfront
+AmazonEC2,"t3.small Linux, af-south-1",hour,0.0136,8.16,savings_plan_3y_no_upfront
+AmazonEC2,"t3.small Linux, af-south-1",hour,0.0082,4.92,spot
+AmazonEC2,"t3.medium Linux, af-south-1",hour,0.0544,32.64,on_demand
+AmazonEC2,"t3.medium Linux, af-south-1",hour,0.0392,23.52,savings_plan_1y_no_upfront
+AmazonEC2,"t3.medium Linux, af-south-1",hour,0.0272,16.32,savings_plan_3y_no_upfront
+AmazonEC2,"t3.medium Linux, af-south-1",hour,0.0386,23.16,reserved_1y_no_upfront
+AmazonEC2,"t3.medium Linux, af-south-1",hour,0.0163,9.78,spot
+AmazonEC2,"t3.medium Windows, af-south-1",hour,0.0912,54.72,on_demand
+AmazonEC2,"t3.medium Windows, af-south-1",hour,0.076,45.6,savings_plan_1y_no_upfront
+AmazonEC2,"t3.medium Windows, af-south-1",hour,0.064,38.4,savings_plan_3y_no_upfront
+AmazonEC2,"m5.large Linux, af-south-1",hour,0.127,76.2,on_demand
+AmazonEC2,"m5.large Linux, af-south-1",hour,0.0915,54.9,savings_plan_1y_no_upfront
+AmazonEC2,"m5.large Linux, af-south-1",hour,0.0635,38.1,savings_plan_3y_no_upfront
+AmazonEC2,"m5.large Linux, af-south-1",hour,0.0381,22.86,spot
+AmazonEC2,"m5.xlarge Linux, eu-west-1",hour,0.214,128.4,on_demand
+AmazonEC2,"t3.small Linux, eu-west-3",hour,0.0236,14.16,on_demand
+AmazonEC2,"t3.small Linux, eu-west-3",hour,0.017,10.2,savings_plan_1y_no_upfront
+AmazonEC2,"EBS gp3 storage, af-south-1",GB-month,0.1047,62.82,on_demand
+AmazonEC2,"EBS gp2 storage, af-south-1",GB-month,0.131,78.6,on_demand
+AmazonEC2,"EBS snapshot storage, af-south-1",GB-month,0.0595,35.7,on_demand
+AmazonEC2,"Data transfer out to the internet, af-south-1",GB,0.154,92.4,on_demand
+AmazonEC2,"NAT gateway, eu-west-3",hour,0.048,28.8,on_demand
+AmazonVPC,Public IPv4 address (in use or idle),hour,0.005,3.0,on_demand
+AmazonRDS,"db.t3.micro MySQL Single-AZ, af-south-1",hour,0.026,15.6,on_demand
+AmazonRDS,"db.t3.micro MySQL Single-AZ, af-south-1",hour,0.0182,10.92,reserved_1y_no_upfront
+AmazonS3,"S3 Standard storage, af-south-1",GB-month,0.0274,16.44,on_demand
+AmazonS3,"S3 Standard-Infrequent Access storage, af-south-1",GB-month,0.015,9.0,on_demand
+AmazonS3,"S3 Glacier Instant Retrieval storage, af-south-1",GB-month,0.005,3.0,on_demand
+AmazonCloudWatch,"CloudWatch Logs ingestion, af-south-1",GB,0.66,396.0,on_demand
+AmazonCloudWatch,"CloudWatch Logs storage, af-south-1",GB-month,0.033,19.8,on_demand
+AWSLambda,"Lambda requests, af-south-1",1M requests,0.26,156.0,on_demand
+AWSLambda,"Lambda compute (x86), af-south-1",GB-second,2.16e-05,0.013,on_demand
+AWSLambda,Lambda requests: the first 1 million each month are free,1M requests,0.0,0.0,free_tier
+AWSLambda,"Lambda compute: the first 400,000 GB-seconds each month are free",GB-second,0.0,0.0,free_tier

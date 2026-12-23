@@ -1,0 +1,2 @@
+BHH backup bucket notice
+version 1: nightly portal dumps are kept 35 days.

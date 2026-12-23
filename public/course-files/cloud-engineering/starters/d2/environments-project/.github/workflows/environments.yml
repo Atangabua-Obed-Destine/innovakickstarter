@@ -1,0 +1,57 @@
+# Plans and rehearses every environment on GitHub's machines, against moto. No AWS account, no keys, no bill.
+name: Environments
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rehearse:
+    name: rehearse ${{ matrix.env }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [dev, staging, prod]
+    services:
+      moto:
+        image: motoserver/moto:5.2.7
+        ports: ["5000:5000"]
+    env:
+      # moto accepts any words here. These are not real keys, and a real key never belongs in this file.
+      AWS_ACCESS_KEY_ID: testing
+      AWS_SECRET_ACCESS_KEY: testing
+      AWS_DEFAULT_REGION: af-south-1
+      TF_IN_AUTOMATION: "true"
+      TF_VAR_moto_endpoint: http://127.0.0.1:5000
+    defaults:
+      run:
+        working-directory: envs/${{ matrix.env }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - name: Create the state bucket in moto
+        run: >
+          aws --endpoint-url http://127.0.0.1:5000 s3api create-bucket --bucket mgc-lab-state-123456789012
+          --create-bucket-configuration LocationConstraint=af-south-1
+      - name: Init
+        run: terraform init -input=false -backend-config=../../moto.s3.tfbackend
+      - name: Validate
+        run: terraform validate
+      # TODO 1: plan into a file:            terraform plan -input=false -out=tfplan
+      # TODO 2: save the plan as JSON and run your policy check on it. It must stop the job when a rule is broken:
+      #           terraform show -json tfplan > plan.json
+      #           python3 ../../policy/check_plan.py plan.json
+      # TODO 3: apply exactly the plan that was checked:   terraform apply -input=false tfplan
+      - name: Plan again (moto forgets rule descriptions and bucket tags; real AWS must say "No changes")
+        continue-on-error: true
+        run: terraform plan -input=false -detailed-exitcode

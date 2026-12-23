@@ -1,0 +1,131 @@
+{
+ "id": "practice-nkt-denied",
+ "title": "Practice: Nkwen deploys fail with AccessDenied (2-3 Dec 2026)",
+ "description": "Incident Detective. Nkwen Traders account 444455556666: CloudTrail, IAM users and the policies attached to each group. Fictional.",
+ "tables": [
+  {
+   "name": "cloudtrail",
+   "file": "cloudtrail.csv",
+   "rows": 117,
+   "description": "API activity 2-3 December 2026 (UTC)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "user_identity",
+     "type": "TEXT",
+     "description": "IAM user, role or root"
+    },
+    {
+     "name": "event_source",
+     "type": "TEXT",
+     "description": "service, e.g. s3.amazonaws.com"
+    },
+    {
+     "name": "event_name",
+     "type": "TEXT",
+     "description": "API call"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "source address"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "tool that made the call"
+    },
+    {
+     "name": "error_code",
+     "type": "TEXT",
+     "description": "empty when the call worked"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "ARN or name of the resource"
+    }
+   ]
+  },
+  {
+   "name": "iam_users",
+   "file": "iam_users.csv",
+   "rows": 6,
+   "description": "Nkwen IAM users on 3 December 2026",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "IAM user"
+    },
+    {
+     "name": "groups",
+     "type": "TEXT",
+     "description": "groups separated by ;"
+    },
+    {
+     "name": "mfa",
+     "type": "TEXT",
+     "description": "MFA device set up: yes or no"
+    },
+    {
+     "name": "console",
+     "type": "TEXT",
+     "description": "can sign in to the console"
+    },
+    {
+     "name": "last_login",
+     "type": "TEXT",
+     "description": "UTC"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "date"
+    }
+   ]
+  },
+  {
+   "name": "iam_policies",
+   "file": "iam_policies.csv",
+   "rows": 6,
+   "description": "Policies attached to each group (document_json is the policy text)",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "principal",
+     "type": "TEXT",
+     "description": "group/<name>"
+    },
+    {
+     "name": "policy_name",
+     "type": "TEXT",
+     "description": "policy name"
+    },
+    {
+     "name": "document_json",
+     "type": "TEXT",
+     "description": "policy document"
+    }
+   ]
+  }
+ ]
+}

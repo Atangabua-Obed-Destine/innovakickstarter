@@ -1,0 +1,3 @@
+# TODO: list the files Git must never track (secrets and local settings first).
+__pycache__/
+*.pyc

@@ -1,0 +1,19 @@
+# nkwen-traders/shop-theme  .github/workflows/deploy.yml  (as of 10 March 2025)  FICTIONAL story
+name: Deploy theme
+on:
+  push:
+  pull_request:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: tj-actions/changed-files@v45
+        id: changed
+      - name: Upload changed theme files to S3
+        if: steps.changed.outputs.any_changed == 'true'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.CI_BOT_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.CI_BOT_SECRET }}
+          AWS_DEFAULT_REGION: af-south-1
+        run: aws s3 sync theme/ s3://nkt-shop-assets-444455556666/theme/

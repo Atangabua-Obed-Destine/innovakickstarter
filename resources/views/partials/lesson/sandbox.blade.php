@@ -2,9 +2,10 @@
     "Try it here": a small notebook-like sandbox in the lesson. Python runs in a Web Worker
     (the page never freezes), SQL runs on the track's practice tables, and the lesson's
     starter notebook cells can be loaded with one click.
-    Browser labs add a simulated Linux terminal (public/js/iks-terminal.js) and named datasets of logs for the SQL tab.
-    @param array $sandbox  ['notebook' => ?path, 'sqlTables' => [...], 'pythonData' => ?url, 'startWith' => 'python'|'sql'|'web'|'terminal',
-                            'terminal' => ?['url', 'name', 'storageKey'], 'dataset' => ?LabWorkspace::dataset(), 'sqlTypes' => [...]]
+    Browser labs add a simulated Linux terminal (public/js/iks-terminal.js), named datasets of logs for the SQL tab,
+    and an AWS IAM policy simulator (public/js/iks-iam.js).
+    @param array $sandbox  ['notebook' => ?path, 'sqlTables' => [...], 'pythonData' => ?url, 'startWith' => 'python'|'sql'|'web'|'terminal'|'iam',
+                            'terminal' => ?['url', 'name', 'storageKey'], 'iam' => ?['url', 'name', 'storageKey'], 'dataset' => ?LabWorkspace::dataset(), 'sqlTypes' => [...]]
     @param string|null $colabUrl
 --}}
 @php
@@ -15,11 +16,12 @@
     $sqlStart = $sandbox['sqlTables'] ? 'SELECT * FROM ' . array_key_first($sandbox['sqlTables']) . ' LIMIT 5;' : '';
     $terminal = $sandbox['terminal'] ?? null;
     $dataset = $sandbox['dataset'] ?? null;
+    $iam = $sandbox['iam'] ?? null;
     $start = $sandbox['startWith'] ?? null;
-    $tab = $terminal && $start === 'terminal' ? 'terminal'
+    $tab = $iam && $start === 'iam' ? 'iam' : ($terminal && $start === 'terminal' ? 'terminal'
         : ($sandbox['sqlTables'] && $start === 'sql' ? 'sql'
         : (in_array('web', $langs, true) && $start !== 'python' ? 'web'
-        : (in_array('python', $langs, true) ? 'python' : ($sandbox['sqlTables'] ? 'sql' : ($terminal ? 'terminal' : 'python')))));
+        : (in_array('python', $langs, true) ? 'python' : ($sandbox['sqlTables'] ? 'sql' : ($terminal ? 'terminal' : ($iam ? 'iam' : 'python')))))));
     $cfg = [
         'workerUrl' => asset('course-files/practice/python-worker.js'),
         'notebook' => $sandbox['notebook'] ? url($sandbox['notebook']) : null,
@@ -28,6 +30,7 @@
         'tab' => $tab,
         'types' => $sandbox['sqlTypes'] ?? [],
         'terminal' => $terminal ? ['scenarioUrl' => url($terminal['url']), 'storageKey' => $terminal['storageKey']] : null,
+        'iam' => $iam ? ['scenarioUrl' => url($iam['url']), 'storageKey' => $iam['storageKey']] : null,
         'web' => ['html' => "<h1>Nkwen Traders</h1>\n<p id=\"msg\">Loading products...</p>", 'css' => "body { font-family: system-ui, sans-serif; padding: 12px; }\nh1 { color: #0f766e; }",
             'js' => "const res = await fetch('" . url('/api/course/nkwen/products?category=Grains') . "');\nconst data = await res.json();\nconsole.log(data.count, 'products');\ndocument.getElementById('msg').textContent = data.products.map(p => p.name).join(', ');"],
         'py' => $pyStart, 'sql' => $sqlStart,
@@ -58,10 +61,11 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h3 class="text-white font-semibold text-lg flex items-center gap-2"><span>🧪</span> Try it here</h3>
-            <p class="text-dark-400 text-sm">{{ $terminal || $dataset ? 'Investigate right in the lesson: the lab machine and its logs run in your browser. Nothing to install, nothing touches a real server.' : "Run code right in the lesson, on the course data. Nothing to install; your work isn't graded here." }}</p>
+            <p class="text-dark-400 text-sm">{{ $terminal || $dataset || $iam ? 'Investigate right in the lesson: the lab machine and its logs run in your browser. Nothing to install, nothing touches a real server.' : "Run code right in the lesson, on the course data. Nothing to install; your work isn't graded here." }}</p>
         </div>
         <div class="sb-tabs flex flex-wrap gap-1">
             @if($terminal)<button type="button" :class="tab === 'terminal' && 'on'" @click="tab = 'terminal'">⌨️ Terminal</button>@endif
+            @if($iam)<button type="button" :class="tab === 'iam' && 'on'" @click="tab = 'iam'">🔐 IAM simulator</button>@endif
             @if(in_array('web', $langs, true))<button type="button" :class="tab === 'web' && 'on'" @click="tab = 'web'">🌐 Web (HTML · CSS · JS)</button>@endif
             @if(in_array('python', $langs, true))<button type="button" :class="tab === 'python' && 'on'" @click="tab = 'python'">🐍 Python</button>@endif
             @if($sandbox['sqlTables'])<button type="button" :class="tab === 'sql' && 'on'" @click="tab = 'sql'">🗄️ SQL</button>@endif
@@ -73,6 +77,14 @@
     <div x-show="tab === 'terminal'" @if($tab !== 'terminal') x-cloak @endif class="mt-4 space-y-2">
         <div x-ref="term"><div x-ignore></div></div>
         <p class="text-dark-500 text-xs">This lab machine is simulated in your browser: no command reaches a real server. Your files and commands stay in this browser until you press Reset lab.</p>
+    </div>
+    @endif
+
+    {{-- IAM: AWS policy evaluation (who may do what) simulated in the browser --}}
+    @if($iam)
+    <div x-show="tab === 'iam'" @if($tab !== 'iam') x-cloak @endif class="mt-4 space-y-2">
+        <div x-ref="iam"><div x-ignore></div></div>
+        <p class="text-dark-500 text-xs">This IAM simulator follows AWS's policy rules for one account. No real AWS account is used; your edits stay in this browser.</p>
     </div>
     @endif
 
@@ -187,6 +199,7 @@
 @push('scripts')
 <script src="{{ asset('course-files/practice/practice-lab.js') }}"></script>
 <script src="{{ asset('js/iks-terminal.js') }}?v=1"></script>
+<script src="{{ asset('js/iks-iam.js') }}?v=1"></script>
 <script>
 function lessonSandbox(cfg) {
     let worker = null, seq = 0;
@@ -196,11 +209,21 @@ function lessonSandbox(cfg) {
         tab: cfg.tab, py: cfg.py, sql: cfg.sql, running: false, status: '', out: null, sqlOut: null,
         web: cfg.web, webPane: 'js', ranWeb: false, logs: [],
         term: null,
+        mountIam() {
+            // The mounted simulator is kept outside Alpine's reactive state (it holds DOM nodes).
+            if (!cfg.iam || !this.$refs.iam || !window.IksIam) return Promise.resolve(null);
+            if (!this.$refs.iam._iks) this.$refs.iam._iks = window.IksIam.mount(this.$refs.iam.firstElementChild, cfg.iam);
+            return this.$refs.iam._iks;
+        },
         mountTerm() {
             if (!this.term && cfg.terminal && this.$refs.term && window.IksTerminal) this.term = window.IksTerminal.mount(this.$refs.term.firstElementChild, cfg.terminal);
             return this.term;
         },
         init() {
+            if (cfg.iam) {
+                if (this.tab === 'iam') this.$nextTick(() => this.mountIam());
+                this.$watch('tab', (t) => { if (t === 'iam') this.$nextTick(() => this.mountIam()); });
+            }
             if (cfg.terminal) {
                 if (this.tab === 'terminal') this.$nextTick(() => this.mountTerm());
                 this.$watch('tab', (t) => { if (t === 'terminal') this.$nextTick(() => { const term = this.mountTerm(); if (term) term.focus(); }); });
@@ -285,6 +308,7 @@ function lessonSandbox(cfg) {
         loadCell(i) { this.py = this.cells[i].code; this.tab = 'python'; this.status = 'Cell ' + (i + 1) + ' loaded. Press Run.'; },
         load(d) {
             if (!d || !d.code) return;
+            if (d.lang === 'iam-policy' && cfg.iam) { this.tab = 'iam'; this.$nextTick(() => this.mountIam().then((sim) => { if (sim) sim.loadPolicy(d.code); })); return; }
             if (d.lang === 'bash' && cfg.terminal) { this.tab = 'terminal'; this.$nextTick(() => { const term = this.mountTerm(); if (term) term.type(d.code.trim().replace(/^\$\s+/, '')); }); }
             else if (d.lang === 'sql' && cfg.tables && Object.keys(cfg.tables).length) { this.tab = 'sql'; this.sql = d.code; }
             else if (['js', 'html', 'css'].includes(d.lang) && cfg.langs.includes('web')) { this.tab = 'web'; this.webPane = d.lang; this.web[d.lang] = d.code; }
@@ -309,6 +333,17 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.lesson-md pre > code').forEach((code) => {
         const cls = code.className;
         const langs = (document.querySelector('#try-it [data-langs]')?.dataset.langs || 'python').split(',');
+        // IAM policies shown in the lesson can be loaded into the simulator's editable policy.
+        if (/language-json\b/.test(cls) && langs.includes('iam') && code.textContent.includes('"Statement"')) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = '▶ Try it in the IAM simulator';
+            b.className = 'ls-stuck-btn';
+            b.style.marginTop = '6px';
+            b.addEventListener('click', () => window.dispatchEvent(new CustomEvent('sandbox-load', { detail: { lang: 'iam-policy', code: code.textContent } })));
+            code.parentElement.insertAdjacentElement('afterend', b);
+            return;
+        }
         const lang = /language-(bash|sh|shell|console)\b/.test(cls) ? 'bash' : /language-sql/.test(cls) ? 'sql'
             : /language-(js|javascript)\b/.test(cls) ? 'js' : /language-html\b/.test(cls) ? 'html' : /language-css\b/.test(cls) ? 'css'
             : (/language-(python|py)\b/.test(cls) || !cls) ? 'python' : null;

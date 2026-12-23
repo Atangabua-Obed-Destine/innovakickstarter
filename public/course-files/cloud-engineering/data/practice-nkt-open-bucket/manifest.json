@@ -1,0 +1,156 @@
+{
+ "id": "practice-nkt-open-bucket",
+ "title": "Practice: who opened the Nkwen invoices bucket? (8-10 Dec 2026)",
+ "description": "Incident Detective. Nkwen Traders account 444455556666: S3 resource list, IAM users and CloudTrail (management and S3 data events). \"anonymous\" means a request with no AWS credentials. Fictional.",
+ "tables": [
+  {
+   "name": "cloud_resources",
+   "file": "cloud_resources.csv",
+   "rows": 10,
+   "description": "Nkwen resources on 10 December 2026 (public = reachable from the internet)",
+   "columns": [
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "s3, ec2, elb, rds"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "name or id"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS Region"
+    },
+    {
+     "name": "public",
+     "type": "TEXT",
+     "description": "yes or no"
+    },
+    {
+     "name": "encrypted",
+     "type": "TEXT",
+     "description": "yes, no or n/a"
+    },
+    {
+     "name": "tags",
+     "type": "TEXT",
+     "description": "key=value pairs separated by ;"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "person responsible"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "date created"
+    }
+   ]
+  },
+  {
+   "name": "iam_users",
+   "file": "iam_users.csv",
+   "rows": 5,
+   "description": "Nkwen IAM users (part)",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "IAM user"
+    },
+    {
+     "name": "groups",
+     "type": "TEXT",
+     "description": "groups separated by ;"
+    },
+    {
+     "name": "mfa",
+     "type": "TEXT",
+     "description": "yes or no"
+    },
+    {
+     "name": "console",
+     "type": "TEXT",
+     "description": "yes or no"
+    },
+    {
+     "name": "last_login",
+     "type": "TEXT",
+     "description": "UTC"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "date"
+    }
+   ]
+  },
+  {
+   "name": "cloudtrail",
+   "file": "cloudtrail.csv",
+   "rows": 168,
+   "description": "CloudTrail for the invoices bucket, 8-10 December 2026 (UTC)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "user_identity",
+     "type": "TEXT",
+     "description": "IAM user, role or root"
+    },
+    {
+     "name": "event_source",
+     "type": "TEXT",
+     "description": "service, e.g. s3.amazonaws.com"
+    },
+    {
+     "name": "event_name",
+     "type": "TEXT",
+     "description": "API call"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "source address"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "tool that made the call"
+    },
+    {
+     "name": "error_code",
+     "type": "TEXT",
+     "description": "empty when the call worked"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "ARN or name of the resource"
+    }
+   ]
+  }
+ ]
+}

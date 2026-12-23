@@ -1,0 +1,60 @@
+{
+ "id": "nkt-locked-out-trail",
+ "title": "Nkwen Traders CloudTrail, 11-14 Dec 2026",
+ "description": "FICTIONAL CloudTrail management events of the Nkwen Traders AWS account 444455556666 from Friday 11 to Monday 14 December 2026 (UTC).",
+ "tables": [
+  {
+   "name": "cloudtrail",
+   "file": "cloudtrail.csv",
+   "rows": 47,
+   "description": "One row per API call. Times are UTC (Cameroon WAT = UTC+1). error_code is empty when the call worked.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "event time, UTC"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id"
+    },
+    {
+     "name": "user_identity",
+     "type": "TEXT",
+     "description": "who made the call (ARN)"
+    },
+    {
+     "name": "event_source",
+     "type": "TEXT",
+     "description": "AWS service that received the call"
+    },
+    {
+     "name": "event_name",
+     "type": "TEXT",
+     "description": "API action"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "source IP address"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "tool used (CLI, console, browser)"
+    },
+    {
+     "name": "error_code",
+     "type": "TEXT",
+     "description": "error, empty if the call worked"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "resource ARN; for EC2 the region is the 4th part"
+    }
+   ]
+  }
+ ]
+}

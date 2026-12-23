@@ -1,0 +1,16 @@
+groups:
+  - name: agent-api
+    rules:
+      # The example: warn when Prometheus cannot reach the API at all.
+      - alert: AgentApiDown
+        expr: up{job="agent-api"} == 0
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: "The agent API does not answer"
+          runbook: "runbooks/agent-api-down.md"
+
+      # TODO: alert AgentApiSlow. It fires when 95% of requests take longer than 0.5 seconds, for 10 minutes.
+      #   expr:  the p95 query of the lesson, then  > 0.5
+      #   for, labels (severity: ticket) and annotations (summary and runbook), like the example above.

@@ -1,0 +1,8 @@
+[
+  {"name": "api-5xx-rate", "metric": "error_rate", "compare": ">", "threshold": 2, "datapoints": 5, "window": 5, "first_action": "TODO"},
+  {"name": "api-slow", "metric": "p95_ms", "compare": ">", "threshold": 800, "datapoints": 1, "window": 1, "first_action": "TODO"},
+  {"name": "healthy-targets", "metric": "healthy_targets", "compare": "<", "threshold": 2, "datapoints": 3, "window": 3, "first_action": "TODO"},
+  {"name": "db-connections", "metric": "db_connections", "compare": ">", "threshold": 900, "datapoints": 3, "window": 3, "first_action": "TODO"},
+  {"name": "no-new-order", "metric": "new_orders", "compare": "<", "threshold": 1, "datapoints": 1, "window": 1, "first_action": "TODO"},
+  {"name": "old-server-traffic", "metric": "old_server_requests", "compare": ">", "threshold": 0, "datapoints": 3, "window": 3, "first_action": "TODO"}
+]

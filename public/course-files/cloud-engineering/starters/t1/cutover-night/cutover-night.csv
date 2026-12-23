@@ -1,0 +1,31 @@
+time_utc,who,event
+2027-01-15T17:00:00Z,Technical lead,Release freeze starts. No merge to main until the hand-over is signed.
+2027-01-16T10:30:00Z,Client lead,One-page notes printed and in all four branches.
+2027-01-16T11:10:00Z,Nkwen HQ IT,TTL of api.nkwen.example lowered from 86400 to 300 at the hosted provider (planned for 9 January).
+2027-01-16T17:00:00Z,Cutover lead,Go / no-go 1: GO. All eight questions answered yes.
+2027-01-16T19:05:00Z,Ops Desk,Bamenda dump copied to the backup bucket and restored on a test server. Totals match.
+2027-01-16T23:40:00Z,Ops Desk,Manual snapshot of nkt-prod-mysql available. Backup window moved to 03:00-03:30 UTC. Automatic restart of nkt-shop01 paused.
+2027-01-17T00:02:00Z,Technical lead,Ordering CLOSED on both sides. Customers see the maintenance page.
+2027-01-17T00:15:00Z,Technical lead,Last sync and full copy finished.
+2027-01-17T00:22:00Z,Technical lead,"Data check: 58,212 orders on both sides, 0 missing, 0 different, totals equal."
+2027-01-17T00:24:00Z,Cutover lead,Go / no-go 2: GO.
+2027-01-17T00:26:00Z,Nkwen HQ IT,Internal DNS record changed on nkt-dns01.
+2027-01-17T00:27:00Z,Nkwen HQ IT,Public DNS record changed at the hosted provider.
+2027-01-17T00:38:00Z,Scribe,New address seen from the Sanaga office and from a phone in Douala.
+2027-01-17T00:51:00Z,Technical lead,"Smoke tests pass, with one MoMo test payment of 100 FCFA."
+2027-01-17T00:55:00Z,Technical lead,Ordering OPEN in AWS.
+2027-01-17T01:05:00Z,Client lead,"Update 3 sent to Mr. Asong: open, first orders arriving."
+2027-01-17T05:12:00Z,Ops Desk,"ALARM: stock sync errors from Bafoussam and Mile 4. Ticket SNC-OPS-2027-0011 opened, P2."
+2027-01-17T05:20:00Z,Nkwen,"Six customer calls: the app says closed, from one internet provider in Bamenda."
+2027-01-17T05:32:00Z,Nkwen,Mr. Asong asks to cancel and go back.
+2027-01-17T05:38:00Z,Cutover lead,Call with Mr. Asong. The squad presents its recommendation and he accepts it.
+2027-01-17T05:44:00Z,Nkwen HQ IT,nkt-dns02 has the new zone. Sync PCs in Bafoussam and Mile 4 restarted: sync works.
+2027-01-17T05:51:00Z,Technical lead,Forwarder active on nkt-shop01.
+2027-01-17T05:54:00Z,Scribe,Two customers on the affected provider confirm: the app works. Incident fixed.
+2027-01-17T06:00:00Z,Nkwen,Mile 4 opens. First till order at 06:03 UTC.
+2027-01-17T07:00:00Z,Nkwen,The other three branches open. No problem reported.
+2027-01-17T10:41:00Z,Ops Desk,The old DNS answer ends at the internet provider. Requests through the forwarder fall.
+2027-01-17T15:00:00Z,Ops Desk,No request through the forwarder for one hour.
+2027-01-17T23:30:00Z,Ops Desk,Daily check: Bamenda database unchanged since 00:02 UTC. All new orders are in AWS.
+2027-01-18T05:30:00Z,Nkwen,"Monday price list uploaded to the old server, as agreed for one more week."
+2027-01-18T06:00:00Z,Analytics,Sales report reads the new database with a read-only user. Report correct.

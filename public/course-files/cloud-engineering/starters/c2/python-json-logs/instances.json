@@ -1,0 +1,496 @@
+{
+    "Reservations": [
+        {
+            "Groups": [],
+            "Instances": [
+                {
+                    "AmiLaunchIndex": 0,
+                    "ImageId": "ami-0f3b1c5d7e9a24680",
+                    "InstanceId": "i-0766a96be10b99f3c",
+                    "InstanceType": "t3.micro",
+                    "KeyName": "snc-sandbox-ops",
+                    "LaunchTime": "2026-09-14T07:12:40+00:00",
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "Placement": {
+                        "AvailabilityZone": "af-south-1a",
+                        "GroupName": "",
+                        "Tenancy": "default"
+                    },
+                    "PrivateDnsName": "ip-10-0-1-16.af-south-1.compute.internal",
+                    "State": {
+                        "Code": 16,
+                        "Name": "running"
+                    },
+                    "StateTransitionReason": "",
+                    "Architecture": "x86_64",
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "ops-bastion"
+                        },
+                        {
+                            "Key": "owner",
+                            "Value": "p.ngwa"
+                        },
+                        {
+                            "Key": "env",
+                            "Value": "sandbox"
+                        }
+                    ],
+                    "PrivateIpAddress": "10.0.1.16",
+                    "SubnetId": "subnet-0b1c2d3e4f5a60718",
+                    "VpcId": "vpc-0a9b8c7d6e5f40312",
+                    "PublicIpAddress": "203.0.113.130"
+                }
+            ],
+            "OwnerId": "123456789012",
+            "ReservationId": "r-05494756342223453"
+        },
+        {
+            "Groups": [],
+            "Instances": [
+                {
+                    "AmiLaunchIndex": 0,
+                    "ImageId": "ami-0f3b1c5d7e9a24680",
+                    "InstanceId": "i-059a225bb48fc35c9",
+                    "InstanceType": "t3.small",
+                    "KeyName": "snc-sandbox-ops",
+                    "LaunchTime": "2026-10-01T09:40:02+00:00",
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "Placement": {
+                        "AvailabilityZone": "af-south-1b",
+                        "GroupName": "",
+                        "Tenancy": "default"
+                    },
+                    "PrivateDnsName": "ip-10-0-2-193.af-south-1.compute.internal",
+                    "State": {
+                        "Code": 16,
+                        "Name": "running"
+                    },
+                    "StateTransitionReason": "",
+                    "Architecture": "x86_64",
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "monitoring-grafana"
+                        },
+                        {
+                            "Key": "owner",
+                            "Value": "o.thierry"
+                        },
+                        {
+                            "Key": "env",
+                            "Value": "sandbox"
+                        }
+                    ],
+                    "PrivateIpAddress": "10.0.2.193",
+                    "SubnetId": "subnet-0c2d3e4f5a6b70829",
+                    "VpcId": "vpc-0a9b8c7d6e5f40312"
+                }
+            ],
+            "OwnerId": "123456789012",
+            "ReservationId": "r-0f6a0cb6dbde07985"
+        },
+        {
+            "Groups": [],
+            "Instances": [
+                {
+                    "AmiLaunchIndex": 0,
+                    "ImageId": "ami-0f3b1c5d7e9a24680",
+                    "InstanceId": "i-038592a16afb91db5",
+                    "InstanceType": "t3.medium",
+                    "KeyName": "snc-sandbox-ops",
+                    "LaunchTime": "2026-10-20T13:05:51+00:00",
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "Placement": {
+                        "AvailabilityZone": "af-south-1a",
+                        "GroupName": "",
+                        "Tenancy": "default"
+                    },
+                    "PrivateDnsName": "ip-10-0-1-219.af-south-1.compute.internal",
+                    "State": {
+                        "Code": 16,
+                        "Name": "running"
+                    },
+                    "StateTransitionReason": "",
+                    "Architecture": "x86_64",
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "training-moodle-test"
+                        },
+                        {
+                            "Key": "env",
+                            "Value": "sandbox"
+                        }
+                    ],
+                    "PrivateIpAddress": "10.0.1.219",
+                    "SubnetId": "subnet-0b1c2d3e4f5a60718",
+                    "VpcId": "vpc-0a9b8c7d6e5f40312"
+                }
+            ],
+            "OwnerId": "123456789012",
+            "ReservationId": "r-06ff2f6472faeee81"
+        },
+        {
+            "Groups": [],
+            "Instances": [
+                {
+                    "AmiLaunchIndex": 0,
+                    "ImageId": "ami-0f3b1c5d7e9a24680",
+                    "InstanceId": "i-0c6340049ea0dc7dc",
+                    "InstanceType": "t3.micro",
+                    "KeyName": "snc-sandbox-ops",
+                    "LaunchTime": "2026-03-02T10:22:19+00:00",
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "Placement": {
+                        "AvailabilityZone": "af-south-1a",
+                        "GroupName": "",
+                        "Tenancy": "default"
+                    },
+                    "PrivateDnsName": "ip-10-0-1-92.af-south-1.compute.internal",
+                    "State": {
+                        "Code": 80,
+                        "Name": "stopped"
+                    },
+                    "StateTransitionReason": "User initiated (2026-03-02 18:00:00 GMT)",
+                    "Architecture": "x86_64",
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "old-jenkins"
+                        },
+                        {
+                            "Key": "owner",
+                            "Value": "o.thierry"
+                        },
+                        {
+                            "Key": "env",
+                            "Value": "sandbox"
+                        }
+                    ],
+                    "PrivateIpAddress": "10.0.1.92",
+                    "SubnetId": "subnet-0b1c2d3e4f5a60718",
+                    "VpcId": "vpc-0a9b8c7d6e5f40312"
+                }
+            ],
+            "OwnerId": "123456789012",
+            "ReservationId": "r-0ecfd16231a58586a"
+        },
+        {
+            "Groups": [],
+            "Instances": [
+                {
+                    "AmiLaunchIndex": 0,
+                    "ImageId": "ami-0f3b1c5d7e9a24680",
+                    "InstanceId": "i-08cd3f25f956a81b3",
+                    "InstanceType": "m5.large",
+                    "KeyName": "snc-sandbox-ops",
+                    "LaunchTime": "2026-11-09T16:48:33+00:00",
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "Placement": {
+                        "AvailabilityZone": "af-south-1a",
+                        "GroupName": "",
+                        "Tenancy": "default"
+                    },
+                    "PrivateDnsName": "ip-10-0-1-15.af-south-1.compute.internal",
+                    "State": {
+                        "Code": 16,
+                        "Name": "running"
+                    },
+                    "StateTransitionReason": "",
+                    "Architecture": "x86_64",
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "demo-k3s"
+                        },
+                        {
+                            "Key": "Owner",
+                            "Value": "t.herve"
+                        },
+                        {
+                            "Key": "env",
+                            "Value": "demo"
+                        }
+                    ],
+                    "PrivateIpAddress": "10.0.1.15",
+                    "SubnetId": "subnet-0b1c2d3e4f5a60718",
+                    "VpcId": "vpc-0a9b8c7d6e5f40312"
+                }
+            ],
+            "OwnerId": "123456789012",
+            "ReservationId": "r-05898a6623c1143d7"
+        },
+        {
+            "Groups": [],
+            "Instances": [
+                {
+                    "AmiLaunchIndex": 0,
+                    "ImageId": "ami-0f3b1c5d7e9a24680",
+                    "InstanceId": "i-06f898a9b88aeaf97",
+                    "InstanceType": "t3.micro",
+                    "KeyName": "snc-sandbox-ops",
+                    "LaunchTime": "2026-11-16T08:30:12+00:00",
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "Placement": {
+                        "AvailabilityZone": "af-south-1b",
+                        "GroupName": "",
+                        "Tenancy": "default"
+                    },
+                    "PrivateDnsName": "ip-10-0-2-69.af-south-1.compute.internal",
+                    "State": {
+                        "Code": 16,
+                        "Name": "running"
+                    },
+                    "StateTransitionReason": "",
+                    "Architecture": "x86_64",
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "trainee-lab-01"
+                        },
+                        {
+                            "Key": "owner",
+                            "Value": "trainee"
+                        },
+                        {
+                            "Key": "env",
+                            "Value": "lab"
+                        }
+                    ],
+                    "PrivateIpAddress": "10.0.2.69",
+                    "SubnetId": "subnet-0c2d3e4f5a6b70829",
+                    "VpcId": "vpc-0a9b8c7d6e5f40312"
+                }
+            ],
+            "OwnerId": "123456789012",
+            "ReservationId": "r-0af89ea1cea0358a0"
+        },
+        {
+            "Groups": [],
+            "Instances": [
+                {
+                    "AmiLaunchIndex": 0,
+                    "ImageId": "ami-0f3b1c5d7e9a24680",
+                    "InstanceId": "i-06327df430c2b8af7",
+                    "InstanceType": "t3.micro",
+                    "KeyName": "snc-sandbox-ops",
+                    "LaunchTime": "2026-11-16T08:31:47+00:00",
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "Placement": {
+                        "AvailabilityZone": "af-south-1b",
+                        "GroupName": "",
+                        "Tenancy": "default"
+                    },
+                    "PrivateDnsName": "ip-10-0-2-135.af-south-1.compute.internal",
+                    "State": {
+                        "Code": 16,
+                        "Name": "running"
+                    },
+                    "StateTransitionReason": "",
+                    "Architecture": "x86_64",
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "trainee-lab-02"
+                        }
+                    ],
+                    "PrivateIpAddress": "10.0.2.135",
+                    "SubnetId": "subnet-0c2d3e4f5a6b70829",
+                    "VpcId": "vpc-0a9b8c7d6e5f40312"
+                }
+            ],
+            "OwnerId": "123456789012",
+            "ReservationId": "r-08308846508146e69"
+        },
+        {
+            "Groups": [],
+            "Instances": [
+                {
+                    "AmiLaunchIndex": 0,
+                    "ImageId": "ami-0f3b1c5d7e9a24680",
+                    "InstanceId": "i-03b84b02e05ead178",
+                    "InstanceType": "t3.small",
+                    "KeyName": "snc-sandbox-ops",
+                    "LaunchTime": "2026-08-27T11:15:00+00:00",
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "Placement": {
+                        "AvailabilityZone": "af-south-1b",
+                        "GroupName": "",
+                        "Tenancy": "default"
+                    },
+                    "PrivateDnsName": "ip-10-0-2-134.af-south-1.compute.internal",
+                    "State": {
+                        "Code": 80,
+                        "Name": "stopped"
+                    },
+                    "StateTransitionReason": "User initiated (2026-08-27 18:00:00 GMT)",
+                    "Architecture": "x86_64",
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "snapshot-test"
+                        },
+                        {
+                            "Key": "env",
+                            "Value": "sandbox"
+                        }
+                    ],
+                    "PrivateIpAddress": "10.0.2.134",
+                    "SubnetId": "subnet-0c2d3e4f5a6b70829",
+                    "VpcId": "vpc-0a9b8c7d6e5f40312"
+                }
+            ],
+            "OwnerId": "123456789012",
+            "ReservationId": "r-09f368677ecf7282f"
+        },
+        {
+            "Groups": [],
+            "Instances": [
+                {
+                    "AmiLaunchIndex": 0,
+                    "ImageId": "ami-0f3b1c5d7e9a24680",
+                    "InstanceId": "i-0106dcfd1ee1df35a",
+                    "InstanceType": "t3.micro",
+                    "KeyName": "snc-sandbox-ops",
+                    "LaunchTime": "2026-11-12T14:02:09+00:00",
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "Placement": {
+                        "AvailabilityZone": "af-south-1b",
+                        "GroupName": "",
+                        "Tenancy": "default"
+                    },
+                    "PrivateDnsName": "",
+                    "State": {
+                        "Code": 48,
+                        "Name": "terminated"
+                    },
+                    "StateTransitionReason": "User initiated (2026-11-12 18:00:00 GMT)",
+                    "Architecture": "x86_64",
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "temp-test"
+                        }
+                    ]
+                }
+            ],
+            "OwnerId": "123456789012",
+            "ReservationId": "r-0eddc3215b5c96b8c"
+        },
+        {
+            "Groups": [],
+            "Instances": [
+                {
+                    "AmiLaunchIndex": 0,
+                    "ImageId": "ami-0f3b1c5d7e9a24680",
+                    "InstanceId": "i-042f5315ef4188925",
+                    "InstanceType": "t3.nano",
+                    "KeyName": "snc-sandbox-ops",
+                    "LaunchTime": "2026-06-30T06:58:44+00:00",
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "Placement": {
+                        "AvailabilityZone": "af-south-1a",
+                        "GroupName": "",
+                        "Tenancy": "default"
+                    },
+                    "PrivateDnsName": "ip-10-0-1-36.af-south-1.compute.internal",
+                    "State": {
+                        "Code": 16,
+                        "Name": "running"
+                    },
+                    "StateTransitionReason": "",
+                    "Architecture": "x86_64",
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "status-page"
+                        },
+                        {
+                            "Key": "owner",
+                            "Value": "l.fomba"
+                        },
+                        {
+                            "Key": "env",
+                            "Value": "sandbox"
+                        }
+                    ],
+                    "PrivateIpAddress": "10.0.1.36",
+                    "SubnetId": "subnet-0b1c2d3e4f5a60718",
+                    "VpcId": "vpc-0a9b8c7d6e5f40312",
+                    "PublicIpAddress": "203.0.113.156"
+                }
+            ],
+            "OwnerId": "123456789012",
+            "ReservationId": "r-03eab031438258d97"
+        },
+        {
+            "Groups": [],
+            "Instances": [
+                {
+                    "AmiLaunchIndex": 0,
+                    "ImageId": "ami-0f3b1c5d7e9a24680",
+                    "InstanceId": "i-0001fa43a6d294a4c",
+                    "InstanceType": "c5.xlarge",
+                    "KeyName": "snc-sandbox-ops",
+                    "LaunchTime": "2026-11-05T19:20:31+00:00",
+                    "Monitoring": {
+                        "State": "disabled"
+                    },
+                    "Placement": {
+                        "AvailabilityZone": "af-south-1a",
+                        "GroupName": "",
+                        "Tenancy": "default"
+                    },
+                    "PrivateDnsName": "ip-10-0-1-240.af-south-1.compute.internal",
+                    "State": {
+                        "Code": 80,
+                        "Name": "stopped"
+                    },
+                    "StateTransitionReason": "User initiated (2026-11-05 18:00:00 GMT)",
+                    "Architecture": "x86_64",
+                    "Tags": [
+                        {
+                            "Key": "Name",
+                            "Value": "load-test"
+                        },
+                        {
+                            "Key": "owner",
+                            "Value": "o.thierry"
+                        },
+                        {
+                            "Key": "env",
+                            "Value": "sandbox"
+                        }
+                    ],
+                    "PrivateIpAddress": "10.0.1.240",
+                    "SubnetId": "subnet-0b1c2d3e4f5a60718",
+                    "VpcId": "vpc-0a9b8c7d6e5f40312"
+                }
+            ],
+            "OwnerId": "123456789012",
+            "ReservationId": "r-0f914eb02c3ad2bd2"
+        }
+    ]
+}

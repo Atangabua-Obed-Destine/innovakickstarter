@@ -1,0 +1,80 @@
+{
+ "id": "ghef-cost-tags",
+ "title": "Grassfields Foundation: three months of cost lines (Sep-Nov 2026)",
+ "description": "Cost and usage lines of GHEF's AWS account 111122223333 for September, October and November 2026, as a Cost Explorer export grouped by resource. The tag columns show the cost allocation tags owner, env and project (empty = no tag). Money: US dollars, with FCFA at the teaching rate 1 USD = 600 FCFA. Fictional training data.",
+ "tables": [
+  {
+   "name": "billing",
+   "file": "billing.csv",
+   "rows": 94,
+   "description": "One line per resource and usage type per month",
+   "columns": [
+    {
+     "name": "bill_month",
+     "type": "TEXT",
+     "description": "YYYY-MM"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id (GHEF: 111122223333, a documentation example id)"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "AWS service code, e.g. AmazonEC2"
+    },
+    {
+     "name": "usage_type",
+     "type": "TEXT",
+     "description": "What was used. The prefix is the region: AFS1 Cape Town, EUW3 Paris, EU Ireland, no prefix = N. Virginia"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS region"
+    },
+    {
+     "name": "resource_id",
+     "type": "TEXT",
+     "description": "The resource that was charged"
+    },
+    {
+     "name": "usage_amount",
+     "type": "REAL",
+     "description": "How much was used, in the unit"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Hrs, GB-Mo, GB, LCU-Hrs ..."
+    },
+    {
+     "name": "cost_usd",
+     "type": "REAL",
+     "description": "US dollars"
+    },
+    {
+     "name": "cost_fcfa",
+     "type": "INTEGER",
+     "description": "FCFA at the teaching rate 1 USD = 600 FCFA"
+    },
+    {
+     "name": "tag_owner",
+     "type": "TEXT",
+     "description": "owner tag (empty if untagged)"
+    },
+    {
+     "name": "tag_env",
+     "type": "TEXT",
+     "description": "env tag: prod, staging ..."
+    },
+    {
+     "name": "tag_project",
+     "type": "TEXT",
+     "description": "project tag"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+# Default values. Each environment changes only what must be different (values-dev.yaml, values-prod.yaml).
+replicaCount: 2
+
+image:
+  repository: mgc/agent-api
+  tag: ""            # empty = use appVersion from Chart.yaml
+
+config:
+  message: "MungoCash agent API"
+  feePercent: "1.0"
+  breakReady: "false"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    memory: 128Mi
+
+ingress:
+  enabled: true
+  className: traefik
+  host: agents.mungocash.example
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPU: 60

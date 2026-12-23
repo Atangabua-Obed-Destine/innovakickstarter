@@ -1,0 +1,199 @@
+{
+ "id": "ghef-hardening",
+ "title": "Grassfields Foundation: security hardening evidence (10 Dec 2026)",
+ "description": "GHEF account 111122223333 on 10 December 2026 at 09:00 UTC: IAM users, access keys (masked), security group rules and the resource inventory. Use it with the findings exports in the lab terminal (~/ghef-audit). Fictional training data.",
+ "tables": [
+  {
+   "name": "iam_users",
+   "file": "iam_users.csv",
+   "rows": 8,
+   "description": "IAM users",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "IAM user name"
+    },
+    {
+     "name": "groups",
+     "type": "TEXT",
+     "description": "IAM groups, separated by ; (empty = none)"
+    },
+    {
+     "name": "mfa",
+     "type": "INTEGER",
+     "description": "1 if the user has an MFA device, 0 if not"
+    },
+    {
+     "name": "console",
+     "type": "INTEGER",
+     "description": "1 if the user has a console password, 0 if not"
+    },
+    {
+     "name": "last_login",
+     "type": "TEXT",
+     "description": "Last console sign-in (UTC, ISO 8601); empty = never"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "When the user was created (YYYY-MM-DD)"
+    }
+   ]
+  },
+  {
+   "name": "access_keys",
+   "file": "access_keys.csv",
+   "rows": 6,
+   "description": "Access keys (the middle of each key id is hidden)",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "IAM user name"
+    },
+    {
+     "name": "key_id_masked",
+     "type": "TEXT",
+     "description": "Access key id with the middle hidden"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "Active or Inactive"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "When the key was created (YYYY-MM-DD)"
+    },
+    {
+     "name": "last_used",
+     "type": "TEXT",
+     "description": "Last time the key was used (YYYY-MM-DD); empty = never"
+    }
+   ]
+  },
+  {
+   "name": "security_group_rules",
+   "file": "security_group_rules.csv",
+   "rows": 16,
+   "description": "Security group rules (used_90d from flow log analysis)",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id"
+    },
+    {
+     "name": "sg_id",
+     "type": "TEXT",
+     "description": "Security group id"
+    },
+    {
+     "name": "sg_name",
+     "type": "TEXT",
+     "description": "Security group name"
+    },
+    {
+     "name": "direction",
+     "type": "TEXT",
+     "description": "inbound or outbound"
+    },
+    {
+     "name": "protocol",
+     "type": "TEXT",
+     "description": "tcp, udp, icmp or all"
+    },
+    {
+     "name": "port_from",
+     "type": "INTEGER",
+     "description": "First port of the range (NULL when protocol is all or icmp)"
+    },
+    {
+     "name": "port_to",
+     "type": "INTEGER",
+     "description": "Last port of the range (NULL when protocol is all or icmp)"
+    },
+    {
+     "name": "source",
+     "type": "TEXT",
+     "description": "Who may connect: a CIDR block (0.0.0.0/0 = the whole internet) or another security group id (sg-...)"
+    },
+    {
+     "name": "description",
+     "type": "TEXT",
+     "description": "The rule description someone typed (may be empty)"
+    },
+    {
+     "name": "used_90d",
+     "type": "INTEGER",
+     "description": "1 if any traffic matched this rule in the last 90 days, 0 if not (from flow log analysis)"
+    }
+   ]
+  },
+  {
+   "name": "cloud_resources",
+   "file": "cloud_resources.csv",
+   "rows": 24,
+   "description": "Resource inventory",
+   "columns": [
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "AWS account id (GHEF: 111122223333, a documentation example id)"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "Kind of resource: s3, ebs, ebs-snapshot, rds, rds-snapshot, ec2, elb, cloudtrail, secret ..."
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "Resource name or id"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS region (global = not tied to a region)"
+    },
+    {
+     "name": "public",
+     "type": "INTEGER",
+     "description": "1 if anyone on the internet can reach or read it, 0 if not"
+    },
+    {
+     "name": "encrypted",
+     "type": "INTEGER",
+     "description": "1 if the data is encrypted at rest, 0 if not, empty when it does not apply"
+    },
+    {
+     "name": "tags",
+     "type": "TEXT",
+     "description": "Facts about the resource as key=value pairs separated by ; (tags and settings the inventory tool read)"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "Value of the owner tag (empty = no owner tag)"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "Creation date (YYYY-MM-DD, UTC)"
+    }
+   ]
+  }
+ ]
+}

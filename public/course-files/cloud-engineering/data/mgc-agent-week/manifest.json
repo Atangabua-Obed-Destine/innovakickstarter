@@ -1,0 +1,45 @@
+{
+ "id": "mgc-agent-week",
+ "title": "MungoCash agent API: five days of CloudWatch metrics (24-28 Oct 2026)",
+ "description": "MungoCash agent API on AWS (account 777788889999, af-south-1), Saturday 24 to Wednesday 28 October 2026. One row per metric per 5-minute period; ts is the start of the period in UTC (WAT = UTC + 1). Salary days are 25-28 October. Statistics: RequestCount and HTTPCode_Target_5XX_Count are the Sum for the period; TargetResponseTime is the p95 (95% of requests were faster); CPUUtilization is the Average across the Auto Scaling group; GroupInServiceInstances is how many servers were in service; DatabaseConnections is the Average for the RDS MySQL database (its max_connections is 600). Load balancer app/mgc-agent-alb/5f2c9a7e3b1d4c68, Auto Scaling group mgc-agent-api-asg (m5.large servers), database mgc-agent-db. Like real CloudWatch, HTTPCode_Target_5XX_Count has NO row for a period with zero errors. Fictional training data.",
+ "tables": [
+  {
+   "name": "cw_metrics",
+   "file": "cw_metrics.csv",
+   "rows": 8055,
+   "description": "CloudWatch metrics, 5-minute periods, UTC.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Start of the period (UTC, ISO 8601). WAT = UTC + 1 hour"
+    },
+    {
+     "name": "namespace",
+     "type": "TEXT",
+     "description": "CloudWatch namespace, e.g. AWS/EC2, AWS/ApplicationELB, AWS/AutoScaling"
+    },
+    {
+     "name": "metric",
+     "type": "TEXT",
+     "description": "Metric name, e.g. CPUUtilization, RequestCount, TargetResponseTime"
+    },
+    {
+     "name": "dimension",
+     "type": "TEXT",
+     "description": "Which resource: InstanceId=..., LoadBalancer=..., AutoScalingGroupName=..."
+    },
+    {
+     "name": "value",
+     "type": "REAL",
+     "description": "The value for the period (average, sum or maximum: see the dataset description)"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Percent, Count, Seconds, ..."
+    }
+   ]
+  }
+ ]
+}

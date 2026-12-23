@@ -1,0 +1,93 @@
+{
+ "id": "mgc-slow-db",
+ "title": "MungoCash agent API: slow afternoon, 9 Dec 2026 (metrics and logs)",
+ "description": "MungoCash agent API, Wednesday 9 December 2026, 11:00-13:40 UTC (12:00-14:40 WAT). cw_metrics: 1-minute periods for the load balancer (RequestCount and HTTPCode_Target_5XX_Count = Sum, TargetResponseTime = p95) and the RDS MySQL database mgc-agent-db (CPUUtilization = Average, ReadIOPS = read operations per second, ReadLatency = average seconds per read, DatabaseConnections = Average); 5-minute periods for the API servers' CPUUtilization (Average across mgc-agent-api-asg). HTTPCode_Target_5XX_Count has no row for a minute with zero errors. app_logs: request lines are a 1-in-100 sample; slow-query warnings and deploy lines are complete. Fictional training data.",
+ "tables": [
+  {
+   "name": "cw_metrics",
+   "file": "cw_metrics.csv",
+   "rows": 1091,
+   "description": "CloudWatch metrics, UTC.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Start of the period (UTC, ISO 8601). WAT = UTC + 1 hour"
+    },
+    {
+     "name": "namespace",
+     "type": "TEXT",
+     "description": "CloudWatch namespace, e.g. AWS/EC2, AWS/ApplicationELB, AWS/AutoScaling"
+    },
+    {
+     "name": "metric",
+     "type": "TEXT",
+     "description": "Metric name, e.g. CPUUtilization, RequestCount, TargetResponseTime"
+    },
+    {
+     "name": "dimension",
+     "type": "TEXT",
+     "description": "Which resource: InstanceId=..., LoadBalancer=..., AutoScalingGroupName=..."
+    },
+    {
+     "name": "value",
+     "type": "REAL",
+     "description": "The value for the period (average, sum or maximum: see the dataset description)"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Percent, Count, Seconds, ..."
+    }
+   ]
+  },
+  {
+   "name": "app_logs",
+   "file": "app_logs.csv",
+   "rows": 2289,
+   "description": "Application log lines, UTC, sorted by time.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time the line was written (UTC, ISO 8601). WAT (Cameroon) = UTC + 1 hour"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "Which program wrote the line, e.g. agent-api, payout-worker, deploy"
+    },
+    {
+     "name": "level",
+     "type": "TEXT",
+     "description": "DEBUG, INFO, WARN or ERROR"
+    },
+    {
+     "name": "request_id",
+     "type": "TEXT",
+     "description": "Id of the request (empty for lines that are not about one request)"
+    },
+    {
+     "name": "route",
+     "type": "TEXT",
+     "description": "API route, e.g. POST /v1/cashout (empty if not a request)"
+    },
+    {
+     "name": "status",
+     "type": "INTEGER",
+     "description": "HTTP status code sent back (empty if not a request)"
+    },
+    {
+     "name": "latency_ms",
+     "type": "INTEGER",
+     "description": "How long the request took, in milliseconds (empty if not a request)"
+    },
+    {
+     "name": "message",
+     "type": "TEXT",
+     "description": "The text of the log line"
+    }
+   ]
+  }
+ ]
+}

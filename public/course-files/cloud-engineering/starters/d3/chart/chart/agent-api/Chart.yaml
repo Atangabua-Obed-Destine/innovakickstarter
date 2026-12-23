@@ -1,0 +1,8 @@
+apiVersion: v2
+name: agent-api
+description: The MungoCash agent API (training copy)
+type: application
+# version: the version of the CHART (the packaging). Raise it when a template or a default changes.
+version: 0.1.0
+# appVersion: the version of the APP inside. It is the default image tag.
+appVersion: "1.0.0"

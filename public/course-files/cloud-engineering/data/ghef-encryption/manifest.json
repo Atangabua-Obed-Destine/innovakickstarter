@@ -1,0 +1,60 @@
+{
+ "id": "ghef-encryption",
+ "title": "Grassfields Foundation: what is encrypted? (inventory, 10 Dec 2026)",
+ "description": "An inventory of GHEF's AWS resources on 10 December 2026, read by Sanaga Cloud's inventory script. encrypted = encrypted at rest. The tags column holds facts the script read: data and classification labels, the S3 encryption type (sse), listeners and TLS, database settings. Fictional training data.",
+ "tables": [
+  {
+   "name": "cloud_resources",
+   "file": "cloud_resources.csv",
+   "rows": 24,
+   "description": "One row per resource or account setting",
+   "columns": [
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "AWS account id (GHEF: 111122223333, a documentation example id)"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "Kind of resource: s3, ebs, ebs-snapshot, rds, rds-snapshot, ec2, elb, cloudtrail, secret ..."
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "Resource name or id"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS region (global = not tied to a region)"
+    },
+    {
+     "name": "public",
+     "type": "INTEGER",
+     "description": "1 if anyone on the internet can reach or read it, 0 if not"
+    },
+    {
+     "name": "encrypted",
+     "type": "INTEGER",
+     "description": "1 if the data is encrypted at rest, 0 if not, empty when it does not apply"
+    },
+    {
+     "name": "tags",
+     "type": "TEXT",
+     "description": "Facts about the resource as key=value pairs separated by ; (tags and settings the inventory tool read)"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "Value of the owner tag (empty = no owner tag)"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "Creation date (YYYY-MM-DD, UTC)"
+    }
+   ]
+  }
+ ]
+}

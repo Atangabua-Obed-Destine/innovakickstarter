@@ -1,0 +1,86 @@
+# DNS checks by the Ops Desk, Sunday 17 January 2027 (times in UTC)
+
+### 1. The hosted provider itself (ns1.bamenda-net.example)
+$ dig api.nkwen.example @192.0.2.53
+
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 22942
+;; QUESTION SECTION:
+;api.nkwen.example.             IN      A
+
+;; ANSWER SECTION:
+api.nkwen.example.                                      300     IN      CNAME   nkt-prod-alb-1987654321.af-south-1.elb.amazonaws.com.
+nkt-prod-alb-1987654321.af-south-1.elb.amazonaws.com.   60      IN      A       203.0.113.40
+nkt-prod-alb-1987654321.af-south-1.elb.amazonaws.com.   60      IN      A       203.0.113.41
+
+;; Query time: 61 msec
+;; SERVER: 192.0.2.53#53
+;; WHEN: Sun Jan 17 05:25:45 UTC 2027
+
+### 2. A public resolver in Douala
+$ dig api.nkwen.example @203.0.113.153
+
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 4763
+;; QUESTION SECTION:
+;api.nkwen.example.             IN      A
+
+;; ANSWER SECTION:
+api.nkwen.example.                                      212     IN      CNAME   nkt-prod-alb-1987654321.af-south-1.elb.amazonaws.com.
+nkt-prod-alb-1987654321.af-south-1.elb.amazonaws.com.   41      IN      A       203.0.113.40
+nkt-prod-alb-1987654321.af-south-1.elb.amazonaws.com.   41      IN      A       203.0.113.41
+
+;; Query time: 38 msec
+;; SERVER: 203.0.113.153#53
+;; WHEN: Sun Jan 17 05:26:10 UTC 2027
+
+### 3. The resolver of the internet provider Bamenda-Net (many of our customers use it)
+$ dig api.nkwen.example @198.51.100.53
+
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 42297
+;; QUESTION SECTION:
+;api.nkwen.example.             IN      A
+
+;; ANSWER SECTION:
+api.nkwen.example.                                      18840   IN      A       192.0.2.71
+
+;; Query time: 24 msec
+;; SERVER: 198.51.100.53#53
+;; WHEN: Sun Jan 17 05:27:00 UTC 2027
+
+### 4. Internal server nkt-dns01
+$ dig api.nkwen.example @10.20.0.53
+
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 19844
+;; QUESTION SECTION:
+;api.nkwen.example.             IN      A
+
+;; ANSWER SECTION:
+api.nkwen.example.                                      300     IN      CNAME   nkt-prod-alb-1987654321.af-south-1.elb.amazonaws.com.
+nkt-prod-alb-1987654321.af-south-1.elb.amazonaws.com.   58      IN      A       203.0.113.40
+nkt-prod-alb-1987654321.af-south-1.elb.amazonaws.com.   58      IN      A       203.0.113.41
+
+;; Query time: 2 msec
+;; SERVER: 10.20.0.53#53
+;; WHEN: Sun Jan 17 05:27:22 UTC 2027
+
+### 5. Internal server nkt-dns02
+$ dig api.nkwen.example @10.20.0.54
+
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 7533
+;; QUESTION SECTION:
+;api.nkwen.example.             IN      A
+
+;; ANSWER SECTION:
+api.nkwen.example.                                      3600    IN      A       10.20.10.11
+
+;; Query time: 2 msec
+;; SERVER: 10.20.0.54#53
+;; WHEN: Sun Jan 17 05:27:31 UTC 2027
+
+### 6. Zone serial numbers of the internal servers
+$ dig nkwen.example SOA @10.20.0.53 +short
+nkt-dns01.nkwen.example. hostmaster.nkwen.example. 2027011701 7200 3600 1209600 300
+$ dig nkwen.example SOA @10.20.0.54 +short
+nkt-dns01.nkwen.example. hostmaster.nkwen.example. 2027010901 7200 3600 1209600 3600
+
+### 7. Which internal server each branch asks first (from the router settings)
+NKW 10.20.0.53   ML4 10.20.0.54   CAV 10.20.0.53   BAF 10.20.0.54

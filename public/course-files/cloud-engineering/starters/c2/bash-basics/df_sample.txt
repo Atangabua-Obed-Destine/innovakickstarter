@@ -1,0 +1,9 @@
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           392M  1.1M  391M   1% /run
+/dev/sda2        39G   31G  6.1G  84% /
+tmpfs           2.0G     0  2.0G   0% /dev/shm
+/dev/sdb1        98G   78G   20G  80% /var/lib/docker
+/dev/sdc1       196G  175G   21G  90% /backups
+/dev/sdd1        49G   43G  4.0G  92% /var/log
+/dev/sde1        20G   18G  1.1G  89% /srv/reports
+/dev/sda1       1.1G  6.2M  1.1G   1% /boot/efi

@@ -1,0 +1,41 @@
+# Your YAML on a real, small Kubernetes cluster, on GitHub's machine. Free on a public repository.
+# Start it by hand: Actions > Cluster lab > Run workflow. The cluster disappears when the job ends.
+name: Cluster lab
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ["k8s/**", "agent_api/**", "Dockerfile"]
+
+permissions:
+  contents: read
+
+jobs:
+  cluster:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Create a cluster (kind is already installed on this machine)
+        run: kind create cluster --name mgc --wait 120s && kubectl get nodes
+      - name: Build the image and put it into the cluster
+        run: |
+          docker build -t mgc/agent-api:1.0.0 .
+          kind load docker-image mgc/agent-api:1.0.0 --name mgc
+      - name: Apply your files
+        run: kubectl apply -f k8s/ && kubectl rollout status deployment/agent-api -n mungocash --timeout=120s
+      - name: Look around
+        run: kubectl get pods,services,endpointslices -n mungocash -o wide
+      - name: Call the API through the Service
+        run: |
+          kubectl port-forward -n mungocash service/agent-api 8081:80 &
+          sleep 3
+          curl -s http://127.0.0.1:8081/version && curl -s http://127.0.0.1:8081/float/AG-2041
+      - name: Self-healing (delete one pod, then look again)
+        run: |
+          kubectl delete "$(kubectl get pods -n mungocash -l app=agent-api -o name | head -1)" -n mungocash
+          kubectl wait --for=condition=available deployment/agent-api -n mungocash --timeout=60s
+          kubectl get pods -n mungocash
+      - name: If something failed, show why
+        if: failure()
+        run: kubectl describe pods -n mungocash && kubectl get events -n mungocash

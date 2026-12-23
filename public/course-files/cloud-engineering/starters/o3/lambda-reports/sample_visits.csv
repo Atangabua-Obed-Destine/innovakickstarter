@@ -1,0 +1,107 @@
+visit_id,visit_date,district,mother_id,weeks_pregnant,risk,followup_done
+V0001,2026-11-01,Santa,M1005,6,medium,yes
+V0002,2026-11-01,Nkambe,M0904,21,low,yes
+V0003,2026-11-01,Bali,M0114,27,low,yes
+V0004,2026-11-02,Tubah,M1106,25,low,yes
+V0005,2026-11-02,Mbengwi,M0704,34,low,yes
+V0006,2026-11-03,Mbengwi,M0709,14,low,yes
+V0007,2026-11-03,Bamenda III,M0405,36,low,yes
+V0008,2026-11-04,Bamenda III,M0402,12,medium,yes
+V0009,2026-11-04,Mbengwi,M0706,30,low,yes
+V0010,2026-11-04,Batibo,M0508,15,low,yes
+V0011,2026-11-04,Mbengwi,M0704,35,low,yes
+V0012,2026-11-05,Bamenda I,M0214,10,low,yes
+V0013,2026-11-05,Nkambe,M0902,34,low,yes
+V0014,2026-11-06,Kumbo,M0602,14,medium,yes
+V0015,2026-11-06,Ndop,M0803,39,high,yes
+V0016,2026-11-06,Kumbo,M0602,30,low,no
+V0017,2026-11-06,Tubah,M1107,38,low,yes
+V0018,2026-11-06,Batibo,M0503,19,medium,yes
+V0019,2026-11-07,Ndop,M0803,7,low,yes
+V0020,2026-11-07,Kumbo,M0607,17,low,yes
+V0021,2026-11-07,Mbengwi,M0709,19,low,no
+V0022,2026-11-07,Santa,M1011,28,low,no
+V0023,2026-11-07,Batibo,M0501,24,low,yes
+V0024,2026-11-08,Bamenda I,M0212,31,low,yes
+V0025,2026-11-08,Kumbo,M0610,33,low,no
+V0026,2026-11-08,Bali,M0113,16,high,yes
+V0027,2026-11-08,Bamenda I,M0204,17,low,yes
+V0028,2026-11-08,Bali,M0113,12,low,yes
+V0029,2026-11-09,Bamenda III,M0405,22,low,yes
+V0030,2026-11-09,Bamenda III,M0410,13,high,yes
+V0031,2026-11-09,Kumbo,M0613,39,low,yes
+V0032,2026-11-09,Santa,M1008,27,low,no
+V0033,2026-11-09,Bali,M0107,36,low,yes
+V0034,2026-11-10,Nkambe,M0909,8,medium,yes
+V0035,2026-11-10,Bamenda III,M0403,23,low,yes
+V0036,2026-11-10,Bamenda III,M0412,24,medium,yes
+V0037,2026-11-10,Kumbo,M0608,13,low,yes
+V0038,2026-11-11,Tubah,M1102,23,medium,yes
+V0039,2026-11-11,Wum,M1206,6,low,no
+V0040,2026-11-11,Bamenda I,M0206,35,low,yes
+V0041,2026-11-11,Ndop,M0811,26,medium,yes
+V0042,2026-11-11,Nkambe,M0904,23,low,yes
+V0043,2026-11-12,Wum,M1204,22,low,yes
+V0044,2026-11-12,Tubah,M1104,38,medium,no
+V0045,2026-11-12,Wum,M1214,39,low,yes
+V0046,2026-11-13,Mbengwi,M0708,15,low,yes
+V0047,2026-11-13,Tubah,M1105,11,low,yes
+V0048,2026-11-14,Bali,M0101,8,medium,yes
+V0049,2026-11-14,Wum,M1201,9,medium,yes
+V0050,2026-11-14,Tubah,M1105,11,low,no
+V0051,2026-11-14,Bamenda II,M0303,33,low,yes
+V0052,2026-11-14,Bali,M0112,32,high,yes
+V0053,2026-11-15,Tubah,M1106,10,low,no
+V0054,2026-11-15,Bamenda III,M0411,38,medium,yes
+V0055,2026-11-16,Batibo,M0502,20,low,yes
+V0056,2026-11-16,Bali,M0108,23,medium,yes
+V0057,2026-11-16,Santa,M1002,38,medium,yes
+V0058,2026-11-16,Mbengwi,M0714,8,low,yes
+V0059,2026-11-16,Tubah,M1109,20,low,yes
+V0060,2026-11-17,Kumbo,M0606,36,low,yes
+V0061,2026-11-17,Nkambe,M0901,33,low,yes
+V0062,2026-11-17,Nkambe,M0914,14,low,yes
+V0063,2026-11-17,Tubah,M1110,29,low,yes
+V0064,2026-11-17,Batibo,M0506,30,low,yes
+V0065,2026-11-18,Nkambe,M0910,6,low,yes
+V0066,2026-11-18,Tubah,M1107,39,medium,yes
+V0067,2026-11-18,Santa,M1010,35,low,no
+V0068,2026-11-18,Wum,M1210,10,low,yes
+V0069,2026-11-19,Mbengwi,M0703,13,low,no
+V0070,2026-11-19,Bamenda III,M0401,22,low,yes
+V0071,2026-11-20,Ndop,M0809,31,low,yes
+V0072,2026-11-20,Mbengwi,M0710,20,high,yes
+V0073,2026-11-20,Mbengwi,M0706,27,low,yes
+V0074,2026-11-21,Nkambe,M0907,37,low,no
+V0075,2026-11-21,Mbengwi,M0708,10,high,yes
+V0076,2026-11-22,Ndop,M0811,23,low,no
+V0077,2026-11-22,Tubah,M1113,22,low,no
+V0078,2026-11-22,Wum,M1205,18,medium,yes
+V0079,2026-11-22,Santa,M1010,35,low,yes
+V0080,2026-11-22,Mbengwi,M0706,37,low,yes
+V0081,2026-11-23,Kumbo,M0608,32,low,yes
+V0082,2026-11-23,Mbengwi,M0707,20,medium,no
+V0083,2026-11-23,Bali,M0106,26,low,no
+V0084,2026-11-23,Mbengwi,M0703,37,low,yes
+V0085,2026-11-24,Nkambe,M0904,19,low,yes
+V0086,2026-11-24,Tubah,M1107,35,medium,yes
+V0087,2026-11-25,Bali,M0111,30,low,yes
+V0088,2026-11-25,Tubah,M1112,13,medium,yes
+V0089,2026-11-25,Batibo,M0509,37,low,yes
+V0090,2026-11-25,Ndop,M0814,32,medium,yes
+V0091,2026-11-25,Santa,M1002,9,low,yes
+V0092,2026-11-26,Nkambe,M0914,21,low,yes
+V0093,2026-11-26,Batibo,M0504,38,low,no
+V0094,2026-11-27,Bali,M0107,10,high,no
+V0095,2026-11-27,Bali,M0103,38,low,yes
+V0096,2026-11-27,Kumbo,M0602,23,low,no
+V0097,2026-11-27,Santa,M1001,33,medium,yes
+V0098,2026-11-28,Tubah,M1102,38,medium,no
+V0099,2026-11-28,Nkambe,M0903,23,low,yes
+V0100,2026-11-29,Bamenda III,M0410,10,low,yes
+V0101,2026-11-29,Bamenda III,M0405,10,low,yes
+V0102,2026-11-29,Santa,M1007,8,low,yes
+V0103,2026-11-30,Tubah,M1102,33,medium,yes
+V0104,2026-11-30,Batibo,M0506,20,medium,yes
+V0105,2026-11-30,Bamenda I,M0204,39,low,yes
+V0106,2026-11-30,Nkambe,M0913,38,medium,yes

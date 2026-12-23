@@ -4,6 +4,7 @@
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
+@source '../../public/js/iks-iam.js';
 
 /* Room for the home bar on phones without a button (installed app) */
 .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }

@@ -8,22 +8,34 @@ use Illuminate\Support\Facades\Cache;
  * Where a browser lab's public files live, and what the page needs to load them:
  *   terminal scenarios  public/course-files/<track>/labs/<scenario>.json
  *   SQL datasets        public/course-files/<track>/data/<dataset>/manifest.json (+ one CSV per table)
+ *   IAM scenarios       public/course-files/<track>/iam/<name>.json (public/js/iks-iam.js decides requests)
  *
  * A lab spec (activity "lab", a practice challenge's or a case's "workspace") looks like
- * {"type": "terminal"|"sql", "scenario": "example-ssh-bruteforce", "dataset": "example-incident"}.
+ * {"type": "terminal"|"sql"|"iam", "scenario": "example-ssh-bruteforce", "dataset": "example-incident", "iam": "nkt-iam-basics"}.
  * Public files hold the evidence only; answers are checked on the server (LabAnswer).
  */
 class LabWorkspace
 {
-    public const TYPES = ['terminal', 'sql'];
+    public const TYPES = ['terminal', 'sql', 'iam'];
     protected const NAME = '/^[a-z0-9][a-z0-9-]{0,79}$/';
 
     public static function scenario(string $track, ?string $name): ?array
     {
+        return self::file($track, 'labs', $name);
+    }
+
+    /** An IAM simulator scenario (accounts, policies, principals), or null. */
+    public static function iam(string $track, ?string $name): ?array
+    {
+        return self::file($track, 'iam', $name);
+    }
+
+    protected static function file(string $track, string $folder, ?string $name): ?array
+    {
         if (!$name || !preg_match(self::NAME, $name) || !preg_match(self::NAME, $track)) {
             return null;
         }
-        $rel = "/course-files/{$track}/labs/{$name}.json";
+        $rel = "/course-files/{$track}/{$folder}/{$name}.json";
         if (!is_file(public_path(ltrim($rel, '/')))) {
             return null;
         }
@@ -79,26 +91,27 @@ class LabWorkspace
         });
     }
 
-    /** @return array{type: string, terminal: ?array, dataset: ?array}|null */
+    /** @return array{type: string, terminal: ?array, dataset: ?array, iam: ?array}|null */
     public static function resolve(string $track, mixed $spec): ?array
     {
         if (!is_array($spec)) {
             return null;
         }
-        $terminal = self::scenario($track, $spec['scenario'] ?? null);
-        $dataset = self::dataset($track, $spec['dataset'] ?? null);
-        if (!$terminal && !$dataset) {
+        $have = [
+            'terminal' => self::scenario($track, $spec['scenario'] ?? null),
+            'sql' => self::dataset($track, $spec['dataset'] ?? null),
+            'iam' => self::iam($track, $spec['iam'] ?? null),
+        ];
+        if (!array_filter($have)) {
             return null;
         }
-        $type = in_array($spec['type'] ?? null, self::TYPES, true) ? $spec['type'] : ($terminal ? 'terminal' : 'sql');
-        if ($type === 'terminal' && !$terminal) {
-            $type = 'sql';
-        }
-        if ($type === 'sql' && !$dataset) {
-            $type = 'terminal';
+        // The tab to open first: the requested type when its files exist, else the first lab that does.
+        $type = $spec['type'] ?? null;
+        if (!in_array($type, self::TYPES, true) || !$have[$type]) {
+            $type = array_key_first(array_filter($have));
         }
 
-        return ['type' => $type, 'terminal' => $terminal, 'dataset' => $dataset];
+        return ['type' => $type, 'terminal' => $have['terminal'], 'dataset' => $have['sql'], 'iam' => $have['iam']];
     }
 
     /** Problems with a lab spec in a draft or import file (empty when it is fine). */
@@ -110,10 +123,16 @@ class LabWorkspace
         $errors = [];
         $type = $spec['type'] ?? null;
         if ($type !== null && !in_array($type, self::TYPES, true)) {
-            $errors[] = "{$label}: lab type must be terminal or sql.";
+            $errors[] = "{$label}: lab type must be terminal, sql or iam.";
         }
-        if (empty($spec['scenario']) && empty($spec['dataset'])) {
-            $errors[] = "{$label}: lab needs a scenario (terminal) or a dataset (sql).";
+        if (empty($spec['scenario']) && empty($spec['dataset']) && empty($spec['iam'])) {
+            $errors[] = "{$label}: lab needs a scenario (terminal), a dataset (sql) or an iam scenario.";
+        }
+        if (!empty($spec['iam']) && !self::iam($track, $spec['iam'])) {
+            $errors[] = "{$label}: lab iam scenario public/course-files/{$track}/iam/{$spec['iam']}.json was not found.";
+        }
+        if ($type === 'iam' && empty($spec['iam'])) {
+            $errors[] = "{$label}: an iam lab needs an iam scenario.";
         }
         if (!empty($spec['scenario']) && !self::scenario($track, $spec['scenario'])) {
             $errors[] = "{$label}: lab scenario public/course-files/{$track}/labs/{$spec['scenario']}.json was not found.";

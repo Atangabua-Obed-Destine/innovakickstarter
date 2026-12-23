@@ -1,0 +1,209 @@
+{
+ "id": "ghef-board-review",
+ "title": "Grassfields Foundation: cost and security review pack (Sep-Dec 2026)",
+ "description": "Everything for the board review of GHEF account 111122223333: three months of cost lines (Sep-Nov 2026), 14 days of server metrics (16-29 Nov), the resource inventory of 10 December and the Sanaga teaching price list. WAT = UTC + 1. Money: US dollars, with FCFA at the teaching rate 1 USD = 600 FCFA. Fictional training data.",
+ "tables": [
+  {
+   "name": "billing",
+   "file": "billing.csv",
+   "rows": 94,
+   "description": "Cost lines, Sep-Nov 2026",
+   "columns": [
+    {
+     "name": "bill_month",
+     "type": "TEXT",
+     "description": "YYYY-MM"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id (GHEF: 111122223333, a documentation example id)"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "AWS service code, e.g. AmazonEC2"
+    },
+    {
+     "name": "usage_type",
+     "type": "TEXT",
+     "description": "What was used. The prefix is the region: AFS1 Cape Town, EUW3 Paris, EU Ireland, no prefix = N. Virginia"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS region"
+    },
+    {
+     "name": "resource_id",
+     "type": "TEXT",
+     "description": "The resource that was charged"
+    },
+    {
+     "name": "usage_amount",
+     "type": "REAL",
+     "description": "How much was used, in the unit"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Hrs, GB-Mo, GB, LCU-Hrs ..."
+    },
+    {
+     "name": "cost_usd",
+     "type": "REAL",
+     "description": "US dollars"
+    },
+    {
+     "name": "cost_fcfa",
+     "type": "INTEGER",
+     "description": "FCFA at the teaching rate 1 USD = 600 FCFA"
+    },
+    {
+     "name": "tag_owner",
+     "type": "TEXT",
+     "description": "owner tag (empty if untagged)"
+    },
+    {
+     "name": "tag_env",
+     "type": "TEXT",
+     "description": "env tag: prod, staging ..."
+    },
+    {
+     "name": "tag_project",
+     "type": "TEXT",
+     "description": "project tag"
+    }
+   ]
+  },
+  {
+   "name": "cw_metrics",
+   "file": "cw_metrics.csv",
+   "rows": 2016,
+   "description": "Hourly averages, 16-29 Nov 2026",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Start of the period (UTC, ISO 8601). WAT = UTC + 1 hour"
+    },
+    {
+     "name": "namespace",
+     "type": "TEXT",
+     "description": "CloudWatch namespace, e.g. AWS/EC2, AWS/RDS"
+    },
+    {
+     "name": "metric",
+     "type": "TEXT",
+     "description": "Metric name, e.g. CPUUtilization, mem_used_percent"
+    },
+    {
+     "name": "dimension",
+     "type": "TEXT",
+     "description": "Which resource: InstanceId=..., DBInstanceIdentifier=..."
+    },
+    {
+     "name": "value",
+     "type": "REAL",
+     "description": "The value for the period (see the dataset description)"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Percent, Count, Bytes ..."
+    }
+   ]
+  },
+  {
+   "name": "cloud_resources",
+   "file": "cloud_resources.csv",
+   "rows": 24,
+   "description": "Inventory, 10 Dec 2026",
+   "columns": [
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "AWS account id (GHEF: 111122223333, a documentation example id)"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "Kind of resource: s3, ebs, ebs-snapshot, rds, rds-snapshot, ec2, elb, cloudtrail, secret ..."
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "Resource name or id"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS region (global = not tied to a region)"
+    },
+    {
+     "name": "public",
+     "type": "INTEGER",
+     "description": "1 if anyone on the internet can reach or read it, 0 if not"
+    },
+    {
+     "name": "encrypted",
+     "type": "INTEGER",
+     "description": "1 if the data is encrypted at rest, 0 if not, empty when it does not apply"
+    },
+    {
+     "name": "tags",
+     "type": "TEXT",
+     "description": "Facts about the resource as key=value pairs separated by ; (tags and settings the inventory tool read)"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "Value of the owner tag (empty = no owner tag)"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "Creation date (YYYY-MM-DD, UTC)"
+    }
+   ]
+  },
+  {
+   "name": "pricing",
+   "file": "pricing.csv",
+   "rows": 36,
+   "description": "Sanaga teaching price list",
+   "columns": [
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "AWS service code, e.g. AmazonEC2, AWSLambda, AmazonS3"
+    },
+    {
+     "name": "item",
+     "type": "TEXT",
+     "description": "What the price is for, e.g. t3.medium Linux, af-south-1"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "hour, GB-month, 1M requests, GB-second ..."
+    },
+    {
+     "name": "usd",
+     "type": "REAL",
+     "description": "Price in US dollars for one unit (Sanaga teaching price list, close to real prices but NOT official AWS prices)"
+    },
+    {
+     "name": "fcfa",
+     "type": "REAL",
+     "description": "The same price in FCFA at the teaching rate 1 USD = 600 FCFA"
+    },
+    {
+     "name": "model",
+     "type": "TEXT",
+     "description": "on_demand, savings_plan_1y_no_upfront, savings_plan_3y_no_upfront, reserved_1y_no_upfront, spot or free_tier"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "id": "nkt-scaling-cost",
+ "title": "Nkwen shop: November traffic and November bill",
+ "description": "Hourly CloudWatch metrics for the Nkwen online shop from Monday 16 Nov 2026 00:00 to Monday 30 Nov 23:00 UTC (WAT = UTC + 1). RequestCount = hourly Sum of requests at the load balancer. CPUUtilization = hourly Average per server: i-0a7b1c2d3e4f5a6b7 = nkt-api-a, i-0b8c2d3e4f5a6b7c8 = nkt-api-b (both t3.medium). Load test SNC-CHG-2026-0139 (12 Nov): one t3.medium serves about 8,000 requests per hour at 60% CPU; above about 80% CPU pages get slow.",
+ "tables": [
+  {
+   "name": "cw_metrics",
+   "file": "cw_metrics.csv",
+   "rows": 1080,
+   "description": "Hourly CloudWatch metrics for the Nkwen online shop from Monday 16 Nov 2026 00:00 to Monday 30 Nov 23:00 UTC (WAT = UTC + 1). RequestCount = hourly Sum of requests at the load balancer. CPUUtilization = hourly Average per server: i-0a7b1c2d3e4f5a6b7 = nkt-api-a, i-0b8c2d3e4f5a6b7c8 = nkt-api-b (both t3.medium). Load test SNC-CHG-2026-0139 (12 Nov): one t3.medium serves about 8,000 requests per hour at 60% CPU; above about 80% CPU pages get slow.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Start of the period (UTC, ISO 8601). WAT = UTC + 1 hour"
+    },
+    {
+     "name": "namespace",
+     "type": "TEXT",
+     "description": "CloudWatch namespace, e.g. AWS/EC2, AWS/ApplicationELB, AWS/AutoScaling"
+    },
+    {
+     "name": "metric",
+     "type": "TEXT",
+     "description": "Metric name, e.g. CPUUtilization, RequestCount, TargetResponseTime"
+    },
+    {
+     "name": "dimension",
+     "type": "TEXT",
+     "description": "Which resource: InstanceId=..., LoadBalancer=..., AutoScalingGroupName=..."
+    },
+    {
+     "name": "value",
+     "type": "REAL",
+     "description": "The value for the period (average, sum or maximum: see the dataset description)"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Percent, Count, Seconds, ..."
+    }
+   ]
+  },
+  {
+   "name": "billing",
+   "file": "billing.csv",
+   "rows": 25,
+   "description": "Nkwen Traders AWS bill for November 2026 (account 444455556666, af-south-1; the VPC was built on 9-10 Nov). One row = one resource and usage type. Prices are TEACHING prices for this lab (close to the US East example prices on the AWS pricing pages, checked 18 Dec 2026); real Cape Town prices are higher, so check the AWS pricing pages before quoting a client. cost_fcfa uses the teaching rate 1 USD = 600 FCFA.",
+   "columns": [
+    {
+     "name": "bill_month",
+     "type": "TEXT",
+     "description": "YYYY-MM"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "AWS service code, e.g. AmazonEC2"
+    },
+    {
+     "name": "usage_type",
+     "type": "TEXT",
+     "description": "What was used; AFS1- means the Cape Town region (af-south-1)"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS region"
+    },
+    {
+     "name": "resource_id",
+     "type": "TEXT",
+     "description": "The resource the line is for (may be empty)"
+    },
+    {
+     "name": "usage_amount",
+     "type": "REAL",
+     "description": "How much was used, in the unit"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Hrs, GB-Mo, GB, LCU-Hrs ..."
+    },
+    {
+     "name": "cost_usd",
+     "type": "REAL",
+     "description": "US dollars"
+    },
+    {
+     "name": "cost_fcfa",
+     "type": "INTEGER",
+     "description": "FCFA at the teaching rate 1 USD = 600 FCFA"
+    },
+    {
+     "name": "tag_owner",
+     "type": "TEXT",
+     "description": "owner tag (empty if untagged)"
+    },
+    {
+     "name": "tag_env",
+     "type": "TEXT",
+     "description": "env tag: prod, staging ..."
+    },
+    {
+     "name": "tag_project",
+     "type": "TEXT",
+     "description": "project tag"
+    }
+   ]
+  }
+ ]
+}

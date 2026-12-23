@@ -1,0 +1,11 @@
+# Two practice servers for the Ansible lab. About 300 MB of RAM in total.
+# Start: docker compose up -d --build     Clean up: docker compose down
+services:
+  bhh-app1:
+    build: .
+    container_name: bhh-app1
+    hostname: bhh-app1
+  bhh-app2:
+    build: .
+    container_name: bhh-app2
+    hostname: bhh-app2

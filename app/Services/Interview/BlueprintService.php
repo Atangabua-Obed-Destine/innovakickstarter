@@ -21,7 +21,7 @@ use Illuminate\Support\Str;
  *    bank[{id,round,milestone_titles[],pathways|null,difficulty,skills[],question,setup,starter,follow_ups[],
  *          strong_answer,common_mistakes[]}]}
  *
- * Tracks without a blueprint (Cybersecurity, Cloud, ...) get a generic one built here.
+ * Tracks without a blueprint file in storage/app/private/interviews/ get a generic one built here.
  */
 class BlueprintService
 {

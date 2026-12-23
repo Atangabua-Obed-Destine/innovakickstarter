@@ -1,0 +1,78 @@
+{
+ "id": "nkt-scaling-storm",
+ "title": "Nkwen shop: the scaling storm of 15 Dec 2026",
+ "description": "One-minute CloudWatch metrics for the Nkwen shop on Tuesday 15 Dec 2026, 16:00-19:59 UTC (17:00-20:59 WAT). The shop runs in the Auto Scaling group nkt-shop-asg (t3.medium, target tracking policy: keep average CPU at 50%, min 2, max 6) behind the target group nkt-shop-tg (health check GET /up every 15 seconds, unhealthy after 2 failures). CPUUtilization is the group Average; GroupDesiredCapacity and GroupInServiceInstances come from the group; HealthyHostCount from the target group. A promotion e-mail went out at 17:00 UTC.",
+ "tables": [
+  {
+   "name": "cw_metrics",
+   "file": "cw_metrics.csv",
+   "rows": 1680,
+   "description": "One-minute CloudWatch metrics for the Nkwen shop on Tuesday 15 Dec 2026, 16:00-19:59 UTC (17:00-20:59 WAT). The shop runs in the Auto Scaling group nkt-shop-asg (t3.medium, target tracking policy: keep average CPU at 50%, min 2, max 6) behind the target group nkt-shop-tg (health check GET /up every 15 seconds, unhealthy after 2 failures). CPUUtilization is the group Average; GroupDesiredCapacity and GroupInServiceInstances come from the group; HealthyHostCount from the target group. A promotion e-mail went out at 17:00 UTC.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Start of the period (UTC, ISO 8601). WAT = UTC + 1 hour"
+    },
+    {
+     "name": "namespace",
+     "type": "TEXT",
+     "description": "CloudWatch namespace, e.g. AWS/EC2, AWS/ApplicationELB, AWS/AutoScaling"
+    },
+    {
+     "name": "metric",
+     "type": "TEXT",
+     "description": "Metric name, e.g. CPUUtilization, RequestCount, TargetResponseTime"
+    },
+    {
+     "name": "dimension",
+     "type": "TEXT",
+     "description": "Which resource: InstanceId=..., LoadBalancer=..., AutoScalingGroupName=..."
+    },
+    {
+     "name": "value",
+     "type": "REAL",
+     "description": "The value for the period (average, sum or maximum: see the dataset description)"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Percent, Count, Seconds, ..."
+    }
+   ]
+  },
+  {
+   "name": "asg_activity",
+   "file": "asg_activity.csv",
+   "rows": 232,
+   "description": "Scaling activities of nkt-shop-asg on 15 Dec 2026 (UTC), in the words AWS uses. Context: change SNC-CHG-2026-0162 on 14 Dec 2026 set the group health check type to ELB and the health check grace period to 30 seconds. A new shop server needs a few minutes after launch to install and warm up before /up answers.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Start time of the activity (UTC, ISO 8601). WAT = UTC + 1 hour"
+    },
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "Auto Scaling group name"
+    },
+    {
+     "name": "activity",
+     "type": "TEXT",
+     "description": "What the group did, e.g. Launching a new EC2 instance: i-..."
+    },
+    {
+     "name": "cause",
+     "type": "TEXT",
+     "description": "Why it did it, in AWS words"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "Successful, Failed or Cancelled"
+    }
+   ]
+  }
+ ]
+}

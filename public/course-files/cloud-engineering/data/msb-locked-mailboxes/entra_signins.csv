@@ -1,0 +1,284 @@
+ts,upn,app,src_ip,location,result,mfa,conditional_access,client
+2026-12-07T05:01:05Z,adm.j.ekwalla@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA01 - Require MFA for admins,Browser
+2026-12-07T05:02:52Z,s.tchinda@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:08:20Z,m.wamba@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,mfa,notApplied,Browser
+2026-12-07T05:08:57Z,g.ndifor@msb.example,Office 365 Exchange Online,198.51.100.31,"Garoua, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T05:11:05Z,e.ewondo@msb.example,Office 365 Exchange Online,198.51.100.26,"Douala, CM",success,mfa,notApplied,Browser
+2026-12-07T05:12:14Z,q.kuete@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:13:08Z,a.wamba@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:16:49Z,l.kenne@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T05:19:40Z,n.ayissi@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T05:20:15Z,w.moukoko@msb.example,SharePoint Online,198.51.100.24,"Douala, CM",success,mfa,notApplied,Mobile Apps and Desktop clients
+2026-12-07T05:21:03Z,h.mbarga@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:22:09Z,e.kemajou@msb.example,Office 365 Exchange Online,198.51.100.28,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:24:54Z,d.ekane@msb.example,Office 365 Exchange Online,198.51.100.38,"Nkongsamba, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:25:49Z,s.ayuk@msb.example,Office 365 Exchange Online,198.51.100.42,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:27:10Z,e.tita@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:28:54Z,m.ekane@msb.example,Office 365 Exchange Online,198.51.100.35,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:29:39Z,m.bessala@msb.example,Office 365 Exchange Online,198.51.100.21,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:29:49Z,d.atangana@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T05:32:14Z,y.wirba@msb.example,Microsoft Teams,198.51.100.37,"Douala, CM",success,mfa,notApplied,Browser
+2026-12-07T05:33:48Z,n.bate@msb.example,SharePoint Online,198.51.100.206,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:35:05Z,i.onana@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:35:54Z,l.mbarga@msb.example,Office 365 Exchange Online,198.51.100.35,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:36:56Z,c.ayissi@msb.example,SharePoint Online,198.51.100.31,"Garoua, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:37:02Z,m.che@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:38:13Z,w.fomena@msb.example,SharePoint Online,198.51.100.161,"Limbe, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:38:35Z,c.simo@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,notApplied,Browser
+2026-12-07T05:39:12Z,q.ewane@msb.example,Office 365 Exchange Online,198.51.100.41,"Yaounde, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T05:52:03Z,t.mbarga@msb.example,Office 365 Exchange Online,198.51.100.23,"Bamenda, CM",success,single_factor,notApplied,Browser
+2026-12-07T05:53:54Z,o.yomba@msb.example,SharePoint Online,198.51.100.40,"Yaounde, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T05:55:57Z,j.ewane@msb.example,Microsoft Teams,198.51.100.38,"Nkongsamba, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T05:59:44Z,adm.e.kamga@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T06:01:00Z,e.owona@msb.example,Office 365 Exchange Online,198.51.100.26,"Douala, CM",success,mfa,notApplied,Mobile Apps and Desktop clients
+2026-12-07T06:01:55Z,f.njoya@msb.example,Microsoft Teams,198.51.100.23,"Bamenda, CM",success,mfa,notApplied,Browser
+2026-12-07T06:03:13Z,l.mbarga@msb.example,SharePoint Online,198.51.100.35,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T06:03:43Z,c.fru@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T06:04:59Z,k.din@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,mfa,notApplied,Mobile Apps and Desktop clients
+2026-12-07T06:06:01Z,adm.s.tchinda@msb.example,SharePoint Online,198.51.100.206,"Douala, CM",success,mfa,success: CA01 - Require MFA for admins,Browser
+2026-12-07T06:09:12Z,c.din@msb.example,Microsoft Teams,198.51.100.36,"Douala, CM",success,mfa,notApplied,Browser
+2026-12-07T06:14:37Z,s.kenne@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T06:15:04Z,m.ngando@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,mfa,notApplied,Mobile Apps and Desktop clients
+2026-12-07T06:16:53Z,j.meka@msb.example,SharePoint Online,198.51.100.42,"Douala, CM",success,single_factor,notApplied,Browser
+2026-12-07T06:18:05Z,i.mbarga@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,notApplied,Mobile Apps and Desktop clients
+2026-12-07T06:20:17Z,g.nkoulou@msb.example,Microsoft Teams,198.51.100.29,"Ebolowa, CM",success,single_factor,notApplied,Browser
+2026-12-07T06:20:27Z,d.manga@msb.example,Microsoft Teams,198.51.100.38,"Nkongsamba, CM",success,mfa,notApplied,Mobile Apps and Desktop clients
+2026-12-07T06:20:53Z,v.fokou@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T06:21:18Z,e.ayuk@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,mfa,notApplied,Browser
+2026-12-07T06:22:19Z,q.ewane@msb.example,SharePoint Online,198.51.100.41,"Yaounde, CM",success,single_factor,notApplied,Browser
+2026-12-07T06:22:20Z,f.njoya@msb.example,Microsoft Teams,198.51.100.23,"Bamenda, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T06:23:07Z,adm.s.tchinda@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA01 - Require MFA for admins,Mobile Apps and Desktop clients
+2026-12-07T06:27:40Z,adm.l.nana@msb.example,Microsoft Entra admin center,198.51.100.10,"Douala, CM",success,mfa,success: CA01 - Require MFA for admins,Browser
+2026-12-07T06:28:20Z,k.din@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,mfa,notApplied,Mobile Apps and Desktop clients
+2026-12-07T06:28:32Z,u.fon@msb.example,SharePoint Online,198.51.100.31,"Garoua, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T06:29:53Z,m.ndi@msb.example,SharePoint Online,198.51.100.35,"Douala, CM",success,single_factor,notApplied,Mobile Apps and Desktop clients
+2026-12-07T06:32:36Z,k.din@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:34:15Z,v.fokou@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:39:29Z,d.ndi@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:40:34Z,a.wamba@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:41:51Z,n.awa@msb.example,SharePoint Online,198.51.100.26,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:41:59Z,i.njoya@msb.example,Office 365 Exchange Online,198.51.100.39,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T06:46:25Z,a.ekane@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:47:09Z,c.fotso@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,mfa,success: CA01 - Require MFA for admins; success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T06:47:25Z,c.nfor@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:48:46Z,q.kuete@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:50:47Z,d.ngando@msb.example,Office 365 Exchange Online,198.51.100.30,"Edea, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T06:51:42Z,f.ewane@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:51:56Z,c.ngando@msb.example,Office 365 Exchange Online,198.51.100.32,"Kribi, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T06:52:43Z,h.ntamack@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T06:53:55Z,p.ndongo@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T06:54:14Z,d.manga@msb.example,Office 365 Exchange Online,198.51.100.38,"Nkongsamba, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:57:17Z,o.lobe@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:57:18Z,h.ayuk@msb.example,SharePoint Online,198.51.100.36,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:57:24Z,g.nfor@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:57:34Z,m.wamba@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T06:57:39Z,h.ewane@msb.example,Office 365 Exchange Online,198.51.100.32,"Kribi, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:00:03Z,h.ayuk@msb.example,Office 365 Exchange Online,198.51.100.36,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:03:12Z,e.yomba@msb.example,SharePoint Online,198.51.100.162,"Kumba, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:04:23Z,u.fokou@msb.example,Microsoft Teams,198.51.100.24,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:05:04Z,i.noah@msb.example,Office 365 Exchange Online,198.51.100.37,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:06:26Z,e.ayissi@msb.example,Microsoft Teams,198.51.100.30,"Edea, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:09:20Z,r.nfor@msb.example,SharePoint Online,198.51.100.39,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:10:44Z,u.fokou@msb.example,SharePoint Online,198.51.100.24,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:11:24Z,i.che@msb.example,Office 365 Exchange Online,198.51.100.206,"Douala, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:12:07Z,e.ayissi@msb.example,Microsoft Teams,198.51.100.30,"Edea, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:14:34Z,l.yomba@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:18:26Z,i.njoya@msb.example,SharePoint Online,198.51.100.39,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:19:46Z,k.onana@msb.example,Office 365 Exchange Online,198.51.100.28,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:22:31Z,j.djomo@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:23:11Z,m.che@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:24:29Z,c.simo@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:24:38Z,h.mbarga@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:26:56Z,l.fru@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:27:37Z,a.belinga@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,mfa,success: CA01 - Require MFA for admins; success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:30:46Z,m.tita@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:31:44Z,c.kenne@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:32:56Z,w.ndjock@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:35:27Z,u.fon@msb.example,Office 365 Exchange Online,198.51.100.31,"Garoua, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:35:28Z,i.che@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:35:39Z,u.fon@msb.example,Office 365 Exchange Online,198.51.100.31,"Garoua, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:38:49Z,m.njoya@msb.example,Microsoft Teams,198.51.100.37,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:39:31Z,j.ekwalla@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:41:56Z,p.ndongo@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:42:04Z,k.zambo@msb.example,Office 365 Exchange Online,198.51.100.21,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:42:47Z,a.belinga@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA01 - Require MFA for admins; success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:42:47Z,y.wirba@msb.example,Office 365 Exchange Online,198.51.100.201,"Douala, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:43:09Z,p.kenne@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:44:08Z,p.ndongo@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:44:50Z,l.muma@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:45:10Z,g.ndifor@msb.example,Office 365 Exchange Online,198.51.100.31,"Garoua, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:45:32Z,o.yomba@msb.example,Office 365 Exchange Online,198.51.100.40,"Yaounde, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:47:47Z,w.ndjock@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:48:27Z,m.ayuk@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:48:44Z,r.nkoulou@msb.example,Office 365 Exchange Online,198.51.100.25,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:51:53Z,m.ayuk@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:54:20Z,d.manga@msb.example,SharePoint Online,198.51.100.38,"Nkongsamba, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:54:38Z,s.zambo@msb.example,Office 365 Exchange Online,198.51.100.161,"Limbe, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:55:17Z,m.njoya@msb.example,Microsoft Teams,198.51.100.37,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:56:08Z,s.ayuk@msb.example,Office 365 Exchange Online,198.51.100.42,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:57:48Z,z.wamba@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:58:52Z,s.kenne@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:59:26Z,j.tabi@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T07:59:38Z,s.zambo@msb.example,Office 365 Exchange Online,198.51.100.161,"Limbe, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T07:59:46Z,h.ewane@msb.example,Microsoft Teams,198.51.100.32,"Kribi, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:00:35Z,l.muma@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:07:30Z,m.bessala@msb.example,Office 365 Exchange Online,198.51.100.21,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:08:52Z,adm.r.mbida@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:10:02Z,j.djomo@msb.example,Office 365 Exchange Online,203.0.113.90,"Amsterdam, NL",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:10:36Z,h.ngo@msb.example,Office 365 Exchange Online,203.0.113.90,"Amsterdam, NL",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:11:00Z,c.fru@msb.example,Office 365 Exchange Online,203.0.113.90,"Amsterdam, NL",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:11:31Z,h.mbarga@msb.example,Office 365 Exchange Online,203.0.113.90,"Amsterdam, NL",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:12:09Z,c.bate@msb.example,Office 365 Exchange Online,203.0.113.90,"Amsterdam, NL",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:12:28Z,s.mbarga@msb.example,SharePoint Online,198.51.100.200,"Douala, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:12:45Z,c.kenne@msb.example,Office 365 Exchange Online,203.0.113.90,"Amsterdam, NL",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:13:17Z,e.ewondo@msb.example,Office 365 Exchange Online,203.0.113.90,"Amsterdam, NL",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:13:43Z,f.wamba@msb.example,Office 365 Exchange Online,203.0.113.90,"Amsterdam, NL",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:14:20Z,s.kenne@msb.example,Office 365 Exchange Online,203.0.113.90,"Amsterdam, NL",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:14:37Z,d.atangana@msb.example,Office 365 Exchange Online,203.0.113.90,"Amsterdam, NL",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:14:53Z,e.kemajou@msb.example,Office 365 Exchange Online,203.0.113.90,"Amsterdam, NL",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:15:33Z,e.ayuk@msb.example,Office 365 Exchange Online,203.0.113.90,"Amsterdam, NL",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:18:30Z,e.kamga@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA01 - Require MFA for admins; success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:18:42Z,r.onana@msb.example,Microsoft Teams,198.51.100.40,"Yaounde, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:19:43Z,m.che@msb.example,Microsoft Teams,198.51.100.201,"Douala, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:20:24Z,h.onana@msb.example,Microsoft Teams,198.51.100.21,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:21:07Z,h.ewane@msb.example,Microsoft Teams,198.51.100.32,"Kribi, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:21:26Z,e.wirba@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:23:43Z,m.che@msb.example,Office 365 Exchange Online,198.51.100.201,"Douala, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:26:39Z,p.mbou@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:26:40Z,a.wamba@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:27:39Z,l.fru@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:27:54Z,f.awa@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:28:27Z,k.onana@msb.example,SharePoint Online,198.51.100.201,"Douala, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:31:29Z,e.simo@msb.example,Microsoft Teams,198.51.100.161,"Limbe, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:31:44Z,e.simo@msb.example,Office 365 Exchange Online,198.51.100.161,"Limbe, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:32:02Z,t.din@msb.example,Microsoft Teams,198.51.100.28,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:32:23Z,f.njoya@msb.example,Microsoft Teams,198.51.100.23,"Bamenda, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:35:15Z,h.ntamack@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:35:34Z,d.owona@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:37:02Z,c.fru@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:37:07Z,n.meka@msb.example,Office 365 Exchange Online,198.51.100.162,"Kumba, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:37:12Z,p.bessala@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:41:54Z,d.ndjock@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:43:07Z,n.meka@msb.example,Office 365 Exchange Online,198.51.100.162,"Kumba, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:43:40Z,l.fru@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:44:50Z,m.molua@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:45:07Z,j.djomo@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:47:41Z,m.ayuk@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:48:31Z,i.onana@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:49:13Z,g.nkoulou@msb.example,Office 365 Exchange Online,198.51.100.29,"Ebolowa, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:49:57Z,c.din@msb.example,Microsoft Teams,198.51.100.36,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:51:24Z,i.belinga@msb.example,SharePoint Online,198.51.100.205,"Douala, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:51:32Z,s.zambo@msb.example,SharePoint Online,198.51.100.161,"Limbe, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:51:43Z,m.njoya@msb.example,Office 365 Exchange Online,198.51.100.37,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:52:39Z,p.kenne@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:52:47Z,w.ndjock@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:53:01Z,c.kenne@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:53:01Z,c.simo@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:55:37Z,a.nyobe@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:55:38Z,adm.l.nana@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,mfa,success: CA01 - Require MFA for admins; success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T08:56:21Z,s.moukoko@msb.example,Office 365 Exchange Online,198.51.100.25,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:56:24Z,i.belinga@msb.example,Office 365 Exchange Online,198.51.100.205,"Douala, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:58:48Z,t.mbarga@msb.example,SharePoint Online,198.51.100.23,"Bamenda, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T08:59:32Z,s.zambo@msb.example,Office 365 Exchange Online,198.51.100.161,"Limbe, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:00:08Z,m.ekane@msb.example,Office 365 Exchange Online,198.51.100.35,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:01:55Z,z.atangana@msb.example,Microsoft Teams,198.51.100.41,"Yaounde, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:02:55Z,n.awa@msb.example,Office 365 Exchange Online,198.51.100.26,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:05:39Z,a.ekane@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:06:42Z,f.abena@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:09:05Z,h.onana@msb.example,Microsoft Teams,198.51.100.21,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:10:00Z,c.ngando@msb.example,SharePoint Online,198.51.100.32,"Kribi, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:10:13Z,t.ayissi@msb.example,Microsoft Teams,198.51.100.21,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:12:09Z,f.abena@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:12:14Z,m.tita@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:12:42Z,m.neba@msb.example,Microsoft Teams,198.51.100.26,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:16:41Z,w.wamba@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:17:47Z,c.bate@msb.example,Office 365 Exchange Online,198.51.100.22,"Bafoussam, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:18:32Z,h.ntamack@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:21:44Z,s.din@msb.example,SharePoint Online,198.51.100.24,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:23:30Z,l.kenne@msb.example,Office 365 Exchange Online,198.51.100.206,"Douala, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:25:20Z,w.fomena@msb.example,Office 365 Exchange Online,198.51.100.161,"Limbe, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:25:57Z,r.onana@msb.example,Microsoft Teams,198.51.100.40,"Yaounde, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:27:30Z,l.kenne@msb.example,Office 365 Exchange Online,198.51.100.206,"Douala, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:32:20Z,w.fomena@msb.example,Office 365 Exchange Online,198.51.100.161,"Limbe, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:32:39Z,r.onana@msb.example,SharePoint Online,198.51.100.40,"Yaounde, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:33:14Z,s.nfor@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:33:47Z,r.mbida@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:36:21Z,b.ndi@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:37:12Z,t.ndjock@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:37:51Z,adm.j.ekwalla@msb.example,SharePoint Online,198.51.100.203,"Douala, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:38:21Z,b.ndi@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:39:12Z,n.ayissi@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:40:49Z,i.mbarga@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:41:26Z,s.din@msb.example,Office 365 Exchange Online,198.51.100.24,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:41:28Z,s.onana@msb.example,Office 365 Exchange Online,198.51.100.162,"Kumba, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:42:51Z,adm.j.ekwalla@msb.example,Office 365 Exchange Online,198.51.100.203,"Douala, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:43:46Z,j.ekwalla@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:44:03Z,g.owona@msb.example,Office 365 Exchange Online,198.51.100.22,"Bafoussam, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:44:18Z,l.muma@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:45:45Z,g.nkoulou@msb.example,Office 365 Exchange Online,198.51.100.29,"Ebolowa, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:46:01Z,e.simo@msb.example,SharePoint Online,198.51.100.161,"Limbe, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:46:28Z,s.onana@msb.example,Office 365 Exchange Online,198.51.100.162,"Kumba, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:46:32Z,t.ntamack@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:47:16Z,e.ewondo@msb.example,Office 365 Exchange Online,198.51.100.26,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:47:25Z,t.fokou@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:47:54Z,s.simo@msb.example,SharePoint Online,198.51.100.41,"Yaounde, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:48:13Z,g.nkwenti@msb.example,Office 365 Exchange Online,198.51.100.29,"Ebolowa, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:48:29Z,n.meka@msb.example,SharePoint Online,198.51.100.162,"Kumba, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:49:01Z,e.simo@msb.example,Office 365 Exchange Online,198.51.100.161,"Limbe, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T09:49:47Z,q.ewane@msb.example,SharePoint Online,198.51.100.41,"Yaounde, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:51:06Z,p.kenne@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:52:58Z,d.owona@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:54:04Z,j.ewane@msb.example,Office 365 Exchange Online,198.51.100.38,"Nkongsamba, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:55:09Z,c.kenne@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:55:58Z,l.nana@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T09:56:44Z,n.bate@msb.example,Microsoft Teams,198.51.100.163,"Buea, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:01:18Z,i.onana@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:02:31Z,h.belinga@msb.example,SharePoint Online,198.51.100.163,"Buea, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:03:01Z,f.tchoua@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:04:01Z,e.yomba@msb.example,Office 365 Exchange Online,198.51.100.162,"Kumba, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:05:03Z,d.atangana@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:06:24Z,i.noah@msb.example,SharePoint Online,198.51.100.37,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:07:20Z,a.ekane@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:08:19Z,u.fokou@msb.example,Office 365 Exchange Online,198.51.100.24,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:08:32Z,r.nfor@msb.example,Office 365 Exchange Online,198.51.100.39,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:09:31Z,h.belinga@msb.example,Office 365 Exchange Online,198.51.100.163,"Buea, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:10:16Z,t.fokou@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:10:29Z,h.ngo@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:10:29Z,m.tita@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:11:49Z,i.belinga@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:11:54Z,m.bessala@msb.example,Office 365 Exchange Online,198.51.100.21,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:11:59Z,f.ewane@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:15:48Z,y.wirba@msb.example,Office 365 Exchange Online,198.51.100.37,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:16:10Z,d.atangana@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:16:51Z,s.kenne@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:20:01Z,r.nfor@msb.example,Office 365 Exchange Online,198.51.100.39,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:22:00Z,o.lobe@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:23:55Z,m.ekane@msb.example,Office 365 Exchange Online,198.51.100.35,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:24:03Z,n.ndjock@msb.example,SharePoint Online,198.51.100.29,"Ebolowa, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:26:22Z,s.moukoko@msb.example,Office 365 Exchange Online,198.51.100.25,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:29:17Z,f.wamba@msb.example,SharePoint Online,198.51.100.42,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:31:44Z,a.ayuk@msb.example,SharePoint Online,198.51.100.23,"Bamenda, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:32:21Z,h.wirba@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:32:37Z,s.ayuk@msb.example,SharePoint Online,198.51.100.42,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:32:45Z,adm.s.tchinda@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA01 - Require MFA for admins; success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:36:05Z,k.onana@msb.example,Office 365 Exchange Online,198.51.100.28,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:37:51Z,s.nfor@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:38:51Z,n.awa@msb.example,Office 365 Exchange Online,198.51.100.26,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:39:26Z,w.atangana@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:40:29Z,z.atangana@msb.example,SharePoint Online,198.51.100.41,"Yaounde, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:42:38Z,z.atangana@msb.example,Office 365 Exchange Online,198.51.100.41,"Yaounde, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:43:23Z,f.abena@msb.example,SharePoint Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:44:17Z,q.kuete@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:44:50Z,w.fomena@msb.example,Office 365 Exchange Online,198.51.100.161,"Limbe, CM",failure 53003,none,failure: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:47:38Z,w.atangana@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:49:33Z,p.bessala@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:49:33Z,v.fokou@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:49:37Z,d.ndi@msb.example,Microsoft Teams,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:51:46Z,adm.r.mbida@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:52:02Z,g.owona@msb.example,Microsoft Teams,198.51.100.22,"Bafoussam, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:52:05Z,d.ekane@msb.example,Office 365 Exchange Online,198.51.100.38,"Nkongsamba, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:55:34Z,r.nkoulou@msb.example,Microsoft Teams,198.51.100.25,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:55:35Z,m.ndi@msb.example,Office 365 Exchange Online,198.51.100.35,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients
+2026-12-07T10:56:55Z,t.din@msb.example,SharePoint Online,198.51.100.28,"Douala, CM",success,single_factor,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:59:25Z,a.ayuk@msb.example,Office 365 Exchange Online,198.51.100.23,"Bamenda, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Browser
+2026-12-07T10:59:31Z,d.wamba@msb.example,Office 365 Exchange Online,198.51.100.10,"Douala, CM",success,mfa,success: CA04 - Block sign-ins outside MSB networks,Mobile Apps and Desktop clients

@@ -1,0 +1,8 @@
+# DNS change log, ticket SNC-CHG-2027-0006 (times in UTC)
+2027-01-09 planned   api.nkwen.example TTL 86400 -> 300 at the hosted provider        owner: Nkwen HQ IT
+2027-01-09T09:20:00Z internal zone: serial 2027010901 on nkt-dns01, copied to nkt-dns02 (new monitoring record)
+2027-01-16T11:10:00Z hosted provider: api.nkwen.example TTL 86400 -> 300 saved        note: "done today, forgot last week, sorry"
+2027-01-17T00:26:40Z internal zone: api.nkwen.example -> nkt-prod-alb, TTL 300, serial 2027011701 on nkt-dns01
+2027-01-17T00:27:55Z hosted provider: api.nkwen.example A 192.0.2.71 -> CNAME nkt-prod-alb
+2027-01-17T00:38:30Z checked from the Sanaga office and from a phone in Douala: new address on both
+2027-01-17T00:55:00Z ordering opened in AWS

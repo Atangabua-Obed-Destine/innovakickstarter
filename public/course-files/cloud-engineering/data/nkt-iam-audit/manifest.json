@@ -1,0 +1,116 @@
+{
+ "id": "nkt-iam-audit",
+ "title": "Nkwen Traders IAM roster (10 Dec 2026)",
+ "description": "FICTIONAL export of the IAM users, attached policies and access keys of the Nkwen Traders AWS account 444455556666, taken on 2026-12-10.",
+ "tables": [
+  {
+   "name": "iam_users",
+   "file": "iam_users.csv",
+   "rows": 11,
+   "description": "One row per IAM user. Empty groups = the user is in no group.",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "IAM user name"
+    },
+    {
+     "name": "groups",
+     "type": "TEXT",
+     "description": "groups, separated by ; (empty if none)"
+    },
+    {
+     "name": "mfa",
+     "type": "TEXT",
+     "description": "yes if an MFA device is set up"
+    },
+    {
+     "name": "console",
+     "type": "TEXT",
+     "description": "yes if the user has a console password"
+    },
+    {
+     "name": "last_login",
+     "type": "TEXT",
+     "description": "last console sign-in date (UTC), empty if never or no console"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "date the user was created"
+    }
+   ]
+  },
+  {
+   "name": "iam_policies",
+   "file": "iam_policies.csv",
+   "rows": 13,
+   "description": "One row per policy attached to a user, group or role. document_json is the policy text.",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id"
+    },
+    {
+     "name": "principal",
+     "type": "TEXT",
+     "description": "who it is attached to: user/<name>, group/<name> or role/<name>"
+    },
+    {
+     "name": "policy_name",
+     "type": "TEXT",
+     "description": "policy name"
+    },
+    {
+     "name": "document_json",
+     "type": "TEXT",
+     "description": "the policy document (JSON)"
+    }
+   ]
+  },
+  {
+   "name": "access_keys",
+   "file": "access_keys.csv",
+   "rows": 9,
+   "description": "One row per access key. Key ids are masked.",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "IAM user that owns the key"
+    },
+    {
+     "name": "key_id_masked",
+     "type": "TEXT",
+     "description": "access key id, masked"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "Active or Inactive"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "date the key was created"
+    },
+    {
+     "name": "last_used",
+     "type": "TEXT",
+     "description": "date the key was last used (empty = never)"
+    }
+   ]
+  }
+ ]
+}

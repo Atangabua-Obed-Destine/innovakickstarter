@@ -1,0 +1,30 @@
+# The agent API Deployment. Finish the TODOs, then run:  python -m unittest tests.test_manifests
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-api
+  namespace: mungocash
+  labels:
+    app: agent-api
+spec:
+  # TODO 1: run 2 copies (replicas).
+  selector:
+    matchLabels:
+      app: agent-api
+  template:
+    metadata:
+      labels:
+        # TODO 2: the pod label. It must be the same as the selector above, or the Deployment is refused.
+        app: CHANGE-ME
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: agent-api
+          # TODO 3: the image you built, with its exact tag (never "latest").
+          image: CHANGE-ME
+          ports:
+            - name: http
+              containerPort: 8080
+          # TODO 4: a readinessProbe on /ready and a livenessProbe on /health (both httpGet, port: http).
+          # TODO 5: resources: requests cpu 100m and memory 64Mi; limits memory 128Mi.

@@ -1,0 +1,49 @@
+---
+# site.yml: the Sanaga Cloud baseline for BHH application servers.
+# Run:   ansible-playbook site.yml           (apply)
+#        ansible-playbook site.yml --check --diff   (dry run: what WOULD change?)
+- name: Sanaga baseline for BHH app servers
+  hosts: bhh_app
+  become: false
+  tasks:
+    - name: Install baseline packages
+      ansible.builtin.apt:
+        name:
+          - unattended-upgrades
+          - logrotate
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Ops group exists
+      ansible.builtin.group:
+        name: ops
+        state: present
+
+    # TODO 1: a task "Ops Desk user exists" with ansible.builtin.user:
+    #         name opsdesk, group ops, shell /bin/bash, create_home true
+
+    - name: Baseline folder exists
+      ansible.builtin.file:
+        path: /etc/sanaga
+        state: directory
+        mode: "0755"
+
+    # TODO 2: a task "Baseline settings file" with ansible.builtin.copy that writes
+    #         /etc/sanaga/baseline.conf (mode "0644") containing exactly these three lines:
+    #           timezone=UTC
+    #           owner={{ baseline_owner }}
+    #           patch_day=tuesday
+
+    - name: Login message
+      ansible.builtin.copy:
+        dest: /etc/motd
+        mode: "0644"
+        content: |
+          {{ inventory_hostname }} - Bamenda Hillside Hospital. Managed by Ansible (Sanaga Cloud).
+          Manual changes will be overwritten. Ticket first: SNC-OPS / SNC-CHG.
+
+    # TODO 3: a task "Automatic security updates are on" with ansible.builtin.copy that writes
+    #         /etc/apt/apt.conf.d/20auto-upgrades with the two lines:
+    #           APT::Periodic::Update-Package-Lists "1";
+    #           APT::Periodic::Unattended-Upgrade "1";

@@ -1,0 +1,12 @@
+account_id,user,groups,mfa,console,last_login,created
+444455556666,b.asong,admins,yes,yes,2026-12-09,2024-03-11
+444455556666,j.tabe,ops-engineers,yes,yes,2026-12-09,2024-05-20
+444455556666,c.tanyi,developers,no,yes,2026-12-08,2025-02-03
+444455556666,e.ngum,analysts,yes,yes,2026-12-04,2025-06-10
+444455556666,m.fon,developers,no,yes,2026-11-14,2025-01-15
+444455556666,s.mbah,developers,yes,yes,2026-12-07,2025-09-01
+444455556666,k.tabi,developers,no,yes,2026-12-09,2026-11-10
+444455556666,ci-github,,no,no,,2024-08-19
+444455556666,backup-agent,,no,no,,2024-03-12
+444455556666,test-user1,admins,no,yes,2024-04-02,2024-03-11
+444455556666,powerbi-reader,,no,no,,2025-03-01

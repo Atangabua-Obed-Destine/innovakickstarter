@@ -1,0 +1,30 @@
+account_id,sg_id,sg_name,direction,protocol,port_from,port_to,source,description,used_90d
+444455556666,sg-0b7d2f4c6e8a01b23,nkt-stg-alb,inbound,tcp,443,443,0.0.0.0/0,HTTPS from testers and the public preview,1
+444455556666,sg-0b7d2f4c6e8a01b23,nkt-stg-alb,inbound,tcp,80,80,0.0.0.0/0,HTTP redirect to HTTPS,1
+444455556666,sg-0b7d2f4c6e8a01b23,nkt-stg-alb,outbound,all,,,0.0.0.0/0,,1
+444455556666,sg-0a6c1e3b5d7f90a12,nkt-stg-web,inbound,tcp,80,80,sg-0b7d2f4c6e8a01b23,HTTP from staging ALB,1
+444455556666,sg-0a6c1e3b5d7f90a12,nkt-stg-web,inbound,tcp,22,22,0.0.0.0/0,ssh,1
+444455556666,sg-0a6c1e3b5d7f90a12,nkt-stg-web,inbound,tcp,22,22,198.51.100.24/32,SSH from Sanaga office,1
+444455556666,sg-0a6c1e3b5d7f90a12,nkt-stg-web,inbound,tcp,8080,8080,0.0.0.0/0,test laravel serve - Thierry,0
+444455556666,sg-0a6c1e3b5d7f90a12,nkt-stg-web,inbound,tcp,443,443,sg-0b7d2f4c6e8a01b23,HTTPS from staging ALB,0
+444455556666,sg-0a6c1e3b5d7f90a12,nkt-stg-web,inbound,tcp,443,443,sg-0b7d2f4c6e8a01b23,HTTPS from ALB (copy),0
+444455556666,sg-0a6c1e3b5d7f90a12,nkt-stg-web,inbound,icmp,,,0.0.0.0/0,ping,1
+444455556666,sg-0a6c1e3b5d7f90a12,nkt-stg-web,outbound,all,,,0.0.0.0/0,,1
+444455556666,sg-0c8e3a5d7f9b12c34,nkt-stg-db,inbound,tcp,3306,3306,sg-0a6c1e3b5d7f90a12,MySQL from staging web,1
+444455556666,sg-0c8e3a5d7f9b12c34,nkt-stg-db,inbound,tcp,3306,3306,0.0.0.0/0,temp - Esther laptop for report test,1
+444455556666,sg-0c8e3a5d7f9b12c34,nkt-stg-db,inbound,tcp,3306,3306,10.20.0.0/16,MySQL from Bamenda office over VPN,0
+444455556666,sg-0c8e3a5d7f9b12c34,nkt-stg-db,inbound,tcp,22,22,0.0.0.0/0,,1
+444455556666,sg-0c8e3a5d7f9b12c34,nkt-stg-db,outbound,all,,,0.0.0.0/0,,1
+444455556666,sg-0d9f4b6e8a0c23d45,nkt-stg-cache,inbound,tcp,6379,6379,sg-0a6c1e3b5d7f90a12,Redis from staging web,1
+444455556666,sg-0d9f4b6e8a0c23d45,nkt-stg-cache,inbound,all,,,0.0.0.0/0,debug - remove after test,1
+444455556666,sg-0d9f4b6e8a0c23d45,nkt-stg-cache,outbound,all,,,0.0.0.0/0,,1
+444455556666,sg-0e0a5c7f9b1d34e56,launch-wizard-3,inbound,tcp,3389,3389,0.0.0.0/0,,0
+444455556666,sg-0e0a5c7f9b1d34e56,launch-wizard-3,inbound,tcp,22,22,0.0.0.0/0,,0
+444455556666,sg-0e0a5c7f9b1d34e56,launch-wizard-3,outbound,all,,,0.0.0.0/0,,0
+444455556666,sg-0f1b6d8a0c2e45f67,nkt-stg-ci-runner,inbound,tcp,22,22,203.0.113.10/32,SSH from Nkwen HQ,0
+444455556666,sg-0f1b6d8a0c2e45f67,nkt-stg-ci-runner,inbound,tcp,9000,9000,0.0.0.0/0,portainer,1
+444455556666,sg-0f1b6d8a0c2e45f67,nkt-stg-ci-runner,outbound,all,,,0.0.0.0/0,,1
+444455556666,sg-0a2c7e9b1d3f56a78,nkt-stg-monitoring,inbound,tcp,3000,3000,198.51.100.24/32,Grafana from Sanaga office,1
+444455556666,sg-0a2c7e9b1d3f56a78,nkt-stg-monitoring,inbound,tcp,9090,9090,sg-0a6c1e3b5d7f90a12,Prometheus scrape (wrong direction?),0
+444455556666,sg-0a2c7e9b1d3f56a78,nkt-stg-monitoring,inbound,tcp,9100,9100,0.0.0.0/0,node exporter,1
+444455556666,sg-0a2c7e9b1d3f56a78,nkt-stg-monitoring,outbound,all,,,0.0.0.0/0,,1

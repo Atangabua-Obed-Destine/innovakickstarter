@@ -1,0 +1,50 @@
+# TODO: Terraform in the pipeline. Finish the plan job, then add the apply job (see the lesson).
+name: Terraform
+
+on:
+  pull_request:
+    paths: ["infra/**", ".github/workflows/terraform.yml"]
+  push:
+    branches: [main]
+    paths: ["infra/**", ".github/workflows/terraform.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two Terraform jobs on the same branch at the same time.
+concurrency:
+  group: terraform-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  TF_IN_AUTOMATION: "true"
+  TF_VAR_environment: dev
+  TF_VAR_owner: ${{ github.repository_owner }}
+  TF_VAR_promo_admin_token: ${{ secrets.PROMO_ADMIN_TOKEN }}
+
+defaults:
+  run:
+    shell: bash
+    working-directory: infra
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write # to post the plan as a comment
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      # TODO 1: terraform fmt -check -recursive   (fails when a file is not formatted)
+      # TODO 2: terraform init -input=false   then   terraform validate   then   terraform test
+      # TODO 3: terraform plan -input=false -no-color -out=tfplan, saved to plan.txt with tee
+      # TODO 4: on pull requests only, post the end of plan.txt as a comment with "gh pr comment" (GH_TOKEN = github.token)
+
+  # TODO 5: an "apply" job that needs "plan", runs only on a push to main, uses the GitHub environment "dev"
+  #         (approval gate), applies, runs a smoke test with curl on the promo_url output, and ALWAYS destroys at the end.

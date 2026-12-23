@@ -1,0 +1,55 @@
+{
+ "id": "snc-patch-december",
+ "title": "Sanaga Cloud: patch compliance for Nkwen Traders and Bamenda Hillside Hospital, 14 Dec 2026",
+ "description": "AWS Systems Manager Patch Manager compliance for 40 managed servers on Monday 14 December 2026 at 08:00 UTC. i-... = EC2 server in Nkwen's AWS account (af-south-1); mi-... = a server outside AWS registered as a hybrid managed node (Nkwen HQ in Bamenda, the branches, and the hospital). Internet-facing servers (reachable from the internet on port 22 or 443): nkt-sftp01 (supplier file drop, SFTP on port 22), nkt-jump01 (old jump server, SSH), nkt-shop01 (old shop server in Bamenda, web), bhh-portal01 (patient portal, web), bhh-vpn01 (hospital VPN gateway). Fictional training data.",
+ "tables": [
+  {
+   "name": "patch_compliance",
+   "file": "patch_compliance.csv",
+   "rows": 40,
+   "description": "One row per managed server (snapshot 2026-12-14 08:00 UTC).",
+   "columns": [
+    {
+     "name": "instance_id",
+     "type": "TEXT",
+     "description": "Systems Manager managed node id: i-... for EC2 servers, mi-... for servers outside AWS (hybrid)"
+    },
+    {
+     "name": "name",
+     "type": "TEXT",
+     "description": "Server name (Name tag)"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "Client code: NKT or BHH"
+    },
+    {
+     "name": "os",
+     "type": "TEXT",
+     "description": "Operating system"
+    },
+    {
+     "name": "missing_critical",
+     "type": "INTEGER",
+     "description": "Missing updates classified Critical"
+    },
+    {
+     "name": "missing_security",
+     "type": "INTEGER",
+     "description": "Missing updates classified Security (includes the critical ones)"
+    },
+    {
+     "name": "last_patched",
+     "type": "TEXT",
+     "description": "Date of the last successful patch run (YYYY-MM-DD, UTC)"
+    },
+    {
+     "name": "reboot_pending",
+     "type": "INTEGER",
+     "description": "1 if updates are installed but the server still needs a reboot, else 0"
+    }
+   ]
+  }
+ ]
+}

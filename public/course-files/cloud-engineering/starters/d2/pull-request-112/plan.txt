@@ -1,0 +1,85 @@
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_db_instance.reporting will be destroyed
+  # (because aws_db_instance.reporting is not in configuration)
+  - resource "aws_db_instance" "reporting" {
+      - allocated_storage       = 100 -> null
+      - backup_retention_period = 14 -> null
+      - deletion_protection     = false -> null
+      - engine                  = "mysql" -> null
+      - identifier              = "mgc-prod-reporting" -> null
+      - publicly_accessible     = false -> null
+      - storage_encrypted       = true -> null
+        # (more attributes hidden)
+    }
+
+  # aws_db_instance.reporting_db will be created
+  + resource "aws_db_instance" "reporting_db" {
+      + allocated_storage       = 100
+      + backup_retention_period = 14
+      + deletion_protection     = false
+      + engine                  = "mysql"
+      + identifier              = "mgc-prod-reporting-db"
+      + instance_class          = "db.t4g.medium"
+      + password                = (sensitive value)
+      + publicly_accessible     = true
+      + skip_final_snapshot     = true
+      + storage_encrypted       = true
+      + username                = "report_admin"
+        # (more attributes: known after apply)
+    }
+
+  # aws_s3_bucket.finance_export will be created
+  + resource "aws_s3_bucket" "finance_export" {
+      + bucket        = "mgc-finance-export-prod-777788889999"
+      + force_destroy = false
+      + id            = (known after apply)
+    }
+
+  # aws_s3_bucket_public_access_block.finance_export will be created
+  + resource "aws_s3_bucket_public_access_block" "finance_export" {
+      + block_public_acls       = true
+      + block_public_policy     = false
+      + bucket                  = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = false
+    }
+
+  # aws_s3_bucket_versioning.finance_export will be created
+  + resource "aws_s3_bucket_versioning" "finance_export" {
+      + bucket = (known after apply)
+
+      + versioning_configuration {
+          + status = "Enabled"
+        }
+    }
+
+  # aws_security_group.reporting will be updated in-place
+  ~ resource "aws_security_group" "reporting" {
+        id   = "sg-06c2d8f4a1b97e350"
+        name = "mgc-prod-reporting"
+      ~ tags = {
+          + "Name"        = "mgc-prod-reporting"
+            "client"      = "mgc"
+            # (3 unchanged elements hidden)
+        }
+        # (more attributes hidden)
+    }
+
+  # aws_vpc_security_group_ingress_rule.finance_home will be created
+  + resource "aws_vpc_security_group_ingress_rule" "finance_home" {
+      + cidr_ipv4         = "0.0.0.0/0"
+      + description       = "MySQL for finance"
+      + from_port         = 3306
+      + ip_protocol       = "tcp"
+      + security_group_id = "sg-06c2d8f4a1b97e350"
+      + to_port           = 3306
+    }
+
+Plan: 5 to add, 1 to change, 1 to destroy.

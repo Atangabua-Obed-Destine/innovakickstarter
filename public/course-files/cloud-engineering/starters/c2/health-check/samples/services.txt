@@ -1,0 +1,5 @@
+nginx inactive
+php8.3-fpm active
+mysql active
+ssh active
+cron active

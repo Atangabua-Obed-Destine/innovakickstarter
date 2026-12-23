@@ -1,0 +1,332 @@
+{
+ "id": "nkt-iam-basics",
+ "version": 1,
+ "title": "Nkwen Traders: proposed IAM design v1 - who can do what?",
+ "description": "FICTIONAL. The IAM design Sanaga proposed for the Nkwen account before the migration. Pick a principal, an action, a resource and the request context, then press Check. Read which statement decided.",
+ "account": "444455556666",
+ "policies": {
+  "AdministratorAccess": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": "*",
+     "Resource": "*"
+    }
+   ]
+  },
+  "DevelopersAccess": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "ReadEc2",
+     "Effect": "Allow",
+     "Action": [
+      "ec2:Describe*"
+     ],
+     "Resource": "*"
+    },
+    {
+     "Sid": "StartStopDevOnly",
+     "Effect": "Allow",
+     "Action": [
+      "ec2:StartInstances",
+      "ec2:StopInstances",
+      "ec2:RebootInstances"
+     ],
+     "Resource": "arn:aws:ec2:af-south-1:444455556666:instance/*",
+     "Condition": {
+      "StringEquals": {
+       "aws:ResourceTag/env": "dev"
+      }
+     }
+    },
+    {
+     "Sid": "ReadShopAssets",
+     "Effect": "Allow",
+     "Action": [
+      "s3:GetObject",
+      "s3:ListBucket"
+     ],
+     "Resource": [
+      "arn:aws:s3:::nkt-shop-assets-444455556666",
+      "arn:aws:s3:::nkt-shop-assets-444455556666/*"
+     ]
+    },
+    {
+     "Sid": "ReadLogs",
+     "Effect": "Allow",
+     "Action": [
+      "logs:Describe*",
+      "logs:Get*",
+      "logs:FilterLogEvents"
+     ],
+     "Resource": "*"
+    }
+   ]
+  },
+  "AnalyticsReports": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "ListReports",
+     "Effect": "Allow",
+     "Action": "s3:ListBucket",
+     "Resource": "arn:aws:s3:::nkt-reports-444455556666"
+    },
+    {
+     "Sid": "ReadMonthlyReports",
+     "Effect": "Allow",
+     "Action": "s3:GetObject",
+     "Resource": "arn:aws:s3:::nkt-reports-444455556666/monthly/*"
+    }
+   ]
+  },
+  "ShopAssetsRead": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "ReadAssets",
+     "Effect": "Allow",
+     "Action": "s3:GetObject",
+     "Resource": "arn:aws:s3:::nkt-shop-assets-444455556666/*"
+    }
+   ]
+  },
+  "RequireMfa": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "DenyAllWithoutMfa",
+     "Effect": "Deny",
+     "NotAction": [
+      "iam:ChangePassword",
+      "iam:GetUser",
+      "iam:ListMFADevices",
+      "iam:ListVirtualMFADevices",
+      "iam:EnableMFADevice",
+      "iam:CreateVirtualMFADevice",
+      "sts:GetSessionToken"
+     ],
+     "Resource": "*",
+     "Condition": {
+      "BoolIfExists": {
+       "aws:MultiFactorAuthPresent": "false"
+      }
+     }
+    }
+   ]
+  },
+  "ProtectAuditTrail": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "ProtectTrail",
+     "Effect": "Deny",
+     "Action": [
+      "cloudtrail:StopLogging",
+      "cloudtrail:DeleteTrail",
+      "cloudtrail:UpdateTrail",
+      "cloudtrail:PutEventSelectors"
+     ],
+     "Resource": "*"
+    }
+   ]
+  },
+  "ContractorPoc": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "PocWork",
+     "Effect": "Allow",
+     "Action": [
+      "ec2:*",
+      "s3:*",
+      "iam:PassRole"
+     ],
+     "Resource": "*"
+    }
+   ]
+  },
+  "ContractorBoundary": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "ContractorLimits",
+     "Effect": "Allow",
+     "Action": [
+      "ec2:*",
+      "s3:Get*",
+      "s3:List*"
+     ],
+     "Resource": "*"
+    }
+   ]
+  }
+ },
+ "groups": [
+  {
+   "name": "all-staff",
+   "policies": [
+    "RequireMfa",
+    "ProtectAuditTrail"
+   ]
+  },
+  {
+   "name": "admins",
+   "policies": [
+    "AdministratorAccess"
+   ]
+  },
+  {
+   "name": "developers",
+   "policies": [
+    "DevelopersAccess"
+   ]
+  },
+  {
+   "name": "analysts",
+   "policies": [
+    "AnalyticsReports"
+   ]
+  }
+ ],
+ "principals": [
+  {
+   "name": "b.asong",
+   "type": "user",
+   "groups": [
+    "all-staff",
+    "admins"
+   ],
+   "policies": [],
+   "boundary": null
+  },
+  {
+   "name": "s.mbah",
+   "type": "user",
+   "groups": [
+    "all-staff",
+    "developers"
+   ],
+   "policies": [],
+   "boundary": null
+  },
+  {
+   "name": "e.ngum",
+   "type": "user",
+   "groups": [
+    "all-staff",
+    "analysts"
+   ],
+   "policies": [],
+   "boundary": null
+  },
+  {
+   "name": "k.tabi",
+   "type": "user",
+   "groups": [
+    "all-staff",
+    "developers"
+   ],
+   "policies": [
+    "ContractorPoc"
+   ],
+   "boundary": "ContractorBoundary"
+  },
+  {
+   "name": "nkt-web-ec2-role",
+   "type": "role",
+   "groups": [],
+   "policies": [
+    "ShopAssetsRead"
+   ],
+   "trust": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Effect": "Allow",
+      "Principal": {
+       "Service": "ec2.amazonaws.com"
+      },
+      "Action": "sts:AssumeRole"
+     }
+    ]
+   }
+  }
+ ],
+ "resource_policies": {
+  "arn:aws:s3:::nkt-promo-444455556666": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "PublicReadPromo",
+     "Effect": "Allow",
+     "Principal": "*",
+     "Action": "s3:GetObject",
+     "Resource": "arn:aws:s3:::nkt-promo-444455556666/*"
+    }
+   ]
+  },
+  "arn:aws:s3:::nkt-backups-444455556666": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "DenyDeleteBackups",
+     "Effect": "Deny",
+     "Principal": "*",
+     "Action": [
+      "s3:DeleteObject",
+      "s3:DeleteObjectVersion"
+     ],
+     "Resource": "arn:aws:s3:::nkt-backups-444455556666/*"
+    }
+   ]
+  }
+ },
+ "suggest": {
+  "actions": [
+   "ec2:DescribeInstances",
+   "ec2:StartInstances",
+   "ec2:StopInstances",
+   "ec2:TerminateInstances",
+   "s3:GetObject",
+   "s3:PutObject",
+   "s3:DeleteObject",
+   "s3:ListBucket",
+   "cloudtrail:StopLogging",
+   "iam:CreateUser"
+  ],
+  "resources": [
+   "*",
+   "arn:aws:ec2:af-south-1:444455556666:instance/i-0a3f5c1e9b2d40011",
+   "arn:aws:ec2:af-south-1:444455556666:instance/i-0b7e2d4f6a8c10022",
+   "arn:aws:s3:::nkt-promo-444455556666/index.html",
+   "arn:aws:s3:::nkt-shop-assets-444455556666/products/zz-0001-cooking-oil-5l.jpg",
+   "arn:aws:s3:::nkt-shop-assets-444455556666/products/new-item.jpg",
+   "arn:aws:s3:::nkt-backups-444455556666/mysql/nkt-shop-2026-12-07.sql.gz",
+   "arn:aws:s3:::nkt-reports-444455556666/monthly/2026-11-sales.csv",
+   "arn:aws:s3:::nkt-reports-444455556666/quarterly/2026-q3-sales.csv",
+   "arn:aws:s3:::nkt-reports-444455556666/hr/salaries-2026.csv",
+   "arn:aws:cloudtrail:af-south-1:444455556666:trail/nkt-main-trail"
+  ],
+  "context": {
+   "aws:MultiFactorAuthPresent": [
+    "true",
+    "false"
+   ],
+   "aws:ResourceTag/env": [
+    "dev",
+    "staging",
+    "prod"
+   ],
+   "aws:RequestedRegion": [
+    "af-south-1",
+    "us-east-1"
+   ]
+  }
+ },
+ "editable": [
+  "AnalyticsReports"
+ ]
+}

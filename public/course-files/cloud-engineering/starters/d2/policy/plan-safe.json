@@ -1,0 +1,140 @@
+{
+ "format_version": "1.2",
+ "terraform_version": "1.17.3",
+ "resource_changes": [
+  {
+   "address": "aws_db_instance.reporting",
+   "mode": "managed",
+   "type": "aws_db_instance",
+   "name": "reporting",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "identifier": "mgc-prod-reporting",
+     "engine": "mysql",
+     "engine_version": "8.4",
+     "instance_class": "db.t4g.medium",
+     "allocated_storage": 100,
+     "username": "report_admin",
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "backup_retention_period": 14,
+     "deletion_protection": false,
+     "skip_final_snapshot": false,
+     "tags": {
+      "client": "mgc",
+      "environment": "prod",
+      "owner": "data-team",
+      "managed_by": "terraform"
+     }
+    },
+    "after": {
+     "identifier": "mgc-prod-reporting",
+     "engine": "mysql",
+     "engine_version": "8.4",
+     "instance_class": "db.t4g.medium",
+     "allocated_storage": 100,
+     "username": "report_admin",
+     "publicly_accessible": false,
+     "storage_encrypted": true,
+     "backup_retention_period": 14,
+     "deletion_protection": false,
+     "skip_final_snapshot": false,
+     "tags": {
+      "client": "mgc",
+      "environment": "prod",
+      "owner": "data-team",
+      "managed_by": "terraform"
+     }
+    }
+   }
+  },
+  {
+   "address": "aws_s3_bucket.finance_export",
+   "mode": "managed",
+   "type": "aws_s3_bucket",
+   "name": "finance_export",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "bucket": "mgc-finance-export-prod-777788889999",
+     "force_destroy": false,
+     "tags": {
+      "client": "mgc",
+      "environment": "prod",
+      "owner": "data-team",
+      "managed_by": "terraform"
+     }
+    }
+   }
+  },
+  {
+   "address": "aws_s3_bucket_public_access_block.finance_export",
+   "mode": "managed",
+   "type": "aws_s3_bucket_public_access_block",
+   "name": "finance_export",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "block_public_acls": true,
+     "block_public_policy": true,
+     "ignore_public_acls": true,
+     "restrict_public_buckets": true
+    }
+   }
+  },
+  {
+   "address": "aws_vpc_security_group_ingress_rule.lb_https",
+   "mode": "managed",
+   "type": "aws_vpc_security_group_ingress_rule",
+   "name": "lb_https",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "cidr_ipv4": "0.0.0.0/0",
+     "description": "HTTPS from the internet",
+     "from_port": 443,
+     "to_port": 443,
+     "ip_protocol": "tcp",
+     "tags": null
+    }
+   }
+  },
+  {
+   "address": "aws_vpc_security_group_ingress_rule.finance_vpn",
+   "mode": "managed",
+   "type": "aws_vpc_security_group_ingress_rule",
+   "name": "finance_vpn",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "cidr_ipv4": "10.150.0.0/24",
+     "description": "MySQL for finance over the VPN",
+     "from_port": 3306,
+     "to_port": 3306,
+     "ip_protocol": "tcp",
+     "tags": null
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# TODO 8: ONE command that brings everything up:  ./up
+#  - stop with a clear message if TF_VAR_owner, TF_VAR_db_password or TF_VAR_db_root_password is not set
+#  - set the fake moto credentials (testing/testing) and check that moto answers on 127.0.0.1:5000
+#  - terraform init, then terraform apply without questions, then print the /health answer
+set -euo pipefail

@@ -1,0 +1,91 @@
+job_id,client,resource,started,finished,status,size_gb,message
+ghef-1101-001,GHEF,ghef-donors-db,2026-11-01T01:01:45Z,2026-11-01T01:42:32Z,COMPLETED,18.42,Backup completed.
+ghef-1101-002,GHEF,vol-0a9e0f000000101,2026-11-01T01:03:58Z,2026-11-01T01:15:06Z,COMPLETED,6.22,Backup completed.
+ghef-1101-003,GHEF,ghef-photos-111122223333,2026-11-01T01:03:59Z,2026-11-01T01:30:19Z,COMPLETED,41.06,Backup completed.
+ghef-1102-005,GHEF,vol-0a9e0f000000101,2026-11-02T01:00:09Z,2026-11-02T01:11:08Z,COMPLETED,6.22,Backup completed.
+ghef-1102-004,GHEF,ghef-donors-db,2026-11-02T01:04:59Z,2026-11-02T01:42:52Z,COMPLETED,18.5,Backup completed.
+ghef-1102-006,GHEF,ghef-photos-111122223333,2026-11-02T01:07:33Z,2026-11-02T01:34:44Z,COMPLETED,41.38,Backup completed.
+ghef-1103-009,GHEF,ghef-photos-111122223333,2026-11-03T01:00:12Z,2026-11-03T01:22:21Z,COMPLETED,41.61,Backup completed.
+ghef-1103-007,GHEF,ghef-donors-db,2026-11-03T01:01:50Z,2026-11-03T01:41:24Z,COMPLETED,18.52,Backup completed.
+ghef-1103-008,GHEF,vol-0a9e0f000000101,2026-11-03T01:06:43Z,2026-11-03T01:22:19Z,COMPLETED,6.25,Backup completed.
+ghef-1104-012,GHEF,ghef-photos-111122223333,2026-11-04T01:03:07Z,2026-11-04T01:30:09Z,COMPLETED,41.99,Backup completed.
+ghef-1104-011,GHEF,vol-0a9e0f000000101,2026-11-04T01:03:40Z,2026-11-04T01:14:51Z,COMPLETED,6.27,Backup completed.
+ghef-1104-010,GHEF,ghef-donors-db,2026-11-04T01:08:07Z,2026-11-04T01:44:06Z,COMPLETED,18.6,Backup completed.
+ghef-1105-014,GHEF,vol-0a9e0f000000101,2026-11-05T01:05:03Z,2026-11-05T01:18:41Z,COMPLETED,6.27,Backup completed.
+ghef-1105-013,GHEF,ghef-donors-db,2026-11-05T01:06:35Z,2026-11-05T01:43:04Z,COMPLETED,18.7,Backup completed.
+ghef-1105-015,GHEF,ghef-photos-111122223333,2026-11-05T01:06:45Z,2026-11-05T01:32:45Z,COMPLETED,42.21,Backup completed.
+ghef-1106-016,GHEF,ghef-donors-db,2026-11-06T01:06:57Z,2026-11-06T01:42:30Z,COMPLETED,18.7,Backup completed.
+ghef-1106-018,GHEF,ghef-photos-111122223333,2026-11-06T01:08:29Z,2026-11-06T01:30:38Z,COMPLETED,42.51,Backup completed.
+ghef-1106-017,GHEF,vol-0a9e0f000000101,2026-11-06T01:09:03Z,2026-11-06T01:20:35Z,COMPLETED,6.28,Backup completed.
+ghef-1107-020,GHEF,vol-0a9e0f000000101,2026-11-07T01:02:28Z,2026-11-07T09:02:28Z,EXPIRED,0.0,The backup job did not start within the start window (1 hour).
+ghef-1107-021,GHEF,ghef-photos-111122223333,2026-11-07T01:03:00Z,2026-11-07T01:27:59Z,COMPLETED,42.8,Backup completed.
+ghef-1107-019,GHEF,ghef-donors-db,2026-11-07T01:08:15Z,2026-11-07T01:43:58Z,COMPLETED,18.77,Backup completed.
+ghef-1108-024,GHEF,ghef-photos-111122223333,2026-11-08T01:04:51Z,2026-11-08T01:28:25Z,COMPLETED,43.12,Backup completed.
+ghef-1108-023,GHEF,vol-0a9e0f000000101,2026-11-08T01:09:20Z,2026-11-08T01:22:00Z,COMPLETED,6.35,Backup completed.
+ghef-1108-022,GHEF,ghef-donors-db,2026-11-08T01:09:33Z,2026-11-08T01:48:35Z,COMPLETED,18.83,Backup completed.
+ghef-1109-025,GHEF,ghef-donors-db,2026-11-09T01:03:00Z,2026-11-09T01:43:59Z,COMPLETED,18.85,Backup completed.
+ghef-1109-027,GHEF,ghef-photos-111122223333,2026-11-09T01:04:40Z,2026-11-09T01:28:37Z,COMPLETED,43.42,Backup completed.
+ghef-1109-026,GHEF,vol-0a9e0f000000101,2026-11-09T01:09:41Z,2026-11-09T01:22:43Z,COMPLETED,6.35,Backup completed.
+ghef-1110-030,GHEF,ghef-photos-111122223333,2026-11-10T01:02:07Z,2026-11-10T01:27:07Z,COMPLETED,43.72,Backup completed.
+ghef-1110-029,GHEF,vol-0a9e0f000000101,2026-11-10T01:05:45Z,2026-11-10T01:15:48Z,COMPLETED,6.31,Backup completed.
+ghef-1110-028,GHEF,ghef-donors-db,2026-11-10T01:06:53Z,2026-11-10T01:44:31Z,COMPLETED,18.86,Backup completed.
+ghef-1111-033,GHEF,ghef-photos-111122223333,2026-11-11T01:02:14Z,2026-11-11T01:27:15Z,COMPLETED,44.03,Backup completed.
+ghef-1111-032,GHEF,vol-0a9e0f000000101,2026-11-11T01:03:30Z,2026-11-11T01:19:10Z,COMPLETED,6.31,Backup completed.
+ghef-1111-031,GHEF,ghef-donors-db,2026-11-11T01:04:46Z,2026-11-11T01:41:19Z,COMPLETED,18.94,Backup completed.
+ghef-1112-034,GHEF,ghef-donors-db,2026-11-12T01:00:28Z,2026-11-12T01:35:28Z,COMPLETED,19.02,Backup completed.
+ghef-1112-036,GHEF,ghef-photos-111122223333,2026-11-12T01:00:58Z,2026-11-12T01:25:56Z,COMPLETED,44.36,Backup completed.
+ghef-1112-035,GHEF,vol-0a9e0f000000101,2026-11-12T01:02:55Z,2026-11-12T01:14:18Z,COMPLETED,6.32,Backup completed.
+ghef-1113-039,GHEF,ghef-photos-111122223333,2026-11-13T01:04:36Z,2026-11-13T01:28:32Z,COMPLETED,44.65,Backup completed.
+ghef-1113-038,GHEF,vol-0a9e0f000000101,2026-11-13T01:05:30Z,2026-11-13T01:16:43Z,COMPLETED,6.38,Backup completed.
+ghef-1113-037,GHEF,ghef-donors-db,2026-11-13T01:06:10Z,2026-11-13T01:44:58Z,COMPLETED,19.05,Backup completed.
+ghef-1114-042,GHEF,ghef-photos-111122223333,2026-11-14T01:02:24Z,2026-11-14T01:30:27Z,COMPLETED,44.96,Backup completed.
+ghef-1114-041,GHEF,vol-0a9e0f000000101,2026-11-14T01:03:49Z,2026-11-14T01:17:26Z,COMPLETED,6.36,Backup completed.
+ghef-1114-040,GHEF,ghef-donors-db,2026-11-14T01:05:57Z,2026-11-14T01:44:35Z,COMPLETED,19.12,Backup completed.
+ghef-1115-045,GHEF,ghef-photos-111122223333,2026-11-15T01:03:32Z,2026-11-15T01:28:43Z,COMPLETED,45.24,Backup completed.
+ghef-1115-044,GHEF,vol-0a9e0f000000101,2026-11-15T01:03:50Z,2026-11-15T01:17:40Z,COMPLETED,6.37,Backup completed.
+ghef-1115-043,GHEF,ghef-donors-db,2026-11-15T01:06:31Z,2026-11-15T01:41:14Z,COMPLETED,19.18,Backup completed.
+ghef-1116-046,GHEF,ghef-donors-db,2026-11-16T01:01:02Z,2026-11-16T01:40:46Z,COMPLETED,19.2,Backup completed.
+ghef-1116-048,GHEF,ghef-photos-111122223333,2026-11-16T01:01:36Z,2026-11-16T01:28:07Z,COMPLETED,45.6,Backup completed.
+ghef-1116-047,GHEF,vol-0a9e0f000000101,2026-11-16T01:08:36Z,2026-11-16T01:21:46Z,COMPLETED,6.41,Backup completed.
+ghef-1117-050,GHEF,vol-0a9e0f000000101,2026-11-17T01:07:10Z,2026-11-17T01:19:03Z,COMPLETED,6.4,Backup completed.
+ghef-1117-049,GHEF,ghef-donors-db,2026-11-17T01:07:41Z,2026-11-17T01:46:00Z,COMPLETED,19.24,Backup completed.
+ghef-1117-051,GHEF,ghef-photos-111122223333,2026-11-17T01:09:06Z,2026-11-17T01:32:49Z,COMPLETED,45.89,Backup completed.
+ghef-1118-052,GHEF,ghef-donors-db,2026-11-18T01:01:48Z,2026-11-18T01:41:56Z,COMPLETED,19.26,Backup completed.
+ghef-1118-054,GHEF,ghef-photos-111122223333,2026-11-18T01:05:31Z,2026-11-18T01:31:31Z,COMPLETED,46.17,Backup completed.
+ghef-1118-053,GHEF,vol-0a9e0f000000101,2026-11-18T01:07:15Z,2026-11-18T01:19:53Z,COMPLETED,6.42,Backup completed.
+ghef-1119-057,GHEF,ghef-photos-111122223333,2026-11-19T01:05:51Z,2026-11-19T01:32:28Z,COMPLETED,46.5,Backup completed.
+ghef-1119-055,GHEF,ghef-donors-db,2026-11-19T01:06:18Z,2026-11-19T01:06:41Z,FAILED,0.0,Insufficient privileges to perform this action. The backup role GhefBackupRole cannot use KMS key alias/ghef-donors: kms:CreateGrant was denied.
+ghef-1119-056,GHEF,vol-0a9e0f000000101,2026-11-19T01:07:02Z,2026-11-19T01:21:46Z,COMPLETED,6.43,Backup completed.
+ghef-1120-060,GHEF,ghef-photos-111122223333,2026-11-20T01:00:07Z,2026-11-20T01:27:28Z,COMPLETED,46.71,Backup completed.
+ghef-1120-059,GHEF,vol-0a9e0f000000101,2026-11-20T01:07:15Z,2026-11-20T01:18:18Z,COMPLETED,6.46,Backup completed.
+ghef-1120-058,GHEF,ghef-donors-db,2026-11-20T01:07:41Z,2026-11-20T01:08:13Z,FAILED,0.0,Insufficient privileges to perform this action. The backup role GhefBackupRole cannot use KMS key alias/ghef-donors: kms:CreateGrant was denied.
+ghef-1121-062,GHEF,vol-0a9e0f000000101,2026-11-21T01:00:58Z,2026-11-21T01:14:53Z,COMPLETED,6.5,Backup completed.
+ghef-1121-063,GHEF,ghef-photos-111122223333,2026-11-21T01:02:29Z,2026-11-21T01:24:39Z,COMPLETED,47.03,Backup completed.
+ghef-1121-061,GHEF,ghef-donors-db,2026-11-21T01:09:52Z,2026-11-21T01:10:22Z,FAILED,0.0,Insufficient privileges to perform this action. The backup role GhefBackupRole cannot use KMS key alias/ghef-donors: kms:CreateGrant was denied.
+ghef-1122-065,GHEF,vol-0a9e0f000000101,2026-11-22T01:03:06Z,2026-11-22T01:14:43Z,COMPLETED,6.47,Backup completed.
+ghef-1122-064,GHEF,ghef-donors-db,2026-11-22T01:04:14Z,2026-11-22T01:04:35Z,FAILED,0.0,Insufficient privileges to perform this action. The backup role GhefBackupRole cannot use KMS key alias/ghef-donors: kms:CreateGrant was denied.
+ghef-1122-066,GHEF,ghef-photos-111122223333,2026-11-22T01:05:16Z,2026-11-22T01:33:13Z,COMPLETED,47.38,Backup completed.
+ghef-1123-069,GHEF,ghef-photos-111122223333,2026-11-23T01:01:20Z,2026-11-23T01:26:56Z,COMPLETED,47.65,Backup completed.
+ghef-1123-068,GHEF,vol-0a9e0f000000101,2026-11-23T01:08:39Z,2026-11-23T01:17:50Z,COMPLETED,6.43,Backup completed.
+ghef-1123-067,GHEF,ghef-donors-db,2026-11-23T01:09:00Z,2026-11-23T01:09:27Z,FAILED,0.0,Insufficient privileges to perform this action. The backup role GhefBackupRole cannot use KMS key alias/ghef-donors: kms:CreateGrant was denied.
+ghef-1124-072,GHEF,ghef-photos-111122223333,2026-11-24T01:05:46Z,2026-11-24T01:28:53Z,COMPLETED,47.94,Backup completed.
+ghef-1124-071,GHEF,vol-0a9e0f000000101,2026-11-24T01:06:35Z,2026-11-24T01:17:35Z,COMPLETED,6.44,Backup completed.
+ghef-1124-070,GHEF,ghef-donors-db,2026-11-24T01:08:38Z,2026-11-24T01:09:00Z,FAILED,0.0,Insufficient privileges to perform this action. The backup role GhefBackupRole cannot use KMS key alias/ghef-donors: kms:CreateGrant was denied.
+ghef-1125-075,GHEF,ghef-photos-111122223333,2026-11-25T01:02:22Z,2026-11-25T01:26:32Z,COMPLETED,48.29,Backup completed.
+ghef-1125-073,GHEF,ghef-donors-db,2026-11-25T01:04:28Z,2026-11-25T01:04:55Z,FAILED,0.0,Insufficient privileges to perform this action. The backup role GhefBackupRole cannot use KMS key alias/ghef-donors: kms:CreateGrant was denied.
+ghef-1125-074,GHEF,vol-0a9e0f000000101,2026-11-25T01:05:39Z,2026-11-25T01:18:56Z,COMPLETED,6.47,Backup completed.
+ghef-1126-078,GHEF,ghef-photos-111122223333,2026-11-26T01:00:00Z,2026-11-26T01:28:11Z,COMPLETED,48.55,Backup completed.
+ghef-1126-077,GHEF,vol-0a9e0f000000101,2026-11-26T01:08:12Z,2026-11-26T01:23:29Z,COMPLETED,6.48,Backup completed.
+ghef-1126-076,GHEF,ghef-donors-db,2026-11-26T01:09:17Z,2026-11-26T01:09:51Z,FAILED,0.0,Insufficient privileges to perform this action. The backup role GhefBackupRole cannot use KMS key alias/ghef-donors: kms:CreateGrant was denied.
+ghef-1127-079,GHEF,ghef-donors-db,2026-11-27T01:04:31Z,2026-11-27T01:05:07Z,FAILED,0.0,Insufficient privileges to perform this action. The backup role GhefBackupRole cannot use KMS key alias/ghef-donors: kms:CreateGrant was denied.
+ghef-1127-080,GHEF,vol-0a9e0f000000101,2026-11-27T01:06:28Z,2026-11-27T01:18:13Z,COMPLETED,6.54,Backup completed.
+ghef-1127-081,GHEF,ghef-photos-111122223333,2026-11-27T01:07:19Z,2026-11-27T01:35:28Z,COMPLETED,48.83,Backup completed.
+ghef-1128-083,GHEF,vol-0a9e0f000000101,2026-11-28T01:02:28Z,2026-11-28T01:13:26Z,COMPLETED,6.48,Backup completed.
+ghef-1128-082,GHEF,ghef-donors-db,2026-11-28T01:04:51Z,2026-11-28T01:05:20Z,FAILED,0.0,Insufficient privileges to perform this action. The backup role GhefBackupRole cannot use KMS key alias/ghef-donors: kms:CreateGrant was denied.
+ghef-1128-084,GHEF,ghef-photos-111122223333,2026-11-28T01:08:36Z,2026-11-28T01:36:23Z,COMPLETED,49.12,Backup completed.
+ghef-1129-087,GHEF,ghef-photos-111122223333,2026-11-29T01:05:36Z,2026-11-29T01:29:16Z,COMPLETED,49.48,Backup completed.
+ghef-1129-085,GHEF,ghef-donors-db,2026-11-29T01:06:20Z,2026-11-29T01:06:55Z,FAILED,0.0,Insufficient privileges to perform this action. The backup role GhefBackupRole cannot use KMS key alias/ghef-donors: kms:CreateGrant was denied.
+ghef-1129-086,GHEF,vol-0a9e0f000000101,2026-11-29T01:09:41Z,2026-11-29T01:19:48Z,COMPLETED,6.5,Backup completed.
+ghef-1130-088,GHEF,ghef-donors-db,2026-11-30T01:05:14Z,2026-11-30T01:05:38Z,FAILED,0.0,Insufficient privileges to perform this action. The backup role GhefBackupRole cannot use KMS key alias/ghef-donors: kms:CreateGrant was denied.
+ghef-1130-089,GHEF,vol-0a9e0f000000101,2026-11-30T01:05:20Z,2026-11-30T01:18:27Z,COMPLETED,6.52,Backup completed.
+ghef-1130-090,GHEF,ghef-photos-111122223333,2026-11-30T01:06:34Z,2026-11-30T01:34:56Z,COMPLETED,49.73,Backup completed.

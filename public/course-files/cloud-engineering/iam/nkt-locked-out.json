@@ -1,0 +1,201 @@
+{
+ "id": "nkt-locked-out",
+ "version": 1,
+ "title": "Nkwen Traders, Monday 14 Dec: why is Mr. Tabe locked out?",
+ "description": "FICTIONAL. The Nkwen account after the IAM clean-up of Friday 11 December 2026. Test Mr. Tabe's requests with the right region and tags. You may edit TabeStagingFix.",
+ "account": "444455556666",
+ "policies": {
+  "AdministratorAccess": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": "*",
+     "Resource": "*"
+    }
+   ]
+  },
+  "DevelopersAccess": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "ReadEc2",
+     "Effect": "Allow",
+     "Action": [
+      "ec2:Describe*"
+     ],
+     "Resource": "*"
+    },
+    {
+     "Sid": "StartStopDevOnly",
+     "Effect": "Allow",
+     "Action": [
+      "ec2:StartInstances",
+      "ec2:StopInstances",
+      "ec2:RebootInstances"
+     ],
+     "Resource": "arn:aws:ec2:af-south-1:444455556666:instance/*",
+     "Condition": {
+      "StringEquals": {
+       "aws:ResourceTag/env": "dev"
+      }
+     }
+    },
+    {
+     "Sid": "ReadShopAssets",
+     "Effect": "Allow",
+     "Action": [
+      "s3:GetObject",
+      "s3:ListBucket"
+     ],
+     "Resource": [
+      "arn:aws:s3:::nkt-shop-assets-444455556666",
+      "arn:aws:s3:::nkt-shop-assets-444455556666/*"
+     ]
+    },
+    {
+     "Sid": "ReadLogs",
+     "Effect": "Allow",
+     "Action": [
+      "logs:Describe*",
+      "logs:Get*",
+      "logs:FilterLogEvents"
+     ],
+     "Resource": "*"
+    }
+   ]
+  },
+  "RegionGuard": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "DenyOutsideCapeTown",
+     "Effect": "Deny",
+     "NotAction": [
+      "iam:*",
+      "sts:*",
+      "organizations:*",
+      "account:*",
+      "support:*",
+      "budgets:*",
+      "ce:*",
+      "cloudfront:*",
+      "route53:*",
+      "health:*"
+     ],
+     "Resource": "*",
+     "Condition": {
+      "StringNotEquals": {
+       "aws:RequestedRegion": "af-south-1"
+      }
+     }
+    }
+   ]
+  },
+  "TabeStagingFix": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "StagingStartStop",
+     "Effect": "Allow",
+     "Action": [
+      "ec2:StartInstances",
+      "ec2:StopInstance"
+     ],
+     "Resource": "arn:aws:ec2:af-south-1:444455556666:instance/*",
+     "Condition": {
+      "StringEquals": {
+       "aws:ResourceTag/env": "staging"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "groups": [
+  {
+   "name": "all-staff",
+   "policies": [
+    "RegionGuard"
+   ]
+  },
+  {
+   "name": "admins",
+   "policies": [
+    "AdministratorAccess"
+   ]
+  },
+  {
+   "name": "developers",
+   "policies": [
+    "DevelopersAccess"
+   ]
+  }
+ ],
+ "principals": [
+  {
+   "name": "j.tabe",
+   "type": "user",
+   "groups": [
+    "all-staff",
+    "developers"
+   ],
+   "policies": [
+    "TabeStagingFix"
+   ],
+   "boundary": null
+  },
+  {
+   "name": "b.asong",
+   "type": "user",
+   "groups": [
+    "all-staff",
+    "admins"
+   ],
+   "policies": [],
+   "boundary": null
+  },
+  {
+   "name": "s.mbah",
+   "type": "user",
+   "groups": [
+    "all-staff",
+    "developers"
+   ],
+   "policies": [],
+   "boundary": null
+  }
+ ],
+ "resource_policies": {},
+ "suggest": {
+  "actions": [
+   "ec2:DescribeInstances",
+   "ec2:StartInstances",
+   "ec2:StopInstances",
+   "ec2:TerminateInstances",
+   "ec2:RebootInstances",
+   "iam:GetUser"
+  ],
+  "resources": [
+   "*",
+   "arn:aws:ec2:af-south-1:444455556666:instance/i-0a3f5c1e9b2d40011",
+   "arn:aws:ec2:af-south-1:444455556666:instance/i-0b7e2d4f6a8c10022",
+   "arn:aws:ec2:us-east-1:444455556666:instance/i-0a3f5c1e9b2d40011"
+  ],
+  "context": {
+   "aws:RequestedRegion": [
+    "af-south-1",
+    "us-east-1",
+    "eu-west-1"
+   ],
+   "aws:ResourceTag/env": [
+    "staging",
+    "dev",
+    "prod"
+   ]
+  }
+ },
+ "editable": [
+  "TabeStagingFix"
+ ]
+}

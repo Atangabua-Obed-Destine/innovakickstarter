@@ -1,0 +1,42 @@
+# The salary-day rehearsal on a real, small cluster, on GitHub's machine: install, scale, bad release, roll back.
+name: Release rehearsal
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rehearse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      NS: mungocash
+      # kind has no Traefik and no metrics-server: the Ingress is off here, and autoscaling is only rendered, not measured.
+      OPTS: --set ingress.enabled=false --set autoscaling.enabled=false --set replicaCount=3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Render the production values (nothing is installed)
+        run: helm template agent-api chart/agent-api -f chart/agent-api/values-prod.yaml
+      - name: Create the cluster, build two versions, load them
+        run: |
+          kind create cluster --name mgc --wait 120s
+          for v in 1.0.0 1.1.0; do
+            docker build -q --build-arg APP_VERSION=$v -t mgc/agent-api:$v .
+            kind load docker-image mgc/agent-api:$v --name mgc
+          done
+      - name: Install 1.0.0
+        run: helm install agent-api chart/agent-api -n $NS --create-namespace $OPTS --set image.tag=1.0.0 --wait --timeout 120s
+      # TODO 1: upgrade to version 1.1.0 (helm upgrade, the same options, image.tag=1.1.0, --wait) and show /version.
+      # TODO 2: salary day: upgrade to 10 copies (replicaCount=10) and wait until all of them are ready.
+      # TODO 3: a bad release: config.breakReady=true with --wait --timeout 60s. It MUST fail, so write it like this:
+      #           if helm upgrade ... ; then echo "the bad release was accepted!"; exit 1; fi
+      #         Then prove that customers are still served: at least one pod is ready.
+      # TODO 4: roll back to the last good revision (helm rollback agent-api <number> --wait) and show the pods.
+      - name: Proof
+        run: helm history agent-api -n $NS && kubectl get pods -n $NS -o wide
+      - name: If something failed, show why
+        if: failure()
+        run: kubectl describe pods -n $NS && kubectl get events -n $NS

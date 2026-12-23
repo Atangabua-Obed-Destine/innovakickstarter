@@ -1,0 +1,499 @@
+{
+ "id": "nkt-iam-audit",
+ "version": 1,
+ "title": "Nkwen Traders IAM audit: the account as it really is (10 Dec 2026)",
+ "description": "FICTIONAL. Every user, group, role and policy in the Nkwen account 444455556666 on 10 December 2026. Test what each principal can really do. You may edit DeployShopAssets and Ec2FullPoc to try a least-privilege fix.",
+ "account": "444455556666",
+ "policies": {
+  "AdministratorAccess": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": "*",
+     "Resource": "*"
+    }
+   ]
+  },
+  "PowerUserAccess": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "NotAction": [
+      "iam:*",
+      "organizations:*",
+      "account:*"
+     ],
+     "Resource": "*"
+    },
+    {
+     "Effect": "Allow",
+     "Action": [
+      "iam:CreateServiceLinkedRole",
+      "iam:DeleteServiceLinkedRole",
+      "iam:ListRoles",
+      "organizations:DescribeOrganization",
+      "account:ListRegions",
+      "account:GetAccountInformation"
+     ],
+     "Resource": "*"
+    }
+   ]
+  },
+  "IAMReadOnlyAccess": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": [
+      "iam:GenerateCredentialReport",
+      "iam:GenerateServiceLastAccessedDetails",
+      "iam:Get*",
+      "iam:List*",
+      "iam:SimulateCustomPolicy",
+      "iam:SimulatePrincipalPolicy"
+     ],
+     "Resource": "*"
+    }
+   ]
+  },
+  "ReadOnlyAccess": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Effect": "Allow",
+     "Action": [
+      "ec2:Describe*",
+      "ec2:Get*",
+      "s3:Get*",
+      "s3:List*",
+      "iam:Get*",
+      "iam:List*",
+      "cloudtrail:Describe*",
+      "cloudtrail:Get*",
+      "cloudtrail:LookupEvents",
+      "cloudwatch:Describe*",
+      "cloudwatch:Get*",
+      "cloudwatch:List*",
+      "logs:Describe*",
+      "logs:Get*",
+      "logs:FilterLogEvents",
+      "budgets:Describe*",
+      "budgets:View*",
+      "ce:Get*",
+      "autoscaling:Describe*",
+      "elasticloadbalancing:Describe*",
+      "rds:Describe*"
+     ],
+     "Resource": "*"
+    }
+   ]
+  },
+  "DevelopersAccess": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "ReadEc2",
+     "Effect": "Allow",
+     "Action": [
+      "ec2:Describe*"
+     ],
+     "Resource": "*"
+    },
+    {
+     "Sid": "StartStopDevOnly",
+     "Effect": "Allow",
+     "Action": [
+      "ec2:StartInstances",
+      "ec2:StopInstances",
+      "ec2:RebootInstances"
+     ],
+     "Resource": "arn:aws:ec2:af-south-1:444455556666:instance/*",
+     "Condition": {
+      "StringEquals": {
+       "aws:ResourceTag/env": "dev"
+      }
+     }
+    },
+    {
+     "Sid": "ReadShopAssets",
+     "Effect": "Allow",
+     "Action": [
+      "s3:GetObject",
+      "s3:ListBucket"
+     ],
+     "Resource": [
+      "arn:aws:s3:::nkt-shop-assets-444455556666",
+      "arn:aws:s3:::nkt-shop-assets-444455556666/*"
+     ]
+    },
+    {
+     "Sid": "ReadLogs",
+     "Effect": "Allow",
+     "Action": [
+      "logs:Describe*",
+      "logs:Get*",
+      "logs:FilterLogEvents"
+     ],
+     "Resource": "*"
+    }
+   ]
+  },
+  "AnalyticsReports": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "ListReports",
+     "Effect": "Allow",
+     "Action": "s3:ListBucket",
+     "Resource": "arn:aws:s3:::nkt-reports-444455556666"
+    },
+    {
+     "Sid": "ReadMonthlyReports",
+     "Effect": "Allow",
+     "Action": "s3:GetObject",
+     "Resource": "arn:aws:s3:::nkt-reports-444455556666/monthly/*"
+    }
+   ]
+  },
+  "Ec2FullPoc": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "PocEverything",
+     "Effect": "Allow",
+     "Action": [
+      "ec2:*",
+      "iam:PassRole",
+      "iam:CreateRole",
+      "iam:AttachRolePolicy",
+      "iam:CreateInstanceProfile",
+      "iam:AddRoleToInstanceProfile"
+     ],
+     "Resource": "*"
+    }
+   ]
+  },
+  "DeployShopAssets": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "Deploy",
+     "Effect": "Allow",
+     "Action": "s3:*",
+     "Resource": "*"
+    }
+   ]
+  },
+  "NightlyBackupUpload": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "PutBackups",
+     "Effect": "Allow",
+     "Action": "s3:PutObject",
+     "Resource": "arn:aws:s3:::nkt-backups-444455556666/mysql/*"
+    }
+   ]
+  },
+  "PowerBiReports": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "ReadReports",
+     "Effect": "Allow",
+     "Action": [
+      "s3:GetObject",
+      "s3:ListBucket"
+     ],
+     "Resource": [
+      "arn:aws:s3:::nkt-reports-444455556666",
+      "arn:aws:s3:::nkt-reports-444455556666/*"
+     ]
+    }
+   ]
+  },
+  "ShopAssetsRead": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "ReadAssets",
+     "Effect": "Allow",
+     "Action": "s3:GetObject",
+     "Resource": "arn:aws:s3:::nkt-shop-assets-444455556666/*"
+    }
+   ]
+  }
+ },
+ "groups": [
+  {
+   "name": "admins",
+   "policies": [
+    "AdministratorAccess"
+   ]
+  },
+  {
+   "name": "ops-engineers",
+   "policies": [
+    "PowerUserAccess",
+    "IAMReadOnlyAccess"
+   ]
+  },
+  {
+   "name": "developers",
+   "policies": [
+    "DevelopersAccess"
+   ]
+  },
+  {
+   "name": "analysts",
+   "policies": [
+    "AnalyticsReports"
+   ]
+  }
+ ],
+ "principals": [
+  {
+   "name": "b.asong",
+   "type": "user",
+   "groups": [
+    "admins"
+   ],
+   "policies": [],
+   "boundary": null
+  },
+  {
+   "name": "j.tabe",
+   "type": "user",
+   "groups": [
+    "ops-engineers"
+   ],
+   "policies": [],
+   "boundary": null
+  },
+  {
+   "name": "c.tanyi",
+   "type": "user",
+   "groups": [
+    "developers"
+   ],
+   "policies": [
+    "AdministratorAccess"
+   ],
+   "boundary": null
+  },
+  {
+   "name": "e.ngum",
+   "type": "user",
+   "groups": [
+    "analysts"
+   ],
+   "policies": [],
+   "boundary": null
+  },
+  {
+   "name": "m.fon",
+   "type": "user",
+   "groups": [
+    "developers"
+   ],
+   "policies": [],
+   "boundary": null
+  },
+  {
+   "name": "s.mbah",
+   "type": "user",
+   "groups": [
+    "developers"
+   ],
+   "policies": [],
+   "boundary": null
+  },
+  {
+   "name": "k.tabi",
+   "type": "user",
+   "groups": [
+    "developers"
+   ],
+   "policies": [
+    "Ec2FullPoc"
+   ],
+   "boundary": null
+  },
+  {
+   "name": "ci-github",
+   "type": "user",
+   "groups": [],
+   "policies": [
+    "DeployShopAssets"
+   ],
+   "boundary": null
+  },
+  {
+   "name": "backup-agent",
+   "type": "user",
+   "groups": [],
+   "policies": [
+    "NightlyBackupUpload"
+   ],
+   "boundary": null
+  },
+  {
+   "name": "test-user1",
+   "type": "user",
+   "groups": [
+    "admins"
+   ],
+   "policies": [],
+   "boundary": null
+  },
+  {
+   "name": "powerbi-reader",
+   "type": "user",
+   "groups": [],
+   "policies": [
+    "PowerBiReports"
+   ],
+   "boundary": null
+  },
+  {
+   "name": "nkt-web-ec2-role",
+   "type": "role",
+   "groups": [],
+   "policies": [
+    "ShopAssetsRead"
+   ],
+   "trust": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Effect": "Allow",
+      "Principal": {
+       "Service": "ec2.amazonaws.com"
+      },
+      "Action": "sts:AssumeRole"
+     }
+    ]
+   }
+  },
+  {
+   "name": "SanagaOpsReadOnly",
+   "type": "role",
+   "groups": [],
+   "policies": [
+    "ReadOnlyAccess"
+   ],
+   "trust": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Effect": "Allow",
+      "Principal": {
+       "AWS": "arn:aws:iam::123456789012:root"
+      },
+      "Action": "sts:AssumeRole",
+      "Condition": {
+       "Bool": {
+        "aws:MultiFactorAuthPresent": "true"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "nkt-poc-admin-role",
+   "type": "role",
+   "groups": [],
+   "policies": [
+    "AdministratorAccess"
+   ],
+   "trust": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Effect": "Allow",
+      "Principal": {
+       "Service": "ec2.amazonaws.com"
+      },
+      "Action": "sts:AssumeRole"
+     }
+    ]
+   }
+  }
+ ],
+ "resource_policies": {
+  "arn:aws:s3:::nkt-cloudtrail-444455556666": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "AWSCloudTrailAclCheck",
+     "Effect": "Allow",
+     "Principal": {
+      "Service": "cloudtrail.amazonaws.com"
+     },
+     "Action": "s3:GetBucketAcl",
+     "Resource": "arn:aws:s3:::nkt-cloudtrail-444455556666"
+    },
+    {
+     "Sid": "AWSCloudTrailWrite",
+     "Effect": "Allow",
+     "Principal": {
+      "Service": "cloudtrail.amazonaws.com"
+     },
+     "Action": "s3:PutObject",
+     "Resource": "arn:aws:s3:::nkt-cloudtrail-444455556666/AWSLogs/444455556666/*",
+     "Condition": {
+      "StringEquals": {
+       "s3:x-amz-acl": "bucket-owner-full-control"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "suggest": {
+  "actions": [
+   "s3:GetObject",
+   "s3:PutObject",
+   "s3:DeleteObject",
+   "s3:DeleteBucket",
+   "s3:ListBucket",
+   "ec2:DescribeInstances",
+   "ec2:TerminateInstances",
+   "ec2:RunInstances",
+   "iam:CreateUser",
+   "iam:CreateRole",
+   "iam:AttachRolePolicy",
+   "iam:PassRole",
+   "cloudtrail:StopLogging"
+  ],
+  "resources": [
+   "*",
+   "arn:aws:s3:::nkt-shop-assets-444455556666",
+   "arn:aws:s3:::nkt-shop-assets-444455556666/products/zz-0001-cooking-oil-5l.jpg",
+   "arn:aws:s3:::nkt-cloudtrail-444455556666/AWSLogs/444455556666/CloudTrail/af-south-1/2026/12/09/log.json.gz",
+   "arn:aws:s3:::nkt-backups-444455556666/mysql/nkt-shop-2026-12-09.sql.gz",
+   "arn:aws:s3:::nkt-reports-444455556666/hr/salaries-2026.csv",
+   "arn:aws:iam::444455556666:role/nkt-web-ec2-role",
+   "arn:aws:iam::444455556666:role/nkt-poc-admin-role",
+   "arn:aws:iam::444455556666:role/new-role",
+   "arn:aws:ec2:af-south-1:444455556666:instance/i-0a3f5c1e9b2d40011"
+  ],
+  "context": {
+   "aws:MultiFactorAuthPresent": [
+    "true",
+    "false"
+   ],
+   "aws:RequestedRegion": [
+    "af-south-1",
+    "us-east-1"
+   ]
+  }
+ },
+ "editable": [
+  "DeployShopAssets",
+  "Ec2FullPoc"
+ ]
+}

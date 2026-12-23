@@ -1,0 +1,156 @@
+{
+ "id": "ghef-rightsizing",
+ "title": "Grassfields Foundation: are the servers the right size? (16-29 Nov 2026)",
+ "description": "Hourly CloudWatch averages for 14 days (16-29 November 2026, UTC) for GHEF's four EC2 servers and its RDS database, plus memory use from the CloudWatch agent on ghef-reports01, the November cost lines and the Sanaga teaching price list. Servers: i-0ghef0app01 = ghef-app01 (registry app, Windows, t3.medium); i-0b52e8d1f7a3c9e04 = ghef-moodle01 (e-learning, t3.small, Paris); i-0d4e8f2a6b1c3e579 = ghef-reports01 (Maternal Health reports, m5.large, Linux); i-0e7c1a5f3d9b2e684 = ghef-staging01 (staging copy of the registry app, Windows, t3.medium). WAT = UTC + 1 hour. Money: US dollars, with FCFA at the teaching rate 1 USD = 600 FCFA. Fictional training data.",
+ "tables": [
+  {
+   "name": "cw_metrics",
+   "file": "cw_metrics.csv",
+   "rows": 2016,
+   "description": "One row per resource, metric and hour (hourly average)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Start of the period (UTC, ISO 8601). WAT = UTC + 1 hour"
+    },
+    {
+     "name": "namespace",
+     "type": "TEXT",
+     "description": "CloudWatch namespace, e.g. AWS/EC2, AWS/RDS"
+    },
+    {
+     "name": "metric",
+     "type": "TEXT",
+     "description": "Metric name, e.g. CPUUtilization, mem_used_percent"
+    },
+    {
+     "name": "dimension",
+     "type": "TEXT",
+     "description": "Which resource: InstanceId=..., DBInstanceIdentifier=..."
+    },
+    {
+     "name": "value",
+     "type": "REAL",
+     "description": "The value for the period (see the dataset description)"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Percent, Count, Bytes ..."
+    }
+   ]
+  },
+  {
+   "name": "billing",
+   "file": "billing.csv",
+   "rows": 38,
+   "description": "November 2026 cost lines",
+   "columns": [
+    {
+     "name": "bill_month",
+     "type": "TEXT",
+     "description": "YYYY-MM"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id (GHEF: 111122223333, a documentation example id)"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "AWS service code, e.g. AmazonEC2"
+    },
+    {
+     "name": "usage_type",
+     "type": "TEXT",
+     "description": "What was used. The prefix is the region: AFS1 Cape Town, EUW3 Paris, EU Ireland, no prefix = N. Virginia"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS region"
+    },
+    {
+     "name": "resource_id",
+     "type": "TEXT",
+     "description": "The resource that was charged"
+    },
+    {
+     "name": "usage_amount",
+     "type": "REAL",
+     "description": "How much was used, in the unit"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Hrs, GB-Mo, GB, LCU-Hrs ..."
+    },
+    {
+     "name": "cost_usd",
+     "type": "REAL",
+     "description": "US dollars"
+    },
+    {
+     "name": "cost_fcfa",
+     "type": "INTEGER",
+     "description": "FCFA at the teaching rate 1 USD = 600 FCFA"
+    },
+    {
+     "name": "tag_owner",
+     "type": "TEXT",
+     "description": "owner tag (empty if untagged)"
+    },
+    {
+     "name": "tag_env",
+     "type": "TEXT",
+     "description": "env tag: prod, staging ..."
+    },
+    {
+     "name": "tag_project",
+     "type": "TEXT",
+     "description": "project tag"
+    }
+   ]
+  },
+  {
+   "name": "pricing",
+   "file": "pricing.csv",
+   "rows": 36,
+   "description": "Sanaga teaching price list",
+   "columns": [
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "AWS service code, e.g. AmazonEC2, AWSLambda, AmazonS3"
+    },
+    {
+     "name": "item",
+     "type": "TEXT",
+     "description": "What the price is for, e.g. t3.medium Linux, af-south-1"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "hour, GB-month, 1M requests, GB-second ..."
+    },
+    {
+     "name": "usd",
+     "type": "REAL",
+     "description": "Price in US dollars for one unit (Sanaga teaching price list, close to real prices but NOT official AWS prices)"
+    },
+    {
+     "name": "fcfa",
+     "type": "REAL",
+     "description": "The same price in FCFA at the teaching rate 1 USD = 600 FCFA"
+    },
+    {
+     "name": "model",
+     "type": "TEXT",
+     "description": "on_demand, savings_plan_1y_no_upfront, savings_plan_3y_no_upfront, reserved_1y_no_upfront, spot or free_tier"
+    }
+   ]
+  }
+ ]
+}

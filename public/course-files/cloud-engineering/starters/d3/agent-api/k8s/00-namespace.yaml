@@ -1,0 +1,5 @@
+# A namespace is a named area inside the cluster. Everything in this lesson lives in "mungocash".
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mungocash

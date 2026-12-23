@@ -1,0 +1,60 @@
+{
+ "id": "nkt-monthend-alb",
+ "title": "Nkwen shop: load balancer logs, month-end evening 30 Nov 2026",
+ "description": "Application Load Balancer access logs for the Nkwen online shop (load balancer app/nkt-prod-alb/4f8e2a91b7d3e560) on Monday 30 Nov 2026, 16:00-21:00 UTC (17:00-22:00 WAT), the month-end sale evening. To keep the file small this is a 10% sample: one request in ten. Targets: 10.120.10.21 = nkt-api-a (AZ a), 10.120.11.21 = nkt-api-b (AZ b). The load balancer health check that evening was GET /up every 15 seconds. elb_status is the code the customer received; target_status is the code the server itself sent (NULL when the server sent no valid answer at all).",
+ "tables": [
+  {
+   "name": "alb_logs",
+   "file": "alb_logs.csv",
+   "rows": 6922,
+   "description": "Application Load Balancer access logs for the Nkwen online shop (load balancer app/nkt-prod-alb/4f8e2a91b7d3e560) on Monday 30 Nov 2026, 16:00-21:00 UTC (17:00-22:00 WAT), the month-end sale evening. To keep the file small this is a 10% sample: one request in ten. Targets: 10.120.10.21 = nkt-api-a (AZ a), 10.120.11.21 = nkt-api-b (AZ b). The load balancer health check that evening was GET /up every 15 seconds. elb_status is the code the customer received; target_status is the code the server itself sent (NULL when the server sent no valid answer at all).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time the load balancer received the request (UTC, ISO 8601). WAT = UTC + 1 hour"
+    },
+    {
+     "name": "elb",
+     "type": "TEXT",
+     "description": "Load balancer name"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "Customer IP address"
+    },
+    {
+     "name": "target_ip",
+     "type": "TEXT",
+     "description": "Private IP of the server (target) that got the request; NULL if no target was chosen"
+    },
+    {
+     "name": "request",
+     "type": "TEXT",
+     "description": "HTTP method and path, e.g. GET /checkout"
+    },
+    {
+     "name": "elb_status",
+     "type": "INTEGER",
+     "description": "Status code the load balancer sent to the customer"
+    },
+    {
+     "name": "target_status",
+     "type": "INTEGER",
+     "description": "Status code the target sent back; NULL when the target sent no valid answer"
+    },
+    {
+     "name": "request_ms",
+     "type": "INTEGER",
+     "description": "Total time for the whole request, in milliseconds"
+    },
+    {
+     "name": "target_ms",
+     "type": "INTEGER",
+     "description": "Time the target took to answer, in milliseconds; NULL when the target sent no valid answer"
+    }
+   ]
+  }
+ ]
+}

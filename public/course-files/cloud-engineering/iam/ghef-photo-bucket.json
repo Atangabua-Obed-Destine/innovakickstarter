@@ -1,0 +1,167 @@
+{
+ "id": "ghef-photo-bucket",
+ "version": 1,
+ "title": "Grassfields Foundation: who can open the photo bucket?",
+ "description": "GHEF account 111122223333 on 9 December 2026, after the photo bucket became public again. The bucket ghef-field-photos has the bucket policy that was added that morning. \"internet-visitor\" stands for anyone on the internet: it has no permissions of its own, so only a bucket policy can let it in. field.bamenda is the shared account of three field volunteers. You may edit the VolunteersS3 policy to try a fix; your edits stay in your browser.",
+ "account": "111122223333",
+ "policies": {
+  "AdministratorAccess": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "FullAdmin",
+     "Effect": "Allow",
+     "Action": "*",
+     "Resource": "*"
+    }
+   ]
+  },
+  "VolunteersS3": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "VolunteersAllS3",
+     "Effect": "Allow",
+     "Action": "s3:*",
+     "Resource": "*"
+    }
+   ]
+  },
+  "FieldPhotosUpload": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "UploadAndViewFieldPhotos",
+     "Effect": "Allow",
+     "Action": [
+      "s3:PutObject",
+      "s3:GetObject"
+     ],
+     "Resource": "arn:aws:s3:::ghef-field-photos/*"
+    }
+   ]
+  },
+  "RegistryAppRole": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "ReadAppConfig",
+     "Effect": "Allow",
+     "Action": "s3:GetObject",
+     "Resource": "arn:aws:s3:::ghef-app-config/*"
+    },
+    {
+     "Sid": "ReadFieldPhotosForGallery",
+     "Effect": "Allow",
+     "Action": "s3:GetObject",
+     "Resource": "arn:aws:s3:::ghef-field-photos/*"
+    }
+   ]
+  }
+ },
+ "groups": [
+  {
+   "name": "admins",
+   "policies": [
+    "AdministratorAccess"
+   ]
+  },
+  {
+   "name": "volunteers",
+   "policies": [
+    "VolunteersS3"
+   ]
+  }
+ ],
+ "principals": [
+  {
+   "name": "p.ewane",
+   "type": "user",
+   "groups": [
+    "admins"
+   ],
+   "policies": [],
+   "boundary": null
+  },
+  {
+   "name": "field.bamenda",
+   "type": "user",
+   "groups": [
+    "volunteers"
+   ],
+   "policies": [
+    "FieldPhotosUpload"
+   ],
+   "boundary": null
+  },
+  {
+   "name": "ghef-app01-role",
+   "type": "role",
+   "policies": [
+    "RegistryAppRole"
+   ],
+   "trust": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Effect": "Allow",
+      "Principal": {
+       "Service": "ec2.amazonaws.com"
+      },
+      "Action": "sts:AssumeRole"
+     }
+    ]
+   }
+  },
+  {
+   "name": "internet-visitor",
+   "type": "user",
+   "groups": [],
+   "policies": [],
+   "boundary": null
+  }
+ ],
+ "resource_policies": {
+  "arn:aws:s3:::ghef-field-photos": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "PublicReadForGallery",
+     "Effect": "Allow",
+     "Principal": "*",
+     "Action": "s3:GetObject",
+     "Resource": "arn:aws:s3:::ghef-field-photos/*"
+    }
+   ]
+  }
+ },
+ "suggest": {
+  "actions": [
+   "s3:GetObject",
+   "s3:PutObject",
+   "s3:PutBucketPolicy",
+   "s3:PutBucketPublicAccessBlock",
+   "s3:DeleteBucketPolicy",
+   "s3:DeleteObject"
+  ],
+  "resources": [
+   "arn:aws:s3:::ghef-field-photos/2026-12/visit-1234.jpg",
+   "arn:aws:s3:::ghef-field-photos",
+   "arn:aws:s3:::ghef-registry-exports/2026-12/registry-09-13.csv"
+  ],
+  "context": {
+   "aws:MultiFactorAuthPresent": [
+    "true",
+    "false"
+   ],
+   "aws:SourceIp": [
+    "203.0.113.75",
+    "203.0.113.70",
+    "198.51.100.83"
+   ]
+  }
+ },
+ "editable": [
+  "VolunteersS3"
+ ]
+}

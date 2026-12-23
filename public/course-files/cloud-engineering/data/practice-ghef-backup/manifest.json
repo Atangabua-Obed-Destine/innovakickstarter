@@ -1,0 +1,108 @@
+{
+ "id": "practice-ghef-backup",
+ "title": "Practice: GHEF donor database backups (November 2026)",
+ "description": "Incident Detective. Grassfields Foundation AWS account 111122223333 (eu-west-3): AWS Backup jobs for November 2026 and CloudTrail 15-30 November. Fictional.",
+ "tables": [
+  {
+   "name": "backup_jobs",
+   "file": "backup_jobs.csv",
+   "rows": 90,
+   "description": "Nightly AWS Backup jobs, 1-30 November 2026",
+   "columns": [
+    {
+     "name": "job_id",
+     "type": "TEXT",
+     "description": "job id"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "client code"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "what is backed up"
+    },
+    {
+     "name": "started",
+     "type": "TEXT",
+     "description": "UTC"
+    },
+    {
+     "name": "finished",
+     "type": "TEXT",
+     "description": "UTC"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "COMPLETED, FAILED or EXPIRED"
+    },
+    {
+     "name": "size_gb",
+     "type": "REAL",
+     "description": "size of the recovery point in GB"
+    },
+    {
+     "name": "message",
+     "type": "TEXT",
+     "description": "status message"
+    }
+   ]
+  },
+  {
+   "name": "cloudtrail",
+   "file": "cloudtrail.csv",
+   "rows": 116,
+   "description": "GHEF API activity, 15-30 November 2026 (UTC)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "user_identity",
+     "type": "TEXT",
+     "description": "IAM user, role or root"
+    },
+    {
+     "name": "event_source",
+     "type": "TEXT",
+     "description": "service, e.g. s3.amazonaws.com"
+    },
+    {
+     "name": "event_name",
+     "type": "TEXT",
+     "description": "API call"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "source address"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "tool that made the call"
+    },
+    {
+     "name": "error_code",
+     "type": "TEXT",
+     "description": "empty when the call worked"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "ARN or name of the resource"
+    }
+   ]
+  }
+ ]
+}

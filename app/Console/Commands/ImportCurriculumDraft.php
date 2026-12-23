@@ -29,7 +29,7 @@ use Illuminate\Support\Str;
  * nothing with fellow progress is dropped by accident.
  *
  * Browser labs (optional, per activity):
- *   "lab": {"type": "terminal"|"sql", "scenario": "<public labs/*.json>", "dataset": "<public data/<name>/>"}
+ *   "lab": {"type": "terminal"|"sql"|"iam", "scenario": "<public labs/*.json>", "dataset": "<public data/<name>/>", "iam": "<public iam/*.json>"}
  *   "lab_checks": [{"key", "label"?, "prompt", "answer": "plain"|["accepted", ...], "normalize": "exact|case_insensitive|ip|number|hash_lower", "points"?}]
  *   "lab_required": true   (every lab check must be found before submitting)
  * Plain answers exist only in the PRIVATE draft: they are hashed (HMAC with the app key and a
@@ -157,7 +157,7 @@ class ImportCurriculumDraft extends Command
                         'pathways' => array_key_exists('pathways', $a) ? ($a['pathways'] ?: null) : $activity->pathways,
                         'api_contract' => array_key_exists('api_contract', $a) ? ($a['api_contract'] ?: null) : $activity->api_contract,
                         'build_check' => array_key_exists('build_check', $a) ? ($a['build_check'] ?: null) : $activity->build_check,
-                        'lab' => array_key_exists('lab', $a) ? ($a['lab'] ? array_intersect_key((array) $a['lab'], array_flip(['type', 'scenario', 'dataset'])) : null) : $activity->lab,
+                        'lab' => array_key_exists('lab', $a) ? ($a['lab'] ? array_intersect_key((array) $a['lab'], array_flip(['type', 'scenario', 'dataset', 'iam'])) : null) : $activity->lab,
                         'lab_checks' => array_key_exists('lab_checks', $a) ? LabCheckService::build((array) ($a['lab_checks'] ?: []), $activity->lab_checks) : $activity->lab_checks,
                         'lab_required' => array_key_exists('lab_required', $a) ? (bool) $a['lab_required'] : (bool) $activity->lab_required,
                         'prerequisites' => array_values(array_map(fn ($k) => $activityIds[$k], $a['prerequisites'] ?? [])),

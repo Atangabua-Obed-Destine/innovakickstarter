@@ -1,0 +1,238 @@
+{
+ "id": "nkt-gha-oidc",
+ "version": 1,
+ "title": "Nkwen Traders: how GitHub Actions reaches AWS",
+ "description": "FICTIONAL. Nkwen Traders account 444455556666, region af-south-1. ci-bot is the old way (an IAM user whose access key is stored in GitHub). gha-orders-deploy and gha-orders-plan are the new roles that GitHub Actions assumes with OIDC. gha-legacy-deploy is an older role to review. Test what each one may do; the trust policies are printed in the lesson.",
+ "account": "444455556666",
+ "policies": {
+  "OrdersApiDeploy": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "EcrLogin",
+     "Effect": "Allow",
+     "Action": "ecr:GetAuthorizationToken",
+     "Resource": "*"
+    },
+    {
+     "Sid": "PushOrdersApiImage",
+     "Effect": "Allow",
+     "Action": [
+      "ecr:BatchCheckLayerAvailability",
+      "ecr:InitiateLayerUpload",
+      "ecr:UploadLayerPart",
+      "ecr:CompleteLayerUpload",
+      "ecr:PutImage",
+      "ecr:BatchGetImage"
+     ],
+     "Resource": "arn:aws:ecr:af-south-1:444455556666:repository/nkt/orders-api"
+    },
+    {
+     "Sid": "RollOutOrdersApi",
+     "Effect": "Allow",
+     "Action": [
+      "ecs:UpdateService",
+      "ecs:DescribeServices"
+     ],
+     "Resource": "arn:aws:ecs:af-south-1:444455556666:service/nkt-prod/orders-api"
+    },
+    {
+     "Sid": "ReadWriteTerraformState",
+     "Effect": "Allow",
+     "Action": [
+      "s3:GetObject",
+      "s3:PutObject"
+     ],
+     "Resource": "arn:aws:s3:::nkt-tfstate-444455556666/orders-api/*"
+    },
+    {
+     "Sid": "ListTerraformState",
+     "Effect": "Allow",
+     "Action": "s3:ListBucket",
+     "Resource": "arn:aws:s3:::nkt-tfstate-444455556666"
+    },
+    {
+     "Sid": "NoStateDelete",
+     "Effect": "Deny",
+     "Action": [
+      "s3:DeleteObject",
+      "s3:DeleteObjectVersion",
+      "s3:DeleteBucket"
+     ],
+     "Resource": [
+      "arn:aws:s3:::nkt-tfstate-444455556666",
+      "arn:aws:s3:::nkt-tfstate-444455556666/*"
+     ]
+    }
+   ]
+  },
+  "OrdersApiPlanReadOnly": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "ReadOnlyForPlan",
+     "Effect": "Allow",
+     "Action": [
+      "ecr:DescribeRepositories",
+      "ecr:DescribeImages",
+      "ecs:DescribeServices",
+      "ecs:DescribeTaskDefinition"
+     ],
+     "Resource": "*"
+    },
+    {
+     "Sid": "ReadTerraformState",
+     "Effect": "Allow",
+     "Action": "s3:GetObject",
+     "Resource": "arn:aws:s3:::nkt-tfstate-444455556666/orders-api/*"
+    },
+    {
+     "Sid": "ListTerraformState",
+     "Effect": "Allow",
+     "Action": "s3:ListBucket",
+     "Resource": "arn:aws:s3:::nkt-tfstate-444455556666"
+    }
+   ]
+  },
+  "LegacyCiPowerUser": {
+   "Version": "2012-10-17",
+   "Statement": [
+    {
+     "Sid": "EverythingEverywhere",
+     "Effect": "Allow",
+     "Action": "*",
+     "Resource": "*"
+    }
+   ]
+  }
+ },
+ "groups": [
+  {
+   "name": "automation",
+   "policies": [
+    "LegacyCiPowerUser"
+   ]
+  }
+ ],
+ "principals": [
+  {
+   "name": "ci-bot",
+   "type": "user",
+   "groups": [
+    "automation"
+   ],
+   "policies": [],
+   "boundary": null
+  },
+  {
+   "name": "gha-orders-deploy",
+   "type": "role",
+   "policies": [
+    "OrdersApiDeploy"
+   ],
+   "trust": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Sid": "GitHubActionsOidc",
+      "Effect": "Allow",
+      "Principal": {
+       "Federated": "arn:aws:iam::444455556666:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+       "StringEquals": {
+        "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+        "token.actions.githubusercontent.com:sub": "repo:nkwen-traders/orders-api:environment:production"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "gha-orders-plan",
+   "type": "role",
+   "policies": [
+    "OrdersApiPlanReadOnly"
+   ],
+   "trust": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Sid": "GitHubActionsOidc",
+      "Effect": "Allow",
+      "Principal": {
+       "Federated": "arn:aws:iam::444455556666:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+       "StringEquals": {
+        "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+       },
+       "StringLike": {
+        "token.actions.githubusercontent.com:sub": "repo:nkwen-traders/orders-api:*"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "gha-legacy-deploy",
+   "type": "role",
+   "policies": [
+    "LegacyCiPowerUser"
+   ],
+   "trust": {
+    "Version": "2012-10-17",
+    "Statement": [
+     {
+      "Sid": "GitHubActionsOidc",
+      "Effect": "Allow",
+      "Principal": {
+       "Federated": "arn:aws:iam::444455556666:oidc-provider/token.actions.githubusercontent.com"
+      },
+      "Action": "sts:AssumeRoleWithWebIdentity",
+      "Condition": {
+       "StringEquals": {
+        "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+       },
+       "StringLike": {
+        "token.actions.githubusercontent.com:sub": "repo:*"
+       }
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "resource_policies": {},
+ "suggest": {
+  "actions": [
+   "ecr:GetAuthorizationToken",
+   "ecr:PutImage",
+   "ecr:BatchGetImage",
+   "ecs:UpdateService",
+   "s3:GetObject",
+   "s3:PutObject",
+   "s3:DeleteObject",
+   "iam:CreateUser",
+   "iam:CreateAccessKey",
+   "ec2:RunInstances"
+  ],
+  "resources": [
+   "*",
+   "arn:aws:ecr:af-south-1:444455556666:repository/nkt/orders-api",
+   "arn:aws:ecr:af-south-1:444455556666:repository/nkt/orders-worker",
+   "arn:aws:ecr:af-south-1:444455556666:repository/nkt/shop-web",
+   "arn:aws:ecs:af-south-1:444455556666:service/nkt-prod/orders-api",
+   "arn:aws:s3:::nkt-tfstate-444455556666/orders-api/terraform.tfstate",
+   "arn:aws:iam::444455556666:user/new-user"
+  ],
+  "context": {}
+ },
+ "editable": [
+  "OrdersApiDeploy"
+ ]
+}

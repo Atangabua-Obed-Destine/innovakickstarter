@@ -1,0 +1,27 @@
+# Alert rules for the MungoCash agent API stand-in.
+# One rule is done for you. Write the three TODO rules.
+# Rule of thumb: alert on what agents feel (errors, slowness), plus one early warning (saturation).
+groups:
+  - name: agent-api
+    rules:
+      - alert: AgentApiDown
+        expr: up{job="agent-api"} == 0
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: "Prometheus cannot scrape the agent API"
+          runbook: "RB-MGC-001 (link to your runbook in ch08-monitoring/runbooks/)"
+
+      # TODO 1: AgentApiHighErrorRate
+      #   more than 5% of requests answered with a 5xx status, for 3 minutes.
+      #   Hint: divide the rate of 5xx requests by the rate of all requests.
+      #   Use rate(...[1m]) on agent_api_requests_total and a regex on the status label.
+
+      # TODO 2: AgentApiSlow
+      #   the 95th percentile of request time is above 1 second, for 5 minutes.
+      #   Hint: histogram_quantile(0.95, sum by (le) (rate(agent_api_request_duration_seconds_bucket[5m])))
+
+      # TODO 3: AgentApiDbConnectionsHigh
+      #   database connections in use above 75% of the maximum, for 3 minutes (an early warning).
+      #   Hint: agent_api_db_connections_in_use / agent_api_db_connections_max

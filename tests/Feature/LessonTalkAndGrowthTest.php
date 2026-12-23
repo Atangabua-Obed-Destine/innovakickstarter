@@ -130,7 +130,7 @@ class LessonTalkAndGrowthTest extends TestCase
 
     public function test_every_tracks_own_parts_may_be_left_unrated_and_a_wrong_idea_gets_no_better_sentence(): void
     {
-        $parts = ['data-science' => 'numbers', 'software-engineering' => 'evidence', 'cybersecurity' => 'evidence'];
+        $parts = ['data-science' => 'numbers', 'software-engineering' => 'evidence', 'cybersecurity' => 'evidence', 'cloud-engineering' => 'evidence'];
         $line = ['you_said' => 'The loop takes one day.', 'stronger' => 'The loop reads one day at a time.'];
         $this->ai(...collect($parts)->values()->flatMap(fn ($part) => array_map(fn ($u) => ['understanding' => $u, 'better_line' => $line,
             'scores' => ['correct' => 2, 'answer_first' => 2, 'words' => 2, 'listener' => 3, $part => 0, 'honest_next' => 0]], [2, 3]))->all());
@@ -145,7 +145,7 @@ class LessonTalkAndGrowthTest extends TestCase
 
     public function test_written_talks_are_complete_short_and_never_repeated(): void
     {
-        foreach (['data-science', 'software-engineering', 'cybersecurity'] as $slug) {
+        foreach (['data-science', 'software-engineering', 'cybersecurity', 'cloud-engineering'] as $slug) {
             $talks = collect(json_decode((string) file_get_contents(database_path("data/talks/{$slug}.json")), true)['talks'] ?? []);
             $this->assertGreaterThan(100, $talks->count(), $slug);
             $this->assertSame($talks->count(), $talks->pluck('lesson')->map(fn ($l) => mb_strtolower(trim($l)))->unique()->count(), $slug);

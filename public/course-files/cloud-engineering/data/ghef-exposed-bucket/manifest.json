@@ -1,0 +1,113 @@
+{
+ "id": "ghef-exposed-bucket",
+ "title": "Grassfields Foundation: the photo bucket is public again (1-10 Dec 2026)",
+ "description": "GHEF account 111122223333. CloudTrail management events and S3 data events for ghef-field-photos and ghef-registry-exports, 1 to 10 December 2026 (UTC; WAT = UTC + 1), and the S3 part of the resource inventory on 10 December. \"Anonymous\" means a request with no AWS credentials, for example a visitor's browser. 198.51.100.40 is the Sanaga Cloud office. Fictional.",
+ "tables": [
+  {
+   "name": "cloud_resources",
+   "file": "cloud_resources.csv",
+   "rows": 8,
+   "description": "S3 buckets and account settings on 10 December 2026",
+   "columns": [
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "AWS account id (GHEF: 111122223333, a documentation example id)"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "Kind of resource: s3, ebs, ebs-snapshot, rds, rds-snapshot, ec2, elb, cloudtrail, secret ..."
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "Resource name or id"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS region (global = not tied to a region)"
+    },
+    {
+     "name": "public",
+     "type": "INTEGER",
+     "description": "1 if anyone on the internet can reach or read it, 0 if not"
+    },
+    {
+     "name": "encrypted",
+     "type": "INTEGER",
+     "description": "1 if the data is encrypted at rest, 0 if not, empty when it does not apply"
+    },
+    {
+     "name": "tags",
+     "type": "TEXT",
+     "description": "Facts about the resource as key=value pairs separated by ; (tags and settings the inventory tool read)"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "Value of the owner tag (empty = no owner tag)"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "Creation date (YYYY-MM-DD, UTC)"
+    }
+   ]
+  },
+  {
+   "name": "cloudtrail",
+   "file": "cloudtrail.csv",
+   "rows": 223,
+   "description": "API calls, 1-10 December 2026",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Event time (UTC, ISO 8601). Cameroon time (WAT) = UTC + 1 hour"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id"
+    },
+    {
+     "name": "user_identity",
+     "type": "TEXT",
+     "description": "Who made the call: IAMUser/<name>, AssumedRole/<role>/<session>, Root or AWSService/<service>"
+    },
+    {
+     "name": "event_source",
+     "type": "TEXT",
+     "description": "The AWS service that received the call, e.g. s3.amazonaws.com"
+    },
+    {
+     "name": "event_name",
+     "type": "TEXT",
+     "description": "The API action, e.g. PutBucketPolicy"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Source IP address of the caller (or an AWS service name)"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "Tool used: console browser, aws-cli, Boto3 ..."
+    },
+    {
+     "name": "error_code",
+     "type": "TEXT",
+     "description": "Empty when the call worked; AccessDenied, NoSuchKey ... when it failed"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "Main resource of the call (ARN or name)"
+    }
+   ]
+  }
+ ]
+}

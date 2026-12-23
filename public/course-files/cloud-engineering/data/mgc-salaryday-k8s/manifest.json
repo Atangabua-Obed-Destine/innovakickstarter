@@ -1,0 +1,45 @@
+{
+ "id": "mgc-salaryday-k8s",
+ "title": "MungoCash salary-day rehearsal on Kubernetes: Prometheus values (15 Dec 2026)",
+ "description": "The rehearsal of Tuesday 15 December 2026 in staging: five times the normal traffic from 07:00 to 13:00 UTC (08:00 to 14:00 in Cameroon). One row per metric per 5 minutes; ts is UTC. The values were read from Prometheus. Metrics: requests_per_second and p95_seconds (95% of requests were faster) of the agent API; errors_percent (answers with a 5xx code); cpu_percent_of_request (average CPU of the pods, in percent of what they request; the autoscaler aims at 60); replicas_ready (pods that serve traffic); replicas_max (the limit of the autoscaler); pods_pending (pods waiting for room on a node); nodes_ready. Fictional training data.",
+ "tables": [
+  {
+   "name": "cw_metrics",
+   "file": "cw_metrics.csv",
+   "rows": 960,
+   "description": "Prometheus values, one per metric every 5 minutes, UTC.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time of the value (UTC, ISO 8601). WAT = UTC + 1 hour"
+    },
+    {
+     "name": "namespace",
+     "type": "TEXT",
+     "description": "Where the value comes from: Prometheus"
+    },
+    {
+     "name": "metric",
+     "type": "TEXT",
+     "description": "For example requests_per_second, p95_seconds, replicas_ready"
+    },
+    {
+     "name": "dimension",
+     "type": "TEXT",
+     "description": "The labels: Kubernetes namespace and deployment"
+    },
+    {
+     "name": "value",
+     "type": "REAL",
+     "description": "The value"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Count, Seconds, Percent, Count/Second"
+    }
+   ]
+  }
+ ]
+}

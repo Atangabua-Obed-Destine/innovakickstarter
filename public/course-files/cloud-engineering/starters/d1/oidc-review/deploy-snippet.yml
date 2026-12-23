@@ -1,0 +1,16 @@
+# How a job gets short-lived AWS credentials with OIDC (no access key stored anywhere).
+# FICTIONAL account. Read it; there is nothing to run.
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment: production          # the role's trust policy checks this
+    permissions:
+      contents: read
+      id-token: write                # lets the job ask GitHub for an OIDC token
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::444455556666:role/gha-orders-deploy
+          aws-region: af-south-1
+      - run: aws sts get-caller-identity   # shows the role, not a user

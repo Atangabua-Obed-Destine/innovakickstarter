@@ -1,0 +1,27 @@
+# Continuous integration for the Nkwen Orders API (training copy).
+# GitHub runs this file on its own computers ("runners"). Free for public repositories.
+name: CI
+
+# TODO 1: run on every push to main, on every pull request, and by hand (workflow_dispatch).
+on:
+
+# The workflow's token may only READ the code. Give more only where a job needs it.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # Actions are pinned to a full commit SHA (the comment says which version). The case study explains why.
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # TODO 2: set up Python 3.13 with actions/setup-python, pinned like this:
+      #   uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      #   and turn on the pip cache (with: cache: pip).
+
+      # TODO 3: install the libraries from requirements.txt.
+
+      # TODO 4: run all the tests with the standard library runner, verbose (-v), so the log lists every test.

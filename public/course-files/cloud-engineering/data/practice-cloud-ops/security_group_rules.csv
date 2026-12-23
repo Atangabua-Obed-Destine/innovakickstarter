@@ -1,0 +1,16 @@
+account_id,sg_id,sg_name,direction,protocol,port_from,port_to,source,description,used_90d
+444455556666,sg-0b1c2d3e4f5a6b7c8,nkt-shop-alb-sg,inbound,tcp,443,443,0.0.0.0/0,HTTPS from customers,1
+444455556666,sg-0b1c2d3e4f5a6b7c8,nkt-shop-alb-sg,inbound,tcp,80,80,0.0.0.0/0,"HTTP, redirects to HTTPS",1
+444455556666,sg-0b1c2d3e4f5a6b7c8,nkt-shop-alb-sg,outbound,tcp,8080,8080,sg-0c2d3e4f5a6b7c8d9,to app servers,1
+444455556666,sg-0c2d3e4f5a6b7c8d9,nkt-app-sg,inbound,tcp,8080,8080,sg-0b1c2d3e4f5a6b7c8,from the load balancer,1
+444455556666,sg-0c2d3e4f5a6b7c8d9,nkt-app-sg,inbound,tcp,22,22,10.120.0.0/16,SSH inside the VPC,0
+444455556666,sg-0c2d3e4f5a6b7c8d9,nkt-app-sg,outbound,-1,0,65535,0.0.0.0/0,all outbound,1
+444455556666,sg-0d3e4f5a6b7c8d9e0,nkt-db-sg,inbound,tcp,3306,3306,sg-0c2d3e4f5a6b7c8d9,MySQL from app servers,1
+444455556666,sg-0d3e4f5a6b7c8d9e0,nkt-db-sg,inbound,tcp,3306,3306,198.51.100.44/32,MySQL from Bamenda HQ (migration),0
+444455556666,sg-0e4f5a6b7c8d9e0f1,nkt-staging-sg,inbound,tcp,22,22,0.0.0.0/0,temp ssh for testing,1
+444455556666,sg-0e4f5a6b7c8d9e0f1,nkt-staging-sg,inbound,tcp,8080,8080,198.51.100.44/32,staging app from HQ,1
+444455556666,sg-0e4f5a6b7c8d9e0f1,nkt-staging-sg,inbound,tcp,3389,3389,198.51.100.44/32,old RDP rule,0
+444455556666,sg-0f5a6b7c8d9e0f1a2,nkt-bastion-sg,inbound,tcp,22,22,198.51.100.20/32,SSH from Sanaga Cloud office,1
+444455556666,sg-0f5a6b7c8d9e0f1a2,nkt-bastion-sg,inbound,tcp,22,22,198.51.100.44/32,SSH from Bamenda HQ,0
+444455556666,sg-0a6b7c8d9e0f1a2b3,nkt-monitoring-sg,inbound,tcp,9100,9100,10.120.0.0/16,node exporter,1
+444455556666,sg-0a6b7c8d9e0f1a2b3,nkt-monitoring-sg,inbound,tcp,3000,3000,0.0.0.0/0,grafana (todo restrict),1

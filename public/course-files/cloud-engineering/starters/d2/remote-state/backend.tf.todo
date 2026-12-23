@@ -1,0 +1,10 @@
+# TODO: rename this file to backend.tf AFTER your first apply with local state (step 5 of the lesson).
+# Finish the block so that the state lives in the shared bucket:
+#   - the bucket mgc-lab-state-123456789012 (moto pretends to be account 123456789012)
+#   - the key  lab/terraform.tfstate
+#   - region af-south-1
+#   - encryption on, and S3 locking on (the lock-file way, not DynamoDB)
+terraform {
+  backend "s3" {
+  }
+}

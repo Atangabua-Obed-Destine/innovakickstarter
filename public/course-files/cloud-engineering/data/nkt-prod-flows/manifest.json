@@ -1,0 +1,65 @@
+{
+ "id": "nkt-prod-flows",
+ "title": "Nkwen production VPC: flow logs, Monday 23 Nov 2026",
+ "description": "VPC flow logs for the Nkwen Traders production VPC (10.120.0.0/16, af-south-1) on Monday 23 Nov 2026, 00:00-23:59 UTC. Cameroon time (WAT) = UTC + 1. Phase 1: the online shop runs in AWS since 16 Nov. One row = one flow seen by one network interface in a capture window. Interfaces: eni-0a1c4e6a8c0e2a431 = load balancer node in AZ a (10.120.0.30); eni-0b2d5f7b9d1f3b542 = load balancer node in AZ b (10.120.1.30); eni-0c3e6a8c0e2a4c653 = nkt-api-a (10.120.10.21); eni-0d4f7b9d1f3b5d764 = nkt-api-b (10.120.11.21); eni-0e5a8c0e2a4c6e875 = nkt-report01 (10.120.10.57, new analytics report server); eni-0f6b9d1f3b5d7f986 = the RDS MySQL database (10.120.20.15); eni-0a5e1c2d3b4f60701 = NAT gateway in AZ a (10.120.0.12); eni-0b5e1c2d3b4f60702 = NAT gateway in AZ b (10.120.1.12). Flow logs do not record lookups to the Amazon DNS resolver (10.120.0.2), so DNS traffic is not in this table. Outside addresses (192.0.2.x, 198.51.100.x, 203.0.113.x) are customers, payment APIs, the package mirror or internet noise.",
+ "tables": [
+  {
+   "name": "vpc_flow_logs",
+   "file": "vpc_flow_logs.csv",
+   "rows": 2879,
+   "description": "VPC flow logs for the Nkwen Traders production VPC (10.120.0.0/16, af-south-1) on Monday 23 Nov 2026, 00:00-23:59 UTC. Cameroon time (WAT) = UTC + 1. Phase 1: the online shop runs in AWS since 16 Nov. One row = one flow seen by one network interface in a capture window. Interfaces: eni-0a1c4e6a8c0e2a431 = load balancer node in AZ a (10.120.0.30); eni-0b2d5f7b9d1f3b542 = load balancer node in AZ b (10.120.1.30); eni-0c3e6a8c0e2a4c653 = nkt-api-a (10.120.10.21); eni-0d4f7b9d1f3b5d764 = nkt-api-b (10.120.11.21); eni-0e5a8c0e2a4c6e875 = nkt-report01 (10.120.10.57, new analytics report server); eni-0f6b9d1f3b5d7f986 = the RDS MySQL database (10.120.20.15); eni-0a5e1c2d3b4f60701 = NAT gateway in AZ a (10.120.0.12); eni-0b5e1c2d3b4f60702 = NAT gateway in AZ b (10.120.1.12). Flow logs do not record lookups to the Amazon DNS resolver (10.120.0.2), so DNS traffic is not in this table. Outside addresses (192.0.2.x, 198.51.100.x, 203.0.113.x) are customers, payment APIs, the package mirror or internet noise.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Start of the capture window (UTC, ISO 8601). Cameroon time (WAT) = UTC + 1 hour"
+    },
+    {
+     "name": "interface_id",
+     "type": "TEXT",
+     "description": "Network interface (ENI) that recorded the flow; see the dataset description for which server each one is"
+    },
+    {
+     "name": "src_addr",
+     "type": "TEXT",
+     "description": "Source IP address"
+    },
+    {
+     "name": "dst_addr",
+     "type": "TEXT",
+     "description": "Destination IP address"
+    },
+    {
+     "name": "src_port",
+     "type": "INTEGER",
+     "description": "Source port"
+    },
+    {
+     "name": "dst_port",
+     "type": "INTEGER",
+     "description": "Destination port"
+    },
+    {
+     "name": "protocol",
+     "type": "INTEGER",
+     "description": "IANA protocol number: 6 = TCP, 17 = UDP, 1 = ICMP"
+    },
+    {
+     "name": "packets",
+     "type": "INTEGER",
+     "description": "Packets in the window"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "Bytes in the window"
+    },
+    {
+     "name": "action",
+     "type": "TEXT",
+     "description": "ACCEPT (security group and network ACL allowed it) or REJECT (one of them blocked it)"
+    }
+   ]
+  }
+ ]
+}

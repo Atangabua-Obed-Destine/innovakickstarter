@@ -1,0 +1,80 @@
+{
+ "id": "ghef-surprise-bill",
+ "title": "Grassfields Foundation: the surprise bill (Aug-Oct 2026)",
+ "description": "Cost and usage lines of GHEF's AWS account for August, September and October 2026. Fictional training data.",
+ "tables": [
+  {
+   "name": "billing",
+   "file": "billing.csv",
+   "rows": 76,
+   "description": "One line per resource and usage type per month",
+   "columns": [
+    {
+     "name": "bill_month",
+     "type": "TEXT",
+     "description": "Billing month, YYYY-MM"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account (GHEF: 111122223333, a documentation example id)"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "AWS product code, e.g. AmazonEC2, AmazonS3, AmazonVPC"
+    },
+    {
+     "name": "usage_type",
+     "type": "TEXT",
+     "description": "What was used. The prefix is the region code (AFS1 Cape Town, EUW3 Paris, EU Ireland, none = N. Virginia)"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS region (global = not tied to a region)"
+    },
+    {
+     "name": "resource_id",
+     "type": "TEXT",
+     "description": "The resource that was charged"
+    },
+    {
+     "name": "usage_amount",
+     "type": "REAL",
+     "description": "How much was used in the month, in the unit"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Hrs, GB, GB-Mo (GB stored for a month), ..."
+    },
+    {
+     "name": "cost_usd",
+     "type": "REAL",
+     "description": "Cost in US dollars"
+    },
+    {
+     "name": "cost_fcfa",
+     "type": "INTEGER",
+     "description": "Cost in FCFA at the teaching rate 1 USD = 600 FCFA"
+    },
+    {
+     "name": "tag_owner",
+     "type": "TEXT",
+     "description": "The owner tag (empty = no tag)"
+    },
+    {
+     "name": "tag_env",
+     "type": "TEXT",
+     "description": "The env tag (empty = no tag)"
+    },
+    {
+     "name": "tag_project",
+     "type": "TEXT",
+     "description": "The project tag (empty = no tag)"
+    }
+   ]
+  }
+ ]
+}

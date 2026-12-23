@@ -1,0 +1,137 @@
+{
+ "id": "mgc-tf-drift-t2",
+ "version": 1,
+ "title": "Timed test: the red pipeline and the one-word change",
+ "description": "A test workstation with the mgc-notify repository of MungoCash: a pipeline that fails, and a Terraform pull request to judge. FICTIONAL.",
+ "hostname": "snc-test01",
+ "user": "fellow",
+ "cwd": "/home/fellow",
+ "now": "2027-02-09T13:00:00Z",
+ "motd": "snc-test01. Practical test, DevOps variant. Start with: cat README.txt   then   cat ticket.txt",
+ "env": {
+  "AWS_REGION": "af-south-1"
+ },
+ "users": [
+  {
+   "name": "root",
+   "uid": 0,
+   "gid": 0,
+   "home": "/root",
+   "shell": "/bin/bash",
+   "gecos": "root"
+  },
+  {
+   "name": "fellow",
+   "uid": 1001,
+   "gid": 1001,
+   "group": "fellow",
+   "home": "/home/fellow",
+   "shell": "/bin/bash",
+   "gecos": "Sanaga Cloud engineer"
+  }
+ ],
+ "groups": [],
+ "sudoers": {},
+ "dirs": {},
+ "files": {
+  "/home/fellow/README.txt": {
+   "content": "Practical test workstation (FICTIONAL). Today is Tuesday 9 February 2027, 13:00 UTC (14:00 WAT).\nService: mgc-notify, the MungoCash service that sends receipts and reminders. Ticket: SNC-CHG-2027-0021.\n\n  ticket.txt                 what Mr. Owona Thierry asks\n  mgc-notify/                the repository, branch encrypt-notify-db (pull request 57)\n    .github/workflows/deploy.yml\n    infra/main.tf            run terraform from this folder:  cd ~/mgc-notify/infra\n  ci/run-218.txt             log of the last failed pipeline run (main branch)\n  ci/history.txt             the last runs\n  notes/ops-desk.txt         notes of the Ops Desk\n\nUseful: grep -n \"word\" file (shows line numbers), git log --oneline, git diff HEAD~1, terraform plan\nYou can read everything. terraform apply is switched off here: decide, do not do.\n",
+   "owner": "fellow",
+   "group": "fellow",
+   "mode": "0644",
+   "mtime": "2027-02-09T12:40:00Z"
+  },
+  "/home/fellow/ticket.txt": {
+   "content": "SNC-CHG-2027-0021   Client: MungoCash   Priority: P3   Window: today 21:00-22:00 UTC\nFrom: Mr. Owona Thierry, DevOps & Platform Lead\n\n1. The pipeline of mgc-notify has been red since this morning. The team says: \"the image is broken\".\n   Find the real cause and propose the smallest fix.\n2. Pull request 57, \"encrypt the notify database\", comes from the security review. The author wrote:\n   \"one word changes, safe to apply tonight\". Read the plan. Tell me: apply tonight, yes or no, and why.\n   If no: how do we get an encrypted database without losing the receipts of 4,800 agents?\n\nAnswer me in writing before 14:00 UTC. Mr. Nfor Kingsley reads it too, so end with three lines he can understand.\n",
+   "owner": "fellow",
+   "group": "fellow",
+   "mode": "0644",
+   "mtime": "2027-02-09T12:40:00Z"
+  },
+  "/home/fellow/mgc-notify/.github/workflows/deploy.yml": {
+   "content": "name: deploy\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n\nenv:\n  AWS_REGION: af-south-1\n  REPOSITORY: 777788889999.dkr.ecr.af-south-1.amazonaws.com/mgc-notify\n\njobs:\n  test:\n    runs-on: ubuntu-24.04\n    steps:\n      - uses: actions/checkout@v5\n      - run: python -m unittest discover -s tests\n\n  image:\n    needs: [test]\n    runs-on: ubuntu-24.04\n    permissions:\n      contents: read\n      id-token: write\n    outputs:\n      tag: ${{ steps.meta.outputs.tag }}\n    steps:\n      - uses: actions/checkout@v5\n      - id: meta\n        run: echo \"tag=sha-${GITHUB_SHA::7}\" >> \"$GITHUB_OUTPUT\"\n      - run: ./ci/login-ecr.sh\n      - run: docker build -t \"$REPOSITORY:${{ steps.meta.outputs.tag }}\" .\n      - run: docker push \"$REPOSITORY:${{ steps.meta.outputs.tag }}\"\n\n  deploy:\n    needs: [test]\n    runs-on: ubuntu-24.04\n    environment: production\n    permissions:\n      contents: read\n      id-token: write\n    env:\n      TAG: ${{ needs.image.outputs.tag }}\n    steps:\n      - uses: actions/checkout@v5\n      - run: ./ci/login-ecr.sh\n      - run: docker pull \"$REPOSITORY:$TAG\"\n      - run: ./ci/deploy-service.sh mgc-notify \"$TAG\"\n      - run: ./ci/smoke-test.sh\n",
+   "owner": "fellow",
+   "group": "fellow",
+   "mode": "0644",
+   "mtime": "2027-02-09T12:40:00Z"
+  },
+  "/home/fellow/ci/history.txt": {
+   "content": "workflow deploy, repository mgc-notify, branch main, times in UTC\nrun  started           commit   title                                        test  image  deploy   note\n214  2027-02-04 09:12  5e1b7c9  receipts: shorter text for cash-in           ok    ok     ok\n215  2027-02-05 15:40  a90c2d4  reminders: retry twice                       ok    ok     ok\n216  2027-02-09 07:55  d3f1a60  ci: start deploy earlier, pipeline too slow  ok    ok     FAILED\n217  2027-02-09 08:20  d3f1a60  (re-run)                                     ok    ok     FAILED\n218  2027-02-09 10:31  7be4c15  docs: new contact for receipts               ok    ok     FAILED\n",
+   "owner": "fellow",
+   "group": "fellow",
+   "mode": "0644",
+   "mtime": "2027-02-09T12:40:00Z"
+  },
+  "/home/fellow/ci/run-218.txt": {
+   "content": "deploy #218   branch main   commit 7be4c15   job: deploy\n2027-02-09T10:31:58.114Z Job test: success (24 s)\n2027-02-09T10:31:58.902Z Waiting for environment production ... approved by o.thierry\n2027-02-09T10:32:20.310Z ##[group]Run ./ci/login-ecr.sh\n2027-02-09T10:32:20.311Z env:\n2027-02-09T10:32:20.311Z   AWS_REGION: af-south-1\n2027-02-09T10:32:20.311Z   REPOSITORY: 777788889999.dkr.ecr.af-south-1.amazonaws.com/mgc-notify\n2027-02-09T10:32:20.312Z   TAG:\n2027-02-09T10:32:20.312Z ##[endgroup]\n2027-02-09T10:32:23.871Z Login Succeeded\n2027-02-09T10:32:23.902Z ##[group]Run docker pull \"$REPOSITORY:$TAG\"\n2027-02-09T10:32:23.903Z shell: /usr/bin/bash -e {0}\n2027-02-09T10:32:23.903Z env:\n2027-02-09T10:32:23.904Z   TAG:\n2027-02-09T10:32:23.904Z ##[endgroup]\n2027-02-09T10:32:23.988Z invalid reference format\n2027-02-09T10:32:23.991Z ##[error]Process completed with exit code 1.\n2027-02-09T10:32:24.105Z Job deploy: failed\n2027-02-09T10:33:41.620Z Job image: success (1 m 42 s), pushed mgc-notify:sha-7be4c15\n",
+   "owner": "fellow",
+   "group": "fellow",
+   "mode": "0644",
+   "mtime": "2027-02-09T12:40:00Z"
+  },
+  "/home/fellow/notes/ops-desk.txt": {
+   "content": "Ops Desk notes, mgc-notify, times in UTC\n25 Jan 07:05  Salary day. Reminders are late, queue is growing. Mr. Tabi Leonard scales the service from 2 to 4 tasks in the\n              console. Queue empty at 07:31.\n25 Jan 07:40  Mr. Nfor Kingsley: \"please keep 4 until the end of February salary days\". Nobody changed the Terraform code.\n08 Feb 14:00  Security review: the database mgc-notify-db is not encrypted at rest. Priority medium, fix before 31 March.\n09 Feb 09:10  Database size 38 GB. The table receipts is the only copy of the receipts since 2025.\n",
+   "owner": "fellow",
+   "group": "fellow",
+   "mode": "0644",
+   "mtime": "2027-02-09T12:40:00Z"
+  },
+  "/home/fellow/mgc-notify/infra/main.tf": {
+   "content": "terraform {\n  required_version = \">= 1.9\"\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 6.0\"\n    }\n  }\n}\n\nresource \"aws_db_instance\" \"notify\" {\n  identifier             = \"mgc-notify-db\"\n  engine                 = \"mysql\"\n  engine_version         = \"8.0.43\"\n  instance_class         = \"db.t3.medium\"\n  allocated_storage      = 60\n  db_name                = \"notify\"\n  username               = \"notify_admin\"\n  manage_master_user_password = true\n  db_subnet_group_name   = \"mgc-data\"\n  vpc_security_group_ids = [\"sg-0b71e5a9c3d2f4806\"]\n  storage_encrypted      = true\n  skip_final_snapshot    = true\n}\n\nresource \"aws_ecs_service\" \"notify\" {\n  name            = \"mgc-notify\"\n  cluster         = \"mgc-services\"\n  task_definition = \"mgc-notify:61\"\n  desired_count   = 2\n}\n",
+   "owner": "fellow",
+   "group": "fellow",
+   "mode": "0644",
+   "mtime": "2027-02-09T12:40:00Z"
+  },
+  "/home/fellow/mgc-notify/README.md": {
+   "content": "# mgc-notify\n\nSends receipts and reminders to MungoCash agents. Deployed by .github/workflows/deploy.yml.\nInfrastructure: infra/ (Terraform). Fictional.\n",
+   "owner": "fellow",
+   "group": "fellow",
+   "mode": "0644",
+   "mtime": "2027-02-09T12:40:00Z"
+  }
+ },
+ "fixtures": {
+  "terraform": "Usage: terraform [global options] <subcommand> [args]\n\nOn this test machine: terraform version, terraform plan, terraform state list, terraform state show <address>\nRun them in ~/mgc-notify/infra (they also answer from other folders here).\n",
+  "terraform version": "Terraform v1.14.3\non linux_amd64\n+ provider registry.terraform.io/hashicorp/aws v6.27.0\n",
+  "terraform plan": "aws_db_instance.notify: Refreshing state... [id=db-5TQ8ZK2WXN7RJ4MVH9LC3PDSYE]\naws_ecs_service.notify: Refreshing state... [id=arn:aws:ecs:af-south-1:777788889999:service/mgc-services/mgc-notify]\n\nTerraform used the selected providers to generate the following execution\nplan. Resource actions are indicated with the following symbols:\n  ~ update in-place\n-/+ destroy and then create replacement\n\nTerraform will perform the following actions:\n\n  # aws_db_instance.notify must be replaced\n-/+ resource \"aws_db_instance\" \"notify\" {\n      ~ address                     = \"mgc-notify-db.c4x8q1m7tzkd.af-south-1.rds.amazonaws.com\" -> (known after apply)\n      ~ arn                         = \"arn:aws:rds:af-south-1:777788889999:db:mgc-notify-db\" -> (known after apply)\n      ~ endpoint                    = \"mgc-notify-db.c4x8q1m7tzkd.af-south-1.rds.amazonaws.com:3306\" -> (known after apply)\n      ~ id                          = \"db-5TQ8ZK2WXN7RJ4MVH9LC3PDSYE\" -> (known after apply)\n      + kms_key_id                  = (known after apply)\n      ~ storage_encrypted           = false -> true # forces replacement\n        # (24 unchanged attributes hidden)\n    }\n\n  # aws_ecs_service.notify will be updated in-place\n  ~ resource \"aws_ecs_service\" \"notify\" {\n      ~ desired_count                      = 4 -> 2\n        id                                 = \"arn:aws:ecs:af-south-1:777788889999:service/mgc-services/mgc-notify\"\n        name                               = \"mgc-notify\"\n        # (15 unchanged attributes hidden)\n    }\n\nPlan: 1 to add, 1 to change, 1 to destroy.\n\n─────────────────────────────────────────────────────────────────────────────\n\nNote: You didn't use the -out option to save this plan, so Terraform can't\nguarantee to take exactly these actions if you run \"terraform apply\" now.\n",
+  "terraform plan -no-color": "aws_db_instance.notify: Refreshing state... [id=db-5TQ8ZK2WXN7RJ4MVH9LC3PDSYE]\naws_ecs_service.notify: Refreshing state... [id=arn:aws:ecs:af-south-1:777788889999:service/mgc-services/mgc-notify]\n\nTerraform used the selected providers to generate the following execution\nplan. Resource actions are indicated with the following symbols:\n  ~ update in-place\n-/+ destroy and then create replacement\n\nTerraform will perform the following actions:\n\n  # aws_db_instance.notify must be replaced\n-/+ resource \"aws_db_instance\" \"notify\" {\n      ~ address                     = \"mgc-notify-db.c4x8q1m7tzkd.af-south-1.rds.amazonaws.com\" -> (known after apply)\n      ~ arn                         = \"arn:aws:rds:af-south-1:777788889999:db:mgc-notify-db\" -> (known after apply)\n      ~ endpoint                    = \"mgc-notify-db.c4x8q1m7tzkd.af-south-1.rds.amazonaws.com:3306\" -> (known after apply)\n      ~ id                          = \"db-5TQ8ZK2WXN7RJ4MVH9LC3PDSYE\" -> (known after apply)\n      + kms_key_id                  = (known after apply)\n      ~ storage_encrypted           = false -> true # forces replacement\n        # (24 unchanged attributes hidden)\n    }\n\n  # aws_ecs_service.notify will be updated in-place\n  ~ resource \"aws_ecs_service\" \"notify\" {\n      ~ desired_count                      = 4 -> 2\n        id                                 = \"arn:aws:ecs:af-south-1:777788889999:service/mgc-services/mgc-notify\"\n        name                               = \"mgc-notify\"\n        # (15 unchanged attributes hidden)\n    }\n\nPlan: 1 to add, 1 to change, 1 to destroy.\n\n─────────────────────────────────────────────────────────────────────────────\n\nNote: You didn't use the -out option to save this plan, so Terraform can't\nguarantee to take exactly these actions if you run \"terraform apply\" now.\n",
+  "terraform -chdir=mgc-notify/infra plan": "aws_db_instance.notify: Refreshing state... [id=db-5TQ8ZK2WXN7RJ4MVH9LC3PDSYE]\naws_ecs_service.notify: Refreshing state... [id=arn:aws:ecs:af-south-1:777788889999:service/mgc-services/mgc-notify]\n\nTerraform used the selected providers to generate the following execution\nplan. Resource actions are indicated with the following symbols:\n  ~ update in-place\n-/+ destroy and then create replacement\n\nTerraform will perform the following actions:\n\n  # aws_db_instance.notify must be replaced\n-/+ resource \"aws_db_instance\" \"notify\" {\n      ~ address                     = \"mgc-notify-db.c4x8q1m7tzkd.af-south-1.rds.amazonaws.com\" -> (known after apply)\n      ~ arn                         = \"arn:aws:rds:af-south-1:777788889999:db:mgc-notify-db\" -> (known after apply)\n      ~ endpoint                    = \"mgc-notify-db.c4x8q1m7tzkd.af-south-1.rds.amazonaws.com:3306\" -> (known after apply)\n      ~ id                          = \"db-5TQ8ZK2WXN7RJ4MVH9LC3PDSYE\" -> (known after apply)\n      + kms_key_id                  = (known after apply)\n      ~ storage_encrypted           = false -> true # forces replacement\n        # (24 unchanged attributes hidden)\n    }\n\n  # aws_ecs_service.notify will be updated in-place\n  ~ resource \"aws_ecs_service\" \"notify\" {\n      ~ desired_count                      = 4 -> 2\n        id                                 = \"arn:aws:ecs:af-south-1:777788889999:service/mgc-services/mgc-notify\"\n        name                               = \"mgc-notify\"\n        # (15 unchanged attributes hidden)\n    }\n\nPlan: 1 to add, 1 to change, 1 to destroy.\n\n─────────────────────────────────────────────────────────────────────────────\n\nNote: You didn't use the -out option to save this plan, so Terraform can't\nguarantee to take exactly these actions if you run \"terraform apply\" now.\n",
+  "terraform -chdir=infra plan": "aws_db_instance.notify: Refreshing state... [id=db-5TQ8ZK2WXN7RJ4MVH9LC3PDSYE]\naws_ecs_service.notify: Refreshing state... [id=arn:aws:ecs:af-south-1:777788889999:service/mgc-services/mgc-notify]\n\nTerraform used the selected providers to generate the following execution\nplan. Resource actions are indicated with the following symbols:\n  ~ update in-place\n-/+ destroy and then create replacement\n\nTerraform will perform the following actions:\n\n  # aws_db_instance.notify must be replaced\n-/+ resource \"aws_db_instance\" \"notify\" {\n      ~ address                     = \"mgc-notify-db.c4x8q1m7tzkd.af-south-1.rds.amazonaws.com\" -> (known after apply)\n      ~ arn                         = \"arn:aws:rds:af-south-1:777788889999:db:mgc-notify-db\" -> (known after apply)\n      ~ endpoint                    = \"mgc-notify-db.c4x8q1m7tzkd.af-south-1.rds.amazonaws.com:3306\" -> (known after apply)\n      ~ id                          = \"db-5TQ8ZK2WXN7RJ4MVH9LC3PDSYE\" -> (known after apply)\n      + kms_key_id                  = (known after apply)\n      ~ storage_encrypted           = false -> true # forces replacement\n        # (24 unchanged attributes hidden)\n    }\n\n  # aws_ecs_service.notify will be updated in-place\n  ~ resource \"aws_ecs_service\" \"notify\" {\n      ~ desired_count                      = 4 -> 2\n        id                                 = \"arn:aws:ecs:af-south-1:777788889999:service/mgc-services/mgc-notify\"\n        name                               = \"mgc-notify\"\n        # (15 unchanged attributes hidden)\n    }\n\nPlan: 1 to add, 1 to change, 1 to destroy.\n\n─────────────────────────────────────────────────────────────────────────────\n\nNote: You didn't use the -out option to save this plan, so Terraform can't\nguarantee to take exactly these actions if you run \"terraform apply\" now.\n",
+  "terraform validate": "Success! The configuration is valid.\n\n",
+  "terraform fmt -check": "",
+  "terraform state list": "aws_db_instance.notify\naws_ecs_service.notify\n",
+  "terraform state show aws_db_instance.notify": "# aws_db_instance.notify:\nresource \"aws_db_instance\" \"notify\" {\n    allocated_storage           = 60\n    arn                         = \"arn:aws:rds:af-south-1:777788889999:db:mgc-notify-db\"\n    backup_retention_period     = 1\n    db_name                     = \"notify\"\n    deletion_protection         = false\n    engine                      = \"mysql\"\n    engine_version_actual       = \"8.0.43\"\n    id                          = \"db-5TQ8ZK2WXN7RJ4MVH9LC3PDSYE\"\n    identifier                  = \"mgc-notify-db\"\n    instance_class              = \"db.t3.medium\"\n    multi_az                    = false\n    skip_final_snapshot         = true\n    storage_encrypted           = false\n}\n",
+  "terraform state show aws_ecs_service.notify": "# aws_ecs_service.notify:\nresource \"aws_ecs_service\" \"notify\" {\n    cluster         = \"arn:aws:ecs:af-south-1:777788889999:cluster/mgc-services\"\n    desired_count   = 4\n    name            = \"mgc-notify\"\n    task_definition = \"mgc-notify:61\"\n}\n",
+  "terraform apply": {
+   "output": "",
+   "err": "test machine: apply is switched off. Read the plan, decide, and write your answer.\n",
+   "code": 1
+  },
+  "terraform apply -auto-approve": {
+   "output": "",
+   "err": "test machine: apply is switched off. Read the plan, decide, and write your answer.\n",
+   "code": 1
+  },
+  "git": "usage: git <command>\n\nOn this test machine: git status, git branch, git log --oneline, git diff HEAD~1, git show d3f1a60\n",
+  "git status": "On branch encrypt-notify-db\nYour branch is up to date with 'origin/encrypt-notify-db'.\n\nnothing to commit, working tree clean\n",
+  "git branch": "* encrypt-notify-db\n  main\n",
+  "git log --oneline": "c81d0e7 (HEAD -> encrypt-notify-db) security: encrypt the notify database\n7be4c15 (origin/main, main) docs: new contact for receipts\nd3f1a60 ci: start deploy earlier, pipeline too slow\na90c2d4 reminders: retry twice\n5e1b7c9 receipts: shorter text for cash-in\n",
+  "git log --oneline -5": "c81d0e7 (HEAD -> encrypt-notify-db) security: encrypt the notify database\n7be4c15 (origin/main, main) docs: new contact for receipts\nd3f1a60 ci: start deploy earlier, pipeline too slow\na90c2d4 reminders: retry twice\n5e1b7c9 receipts: shorter text for cash-in\n",
+  "git log": "c81d0e7 (HEAD -> encrypt-notify-db) security: encrypt the notify database\n7be4c15 (origin/main, main) docs: new contact for receipts\nd3f1a60 ci: start deploy earlier, pipeline too slow\na90c2d4 reminders: retry twice\n5e1b7c9 receipts: shorter text for cash-in\n",
+  "git diff HEAD~1": "diff --git a/infra/main.tf b/infra/main.tf\nindex 4c1e0ab..e7d2935 100644\n--- a/infra/main.tf\n+++ b/infra/main.tf\n@@ -19,7 +19,7 @@ resource \"aws_db_instance\" \"notify\" {\n   manage_master_user_password = true\n   db_subnet_group_name   = \"mgc-data\"\n   vpc_security_group_ids = [\"sg-0b71e5a9c3d2f4806\"]\n-  storage_encrypted      = false\n+  storage_encrypted      = true\n   skip_final_snapshot    = true\n }\n",
+  "git diff main": "diff --git a/infra/main.tf b/infra/main.tf\nindex 4c1e0ab..e7d2935 100644\n--- a/infra/main.tf\n+++ b/infra/main.tf\n@@ -19,7 +19,7 @@ resource \"aws_db_instance\" \"notify\" {\n   manage_master_user_password = true\n   db_subnet_group_name   = \"mgc-data\"\n   vpc_security_group_ids = [\"sg-0b71e5a9c3d2f4806\"]\n-  storage_encrypted      = false\n+  storage_encrypted      = true\n   skip_final_snapshot    = true\n }\n",
+  "git show": "diff --git a/infra/main.tf b/infra/main.tf\nindex 4c1e0ab..e7d2935 100644\n--- a/infra/main.tf\n+++ b/infra/main.tf\n@@ -19,7 +19,7 @@ resource \"aws_db_instance\" \"notify\" {\n   manage_master_user_password = true\n   db_subnet_group_name   = \"mgc-data\"\n   vpc_security_group_ids = [\"sg-0b71e5a9c3d2f4806\"]\n-  storage_encrypted      = false\n+  storage_encrypted      = true\n   skip_final_snapshot    = true\n }\n",
+  "git show HEAD": "diff --git a/infra/main.tf b/infra/main.tf\nindex 4c1e0ab..e7d2935 100644\n--- a/infra/main.tf\n+++ b/infra/main.tf\n@@ -19,7 +19,7 @@ resource \"aws_db_instance\" \"notify\" {\n   manage_master_user_password = true\n   db_subnet_group_name   = \"mgc-data\"\n   vpc_security_group_ids = [\"sg-0b71e5a9c3d2f4806\"]\n-  storage_encrypted      = false\n+  storage_encrypted      = true\n   skip_final_snapshot    = true\n }\n",
+  "git show c81d0e7": "diff --git a/infra/main.tf b/infra/main.tf\nindex 4c1e0ab..e7d2935 100644\n--- a/infra/main.tf\n+++ b/infra/main.tf\n@@ -19,7 +19,7 @@ resource \"aws_db_instance\" \"notify\" {\n   manage_master_user_password = true\n   db_subnet_group_name   = \"mgc-data\"\n   vpc_security_group_ids = [\"sg-0b71e5a9c3d2f4806\"]\n-  storage_encrypted      = false\n+  storage_encrypted      = true\n   skip_final_snapshot    = true\n }\n",
+  "git diff main..HEAD": "diff --git a/infra/main.tf b/infra/main.tf\nindex 4c1e0ab..e7d2935 100644\n--- a/infra/main.tf\n+++ b/infra/main.tf\n@@ -19,7 +19,7 @@ resource \"aws_db_instance\" \"notify\" {\n   manage_master_user_password = true\n   db_subnet_group_name   = \"mgc-data\"\n   vpc_security_group_ids = [\"sg-0b71e5a9c3d2f4806\"]\n-  storage_encrypted      = false\n+  storage_encrypted      = true\n   skip_final_snapshot    = true\n }\n",
+  "git show d3f1a60": "commit d3f1a60b8e92c74d5a16f03b7c8e21d940ab67f5\nAuthor: ndip.martin <ndip.martin@mungocash.example>\nDate:   Tue Feb 9 08:51:07 2027 +0100\n\n    ci: start deploy earlier, pipeline too slow\n\ndiff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml\nindex 91b0f3e..2fd7a48 100644\n--- a/.github/workflows/deploy.yml\n+++ b/.github/workflows/deploy.yml\n@@ -35,7 +35,7 @@ jobs:\n       - run: docker push \"$REPOSITORY:${{ steps.meta.outputs.tag }}\"\n\n   deploy:\n-    needs: [test, image]\n+    needs: [test]\n     runs-on: ubuntu-24.04\n     environment: production\n     permissions:\n",
+  "git diff a90c2d4 d3f1a60": "commit d3f1a60b8e92c74d5a16f03b7c8e21d940ab67f5\nAuthor: ndip.martin <ndip.martin@mungocash.example>\nDate:   Tue Feb 9 08:51:07 2027 +0100\n\n    ci: start deploy earlier, pipeline too slow\n\ndiff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml\nindex 91b0f3e..2fd7a48 100644\n--- a/.github/workflows/deploy.yml\n+++ b/.github/workflows/deploy.yml\n@@ -35,7 +35,7 @@ jobs:\n       - run: docker push \"$REPOSITORY:${{ steps.meta.outputs.tag }}\"\n\n   deploy:\n-    needs: [test, image]\n+    needs: [test]\n     runs-on: ubuntu-24.04\n     environment: production\n     permissions:\n",
+  "git diff a90c2d4..d3f1a60": "commit d3f1a60b8e92c74d5a16f03b7c8e21d940ab67f5\nAuthor: ndip.martin <ndip.martin@mungocash.example>\nDate:   Tue Feb 9 08:51:07 2027 +0100\n\n    ci: start deploy earlier, pipeline too slow\n\ndiff --git a/.github/workflows/deploy.yml b/.github/workflows/deploy.yml\nindex 91b0f3e..2fd7a48 100644\n--- a/.github/workflows/deploy.yml\n+++ b/.github/workflows/deploy.yml\n@@ -35,7 +35,7 @@ jobs:\n       - run: docker push \"$REPOSITORY:${{ steps.meta.outputs.tag }}\"\n\n   deploy:\n-    needs: [test, image]\n+    needs: [test]\n     runs-on: ubuntu-24.04\n     environment: production\n     permissions:\n",
+  "aws": {
+   "output": "",
+   "err": "test machine: there is no cloud access here. Use the files, git and terraform plan.\n",
+   "code": 1
+  }
+ }
+}

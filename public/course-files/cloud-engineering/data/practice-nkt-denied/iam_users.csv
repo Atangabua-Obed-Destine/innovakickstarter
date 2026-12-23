@@ -1,0 +1,7 @@
+account_id,user,groups,mfa,console,last_login,created
+444455556666,b.asong,admins,yes,yes,2026-12-03T10:02:11Z,2026-06-02
+444455556666,j.fon,developers,no,yes,2026-12-03T09:40:19Z,2026-06-10
+444455556666,s.ndip,developers,yes,yes,2026-12-03T08:58:40Z,2026-06-10
+444455556666,e.ngum,analysts,yes,yes,2026-12-03T09:12:55Z,2026-06-02
+444455556666,p.ngwa,admins,yes,yes,2026-12-03T08:40:01Z,2026-06-01
+444455556666,ci-shop,deployers,no,no,,2026-06-15

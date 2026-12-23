@@ -1,0 +1,21 @@
+region,item,unit,usd
+southafricanorth,VM Standard_B2ms Windows (730 h),VM-month,120.45
+southafricanorth,VM Standard_D4s_v5 Windows (730 h),VM-month,386.9
+southafricanorth,VM Standard_E4s_v5 Windows (730 h),VM-month,455.52
+southafricanorth,Premium SSD P10 (128 GiB),disk-month,21.68
+southafricanorth,Premium SSD P20 (512 GiB),disk-month,80.72
+southafricanorth,VPN Gateway VpnGw1AZ,gateway-month,263.8
+southafricanorth,Azure Bastion Basic,host-month,138.7
+southafricanorth,Azure Backup protected instance (up to 500 GB),instance-month,10.0
+southafricanorth,"Azure Backup storage, geo-redundant (GRS)",GB-month,0.0544
+southafricanorth,Log Analytics data ingestion,GB,2.99
+francecentral,VM Standard_B2ms Windows (730 h),VM-month,107.31
+francecentral,VM Standard_D4s_v5 Windows (730 h),VM-month,350.4
+francecentral,VM Standard_E4s_v5 Windows (730 h),VM-month,413.91
+francecentral,Premium SSD P10 (128 GiB),disk-month,19.71
+francecentral,Premium SSD P20 (512 GiB),disk-month,73.22
+francecentral,VPN Gateway VpnGw1AZ,gateway-month,263.8
+francecentral,Azure Bastion Basic,host-month,138.7
+francecentral,Azure Backup protected instance (up to 500 GB),instance-month,10.0
+francecentral,"Azure Backup storage, geo-redundant (GRS)",GB-month,0.0456
+francecentral,Log Analytics data ingestion,GB,2.76

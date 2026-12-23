@@ -1,0 +1,5 @@
+# TODO: list what must never be copied into the image.
+.git
+__pycache__
+*.pyc
+tests

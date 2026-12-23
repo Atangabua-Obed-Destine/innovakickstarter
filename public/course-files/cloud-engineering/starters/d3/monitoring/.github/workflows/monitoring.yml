@@ -1,0 +1,23 @@
+# Checks your Prometheus settings and tests your alert, on GitHub's machine.
+name: Monitoring
+
+on:
+  push:
+    paths: ["monitoring/**", ".github/workflows/monitoring.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PROMTOOL: docker run --rm -v ./monitoring:/m -w /m --entrypoint promtool prom/prometheus:v3.17.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Is the alert file correct?
+        run: $PROMTOOL check rules rules/agent-api.yml
+      - name: Does the alert fire when it should, and stay quiet when it should?
+        run: $PROMTOOL test rules tests/agent-api.test.yml

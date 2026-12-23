@@ -1,0 +1,169 @@
+{
+ "id": "mgc-k8s-lab",
+ "version": 1,
+ "title": "A small Kubernetes cluster on a laptop (sample sessions)",
+ "description": "FICTIONAL sample. A k3d cluster with the MungoCash agent API: every command of the local Kubernetes lessons with its output, for fellows whose laptop cannot run a cluster.",
+ "hostname": "laptop",
+ "user": "ops",
+ "cwd": "/home/ops",
+ "now": "2026-12-16T09:33:00Z",
+ "motd": "A laptop with a small Kubernetes cluster (k3d). FICTIONAL SAMPLE: read sessions/ in order.\nStart with:  cat README.txt",
+ "env": {
+  "TZ": "UTC"
+ },
+ "users": [
+  {
+   "name": "root",
+   "uid": 0,
+   "gid": 0,
+   "home": "/root",
+   "shell": "/bin/bash",
+   "gecos": "root"
+  },
+  {
+   "name": "ops",
+   "uid": 1001,
+   "gid": 1001,
+   "group": "ops",
+   "groups": [],
+   "home": "/home/ops",
+   "shell": "/bin/bash",
+   "gecos": "Sanaga trainee"
+  }
+ ],
+ "groups": [],
+ "sudoers": {},
+ "dirs": {
+  "/home/ops": {
+   "mode": "750",
+   "owner": "ops",
+   "group": "ops",
+   "mtime": "2026-12-16T09:00:00Z"
+  }
+ },
+ "files": {
+  "/home/ops/README.txt": {
+   "content": "A small cluster on a laptop (FICTIONAL sample, for fellows who cannot run Kubernetes on their own machine)\n\n  sessions/   every command of the lessons, in order, with the output it gives:\n     01-cluster.txt              02-first-deploy.txt       03-self-healing.txt      04-rollout-and-rollback.txt\n     05-autoscaling.txt          06-config-and-secrets.txt 07-ingress-and-helm.txt\n\nRead one with:   cat sessions/01-cluster.txt      or slowly:   less sessions/01-cluster.txt\nThese also work here, and show the END of the sessions:\n  kubectl get nodes | get pods, services, deployments, hpa, secrets -n mungocash | get pods -n mungocash-dev\n  kubectl get ingress -A | get secret agent-api-db -n mungocash -o yaml | get configmap agent-api-config -n mungocash -o yaml\n  helm list -A | helm history agent-api -n mungocash-dev | k3d cluster list\n",
+   "mode": "644",
+   "owner": "ops",
+   "group": "ops",
+   "mtime": "2026-12-16T09:32:00Z"
+  },
+  "/home/ops/sessions/01-cluster.txt": {
+   "content": "$ k3d cluster create mgc --image rancher/k3s:v1.37.4-k3s1 --agents 1 -p \"127.0.0.1:8080:80@loadbalancer\"\nINFO[0000] portmapping '127.0.0.1:8080:80' targets the loadbalancer: defaulting to [servers:*:proxy agents:*:proxy]\nINFO[0000] Prep: Network\nINFO[0000] Created network 'k3d-mgc'\nINFO[0001] Creating node 'k3d-mgc-server-0'\nINFO[0001] Creating node 'k3d-mgc-agent-0'\nINFO[0002] Creating LoadBalancer 'k3d-mgc-serverlb'\nINFO[0004] Starting cluster 'mgc'\nINFO[0021] Cluster 'mgc' created successfully!\n$ kubectl config current-context\nk3d-mgc\n$ kubectl get nodes\nNAME               STATUS   ROLES                  AGE   VERSION\nk3d-mgc-agent-0    Ready    <none>                 38s   v1.37.4+k3s1\nk3d-mgc-server-0   Ready    control-plane,master   44s   v1.37.4+k3s1\n$ docker ps --format \"{{.Names}}\"\nk3d-mgc-serverlb\nk3d-mgc-agent-0\nk3d-mgc-server-0\n",
+   "mode": "644",
+   "owner": "ops",
+   "group": "ops",
+   "mtime": "2026-12-16T09:32:00Z"
+  },
+  "/home/ops/sessions/02-first-deploy.txt": {
+   "content": "(The image was built with \"docker build\", but NOT yet imported into the cluster.)\n$ kubectl apply -f k8s/\nnamespace/mungocash created\ndeployment.apps/agent-api created\nservice/agent-api created\n$ kubectl get pods -n mungocash\nNAME                         READY   STATUS         RESTARTS   AGE\nagent-api-5b7c9d6f84-c7x4p   0/1     ErrImagePull   0          14s\nagent-api-5b7c9d6f84-qv9zl   0/1     ErrImagePull   0          14s\n$ kubectl describe pod agent-api-5b7c9d6f84-c7x4p -n mungocash\n...\n  Warning  Failed     9s    kubelet            Failed to pull image \"mgc/agent-api:1.0.0\": failed to pull and unpack image \"docker.io/mgc/agent-api:1.0.0\": pull access denied, repository does not exist or may require authorization\n$ k3d image import mgc/agent-api:1.0.0 -c mgc\nINFO[0000] Importing image(s) into cluster 'mgc'\nINFO[0003] Successfully imported 1 image(s) into 1 cluster(s)\n$ kubectl delete pods -l app=agent-api -n mungocash\npod \"agent-api-5b7c9d6f84-c7x4p\" deleted from mungocash namespace\npod \"agent-api-5b7c9d6f84-qv9zl\" deleted from mungocash namespace\n$ kubectl get pods -n mungocash\nNAME                         READY   STATUS    RESTARTS   AGE\nagent-api-5b7c9d6f84-7hb2k   1/1     Running   0          12s\nagent-api-5b7c9d6f84-ks5wt   1/1     Running   0          12s\n$ kubectl port-forward -n mungocash service/agent-api 8081:80\nForwarding from 127.0.0.1:8081 -> 8080\n(second terminal)\n$ curl http://127.0.0.1:8081/version\n{\"version\": \"1.0.0\", \"pod\": \"agent-api-5b7c9d6f84-7hb2k\", \"message\": \"MungoCash agent API\"}\n$ curl http://127.0.0.1:8081/float/AG-2041\n{\"agent\": \"AG-2041\", \"float_fcfa\": 921750}\n",
+   "mode": "644",
+   "owner": "ops",
+   "group": "ops",
+   "mtime": "2026-12-16T09:32:00Z"
+  },
+  "/home/ops/sessions/03-self-healing.txt": {
+   "content": "$ kubectl get pods -n mungocash -w          (terminal 2 keeps watching)\n$ kubectl delete pod agent-api-5b7c9d6f84-7hb2k -n mungocash    (terminal 1)\npod \"agent-api-5b7c9d6f84-7hb2k\" deleted from mungocash namespace\n\nWhat terminal 2 shows:\nNAME                         READY   STATUS              RESTARTS   AGE\nagent-api-5b7c9d6f84-7hb2k   1/1     Running             0          9m2s\nagent-api-5b7c9d6f84-ks5wt   1/1     Running             0          9m2s\nagent-api-5b7c9d6f84-7hb2k   1/1     Terminating         0          9m20s\nagent-api-5b7c9d6f84-m8d3n   0/1     Pending             0          0s\nagent-api-5b7c9d6f84-m8d3n   0/1     ContainerCreating   0          0s\nagent-api-5b7c9d6f84-m8d3n   0/1     Running             0          1s\nagent-api-5b7c9d6f84-m8d3n   1/1     Running             0          6s\n\n$ kubectl scale deployment/agent-api --replicas=4 -n mungocash\ndeployment.apps/agent-api scaled\n$ kubectl get deployment agent-api -n mungocash\nNAME        READY   UP-TO-DATE   AVAILABLE   AGE\nagent-api   4/4     4            4           11m\n",
+   "mode": "644",
+   "owner": "ops",
+   "group": "ops",
+   "mtime": "2026-12-16T09:32:00Z"
+  },
+  "/home/ops/sessions/04-rollout-and-rollback.txt": {
+   "content": "$ kubectl set image deployment/agent-api agent-api=mgc/agent-api:1.1.0 -n mungocash\ndeployment.apps/agent-api image updated\n$ kubectl rollout status deployment/agent-api -n mungocash\nWaiting for deployment \"agent-api\" rollout to finish: 2 out of 4 new replicas have been updated...\nWaiting for deployment \"agent-api\" rollout to finish: 3 out of 4 new replicas have been updated...\nWaiting for deployment \"agent-api\" rollout to finish: 1 old replicas are pending termination...\ndeployment \"agent-api\" successfully rolled out\n\n(Now a bad release: the new pods start, but they never say \"ready\".)\n$ kubectl set env deployment/agent-api BREAK_READY=true -n mungocash\ndeployment.apps/agent-api env updated\n$ kubectl rollout status deployment/agent-api -n mungocash --timeout=60s\nWaiting for deployment \"agent-api\" rollout to finish: 2 out of 4 new replicas have been updated...\nerror: timed out waiting for the condition\n$ kubectl get pods -n mungocash\nNAME                         READY   STATUS    RESTARTS   AGE\nagent-api-7d8f6b9c55-4zt6m   1/1     Running   0          4m10s\nagent-api-7d8f6b9c55-hx2pc   1/1     Running   0          4m10s\nagent-api-7d8f6b9c55-rk8vj   1/1     Running   0          4m10s\nagent-api-c94d5f7b8-2wq7g    0/1     Running   0          62s\nagent-api-c94d5f7b8-l9n4s    0/1     Running   0          62s\n$ kubectl rollout history deployment/agent-api -n mungocash\ndeployment.apps/agent-api\nREVISION  CHANGE-CAUSE\n1         <none>\n2         <none>\n3         <none>\n$ kubectl rollout undo deployment/agent-api -n mungocash\ndeployment.apps/agent-api rolled back\n$ kubectl get pods -n mungocash\nNAME                         READY   STATUS    RESTARTS   AGE\nagent-api-7d8f6b9c55-4zt6m   1/1     Running   0          5m3s\nagent-api-7d8f6b9c55-hx2pc   1/1     Running   0          5m3s\nagent-api-7d8f6b9c55-rk8vj   1/1     Running   0          5m3s\nagent-api-7d8f6b9c55-w6g9d   1/1     Running   0          14s\n",
+   "mode": "644",
+   "owner": "ops",
+   "group": "ops",
+   "mtime": "2026-12-16T09:32:00Z"
+  },
+  "/home/ops/sessions/05-autoscaling.txt": {
+   "content": "$ kubectl apply -f extra/\nhorizontalpodautoscaler.autoscaling/agent-api created\ningress.networking.k8s.io/agent-api created\n$ python load/load.py \"http://127.0.0.1:8080/work?ms=60\" --host agents.mungocash.example --workers 3 --seconds 180      (terminal 1)\n$ kubectl get hpa -n mungocash -w      (terminal 2)\nNAME        REFERENCE              TARGETS         MINPODS   MAXPODS   REPLICAS   AGE\nagent-api   Deployment/agent-api   cpu: 2%/60%     2         6         2          45s\nagent-api   Deployment/agent-api   cpu: 184%/60%   2         6         2          75s\nagent-api   Deployment/agent-api   cpu: 184%/60%   2         6         6          90s\nagent-api   Deployment/agent-api   cpu: 131%/60%   2         6         6          2m\nagent-api   Deployment/agent-api   cpu: 58%/60%    2         6         6          3m\nagent-api   Deployment/agent-api   cpu: 57%/60%    2         6         6          3m30s\nagent-api   Deployment/agent-api   cpu: 2%/60%     2         6         6          4m30s\nagent-api   Deployment/agent-api   cpu: 2%/60%     2         6         6          8m\nagent-api   Deployment/agent-api   cpu: 2%/60%     2         6         2          9m15s\n\nWhat terminal 1 shows at the end:\nrequests: 1042  per second: 5.8  answers: {'200': 1042}\ntime to answer: half under 480 ms, 95% under 910 ms\n",
+   "mode": "644",
+   "owner": "ops",
+   "group": "ops",
+   "mtime": "2026-12-16T09:32:00Z"
+  },
+  "/home/ops/sessions/06-config-and-secrets.txt": {
+   "content": "$ kubectl apply -f k8s/\nnamespace/mungocash unchanged\nconfigmap/agent-api-config created\ndeployment.apps/agent-api configured\nservice/agent-api unchanged\n$ curl -H \"Host: agents.mungocash.example\" http://127.0.0.1:8080/config\n{\"MESSAGE\": \"MungoCash agent API\", \"FEE_PERCENT\": 1.0, \"START_DELAY\": 0.0, \"DB_PASSWORD\": \"NOT SET\"}\n\n(FEE_PERCENT is now changed from 1.0 to 1.2 in k8s/05-configmap.yaml.)\n$ kubectl apply -f k8s/05-configmap.yaml\nconfigmap/agent-api-config configured\n$ curl -H \"Host: agents.mungocash.example\" http://127.0.0.1:8080/config\n{\"MESSAGE\": \"MungoCash agent API\", \"FEE_PERCENT\": 1.0, \"START_DELAY\": 0.0, \"DB_PASSWORD\": \"NOT SET\"}\n$ kubectl rollout restart deployment/agent-api -n mungocash\ndeployment.apps/agent-api restarted\n$ curl -H \"Host: agents.mungocash.example\" http://127.0.0.1:8080/config\n{\"MESSAGE\": \"MungoCash agent API\", \"FEE_PERCENT\": 1.2, \"START_DELAY\": 0.0, \"DB_PASSWORD\": \"NOT SET\"}\n\n$ kubectl create secret generic agent-api-db --from-env-file=db.env -n mungocash\nsecret/agent-api-db created\n(envFrom in k8s/10-deployment.yaml now also names the Secret. kubectl apply -f k8s/ again.)\n$ curl -H \"Host: agents.mungocash.example\" http://127.0.0.1:8080/config\n{\"MESSAGE\": \"MungoCash agent API\", \"FEE_PERCENT\": 1.2, \"START_DELAY\": 0.0, \"DB_PASSWORD\": \"set (hidden)\"}\n$ kubectl auth can-i get secrets -n mungocash --as=system:serviceaccount:mungocash:default\nno\n",
+   "mode": "644",
+   "owner": "ops",
+   "group": "ops",
+   "mtime": "2026-12-16T09:32:00Z"
+  },
+  "/home/ops/sessions/07-ingress-and-helm.txt": {
+   "content": "$ kubectl get ingress -n mungocash\nNAME        CLASS     HOSTS                      ADDRESS                 PORTS   AGE\nagent-api   traefik   agents.mungocash.example   172.18.0.2,172.18.0.3   80      3h\n$ curl -i http://127.0.0.1:8080/version\nHTTP/1.1 404 Not Found\nContent-Type: text/plain; charset=utf-8\n\n404 page not found\n$ curl -H \"Host: agents.mungocash.example\" http://127.0.0.1:8080/version\n{\"version\": \"1.1.0\", \"pod\": \"agent-api-7d8f6b9c55-4zt6m\", \"message\": \"MungoCash agent API\"}\n\n$ helm install agent-api chart/agent-api -f chart/agent-api/values-dev.yaml -n mungocash-dev --create-namespace\nNAME: agent-api\nLAST DEPLOYED: Wed Dec 16 09:12:40 2026\nNAMESPACE: mungocash-dev\nSTATUS: deployed\nREVISION: 1\n$ curl -H \"Host: agents-dev.mungocash.example\" http://127.0.0.1:8080/version\n{\"version\": \"1.0.0\", \"pod\": \"agent-api-6f4c8b7d95-gd7rm\", \"message\": \"MungoCash agent API (dev)\"}\n$ helm upgrade agent-api chart/agent-api -f chart/agent-api/values-dev.yaml --set config.feePercent=1.2 -n mungocash-dev\nRelease \"agent-api\" has been upgraded. Happy Helming!\n...\nREVISION: 2\n$ helm upgrade agent-api chart/agent-api -f chart/agent-api/values-dev.yaml --set config.feePercent=1.2 --set image.tag=9.9.9 -n mungocash-dev --wait --timeout 60s\nError: UPGRADE FAILED: context deadline exceeded\n$ kubectl get pods -n mungocash-dev\nNAME                         READY   STATUS             RESTARTS   AGE\nagent-api-6f4c8b7d95-9tq5x   1/1     Running            0          6m51s\nagent-api-86b9d4c7f6-t2mkz   0/1     ImagePullBackOff   0          65s\n$ helm rollback agent-api 2 -n mungocash-dev\nRollback was a success! Happy Helming!\n",
+   "mode": "644",
+   "owner": "ops",
+   "group": "ops",
+   "mtime": "2026-12-16T09:32:00Z"
+  }
+ },
+ "fixtures": {
+  "kubectl get nodes": "NAME               STATUS   ROLES                  AGE   VERSION\nk3d-mgc-agent-0    Ready    <none>                 3h   v1.37.4+k3s1\nk3d-mgc-server-0   Ready    control-plane,master   3h   v1.37.4+k3s1",
+  "kubectl config current-context": "k3d-mgc",
+  "kubectl get pods -n mungocash": "NAME                         READY   STATUS    RESTARTS   AGE\nagent-api-5c6d8f9b7f-8pmz4   1/1     Running   0          31m\nagent-api-5c6d8f9b7f-vj6tq   1/1     Running   0          31m",
+  "kubectl -n mungocash get pods": "NAME                         READY   STATUS    RESTARTS   AGE\nagent-api-5c6d8f9b7f-8pmz4   1/1     Running   0          31m\nagent-api-5c6d8f9b7f-vj6tq   1/1     Running   0          31m",
+  "kubectl get pods -n mungocash-dev": "NAME                         READY   STATUS    RESTARTS   AGE\nagent-api-6f4c8b7d95-9tq5x   1/1     Running   0          20m",
+  "kubectl -n mungocash-dev get pods": "NAME                         READY   STATUS    RESTARTS   AGE\nagent-api-6f4c8b7d95-9tq5x   1/1     Running   0          20m",
+  "kubectl get pod -n mungocash": "NAME                         READY   STATUS    RESTARTS   AGE\nagent-api-5c6d8f9b7f-8pmz4   1/1     Running   0          31m\nagent-api-5c6d8f9b7f-vj6tq   1/1     Running   0          31m",
+  "kubectl -n mungocash get pod": "NAME                         READY   STATUS    RESTARTS   AGE\nagent-api-5c6d8f9b7f-8pmz4   1/1     Running   0          31m\nagent-api-5c6d8f9b7f-vj6tq   1/1     Running   0          31m",
+  "kubectl get pod -n mungocash-dev": "NAME                         READY   STATUS    RESTARTS   AGE\nagent-api-6f4c8b7d95-9tq5x   1/1     Running   0          20m",
+  "kubectl -n mungocash-dev get pod": "NAME                         READY   STATUS    RESTARTS   AGE\nagent-api-6f4c8b7d95-9tq5x   1/1     Running   0          20m",
+  "kubectl get po -n mungocash": "NAME                         READY   STATUS    RESTARTS   AGE\nagent-api-5c6d8f9b7f-8pmz4   1/1     Running   0          31m\nagent-api-5c6d8f9b7f-vj6tq   1/1     Running   0          31m",
+  "kubectl -n mungocash get po": "NAME                         READY   STATUS    RESTARTS   AGE\nagent-api-5c6d8f9b7f-8pmz4   1/1     Running   0          31m\nagent-api-5c6d8f9b7f-vj6tq   1/1     Running   0          31m",
+  "kubectl get po -n mungocash-dev": "NAME                         READY   STATUS    RESTARTS   AGE\nagent-api-6f4c8b7d95-9tq5x   1/1     Running   0          20m",
+  "kubectl -n mungocash-dev get po": "NAME                         READY   STATUS    RESTARTS   AGE\nagent-api-6f4c8b7d95-9tq5x   1/1     Running   0          20m",
+  "kubectl get services -n mungocash": "NAME        TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE\nagent-api   ClusterIP   10.43.118.24   <none>        80/TCP    3h",
+  "kubectl -n mungocash get services": "NAME        TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE\nagent-api   ClusterIP   10.43.118.24   <none>        80/TCP    3h",
+  "kubectl get service -n mungocash": "NAME        TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE\nagent-api   ClusterIP   10.43.118.24   <none>        80/TCP    3h",
+  "kubectl -n mungocash get service": "NAME        TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE\nagent-api   ClusterIP   10.43.118.24   <none>        80/TCP    3h",
+  "kubectl get svc -n mungocash": "NAME        TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE\nagent-api   ClusterIP   10.43.118.24   <none>        80/TCP    3h",
+  "kubectl -n mungocash get svc": "NAME        TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE\nagent-api   ClusterIP   10.43.118.24   <none>        80/TCP    3h",
+  "kubectl get deployments -n mungocash": "NAME        READY   UP-TO-DATE   AVAILABLE   AGE\nagent-api   2/2     2            2           3h",
+  "kubectl -n mungocash get deployments": "NAME        READY   UP-TO-DATE   AVAILABLE   AGE\nagent-api   2/2     2            2           3h",
+  "kubectl get deployment -n mungocash": "NAME        READY   UP-TO-DATE   AVAILABLE   AGE\nagent-api   2/2     2            2           3h",
+  "kubectl -n mungocash get deployment": "NAME        READY   UP-TO-DATE   AVAILABLE   AGE\nagent-api   2/2     2            2           3h",
+  "kubectl get deploy -n mungocash": "NAME        READY   UP-TO-DATE   AVAILABLE   AGE\nagent-api   2/2     2            2           3h",
+  "kubectl -n mungocash get deploy": "NAME        READY   UP-TO-DATE   AVAILABLE   AGE\nagent-api   2/2     2            2           3h",
+  "kubectl get hpa -n mungocash": "NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE\nagent-api   Deployment/agent-api   cpu: 2%/60%   2         6         2          2h",
+  "kubectl -n mungocash get hpa": "NAME        REFERENCE              TARGETS       MINPODS   MAXPODS   REPLICAS   AGE\nagent-api   Deployment/agent-api   cpu: 2%/60%   2         6         2          2h",
+  "kubectl get ingress -A": "NAMESPACE       NAME        CLASS     HOSTS                          ADDRESS                 PORTS   AGE\nmungocash       agent-api   traefik   agents.mungocash.example       172.18.0.2,172.18.0.3   80      3h\nmungocash-dev   agent-api   traefik   agents-dev.mungocash.example   172.18.0.2,172.18.0.3   80      21m",
+  "kubectl get ingress -n mungocash": "NAME        CLASS     HOSTS                      ADDRESS                 PORTS   AGE\nagent-api   traefik   agents.mungocash.example   172.18.0.2,172.18.0.3   80      3h",
+  "kubectl -n mungocash get ingress": "NAME        CLASS     HOSTS                      ADDRESS                 PORTS   AGE\nagent-api   traefik   agents.mungocash.example   172.18.0.2,172.18.0.3   80      3h",
+  "kubectl get secret agent-api-db -o yaml -n mungocash": "apiVersion: v1\ndata:\n  DB_PASSWORD: SUtTe2Jhc2U2NF9pc19ub3RfZW5jcnlwdGlvbn0=\nkind: Secret\nmetadata:\n  creationTimestamp: \"2026-12-16T09:05:12Z\"\n  name: agent-api-db\n  namespace: mungocash\n  resourceVersion: \"6183\"\n  uid: 2b7e9f14-0c5d-4a86-93e1-d4f7a8c60b35\ntype: Opaque",
+  "kubectl -n mungocash get secret agent-api-db -o yaml": "apiVersion: v1\ndata:\n  DB_PASSWORD: SUtTe2Jhc2U2NF9pc19ub3RfZW5jcnlwdGlvbn0=\nkind: Secret\nmetadata:\n  creationTimestamp: \"2026-12-16T09:05:12Z\"\n  name: agent-api-db\n  namespace: mungocash\n  resourceVersion: \"6183\"\n  uid: 2b7e9f14-0c5d-4a86-93e1-d4f7a8c60b35\ntype: Opaque",
+  "kubectl get secret agent-api-db -n mungocash -o yaml": "apiVersion: v1\ndata:\n  DB_PASSWORD: SUtTe2Jhc2U2NF9pc19ub3RfZW5jcnlwdGlvbn0=\nkind: Secret\nmetadata:\n  creationTimestamp: \"2026-12-16T09:05:12Z\"\n  name: agent-api-db\n  namespace: mungocash\n  resourceVersion: \"6183\"\n  uid: 2b7e9f14-0c5d-4a86-93e1-d4f7a8c60b35\ntype: Opaque",
+  "kubectl get secret -n mungocash": "NAME           TYPE     DATA   AGE\nagent-api-db   Opaque   1      28m",
+  "kubectl -n mungocash get secret": "NAME           TYPE     DATA   AGE\nagent-api-db   Opaque   1      28m",
+  "kubectl describe secret agent-api-db -n mungocash": "Name:         agent-api-db\nNamespace:    mungocash\nLabels:       <none>\nAnnotations:  <none>\n\nType:  Opaque\n\nData\n====\nDB_PASSWORD:  29 bytes",
+  "kubectl -n mungocash describe secret agent-api-db": "Name:         agent-api-db\nNamespace:    mungocash\nLabels:       <none>\nAnnotations:  <none>\n\nType:  Opaque\n\nData\n====\nDB_PASSWORD:  29 bytes",
+  "kubectl get secrets agent-api-db -o yaml -n mungocash": "apiVersion: v1\ndata:\n  DB_PASSWORD: SUtTe2Jhc2U2NF9pc19ub3RfZW5jcnlwdGlvbn0=\nkind: Secret\nmetadata:\n  creationTimestamp: \"2026-12-16T09:05:12Z\"\n  name: agent-api-db\n  namespace: mungocash\n  resourceVersion: \"6183\"\n  uid: 2b7e9f14-0c5d-4a86-93e1-d4f7a8c60b35\ntype: Opaque",
+  "kubectl -n mungocash get secrets agent-api-db -o yaml": "apiVersion: v1\ndata:\n  DB_PASSWORD: SUtTe2Jhc2U2NF9pc19ub3RfZW5jcnlwdGlvbn0=\nkind: Secret\nmetadata:\n  creationTimestamp: \"2026-12-16T09:05:12Z\"\n  name: agent-api-db\n  namespace: mungocash\n  resourceVersion: \"6183\"\n  uid: 2b7e9f14-0c5d-4a86-93e1-d4f7a8c60b35\ntype: Opaque",
+  "kubectl get secrets agent-api-db -n mungocash -o yaml": "apiVersion: v1\ndata:\n  DB_PASSWORD: SUtTe2Jhc2U2NF9pc19ub3RfZW5jcnlwdGlvbn0=\nkind: Secret\nmetadata:\n  creationTimestamp: \"2026-12-16T09:05:12Z\"\n  name: agent-api-db\n  namespace: mungocash\n  resourceVersion: \"6183\"\n  uid: 2b7e9f14-0c5d-4a86-93e1-d4f7a8c60b35\ntype: Opaque",
+  "kubectl get secrets -n mungocash": "NAME           TYPE     DATA   AGE\nagent-api-db   Opaque   1      28m",
+  "kubectl -n mungocash get secrets": "NAME           TYPE     DATA   AGE\nagent-api-db   Opaque   1      28m",
+  "kubectl describe secrets agent-api-db -n mungocash": "Name:         agent-api-db\nNamespace:    mungocash\nLabels:       <none>\nAnnotations:  <none>\n\nType:  Opaque\n\nData\n====\nDB_PASSWORD:  29 bytes",
+  "kubectl -n mungocash describe secrets agent-api-db": "Name:         agent-api-db\nNamespace:    mungocash\nLabels:       <none>\nAnnotations:  <none>\n\nType:  Opaque\n\nData\n====\nDB_PASSWORD:  29 bytes",
+  "kubectl get configmap agent-api-config -o yaml -n mungocash": "apiVersion: v1\ndata:\n  BREAK_READY: \"false\"\n  FEE_PERCENT: \"1.2\"\n  MESSAGE: MungoCash agent API\nkind: ConfigMap\nmetadata:\n  name: agent-api-config\n  namespace: mungocash",
+  "kubectl -n mungocash get configmap agent-api-config -o yaml": "apiVersion: v1\ndata:\n  BREAK_READY: \"false\"\n  FEE_PERCENT: \"1.2\"\n  MESSAGE: MungoCash agent API\nkind: ConfigMap\nmetadata:\n  name: agent-api-config\n  namespace: mungocash",
+  "kubectl get configmap agent-api-config -n mungocash -o yaml": "apiVersion: v1\ndata:\n  BREAK_READY: \"false\"\n  FEE_PERCENT: \"1.2\"\n  MESSAGE: MungoCash agent API\nkind: ConfigMap\nmetadata:\n  name: agent-api-config\n  namespace: mungocash",
+  "kubectl get cm agent-api-config -o yaml -n mungocash": "apiVersion: v1\ndata:\n  BREAK_READY: \"false\"\n  FEE_PERCENT: \"1.2\"\n  MESSAGE: MungoCash agent API\nkind: ConfigMap\nmetadata:\n  name: agent-api-config\n  namespace: mungocash",
+  "kubectl -n mungocash get cm agent-api-config -o yaml": "apiVersion: v1\ndata:\n  BREAK_READY: \"false\"\n  FEE_PERCENT: \"1.2\"\n  MESSAGE: MungoCash agent API\nkind: ConfigMap\nmetadata:\n  name: agent-api-config\n  namespace: mungocash",
+  "kubectl get cm agent-api-config -n mungocash -o yaml": "apiVersion: v1\ndata:\n  BREAK_READY: \"false\"\n  FEE_PERCENT: \"1.2\"\n  MESSAGE: MungoCash agent API\nkind: ConfigMap\nmetadata:\n  name: agent-api-config\n  namespace: mungocash",
+  "helm list -A": "NAME        NAMESPACE       REVISION   UPDATED                         STATUS     CHART             APP VERSION\nagent-api   mungocash-dev   4          2026-12-16 09:31:18 +0000 UTC   deployed   agent-api-0.1.0   1.0.0",
+  "helm history agent-api -n mungocash-dev": "REVISION   UPDATED                    STATUS       CHART             APP VERSION   DESCRIPTION\n1          Wed Dec 16 09:12:40 2026   superseded   agent-api-0.1.0   1.0.0         Install complete\n2          Wed Dec 16 09:20:05 2026   superseded   agent-api-0.1.0   1.0.0         Upgrade complete\n3          Wed Dec 16 09:26:31 2026   failed       agent-api-0.1.0   1.0.0         Upgrade \"agent-api\" failed: context deadline exceeded\n4          Wed Dec 16 09:31:18 2026   deployed     agent-api-0.1.0   1.0.0         Rollback to 2",
+  "helm -n mungocash-dev history agent-api": "REVISION   UPDATED                    STATUS       CHART             APP VERSION   DESCRIPTION\n1          Wed Dec 16 09:12:40 2026   superseded   agent-api-0.1.0   1.0.0         Install complete\n2          Wed Dec 16 09:20:05 2026   superseded   agent-api-0.1.0   1.0.0         Upgrade complete\n3          Wed Dec 16 09:26:31 2026   failed       agent-api-0.1.0   1.0.0         Upgrade \"agent-api\" failed: context deadline exceeded\n4          Wed Dec 16 09:31:18 2026   deployed     agent-api-0.1.0   1.0.0         Rollback to 2",
+  "k3d cluster list": "NAME   SERVERS   AGENTS   LOADBALANCER\nmgc    1/1       1/1      true",
+  "kubectl": {
+   "output": "",
+   "code": 1,
+   "err": "lab: this command has no saved output here. Read the files in sessions/ (for example: cat sessions/02-first-deploy.txt), or see README.txt."
+  },
+  "helm": {
+   "output": "",
+   "code": 1,
+   "err": "lab: try: helm list -A   or   helm history agent-api -n mungocash-dev"
+  }
+ }
+}

@@ -1,0 +1,390 @@
+ts,account_id,user_identity,event_source,event_name,src_ip,user_agent,error_code,resource
+2026-11-20T07:08:45Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-20T07:12:35Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-20T08:17:44Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-20T09:24:26Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-20T09:28:58Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-20T10:58:44Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-20T11:28:52Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-20T11:30:29Z,777788889999,b.gladys,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-20T11:32:17Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-20T12:45:27Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-20T12:54:01Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-20T13:12:45Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-20T13:15:57Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-20T13:16:24Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-20T13:37:59Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-20T13:38:11Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-20T13:49:46Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-20T14:22:22Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-20T14:25:49Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-20T14:57:20Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-20T15:11:16Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-20T15:22:44Z,777788889999,k.nfor,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-20T15:41:45Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-20T16:17:26Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-20T16:19:05Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-20T16:50:50Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-20T16:51:49Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-20T16:59:47Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-20T17:15:28Z,777788889999,b.gladys,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-20T17:27:04Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-20T17:29:12Z,777788889999,k.nfor,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-20T17:55:21Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-20T18:07:54Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-20T18:48:44Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-20T18:53:13Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-21T07:36:46Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-21T07:40:13Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-21T08:21:02Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-21T08:26:56Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-21T09:05:09Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-21T09:29:03Z,777788889999,b.gladys,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-21T09:31:36Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-21T09:40:00Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-21T10:49:16Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-21T11:03:49Z,777788889999,b.gladys,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-21T11:23:10Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-21T11:48:12Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-21T11:51:00Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-21T11:56:12Z,777788889999,b.gladys,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-21T12:04:19Z,777788889999,b.gladys,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-21T12:51:04Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-21T13:23:55Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-21T13:39:37Z,777788889999,b.gladys,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-21T13:55:53Z,777788889999,b.gladys,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-21T14:03:35Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-21T14:39:31Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-21T14:41:41Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-21T14:57:07Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-21T15:02:29Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-21T15:34:27Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-21T15:44:36Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-21T16:06:23Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-21T16:30:03Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-21T16:34:53Z,777788889999,t.owona,eks.amazonaws.com,ListNodegroups,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-21T16:42:54Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-21T17:30:12Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-21T17:55:37Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-21T18:01:20Z,777788889999,b.gladys,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-21T18:05:03Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-21T18:12:40Z,777788889999,b.gladys,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-22T07:31:49Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-22T07:45:36Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-22T07:47:01Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-22T07:56:57Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-22T07:57:44Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-22T08:21:46Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-22T08:23:00Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-22T08:42:21Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-22T09:04:18Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-22T09:08:17Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-22T09:12:35Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-22T09:22:05Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-22T10:05:22Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-22T10:48:58Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-22T11:23:35Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-22T11:24:20Z,777788889999,b.gladys,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-22T12:10:35Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-22T13:17:14Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-22T13:57:59Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-22T13:58:41Z,777788889999,d.ebot,eks.amazonaws.com,CreateCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-loadtest
+2026-11-22T14:05:12Z,777788889999,d.ebot,eks.amazonaws.com,CreateNodegroup,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-loadtest/loadtest-ng (4 x c5.2xlarge)
+2026-11-22T14:44:53Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-22T14:53:06Z,777788889999,k.nfor,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-22T15:31:31Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-22T15:36:57Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-22T16:05:42Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-22T16:13:03Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-22T16:26:14Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-22T16:32:19Z,777788889999,b.gladys,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-22T16:37:59Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-22T17:01:35Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-22T17:19:11Z,777788889999,b.gladys,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-22T17:27:18Z,777788889999,b.gladys,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-22T17:41:52Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-22T17:47:30Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-22T17:51:44Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-22T18:31:51Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-23T07:17:39Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-23T07:53:30Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-23T08:05:27Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-23T08:07:25Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-23T08:12:19Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-23T08:25:52Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-23T09:03:45Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-23T09:12:17Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-23T09:12:34Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-23T09:28:25Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-23T09:29:54Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-23T09:37:24Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-23T10:05:41Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-23T10:26:55Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-23T10:28:04Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-23T11:38:20Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-23T12:10:59Z,777788889999,b.gladys,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-23T12:59:48Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-23T13:14:14Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-23T13:55:06Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-23T13:57:11Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-23T14:05:44Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-23T14:11:49Z,777788889999,k.nfor,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-23T14:42:03Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-23T14:43:51Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-23T14:48:47Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-23T15:08:23Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-23T15:34:09Z,777788889999,t.owona,eks.amazonaws.com,ListNodegroups,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-23T16:04:25Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-23T16:14:11Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-23T16:29:35Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-23T16:57:31Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-23T17:28:51Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-23T18:41:27Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-23T18:55:32Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-24T07:14:47Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-24T07:24:59Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-24T07:58:41Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-24T07:59:35Z,777788889999,b.gladys,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T08:01:24Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T08:25:29Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-24T09:06:27Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-24T09:50:54Z,777788889999,b.gladys,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T09:57:10Z,777788889999,b.gladys,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T10:03:03Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T10:09:42Z,777788889999,b.gladys,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T10:20:47Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-24T10:24:53Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T11:06:05Z,777788889999,k.nfor,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-24T11:17:12Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-24T11:25:55Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T12:43:33Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T12:50:51Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T13:02:28Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T13:02:59Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-24T13:28:00Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T13:34:24Z,777788889999,k.nfor,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-24T13:36:43Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T13:41:19Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-24T13:46:44Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T13:50:19Z,777788889999,b.gladys,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T14:04:22Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-24T14:04:38Z,777788889999,k.nfor,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-24T15:13:20Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-24T15:53:17Z,777788889999,t.owona,eks.amazonaws.com,ListNodegroups,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-24T16:13:31Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-24T16:22:31Z,777788889999,k.nfor,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-24T16:40:03Z,777788889999,d.ebot,eks.amazonaws.com,UpdateNodegroupConfig,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,"mgc-loadtest/loadtest-ng (desired 4 -> 4, note: keep for next rehearsal)"
+2026-11-24T17:11:29Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T17:18:59Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-24T18:52:36Z,777788889999,k.nfor,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-25T07:04:16Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-25T07:07:31Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-25T07:30:14Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-25T07:59:03Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-25T08:00:00Z,777788889999,t.owona,budgets.amazonaws.com,DescribeBudgetPerformanceHistory,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-monthly-budget
+2026-11-25T08:13:38Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-25T08:47:47Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-25T08:58:08Z,777788889999,b.gladys,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-25T09:27:01Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-25T10:43:15Z,777788889999,k.nfor,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-25T11:06:59Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-25T12:10:36Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-25T12:24:51Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-25T12:28:34Z,777788889999,k.nfor,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-25T12:31:08Z,777788889999,b.gladys,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-25T12:59:04Z,777788889999,k.nfor,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-25T13:03:13Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-25T14:07:05Z,777788889999,k.nfor,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-25T14:21:58Z,777788889999,b.gladys,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-25T14:39:26Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-25T14:52:37Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-25T15:04:00Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-25T15:11:27Z,777788889999,b.gladys,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-25T15:17:46Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-25T15:36:04Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-25T16:13:14Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-25T16:14:26Z,777788889999,b.gladys,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-25T16:25:21Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-25T16:43:25Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-25T17:49:04Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-25T17:53:00Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-25T18:16:33Z,777788889999,b.gladys,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-25T18:20:26Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-25T18:40:24Z,777788889999,b.gladys,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-25T18:49:33Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-25T18:51:23Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-26T07:00:22Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-26T08:06:30Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-26T08:12:01Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-26T08:16:20Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-26T08:35:02Z,777788889999,b.gladys,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-26T08:37:40Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-26T08:40:51Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-26T08:59:15Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-26T09:52:41Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-26T10:01:57Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-26T10:40:10Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-26T10:40:30Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-26T11:24:52Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-26T11:36:05Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-26T12:09:02Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-26T12:25:56Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-26T12:34:56Z,777788889999,t.owona,eks.amazonaws.com,ListNodegroups,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-26T12:39:05Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-26T14:07:31Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-26T14:11:08Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-26T14:21:25Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-26T14:35:10Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-26T14:35:19Z,777788889999,k.nfor,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-26T14:36:31Z,777788889999,k.nfor,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-26T14:44:17Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-26T16:04:24Z,777788889999,k.nfor,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-26T16:11:51Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-26T16:16:52Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-26T16:32:56Z,777788889999,b.gladys,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-26T16:33:05Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-26T16:38:10Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-26T17:33:02Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-26T18:11:15Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-26T18:22:29Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-26T18:29:15Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-27T07:01:39Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-27T07:02:08Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-27T07:31:27Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-27T08:31:13Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-27T08:37:03Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-27T08:53:51Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-27T09:18:54Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-27T09:45:49Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-27T10:10:03Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-27T10:21:39Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-27T11:02:45Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-27T12:04:27Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-27T12:06:01Z,777788889999,t.owona,eks.amazonaws.com,ListNodegroups,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-27T12:50:34Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-27T12:52:03Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-27T12:55:29Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-27T13:24:25Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-27T13:28:54Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-27T13:35:10Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-27T13:36:16Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-27T15:04:32Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-27T15:10:07Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-27T15:27:59Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-27T15:28:15Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-27T15:28:48Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-27T15:36:16Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-27T15:49:12Z,777788889999,b.gladys,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-27T15:51:25Z,777788889999,b.gladys,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-27T16:10:36Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-27T16:28:04Z,777788889999,b.gladys,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-27T16:56:03Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-27T18:25:00Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-27T18:29:50Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-27T18:33:00Z,777788889999,b.gladys,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-27T18:33:43Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-28T07:58:36Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-28T08:01:24Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-28T08:33:16Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-28T08:44:53Z,777788889999,k.nfor,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-28T09:16:36Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-28T09:17:47Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-28T09:41:56Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-28T10:02:44Z,777788889999,k.nfor,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-28T10:26:55Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-28T10:35:54Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-28T11:01:37Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-28T11:04:41Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-28T11:05:56Z,777788889999,t.owona,eks.amazonaws.com,ListNodegroups,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-28T11:18:45Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-28T11:21:20Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-28T12:00:03Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-28T12:07:25Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-28T12:24:03Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-28T13:11:32Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-28T13:20:13Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-28T13:50:41Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-28T13:53:24Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-28T13:54:15Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-28T13:58:47Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-28T14:06:39Z,777788889999,b.gladys,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-28T14:12:14Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-28T15:34:34Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-28T15:55:48Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-28T16:06:46Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-28T16:13:59Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-28T16:36:51Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-28T16:43:58Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-28T17:55:06Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-28T18:12:43Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-28T18:42:30Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-29T07:13:57Z,777788889999,t.owona,ec2.amazonaws.com,DescribeInstances,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-29T07:17:55Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-29T08:03:13Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-29T08:09:52Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-29T09:12:06Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-29T09:15:17Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-29T09:27:57Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-29T09:44:44Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-29T09:48:29Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-29T09:55:10Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-29T10:41:03Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-29T11:02:52Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-29T12:23:50Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-29T13:08:32Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-29T13:20:01Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-29T13:24:14Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-29T13:50:53Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-29T14:20:40Z,777788889999,b.gladys,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-29T14:34:50Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-29T14:55:42Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-29T15:07:32Z,777788889999,t.owona,eks.amazonaws.com,ListNodegroups,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-29T15:07:34Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-29T15:37:51Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-29T15:54:47Z,777788889999,t.owona,eks.amazonaws.com,ListNodegroups,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-29T16:17:28Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-29T16:30:17Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-29T16:33:37Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-29T16:58:24Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-29T17:12:26Z,777788889999,t.owona,eks.amazonaws.com,ListNodegroups,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-29T17:34:20Z,777788889999,t.owona,eks.amazonaws.com,ListNodegroups,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-29T17:35:44Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-29T18:11:14Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-29T18:11:27Z,777788889999,d.ebot,eks.amazonaws.com,ListNodegroups,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-29T18:38:32Z,777788889999,k.nfor,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-29T18:41:48Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-30T07:21:57Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-30T08:33:07Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-30T08:35:19Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-30T08:53:27Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-30T08:56:30Z,777788889999,t.owona,eks.amazonaws.com,ListNodegroups,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-30T09:53:09Z,777788889999,d.ebot,ec2.amazonaws.com,DescribeInstances,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-30T10:38:12Z,777788889999,k.nfor,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-30T10:38:42Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-30T11:17:19Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-30T11:33:02Z,777788889999,k.nfor,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-30T12:03:12Z,777788889999,b.gladys,logs.amazonaws.com,StartQuery,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,log-group/agent-api
+2026-11-30T12:07:50Z,777788889999,t.owona,eks.amazonaws.com,DescribeCluster,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-30T12:36:34Z,777788889999,t.owona,eks.amazonaws.com,ListNodegroups,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-30T13:05:37Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-30T13:06:14Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-30T13:31:03Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-30T13:48:34Z,777788889999,t.owona,ce.amazonaws.com,GetCostAndUsage,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-30T14:11:30Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-30T14:21:25Z,777788889999,k.nfor,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-30T14:25:39Z,777788889999,t.owona,logs.amazonaws.com,StartQuery,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-30T14:30:16Z,777788889999,t.owona,monitoring.amazonaws.com,GetMetricData,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-30T15:46:45Z,777788889999,k.nfor,ec2.amazonaws.com,DescribeInstances,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-30T16:13:35Z,777788889999,b.gladys,monitoring.amazonaws.com,GetMetricData,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-30T16:18:48Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-30T16:36:34Z,777788889999,k.nfor,eks.amazonaws.com,ListNodegroups,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod
+2026-11-30T16:36:39Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-30T16:40:01Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-30T17:08:41Z,777788889999,k.nfor,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-30T17:25:13Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-30T18:05:31Z,777788889999,d.ebot,ce.amazonaws.com,GetCostAndUsage,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-30T18:13:03Z,777788889999,d.ebot,monitoring.amazonaws.com,GetMetricData,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,
+2026-11-30T18:31:09Z,777788889999,d.ebot,logs.amazonaws.com,StartQuery,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,log-group/agent-api
+2026-11-30T18:36:48Z,777788889999,d.ebot,eks.amazonaws.com,DescribeCluster,198.51.100.62,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,mgc-prod
+2026-11-30T18:43:39Z,777788889999,b.gladys,ce.amazonaws.com,GetCostAndUsage,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,
+2026-11-30T18:44:23Z,777788889999,b.gladys,eks.amazonaws.com,DescribeCluster,198.51.100.61,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,mgc-prod

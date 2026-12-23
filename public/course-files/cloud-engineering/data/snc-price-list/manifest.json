@@ -1,0 +1,45 @@
+{
+ "id": "snc-price-list",
+ "title": "Sanaga Cloud teaching price list (December 2026)",
+ "description": "A small price list Sanaga Cloud uses to teach pricing models. Prices are close to real AWS prices but they are NOT official: always check the AWS pricing pages before you quote a client. Money: US dollars, with FCFA at the teaching rate 1 USD = 600 FCFA. Fictional training data.",
+ "tables": [
+  {
+   "name": "pricing",
+   "file": "pricing.csv",
+   "rows": 36,
+   "description": "One row per item and pricing model",
+   "columns": [
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "AWS service code, e.g. AmazonEC2, AWSLambda, AmazonS3"
+    },
+    {
+     "name": "item",
+     "type": "TEXT",
+     "description": "What the price is for, e.g. t3.medium Linux, af-south-1"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "hour, GB-month, 1M requests, GB-second ..."
+    },
+    {
+     "name": "usd",
+     "type": "REAL",
+     "description": "Price in US dollars for one unit (Sanaga teaching price list, close to real prices but NOT official AWS prices)"
+    },
+    {
+     "name": "fcfa",
+     "type": "REAL",
+     "description": "The same price in FCFA at the teaching rate 1 USD = 600 FCFA"
+    },
+    {
+     "name": "model",
+     "type": "TEXT",
+     "description": "on_demand, savings_plan_1y_no_upfront, savings_plan_3y_no_upfront, reserved_1y_no_upfront, spot or free_tier"
+    }
+   ]
+  }
+ ]
+}

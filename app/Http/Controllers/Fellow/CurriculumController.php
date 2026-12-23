@@ -234,26 +234,27 @@ class CurriculumController extends Controller
         }
         $practice = $activity->track?->experience['practice'] ?? null;
         // Sandbox languages come from the track (Data Science: Python + SQL; Software Engineering: Web + SQL).
-        $codeSkills = ['python', 'pandas', 'sql', 'statistics', 'cleaning', 'visualization', 'javascript', 'html_css', 'dom', 'http_apis', 'frontend', 'testing'];
+        $codeSkills = ['python', 'pandas', 'sql', 'statistics', 'cleaning', 'visualization', 'javascript', 'html_css', 'dom', 'http_apis', 'frontend', 'testing', 'scripting'];
         $skills = (array) $activity->skills;
         $languages = array_values((array) ($practice['languages'] ?? ['python']));
         $sandbox = $isOpen && is_array($practice) && ($notebookPath || array_intersect($skills, $codeSkills))
             ? ['notebook' => $notebookPath, 'sqlTables' => $practice['sql_tables'] ?? [], 'pythonData' => array_values($practice['python_files'] ?? [])[0] ?? null,
                 'languages' => $languages,
                 'startWith' => in_array('sql', $skills, true) && !array_intersect($skills, ['python', 'javascript', 'dom', 'html_css', 'http_apis']) ? 'sql'
-                    : (in_array('python', $languages, true) && !in_array('web', $languages, true) ? 'python' : 'web')]
+                    : (in_array('python', $languages, true) && (!in_array('web', $languages, true) || in_array('scripting', $skills, true)) ? 'python' : 'web')]
             : null;
 
         // Browser labs: a simulated terminal scenario and/or a dataset of logs, opened on the lab's own tab.
         $lab = $isOpen ? \App\Support\LabWorkspace::resolve((string) $activity->track?->slug, $activity->lab) : null;
         if ($lab) {
-            $labLangs = array_values(array_filter([$lab['terminal'] ? 'terminal' : null, $lab['dataset'] ? 'sql' : null]));
+            $labLangs = array_values(array_filter([$lab['terminal'] ? 'terminal' : null, $lab['dataset'] ? 'sql' : null, $lab['iam'] ? 'iam' : null]));
             $sandbox = [
                 'notebook' => $sandbox['notebook'] ?? null,
                 'sqlTables' => $lab['dataset']['tables'] ?? ($sandbox['sqlTables'] ?? []),
                 'sqlTypes' => $lab['dataset']['types'] ?? [],
                 'dataset' => $lab['dataset'],
                 'terminal' => $lab['terminal'] ? $lab['terminal'] + ['storageKey' => \App\Support\LabWorkspace::storageKey($fellow->id . ':' . $activity->id, $lab['terminal']['name'])] : null,
+                'iam' => $lab['iam'] ? $lab['iam'] + ['storageKey' => $fellow->id . ':' . $activity->id . ':' . $lab['iam']['name']] : null,
                 'pythonData' => $sandbox['pythonData'] ?? null,
                 'languages' => array_values(array_unique(array_merge($labLangs, $sandbox ? array_diff($sandbox['languages'], ['sql']) : []))),
                 'startWith' => $lab['type'],

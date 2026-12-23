@@ -47,8 +47,8 @@ class HomeController extends Controller
             'icon' => '☁️',
             'tone' => 'amber',
             'pitch' => 'Keep real systems running in the cloud.',
-            'story' => 'You learn to run, secure and automate systems on AWS: Linux, networks, deployments and monitoring.',
-            'pathways' => ['Linux & networking', 'AWS', 'Automation', 'Monitoring'],
+            'story' => 'You join the Ops Desk at Sanaga Cloud Services, the company that keeps a shop, a bank, a hospital and a mobile wallet running on AWS.',
+            'pathways' => ['Cloud Ops & Support', 'DevOps & Platform'],
             'first_job' => 'Cloud Support Associate',
         ],
     ];

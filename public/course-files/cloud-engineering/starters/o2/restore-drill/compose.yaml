@@ -1,0 +1,23 @@
+# Restore drill: two separate MySQL 8.4 servers on your laptop.
+#   bhh-prod-sim     = stand-in for the hospital's production database (load make-sample.sql here)
+#   bhh-restore-test = an EMPTY server where you prove the backup restores (never restore over production)
+# Needs about 1 GB of free RAM. Start: docker compose up -d   Stop and delete everything: docker compose down -v
+services:
+  bhh-prod-sim:
+    image: mysql:8.4
+    container_name: bhh-prod-sim
+    environment:
+      MYSQL_ROOT_PASSWORD: ${LAB_DB_PASSWORD:-lab-only}
+    volumes:
+      - prod-data:/var/lib/mysql
+  bhh-restore-test:
+    image: mysql:8.4
+    container_name: bhh-restore-test
+    environment:
+      MYSQL_ROOT_PASSWORD: ${LAB_DB_PASSWORD:-lab-only}
+      MYSQL_DATABASE: portal
+    volumes:
+      - restore-data:/var/lib/mysql
+volumes:
+  prod-data:
+  restore-data:

@@ -1,0 +1,2 @@
+# Runtime libraries for the Orders API (pinned, so every build is the same).
+PyMySQL==1.2.4

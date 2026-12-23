@@ -1,0 +1,131 @@
+{
+ "id": "practice-nkt-502",
+ "title": "Practice: Nkwen shop 502 errors on month-end evening (30 Nov 2026)",
+ "description": "Incident Detective. Nkwen Traders shop load balancer logs, auto scaling activity and CloudWatch metrics, 30 November 2026 17:30-19:30 UTC (18:30-20:30 in Cameroon). Fictional.",
+ "tables": [
+  {
+   "name": "alb_logs",
+   "file": "alb_logs.csv",
+   "rows": 1500,
+   "description": "One row per request to shop.nkwen.example",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "elb",
+     "type": "TEXT",
+     "description": "load balancer"
+    },
+    {
+     "name": "client_ip",
+     "type": "TEXT",
+     "description": "customer address"
+    },
+    {
+     "name": "target_ip",
+     "type": "TEXT",
+     "description": "server address:port that got the request"
+    },
+    {
+     "name": "request",
+     "type": "TEXT",
+     "description": "method, URL and protocol"
+    },
+    {
+     "name": "elb_status",
+     "type": "INTEGER",
+     "description": "HTTP status the load balancer sent to the customer"
+    },
+    {
+     "name": "target_status",
+     "type": "TEXT",
+     "description": "HTTP status the server sent back; - means the server sent no valid response"
+    },
+    {
+     "name": "request_ms",
+     "type": "INTEGER",
+     "description": "total time in the load balancer, milliseconds"
+    },
+    {
+     "name": "target_ms",
+     "type": "INTEGER",
+     "description": "time the server took, milliseconds; -1 means no response"
+    }
+   ]
+  },
+  {
+   "name": "asg_activity",
+   "file": "asg_activity.csv",
+   "rows": 5,
+   "description": "Auto scaling group nkt-shop-asg activity history",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "group_name",
+     "type": "TEXT",
+     "description": "auto scaling group"
+    },
+    {
+     "name": "activity",
+     "type": "TEXT",
+     "description": "what happened"
+    },
+    {
+     "name": "cause",
+     "type": "TEXT",
+     "description": "why it happened"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "result"
+    }
+   ]
+  },
+  {
+   "name": "cw_metrics",
+   "file": "cw_metrics.csv",
+   "rows": 480,
+   "description": "CloudWatch metrics, one value per minute",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC minute"
+    },
+    {
+     "name": "namespace",
+     "type": "TEXT",
+     "description": "AWS/ApplicationELB or AWS/EC2"
+    },
+    {
+     "name": "metric",
+     "type": "TEXT",
+     "description": "metric name"
+    },
+    {
+     "name": "dimension",
+     "type": "TEXT",
+     "description": "what is measured"
+    },
+    {
+     "name": "value",
+     "type": "REAL",
+     "description": "value"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "unit"
+    }
+   ]
+  }
+ ]
+}

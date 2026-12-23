@@ -1,0 +1,727 @@
+{
+ "track": "cloud-engineering",
+ "title": "Speak like a cloud professional",
+ "intro": "Trusted cloud people are not the ones who know the most service names. They say first whether it works and who is affected, use the precise word (\"connection refused\", not \"the network is broken\"), give times, resources and costs that others can check, separate what they tested from what they hope, talk about money in the client's currency, and always say the way back and the next action. In cloud work, how you say it decides whether people trust you with their systems. You will practise exactly that, chapter by chapter, until it's how you naturally talk about your work.",
+ "coach_for": "junior cloud professionals (cloud support and operations, DevOps, junior cloud engineers)",
+ "speaker": "a junior cloud engineer at Sanaga Cloud",
+ "standard": [
+  {
+   "key": "correct",
+   "label": "Accurate",
+   "question": "Is it technically right, and does it separate what was checked from what is only likely?",
+   "what_it_means": "What you say matches the evidence: cloud words are used correctly, you separate what you confirmed from what you think, and you never say \"fixed\", \"backed up\" or \"secure\" without having tested it.",
+   "levels": {
+    "1": "Wrong, or states guesses as facts.",
+    "2": "Mostly right, with a misused word or a claim nobody tested.",
+    "3": "Correct, and facts are kept apart from guesses.",
+    "4": "Correct and precise, and says exactly how each fact was checked."
+   }
+  },
+  {
+   "key": "answer_first",
+   "label": "Point first",
+   "question": "Does the listener get the status, the impact or the decision in the first sentence?",
+   "what_it_means": "Start with what matters most to this listener: is it working, who is affected, or what they must decide. Then give the details.",
+   "levels": {
+    "1": "The point is missing or buried at the end.",
+    "2": "The point is there, but after a long story.",
+    "3": "The status, impact or decision comes first.",
+    "4": "First sentence gives the status and the impact; everything after supports it, in order."
+   }
+  },
+  {
+   "key": "words",
+   "label": "Right words",
+   "question": "Are the cloud words precise and used correctly?",
+   "what_it_means": "Use the precise word (security group, read replica, drift, rollback) instead of \"the server is acting up\" or \"the cloud thing\", and explain a word when the listener may not know it.",
+   "levels": {
+    "1": "Vague words (\"it's down\", \"some setting\") or misused words.",
+    "2": "Some right words, mixed with vague ones or a misused one.",
+    "3": "The right words, used correctly.",
+    "4": "Precise words, used naturally, explained when the listener needs it."
+   }
+  },
+  {
+   "key": "listener",
+   "label": "Fits the listener",
+   "question": "Is it said the way this person needs to hear it?",
+   "what_it_means": "An engineer gets the resource, the region, the metric and the command; a client's manager gets the impact, the cost and the decision in plain words; a recruiter gets the problem, your part and the result.",
+   "levels": {
+    "1": "Wrong level: jargon for a shop manager, or vague for an engineer.",
+    "2": "Partly adapted, but the listener would still be lost, bored or worried.",
+    "3": "The level, detail and tone fit the listener.",
+    "4": "Fits the listener exactly, calm, and answers what they care about most."
+   }
+  },
+  {
+   "key": "evidence",
+   "label": "Evidence others can check",
+   "question": "Could someone check or act on what you said?",
+   "what_it_means": "Name the evidence: the time with its time zone, the resource and region, the metric or the exact error text, the ticket number, the cost in US$ and FCFA. Others can then check it and act.",
+   "levels": {
+    "1": "Nothing anyone could check.",
+    "2": "One or two details, but the key ones are missing.",
+    "3": "The important evidence is there: what, where, when, how much.",
+    "4": "Exactly the evidence someone needs to check or act, and nothing extra."
+   }
+  },
+  {
+   "key": "honest_next",
+   "label": "Limits and next action",
+   "question": "Do they say what is not known yet, the risk, the way back, and what happens next?",
+   "what_it_means": "Say what you have not checked, what could go wrong, how you would go back, and the next action with an owner and a time.",
+   "levels": {
+    "1": "No limit and no next action, or hides bad news.",
+    "2": "A next step or a limit, but vague.",
+    "3": "Clear limits and a clear next action.",
+    "4": "Honest limits, the risk and the way back, and a concrete next action with an owner and a time."
+   }
+  }
+ ],
+ "rating_labels": {
+  "1": "Not yet",
+  "2": "Getting there",
+  "3": "Professional",
+  "4": "Strong"
+ },
+ "guide": {
+  "title": "How cloud professionals talk",
+  "sections": [
+   {
+    "heading": "1. Status and impact first",
+    "body": "When something breaks, people want two things: is it working, and who is affected? Say that first. Then what you know, and what you are doing.",
+    "weak": "So I logged in to the server and I looked at some logs, and then I restarted a few things because there were many errors, and I think it's a bit better now?",
+    "strong": "The booking site is back since 14:20 UTC. For 12 minutes, about one visitor in three saw an error page. I'm watching it for the next hour and I'll update the ticket at 15:30."
+   },
+   {
+    "heading": "2. Say what you checked, and what you only think",
+    "body": "\"It should work\" is a hope. \"I tested it, and here is what I saw\" is a fact. Keep the two apart. \"I don't know yet\" is a professional answer when it is followed by how you will find out.",
+    "weak": "The backup is fine, the job runs every night.",
+    "strong": "The job reported success last night, but I haven't restored that copy yet, so I can't promise it's good. I'll restore it to a test server this afternoon and tell you by 17:00."
+   },
+   {
+    "heading": "3. Use the precise word, and explain it when needed",
+    "body": "Precise words save time: \"security group\", \"connection refused\", \"rollback\". With people who don't work in IT, use the plain meaning, or say the word and explain it in a few words.",
+    "weak": "There's a problem with the cloud, something is blocking somewhere.",
+    "strong": "To an engineer: \"The security group on the database has no rule for the new app servers.\" To the client: \"The database didn't recognise the new servers, so it refused them. We added them to its guest list.\""
+   },
+   {
+    "heading": "4. Give evidence others can check",
+    "body": "Every claim should come with what makes it checkable: the time and time zone, the resource, the region, the error text, the ticket. Somebody else must be able to continue without calling you.",
+    "weak": "The site was slow yesterday evening.",
+    "strong": "Between 18:05 and 18:40 UTC, the slowest 5% of pages took more than 3 seconds; normally it's under half a second. The graph is in the ticket."
+   },
+   {
+    "heading": "5. Always say what it costs",
+    "body": "In the cloud, every technical choice is also a bill. Say the monthly cost, in dollars and in FCFA, and what the client gets for it. Say it before the bill does.",
+    "weak": "We should add a second server, it's better.",
+    "strong": "A second server would cost about US$40 a month, roughly 24,000 FCFA. In return, one server can fail during the day and customers won't notice. I recommend it for the shop, but not for the test site."
+   },
+   {
+    "heading": "6. Before a change: the risk and the way back",
+    "body": "A good change request answers three questions: what could go wrong, how will we know, and how do we go back? If you can't answer the last one, you're not ready to start.",
+    "weak": "I'll just update it tonight, it's a small change.",
+    "strong": "I'd like to update the login service tonight at 21:00 UTC. The risk is that people can't sign in for a few minutes. I'll test with two accounts, and if either fails, I go back to the old version, which takes about five minutes."
+   },
+   {
+    "heading": "7. Say no kindly, and offer a safe way",
+    "body": "People will ask you for admin rights, an open port or a quick change in production. Understand what they need, say no to the unsafe way in one sentence, and offer a safe way that is just as fast.",
+    "weak": "No, you can't have access, it's against the rules.",
+    "strong": "I can't open the database to the internet, but I understand that you need the numbers today. I can give you read-only access through our secure connection in ten minutes. Which tables do you need?"
+   }
+  ],
+  "habits": [
+   "Always give times with a time zone (UTC or WAT). Logs are in UTC; clients live in WAT.",
+   "Give costs per month, in US$ and in FCFA. A price per hour means nothing to a client.",
+   "Never paste passwords, access keys or customer data into a ticket, a chat or a recording.",
+   "Describe the change, not the person: \"the rule was removed on Saturday\", not \"somebody broke it again\".",
+   "Finish with the next update time, even when there is nothing new to say. Silence worries clients more than bad news."
+  ]
+ },
+ "moments": [
+  {
+   "chapter": 1,
+   "key": "cloud_for_owner",
+   "title": "Explain the cloud to a business owner",
+   "situation": "The owner of three pharmacies in Buea has heard of Sanaga Cloud. On the phone: \"My nephew says I should put everything in the cloud. What is it, really? And is it true that the bill can explode?\"",
+   "audience": "A business owner: not technical, careful with money, honest questions.",
+   "task": "Explain what the cloud is in plain words, what changes for the owner, who is responsible for what, and how you keep the bill under control. Promise nothing you can't keep.",
+   "structure": [
+    "What the cloud is, in one plain sentence",
+    "What changes for the business",
+    "Who looks after what",
+    "The bill, and the next step"
+   ],
+   "seconds": [
+    40,
+    90
+   ],
+   "terms": [
+    "cloud",
+    "pay-as-you-go",
+    "shared responsibility model",
+    "budget",
+    "managed service"
+   ],
+   "tips": [
+    "Compare it with something the owner already pays for, like electricity.",
+    "Say yes, the bill can grow, then say how you prevent it.",
+    "End with a small next step, not with a sale."
+   ],
+   "weak": "The cloud is IaaS, PaaS and SaaS, it's on AWS servers, it's very scalable and very secure. Don't worry about the bill, it's cheap. You should move everything.",
+   "strong": "The cloud means renting computers in a professional data centre instead of buying and repairing your own. It's pay-as-you-go, like electricity, and that's also the risk: if somebody leaves a big machine running, the meter keeps turning. So before we start anything, we set a monthly budget with a warning, and we send you the bill in FCFA. The work is shared, which we call the shared responsibility model: the provider looks after the building and the machines, and you and we still look after your data, your passwords and who can enter. I wouldn't move everything. Let's begin with one thing, for example your backups, and look at the first bill together after a month."
+  },
+  {
+   "chapter": 2,
+   "key": "server_escalation",
+   "title": "Tell the Ops Desk what is wrong with a server",
+   "situation": "A health check has turned red on a client's server. Ms. Ngwa Precious, the Ops Desk lead, calls you: \"I have two minutes before my meeting. How bad is it, what do you know, and what are you doing?\"",
+   "audience": "Ms. Ngwa Precious, Ops Desk lead: technical, in a hurry, hates stories without facts.",
+   "task": "Give a short, honest report on a server problem you have worked on or invented: the impact now, what you saw and where, what you have not checked, and your next action.",
+   "structure": [
+    "The status and who is affected",
+    "What you saw, with the time and the place",
+    "What you don't know yet",
+    "Your next action, and when you'll report"
+   ],
+   "seconds": [
+    35,
+    80
+   ],
+   "terms": [
+    "health check",
+    "log",
+    "service",
+    "workaround",
+    "UTC"
+   ],
+   "tips": [
+    "Two minutes means one minute of talking.",
+    "Name the server, the service and the time in UTC.",
+    "If you restarted something, say so. Never hide a change."
+   ],
+   "weak": "The server had some errors so I restarted it and now it's okay I think. I don't know what it was, maybe the memory or something.",
+   "strong": "The site is up, but it's running on a workaround. At 06:40 UTC the health check on the library's web server turned red: the print service had stopped and its queue was full. I started the service again at 06:52 and test pages print. What I don't know yet is why it stopped: the log ends with a permission error on its queue folder, and I haven't found out who changed that folder. Nothing else on the server is affected. I'll look for that change now, and I'll put the cause or the next step in the ticket by 08:00 UTC."
+  },
+  {
+   "chapter": 3,
+   "key": "not_the_network",
+   "title": "\"The network is broken\": explain what you found",
+   "situation": "A developer at a client's office writes in capital letters: \"YOUR NETWORK IS BROKEN, nobody can open the reports page.\" You tested it step by step. Now you call to explain.",
+   "audience": "A developer: technical, annoyed, sure that it is the network.",
+   "task": "Explain what you tested, in order, where it stopped working, what that means, and what each of you does next. Stay friendly and stick to the evidence. Use a problem of your own or an invented one.",
+   "structure": [
+    "Where the problem is, in one sentence",
+    "What you tested, layer by layer",
+    "What that proves, and what it doesn't",
+    "Who does what next"
+   ],
+   "seconds": [
+    40,
+    95
+   ],
+   "terms": [
+    "DNS",
+    "port",
+    "connection refused",
+    "firewall",
+    "evidence"
+   ],
+   "tips": [
+    "Begin with the result, not with \"you are wrong\".",
+    "Say each test and its result: name, address, port, answer.",
+    "Offer to stay on the line while they check their side."
+   ],
+   "weak": "It's not the network, the network is fine, I checked. It must be your application. Please check it on your side and tell me.",
+   "strong": "I found where it stops: the server is reachable, but nothing answers on the port the reports page uses. I tested in order. The DNS name gives the right address. The server answers a ping from the office. Then the connection is refused straight away: a firewall that drops traffic usually makes you wait instead. So the evidence points to the reports service itself, not to the road that leads to it. I can't see from here why it isn't running. Could you check the service while I stay on the line? If it's running and we still get a refusal, I'll look at the firewall with you."
+  },
+  {
+   "chapter": 4,
+   "key": "no_admin_please",
+   "title": "Say no to \"just give me admin\"",
+   "situation": "A client's developer writes: \"I'm blocked. Just give me admin on the AWS account for today, I'll be careful.\" They have a deadline this evening, and the request is real. You call them.",
+   "audience": "A developer: skilled, under pressure, not trying to do anything wrong.",
+   "task": "Say no to full admin rights without blocking the person: find out what they need, explain why in one sentence, and offer the smallest access that solves it, with an end time.",
+   "structure": [
+    "You want to unblock them, and what you can't give",
+    "Why, in one sentence",
+    "The access you can give, and for how long",
+    "What you need from them now"
+   ],
+   "seconds": [
+    35,
+    85
+   ],
+   "terms": [
+    "least privilege",
+    "IAM role",
+    "temporary credentials",
+    "MFA",
+    "AccessDenied"
+   ],
+   "tips": [
+    "Show in your first sentence that you want to help.",
+    "Ask for the exact error: it names the missing permission.",
+    "Give an end time for the access."
+   ],
+   "weak": "Sorry, admin is not possible, it's the policy. You have to open a ticket and somebody will look at it.",
+   "strong": "I want to get you unblocked in the next fifteen minutes, but not with admin: if that login leaks, somebody could delete everything, including the backups. Send me the AccessDenied message you got, because it names the exact action that is missing. If you only need to upload files to the test bucket, I'll add that one permission to an IAM role you can use today with your MFA. That's least privilege: enough to do the job, nothing more. You get temporary credentials that stop working this evening. If something else blocks you after that, call me directly, and we'll add it the same way. Can you paste the error now?"
+  },
+  {
+   "chapter": 5,
+   "key": "design_walkthrough",
+   "title": "Walk a reviewer through your network",
+   "situation": "Design review. Mr. Owona Thierry looks at your diagram and says: \"Follow one customer request for me, from the internet to the database and back. And tell me what stops everybody else.\"",
+   "audience": "Mr. Owona Thierry, DevOps & Platform Lead: very technical, will test every sentence.",
+   "task": "Walk through your network with one request: each step it takes, what lets it pass, what stops a stranger at each step, and one weakness or choice you want to discuss.",
+   "structure": [
+    "The design in one sentence",
+    "The path of one request, step by step",
+    "What stops everyone else",
+    "One trade-off or weakness you see"
+   ],
+   "seconds": [
+    55,
+    120
+   ],
+   "terms": [
+    "VPC",
+    "internet gateway",
+    "route table",
+    "security group",
+    "trade-off"
+   ],
+   "tips": [
+    "Follow the request. Don't list the components.",
+    "For each step, say which rule allows it.",
+    "Show one weakness before they find it."
+   ],
+   "weak": "So we have a VPC with subnets, public and private, and an internet gateway, and security groups, and everything is secure because the database is private.",
+   "strong": "Only the load balancer can be reached from the internet; everything else is one step further inside. A patient opens the clinic's booking page. The request enters the VPC through the internet gateway and reaches the load balancer in a public subnet. Its security group accepts HTTPS from anyone. The load balancer passes it to an app server in a private subnet, and that server accepts traffic only from the load balancer's security group. Only the app servers can talk to the database. The database subnets' route table has no way out to the internet. One trade-off: I used a single NAT gateway to save money, so if that zone fails, the app servers can't download updates until we replace it. I'd accept that for this client. Do you agree?"
+  },
+  {
+   "chapter": 6,
+   "key": "why_two_servers",
+   "title": "Explain why reliability costs money",
+   "situation": "A client has seen the new estimate. \"We pay for two servers and for a second database that does nothing. On a normal day, one is enough. Why should I pay double?\"",
+   "audience": "The client's manager: not a cloud person, fair, needs a reason to defend the cost.",
+   "task": "Explain what the second server and the standby database protect against, what they don't, what that costs each month, and what you recommend for this client. Use made-up amounts.",
+   "structure": [
+    "Your recommendation first",
+    "What a failure would look like without it",
+    "The cost, next to the cost of being down",
+    "What it does not protect against, and the choice"
+   ],
+   "seconds": [
+    45,
+    100
+   ],
+   "terms": [
+    "high availability",
+    "failover",
+    "downtime",
+    "availability zone",
+    "single point of failure"
+   ],
+   "tips": [
+    "Speak about their customers, not about servers.",
+    "Put the monthly cost beside the cost of one bad evening.",
+    "Say what it doesn't solve: a deleted file is deleted in both copies."
+   ],
+   "weak": "It's the best practice to have high availability with Multi-AZ, otherwise you have a single point of failure. All serious companies do it.",
+   "strong": "I recommend keeping both, because they pay for your worst day, not for a normal one. With one server, a single failure on a Saturday evening closes the ticket shop until somebody repairs it, maybe two hours. With two, in two availability zones, which means separate buildings, the other one takes over and most customers notice nothing. The same goes for the database: the second copy is ready, and the failover takes a minute or two. It adds about US$90 a month, around 54,000 FCFA. You told me that a closed Saturday evening costs you far more than that. It doesn't replace backups: if somebody deletes a table by mistake, it disappears in both copies. If you want to save, let's switch off the test servers at night instead."
+  },
+  {
+   "chapter": 7,
+   "key": "review_comment",
+   "title": "Ask for a change in a colleague's pull request",
+   "situation": "A colleague wrote some Terraform with an AI assistant and asks you to approve it before lunch: \"It's only a rename, the plan works.\" You read the plan and you're not comfortable. You call them.",
+   "audience": "A colleague: friendly, new to Terraform, proud to be fast.",
+   "task": "Explain what you saw in the plan, what would happen if you both approved it, and what you suggest instead. Be clear that it can't be merged yet, and kind to the person. Use an invented example.",
+   "structure": [
+    "Your decision, kindly",
+    "What the plan shows, in plain words",
+    "What would happen",
+    "Your suggestion and the next step"
+   ],
+   "seconds": [
+    40,
+    95
+   ],
+   "terms": [
+    "Terraform plan",
+    "forces replacement",
+    "code review",
+    "request changes",
+    "rollback"
+   ],
+   "tips": [
+    "Say something true that is good about the work, in a few words.",
+    "Talk about the code and the plan, never about the person.",
+    "Suggest a way forward: don't only say no."
+   ],
+   "weak": "This is wrong, did you even read the plan? You can't trust AI for this. Please fix it and send it again.",
+   "strong": "Good idea to tidy up these names, but I can't approve it yet: this Terraform plan would delete the staging database. Look at line 40: next to the new name it says \"forces replacement\". Terraform can't rename that resource in place, so it would destroy it and create an empty one. The code is correct, which is why no tool complained, and that's exactly why we read the plan. There would be no quick rollback, only a restore from last night's copy. I suggest that we keep the old name for the database and rename only the tags. I've put that in the review as a requested change. Shall we look at the new plan together after lunch?"
+  },
+  {
+   "chapter": 8,
+   "key": "incident_update",
+   "title": "Give a status update during an incident",
+   "situation": "It's evening. A service of your client is failing for some of its users. The platform manager joins the call: \"I have my director on the other line. What do I tell them?\"",
+   "audience": "The client's platform manager: technical, under pressure, must repeat your words to a director.",
+   "task": "Give a one-minute update that can be repeated word for word: impact and severity, what you know, what you are doing now, and the time of the next update. Invent the incident.",
+   "structure": [
+    "Impact and severity, in one sentence",
+    "What you know, and what you don't",
+    "What is being done now",
+    "When the next update comes"
+   ],
+   "seconds": [
+    30,
+    75
+   ],
+   "terms": [
+    "severity level",
+    "mitigation",
+    "error rate",
+    "status update",
+    "escalation"
+   ],
+   "tips": [
+    "Your words will be repeated: keep them short and plain.",
+    "Don't guess the cause. Say \"we don't know yet\".",
+    "Always give the time of the next update, and keep it."
+   ],
+   "weak": "We have a big problem with the platform, there are many errors, the team is working hard on it and it will be fixed very soon.",
+   "strong": "You can tell your director this: since 18:10 UTC, that's ten past seven in Douala, about one SMS receipt in five isn't being sent. Money transfers work normally and no balance is wrong. We've set it to severity level two. We don't know the cause yet; it began a few minutes after a change at the SMS provider, but we haven't proved the link. As a mitigation, we're moving the receipts to the second provider now, and the error rate should drop within fifteen minutes. If it doesn't, I'll escalate to the provider's duty manager. My next update is at 19:00 UTC, even if nothing has changed."
+  },
+  {
+   "chapter": 9,
+   "key": "are_we_backed_up",
+   "title": "Answer honestly: \"Are our backups OK?\"",
+   "situation": "You meet the director of a small clinic. \"We pay you for backups. So tell me: if our server burned tonight, would we get everything back?\" You know the honest answer isn't a simple yes.",
+   "audience": "The director of a clinic: not technical, responsible for patients, will remember a false promise.",
+   "task": "Answer the question honestly: what would come back, how much would be lost, how long it would take, how you know, and what is not good enough yet. Invent the details.",
+   "structure": [
+    "The honest answer in one sentence",
+    "What comes back, how much is lost, how long it takes",
+    "How you know: the last restore",
+    "The gap, and what you propose"
+   ],
+   "seconds": [
+    45,
+    100
+   ],
+   "terms": [
+    "RPO",
+    "RTO",
+    "restore drill",
+    "silent failure",
+    "retention"
+   ],
+   "tips": [
+    "Say RPO and RTO in plain words: how much we lose, how long we wait.",
+    "\"The job is green\" is not proof. A restore is.",
+    "Tell the bad news yourself, with a date for the repair."
+   ],
+   "weak": "Yes, don't worry, the backups run automatically every night to the cloud, so everything is safe.",
+   "strong": "Mostly yes, with one gap that I want to close this month. If the server burned tonight, your patient appointments would come back as they were at one o'clock this morning, so you'd lose at most a day of changes, and you'd be working again in about three hours. I know that because we did a restore drill on the second of the month: we rebuilt it on another machine and your secretary checked ten appointments. The gap is the scanned documents. Their copy failed for three nights in October and nobody was warned: a silent failure. It works again, but I haven't restored those files yet. I'll do that on Thursday, and from now on somebody is alerted if a copy is missing or too small. I'll send you the result on Friday."
+  },
+  {
+   "chapter": 10,
+   "key": "savings_decision",
+   "title": "Present savings and get a decision",
+   "situation": "A board member of an NGO gives you two minutes: \"Everybody tells me that the cloud is expensive. What can we save, what's the danger, and what do you need from us?\"",
+   "audience": "A board member: not technical, protects donors' money, decides today.",
+   "task": "Present your cost review in two minutes: the saving first, where it comes from, what you will not cut and why, the open risk, and the decision you need. Use made-up amounts.",
+   "structure": [
+    "The saving and the decision you need",
+    "Where the money goes today",
+    "What you won't cut, and why",
+    "The risk that is still open, and the next step"
+   ],
+   "seconds": [
+    50,
+    110
+   ],
+   "terms": [
+    "FinOps",
+    "rightsizing",
+    "tag",
+    "Savings Plan",
+    "risk acceptance"
+   ],
+   "tips": [
+    "Say the amount per month and per year, in FCFA.",
+    "Say how sure you are: measured, or estimated.",
+    "Ask for one clear decision."
+   ],
+   "weak": "There are many optimisations possible, for example rightsizing, Savings Plans and S3 lifecycle. We can save a lot of money, maybe 40 or 50 percent.",
+   "strong": "Our FinOps review shows that we can save about 90,000 FCFA every month, a little over one million a year, and I need your yes on one point today. Most of it comes from two servers that are much bigger than their work: over the last month the busiest one never used more than a fifth of its power. Making them smaller takes one evening, and we can go back in ten minutes. I don't suggest cutting the backups: they cost little, and they protect your donor records. I'd also wait three months before we sign a Savings Plan, because it's a promise to spend for a year, and your needs are still changing. One risk stays open: two people still share one login. Can we have your approval to resize the servers next Tuesday evening?"
+  },
+  {
+   "chapter": 11,
+   "key": "blocked_release",
+   "title": "Explain why the pipeline blocked a release",
+   "situation": "A client's team lead calls, not happy: \"It's a one-line fix and your pipeline has been blocking it for twenty minutes. Before, we just copied the file to the server. Can't you push it through?\"",
+   "audience": "A team lead: technical, new to pipelines, wants the fix out now.",
+   "task": "Explain what the pipeline stopped and why that helps them, what the fastest safe way is, and what happens if the release still goes wrong. Don't bypass the check. Invent the details.",
+   "structure": [
+    "What is blocked, and the fastest way out",
+    "What the check found",
+    "Why you won't go around it",
+    "What happens next, and the way back"
+   ],
+   "seconds": [
+    40,
+    95
+   ],
+   "terms": [
+    "pipeline",
+    "quality gate",
+    "smoke test",
+    "rollback",
+    "deployment approval"
+   ],
+   "tips": [
+    "Give the time to a solution before the explanation.",
+    "Name the exact check that failed.",
+    "If the check itself is wrong, say how you'd correct it properly."
+   ],
+   "weak": "The pipeline is red so we can't deploy. Those are the rules. You need to fix your code first and then push again.",
+   "strong": "You can be live in about fifteen minutes, but not by going around the check: it has just caught a real problem. Your line is fine. The test that fails is \"cancel a booking\": with the new date format, a cancelled booking stays in the list. On the old system, your customers would have found that tonight. The fix is in the same file, and I've marked the line in your pull request. When you push it, the tests take six minutes, then I'll give the deployment approval myself. After the release, a smoke test makes one booking and cancels it. If that fails, we do a rollback to this morning's version, which takes about two minutes. Shall I stay on the line while you change it?"
+  },
+  {
+   "chapter": 12,
+   "key": "changed_by_hand",
+   "title": "Talk about a change somebody made by hand",
+   "situation": "The nightly Terraform check shows a difference in production. A client's engineer tells you: \"Yes, that was me, on Saturday night. It was urgent. Why does your tool want to undo it?\"",
+   "audience": "A client's engineer: competent, acted in good faith, a little defensive.",
+   "task": "Explain what drift is and what will happen if nobody acts, without blaming. Find out why the change was made, and agree on how to keep it or remove it. Use an invented change.",
+   "structure": [
+    "Reassure, and say what needs a decision",
+    "What happened, in plain words",
+    "The risk if you both do nothing",
+    "The options, your suggestion and the next step"
+   ],
+   "seconds": [
+    45,
+    105
+   ],
+   "terms": [
+    "drift",
+    "Terraform state",
+    "emergency change",
+    "pull request",
+    "out-of-band change"
+   ],
+   "tips": [
+    "Thank the person for telling you: next time you want to hear it on the same day.",
+    "Ask why before you suggest anything.",
+    "Give a date: drift that waits gets forgotten."
+   ],
+   "weak": "You shouldn't change production by hand, it creates drift. Now Terraform will revert it. Next time please use a pull request.",
+   "strong": "You probably did the right thing on Saturday; we only have to decide what happens to it before the next apply. Terraform keeps a record of what it built. You set the log retention to 90 days in the console, but our code still says 30, so Terraform sees a difference, we call that drift, and it wants to go back to 30. If nobody acts, the next release will quietly undo your change. Can you tell me why you needed 90 days? If it's for the auditors, let's keep it: I'll open a pull request this afternoon that writes 90 in the code, with your reason, and you review it. If it was only for the weekend, we let Terraform put it back. And for the next emergency change, do it, then send us one line in the ticket on the same night."
+  },
+  {
+   "chapter": 13,
+   "key": "do_we_need_kubernetes",
+   "title": "Answer: \"Should we use Kubernetes too?\"",
+   "situation": "The only IT officer of a small organisation watched a video. \"Everybody uses Kubernetes now. We have one website and one database. Should we move to it as well?\"",
+   "audience": "A solo IT officer: technical enough, enthusiastic, has no time and a tiny budget.",
+   "task": "Give a clear, honest recommendation: what Kubernetes gives, what it costs in time and money, why it fits or doesn't fit this organisation, and what would change your mind.",
+   "structure": [
+    "Your recommendation first",
+    "What Kubernetes really gives",
+    "What it costs, in money and in work",
+    "What to do instead, and when to ask again"
+   ],
+   "seconds": [
+    45,
+    105
+   ],
+   "terms": [
+    "Kubernetes",
+    "cluster",
+    "container",
+    "managed service",
+    "trade-off"
+   ],
+   "tips": [
+    "Respect the question: it's a good one.",
+    "Explain Kubernetes by what it does, in one sentence.",
+    "Say what would make you change your answer."
+   ],
+   "weak": "Kubernetes is the future and it's very powerful, it does scaling and self-healing. But it's complex. It depends on your needs.",
+   "strong": "Not now, and I say that as someone who enjoys working with it. Kubernetes keeps many containers running on many machines: it restarts what fails, adds copies when it's busy and replaces versions one by one. That's very useful when you have twenty services and big peaks. You have one website, and it's calm all day. You'd pay every month for the cluster before it serves a single page, and you'd have upgrades to do several times a year, alone. I'd rather keep your site in a container, so that it's easy to move later, use a managed database, and spend the time on testing your restore. Ask me again if you grow to several applications, or if one server can't handle your busy days any more. Shall we plan the restore test for next week?"
+  },
+  {
+   "chapter": 14,
+   "key": "where_is_our_data",
+   "title": "Answer: \"Where will our customers' data be?\"",
+   "situation": "A bank is thinking about Azure. The compliance officer asks you one direct question: \"Where exactly will our customers' data be, who can see it, and is that legal?\"",
+   "audience": "A compliance officer: precise, not a cloud specialist, will write down your answer.",
+   "task": "Answer the three parts in order: where the data is stored, who can reach it, and what the law asks as far as you know. Say clearly where your knowledge ends and who must confirm it. Invent the details.",
+   "structure": [
+    "The direct answer: where",
+    "Who can reach it, and how you control that",
+    "What you know about the law, and your limit",
+    "What must be decided, by whom, before anything moves"
+   ],
+   "seconds": [
+    50,
+    110
+   ],
+   "terms": [
+    "data residency",
+    "region",
+    "encryption at rest",
+    "Microsoft Entra ID",
+    "MFA"
+   ],
+   "tips": [
+    "Answer the three questions in the order they were asked.",
+    "Never say \"yes, it's legal\": you're not the lawyer.",
+    "Name the copies too: backups are also data."
+   ],
+   "weak": "Don't worry, Azure is certified and very secure, all banks use it. Your data is encrypted in the cloud, so it's legal.",
+   "strong": "Your customers' data would be stored in one region that you choose, and today I know of no Azure region in Cameroon, so it would be outside the country. That's the data residency question, and it includes the backups. As for who can see it: your staff sign in through Microsoft Entra ID with MFA, only the four people on your list can open customer records, and every access is recorded. The data is encrypted at rest, but that doesn't change where it is. On the law, I know that sending personal data abroad can need prior authorisation, but I'm not a lawyer, so I can't tell you that it's approved. That needs your legal adviser. I suggest that nothing with real customer data moves before you have that answer in writing. I'll send you a one-page map of every copy by Wednesday."
+  },
+  {
+   "chapter": 15,
+   "key": "go_or_no_go",
+   "title": "Give your go or no-go",
+   "situation": "It's the middle of the night, and the move has reached its last safe point. The squad lead asks each person: \"Go or no-go? And why?\" Everybody is tired. It's your turn.",
+   "audience": "Your squad and the client's engineer: technical, tired, waiting for one word.",
+   "task": "Give your go or no-go for your part of a migration: the word first, the checks behind it, what still worries you, and the moment when you would call for a rollback. Use an invented migration.",
+   "structure": [
+    "The word: go, or no-go",
+    "The checks behind it, with results",
+    "What still worries you",
+    "The signal for a rollback, and who watches it"
+   ],
+   "seconds": [
+    30,
+    75
+   ],
+   "terms": [
+    "migration",
+    "rollback",
+    "evidence",
+    "health check",
+    "UTC"
+   ],
+   "tips": [
+    "The first word is \"go\" or \"no-go\".",
+    "Only name checks you did yourself.",
+    "A calm no-go is a professional answer."
+   ],
+   "weak": "I think we can go, everything looks good on my side, there were some small errors but it should be fine.",
+   "strong": "Go, with one condition. Here is my evidence: the last copy of the library catalogue finished at 00:42 UTC, the number of records is the same on both sides, and the health check has been green for twenty minutes. I also borrowed and returned a test book with a real card. One thing still worries me: the first search was slow, and I don't know if it will stay slow with many readers. So the condition is this: I watch the search time for the first half hour. If it stays above two seconds for five minutes, I call the rollback, and we still have time for it until 02:30 UTC. The old server is untouched."
+  },
+  {
+   "chapter": 16,
+   "key": "interview_system",
+   "title": "\"Tell me about a system you built or repaired\"",
+   "situation": "A video interview for a junior cloud job. The hiring manager smiles: \"I've read your CV. Tell me about a system you built or repaired, and what you'd do differently today.\"",
+   "audience": "A hiring manager: technical, has seen many candidates, listens for your part and your honesty.",
+   "task": "Tell one real story from your projects: the problem and who had it, what you did yourself, one decision and its reason, the result with a number, and what you would do differently. It must be true.",
+   "structure": [
+    "The problem, and who had it",
+    "What you did yourself, with one decision and its reason",
+    "The result, with a number you measured",
+    "What you'd do differently"
+   ],
+   "seconds": [
+    75,
+    150
+   ],
+   "terms": [
+    "Terraform",
+    "alarm",
+    "restore test",
+    "trade-off",
+    "root cause"
+   ],
+   "tips": [
+    "Say \"I\" for your part and \"we\" for the team's.",
+    "Use a number you measured yourself.",
+    "Say openly that it was a training or a lab project. It still counts."
+   ],
+   "weak": "I have experience with AWS, Docker, Terraform, Kubernetes and Linux. I built many projects in my training and I learn fast. I'm very motivated.",
+   "strong": "I'll tell you about a small booking system for a sports club, a training project with a made-up client. Their site ran on one computer in the office, and when the power went, bookings stopped. I moved it into containers, wrote the infrastructure in Terraform, and added alarms on what members would notice: errors and slow pages. The decision I'm happiest with was a cheap one: one server and a tested backup instead of two servers, because the club could accept an hour of downtime but not lost bookings. That trade-off is written in the README. I did a restore test with a clock: 22 minutes, and all the bookings were there. My first try had failed, because I had never saved the database password anywhere safe. That was the root cause, and it taught me the most. Today I'd do the restore test in the first week, not in the last. I can show you the repository if you like."
+  }
+ ],
+ "capabilities": [
+  {
+   "chapter": 1,
+   "title": "You can explain the cloud, its bill and who is responsible to a business owner"
+  },
+  {
+   "chapter": 2,
+   "title": "You can report a server problem in one minute, with facts and a next step"
+  },
+  {
+   "chapter": 3,
+   "title": "You can show where a connection fails, with evidence and without blame"
+  },
+  {
+   "chapter": 4,
+   "title": "You can refuse admin rights and still unblock the person"
+  },
+  {
+   "chapter": 5,
+   "title": "You can walk a senior engineer through a cloud network, request by request"
+  },
+  {
+   "chapter": 6,
+   "title": "You can explain what reliability costs and what it protects"
+  },
+  {
+   "chapter": 7,
+   "title": "You can ask for a change in a colleague's infrastructure code, clearly and kindly"
+  },
+  {
+   "chapter": 8,
+   "title": "You can give an incident update that a client can repeat to their director"
+  },
+  {
+   "chapter": 9,
+   "title": "You can tell a client the truth about their backups"
+  },
+  {
+   "chapter": 10,
+   "title": "You can present cloud savings to a board and get a decision"
+  },
+  {
+   "chapter": 11,
+   "title": "You can defend a pipeline check and still get the release out"
+  },
+  {
+   "chapter": 12,
+   "title": "You can discuss a manual change in production without blame, and settle it"
+  },
+  {
+   "chapter": 13,
+   "title": "You can say when Kubernetes is worth it, and when it isn't"
+  },
+  {
+   "chapter": 14,
+   "title": "You can answer a compliance officer's questions about data in the cloud, within your limits"
+  },
+  {
+   "chapter": 15,
+   "title": "You can give a go or no-go under pressure, with your reasons"
+  },
+  {
+   "chapter": 16,
+   "title": "You can tell the story of a system you built in an interview"
+  }
+ ],
+ "check": {
+  "questions": 10,
+  "pass_percent": 80,
+  "own_percent": 70
+ },
+ "example_note": "The names, times, amounts and results in these examples are made up to show how to speak. Use the real details from your own work, and never share a client's secrets."
+}

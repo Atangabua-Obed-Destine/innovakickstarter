@@ -1,0 +1,12 @@
+# The Service: one stable name and address in front of the pods.
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-api
+  namespace: mungocash
+  labels:
+    app: agent-api
+spec:
+  type: ClusterIP
+  # TODO 6: a selector that finds the agent-api pods.
+  # TODO 7: ports: name http, port 80, targetPort http.

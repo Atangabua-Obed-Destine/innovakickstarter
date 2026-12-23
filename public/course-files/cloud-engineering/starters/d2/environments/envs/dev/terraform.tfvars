@@ -1,0 +1,11 @@
+environment             = "dev"
+vpc_cidr                = "10.142.0.0/16"
+zone_count              = 2
+agent_api_instance_type = "t3.small"
+agent_api_count         = 1
+db_engine_version       = "8.4"
+db_multi_az             = false
+db_backup_days          = 1
+db_deletion_protection  = false
+log_retention_days      = 7
+https_only              = true

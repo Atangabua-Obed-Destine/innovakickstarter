@@ -1,0 +1,65 @@
+{
+ "id": "nkt-staging-sg",
+ "title": "Nkwen staging: security group rules for the hardening pass",
+ "description": "All security group rules in the Nkwen Traders STAGING VPC (10.121.0.0/16, account 444455556666, af-south-1), exported on 25 Nov 2026 for the hardening review. One row = one rule. Known addresses: 203.0.113.10/32 = Nkwen head office in Bamenda; 198.51.100.24/32 = Sanaga Cloud office in Yaounde; 10.20.0.0/16 = Nkwen on-premises network (reached over the site-to-site VPN). used_90d comes from 90 days of flow logs: 1 means some traffic matched the rule. Careful: internet scanners also \"use\" rules that are open to 0.0.0.0/0. For outbound rules, source means destination.",
+ "tables": [
+  {
+   "name": "security_group_rules",
+   "file": "security_group_rules.csv",
+   "rows": 29,
+   "description": "All security group rules in the Nkwen Traders STAGING VPC (10.121.0.0/16, account 444455556666, af-south-1), exported on 25 Nov 2026 for the hardening review. One row = one rule. Known addresses: 203.0.113.10/32 = Nkwen head office in Bamenda; 198.51.100.24/32 = Sanaga Cloud office in Yaounde; 10.20.0.0/16 = Nkwen on-premises network (reached over the site-to-site VPN). used_90d comes from 90 days of flow logs: 1 means some traffic matched the rule. Careful: internet scanners also \"use\" rules that are open to 0.0.0.0/0. For outbound rules, source means destination.",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id (Nkwen Traders: 444455556666)"
+    },
+    {
+     "name": "sg_id",
+     "type": "TEXT",
+     "description": "Security group id"
+    },
+    {
+     "name": "sg_name",
+     "type": "TEXT",
+     "description": "Security group name"
+    },
+    {
+     "name": "direction",
+     "type": "TEXT",
+     "description": "inbound or outbound"
+    },
+    {
+     "name": "protocol",
+     "type": "TEXT",
+     "description": "tcp, udp, icmp or all"
+    },
+    {
+     "name": "port_from",
+     "type": "INTEGER",
+     "description": "First port of the range (NULL when protocol is all or icmp)"
+    },
+    {
+     "name": "port_to",
+     "type": "INTEGER",
+     "description": "Last port of the range (NULL when protocol is all or icmp)"
+    },
+    {
+     "name": "source",
+     "type": "TEXT",
+     "description": "Who may connect: a CIDR block (0.0.0.0/0 = the whole internet) or another security group id (sg-...)"
+    },
+    {
+     "name": "description",
+     "type": "TEXT",
+     "description": "The rule description someone typed (may be empty)"
+    },
+    {
+     "name": "used_90d",
+     "type": "INTEGER",
+     "description": "1 if any traffic matched this rule in the last 90 days, 0 if not (from flow log analysis)"
+    }
+   ]
+  }
+ ]
+}

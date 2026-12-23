@@ -1,0 +1,65 @@
+{
+ "id": "nkt-silent-network",
+ "title": "Nkwen production VPC: flow logs around change SNC-CHG-2026-0147",
+ "description": "VPC flow logs for the Nkwen Traders production VPC from Saturday 28 Nov 2026 20:00 UTC to Sunday 29 Nov 2026 08:40 UTC (WAT = UTC + 1). Change SNC-CHG-2026-0147 ran between 22:00 and 23:00 UTC. Only three interfaces are included: eni-0f6b9d1f3b5d7f986 = the RDS MySQL database (10.120.20.15, subnet nkt-data-a); eni-0a5e1c2d3b4f60701 = NAT gateway nkt-nat-a (10.120.0.12); eni-0b5e1c2d3b4f60702 = NAT gateway nkt-nat-b (10.120.1.12). App servers: nkt-api-a = 10.120.10.21 (AZ a), nkt-api-b = 10.120.11.21 (AZ b). Outside addresses are the payment APIs and the package mirror.",
+ "tables": [
+  {
+   "name": "vpc_flow_logs",
+   "file": "vpc_flow_logs.csv",
+   "rows": 542,
+   "description": "VPC flow logs for the Nkwen Traders production VPC from Saturday 28 Nov 2026 20:00 UTC to Sunday 29 Nov 2026 08:40 UTC (WAT = UTC + 1). Change SNC-CHG-2026-0147 ran between 22:00 and 23:00 UTC. Only three interfaces are included: eni-0f6b9d1f3b5d7f986 = the RDS MySQL database (10.120.20.15, subnet nkt-data-a); eni-0a5e1c2d3b4f60701 = NAT gateway nkt-nat-a (10.120.0.12); eni-0b5e1c2d3b4f60702 = NAT gateway nkt-nat-b (10.120.1.12). App servers: nkt-api-a = 10.120.10.21 (AZ a), nkt-api-b = 10.120.11.21 (AZ b). Outside addresses are the payment APIs and the package mirror.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Start of the capture window (UTC, ISO 8601). Cameroon time (WAT) = UTC + 1 hour"
+    },
+    {
+     "name": "interface_id",
+     "type": "TEXT",
+     "description": "Network interface (ENI) that recorded the flow; see the dataset description for which server each one is"
+    },
+    {
+     "name": "src_addr",
+     "type": "TEXT",
+     "description": "Source IP address"
+    },
+    {
+     "name": "dst_addr",
+     "type": "TEXT",
+     "description": "Destination IP address"
+    },
+    {
+     "name": "src_port",
+     "type": "INTEGER",
+     "description": "Source port"
+    },
+    {
+     "name": "dst_port",
+     "type": "INTEGER",
+     "description": "Destination port"
+    },
+    {
+     "name": "protocol",
+     "type": "INTEGER",
+     "description": "IANA protocol number: 6 = TCP, 17 = UDP, 1 = ICMP"
+    },
+    {
+     "name": "packets",
+     "type": "INTEGER",
+     "description": "Packets in the window"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "Bytes in the window"
+    },
+    {
+     "name": "action",
+     "type": "TEXT",
+     "description": "ACCEPT (security group and network ACL allowed it) or REJECT (one of them blocked it)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+account_id,user,groups,mfa,console,last_login,created
+444455556666,b.asong,admins,yes,yes,2026-12-10T08:30:02Z,2026-06-02
+444455556666,m.ayuk,developers;analysts,no,yes,2026-12-09T15:58:40Z,2026-07-01
+444455556666,e.ngum,analysts,yes,yes,2026-12-09T09:12:55Z,2026-06-02
+444455556666,p.ngwa,admins,yes,yes,2026-12-10T07:49:12Z,2026-06-01
+444455556666,finance-app,apps,no,no,,2026-07-03

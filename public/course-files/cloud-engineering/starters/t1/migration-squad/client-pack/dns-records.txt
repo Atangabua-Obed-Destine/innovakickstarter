@@ -1,0 +1,13 @@
+; Public zone nkwen.example at the hosted provider, exported 2027-01-07T09:00:00Z
+; name                     TTL     class type   value
+shop.nkwen.example.        300     IN    CNAME  nkt-prod-alb-1987654321.af-south-1.elb.amazonaws.com.
+api.nkwen.example.         86400   IN    A      192.0.2.71
+promo.nkwen.example.       3600    IN    CNAME  shop.nkwen.example.
+www.nkwen.example.         3600    IN    CNAME  shop.nkwen.example.
+nkwen.example.             86400   IN    MX     10 mail.nkwen.example.
+
+; Internal zone nkwen.example on nkt-dns01 (primary), copied to nkt-dns02
+; serial 2027010501
+api.nkwen.example.         3600    IN    A      10.20.10.11
+shop.nkwen.example.        300     IN    CNAME  nkt-prod-alb-1987654321.af-south-1.elb.amazonaws.com.
+nkt-mon01.nkwen.example.   3600    IN    A      10.20.10.50

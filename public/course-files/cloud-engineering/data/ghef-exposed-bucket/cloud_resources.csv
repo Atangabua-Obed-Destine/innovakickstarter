@@ -1,0 +1,9 @@
+account,service,resource,region,public,encrypted,tags,owner,created
+111122223333,s3,ghef-registry-exports,af-south-1,0,1,data=beneficiary-registry;classification=restricted;sse=SSE-KMS;bucket-policy=deny-non-tls,p.ewane,2023-02-14
+111122223333,s3,ghef-field-photos,af-south-1,1,1,data=beneficiary-photos;classification=restricted;sse=SSE-S3;block-public-access=off,field.bamenda,2023-05-09
+111122223333,s3,ghef-website,af-south-1,1,1,data=public;purpose=static-website;sse=SSE-S3,p.ewane,2023-02-14
+111122223333,s3,ghef-app-config,af-south-1,0,1,data=secrets;contains=db-credentials.json;sse=SSE-S3,p.ewane,2023-02-14
+111122223333,s3,ghef-trail-logs,af-south-1,0,1,purpose=cloudtrail-logs;sse=SSE-KMS,p.ewane,2023-02-14
+111122223333,s3,ghef-legacy-files,eu-west-3,0,0,data=old-programme-files;classification=internal;sse=SSE-S3;objects-written-before-2023-unencrypted=4812,p.ewane,2021-06-30
+111122223333,cloudtrail,trail/ghef-trail,af-south-1,0,1,"multi-region=true;log-file-validation=true;data-events=ghef-registry-exports,ghef-field-photos",p.ewane,2023-02-14
+111122223333,s3-account-setting,block-public-access (account 111122223333),global,0,,BlockPublicAcls=false;IgnorePublicAcls=false;BlockPublicPolicy=false;RestrictPublicBuckets=false,p.ewane,2023-02-14

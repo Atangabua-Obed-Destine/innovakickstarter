@@ -1,0 +1,20 @@
+{
+  "Rules": [
+    {
+      "ID": "portal-db-dumps",
+      "Filter": { "Prefix": "portal-db/" },
+      "Status": "Enabled",
+      "Transitions": [
+        { "Days": 30, "StorageClass": "TODO_STORAGE_CLASS" }
+      ],
+      "Expiration": { "Days": 0 },
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 0 }
+    },
+    {
+      "ID": "clean-up-failed-uploads",
+      "Filter": { "Prefix": "" },
+      "Status": "Enabled",
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 7 }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+ "id": "msb-ad-users",
+ "title": "Mbengwi Savings Bank: Active Directory users (export of 25 Nov 2026)",
+ "description": "Users of the on-premises Active Directory domain corp.msb.example, exported on 25 November 2026 at 06:00 UTC. This is the same export Wouri Shield reviewed for the bank (Cybersecurity track), without the OU column. Fictional training data.",
+ "tables": [
+  {
+   "name": "ad_users",
+   "file": "ad_users.csv",
+   "rows": 185,
+   "description": "One row per AD user account",
+   "columns": [
+    {
+     "name": "sam",
+     "type": "TEXT",
+     "description": "Windows logon name (sAMAccountName)"
+    },
+    {
+     "name": "display_name",
+     "type": "TEXT",
+     "description": "Name shown in the directory"
+    },
+    {
+     "name": "department",
+     "type": "TEXT",
+     "description": "Department"
+    },
+    {
+     "name": "title",
+     "type": "TEXT",
+     "description": "Job title"
+    },
+    {
+     "name": "enabled",
+     "type": "INTEGER",
+     "description": "1 if the account is enabled, 0 if disabled"
+    },
+    {
+     "name": "last_logon",
+     "type": "TEXT",
+     "description": "Last logon (UTC, ISO 8601); empty = never"
+    },
+    {
+     "name": "pwd_last_set",
+     "type": "TEXT",
+     "description": "When the password was last changed (UTC, ISO 8601)"
+    },
+    {
+     "name": "mfa_enabled",
+     "type": "INTEGER",
+     "description": "1 if the person uses MFA for remote and Microsoft 365 access"
+    },
+    {
+     "name": "is_admin",
+     "type": "INTEGER",
+     "description": "1 if the account is in Domain Admins or another admin group"
+    },
+    {
+     "name": "is_service",
+     "type": "INTEGER",
+     "description": "1 if the account is used by a program (a service account), not a person"
+    },
+    {
+     "name": "manager",
+     "type": "TEXT",
+     "description": "Logon name of the manager (empty = none)"
+    }
+   ]
+  }
+ ]
+}

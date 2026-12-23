@@ -1,0 +1,16 @@
+account,service,resource,region,public,encrypted,tags,owner,created
+111122223333,s3,ghef-website-111122223333,eu-west-3,yes,yes,project=website,e.paul,2023-04-11
+111122223333,s3,ghef-donor-reports-111122223333,eu-west-3,yes,no,,e.paul,2023-09-02
+111122223333,s3,ghef-photos-111122223333,eu-west-3,no,yes,project=media,m.joy,2024-02-19
+111122223333,s3,ghef-backups-111122223333,eu-west-3,no,yes,project=backup,e.paul,2023-05-30
+111122223333,ec2,i-0a9e0f00000000101,eu-west-3,yes,yes,project=website;env=prod,e.paul,2023-04-11
+111122223333,ec2,i-0a9e0f00000000d07,eu-west-3,yes,no,,,2024-08-07
+111122223333,ebs,vol-0a9e0f000000101,eu-west-3,no,yes,project=website,e.paul,2023-04-11
+111122223333,ebs,vol-0a9e0f000000d07,eu-west-3,no,no,,,2024-08-07
+111122223333,ebs,vol-0a9e0f000000e55,eu-west-3,no,no,,,2024-03-15
+111122223333,rds,ghef-donors-db,eu-west-3,no,yes,project=donors;env=prod,e.paul,2023-09-01
+111122223333,rds,ghef-test-db,eu-west-3,yes,no,env=test,dev-volunteer,2024-10-21
+111122223333,ec2,nat-0a9e0f000000001,eu-west-3,no,n/a,project=website,e.paul,2023-04-11
+111122223333,elasticip,eipalloc-0a9e0f001,eu-west-3,yes,n/a,,,2024-08-07
+111122223333,lambda,ghef-newsletter-sender,eu-west-3,no,yes,project=newsletter,m.joy,2024-05-05
+111122223333,ec2,i-0a9e0f00000000f3c,us-east-1,yes,yes,,,2026-09-12

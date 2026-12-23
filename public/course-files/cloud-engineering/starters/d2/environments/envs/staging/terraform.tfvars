@@ -1,0 +1,11 @@
+environment             = "staging"
+vpc_cidr                = "10.141.0.0/16"
+zone_count              = 3
+agent_api_instance_type = "m5.large"
+agent_api_count         = 2
+db_engine_version       = "8.0"
+db_multi_az             = true
+db_backup_days          = 3
+db_deletion_protection  = false
+log_retention_days      = 14
+https_only              = false

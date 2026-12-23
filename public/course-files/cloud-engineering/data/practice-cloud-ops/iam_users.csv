@@ -1,0 +1,15 @@
+account_id,user,groups,mfa,console,last_login,created
+444455556666,b.asong,admins,yes,yes,2026-11-26T16:40:12Z,2026-06-02
+444455556666,e.ngum,analysts,yes,yes,2026-11-25T09:12:55Z,2026-06-02
+444455556666,j.fon,developers,no,yes,2026-11-26T15:58:03Z,2026-06-10
+444455556666,m.ayuk,developers;analysts,no,yes,2026-11-26T14:22:41Z,2026-07-01
+444455556666,k.tabi,interns,no,yes,2026-11-25T10:20:18Z,2026-11-03
+444455556666,s.ndip,developers,yes,yes,2026-10-30T08:01:10Z,2026-06-10
+444455556666,a.tanyi,branch-managers,no,yes,,2026-08-14
+444455556666,l.ekane,branch-managers,yes,yes,2026-11-20T07:45:00Z,2026-08-14
+444455556666,p.ngwa,admins,yes,yes,2026-11-26T11:03:27Z,2026-06-01
+444455556666,t.owona,admins,yes,yes,2026-11-26T10:41:33Z,2026-06-01
+444455556666,ci-shop,deployers,no,no,,2026-06-15
+444455556666,backup-agent,,no,no,,2026-06-20
+444455556666,promo-uploader,,no,no,,2026-09-28
+444455556666,old-pos-sync,,no,no,,2026-06-05

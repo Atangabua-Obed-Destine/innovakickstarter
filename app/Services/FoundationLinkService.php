@@ -62,6 +62,24 @@ class FoundationLinkService
         'grc_risk' => ['spreadsheets' => ['spreadsheets-rows-columns-cells', 'spreadsheets-formulas-sum-average'], 'maths' => ['maths-tables-negatives-order'], 'english' => ['english-clear-answers']],
         'frameworks' => ['english' => ['english-reading-instructions', 'english-instruction-words']],
         'documentation' => ['english' => ['english-clear-answers', 'english-professional-messages'], 'computer' => ['computer-files-and-folders']],
+        // Cloud Engineering
+        'windows_server' => ['computer' => ['computer-files-and-folders', 'computer-shortcuts-and-browser']],
+        'vpc_networking' => ['maths' => ['maths-tables-negatives-order'], 'computer' => ['computer-shortcuts-and-browser']],
+        'aws' => ['computer' => ['computer-shortcuts-and-browser', 'computer-drive-and-safety'], 'english' => ['english-reading-instructions']],
+        'azure' => ['computer' => ['computer-shortcuts-and-browser', 'computer-drive-and-safety'], 'english' => ['english-reading-instructions']],
+        'gcp' => ['computer' => ['computer-shortcuts-and-browser', 'computer-drive-and-safety']],
+        'compute' => ['computer' => ['computer-downloads-and-zip'], 'typing' => []],
+        'storage_databases' => ['computer' => ['computer-files-and-folders'], 'spreadsheets' => ['spreadsheets-rows-columns-cells']],
+        'containers' => ['computer' => ['computer-files-and-folders', 'computer-downloads-and-zip'], 'typing' => []],
+        'kubernetes' => ['computer' => ['computer-files-and-folders'], 'typing' => [], 'english' => ['english-instruction-words']],
+        'iac_terraform' => ['computer' => ['computer-files-and-folders'], 'typing' => []],
+        'config_mgmt' => ['computer' => ['computer-files-and-folders'], 'typing' => []],
+        'cicd' => ['computer' => ['computer-files-and-folders'], 'english' => ['english-instruction-words']],
+        'monitoring_observability' => ['maths' => ['maths-averages-ratios', 'maths-percentages'], 'spreadsheets' => ['spreadsheets-sort-filter-freeze']],
+        'cost_finops' => ['maths' => ['maths-percentages', 'maths-fractions-decimals-rounding'], 'spreadsheets' => ['spreadsheets-formulas-sum-average', 'spreadsheets-sort-filter-freeze']],
+        'serverless' => ['computer' => ['computer-files-and-folders'], 'typing' => []],
+        'backup_dr' => ['computer' => ['computer-drive-and-safety', 'computer-files-and-folders'], 'maths' => ['maths-tables-negatives-order']],
+        'troubleshooting' => ['english' => ['english-reading-instructions', 'english-clear-answers']],
     ];
 
     /** Words in a lesson => [area, lesson key, why]. */
@@ -117,6 +135,23 @@ class FoundationLinkService
         'grc_risk' => ['spreadsheets' => 'a risk register is a spreadsheet with formulas', 'maths' => 'risk scores are worked out from a table, in the right order', 'english' => 'findings must be short and clear'],
         'frameworks' => ['english' => 'standards and laws use precise rule words such as "must" and "should"'],
         'documentation' => ['english' => 'reports and tickets are written for someone else to act on', 'computer' => 'evidence files need clear names and the right folder'],
+        'windows_server' => ['computer' => 'you find your way around Windows: files, folders, settings and shortcuts'],
+        'vpc_networking' => ['maths' => 'route tables and IP ranges are tables read in order', 'computer' => 'you work in the cloud console in the browser'],
+        'aws' => ['computer' => 'the AWS console is a website, and safe habits protect the account', 'english' => 'cloud steps must be followed exactly, word by word'],
+        'azure' => ['computer' => 'the Azure portal is a website, and safe habits protect the account', 'english' => 'cloud steps must be followed exactly, word by word'],
+        'gcp' => ['computer' => 'the Google Cloud console is a website, and safe habits protect the account'],
+        'compute' => ['computer' => 'you download keys and tools and keep them safe', 'typing' => 'you type commands to reach servers'],
+        'storage_databases' => ['computer' => 'object storage is files and folders (buckets and keys)', 'spreadsheets' => 'database tables are rows and columns'],
+        'containers' => ['computer' => 'an image is built from a folder of files', 'typing' => 'you type docker commands'],
+        'kubernetes' => ['computer' => 'Kubernetes is driven by files you save and apply', 'typing' => 'you type kubectl commands', 'english' => 'error messages must be read word by word'],
+        'iac_terraform' => ['computer' => 'Terraform code is a folder of files', 'typing' => 'you type code'],
+        'config_mgmt' => ['computer' => 'playbooks and settings are files in folders', 'typing' => 'you type code'],
+        'cicd' => ['computer' => 'a pipeline is a file in your repository', 'english' => 'pipeline steps are precise instructions'],
+        'monitoring_observability' => ['maths' => 'dashboards show averages, percentages and limits', 'spreadsheets' => 'you sort and filter metrics and logs'],
+        'cost_finops' => ['maths' => 'bills are sums, percentages and rounding in US$ and FCFA', 'spreadsheets' => 'a bill is a table you sum, sort and filter'],
+        'serverless' => ['computer' => 'a function is a small code file you upload', 'typing' => 'you type code'],
+        'backup_dr' => ['computer' => 'backups are copies of files kept safe somewhere else', 'maths' => 'recovery times and retention are numbers you compare in order'],
+        'troubleshooting' => ['english' => 'you read the error carefully and explain the cause clearly'],
     ];
 
     public function __construct(protected FoundationService $foundations) {}

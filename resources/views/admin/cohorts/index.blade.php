@@ -108,6 +108,8 @@
                     'product-management' => 'bg-blue-500',
                     'digital-marketing' => 'bg-amber-500',
                     'ui-ux-design' => 'bg-pink-500',
+                    'cybersecurity' => 'bg-violet-500',
+                    'cloud-engineering' => 'bg-sky-500',
                 ];
                 $trackColor = $trackColors[$cohort->track?->slug ?? ''] ?? 'bg-gray-500';
                 

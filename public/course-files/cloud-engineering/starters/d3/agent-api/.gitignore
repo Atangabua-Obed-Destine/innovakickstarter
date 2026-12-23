@@ -1,0 +1,7 @@
+# Never commit passwords or local files
+db.env
+*.env
+!*.env.example
+__pycache__/
+*.pyc
+plan.json

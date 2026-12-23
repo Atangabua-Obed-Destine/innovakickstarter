@@ -1,0 +1,7 @@
+# Extra settings that send the S3 backend to moto on your laptop. Real AWS needs none of these.
+# Use:  terraform init -backend-config=moto.s3.tfbackend
+endpoints                   = { s3 = "http://127.0.0.1:5000" }
+use_path_style              = true
+skip_credentials_validation = true
+skip_requesting_account_id  = true
+skip_metadata_api_check     = true

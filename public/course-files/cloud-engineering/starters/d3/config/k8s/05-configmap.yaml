@@ -1,0 +1,7 @@
+# TODO 1: a ConfigMap called agent-api-config in the namespace mungocash, with three settings (values are always text, in quotes):
+#   MESSAGE      "MungoCash agent API"
+#   FEE_PERCENT  "1.0"
+#   BREAK_READY  "false"
+#
+# TODO 2 (in 10-deployment.yaml, inside the container): envFrom with a configMapRef to agent-api-config.
+# TODO 3 (step 6 of the lesson, same place): a secretRef to agent-api-db.

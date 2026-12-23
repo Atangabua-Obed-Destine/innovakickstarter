@@ -1,0 +1,9 @@
+# Settings for the weekend. No secret in this file: passwords come from the environment secrets of GitHub.
+environment = "staging"
+owner       = "your-name"
+web_port    = 8080
+
+# The payment partner sends its confirmations to this name. A name can be moved in DNS, an IP address cannot.
+public_api_name = "api.nkwen.example"
+
+# api_image is NOT here. The pipeline gives it, so one run always deploys one exact image.

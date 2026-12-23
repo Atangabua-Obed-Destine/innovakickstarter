@@ -1,0 +1,26 @@
+bill_month,account_id,service,usage_type,region,resource_id,usage_amount,unit,cost_usd,cost_fcfa,tag_owner,tag_env,tag_project
+2026-11,444455556666,AmazonEC2,AFS1-BoxUsage:t3.small,af-south-1,i-0a3f5c1e9b2d40011,662.76,Hrs,17.89,10734,b.asong,staging,shop-migration
+2026-11,444455556666,AmazonEC2,AFS1-BoxUsage:m5.large,af-south-1,i-0b7e2d4f6a8c10022,414.69,Hrs,52.25,31350,j.tabe,dev,shop-migration
+2026-11,444455556666,AmazonEC2,AFS1-BoxUsage:t3.medium,af-south-1,i-0c9d8e7f6a5b40033,346.55,Hrs,18.71,11226,,,
+2026-11,444455556666,AmazonEC2,BoxUsage:t3.medium,us-east-1,i-0e9f8a7b6c5d40055,96.0,Hrs,3.99,2394,k.tabi,dev,shop-migration
+2026-11,444455556666,AmazonEC2,AFS1-EBS:VolumeUsage.gp3,af-south-1,vol-0a11b22c33d44e001,7.36,GB-Mo,0.77,462,b.asong,staging,shop-migration
+2026-11,444455556666,AmazonEC2,AFS1-EBS:VolumeUsage.gp3,af-south-1,vol-0b22c33d44e55f002,27.58,GB-Mo,2.9,1740,j.tabe,dev,shop-migration
+2026-11,444455556666,AmazonEC2,AFS1-EBS:VolumeUsage.gp3,af-south-1,vol-0c33d44e55f66a003,9.63,GB-Mo,1.01,606,,,
+2026-11,444455556666,AmazonEC2,AFS1-EBS:VolumeUsage.gp3,af-south-1,vol-0f9e8d7c6b5a40099,100.0,GB-Mo,10.5,6300,j.tabe,dev,
+2026-11,444455556666,AmazonEC2,EBS:VolumeUsage.gp3,us-east-1,vol-0e9f8a7b6c5d40056,1.07,GB-Mo,0.09,54,k.tabi,dev,shop-migration
+2026-11,444455556666,AmazonVPC,AFS1-PublicIPv4:InUseAddress,af-south-1,203.0.113.21,662.76,Hrs,3.31,1986,b.asong,staging,shop-migration
+2026-11,444455556666,AmazonVPC,AFS1-PublicIPv4:InUseAddress,af-south-1,203.0.113.34,346.55,Hrs,1.73,1038,,,
+2026-11,444455556666,AmazonVPC,PublicIPv4:InUseAddress,us-east-1,203.0.113.97,96.0,Hrs,0.48,288,k.tabi,dev,shop-migration
+2026-11,444455556666,AmazonVPC,AFS1-PublicIPv4:IdleAddress,af-south-1,eipalloc-0e1d2c3b4a5f60077,720.0,Hrs,3.6,2160,j.tabe,dev,
+2026-11,444455556666,AmazonS3,AFS1-TimedStorage-ByteHrs,af-south-1,nkt-shop-assets-444455556666,1.3,GB-Mo,0.04,24,b.asong,prod,shop
+2026-11,444455556666,AmazonS3,AFS1-TimedStorage-ByteHrs,af-south-1,nkt-backups-444455556666,41.6,GB-Mo,1.14,684,b.asong,prod,backup
+2026-11,444455556666,AmazonS3,AFS1-TimedStorage-ByteHrs,af-south-1,nkt-reports-444455556666,2.4,GB-Mo,0.07,42,e.ngum,prod,analytics
+2026-11,444455556666,AmazonS3,AFS1-TimedStorage-ByteHrs,af-south-1,nkt-cloudtrail-444455556666,0.2,GB-Mo,0.01,6,b.asong,prod,audit
+2026-11,444455556666,AmazonS3,AFS1-TimedStorage-ByteHrs,af-south-1,nkt-promo-444455556666,0.01,GB-Mo,0.0,0,s.mbah,dev,promo
+2026-11,444455556666,AmazonS3,AFS1-Requests-Tier1,af-south-1,nkt-backups-444455556666,32.4,1K requests,0.19,114,b.asong,prod,backup
+2026-11,444455556666,AmazonS3,AFS1-Requests-Tier2,af-south-1,nkt-shop-assets-444455556666,186.0,1K requests,0.09,54,b.asong,prod,shop
+2026-11,444455556666,awskms,AFS1-KMS-Keys,af-south-1,arn:aws:kms:af-south-1:444455556666:key/1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d,1,Keys,1.0,600,b.asong,prod,backup
+2026-11,444455556666,AmazonCloudWatch,AFS1-CW:MetricMonitorUsage,af-south-1,,6,Metrics,1.8,1080,,,
+2026-11,444455556666,AWSCloudTrail,AFS1-FreeEventsRecorded,af-south-1,arn:aws:cloudtrail:af-south-1:444455556666:trail/nkt-main-trail,18.4,100K events,0.0,0,b.asong,prod,audit
+2026-11,444455556666,AWSDataTransfer,AFS1-DataTransfer-Out-Bytes,af-south-1,,12.4,GB,0.0,0,,,
+2026-11,444455556666,AmazonRoute53,HostedZone,global,Z0123456789NKWENEXAMPLE,1,HostedZone,0.5,300,b.asong,prod,shop

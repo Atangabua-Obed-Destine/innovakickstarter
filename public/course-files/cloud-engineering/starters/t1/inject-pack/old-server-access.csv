@@ -1,0 +1,146 @@
+time_utc,client_ip,device,method,path,status,user_agent
+2027-01-17T04:40:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:41:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:41:42Z,198.51.100.122,app-ae9871,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:42:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:42:18Z,198.51.100.175,app-ba753d,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:42:34Z,198.51.100.122,app-ae9871,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:42:35Z,198.51.100.175,app-ba753d,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:43:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:43:07Z,198.51.100.122,app-4fd3ef,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:43:20Z,198.51.100.175,app-4764c0,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:43:39Z,198.51.100.122,app-4fd3ef,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:44:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:44:01Z,198.51.100.175,app-4764c0,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:44:59Z,198.51.100.175,app-7c4220,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:45:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:45:42Z,198.51.100.175,app-4764c0,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:46:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:46:30Z,198.51.100.112,app-dbe6b3,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:46:50Z,198.51.100.112,app-dbe6b3,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:47:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:47:07Z,198.51.100.110,app-bd70ac,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:47:10Z,198.51.100.112,app-16d072,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:47:25Z,198.51.100.122,app-261f67,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:47:48Z,198.51.100.122,app-261f67,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:48:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:48:08Z,198.51.100.112,app-16d072,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:49:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:50:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:51:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:52:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:52:37Z,198.51.100.175,app-7c4220,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:53:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:54:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:54:45Z,198.51.100.149,app-4657c4,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:55:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:55:03Z,198.51.100.175,app-f7f5b4,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:55:31Z,198.51.100.149,app-4657c4,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:55:58Z,198.51.100.175,app-f7f5b4,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:56:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:56:24Z,198.51.100.112,app-16d072,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:56:36Z,198.51.100.105,app-e2a105,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:56:39Z,198.51.100.112,app-16d072,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:56:41Z,198.51.100.105,app-49c74a,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:56:42Z,198.51.100.105,app-49c74a,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:56:58Z,198.51.100.175,app-051153,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:57:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:57:00Z,198.51.100.105,app-e2a105,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:57:05Z,198.51.100.105,app-49c74a,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:57:35Z,198.51.100.122,app-261f67,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:57:38Z,198.51.100.122,app-4fd3ef,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:57:40Z,198.51.100.175,app-051153,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:58:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:58:07Z,198.51.100.122,app-4fd3ef,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:58:10Z,198.51.100.105,app-eecfb8,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:58:16Z,198.51.100.175,app-d11176,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:58:34Z,198.51.100.122,app-261f67,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:58:49Z,198.51.100.110,app-5090b0,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:59:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T04:59:00Z,198.51.100.105,app-eecfb8,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T04:59:01Z,198.51.100.112,app-b7ffad,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T04:59:19Z,198.51.100.112,app-b7ffad,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:00:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:00:31Z,198.51.100.110,app-821a06,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:00:49Z,198.51.100.110,app-821a06,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:01:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:02:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:02:31Z,198.51.100.175,app-d11176,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:02:36Z,198.51.100.175,app-f7f5b4,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:02:44Z,198.51.100.149,app-4657c4,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:02:51Z,198.51.100.175,app-4764c0,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:02:53Z,198.51.100.175,app-d11176,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:03:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:03:09Z,198.51.100.112,app-16d072,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:03:12Z,198.51.100.175,app-f7f5b4,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:03:23Z,198.51.100.175,app-4764c0,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:03:25Z,198.51.100.112,app-16d072,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:04:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:04:31Z,198.51.100.112,app-82fed0,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:05:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:05:05Z,198.51.100.112,app-82fed0,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:05:48Z,198.51.100.105,app-49c74a,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:06:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:07:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:07:39Z,198.51.100.149,app-4657c4,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:07:51Z,198.51.100.149,app-4657c4,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:08:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:09:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:10:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:10:07Z,10.20.4.31,sync-baf,POST,/api/v1/stock-sync,503,NkwenBranchSync/2.1
+2027-01-17T05:10:16Z,198.51.100.112,app-206556,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:10:33Z,10.20.2.31,sync-ml4,POST,/api/v1/stock-sync,503,NkwenBranchSync/2.1
+2027-01-17T05:11:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:11:05Z,198.51.100.175,app-f7f5b4,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:11:28Z,198.51.100.122,app-261f67,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:11:36Z,198.51.100.112,app-82fed0,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:12:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:12:22Z,198.51.100.110,app-821a06,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:13:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:14:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:14:22Z,198.51.100.112,app-206556,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:14:37Z,198.51.100.110,app-821a06,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:14:45Z,198.51.100.112,app-206556,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:15:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:15:01Z,198.51.100.112,app-16d072,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:15:07Z,10.20.4.31,sync-baf,POST,/api/v1/stock-sync,503,NkwenBranchSync/2.1
+2027-01-17T05:15:33Z,10.20.2.31,sync-ml4,POST,/api/v1/stock-sync,503,NkwenBranchSync/2.1
+2027-01-17T05:15:47Z,198.51.100.112,app-a0990e,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:16:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:16:08Z,198.51.100.112,app-a0990e,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:17:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:17:14Z,198.51.100.105,app-49c74a,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:18:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:18:04Z,198.51.100.122,app-4fd3ef,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:19:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:19:03Z,198.51.100.122,app-261f67,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:20:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:20:01Z,198.51.100.122,app-261f67,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:20:07Z,10.20.4.31,sync-baf,POST,/api/v1/stock-sync,503,NkwenBranchSync/2.1
+2027-01-17T05:20:33Z,10.20.2.31,sync-ml4,POST,/api/v1/stock-sync,503,NkwenBranchSync/2.1
+2027-01-17T05:21:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:22:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:22:05Z,198.51.100.112,app-dbe6b3,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:23:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:23:14Z,198.51.100.112,app-b7ffad,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:23:17Z,198.51.100.175,app-f7f5b4,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:23:27Z,198.51.100.175,app-f7f5b4,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:23:40Z,198.51.100.112,app-dbe6b3,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:23:41Z,198.51.100.112,app-b7ffad,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:24:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:24:27Z,198.51.100.149,app-4657c4,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:24:51Z,198.51.100.149,app-4657c4,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:25:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:25:07Z,10.20.4.31,sync-baf,POST,/api/v1/stock-sync,503,NkwenBranchSync/2.1
+2027-01-17T05:25:33Z,10.20.2.31,sync-ml4,POST,/api/v1/stock-sync,503,NkwenBranchSync/2.1
+2027-01-17T05:26:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:26:57Z,198.51.100.122,app-d14f4a,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:27:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:27:50Z,198.51.100.122,app-d14f4a,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:28:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:28:05Z,198.51.100.122,app-4fd3ef,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:28:45Z,198.51.100.122,app-ae9871,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:29:00Z,10.20.10.50,monitoring,GET,/health,200,nkt-mon01-check/1.4
+2027-01-17T05:29:11Z,198.51.100.122,app-ae9871,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)
+2027-01-17T05:29:40Z,198.51.100.110,app-821a06,GET,/api/v1/products,503,NkwenApp/5.2 (Android)
+2027-01-17T05:30:39Z,198.51.100.110,app-821a06,POST,/api/v1/orders,503,NkwenApp/5.2 (Android)

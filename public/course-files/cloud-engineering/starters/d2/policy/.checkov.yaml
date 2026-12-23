@@ -1,0 +1,16 @@
+# checkov reads this file. MungoCash runs these checks on every pull request; each one was chosen on purpose.
+# Start small and add checks one by one: a list of 60 warnings is a list that nobody reads.
+framework:
+  - terraform
+compact: true
+check:
+  - CKV_AWS_16   # database encrypted
+  - CKV_AWS_17   # database not public
+  - CKV_AWS_21   # bucket keeps old versions
+  - CKV_AWS_53   # block public ACLs
+  - CKV_AWS_54   # block public policies
+  - CKV_AWS_55   # ignore public ACLs
+  - CKV_AWS_56   # restrict public buckets
+  - CKV_AWS_293  # database deletion protection
+  - CKV_AWS_23   # every security group rule has a description
+  - CKV_AWS_24   # no SSH from the whole internet

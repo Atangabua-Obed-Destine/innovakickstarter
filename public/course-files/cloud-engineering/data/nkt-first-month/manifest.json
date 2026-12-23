@@ -1,0 +1,80 @@
+{
+ "id": "nkt-first-month",
+ "title": "Nkwen Traders: first AWS bill (November 2026)",
+ "description": "FICTIONAL first monthly bill of the Nkwen Traders AWS account 444455556666, one row per resource and usage type. Teaching prices, close to real ones. 1 USD = 600 FCFA (teaching rate).",
+ "tables": [
+  {
+   "name": "billing",
+   "file": "billing.csv",
+   "rows": 25,
+   "description": "November 2026 usage and cost, one row per resource and usage type.",
+   "columns": [
+    {
+     "name": "bill_month",
+     "type": "TEXT",
+     "description": "billing month YYYY-MM"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account id"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "AWS service code"
+    },
+    {
+     "name": "usage_type",
+     "type": "TEXT",
+     "description": "what was used; the prefix shows the region (AFS1 = Cape Town, no prefix = us-east-1)"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS region"
+    },
+    {
+     "name": "resource_id",
+     "type": "TEXT",
+     "description": "the resource that used it (empty if not per resource)"
+    },
+    {
+     "name": "usage_amount",
+     "type": "REAL",
+     "description": "how much was used"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "unit of usage_amount (Hrs, GB-Mo, ...)"
+    },
+    {
+     "name": "cost_usd",
+     "type": "REAL",
+     "description": "cost in US dollars"
+    },
+    {
+     "name": "cost_fcfa",
+     "type": "INTEGER",
+     "description": "cost in FCFA at the teaching rate 1 USD = 600 FCFA"
+    },
+    {
+     "name": "tag_owner",
+     "type": "TEXT",
+     "description": "owner tag (empty = not tagged)"
+    },
+    {
+     "name": "tag_env",
+     "type": "TEXT",
+     "description": "env tag"
+    },
+    {
+     "name": "tag_project",
+     "type": "TEXT",
+     "description": "project tag"
+    }
+   ]
+  }
+ ]
+}

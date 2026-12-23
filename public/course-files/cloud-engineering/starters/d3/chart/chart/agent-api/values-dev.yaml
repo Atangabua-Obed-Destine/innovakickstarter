@@ -1,0 +1,6 @@
+# Development: one small copy, no autoscaling.
+replicaCount: 1
+config:
+  message: "MungoCash agent API (dev)"
+ingress:
+  host: agents-dev.mungocash.example

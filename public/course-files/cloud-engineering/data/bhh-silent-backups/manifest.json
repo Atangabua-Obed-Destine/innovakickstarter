@@ -1,0 +1,55 @@
+{
+ "id": "bhh-silent-backups",
+ "title": "Bamenda Hillside Hospital: backup jobs, 16 Nov - 15 Dec 2026",
+ "description": "Every backup job run for Bamenda Hillside Hospital (BHH) from 16 November to 15 December 2026. Jobs run from cron on the hospital's servers and upload to the S3 bucket snc-bhh-backups-123456789012 in Sanaga Cloud's AWS account (af-south-1). bhh-portal-db = the patient portal database on bhh-portal01 (nightly 01:00 UTC); bhh-lab-db = laboratory results database on bhh-lab01 (nightly 01:30); bhh-portal-config = portal settings (nightly 01:50); bhh-files = scanned documents (weekly, Sunday 02:00). status is what the backup script itself reported. Times are UTC; Cameroon (WAT) = UTC + 1. Fictional training data.",
+ "tables": [
+  {
+   "name": "backup_jobs",
+   "file": "backup_jobs.csv",
+   "rows": 95,
+   "description": "One row per backup job run (UTC).",
+   "columns": [
+    {
+     "name": "job_id",
+     "type": "TEXT",
+     "description": "Backup job id"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "Client code: BHH, NKT, MSB ..."
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "What was backed up (database, folder or volume)"
+    },
+    {
+     "name": "started",
+     "type": "TEXT",
+     "description": "Start time (UTC, ISO 8601). WAT = UTC + 1 hour"
+    },
+    {
+     "name": "finished",
+     "type": "TEXT",
+     "description": "End time (UTC, ISO 8601); empty if the job never finished"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "What the backup job itself reported: COMPLETED, FAILED, EXPIRED ..."
+    },
+    {
+     "name": "size_gb",
+     "type": "REAL",
+     "description": "Size of the backup file in GB (1 GB = 1,000,000,000 bytes)"
+    },
+    {
+     "name": "message",
+     "type": "TEXT",
+     "description": "Last lines of the job log"
+    }
+   ]
+  }
+ ]
+}

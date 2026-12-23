@@ -1,0 +1,36 @@
+# Nkwen shop, high-availability lab (IKS Chapter 6). Needs about 1.5 GB of free RAM.
+# Start:  docker compose up -d --build      Stop and delete everything:  docker compose down -v
+services:
+  db:
+    image: mysql:8.4
+    command: ["--innodb-buffer-pool-size=128M", "--performance-schema=OFF"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: nkt_shop
+    volumes:
+      - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
+      - nkt-ha-db:/var/lib/mysql
+    # no "ports:" on purpose: like a private subnet, only the app servers can reach the database
+
+  app1:
+    build: ./app
+    environment:
+      SERVER_NAME: app1
+      AZ: af-south-1a
+      DB_HOST: db
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    depends_on: [db]
+
+  # TODO: add a second server "app2" in the other availability zone (af-south-1b).
+
+  lb:
+    image: haproxy:3.0-alpine
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - "127.0.0.1:8080:80"     # the shop, through the load balancer
+      - "127.0.0.1:8404:8404"   # HAProxy stats page (like the target group health page)
+    depends_on: [app1]
+
+volumes:
+  nkt-ha-db:

@@ -1,0 +1,25 @@
+account,service,resource,region,public,encrypted,tags,owner,created
+111122223333,s3,ghef-registry-exports,af-south-1,0,1,data=beneficiary-registry;classification=restricted;sse=SSE-KMS;bucket-policy=deny-non-tls,p.ewane,2023-02-14
+111122223333,s3,ghef-field-photos,af-south-1,1,1,data=beneficiary-photos;classification=restricted;sse=SSE-S3;block-public-access=off,field.bamenda,2023-05-09
+111122223333,s3,ghef-website,af-south-1,1,1,data=public;purpose=static-website;sse=SSE-S3,p.ewane,2023-02-14
+111122223333,s3,ghef-app-config,af-south-1,0,1,data=secrets;contains=db-credentials.json;sse=SSE-S3,p.ewane,2023-02-14
+111122223333,s3,ghef-trail-logs,af-south-1,0,1,purpose=cloudtrail-logs;sse=SSE-KMS,p.ewane,2023-02-14
+111122223333,s3,ghef-legacy-files,eu-west-3,0,0,data=old-programme-files;classification=internal;sse=SSE-S3;objects-written-before-2023-unencrypted=4812,p.ewane,2021-06-30
+111122223333,ebs,vol-0ghefapp01root (ghef-app01),af-south-1,0,0,data=beneficiary-registry-cache;classification=restricted;type=gp3;size=100,p.ewane,2023-02-14
+111122223333,ebs,vol-03e7a1c9d5b2f8e46 (ghef-moodle01),eu-west-3,0,0,data=course-progress;classification=internal;type=gp3;size=50,p.ewane,2021-07-02
+111122223333,ebs,vol-0c2a7e9d4b1f3a586 (ghef-reports01),af-south-1,0,0,data=none;type=gp3;size=100,,2026-11-02
+111122223333,ebs,vol-0d9b3f1a7c5e2d468 (ghef-reports01),af-south-1,0,0,data=maternal-health-records;classification=restricted;type=gp2;size=250,,2026-11-02
+111122223333,ebs,vol-0a1b9c7d5e3f2a468 (not attached),af-south-1,0,0,data=maternal-health-records-copy;classification=restricted;type=gp2;size=200;state=available,,2026-11-06
+111122223333,ebs,vol-0b4d8f2c6a1e3b579 (ghef-staging01),af-south-1,0,0,data=registry-test-copy;classification=restricted;type=gp3;size=100;env=staging,,2026-11-05
+111122223333,ebs-snapshot,snap-family/ghef-reports01-data-daily (31 snapshots),af-south-1,0,0,data=maternal-health-records;classification=restricted;schedule=daily;deleted=never,,2026-11-02
+111122223333,ebs-setting,ebs-encryption-by-default (af-south-1),af-south-1,0,,state=disabled,p.ewane,2023-02-14
+111122223333,ebs-setting,ebs-encryption-by-default (eu-west-3),eu-west-3,0,,state=disabled,p.ewane,2021-06-30
+111122223333,rds,ghef-registry-db,af-south-1,0,0,engine=mysql-8.0;data=beneficiary-registry;classification=restricted;require_secure_transport=OFF;backup-retention-days=7,p.ewane,2023-02-14
+111122223333,rds-snapshot,ghef-registry-db-before-upgrade,af-south-1,0,0,data=beneficiary-registry;classification=restricted;manual=yes,p.ewane,2025-08-21
+111122223333,ec2,i-0ghef0app01 (ghef-app01),af-south-1,1,,role=registry-web-app;os=windows-server-2019;listener=https:443;tls=1.2,p.ewane,2023-02-14
+111122223333,ec2,i-0b52e8d1f7a3c9e04 (ghef-moodle01),eu-west-3,1,,role=e-learning;os=ubuntu-20.04;listener=http:80;tls=none;site=learn.ghef.example,p.ewane,2021-07-02
+111122223333,ec2,i-0d4e8f2a6b1c3e579 (ghef-reports01),af-south-1,1,,role=mh-reports;os=ubuntu-24.04;listener=jupyter:8888;tls=none,,2026-11-02
+111122223333,ec2,i-0e7c1a5f3d9b2e684 (ghef-staging01),af-south-1,1,,role=registry-staging;os=windows-server-2019;listener=https:443;tls=1.2;env=staging,,2026-11-05
+111122223333,cloudtrail,trail/ghef-trail,af-south-1,0,1,"multi-region=true;log-file-validation=true;data-events=ghef-registry-exports,ghef-field-photos",p.ewane,2023-02-14
+111122223333,secret,ghef/registry/db (Secrets Manager),af-south-1,0,1,rotation=off;used-by=nothing-yet,p.ewane,2026-12-02
+111122223333,s3-account-setting,block-public-access (account 111122223333),global,0,,BlockPublicAcls=false;IgnorePublicAcls=false;BlockPublicPolicy=false;RestrictPublicBuckets=false,p.ewane,2023-02-14

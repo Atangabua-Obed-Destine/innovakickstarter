@@ -1,0 +1,703 @@
+{
+ "id": "snc-connect",
+ "version": 1,
+ "title": "nkt-stg-api01: \"it works for me\" - the staging Orders API nobody can reach",
+ "description": "FICTIONAL. Read-only check of the Nkwen staging API server: nginx is running, testers cannot connect (ticket SNC-OPS-2026-0431).",
+ "hostname": "nkt-stg-api01",
+ "user": "trainee",
+ "cwd": "/home/trainee",
+ "now": "2026-12-10T10:30:00Z",
+ "motd": "nkt-stg-api01 - Nkwen Traders STAGING Orders API. Ubuntu 24.04 LTS. FICTIONAL LAB MACHINE.\nSanaga Cloud support session for ticket SNC-OPS-2026-0431 (read-only). Start with:  cat ticket.txt",
+ "env": {
+  "TZ": "UTC"
+ },
+ "users": [
+  {
+   "name": "root",
+   "uid": 0,
+   "gid": 0,
+   "home": "/root",
+   "shell": "/bin/bash",
+   "gecos": "root"
+  },
+  {
+   "name": "trainee",
+   "uid": 1001,
+   "gid": 1001,
+   "group": "trainee",
+   "groups": [
+    "adm"
+   ],
+   "home": "/home/trainee",
+   "shell": "/bin/bash",
+   "gecos": "Sanaga Cloud remote support"
+  },
+  {
+   "name": "k.tabi",
+   "uid": 1002,
+   "gid": 1002,
+   "group": "k.tabi",
+   "groups": [
+    "sudo"
+   ],
+   "home": "/home/k.tabi",
+   "shell": "/bin/bash",
+   "gecos": "Kenne Tabi (contractor)"
+  },
+  {
+   "name": "www-data",
+   "uid": 33,
+   "gid": 33,
+   "home": "/var/www",
+   "shell": "/usr/sbin/nologin"
+  },
+  {
+   "name": "syslog",
+   "uid": 104,
+   "gid": 111,
+   "home": "/nonexistent",
+   "shell": "/usr/sbin/nologin"
+  }
+ ],
+ "groups": [
+  {
+   "name": "adm",
+   "gid": 4,
+   "members": [
+    "trainee",
+    "syslog"
+   ]
+  },
+  {
+   "name": "sudo",
+   "gid": 27,
+   "members": [
+    "k.tabi"
+   ]
+  }
+ ],
+ "sudoers": {
+  "trainee": [
+   "/usr/bin/ss",
+   "/usr/sbin/ufw status*",
+   "/usr/sbin/nginx -t",
+   "/usr/sbin/nginx -T"
+  ]
+ },
+ "dirs": {
+  "/home/trainee": {
+   "mode": "750",
+   "owner": "trainee",
+   "group": "trainee",
+   "mtime": "2026-12-10T08:14:00Z"
+  },
+  "/home/k.tabi": {
+   "mode": "750",
+   "owner": "k.tabi",
+   "group": "k.tabi",
+   "mtime": "2026-12-09T16:05:12Z"
+  },
+  "/var/log/nginx": {
+   "mode": "755",
+   "owner": "root",
+   "group": "adm",
+   "mtime": "2026-12-10T10:30:00Z"
+  }
+ },
+ "files": {
+  "/home/trainee/ticket.txt": {
+   "content": "SNC-OPS-2026-0431  |  Client: Nkwen Traders Ltd. (NKT)  |  Priority: P3  |  FICTIONAL\nOpened: 2026-12-10 09:10 WAT (08:10 UTC) by Mr. Asong Bertrand, Head of Engineering\n\n\"Our contractor finished the STAGING Orders API yesterday on nkt-stg-api01 (10.20.10.21).\nOur testers cannot connect. The mobile app and the test scripts use https://staging-api.nkwen.example\n(no port number). The contractor says 'the server is up and nginx is running, it works for me'.\nWe want to start testing today.\"\n\nScope: READ-ONLY. Find the cause with evidence, then propose ONE fix for Nkwen to apply,\nwith the reason and how they will confirm it. Do not change anything yourself.\nOur test results from the office are in ~/office-test.txt.\n",
+   "mode": "644",
+   "owner": "trainee",
+   "group": "trainee",
+   "mtime": "2026-12-10T08:12:00Z"
+  },
+  "/home/trainee/office-test.txt": {
+   "content": "Tests from Mr. Asong's laptop (10.20.1.23), 2026-12-10 08:02 UTC\n------------------------------------------------------------------\n\n$ curl -v https://staging-api.nkwen.example/api/v1/health\n*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.1.23 port 51544 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 3 ms: Couldn't connect to server\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 3 ms: Couldn't connect to server\n\nThe contractor told us to try port 8443:\n\n$ curl -v --connect-timeout 10 https://staging-api.nkwen.example:8443/api/v1/health\n*   Trying 10.20.10.21:8443...\n* Connection timed out after 10001 milliseconds\ncurl: (28) Connection timed out after 10001 milliseconds\n\n$ ping -c 2 10.20.10.21\n2 packets transmitted, 2 received, 0% packet loss\n",
+   "mode": "644",
+   "owner": "trainee",
+   "group": "trainee",
+   "mtime": "2026-12-10T08:14:00Z"
+  },
+  "/etc/nginx/sites-available/orders-api": {
+   "content": "# Nkwen Orders API - STAGING. Built 2026-12-09 by k.tabi (contractor).\nserver {\n    # TEMP k.tabi 2026-12-09: 443 was busy during the build. Move back before handover.\n    listen 8443 ssl;\n    listen [::]:8443 ssl;\n    server_name staging-api.nkwen.example;\n\n    ssl_certificate     /etc/ssl/certs/staging-api.crt;     # self-signed for staging\n    ssl_certificate_key /etc/ssl/private/staging-api.key;\n\n    root /var/www/orders-api/public;\n    index index.php;\n\n    location / {\n        try_files $uri $uri/ /index.php?$query_string;\n    }\n\n    location ~ \\.php$ {\n        include snippets/fastcgi-php.conf;\n        fastcgi_pass unix:/run/php/php8.3-fpm.sock;\n    }\n\n    access_log /var/log/nginx/orders-api.access.log;\n    error_log  /var/log/nginx/orders-api.error.log;\n}\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2026-12-09T16:04:12Z"
+  },
+  "/etc/nginx/sites-enabled/orders-api": {
+   "content": "# Nkwen Orders API - STAGING. Built 2026-12-09 by k.tabi (contractor).\nserver {\n    # TEMP k.tabi 2026-12-09: 443 was busy during the build. Move back before handover.\n    listen 8443 ssl;\n    listen [::]:8443 ssl;\n    server_name staging-api.nkwen.example;\n\n    ssl_certificate     /etc/ssl/certs/staging-api.crt;     # self-signed for staging\n    ssl_certificate_key /etc/ssl/private/staging-api.key;\n\n    root /var/www/orders-api/public;\n    index index.php;\n\n    location / {\n        try_files $uri $uri/ /index.php?$query_string;\n    }\n\n    location ~ \\.php$ {\n        include snippets/fastcgi-php.conf;\n        fastcgi_pass unix:/run/php/php8.3-fpm.sock;\n    }\n\n    access_log /var/log/nginx/orders-api.access.log;\n    error_log  /var/log/nginx/orders-api.error.log;\n}\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2026-12-09T16:04:12Z"
+  },
+  "/etc/hosts": {
+   "content": "127.0.0.1 localhost\n10.20.10.21 nkt-stg-api01.nkwen.example nkt-stg-api01\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2026-12-01T09:00:00Z"
+  },
+  "/etc/hostname": {
+   "content": "nkt-stg-api01\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2026-12-01T09:00:00Z"
+  },
+  "/var/log/ufw.log": {
+   "lines": [
+    "2026-12-09T16:42:24.105161+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.40 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=33662 DF PROTO=TCP SPT=51034 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-09T17:02:25.838881+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.20.14 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=22376 DF PROTO=TCP SPT=49993 DPT=3306 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T08:08:51.494079+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.41 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=4672 DF PROTO=TCP SPT=57435 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T08:14:59.984139+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.40 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=6930 DF PROTO=TCP SPT=59420 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T08:32:29.683362+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.20.14 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=14621 DF PROTO=TCP SPT=54755 DPT=3306 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T08:35:01.583107+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.40 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=9911 DF PROTO=TCP SPT=61228 DPT=80 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T08:37:27.469317+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.20.14 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=60047 DF PROTO=TCP SPT=49444 DPT=3306 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T08:45:57.870677+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.40 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=52884 DF PROTO=TCP SPT=53148 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T08:58:43.154683+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.23 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=16195 DF PROTO=TCP SPT=63565 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:07:21.728434+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.23 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=10090 DF PROTO=TCP SPT=57295 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:08:28.120745+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.23 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=10329 DF PROTO=TCP SPT=57695 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:12:51.654731+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.23 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=64659 DF PROTO=TCP SPT=56657 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:19:06.711010+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.41 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=47804 DF PROTO=TCP SPT=64387 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:24:31.205711+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.40 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=1288 DF PROTO=TCP SPT=52914 DPT=80 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:26:50.688831+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.40 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=46620 DF PROTO=TCP SPT=54065 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:28:56.984897+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.41 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=33383 DF PROTO=TCP SPT=52717 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:29:30.805304+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.41 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=25170 DF PROTO=TCP SPT=49458 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:29:32.414861+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.23 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=19881 DF PROTO=TCP SPT=55729 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:39:15.577367+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.23 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=22157 DF PROTO=TCP SPT=54125 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:39:20.029614+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.40 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=24033 DF PROTO=TCP SPT=61309 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:42:19.568623+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.23 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=20268 DF PROTO=TCP SPT=51949 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:46:30.100353+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.23 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=11652 DF PROTO=TCP SPT=57119 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:56:40.053335+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.23 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=8051 DF PROTO=TCP SPT=64150 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 ",
+    "2026-12-10T09:58:26.047441+00:00 nkt-stg-api01 kernel: [UFW BLOCK] IN=ens18 OUT= MAC=52:54:00:3a:10:15:00:0c:42:9a:0a:01:08:00 SRC=10.20.1.40 DST=10.20.10.21 LEN=60 TOS=0x00 PREC=0x00 TTL=63 ID=64176 DF PROTO=TCP SPT=59534 DPT=8443 WINDOW=64240 RES=0x00 SYN URGP=0 "
+   ],
+   "mode": "640",
+   "owner": "syslog",
+   "group": "adm",
+   "mtime": "2026-12-10T09:58:26Z"
+  },
+  "/var/log/nginx/orders-api.access.log": {
+   "lines": [
+    "127.0.0.1 - - [09/Dec/2026:16:14:00 +0000] \"GET /api/v1/products?limit=5 HTTP/1.1\" 200 800 \"-\" \"curl/8.5.0\"",
+    "127.0.0.1 - - [09/Dec/2026:16:25:03 +0000] \"GET /api/v1/health HTTP/1.1\" 200 72 \"-\" \"curl/8.5.0\"",
+    "127.0.0.1 - - [09/Dec/2026:16:35:16 +0000] \"GET /api/v1/health HTTP/1.1\" 200 72 \"-\" \"curl/8.5.0\"",
+    "127.0.0.1 - - [09/Dec/2026:16:46:43 +0000] \"GET /api/v1/products?limit=5 HTTP/1.1\" 200 830 \"-\" \"curl/8.5.0\"",
+    "127.0.0.1 - - [09/Dec/2026:16:57:30 +0000] \"GET /api/v1/health HTTP/1.1\" 200 72 \"-\" \"curl/8.5.0\"",
+    "127.0.0.1 - - [09/Dec/2026:17:08:31 +0000] \"GET /api/v1/health HTTP/1.1\" 200 72 \"-\" \"curl/8.5.0\"",
+    "127.0.0.1 - - [09/Dec/2026:17:19:28 +0000] \"GET /api/v1/health HTTP/1.1\" 200 72 \"-\" \"curl/8.5.0\"",
+    "10.20.10.21 - - [10/Dec/2026:08:19:00 +0000] \"GET /api/v1/health HTTP/1.1\" 200 72 \"-\" \"curl/8.5.0\""
+   ],
+   "mode": "640",
+   "owner": "www-data",
+   "group": "adm",
+   "mtime": "2026-12-10T08:19:00Z"
+  },
+  "/var/log/nginx/orders-api.error.log": {
+   "content": "",
+   "mode": "640",
+   "owner": "www-data",
+   "group": "adm",
+   "mtime": "2026-12-09T16:05:12Z"
+  },
+  "/etc/os-release": {
+   "content": "PRETTY_NAME=\"Ubuntu 24.04.3 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2026-12-01T09:00:00Z"
+  },
+  "/etc/services": {
+   "content": "ssh\t\t22/tcp\nhttp\t\t80/tcp\t\twww\nhttps\t\t443/tcp\nmysql\t\t3306/tcp\nredis\t\t6379/tcp\n# 8443 has no standard name: it is often used as a second HTTPS port\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2026-12-01T09:00:00Z"
+  }
+ },
+ "fixtures": {
+  "ss -tlnp": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=612,fd=15))\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*    users:((\"mysqld\",pid=1044,fd=23))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=987,fd=6))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*    users:((\"nginx\",pid=20417,fd=6),(\"nginx\",pid=20416,fd=6),(\"nginx\",pid=20415,fd=6))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:8443          [::]:*    users:((\"nginx\",pid=20417,fd=7),(\"nginx\",pid=20416,fd=7),(\"nginx\",pid=20415,fd=7))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (process names need root: try sudo ss -tlnp)"
+  },
+  "ss -tlpn": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=612,fd=15))\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*    users:((\"mysqld\",pid=1044,fd=23))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=987,fd=6))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*    users:((\"nginx\",pid=20417,fd=6),(\"nginx\",pid=20416,fd=6),(\"nginx\",pid=20415,fd=6))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:8443          [::]:*    users:((\"nginx\",pid=20417,fd=7),(\"nginx\",pid=20416,fd=7),(\"nginx\",pid=20415,fd=7))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (process names need root: try sudo ss -tlpn)"
+  },
+  "ss -ltnp": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=612,fd=15))\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*    users:((\"mysqld\",pid=1044,fd=23))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=987,fd=6))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*    users:((\"nginx\",pid=20417,fd=6),(\"nginx\",pid=20416,fd=6),(\"nginx\",pid=20415,fd=6))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:8443          [::]:*    users:((\"nginx\",pid=20417,fd=7),(\"nginx\",pid=20416,fd=7),(\"nginx\",pid=20415,fd=7))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (process names need root: try sudo ss -ltnp)"
+  },
+  "ss -lntp": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=612,fd=15))\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*    users:((\"mysqld\",pid=1044,fd=23))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=987,fd=6))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*    users:((\"nginx\",pid=20417,fd=6),(\"nginx\",pid=20416,fd=6),(\"nginx\",pid=20415,fd=6))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:8443          [::]:*    users:((\"nginx\",pid=20417,fd=7),(\"nginx\",pid=20416,fd=7),(\"nginx\",pid=20415,fd=7))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (process names need root: try sudo ss -lntp)"
+  },
+  "ss -tulpn": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=612,fd=15))\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*    users:((\"mysqld\",pid=1044,fd=23))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=987,fd=6))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*    users:((\"nginx\",pid=20417,fd=6),(\"nginx\",pid=20416,fd=6),(\"nginx\",pid=20415,fd=6))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:8443          [::]:*    users:((\"nginx\",pid=20417,fd=7),(\"nginx\",pid=20416,fd=7),(\"nginx\",pid=20415,fd=7))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (process names need root: try sudo ss -tulpn)"
+  },
+  "ss -tulnp": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=612,fd=15))\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*    users:((\"mysqld\",pid=1044,fd=23))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=987,fd=6))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*    users:((\"nginx\",pid=20417,fd=6),(\"nginx\",pid=20416,fd=6),(\"nginx\",pid=20415,fd=6))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:8443          [::]:*    users:((\"nginx\",pid=20417,fd=7),(\"nginx\",pid=20416,fd=7),(\"nginx\",pid=20415,fd=7))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (process names need root: try sudo ss -tulnp)"
+  },
+  "ss -lntup": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=612,fd=15))\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*    users:((\"mysqld\",pid=1044,fd=23))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=987,fd=6))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*    users:((\"nginx\",pid=20417,fd=6),(\"nginx\",pid=20416,fd=6),(\"nginx\",pid=20415,fd=6))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:8443          [::]:*    users:((\"nginx\",pid=20417,fd=7),(\"nginx\",pid=20416,fd=7),(\"nginx\",pid=20415,fd=7))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (process names need root: try sudo ss -lntup)"
+  },
+  "ss -plnt": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=612,fd=15))\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*    users:((\"mysqld\",pid=1044,fd=23))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=987,fd=6))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*    users:((\"nginx\",pid=20417,fd=6),(\"nginx\",pid=20416,fd=6),(\"nginx\",pid=20415,fd=6))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:8443          [::]:*    users:((\"nginx\",pid=20417,fd=7),(\"nginx\",pid=20416,fd=7),(\"nginx\",pid=20415,fd=7))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (process names need root: try sudo ss -plnt)"
+  },
+  "ss -nltp": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=612,fd=15))\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*    users:((\"mysqld\",pid=1044,fd=23))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=987,fd=6))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*    users:((\"nginx\",pid=20417,fd=6),(\"nginx\",pid=20416,fd=6),(\"nginx\",pid=20415,fd=6))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:8443          [::]:*    users:((\"nginx\",pid=20417,fd=7),(\"nginx\",pid=20416,fd=7),(\"nginx\",pid=20415,fd=7))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (process names need root: try sudo ss -nltp)"
+  },
+  "ss -ltpn": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=612,fd=15))\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*    users:((\"mysqld\",pid=1044,fd=23))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=987,fd=6))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*    users:((\"nginx\",pid=20417,fd=6),(\"nginx\",pid=20416,fd=6),(\"nginx\",pid=20415,fd=6))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:8443          [::]:*    users:((\"nginx\",pid=20417,fd=7),(\"nginx\",pid=20416,fd=7),(\"nginx\",pid=20415,fd=7))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (process names need root: try sudo ss -ltpn)"
+  },
+  "ss -tln": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:8443          [::]:*\n",
+  "ss -lnt": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:8443          [::]:*\n",
+  "ss -ltn": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:8443          [::]:*\n",
+  "ss -tl": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:8443          [::]:*\n",
+  "ss -nlt": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:8443          [::]:*\n",
+  "ss -tuln": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:8443          [::]:*\n",
+  "ss -lntu": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:8443          [::]:*\n",
+  "ss -ntl": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      151        127.0.0.1:3306       0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:8443       0.0.0.0:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:8443          [::]:*\n",
+  "ss": {
+   "output": "",
+   "err": "Try: ss -tln (listening TCP ports) or sudo ss -tlnp (with program names)",
+   "code": 1
+  },
+  "netstat -tlnp": {
+   "output": "",
+   "err": "netstat: not installed on this server (package net-tools). Use: sudo ss -tlnp",
+   "code": 127
+  },
+  "netstat -tulpn": {
+   "output": "",
+   "err": "netstat: not installed on this server (package net-tools). Use: sudo ss -tlnp",
+   "code": 127
+  },
+  "ufw status verbose": {
+   "output": "Status: active\nLogging: on (low)\nDefault: deny (incoming), allow (outgoing), deny (routed)\nNew profiles: skip\n\nTo                         Action      From\n--                         ------      ----\n22/tcp                     ALLOW IN    10.20.0.0/16\n443/tcp                    ALLOW IN    Anywhere\n443/tcp (v6)               ALLOW IN    Anywhere (v6)\n",
+   "root": true,
+   "denied": "ERROR: You need to be root to run this script"
+  },
+  "ufw status": {
+   "output": "Status: active\n\nTo                         Action      From\n--                         ------      ----\n22/tcp                     ALLOW       10.20.0.0/16\n443/tcp                    ALLOW       Anywhere\n443/tcp (v6)               ALLOW       Anywhere (v6)\n",
+   "root": true,
+   "denied": "ERROR: You need to be root to run this script"
+  },
+  "ufw status numbered": {
+   "output": "Status: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 22/tcp                     ALLOW IN    10.20.0.0/16\n[ 2] 443/tcp                    ALLOW IN    Anywhere\n[ 3] 443/tcp (v6)               ALLOW IN    Anywhere (v6)\n",
+   "root": true,
+   "denied": "ERROR: You need to be root to run this script"
+  },
+  "ufw": {
+   "output": "",
+   "err": "ERROR: this support account may only read the firewall: sudo ufw status verbose",
+   "code": 1
+  },
+  "systemctl status nginx": "● nginx.service - A high performance web server and a reverse proxy server\n     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)\n     Active: active (running) since Wed 2026-12-09 16:05:12 UTC; 18h ago\n       Docs: man:nginx(8)\n    Process: 20412 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)\n    Process: 20414 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=0/SUCCESS)\n   Main PID: 20415 (nginx)\n      Tasks: 3 (limit: 4598)\n     Memory: 4.9M (peak: 6.1M)\n        CPU: 1.203s\n     CGroup: /system.slice/nginx.service\n             ├─20415 \"nginx: master process /usr/sbin/nginx -g daemon on; master_process on;\"\n             ├─20416 \"nginx: worker process\"\n             └─20417 \"nginx: worker process\"\n\nDec 09 16:05:12 nkt-stg-api01 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\nDec 09 16:05:12 nkt-stg-api01 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\n",
+  "systemctl status nginx.service": "● nginx.service - A high performance web server and a reverse proxy server\n     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)\n     Active: active (running) since Wed 2026-12-09 16:05:12 UTC; 18h ago\n       Docs: man:nginx(8)\n    Process: 20412 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)\n    Process: 20414 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=0/SUCCESS)\n   Main PID: 20415 (nginx)\n      Tasks: 3 (limit: 4598)\n     Memory: 4.9M (peak: 6.1M)\n        CPU: 1.203s\n     CGroup: /system.slice/nginx.service\n             ├─20415 \"nginx: master process /usr/sbin/nginx -g daemon on; master_process on;\"\n             ├─20416 \"nginx: worker process\"\n             └─20417 \"nginx: worker process\"\n\nDec 09 16:05:12 nkt-stg-api01 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\nDec 09 16:05:12 nkt-stg-api01 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\n",
+  "systemctl is-active nginx": "active\n",
+  "systemctl status ufw": "● ufw.service - Uncomplicated firewall\n     Loaded: loaded (/usr/lib/systemd/system/ufw.service; enabled; preset: enabled)\n     Active: active (exited) since Wed 2026-12-09 15:21:40 UTC; 19h ago\n",
+  "systemctl status php8.3-fpm": "● php8.3-fpm.service - The PHP 8.3 FastCGI Process Manager\n     Loaded: loaded (/usr/lib/systemd/system/php8.3-fpm.service; enabled; preset: enabled)\n     Active: active (running) since Wed 2026-12-09 15:58:03 UTC; 18h ago\n     Status: \"Processes active: 0, idle: 2, Requests: 9, slow: 0, Traffic: 0.00req/sec\"\n",
+  "journalctl -u nginx": "Dec 09 16:05:12 nkt-stg-api01 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\nDec 09 16:05:12 nkt-stg-api01 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\n",
+  "journalctl -u nginx --since today": "Dec 09 16:05:12 nkt-stg-api01 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\nDec 09 16:05:12 nkt-stg-api01 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\n",
+  "journalctl -u nginx -n 20": "Dec 09 16:05:12 nkt-stg-api01 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\nDec 09 16:05:12 nkt-stg-api01 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\n",
+  "nginx -t": {
+   "output": "",
+   "err": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful",
+   "root": true,
+   "denied": "nginx: [alert] could not open error log file: open() \"/var/log/nginx/error.log\" failed (13: Permission denied)"
+  },
+  "nginx -T": {
+   "output": "",
+   "err": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful",
+   "root": true,
+   "denied": "nginx: [alert] could not open error log file: open() \"/var/log/nginx/error.log\" failed (13: Permission denied)"
+  },
+  "curl -vk https://localhost:8443/api/v1/health": "*   Trying 127.0.0.1:8443...\n* Connected to localhost (127.0.0.1) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: localhost:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -kv https://localhost:8443/api/v1/health": "*   Trying 127.0.0.1:8443...\n* Connected to localhost (127.0.0.1) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: localhost:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -v -k https://localhost:8443/api/v1/health": "*   Trying 127.0.0.1:8443...\n* Connected to localhost (127.0.0.1) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: localhost:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -k -v https://localhost:8443/api/v1/health": "*   Trying 127.0.0.1:8443...\n* Connected to localhost (127.0.0.1) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: localhost:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -k https://localhost:8443/api/v1/health": "{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}",
+  "curl -sk https://localhost:8443/api/v1/health": "{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}",
+  "curl -ks https://localhost:8443/api/v1/health": "{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}",
+  "curl -v https://localhost:8443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:8443...\n* Connected to localhost port 8443\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* TLSv1.3 (OUT), TLS alert, unknown CA (560):\n* SSL certificate problem: self-signed certificate\n* Closing connection\ncurl: (60) SSL certificate problem: self-signed certificate\nMore details here: https://curl.se/docs/sslcerts.html",
+   "code": 60
+  },
+  "curl https://localhost:8443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:8443...\n* Connected to localhost port 8443\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* TLSv1.3 (OUT), TLS alert, unknown CA (560):\n* SSL certificate problem: self-signed certificate\n* Closing connection\ncurl: (60) SSL certificate problem: self-signed certificate\nMore details here: https://curl.se/docs/sslcerts.html",
+   "code": 60
+  },
+  "curl -v https://localhost/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -v https://localhost:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -vk https://localhost/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -vk https://localhost:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -kv https://localhost/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -kv https://localhost:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -k https://localhost/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -k https://localhost:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -sk https://localhost/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -sk https://localhost:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -s https://localhost/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -s https://localhost:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl https://localhost/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl https://localhost:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 44142 failed: Connection refused\n* Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to localhost port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -vk https://127.0.0.1:8443/api/v1/health": "*   Trying 127.0.0.1:8443...\n* Connected to 127.0.0.1 (127.0.0.1) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: 127.0.0.1:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -kv https://127.0.0.1:8443/api/v1/health": "*   Trying 127.0.0.1:8443...\n* Connected to 127.0.0.1 (127.0.0.1) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: 127.0.0.1:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -v -k https://127.0.0.1:8443/api/v1/health": "*   Trying 127.0.0.1:8443...\n* Connected to 127.0.0.1 (127.0.0.1) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: 127.0.0.1:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -k -v https://127.0.0.1:8443/api/v1/health": "*   Trying 127.0.0.1:8443...\n* Connected to 127.0.0.1 (127.0.0.1) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: 127.0.0.1:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -k https://127.0.0.1:8443/api/v1/health": "{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}",
+  "curl -sk https://127.0.0.1:8443/api/v1/health": "{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}",
+  "curl -ks https://127.0.0.1:8443/api/v1/health": "{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}",
+  "curl -v https://127.0.0.1:8443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:8443...\n* Connected to 127.0.0.1 port 8443\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* TLSv1.3 (OUT), TLS alert, unknown CA (560):\n* SSL certificate problem: self-signed certificate\n* Closing connection\ncurl: (60) SSL certificate problem: self-signed certificate\nMore details here: https://curl.se/docs/sslcerts.html",
+   "code": 60
+  },
+  "curl https://127.0.0.1:8443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:8443...\n* Connected to 127.0.0.1 port 8443\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* TLSv1.3 (OUT), TLS alert, unknown CA (560):\n* SSL certificate problem: self-signed certificate\n* Closing connection\ncurl: (60) SSL certificate problem: self-signed certificate\nMore details here: https://curl.se/docs/sslcerts.html",
+   "code": 60
+  },
+  "curl -v https://127.0.0.1/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -v https://127.0.0.1:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -vk https://127.0.0.1/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -vk https://127.0.0.1:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -kv https://127.0.0.1/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -kv https://127.0.0.1:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -k https://127.0.0.1/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -k https://127.0.0.1:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -sk https://127.0.0.1/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -sk https://127.0.0.1:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -s https://127.0.0.1/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -s https://127.0.0.1:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl https://127.0.0.1/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl https://127.0.0.1:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 127.0.0.1:443...\n* connect to 127.0.0.1 port 443 from 127.0.0.1 port 42888 failed: Connection refused\n* Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 127.0.0.1 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -vk https://10.20.10.21:8443/api/v1/health": "*   Trying 10.20.10.21:8443...\n* Connected to 10.20.10.21 (10.20.10.21) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: 10.20.10.21:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -kv https://10.20.10.21:8443/api/v1/health": "*   Trying 10.20.10.21:8443...\n* Connected to 10.20.10.21 (10.20.10.21) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: 10.20.10.21:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -v -k https://10.20.10.21:8443/api/v1/health": "*   Trying 10.20.10.21:8443...\n* Connected to 10.20.10.21 (10.20.10.21) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: 10.20.10.21:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -k -v https://10.20.10.21:8443/api/v1/health": "*   Trying 10.20.10.21:8443...\n* Connected to 10.20.10.21 (10.20.10.21) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: 10.20.10.21:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -k https://10.20.10.21:8443/api/v1/health": "{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}",
+  "curl -sk https://10.20.10.21:8443/api/v1/health": "{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}",
+  "curl -ks https://10.20.10.21:8443/api/v1/health": "{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}",
+  "curl -v https://10.20.10.21:8443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:8443...\n* Connected to 10.20.10.21 port 8443\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* TLSv1.3 (OUT), TLS alert, unknown CA (560):\n* SSL certificate problem: self-signed certificate\n* Closing connection\ncurl: (60) SSL certificate problem: self-signed certificate\nMore details here: https://curl.se/docs/sslcerts.html",
+   "code": 60
+  },
+  "curl https://10.20.10.21:8443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:8443...\n* Connected to 10.20.10.21 port 8443\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* TLSv1.3 (OUT), TLS alert, unknown CA (560):\n* SSL certificate problem: self-signed certificate\n* Closing connection\ncurl: (60) SSL certificate problem: self-signed certificate\nMore details here: https://curl.se/docs/sslcerts.html",
+   "code": 60
+  },
+  "curl -v https://10.20.10.21/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -v https://10.20.10.21:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -vk https://10.20.10.21/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -vk https://10.20.10.21:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -kv https://10.20.10.21/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -kv https://10.20.10.21:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -k https://10.20.10.21/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -k https://10.20.10.21:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -sk https://10.20.10.21/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -sk https://10.20.10.21:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -s https://10.20.10.21/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -s https://10.20.10.21:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl https://10.20.10.21/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl https://10.20.10.21:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 42895 failed: Connection refused\n* Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to 10.20.10.21 port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -vk https://staging-api.nkwen.example:8443/api/v1/health": "*   Trying 10.20.10.21:8443...\n* Connected to staging-api.nkwen.example (10.20.10.21) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: staging-api.nkwen.example:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -kv https://staging-api.nkwen.example:8443/api/v1/health": "*   Trying 10.20.10.21:8443...\n* Connected to staging-api.nkwen.example (10.20.10.21) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: staging-api.nkwen.example:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -v -k https://staging-api.nkwen.example:8443/api/v1/health": "*   Trying 10.20.10.21:8443...\n* Connected to staging-api.nkwen.example (10.20.10.21) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: staging-api.nkwen.example:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -k -v https://staging-api.nkwen.example:8443/api/v1/health": "*   Trying 10.20.10.21:8443...\n* Connected to staging-api.nkwen.example (10.20.10.21) port 8443\n* ALPN: curl offers h2,http/1.1\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS\n* Server certificate:\n*  subject: CN=staging-api.nkwen.example\n*  issuer: CN=staging-api.nkwen.example\n*  SSL certificate verify result: self-signed certificate (18), continuing anyway.\n> GET /api/v1/health HTTP/1.1\n> Host: staging-api.nkwen.example:8443\n> User-Agent: curl/8.5.0\n> Accept: */*\n>\n< HTTP/1.1 200 OK\n< Server: nginx/1.24.0 (Ubuntu)\n< Content-Type: application/json\n< Content-Length: 72\n<\n{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}\n* Connection #0 to host localhost left intact",
+  "curl -k https://staging-api.nkwen.example:8443/api/v1/health": "{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}",
+  "curl -sk https://staging-api.nkwen.example:8443/api/v1/health": "{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}",
+  "curl -ks https://staging-api.nkwen.example:8443/api/v1/health": "{\"status\":\"ok\",\"app\":\"orders-api\",\"env\":\"staging\",\"version\":\"2026.12.2\"}",
+  "curl -v https://staging-api.nkwen.example:8443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:8443...\n* Connected to staging-api.nkwen.example port 8443\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* TLSv1.3 (OUT), TLS alert, unknown CA (560):\n* SSL certificate problem: self-signed certificate\n* Closing connection\ncurl: (60) SSL certificate problem: self-signed certificate\nMore details here: https://curl.se/docs/sslcerts.html",
+   "code": 60
+  },
+  "curl https://staging-api.nkwen.example:8443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:8443...\n* Connected to staging-api.nkwen.example port 8443\n* TLSv1.3 (OUT), TLS handshake, Client hello (1):\n* TLSv1.3 (IN), TLS handshake, Server hello (2):\n* TLSv1.3 (OUT), TLS alert, unknown CA (560):\n* SSL certificate problem: self-signed certificate\n* Closing connection\ncurl: (60) SSL certificate problem: self-signed certificate\nMore details here: https://curl.se/docs/sslcerts.html",
+   "code": 60
+  },
+  "curl -v https://staging-api.nkwen.example/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -v https://staging-api.nkwen.example:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -vk https://staging-api.nkwen.example/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -vk https://staging-api.nkwen.example:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -kv https://staging-api.nkwen.example/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -kv https://staging-api.nkwen.example:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -k https://staging-api.nkwen.example/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -k https://staging-api.nkwen.example:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -sk https://staging-api.nkwen.example/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -sk https://staging-api.nkwen.example:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -s https://staging-api.nkwen.example/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl -s https://staging-api.nkwen.example:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl https://staging-api.nkwen.example/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl https://staging-api.nkwen.example:443/api/v1/health": {
+   "output": "",
+   "err": "*   Trying 10.20.10.21:443...\n* connect to 10.20.10.21 port 443 from 10.20.10.21 port 49919 failed: Connection refused\n* Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server\n* Closing connection\ncurl: (7) Failed to connect to staging-api.nkwen.example port 443 after 0 ms: Couldn't connect to server",
+   "code": 7
+  },
+  "curl": {
+   "output": "",
+   "err": "curl: this lab replays curl only for the health checks in the lesson.\nTry: curl -vk https://localhost:8443/api/v1/health   or   curl -vk https://localhost/api/v1/health",
+   "code": 2
+  },
+  "dig staging-api.nkwen.example": "\n; <<>> DiG 9.18.30-0ubuntu0.24.04.2-Ubuntu <<>> staging-api.nkwen.example\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 50211\n;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 65494\n;; QUESTION SECTION:\n;staging-api.nkwen.example.\tIN\tA\n\n;; ANSWER SECTION:\nstaging-api.nkwen.example. 300 IN\tA\t10.20.10.21\n\n;; Query time: 2 msec\n;; SERVER: 127.0.0.53#53(127.0.0.53) (UDP)\n;; WHEN: Thu Dec 10 10:29:41 UTC 2026\n;; MSG SIZE  rcvd: 74\n",
+  "dig +short staging-api.nkwen.example": "10.20.10.21\n",
+  "dig staging-api.nkwen.example +short": "10.20.10.21\n",
+  "host staging-api.nkwen.example": "staging-api.nkwen.example has address 10.20.10.21\n",
+  "nslookup staging-api.nkwen.example": "Server:\t\t127.0.0.53\nAddress:\t127.0.0.53#53\n\nNon-authoritative answer:\nName:\tstaging-api.nkwen.example\nAddress: 10.20.10.21\n\n",
+  "dig": {
+   "output": "",
+   "err": "Try: dig staging-api.nkwen.example",
+   "code": 1
+  },
+  "ip -br a": "lo               UNKNOWN        127.0.0.1/8 ::1/128\nens18            UP             10.20.10.21/24\n",
+  "ip a": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    inet 127.0.0.1/8 scope host lo\n2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    link/ether 52:54:00:3a:10:15 brd ff:ff:ff:ff:ff:ff\n    inet 10.20.10.21/24 brd 10.20.10.255 scope global ens18\n",
+  "ip addr": "1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000\n    inet 127.0.0.1/8 scope host lo\n2: ens18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000\n    link/ether 52:54:00:3a:10:15 brd ff:ff:ff:ff:ff:ff\n    inet 10.20.10.21/24 brd 10.20.10.255 scope global ens18\n",
+  "ip r": "default via 10.20.10.1 dev ens18 proto static\n10.20.10.0/24 dev ens18 proto kernel scope link src 10.20.10.21\n",
+  "ip route": "default via 10.20.10.1 dev ens18 proto static\n10.20.10.0/24 dev ens18 proto kernel scope link src 10.20.10.21\n"
+ }
+}

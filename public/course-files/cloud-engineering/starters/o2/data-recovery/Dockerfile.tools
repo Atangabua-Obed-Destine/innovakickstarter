@@ -1,0 +1,14 @@
+# nkt-tools: the official MySQL 8.4 client programs, with mysqlbinlog.
+# The mysql:8.4 server image is a "minimal" one: it has mysql and mysqldump, but NOT mysqlbinlog.
+FROM oraclelinux:9-slim
+RUN { echo '[mysql84]'; \
+      echo 'name=MySQL 8.4 Community'; \
+      echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/el/9/$basearch/'; \
+      echo 'enabled=1'; \
+      echo 'gpgcheck=1'; \
+      echo 'gpgkey=https://repo.mysql.com/RPM-GPG-KEY-mysql-2025'; \
+    } > /etc/yum.repos.d/mysql84.repo \
+ && microdnf install -y mysql-community-client \
+ && microdnf clean all \
+ && mysqlbinlog --version
+CMD ["sleep", "infinity"]

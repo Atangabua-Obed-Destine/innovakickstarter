@@ -1,0 +1,10 @@
+system,what it does,where it runs today,software,bought or started,who looks after it,notes
+nkt-shop01,"Online shop (shop.nkwen.example), Orders API for the tills, MySQL database",HP MicroServer in the Bamenda server corner (10.20.10.11),"Ubuntu 24.04, nginx, PHP 8.3 (Laravel 12), MySQL 8.0",2021,"Mr. Asong, Mr. Tanyi (IT support)","About 1,200 orders a day; about 3 times more in December. Disk filled up once in November 2026."
+nkt-files01,Shared folders for staff: invoices and Excel files,Tower server in the Bamenda server corner,Windows Server 2016,2017,Mr. Tanyi,"2 TB disk, 1.1 TB used. Microsoft ends security updates for Windows Server 2016 in January 2027."
+nkt-backup01,Nightly copy of the shop database and the shared folders,Old desktop PC with two USB disks,Windows 10 + a copy script,2019,Mr. Tanyi,"Nobody has tried to restore from it since 2024. The USB disks stay in the same room as the servers."
+tills,12 tills in 4 shops send each sale to the Orders API,"Nkwen, Mile 4, Commercial Avenue (Bamenda) and Bafoussam",NkwenTill 3.4 on Windows 10 IoT,2022,Mr. Tanyi,"Tills keep working for about 2 hours without the Orders API, then they stop."
+email,Staff email and Office,Microsoft 365 Business Basic (already in the cloud),Microsoft 365,2023,Mr. Asong,12 users
+accounting,The company accounts,One desktop PC in the finance office,Desktop accounting software,2018,Finance manager,"The vendor sells a cloud version; not decided."
+analytics,Sales reports for management,Mrs. Ngum's laptop,Power BI Desktop reading CSV exports from the shop database,2024,Mrs. Ngum Esther,Exports are copied by USB stick every Monday.
+internet,Connects the head office and the server corner,Bamenda head office,"Fibre 50 Mbps + 4G backup router",2023,Mr. Tanyi,"Fibre cut 6 times in 2026 (longest: 9 hours). The 4G backup is slow."
+power,Keeps the servers running,Bamenda head office,"Mains power, a generator and a UPS (about 40 minutes)",2021,Mr. Tanyi,"Many short power cuts a week; the generator starts by hand."

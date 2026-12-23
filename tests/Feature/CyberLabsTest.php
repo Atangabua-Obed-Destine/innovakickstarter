@@ -166,6 +166,35 @@ class CyberLabsTest extends TestCase
         $this->assertStringContainsString('SELECT * FROM auth_log LIMIT 5;', $html);
     }
 
+    public function test_iam_lab_imports_and_opens_the_iam_simulator_tab(): void
+    {
+        $dir = public_path('course-files/cybersecurity/iam');
+        $made = !is_dir($dir) && mkdir($dir, 0777, true);
+        $file = $dir . '/unit-iam-basics.json';
+        file_put_contents($file, json_encode(['id' => 'unit-iam-basics', 'version' => 1, 'title' => 'Unit IAM', 'account' => '123456789012', 'policies' => [], 'principals' => []]));
+        try {
+            $this->import($this->draftActivity(['lab' => ['type' => 'iam', 'iam' => 'unit-iam-basics', 'dataset' => 'example-incident']]))->assertSuccessful();
+            $a = TrackCurriculumActivity::where('title', 'Triage an SSH brute force')->firstOrFail();
+            $this->assertEquals(['type' => 'iam', 'dataset' => 'example-incident', 'iam' => 'unit-iam-basics'], $a->lab);
+            $this->progress($a);
+            $res = $this->actingAs($this->fellow)->get(route('curriculum.activity.show', $a))->assertOk()
+                ->assertSee('🔐 IAM simulator', false)->assertSee('🗄️ SQL', false)->assertDontSee('⌨️ Terminal', false)->assertSee('iks-iam.js', false);
+            $page = $this->plain($res->getContent());
+            $this->assertStringContainsString('"tab":"iam"', $page);
+            $this->assertStringContainsString('/course-files/cybersecurity/iam/unit-iam-basics.json', $page);
+
+            // Missing scenario files and iam labs without a scenario are refused.
+            $this->import($this->draftActivity(['lab' => ['type' => 'iam', 'iam' => 'no-such-iam']]))->assertFailed()->expectsOutputToContain('iam/no-such-iam.json was not found');
+            $this->import($this->draftActivity(['lab' => ['type' => 'iam', 'dataset' => 'example-incident']]))->assertFailed()->expectsOutputToContain('an iam lab needs an iam scenario');
+            $this->assertNull(\App\Support\LabWorkspace::iam('cybersecurity', '../labs/example-ssh-bruteforce'));
+        } finally {
+            @unlink($file);
+            if ($made) {
+                @rmdir($dir);
+            }
+        }
+    }
+
     public function test_dataset_manifest_is_valid_and_matches_its_csv_files(): void
     {
         $ds = \App\Support\LabWorkspace::dataset('cybersecurity', 'example-incident');

@@ -1,0 +1,177 @@
+upn,display_name,department,enabled,mfa_registered,roles,last_signin
+adm.e.kamga@msb.example,KAMGA Eric (admin),IT,1,0,,2026-12-04T17:40:00Z
+adm.j.ekwalla@msb.example,EKWALLA Jean-Paul (admin),IT,1,1,Global Administrator,2026-12-05T01:00:00Z
+adm.l.nana@msb.example,NANA Linda (admin),IT,1,1,Global Administrator;Conditional Access Administrator,2026-12-04T18:09:00Z
+adm.r.mbida@msb.example,MBIDA Romuald (admin),IT,1,0,Exchange Administrator,2026-12-04T23:56:00Z
+adm.s.tchinda@msb.example,TCHINDA Serge (admin),IT,1,1,Global Administrator,2026-12-04T21:11:00Z
+h.onana@msb.example,ONANA Herve,Agency - Akwa,1,1,,2026-12-04T19:16:00Z
+k.zambo@msb.example,ZAMBO Kevin,Agency - Akwa,1,1,,2026-12-04T12:36:00Z
+m.bessala@msb.example,BESSALA Mireille,Agency - Akwa,1,0,,2026-12-04T13:49:00Z
+t.ayissi@msb.example,AYISSI Thierry,Agency - Akwa,1,1,,2026-12-04T23:40:00Z
+c.bate@msb.example,BATE Clarisse,Agency - Bafoussam,1,1,,2026-12-04T17:34:00Z
+g.owona@msb.example,OWONA Grace,Agency - Bafoussam,1,1,,2026-12-05T06:00:00Z
+t.muma@msb.example,MUMA Thierry,Agency - Bafoussam,1,0,,2026-06-20T20:00:00Z
+a.ayuk@msb.example,AYUK Achille,Agency - Bamenda,1,1,,2026-12-04T10:36:00Z
+f.njoya@msb.example,NJOYA Felicite,Agency - Bamenda,1,1,,2026-12-05T15:00:00Z
+n.ebai@msb.example,EBAI Njoh,Agency - Bamenda,1,1,,
+t.mbarga@msb.example,MBARGA Thierry,Agency - Bamenda,1,1,,2026-12-04T19:56:00Z
+d.meka@msb.example,MEKA Diane,Agency - Bepanda,1,1,,2026-09-04T21:00:00Z
+s.din@msb.example,DIN Sandrine,Agency - Bepanda,1,1,,2026-12-06T02:39:00Z
+u.fokou@msb.example,FOKOU Ulrich,Agency - Bepanda,1,1,,2026-12-06T05:08:00Z
+w.moukoko@msb.example,MOUKOKO Wilfried,Agency - Bepanda,1,1,,2026-12-04T14:36:00Z
+r.nkoulou@msb.example,NKOULOU Rita,Agency - Bonaberi,1,0,,2026-12-05T04:47:00Z
+s.moukoko@msb.example,MOUKOKO Stanley,Agency - Bonaberi,1,1,,2026-12-04T19:13:00Z
+t.ewane@msb.example,EWANE Tatiana,Agency - Bonaberi,1,1,,2026-02-12T19:00:00Z
+e.ewondo@msb.example,EWONDO Eric,Agency - Bonamoussadi,1,1,,2026-12-05T20:47:00Z
+e.owona@msb.example,OWONA Eric,Agency - Bonamoussadi,1,1,,2026-12-06T01:20:00Z
+m.neba@msb.example,NEBA Murielle,Agency - Bonamoussadi,1,1,,2026-12-05T22:00:00Z
+n.awa@msb.example,AWA Nicole,Agency - Bonamoussadi,1,1,,2026-12-06T04:14:00Z
+h.akono@msb.example,AKONO Herve,Agency - Buea,1,1,,2026-07-11T15:00:00Z
+h.belinga@msb.example,BELINGA Hilda,Agency - Buea,1,0,,2026-12-05T06:29:00Z
+n.bate@msb.example,BATE Nicole,Agency - Buea,1,1,,2026-12-06T00:48:00Z
+b.ndi@msb.example,NDI Brice,Cards & Payments,1,1,,2026-12-05T21:44:00Z
+c.nkwenti@msb.example,NKWENTI Clarisse,Cards & Payments,1,1,,2026-02-18T17:00:00Z
+e.ayuk@msb.example,AYUK Ernestine,Cards & Payments,1,1,,2026-12-06T09:04:00Z
+h.nkwenti@msb.example,NKWENTI Hilda,Cards & Payments,1,1,,2026-05-26T19:00:00Z
+h.ntamack@msb.example,NTAMACK Herve,Cards & Payments,1,1,,2026-12-05T01:12:00Z
+m.manga@msb.example,MANGA Mireille,Cards & Payments,1,1,,2026-01-20T17:00:00Z
+p.bessala@msb.example,BESSALA Pauline,Cards & Payments,1,1,,2026-12-05T10:59:00Z
+s.mbarga@msb.example,MBARGA Stanley,Cards & Payments,1,1,,2026-12-05T15:53:00Z
+t.ntamack@msb.example,NTAMACK Thierry,Cards & Payments,1,1,,2026-12-06T01:51:00Z
+c.fotso@msb.example,FOTSO Carine,Compliance,1,1,Compliance Administrator,2026-12-05T23:35:00Z
+d.ndjock@msb.example,NDJOCK Désiré,Compliance,1,1,,2026-12-06T00:00:00Z
+i.belinga@msb.example,BELINGA Irene,Compliance,1,1,,2026-12-04T15:13:00Z
+w.atangana@msb.example,ATANGANA Wilfried,Compliance,1,1,,2026-12-05T18:53:00Z
+w.ndjock@msb.example,NDJOCK William,Compliance,1,1,,2026-12-05T08:53:00Z
+a.wamba@msb.example,WAMBA Achille,Core Banking Operations,1,0,,2026-12-05T21:34:00Z
+c.nfor@msb.example,NFOR Celestine,Core Banking Operations,1,1,,2026-12-05T14:02:00Z
+g.ndjock@msb.example,NDJOCK Godwill,Core Banking Operations,1,1,,2026-01-24T17:00:00Z
+g.nfor@msb.example,NFOR Grace,Core Banking Operations,1,1,,2026-12-04T09:52:00Z
+h.njoya@msb.example,NJOYA Hortense,Core Banking Operations,1,1,,2026-08-02T21:00:00Z
+h.wirba@msb.example,WIRBA Hilda,Core Banking Operations,1,1,,2026-12-06T09:16:00Z
+j.simo@msb.example,SIMO Joy,Core Banking Operations,1,1,,2026-08-08T18:00:00Z
+k.din@msb.example,DIN Kevin,Core Banking Operations,1,1,,2026-12-06T09:53:00Z
+l.kenne@msb.example,KENNE Linda,Core Banking Operations,1,1,,2026-12-05T02:08:00Z
+m.molua@msb.example,MOLUA Mireille,Core Banking Operations,1,1,,2026-12-05T05:16:00Z
+m.ngando@msb.example,NGANDO Martial,Core Banking Operations,1,1,,2026-12-04T20:24:00Z
+m.tita@msb.example,TITA Murielle,Core Banking Operations,1,1,,2026-12-05T12:57:00Z
+n.ayissi@msb.example,AYISSI Nadege,Core Banking Operations,1,1,,2026-12-04T10:21:00Z
+t.ndjock@msb.example,NDJOCK Therese,Core Banking Operations,1,1,,2026-12-05T11:18:00Z
+a.njoya@msb.example,NJOYA Alain,Customer Service,1,1,,2026-07-05T06:00:00Z
+d.wamba@msb.example,WAMBA Diane,Customer Service,1,1,,2026-12-06T02:27:00Z
+f.ewane@msb.example,EWANE Felicite,Customer Service,1,0,,2026-12-05T07:15:00Z
+i.che@msb.example,CHE Ignatius,Customer Service,1,1,,2026-12-04T20:08:00Z
+j.djomo@msb.example,DJOMO Joel,Customer Service,1,1,,2026-12-05T04:54:00Z
+j.tabi@msb.example,TABI Josiane,Customer Service,1,1,,2026-12-05T17:22:00Z
+n.manga@msb.example,MANGA Njoh,Customer Service,1,0,,2026-08-05T21:00:00Z
+p.kenne@msb.example,KENNE Pauline,Customer Service,1,0,,2026-12-04T16:12:00Z
+q.kuete@msb.example,KUETE Quentin,Customer Service,1,0,,2026-12-04T18:38:00Z
+t.fomena@msb.example,FOMENA Therese,Customer Service,1,1,,2026-08-16T19:00:00Z
+t.fru@msb.example,FRU Thierry,Customer Service,1,1,,2026-03-22T22:00:00Z
+e.kemajou@msb.example,KEMAJOU Emmanuel,Agency - Deido,1,1,,2026-12-05T18:26:00Z
+j.molua@msb.example,MOLUA Joel,Agency - Deido,1,1,,2026-07-25T23:00:00Z
+k.onana@msb.example,ONANA Kevin,Agency - Deido,1,1,,2026-12-05T09:38:00Z
+t.din@msb.example,DIN Thierry,Agency - Deido,1,1,,2026-12-06T03:09:00Z
+a.akono@msb.example,AKONO Achille,Finance,0,1,,2026-03-25T23:00:00Z
+a.manga@msb.example,MANGA Achille,Finance,0,1,,2026-11-06T22:00:00Z
+d.achidi@msb.example,ACHIDI Diane,Agencies,0,1,,2026-09-18T16:00:00Z
+h.yomba@msb.example,YOMBA Hortense,Agencies,0,0,,2026-08-17T20:00:00Z
+j.akono@msb.example,AKONO Judith,Finance,0,1,,2026-10-18T20:00:00Z
+j.ntamack@msb.example,NTAMACK Josiane,Finance,0,0,,2026-10-29T23:00:00Z
+m.ayissi@msb.example,AYISSI Mireille,Customer Service,0,1,,2026-06-21T21:00:00Z
+m.djomo@msb.example,DJOMO Mireille,Core Banking Operations,0,1,,2026-05-16T23:00:00Z
+m.essomba@msb.example,ESSOMBA Mbah,Agencies,0,1,,2026-07-20T19:00:00Z
+p.ayissi@msb.example,AYISSI Patrick,Finance,0,1,,2026-04-03T19:00:00Z
+r.fon@msb.example,FON Romuald,HR,0,1,,2026-10-14T21:00:00Z
+r.noah@msb.example,NOAH Romuald,Agencies,0,1,,2026-05-30T19:00:00Z
+v.essomba@msb.example,ESSOMBA Vivian,Core Banking Operations,0,1,,2026-05-30T21:00:00Z
+g.nkoulou@msb.example,NKOULOU Gaston,Agency - Ebolowa,1,0,,2026-12-05T06:03:00Z
+g.nkwenti@msb.example,NKWENTI Gilles,Agency - Ebolowa,1,1,,2026-12-06T06:09:00Z
+n.ndjock@msb.example,NDJOCK Njoh,Agency - Ebolowa,1,1,,2026-12-06T04:50:00Z
+d.ngando@msb.example,NGANDO Diane,Agency - Edea,1,1,,2026-12-05T11:07:00Z
+e.ayissi@msb.example,AYISSI Eric,Agency - Edea,1,0,,2026-12-04T20:19:00Z
+a.nyobe@msb.example,NYOBE Achille,Executive,1,1,,2026-12-04T22:20:00Z
+c.fru@msb.example,FRU Cyrille,Executive,1,0,,2026-12-05T18:52:00Z
+e.wirba@msb.example,WIRBA Ernestine,Executive,1,1,,2026-12-04T19:44:00Z
+h.mbarga@msb.example,MBARGA Herve,Executive,1,1,,2026-12-06T04:51:00Z
+l.muma@msb.example,MUMA Landry,Executive,1,1,,2026-12-05T02:25:00Z
+d.atangana@msb.example,ATANGANA Dorothy,Finance,1,1,,2026-12-06T04:32:00Z
+d.ndi@msb.example,NDI Diane,Finance,1,1,,2026-12-05T11:29:00Z
+g.ewane@msb.example,EWANE Gaston,Finance,1,1,,2026-07-06T06:00:00Z
+l.yomba@msb.example,YOMBA Linda,Finance,1,1,,2026-12-05T12:09:00Z
+m.wamba@msb.example,WAMBA Murielle,Finance,1,1,,2026-12-04T23:53:00Z
+o.lobe@msb.example,LOBE Olivier,Finance,1,1,,2026-12-05T21:06:00Z
+p.mbou@msb.example,MBOU Prudence,Finance,1,1,,2026-12-05T23:42:00Z
+t.bessala@msb.example,BESSALA Thierry,Finance,1,1,,2026-09-15T18:00:00Z
+c.ayissi@msb.example,AYISSI Carine,Agency - Garoua,1,1,,2026-12-04T16:42:00Z
+g.ndifor@msb.example,NDIFOR Godwill,Agency - Garoua,1,1,,2026-12-05T20:43:00Z
+u.fon@msb.example,FON Ulrich,Agency - Garoua,1,1,,2026-12-05T03:26:00Z
+c.kenne@msb.example,KENNE Cyrille,HR,1,0,,2026-12-05T15:42:00Z
+f.tchoua@msb.example,TCHOUA Felicite,HR,1,1,,2026-12-04T11:06:00Z
+j.fon@msb.example,FON Joy,HR,1,1,,2026-07-03T16:00:00Z
+s.kenne@msb.example,KENNE Sandrine,HR,1,1,,2026-12-04T23:25:00Z
+s.ngu@msb.example,NGU Sandrine,HR,1,1,,2026-03-25T22:00:00Z
+t.fokou@msb.example,FOKOU Thierry,HR,1,1,,2026-12-05T05:27:00Z
+e.kamga@msb.example,KAMGA Eric,IT,1,1,Exchange Administrator;License Administrator,2026-12-04T15:55:00Z
+e.tita@msb.example,TITA Emmanuel,IT,1,1,,2026-12-06T02:21:00Z
+f.abena@msb.example,ABENA Flore,IT,1,0,,2026-12-04T13:21:00Z
+h.ngo@msb.example,NGO Hortense,IT,1,0,Helpdesk Administrator;Authentication Administrator,2026-12-05T20:03:00Z
+i.mbarga@msb.example,MBARGA Irene,IT,1,1,,2026-12-06T06:29:00Z
+j.ekwalla@msb.example,EKWALLA Jean-Paul,IT,1,1,,2026-12-06T08:29:00Z
+l.nana@msb.example,NANA Linda,IT,1,1,,2026-12-05T22:24:00Z
+m.che@msb.example,CHE Murielle,IT,1,1,,2026-12-05T06:05:00Z
+p.ndongo@msb.example,NDONGO Patrick,IT,1,0,,2026-12-05T20:13:00Z
+r.mbida@msb.example,MBIDA Romuald,IT,1,1,,2026-12-04T21:18:00Z
+s.tchinda@msb.example,TCHINDA Serge,IT,1,0,,2026-12-05T06:40:00Z
+w.wamba@msb.example,WAMBA William,IT,1,1,,2026-12-04T15:01:00Z
+z.wamba@msb.example,WAMBA Zacharie,IT,1,1,,2026-12-05T06:23:00Z
+a.belinga@msb.example,BELINGA Arnaud,Internal Audit,1,1,Global Reader,2026-12-06T08:13:00Z
+f.awa@msb.example,AWA Fabrice,Internal Audit,1,1,,2026-12-05T16:04:00Z
+l.fru@msb.example,FRU Lilian,Internal Audit,1,1,,2026-12-05T23:07:00Z
+m.ayuk@msb.example,AYUK Martial,Internal Audit,1,1,,2026-12-04T15:51:00Z
+v.fokou@msb.example,FOKOU Vanessa,Internal Audit,1,1,,2026-12-05T14:15:00Z
+c.ngando@msb.example,NGANDO Celestine,Agency - Kribi,1,1,,2026-12-05T00:42:00Z
+h.ewane@msb.example,EWANE Hilda,Agency - Kribi,1,1,,2026-12-05T01:25:00Z
+e.yomba@msb.example,YOMBA Emmanuel,Agency - Kumba,1,1,,2026-12-05T19:45:00Z
+l.essomba@msb.example,ESSOMBA Laure,Agency - Kumba,1,1,,2026-02-09T20:00:00Z
+n.meka@msb.example,MEKA Nadege,Agency - Kumba,1,1,,2026-12-05T23:08:00Z
+s.onana@msb.example,ONANA Serge,Agency - Kumba,1,1,,2026-12-05T14:54:00Z
+e.simo@msb.example,SIMO Ernestine,Agency - Limbe,1,1,,2026-12-04T22:25:00Z
+s.ewondo@msb.example,EWONDO Stanley,Agency - Limbe,1,0,,2026-07-05T22:00:00Z
+s.zambo@msb.example,ZAMBO Sandrine,Agency - Limbe,1,1,,2026-12-06T08:06:00Z
+w.fomena@msb.example,FOMENA Wilfried,Agency - Limbe,1,1,,2026-12-06T07:05:00Z
+l.mbarga@msb.example,MBARGA Lilian,Agency - Logbessou,1,1,,2026-12-05T14:46:00Z
+m.ekane@msb.example,EKANE Mbah,Agency - Logbessou,1,0,,2026-12-05T00:15:00Z
+m.ndi@msb.example,NDI Mireille,Agency - Logbessou,1,1,,2026-12-05T01:17:00Z
+c.din@msb.example,DIN Celestine,Agency - Makepe,1,1,,2026-12-04T15:02:00Z
+h.ayuk@msb.example,AYUK Hilda,Agency - Makepe,1,1,,2026-12-04T20:05:00Z
+q.ayissi@msb.example,AYISSI Quentin,Agency - Makepe,1,0,,2026-08-21T19:00:00Z
+i.noah@msb.example,NOAH Ivan,Agency - Ndokoti,1,1,,2026-12-06T02:35:00Z
+m.njoya@msb.example,NJOYA Mbah,Agency - Ndokoti,1,0,,2026-12-04T21:53:00Z
+y.wirba@msb.example,WIRBA Yvette,Agency - Ndokoti,1,1,,2026-12-04T16:10:00Z
+d.ekane@msb.example,EKANE Désiré,Agency - Nkongsamba,1,1,,2026-12-05T17:15:00Z
+d.manga@msb.example,MANGA Désiré,Agency - Nkongsamba,1,1,,2026-12-04T09:33:00Z
+j.ewane@msb.example,EWANE Judith,Agency - Nkongsamba,1,1,,2026-12-06T04:50:00Z
+i.njoya@msb.example,NJOYA Ivan,Agency - PK14,1,0,,2026-12-04T21:20:00Z
+p.zambo@msb.example,ZAMBO Prudence,Agency - PK14,1,1,,2026-05-25T20:00:00Z
+r.nfor@msb.example,NFOR Romuald,Agency - PK14,1,1,,2026-12-05T13:16:00Z
+a.ekane@msb.example,EKANE Achille,Risk,1,1,,2026-12-04T13:07:00Z
+c.simo@msb.example,SIMO Clarisse,Risk,1,1,,2026-12-06T06:05:00Z
+d.owona@msb.example,OWONA Diane,Risk,1,1,,2026-12-06T00:27:00Z
+i.onana@msb.example,ONANA Irene,Risk,1,1,,2026-12-04T14:06:00Z
+j.noah@msb.example,NOAH Judith,Risk,1,1,,2026-01-23T17:00:00Z
+s.nfor@msb.example,NFOR Stanley,Risk,1,1,,2026-12-05T05:54:00Z
+o.ngando@msb.example,NGANDO Olivier,Agency - Yaounde Centre,1,1,,2026-01-12T22:00:00Z
+o.yomba@msb.example,YOMBA Olivier,Agency - Yaounde Centre,1,0,,2026-12-06T08:04:00Z
+r.onana@msb.example,ONANA Rose,Agency - Yaounde Centre,1,1,,2026-12-05T06:59:00Z
+q.ewane@msb.example,EWANE Quentin,Agency - Yaounde Mvan,1,1,,2026-12-06T04:57:00Z
+s.simo@msb.example,SIMO Serge,Agency - Yaounde Mvan,1,1,,2026-12-05T16:34:00Z
+z.atangana@msb.example,ATANGANA Zacharie,Agency - Yaounde Mvan,1,1,,2026-12-05T23:03:00Z
+f.wamba@msb.example,WAMBA Fabrice,Agency - Yassa,1,1,,2026-12-05T17:11:00Z
+j.meka@msb.example,MEKA Judith,Agency - Yassa,1,1,,2026-12-05T06:56:00Z
+s.ayuk@msb.example,AYUK Sandrine,Agency - Yassa,1,1,,2026-12-04T17:31:00Z
+bg.admin01@msb.example,Break-glass admin 01 (cloud only),IT,1,1,Global Administrator,2026-09-30T10:02:11Z
+bg.admin02@msb.example,Break-glass admin 02 (cloud only),IT,1,1,Global Administrator,2026-09-30T10:09:47Z
+k.ndi_northbridge-it.example#EXT#@msb.example,"NDI Kevin (Northbridge IT, guest)",External - DR consultant,1,0,Global Administrator,2026-12-03T14:22:08Z
+scanner@msb.example,Scan to email (HQ copiers),IT,1,0,,2026-12-04T15:40:19Z
+agencies.shared@msb.example,Agencies shared mailbox,Customer Service,0,0,,

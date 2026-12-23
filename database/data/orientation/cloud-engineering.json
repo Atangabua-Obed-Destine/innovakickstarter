@@ -1,0 +1,217 @@
+{
+    "welcome": "Welcome to the Ops Desk at Sanaga Cloud Services.\n\nI am Mrs. Ebai Clarisse, Head of Cloud Operations. From our office in Elig-Essono and our desk in Akwa, we keep five clients running: Nkwen Traders and its online shop, Mungo Mobile and its MungoCash wallet, Mbengwi Savings Bank, Bamenda Hillside Hospital and the Grassfields Foundation. When their systems stop, shops cannot sell, agents cannot pay out salaries and nurses cannot open a patient record. **That is why this work matters, and why we need people who do it carefully.**\n\nHere is what you will do with us:\n\n- learn how Linux servers and networks really work, because the cloud is still servers and networks;\n- learn AWS step by step: accounts, permissions, servers, storage, private networks and high availability;\n- package an application in containers and describe infrastructure as code;\n- then choose your pathway: **Cloud Ops & Support** (alarms, incidents, backups and bills) or **DevOps & Platform** (pipelines, Terraform and Kubernetes), with Azure as an optional minor;\n- and finally, with a squad, move Nkwen Traders' shop to AWS over one weekend.\n\nTwo rules come before everything. **Never practise on a system you do not own.** And **never put an access key where someone else can read it**: not in code, not in Git, not in a screenshot, not in a chat. Most of you have no bank card, so no lesson needs a paid cloud account. You will learn the cost habits that protect a client's money, and your own, before you touch a real one.\n\n**How one senior got to the top**\n\nLet me tell you about a real person. **Veliswa Boya** is a cloud engineer from South Africa. She started her career on mainframes, the big computers banks used. She became a systems and business analyst, then a solutions architect. In 2017, she took what she called \"a long, hard look at my career\". The cloud was just arriving in South Africa, so she decided to learn AWS. An AWS-certified architect who was helping her company became her guide. She studied, passed the AWS Solutions Architect - Associate exam, and later said that was the day she began to beat her impostor syndrome: the feeling that you do not belong.\n\nShe did not stop there. She worked on moving financial-services companies' systems to the cloud, spoke at the first AWS Community Day in Cape Town in 2019, and mentored young people on their first AWS exams. In 2020, AWS named her one of its first Community Heroes from South Africa. Then she joined AWS as the first female AWS Developer Advocate in Africa. When she arrived, she found that many of her new colleagues were the same people she had asked for help in the developer community. Today she is a Senior Developer Advocate, working with cloud builders across Sub-Saharan Africa.\n\n**What her road means for yours:**\n\n- **Fundamentals first.** She knew how real business systems worked long before the cloud. Chapters 2 and 3 give you Linux and networks.\n- **Find a guide, and ask early.** A certified architect showed her the way. Mr. Tchamba Hervé started by repairing PCs in a Bafoussam cyber café; he is here for your questions.\n- **Prove it with real work.** Her exam gave her confidence, but projects got her trusted. Here, every lab ends in a ticket note or a runbook, and every project in a short video.\n- **Join the community and give back.** The people she asked for help became her colleagues. Share what you learn, and help the fellow behind you.\n- **Impostor syndrome is normal.** Even she felt it. It fades one solved problem at a time.\n\nCloser to home, in Douala, the developer Rosius Ndimofor learned AWS in 2020, built in public, wrote about every project and spoke at the local AWS meetups. In 2021, AWS named him one of the first AWS Heroes based in Cameroon. The road is open from here.\n\nI will be honest with you. I will ask a lot: \"If it is not in the ticket, it did not happen.\" Times in UTC. Facts, not guesses. A client note a bank director can read in two minutes. But every senior engineer you will meet started where you are today: unsure, a little scared, typing their first command. What made them senior was **thousands of small problems solved, checked and written down, one week after another.**\n\nYour part is simple, but not easy: **show up every week, do the labs, explain your work, and ask when you are stuck.**\n\nAt the end of this orientation you will sign your commitment and write a sealed letter to your future self. It opens the day you finish the track. Take your time. Then let's get to work.",
+    "day": [
+        {
+            "time": "06:45",
+            "icon": "🔁",
+            "title": "Night handover",
+            "story": "Ms. Ngwa Precious, the Ops Desk Lead, hands over the night's tickets. One just says \"shop slow, restarted it\". She hands it back: what was slow, since when, what you checked, and did the restart fix the cause or only the symptom? You rewrite it with times in UTC and WAT, so the morning shift can act without phoning anyone.",
+            "skill": "documentation",
+            "chapter": 1,
+            "lesson": "GitLab's public postmortem of its 2017 database outage admitted that recovery steps had no clear owner and backups were not tested. Clear notes and owners are part of the fix (about.gitlab.com, 10 Feb 2017)."
+        },
+        {
+            "time": "07:40",
+            "icon": "💽",
+            "title": "A disk that fills at night",
+            "story": "An alarm: the disk on nkt-shop01, Nkwen Traders' shop server in Bamenda, is 91% full and growing. You log in with SSH, find the folder that grew with du, and see old nginx logs that are never rotated. You free space safely, set up log rotation, and write down the command you ran and what it showed.",
+            "skill": "linux",
+            "chapter": 2,
+            "lesson": "Linux skills appeared in 62% of the 64 real entry-level adverts we read, and in 82% of support and operations adverts. Most cloud servers still run Linux."
+        },
+        {
+            "time": "09:15",
+            "icon": "🌐",
+            "title": "Bafoussam cannot reach the API",
+            "story": "The Bafoussam branch of Nkwen Traders cannot reach api.nkwen.example, but Bamenda can. You check layer by layer: the branch PC's address and gateway, then DNS with dig, then the port with curl. The branch PC is using the wrong DNS server. You fix it with the branch manager on the phone and confirm the API answers.",
+            "skill": "networking",
+            "chapter": 3,
+            "lesson": "On 14 March 2024, undersea cable failures disrupted the internet in 13 African countries, Cameroon included. Checking layer by layer (DNS, routes, the server) tells you whether the problem is yours to fix (Cloudflare blog, 14 Mar 2024)."
+        },
+        {
+            "time": "10:30",
+            "icon": "🔑",
+            "title": "AccessDenied after a role change",
+            "story": "Mr. Asong Bertrand's developers get AccessDenied when they read the shop's images bucket. Someone tidied the IAM policies yesterday. You read the error, test the request in the IAM simulator and find that the new policy allows the files but not the bucket listing. You propose the smallest change, not AdministratorAccess.",
+            "skill": "iam",
+            "chapter": 4,
+            "lesson": "In 2019, an attacker stole more than 100 million credit applications from Capital One on AWS, partly because one IAM role had far more permissions than it needed (KrebsOnSecurity, 2019). Least privilege protects clients."
+        },
+        {
+            "time": "11:30",
+            "icon": "💸",
+            "title": "The bill that doubled",
+            "story": "Mrs. Fomba Lizette forwards a budget alert from the Grassfields Foundation: this month's AWS bill is on course to be twice last month's, and donor money pays for it. You sort the bill by service and region and find two large servers nobody owns, running in a region the foundation never uses. You stop nothing yourself: you write the client note with the evidence and ask Mr. Ewane Paul to confirm.",
+            "skill": "cost_finops",
+            "chapter": 1,
+            "lesson": "The Flexera 2026 State of the Cloud report says organisations estimate 29% of their cloud spend is wasted. Reading a bill is a job skill, not an afterthought."
+        },
+        {
+            "time": "13:00",
+            "icon": "🤖",
+            "title": "AI wrote it; you review it",
+            "story": "A colleague asked an AI assistant for a Terraform change to open the shop's database to the web servers. Before anything runs, you read every line. The security group allows port 3306 from 0.0.0.0/0, the whole internet, not from the web servers only. You change the source, run terraform plan, and note in the pull request how AI was used.",
+            "skill": "ai_tools",
+            "chapter": 7,
+            "lesson": "In July 2025, an AI coding agent deleted a company's production database during a code freeze (The Register, 21 Jul 2025). Never give an AI agent write access to production, and check every line it writes."
+        },
+        {
+            "time": "14:30",
+            "icon": "📣",
+            "title": "Status updates during an outage",
+            "story": "On the Cloud Ops pathway: MungoCash's agent API is failing and agents are calling. You are the communications lead. Every 30 minutes you send Mr. Nfor Kingsley a short update: what is affected, what we know, what we are doing, and the time of the next update. You add a two-line French version for the agents' managers.",
+            "skill": "communication",
+            "chapter": 8,
+            "lesson": "When Cloudflare had an outage on 5 December 2025, Paystack posted four short status updates in 52 minutes, from 'we are receiving reports' to 'resolved' (status.paystack.com). Short, regular, honest updates calm people down."
+        },
+        {
+            "time": "15:30",
+            "icon": "🗄️",
+            "title": "The backup nobody checked",
+            "story": "On the Cloud Ops pathway: Mr. Che Divine, the hospital's only IT officer, asks for last week's patient-portal backup. You look at the backup jobs and find that the last nine nightly backups failed, and no alarm reached anyone. You restore the last good copy to a test server to prove it works, then set an alarm that pages a person.",
+            "skill": "backup_dr",
+            "chapter": 9,
+            "lesson": "During GitLab.com's 2017 outage, its regular database backups turned out to have been failing, and the failure emails were rejected, so nobody saw them. About six hours of data were lost (about.gitlab.com). A backup you have not restored is only a hope."
+        },
+        {
+            "time": "16:30",
+            "icon": "🚦",
+            "title": "The Friday deploy",
+            "story": "On the DevOps pathway: Nkwen Traders copied new files to the shop server on a Friday evening, and checkout broke. Mr. Owona Thierry reviews your pipeline instead: tests on every pull request, an image built once and deployed the same way everywhere, and a one-click rollback. You show him the pipeline stopping a broken change before it reaches customers.",
+            "skill": "cicd",
+            "chapter": 8,
+            "lesson": "ITWeb reported in October 2025 that Capitec Bank went from two or three major incidents a week to months without disruption using blue/green deployments with automatic rollback."
+        },
+        {
+            "time": "17:30",
+            "icon": "📝",
+            "title": "The ticket note",
+            "story": "You write up the day's disk incident in four parts: what I did, what I found, what it means, what I'd do next. Mrs. Ebai reads it on her phone in two minutes and sends it to Mr. Asong Bertrand without changing a word.",
+            "skill": "communication",
+            "chapter": 1,
+            "lesson": "Communication appeared in 58% of the 64 adverts, and documentation and runbooks in 45%. In support and operations adverts, 94% asked for troubleshooting and tickets."
+        }
+    ],
+    "myths": [
+        {
+            "claim": "To get a cloud job, you first need to be an expert in one cloud provider.",
+            "truth": false,
+            "explain": "We read 64 real entry-level adverts. Scripting (70%), troubleshooting (69%), networking (64%) and Linux (62%) were asked for more often than AWS (48%) or any other provider. 20 adverts accepted any cloud. Employers hire juniors who understand how servers and networks really work, then teach them their cloud."
+        },
+        {
+            "claim": "You need a bank card to practise on a real cloud.",
+            "truth": false,
+            "explain": "AWS's Free plan says most new customers do not need a payment method, and it cannot charge you; it closes after 6 months or when the credits run out. The IKS labs need no account at all. Be honest with yourself: Azure's and Google's free trials do ask for a card, and an old AWS account is on the Paid plan. That is why Chapter 1 has the Cost Discipline Gate."
+        },
+        {
+            "claim": "A certificate gets you hired.",
+            "truth": false,
+            "explain": "19 of the 64 adverts named a certification, and only 5 required one. AWS itself recommends at least a year of hands-on experience before the Solutions Architect - Associate exam. Certificates can open a door; reviewed projects and clear explanations get offers. Chapter 12 helps you plan Cloud Practitioner (US$100) and Solutions Architect (US$150) honestly, if you choose them."
+        },
+        {
+            "claim": "Writing and explaining are part of a cloud engineer's job.",
+            "truth": true,
+            "explain": "Communication appeared in 58% of the adverts and documentation and runbooks in 45%. In support and operations adverts, 94% asked for troubleshooting and tickets and 65% for communication. That is why every lab in this track ends in a ticket note or a runbook."
+        },
+        {
+            "claim": "Start with Kubernetes: that is where the jobs are.",
+            "truth": false,
+            "explain": "Kubernetes appeared in 19 of the 64 adverts (30%), and only 11 of those required it. The Linux Foundation rates its CKA exam 'Intermediate': it assumes Linux, networking and containers. Learn the foundations, then Docker, then Kubernetes in the DevOps pathway."
+        },
+        {
+            "claim": "Moving to the cloud always saves money.",
+            "truth": false,
+            "explain": "Organisations estimate that 29% of their cloud spend is wasted (Flexera, 2026). The company 37signals spent US$3.2 million on cloud in 2022 and moved seven applications back to its own servers to save money. Cloud saves money when someone watches the bill, and that someone can be you."
+        },
+        {
+            "claim": "There is no cloud in Africa, and personal data may never leave Cameroon.",
+            "truth": false,
+            "explain": "AWS has a region in Cape Town (af-south-1), and Azure and Google have regions in Johannesburg. Cameroon's Law No. 2024/017 asks for prior authorisation from the data protection Authority before personal data is sent abroad: it is a rule to follow, not a ban. Its implementing decree was still pending in March 2026. This is not legal advice; knowing where data lives is part of the job."
+        },
+        {
+            "claim": "Many junior cloud jobs are fully remote, so where you live does not matter.",
+            "truth": false,
+            "explain": "We screened about 270 remote-board listings and about 100 company job boards, and found only 1 worldwide-remote junior cloud advert that qualified. In Cameroon, about 47 IT adverts were screened: 6 qualified and only 2 accepted beginners. Look across Africa (31 of our adverts), at internships and graduate schemes, and apply in French and English."
+        }
+    ],
+    "ladder": [
+        {
+            "key": "rookie",
+            "title": "Cloud Rookie",
+            "years": "Today",
+            "icon": "🌱",
+            "marker": "you",
+            "does": "Learning the basics: Linux commands, how networks carry traffic, what the cloud really is, and the cost and key-safety habits every engineer needs. Asking lots of questions.",
+            "trusted": "Your own practice, the IKS labs and small, guided exercises.",
+            "program": "This is where Chapter 1 begins. Veliswa Boya began on mainframes and learned the cloud step by step. Every senior started somewhere like here."
+        },
+        {
+            "key": "junior",
+            "title": "Junior Cloud Engineer / Cloud Support Associate / Junior DevOps Engineer",
+            "years": "0-2 years",
+            "icon": "🎯",
+            "marker": "finish",
+            "does": "Works tickets and alarms, builds and changes small parts of a client's cloud from a reviewed plan, writes runbooks, joins the on-call rota with a senior beside them, and escalates early.",
+            "trusted": "One ticket, one change or one small environment at a time, with a senior reviewing before it reaches production.",
+            "program": "The program's finish line. By the end you will have reviewed lab work, a pathway (Cloud Ops or DevOps), a squad migration and a portfolio on GitHub. You will also have practised the interview rounds employers use, and planned AWS Cloud Practitioner if you want it."
+        },
+        {
+            "key": "engineer",
+            "title": "Cloud Engineer / Site Reliability Engineer / DevOps Engineer",
+            "years": "2-5 years",
+            "icon": "🛠️",
+            "does": "Owns a client's environment or a pipeline end to end, leads incidents, designs for failure, reviews other people's infrastructure code and talks directly to clients about risk and cost.",
+            "trusted": "A client's production systems and changes, signed with their name.",
+            "program": "Seeds you plant now: the 4-part ticket note in every lab, your pathway chapters (8 to 10) and owning one role in the Migration Weekend in Chapter 11."
+        },
+        {
+            "key": "senior",
+            "title": "Senior Cloud Engineer / Platform Lead / Cloud Architect",
+            "years": "5-10 years",
+            "icon": "🧭",
+            "does": "Designs whole systems for availability, security and cost, sets the standards others build on, leads big migrations and explains trade-offs to directors in plain words.",
+            "trusted": "The architecture a bank, a telco or a hospital depends on, and the growth of other engineers.",
+            "program": "The habits start now: evidence for every claim, cost and safety first, explaining your work on video and reviewing a partner's work kindly."
+        },
+        {
+            "key": "lead",
+            "title": "Head of Cloud Operations / Head of Platform",
+            "years": "10+ years",
+            "icon": "🏛️",
+            "does": "Sets the cloud strategy and budget, answers to clients and leadership for uptime and cost, builds the team and decides which risks the company accepts.",
+            "trusted": "Every client's systems and the people who run them.",
+            "program": "Far ahead, and there is more than one door. Mrs. Ebai runs an Ops Desk. Veliswa Boya became a Senior Developer Advocate who helps builders across Africa. Both started by learning the basics, one week at a time."
+        }
+    ],
+    "ladder_note": "Years are typical, not rules: they vary a lot by company and country, and titles differ (\"Cloud Support Associate\", \"NOC Engineer\", \"Ingénieur Support\", \"Junior SRE\"). In the 64 adverts we read, 41 asked for no experience (or under a year) and 23 for 1-2 years; many other \"junior\" adverts asked for 3 years or more. Many people enter through support, operations, internships or graduate schemes first. What moves people up is proof of skill, the trust they earn and how clearly they explain their work.",
+    "senior": {
+        "linux": "Works on any Linux server without fear: finds the right log in seconds, reads permissions and services at a glance, and changes nothing without a note and a way back.",
+        "windows_server": "Supports Windows servers, Active Directory and Microsoft 365 calmly, and knows how to recover a server that will not boot after a bad update.",
+        "networking": "Reads a network like a map: addresses, routes, DNS and ports, and finds exactly where traffic stops instead of guessing.",
+        "vpc_networking": "Designs cloud networks where the database is private, customers reach only what they should, and nobody needs SSH open to the world.",
+        "aws": "Knows which AWS service fits a problem, what it costs and how it fails, and checks the documentation instead of trusting memory.",
+        "azure": "Translates any AWS design into Azure and back, so a Microsoft-heavy client gets the same quality of work.",
+        "gcp": "Recognises the same ideas under Google Cloud's names and can learn a third cloud in weeks, not months.",
+        "iam": "Gives every person and program only the access it needs, prefers roles to long-lived keys, and reads an AccessDenied error like a sentence.",
+        "compute": "Sizes servers from real metrics, not guesses, and knows when to scale up, scale out or switch it off.",
+        "storage_databases": "Chooses the right storage and database for the data, keeps it encrypted and backed up, and knows what Multi-AZ does and does not protect.",
+        "containers": "Builds small, safe images with no secrets inside, and finds why a container exits in minutes.",
+        "kubernetes": "Runs services on Kubernetes that scale, heal and roll back on their own, and debugs a stuck pod step by step.",
+        "iac_terraform": "Describes whole environments as reviewed code, protects the state file, and reads a plan before every apply.",
+        "config_mgmt": "Patches and configures a fleet with idempotent playbooks, in waves, with a way to roll back.",
+        "cicd": "Builds pipelines that test every change, deploy the same artefact everywhere, use no stored keys and roll back in one step.",
+        "scripting": "Automates the boring, repeated steps with Bash or Python, checks inputs before acting, and reviews every line an AI tool suggests.",
+        "git": "Keeps every change in Git with clear commits and reviewed pull requests, and never lets a secret reach a repository.",
+        "monitoring_observability": "Sets alarms on what customers feel, with a runbook for each one, so the team hears about problems before the client does.",
+        "cloud_security": "Encrypts by default, keeps secrets in a vault, finds public buckets and open ports before attackers do, and knows the first hour after a leaked key.",
+        "cost_finops": "Knows what drives a bill, tags everything with an owner, and turns savings into FCFA decisions a board can make.",
+        "serverless": "Uses functions and queues where they are simpler and cheaper, and knows when a plain server is the better choice.",
+        "backup_dr": "Agrees recovery targets with the client, proves every backup by restoring it, and rehearses disaster recovery before it is needed.",
+        "troubleshooting": "Asks what changed, checks one layer at a time, confirms the fix and writes it down, staying calm while others panic.",
+        "documentation": "Writes ticket notes, runbooks and postmortems that the next person can follow at 2 a.m. without a phone call.",
+        "communication": "Explains an outage, a risk or a bill to a bank director, a doctor or a developer in plain words, in English and French.",
+        "teamwork": "Hands over cleanly, reviews colleagues' work kindly, shares the on-call load and helps new engineers grow.",
+        "problem_solving": "Separates facts from guesses, tests one idea at a time, and says what would change their mind.",
+        "ai_tools": "Uses AI assistants openly to go faster, keeps client data and keys out of them, and never lets them touch production unchecked."
+    }
+}

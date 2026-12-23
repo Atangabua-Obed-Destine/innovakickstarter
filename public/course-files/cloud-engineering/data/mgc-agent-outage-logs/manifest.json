@@ -1,0 +1,55 @@
+{
+ "id": "mgc-agent-outage-logs",
+ "title": "MungoCash agent API: six hours of logs around the 3 November outage",
+ "description": "MungoCash agent API logs from CloudWatch Logs (log groups /mungocash/prod/agent-api, /mungocash/prod/payout-worker and /mungocash/prod/deploy), Tuesday 3 November 2026, 07:00-13:00 UTC (08:00-14:00 WAT). To keep the file small, request lines (the rows with a route) are a 1-in-100 sample: multiply a count of request lines by about 100 to estimate the real number. All other lines (deploys, server starts, warnings, payout batches) are complete. Fictional training data.",
+ "tables": [
+  {
+   "name": "app_logs",
+   "file": "app_logs.csv",
+   "rows": 4003,
+   "description": "Application log lines, UTC, sorted by time.",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Time the line was written (UTC, ISO 8601). WAT (Cameroon) = UTC + 1 hour"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "Which program wrote the line, e.g. agent-api, payout-worker, deploy"
+    },
+    {
+     "name": "level",
+     "type": "TEXT",
+     "description": "DEBUG, INFO, WARN or ERROR"
+    },
+    {
+     "name": "request_id",
+     "type": "TEXT",
+     "description": "Id of the request (empty for lines that are not about one request)"
+    },
+    {
+     "name": "route",
+     "type": "TEXT",
+     "description": "API route, e.g. POST /v1/cashout (empty if not a request)"
+    },
+    {
+     "name": "status",
+     "type": "INTEGER",
+     "description": "HTTP status code sent back (empty if not a request)"
+    },
+    {
+     "name": "latency_ms",
+     "type": "INTEGER",
+     "description": "How long the request took, in milliseconds (empty if not a request)"
+    },
+    {
+     "name": "message",
+     "type": "TEXT",
+     "description": "The text of the log line"
+    }
+   ]
+  }
+ ]
+}

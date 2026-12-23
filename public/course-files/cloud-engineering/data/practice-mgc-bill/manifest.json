@@ -1,0 +1,133 @@
+{
+ "id": "practice-mgc-bill",
+ "title": "Practice: MungoCash November 2026 bill",
+ "description": "Incident Detective. MungoCash (Mungo Mobile) AWS account 777788889999: October and November 2026 cost lines and CloudTrail 20-30 November. Fictional; prices invented.",
+ "tables": [
+  {
+   "name": "billing",
+   "file": "billing.csv",
+   "rows": 55,
+   "description": "MungoCash cost lines, October and November 2026 (one line per resource and usage type per month)",
+   "columns": [
+    {
+     "name": "bill_month",
+     "type": "TEXT",
+     "description": "YYYY-MM"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "AWS product code"
+    },
+    {
+     "name": "usage_type",
+     "type": "TEXT",
+     "description": "what was used; AFS1- means af-south-1 (Cape Town)"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS Region"
+    },
+    {
+     "name": "resource_id",
+     "type": "TEXT",
+     "description": "resource"
+    },
+    {
+     "name": "usage_amount",
+     "type": "REAL",
+     "description": "how much was used, in unit"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Hrs, GB, GB-Mo..."
+    },
+    {
+     "name": "cost_usd",
+     "type": "REAL",
+     "description": "US dollars"
+    },
+    {
+     "name": "cost_fcfa",
+     "type": "INTEGER",
+     "description": "FCFA at a teaching rate of 1 USD = 600 FCFA"
+    },
+    {
+     "name": "tag_owner",
+     "type": "TEXT",
+     "description": "owner tag (empty = untagged)"
+    },
+    {
+     "name": "tag_env",
+     "type": "TEXT",
+     "description": "environment tag"
+    },
+    {
+     "name": "tag_project",
+     "type": "TEXT",
+     "description": "project tag"
+    }
+   ]
+  },
+  {
+   "name": "cloudtrail",
+   "file": "cloudtrail.csv",
+   "rows": 389,
+   "description": "MungoCash API activity, 20-30 November 2026 (UTC)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "user_identity",
+     "type": "TEXT",
+     "description": "IAM user, role or root"
+    },
+    {
+     "name": "event_source",
+     "type": "TEXT",
+     "description": "service, e.g. s3.amazonaws.com"
+    },
+    {
+     "name": "event_name",
+     "type": "TEXT",
+     "description": "API call"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "source address"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "tool that made the call"
+    },
+    {
+     "name": "error_code",
+     "type": "TEXT",
+     "description": "empty when the call worked"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "ARN or name of the resource"
+    }
+   ]
+  }
+ ]
+}

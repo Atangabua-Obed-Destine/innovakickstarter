@@ -1,0 +1,16 @@
+# MySQL 8.4 as a stand-in for Amazon RDS for MySQL (IKS Chapter 6). Needs about 1 GB of free RAM.
+# Start:  docker compose up -d        Stop and delete everything:  docker compose down -v
+services:
+  db:
+    image: mysql:8.4
+    container_name: nkt-rds-standin
+    command: ["--innodb-buffer-pool-size=128M", "--performance-schema=OFF"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: nkt_shop
+    ports:
+      - "127.0.0.1:3306:3306"   # only this laptop can connect, like a database in a private subnet
+    volumes:
+      - nkt-db-data:/var/lib/mysql
+volumes:
+  nkt-db-data:

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# TODO 9: ONE command that removes everything Terraform created:  ./down
+#  - terraform destroy without questions, then show that no nkt-orders-* container is left
+set -euo pipefail

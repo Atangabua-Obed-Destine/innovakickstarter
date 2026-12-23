@@ -1,0 +1,32 @@
+# Ch08 project: monitoring stack for the MungoCash agent API stand-in (training copy).
+# Needs Docker Engine (WSL2) or Docker Desktop. About 500 MB of RAM in total.
+# Everything listens on 127.0.0.1 only. Stop and remove: docker compose down -v
+services:
+  agent-api:
+    image: python:3.13-slim
+    working_dir: /app
+    command: ["python", "app.py"]
+    volumes:
+      - ./agent-api-sim:/app:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./prometheus:/etc/prometheus:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      - agent-api
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus

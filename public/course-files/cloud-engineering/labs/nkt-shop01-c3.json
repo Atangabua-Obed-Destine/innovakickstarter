@@ -1,0 +1,264 @@
+{
+ "id": "nkt-shop01-c3",
+ "version": 2,
+ "title": "nkt-shop01: port inventory before the AWS move",
+ "description": "FICTIONAL. Read-only review of the listening services and host firewall of the Nkwen shop server (ticket SNC-MIG-2026-0007).",
+ "hostname": "nkt-shop01",
+ "user": "trainee",
+ "cwd": "/home/trainee",
+ "now": "2026-11-05T09:00:00Z",
+ "motd": "nkt-shop01 - Nkwen Traders shop and Orders API server, Bamenda HQ. Ubuntu 24.04 LTS. FICTIONAL LAB MACHINE.\nSanaga Cloud support session for SNC-MIG-2026-0007 (read-only). Start with:  cat ticket.txt",
+ "env": {
+  "TZ": "UTC"
+ },
+ "users": [
+  {
+   "name": "root",
+   "uid": 0,
+   "gid": 0,
+   "home": "/root",
+   "shell": "/bin/bash",
+   "gecos": "root"
+  },
+  {
+   "name": "trainee",
+   "uid": 1005,
+   "gid": 1005,
+   "group": "trainee",
+   "groups": [
+    "adm"
+   ],
+   "home": "/home/trainee",
+   "shell": "/bin/bash",
+   "gecos": "Sanaga Cloud remote support"
+  },
+  {
+   "name": "redis",
+   "uid": 113,
+   "gid": 119,
+   "home": "/var/lib/redis",
+   "shell": "/usr/sbin/nologin"
+  },
+  {
+   "name": "prices",
+   "uid": 1010,
+   "gid": 1010,
+   "group": "prices",
+   "home": "/srv/prices",
+   "shell": "/usr/sbin/nologin",
+   "gecos": "branch price-list uploads (FTP)"
+  }
+ ],
+ "groups": [
+  {
+   "name": "adm",
+   "gid": 4,
+   "members": [
+    "trainee"
+   ]
+  }
+ ],
+ "sudoers": {
+  "trainee": [
+   "/usr/bin/ss",
+   "/usr/sbin/ufw status*"
+  ]
+ },
+ "dirs": {
+  "/home/trainee": {
+   "mode": "750",
+   "owner": "trainee",
+   "group": "trainee",
+   "mtime": "2026-11-05T08:41:00Z"
+  }
+ },
+ "files": {
+  "/home/trainee/ticket.txt": {
+   "content": "SNC-MIG-2026-0007  |  Client: Nkwen Traders Ltd. (NKT)  |  Migration prep  |  FICTIONAL\nRequested by: Mrs. Ebai Clarisse, Head of Cloud Operations, 2026-11-05\n\nNkwen moves in two steps: the shop website goes to AWS on Monday 16 November;\nthe Orders API, the tills and MySQL follow early next year.\nBefore we move anything from nkt-shop01 to AWS, I need a PORT INVENTORY:\n  - every service that listens on this server (port, TCP/UDP, program, listening address);\n  - who needs to reach it (internet, branches, analytics office, monitoring, nobody);\n  - what the host firewall (ufw) allows today;\n  - your recommendation for each one in AWS.\nIn Chapter 5 this list becomes our security group rules, so be exact.\nREAD-ONLY: do not change anything on this server.\nMr. Asong's notes about who uses what are in ~/who-uses-what.txt.\n",
+   "mode": "644",
+   "owner": "trainee",
+   "group": "trainee",
+   "mtime": "2026-11-05T08:40:00Z"
+  },
+  "/home/trainee/who-uses-what.txt": {
+   "content": "Who uses what on nkt-shop01 (notes from Mr. Asong Bertrand, Head of Engineering)\n- Customers: the shop and promo pages (https). The Orders API (https) is used by the tills and the mobile app.\n- Branch PCs: upload the weekly price list every Monday with an FTP program (user 'prices').\n- Analytics office (Mrs. Ngum Esther's team, 10.20.20.0/24): reads the MySQL database for reports.\n- Monitoring server nkt-mon01 (10.20.10.50): reads machine metrics.\n- HQ IT: logs in with SSH to administer the server.\n- Redis: used only by the shop itself for sessions and cache.\n- Changed in the last two weeks: FTP switched on again (26 Oct), MySQL opened to the\n  analytics office (28 Oct, NKT-IT-0219), node_exporter installed by Sanaga for monitoring (30 Oct).\n",
+   "mode": "644",
+   "owner": "trainee",
+   "group": "trainee",
+   "mtime": "2026-11-05T08:41:00Z"
+  },
+  "/etc/services": {
+   "content": "# Network services, Internet style (excerpt of /etc/services from Ubuntu 24.04, package netbase)\n# Updated from https://www.iana.org/assignments/service-names-port-numbers/\ntcpmux\t\t1/tcp\t\t\t\t# TCP port service multiplexer\necho\t\t7/tcp\nftp-data\t20/tcp\nftp\t\t21/tcp\nssh\t\t22/tcp\t\t\t\t# SSH Remote Login Protocol\ntelnet\t\t23/tcp\nsmtp\t\t25/tcp\t\tmail\ndomain\t\t53/tcp\t\t\t\t# Domain Name Server\ndomain\t\t53/udp\nbootps\t\t67/udp\nbootpc\t\t68/udp\ntftp\t\t69/udp\nhttp\t\t80/tcp\t\twww\t\t# WorldWideWeb HTTP\nkerberos\t88/tcp\t\tkerberos5 krb5 kerberos-sec\t# Kerberos v5\npop3\t\t110/tcp\t\tpop-3\t\t# POP version 3\nsunrpc\t\t111/tcp\t\tportmapper\t# RPC 4.0 portmapper\nntp\t\t123/udp\t\t\t\t# Network Time Protocol\nnetbios-ssn\t139/tcp\t\t\t\t# NETBIOS session service\nimap2\t\t143/tcp\t\timap\t\t# Interim Mail Access P 2 and 4\nsnmp\t\t161/tcp\t\t\t\t# Simple Net Mgmt Protocol\nsnmp\t\t161/udp\nldap\t\t389/tcp\t\t\t# Lightweight Directory Access Protocol\nhttps\t\t443/tcp\t\t\t\t# http protocol over TLS/SSL\nmicrosoft-ds\t445/tcp\t\t\t\t# Microsoft Naked CIFS\nsubmission\t587/tcp\t\t\t\t# Submission [RFC4409]\nldaps\t\t636/tcp\t\t\t\t# LDAP over SSL\nftps\t\t990/tcp\nimaps\t\t993/tcp\t\t\t\t# IMAP over SSL\npop3s\t\t995/tcp\t\t\t\t# POP-3 over SSL\nopenvpn\t\t1194/tcp\nopenvpn\t\t1194/udp\nms-sql-s\t1433/tcp\t\t\t# Microsoft SQL Server\nmysql\t\t3306/tcp\nms-wbt-server\t3389/tcp\t\t\t# Microsoft Remote Desktop\npostgresql\t5432/tcp\tpostgres\t# PostgreSQL Database\nredis\t\t6379/tcp\nhttp-alt\t8080/tcp\twebcache\t# WWW caching service\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2024-04-22T10:00:00Z"
+  },
+  "/etc/mysql/mysql.conf.d/mysqld.cnf": {
+   "content": "# MySQL server settings (excerpt)\n[mysqld]\nuser\t\t= mysql\n# bind-address\t\t= 127.0.0.1\n# 2026-10-28 opened so the analytics office can read reports directly (ticket NKT-IT-0219)\nbind-address\t\t= 0.0.0.0\nmysqlx-bind-address\t= 127.0.0.1\nport\t\t\t= 3306\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2026-10-28T15:20:00Z"
+  },
+  "/etc/vsftpd.conf": {
+   "content": "# vsftpd for branch price-list uploads (set up 2022 as \"temporary\"; switched on again 2026-10-26)\nlisten=YES\nanonymous_enable=NO\nlocal_enable=YES\nwrite_enable=YES\nchroot_local_user=YES\nssl_enable=NO\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2026-10-26T10:05:00Z"
+  },
+  "/etc/redis/redis.conf": {
+   "content": "# Redis (excerpt)\nbind 127.0.0.1 -::1\nprotected-mode yes\nport 6379\n",
+   "mode": "640",
+   "owner": "redis",
+   "group": "adm",
+   "mtime": "2024-09-10T10:00:00Z"
+  },
+  "/etc/nginx/sites-enabled/shop": {
+   "content": "server {\n    listen 80;\n    listen [::]:80;\n    server_name shop.nkwen.example www.nkwen.example api.nkwen.example promo.nkwen.example;\n    return 301 https://$host$request_uri;\n}\nserver {\n    listen 443 ssl;\n    listen [::]:443 ssl;\n    server_name shop.nkwen.example www.nkwen.example promo.nkwen.example;\n    root /var/www/shop/public;\n    # ... PHP via php8.3-fpm (unix socket /run/php/php8.3-fpm.sock)\n}\nserver {\n    listen 443 ssl;\n    listen [::]:443 ssl;\n    server_name api.nkwen.example;\n    root /var/www/orders-api/public;\n    # ... PHP via php8.3-fpm (unix socket)\n}\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2025-11-02T10:00:00Z"
+  },
+  "/etc/hostname": {
+   "content": "nkt-shop01\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2026-12-01T09:00:00Z"
+  },
+  "/etc/os-release": {
+   "content": "PRETTY_NAME=\"Ubuntu 24.04.3 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nID=ubuntu\n",
+   "mode": "644",
+   "owner": "root",
+   "group": "root",
+   "mtime": "2026-12-01T09:00:00Z"
+  }
+ },
+ "fixtures": {
+  "ss -tulpn": {
+   "output": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*    users:((\"chronyd\",pid=702,fd=5))\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=14))\nudp   UNCONN 0      0              [::1]:323           [::]:*    users:((\"chronyd\",pid=702,fd=6))\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\ntcp   LISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\ntcp   LISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\ntcp   LISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\ntcp   LISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -tulpn)"
+  },
+  "ss -tulnp": {
+   "output": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*    users:((\"chronyd\",pid=702,fd=5))\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=14))\nudp   UNCONN 0      0              [::1]:323           [::]:*    users:((\"chronyd\",pid=702,fd=6))\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\ntcp   LISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\ntcp   LISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\ntcp   LISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\ntcp   LISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -tulnp)"
+  },
+  "ss -tunlp": {
+   "output": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*    users:((\"chronyd\",pid=702,fd=5))\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=14))\nudp   UNCONN 0      0              [::1]:323           [::]:*    users:((\"chronyd\",pid=702,fd=6))\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\ntcp   LISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\ntcp   LISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\ntcp   LISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\ntcp   LISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -tunlp)"
+  },
+  "ss -lntup": {
+   "output": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*    users:((\"chronyd\",pid=702,fd=5))\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=14))\nudp   UNCONN 0      0              [::1]:323           [::]:*    users:((\"chronyd\",pid=702,fd=6))\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\ntcp   LISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\ntcp   LISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\ntcp   LISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\ntcp   LISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -lntup)"
+  },
+  "ss -lntpu": {
+   "output": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*    users:((\"chronyd\",pid=702,fd=5))\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=14))\nudp   UNCONN 0      0              [::1]:323           [::]:*    users:((\"chronyd\",pid=702,fd=6))\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\ntcp   LISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\ntcp   LISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\ntcp   LISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\ntcp   LISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -lntpu)"
+  },
+  "ss -plunt": {
+   "output": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*    users:((\"chronyd\",pid=702,fd=5))\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=14))\nudp   UNCONN 0      0              [::1]:323           [::]:*    users:((\"chronyd\",pid=702,fd=6))\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\ntcp   LISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\ntcp   LISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\ntcp   LISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\ntcp   LISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -plunt)"
+  },
+  "ss -nlptu": {
+   "output": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*    users:((\"chronyd\",pid=702,fd=5))\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=14))\nudp   UNCONN 0      0              [::1]:323           [::]:*    users:((\"chronyd\",pid=702,fd=6))\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\ntcp   LISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\ntcp   LISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\ntcp   LISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\ntcp   LISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -nlptu)"
+  },
+  "ss -ltunp": {
+   "output": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*    users:((\"chronyd\",pid=702,fd=5))\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=14))\nudp   UNCONN 0      0              [::1]:323           [::]:*    users:((\"chronyd\",pid=702,fd=6))\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\ntcp   LISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\ntcp   LISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\ntcp   LISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\ntcp   LISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -ltunp)"
+  },
+  "ss -tlnp": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\nLISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\nLISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\nLISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\nLISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\nLISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -tlnp)"
+  },
+  "ss -tlpn": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\nLISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\nLISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\nLISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\nLISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\nLISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -tlpn)"
+  },
+  "ss -ltnp": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\nLISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\nLISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\nLISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\nLISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\nLISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -ltnp)"
+  },
+  "ss -lntp": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\nLISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\nLISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\nLISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\nLISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\nLISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -lntp)"
+  },
+  "ss -plnt": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\nLISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\nLISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\nLISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\nLISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\nLISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -plnt)"
+  },
+  "ss -nltp": {
+   "output": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=611,fd=15))\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1,fd=3),(\"systemd\",pid=1,fd=88))\nLISTEN 0      32           0.0.0.0:21         0.0.0.0:*    users:((\"vsftpd\",pid=1311,fd=3))\nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=1402,fd=6),(\"nginx\",pid=1401,fd=6),(\"nginx\",pid=1400,fd=6))\nLISTEN 0      511          0.0.0.0:443        0.0.0.0:*    users:((\"nginx\",pid=1402,fd=8),(\"nginx\",pid=1401,fd=8),(\"nginx\",pid=1400,fd=8))\nLISTEN 0      151          0.0.0.0:3306       0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=24))\nLISTEN 0      70         127.0.0.1:33060      0.0.0.0:*    users:((\"mysqld\",pid=1188,fd=21))\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*    users:((\"redis-server\",pid=1093,fd=6))\nLISTEN 0      4096               *:9100             *:*    users:((\"node_exporter\",pid=1240,fd=3))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1,fd=4),(\"systemd\",pid=1,fd=89))\nLISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=1402,fd=7),(\"nginx\",pid=1401,fd=7),(\"nginx\",pid=1400,fd=7))\nLISTEN 0      511             [::]:443           [::]:*    users:((\"nginx\",pid=1402,fd=9),(\"nginx\",pid=1401,fd=9),(\"nginx\",pid=1400,fd=9))\n",
+   "root": true,
+   "denied": "Cannot open netlink socket: Permission denied (program names need root: try sudo ss -nltp)"
+  },
+  "ss -tuln": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*\nudp   UNCONN 0      0              [::1]:323           [::]:*\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\ntcp   LISTEN 0      4096               *:9100             *:*\ntcp   LISTEN 0      4096            [::]:22            [::]:*\ntcp   LISTEN 0      511             [::]:80            [::]:*\ntcp   LISTEN 0      511             [::]:443           [::]:*\n",
+  "ss -tunl": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*\nudp   UNCONN 0      0              [::1]:323           [::]:*\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\ntcp   LISTEN 0      4096               *:9100             *:*\ntcp   LISTEN 0      4096            [::]:22            [::]:*\ntcp   LISTEN 0      511             [::]:80            [::]:*\ntcp   LISTEN 0      511             [::]:443           [::]:*\n",
+  "ss -lntu": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*\nudp   UNCONN 0      0              [::1]:323           [::]:*\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\ntcp   LISTEN 0      4096               *:9100             *:*\ntcp   LISTEN 0      4096            [::]:22            [::]:*\ntcp   LISTEN 0      511             [::]:80            [::]:*\ntcp   LISTEN 0      511             [::]:443           [::]:*\n",
+  "ss -lnut": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*\nudp   UNCONN 0      0              [::1]:323           [::]:*\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\ntcp   LISTEN 0      4096               *:9100             *:*\ntcp   LISTEN 0      4096            [::]:22            [::]:*\ntcp   LISTEN 0      511             [::]:80            [::]:*\ntcp   LISTEN 0      511             [::]:443           [::]:*\n",
+  "ss -ltun": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*\nudp   UNCONN 0      0              [::1]:323           [::]:*\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\ntcp   LISTEN 0      4096               *:9100             *:*\ntcp   LISTEN 0      4096            [::]:22            [::]:*\ntcp   LISTEN 0      511             [::]:80            [::]:*\ntcp   LISTEN 0      511             [::]:443           [::]:*\n",
+  "ss -nltu": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*\nudp   UNCONN 0      0              [::1]:323           [::]:*\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\ntcp   LISTEN 0      4096               *:9100             *:*\ntcp   LISTEN 0      4096            [::]:22            [::]:*\ntcp   LISTEN 0      511             [::]:80            [::]:*\ntcp   LISTEN 0      511             [::]:443           [::]:*\n",
+  "ss -utln": "Netid State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nudp   UNCONN 0      0          127.0.0.1:323        0.0.0.0:*\nudp   UNCONN 0      0      127.0.0.53%lo:53         0.0.0.0:*\nudp   UNCONN 0      0              [::1]:323           [::]:*\ntcp   LISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\ntcp   LISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\ntcp   LISTEN 0      32           0.0.0.0:21         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:80         0.0.0.0:*\ntcp   LISTEN 0      511          0.0.0.0:443        0.0.0.0:*\ntcp   LISTEN 0      151          0.0.0.0:3306       0.0.0.0:*\ntcp   LISTEN 0      70         127.0.0.1:33060      0.0.0.0:*\ntcp   LISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\ntcp   LISTEN 0      4096               *:9100             *:*\ntcp   LISTEN 0      4096            [::]:22            [::]:*\ntcp   LISTEN 0      511             [::]:80            [::]:*\ntcp   LISTEN 0      511             [::]:443           [::]:*\n",
+  "ss -tln": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      32           0.0.0.0:21         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:443        0.0.0.0:*\nLISTEN 0      151          0.0.0.0:3306       0.0.0.0:*\nLISTEN 0      70         127.0.0.1:33060      0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096               *:9100             *:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:80            [::]:*\nLISTEN 0      511             [::]:443           [::]:*\n",
+  "ss -lnt": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      32           0.0.0.0:21         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:443        0.0.0.0:*\nLISTEN 0      151          0.0.0.0:3306       0.0.0.0:*\nLISTEN 0      70         127.0.0.1:33060      0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096               *:9100             *:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:80            [::]:*\nLISTEN 0      511             [::]:443           [::]:*\n",
+  "ss -ltn": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      32           0.0.0.0:21         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:443        0.0.0.0:*\nLISTEN 0      151          0.0.0.0:3306       0.0.0.0:*\nLISTEN 0      70         127.0.0.1:33060      0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096               *:9100             *:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:80            [::]:*\nLISTEN 0      511             [::]:443           [::]:*\n",
+  "ss -ntl": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      32           0.0.0.0:21         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:443        0.0.0.0:*\nLISTEN 0      151          0.0.0.0:3306       0.0.0.0:*\nLISTEN 0      70         127.0.0.1:33060      0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096               *:9100             *:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:80            [::]:*\nLISTEN 0      511             [::]:443           [::]:*\n",
+  "ss -nlt": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      32           0.0.0.0:21         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:443        0.0.0.0:*\nLISTEN 0      151          0.0.0.0:3306       0.0.0.0:*\nLISTEN 0      70         127.0.0.1:33060      0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096               *:9100             *:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:80            [::]:*\nLISTEN 0      511             [::]:443           [::]:*\n",
+  "ss -tnl": "State  Recv-Q Send-Q Local Address:Port  Peer Address:Port\nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*\nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*\nLISTEN 0      32           0.0.0.0:21         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*\nLISTEN 0      511          0.0.0.0:443        0.0.0.0:*\nLISTEN 0      151          0.0.0.0:3306       0.0.0.0:*\nLISTEN 0      70         127.0.0.1:33060      0.0.0.0:*\nLISTEN 0      511        127.0.0.1:6379       0.0.0.0:*\nLISTEN 0      4096               *:9100             *:*\nLISTEN 0      4096            [::]:22            [::]:*\nLISTEN 0      511             [::]:80            [::]:*\nLISTEN 0      511             [::]:443           [::]:*\n",
+  "ss": {
+   "output": "",
+   "err": "Try: ss -tuln   (listening TCP and UDP ports)   or   sudo ss -tulpn   (with program names)",
+   "code": 1
+  },
+  "netstat -tulpn": {
+   "output": "",
+   "err": "Command 'netstat' not found, but can be installed with: apt install net-tools\nUse ss instead: sudo ss -tulpn",
+   "code": 127
+  },
+  "netstat -tlnp": {
+   "output": "",
+   "err": "Command 'netstat' not found, but can be installed with: apt install net-tools\nUse ss instead: sudo ss -tulpn",
+   "code": 127
+  },
+  "ufw status verbose": {
+   "output": "Status: active\nLogging: on (low)\nDefault: deny (incoming), allow (outgoing), deny (routed)\nNew profiles: skip\n\nTo                         Action      From\n--                         ------      ----\n22/tcp                     ALLOW IN    10.20.0.0/16               # admin SSH from Nkwen networks\n80/tcp                     ALLOW IN    Anywhere                   # shop (redirects to 443)\n443/tcp                    ALLOW IN    Anywhere                   # shop + Orders API\n3306/tcp                   ALLOW IN    10.20.20.0/24              # analytics office reads the DB\n9100/tcp                   ALLOW IN    10.20.10.50                # monitoring (node_exporter)\n21/tcp                     ALLOW IN    10.20.0.0/16               # branches upload price lists (FTP)\n80/tcp (v6)                ALLOW IN    Anywhere (v6)              # shop (redirects to 443)\n443/tcp (v6)               ALLOW IN    Anywhere (v6)              # shop + Orders API\n",
+   "root": true,
+   "denied": "ERROR: You need to be root to run this script"
+  },
+  "ufw status": {
+   "output": "Status: active\n\nTo                         Action      From\n--                         ------      ----\n22/tcp                     ALLOW       10.20.0.0/16\n80/tcp                     ALLOW       Anywhere\n443/tcp                    ALLOW       Anywhere\n3306/tcp                   ALLOW       10.20.20.0/24\n9100/tcp                   ALLOW       10.20.10.50\n21/tcp                     ALLOW       10.20.0.0/16\n80/tcp (v6)                ALLOW       Anywhere (v6)\n443/tcp (v6)               ALLOW       Anywhere (v6)\n",
+   "root": true,
+   "denied": "ERROR: You need to be root to run this script"
+  },
+  "ufw status numbered": {
+   "output": "Status: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 22/tcp                     ALLOW IN    10.20.0.0/16\n[ 2] 80/tcp                     ALLOW IN    Anywhere\n[ 3] 443/tcp                    ALLOW IN    Anywhere\n[ 4] 3306/tcp                   ALLOW IN    10.20.20.0/24\n[ 5] 9100/tcp                   ALLOW IN    10.20.10.50\n[ 6] 21/tcp                     ALLOW IN    10.20.0.0/16\n[ 7] 80/tcp (v6)                ALLOW IN    Anywhere (v6)\n[ 8] 443/tcp (v6)               ALLOW IN    Anywhere (v6)\n",
+   "root": true,
+   "denied": "ERROR: You need to be root to run this script"
+  },
+  "ufw": {
+   "output": "",
+   "err": "ERROR: this support account may only read the firewall: sudo ufw status verbose",
+   "code": 1
+  },
+  "systemctl list-units --type=service --state=running": "  UNIT                      LOAD   ACTIVE SUB     DESCRIPTION\n  chrony.service            loaded active running chrony, an NTP client/server\n  cron.service              loaded active running Regular background program processing daemon\n  mysql.service             loaded active running MySQL Community Server\n  nginx.service             loaded active running A high performance web server and a reverse proxy server\n  node_exporter.service     loaded active running Prometheus exporter for machine metrics\n  php8.3-fpm.service        loaded active running The PHP 8.3 FastCGI Process Manager\n  redis-server.service      loaded active running Advanced key-value store\n  rsyslog.service           loaded active running System Logging Service\n  ssh.service               loaded active running OpenBSD Secure Shell server\n  systemd-resolved.service  loaded active running Network Name Resolution\n  vsftpd.service            loaded active running vsftpd FTP server\n\n11 loaded units listed.\n",
+  "systemctl --type=service --state=running": "  UNIT                      LOAD   ACTIVE SUB     DESCRIPTION\n  chrony.service            loaded active running chrony, an NTP client/server\n  cron.service              loaded active running Regular background program processing daemon\n  mysql.service             loaded active running MySQL Community Server\n  nginx.service             loaded active running A high performance web server and a reverse proxy server\n  node_exporter.service     loaded active running Prometheus exporter for machine metrics\n  php8.3-fpm.service        loaded active running The PHP 8.3 FastCGI Process Manager\n  redis-server.service      loaded active running Advanced key-value store\n  rsyslog.service           loaded active running System Logging Service\n  ssh.service               loaded active running OpenBSD Secure Shell server\n  systemd-resolved.service  loaded active running Network Name Resolution\n  vsftpd.service            loaded active running vsftpd FTP server\n\n11 loaded units listed.\n",
+  "systemctl status vsftpd": "● vsftpd.service - vsftpd FTP server\n     Loaded: loaded (/usr/lib/systemd/system/vsftpd.service; enabled; preset: enabled)\n     Active: active (running) since Mon 2026-11-02 05:12:44 UTC; 3 days ago\n   Main PID: 1311 (vsftpd)\n",
+  "ip -br a": "lo               UNKNOWN        127.0.0.1/8 ::1/128\nens18            UP             10.20.10.11/24\n"
+ }
+}

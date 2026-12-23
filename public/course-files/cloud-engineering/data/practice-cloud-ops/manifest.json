@@ -1,0 +1,449 @@
+{
+ "id": "practice-cloud-ops",
+ "title": "Practice: Nkwen Traders and GHEF cloud operations data (Oct-Nov 2026)",
+ "description": "Practice Lab dataset. Nkwen Traders AWS bill, CloudTrail, IAM, security groups and flow logs, plus the GHEF resource list. All times UTC. Fictional.",
+ "tables": [
+  {
+   "name": "billing",
+   "file": "billing.csv",
+   "rows": 46,
+   "description": "Nkwen Traders cost and usage lines, October and November 2026 (one line per resource and usage type per month). Prices are invented for practice.",
+   "columns": [
+    {
+     "name": "bill_month",
+     "type": "TEXT",
+     "description": "YYYY-MM"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "AWS product code, e.g. AmazonEC2"
+    },
+    {
+     "name": "usage_type",
+     "type": "TEXT",
+     "description": "what was used; AFS1- means af-south-1 (Cape Town); no prefix means us-east-1"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS Region"
+    },
+    {
+     "name": "resource_id",
+     "type": "TEXT",
+     "description": "instance, volume, bucket, load balancer..."
+    },
+    {
+     "name": "usage_amount",
+     "type": "REAL",
+     "description": "how much was used, in unit"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Hrs, GB, GB-Mo..."
+    },
+    {
+     "name": "cost_usd",
+     "type": "REAL",
+     "description": "US dollars"
+    },
+    {
+     "name": "cost_fcfa",
+     "type": "INTEGER",
+     "description": "FCFA at a teaching rate of 1 USD = 600 FCFA"
+    },
+    {
+     "name": "tag_owner",
+     "type": "TEXT",
+     "description": "owner tag (empty = untagged)"
+    },
+    {
+     "name": "tag_env",
+     "type": "TEXT",
+     "description": "environment tag"
+    },
+    {
+     "name": "tag_project",
+     "type": "TEXT",
+     "description": "project tag"
+    }
+   ]
+  },
+  {
+   "name": "pricing",
+   "file": "pricing.csv",
+   "rows": 22,
+   "description": "A small INVENTED price list for exercises (not real AWS prices)",
+   "columns": [
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "AWS product code"
+    },
+    {
+     "name": "item",
+     "type": "TEXT",
+     "description": "instance type or item"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "hour, GB, GB-month"
+    },
+    {
+     "name": "usd",
+     "type": "REAL",
+     "description": "price per unit in US dollars"
+    },
+    {
+     "name": "fcfa",
+     "type": "REAL",
+     "description": "price per unit in FCFA (1 USD = 600 FCFA)"
+    },
+    {
+     "name": "model",
+     "type": "TEXT",
+     "description": "on_demand, savings_plan_1y, savings_plan_3y, reserved_1y or spot"
+    }
+   ]
+  },
+  {
+   "name": "cloudtrail",
+   "file": "cloudtrail.csv",
+   "rows": 413,
+   "description": "Nkwen Traders account 444455556666: API activity 24-26 November 2026 (UTC)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "user_identity",
+     "type": "TEXT",
+     "description": "IAM user, role or root"
+    },
+    {
+     "name": "event_source",
+     "type": "TEXT",
+     "description": "service, e.g. ec2.amazonaws.com"
+    },
+    {
+     "name": "event_name",
+     "type": "TEXT",
+     "description": "API call"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "source address"
+    },
+    {
+     "name": "user_agent",
+     "type": "TEXT",
+     "description": "tool that made the call"
+    },
+    {
+     "name": "error_code",
+     "type": "TEXT",
+     "description": "empty when the call worked"
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "ARN of the resource (EC2 ARNs contain the Region)"
+    }
+   ]
+  },
+  {
+   "name": "iam_users",
+   "file": "iam_users.csv",
+   "rows": 14,
+   "description": "Nkwen Traders IAM users on 30 November 2026",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "IAM user name"
+    },
+    {
+     "name": "groups",
+     "type": "TEXT",
+     "description": "groups, separated by ;"
+    },
+    {
+     "name": "mfa",
+     "type": "TEXT",
+     "description": "yes or no"
+    },
+    {
+     "name": "console",
+     "type": "TEXT",
+     "description": "can sign in to the console: yes or no"
+    },
+    {
+     "name": "last_login",
+     "type": "TEXT",
+     "description": "last console sign-in (UTC), empty = never"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "date created"
+    }
+   ]
+  },
+  {
+   "name": "iam_policies",
+   "file": "iam_policies.csv",
+   "rows": 11,
+   "description": "Policies attached to Nkwen groups and users (document_json is the policy text)",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "principal",
+     "type": "TEXT",
+     "description": "group/<name> or user/<name>"
+    },
+    {
+     "name": "policy_name",
+     "type": "TEXT",
+     "description": "policy name"
+    },
+    {
+     "name": "document_json",
+     "type": "TEXT",
+     "description": "the policy document"
+    }
+   ]
+  },
+  {
+   "name": "access_keys",
+   "file": "access_keys.csv",
+   "rows": 10,
+   "description": "Nkwen access keys on 30 November 2026 (masked)",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "user",
+     "type": "TEXT",
+     "description": "IAM user"
+    },
+    {
+     "name": "key_id_masked",
+     "type": "TEXT",
+     "description": "access key id, masked"
+    },
+    {
+     "name": "status",
+     "type": "TEXT",
+     "description": "Active or Inactive"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "date created"
+    },
+    {
+     "name": "last_used",
+     "type": "TEXT",
+     "description": "date last used, empty = never"
+    }
+   ]
+  },
+  {
+   "name": "security_group_rules",
+   "file": "security_group_rules.csv",
+   "rows": 15,
+   "description": "Nkwen security group rules (production and staging)",
+   "columns": [
+    {
+     "name": "account_id",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "sg_id",
+     "type": "TEXT",
+     "description": "security group id"
+    },
+    {
+     "name": "sg_name",
+     "type": "TEXT",
+     "description": "security group name"
+    },
+    {
+     "name": "direction",
+     "type": "TEXT",
+     "description": "inbound or outbound"
+    },
+    {
+     "name": "protocol",
+     "type": "TEXT",
+     "description": "tcp, udp or -1 (all)"
+    },
+    {
+     "name": "port_from",
+     "type": "INTEGER",
+     "description": "first port"
+    },
+    {
+     "name": "port_to",
+     "type": "INTEGER",
+     "description": "last port"
+    },
+    {
+     "name": "source",
+     "type": "TEXT",
+     "description": "CIDR or security group allowed (destination for outbound rules)"
+    },
+    {
+     "name": "description",
+     "type": "TEXT",
+     "description": "rule description"
+    },
+    {
+     "name": "used_90d",
+     "type": "INTEGER",
+     "description": "1 if traffic matched this rule in the last 90 days, else 0"
+    }
+   ]
+  },
+  {
+   "name": "vpc_flow_logs",
+   "file": "vpc_flow_logs.csv",
+   "rows": 781,
+   "description": "Nkwen production VPC 10.120.0.0/16, 26 November 2026 09:00-11:00 UTC (sample)",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "UTC time"
+    },
+    {
+     "name": "interface_id",
+     "type": "TEXT",
+     "description": "network interface"
+    },
+    {
+     "name": "src_addr",
+     "type": "TEXT",
+     "description": "source address"
+    },
+    {
+     "name": "dst_addr",
+     "type": "TEXT",
+     "description": "destination address"
+    },
+    {
+     "name": "src_port",
+     "type": "INTEGER",
+     "description": "source port"
+    },
+    {
+     "name": "dst_port",
+     "type": "INTEGER",
+     "description": "destination port"
+    },
+    {
+     "name": "protocol",
+     "type": "INTEGER",
+     "description": "6 = TCP, 17 = UDP"
+    },
+    {
+     "name": "packets",
+     "type": "INTEGER",
+     "description": "packets"
+    },
+    {
+     "name": "bytes",
+     "type": "INTEGER",
+     "description": "bytes"
+    },
+    {
+     "name": "action",
+     "type": "TEXT",
+     "description": "ACCEPT or REJECT"
+    }
+   ]
+  },
+  {
+   "name": "cloud_resources",
+   "file": "cloud_resources.csv",
+   "rows": 15,
+   "description": "Grassfields Foundation (GHEF) AWS account 111122223333: resource inventory, 30 November 2026",
+   "columns": [
+    {
+     "name": "account",
+     "type": "TEXT",
+     "description": "AWS account"
+    },
+    {
+     "name": "service",
+     "type": "TEXT",
+     "description": "s3, ec2, ebs, rds..."
+    },
+    {
+     "name": "resource",
+     "type": "TEXT",
+     "description": "resource name or id"
+    },
+    {
+     "name": "region",
+     "type": "TEXT",
+     "description": "AWS Region"
+    },
+    {
+     "name": "public",
+     "type": "TEXT",
+     "description": "reachable from the internet: yes or no"
+    },
+    {
+     "name": "encrypted",
+     "type": "TEXT",
+     "description": "encrypted at rest: yes, no or n/a"
+    },
+    {
+     "name": "tags",
+     "type": "TEXT",
+     "description": "key=value pairs separated by ;"
+    },
+    {
+     "name": "owner",
+     "type": "TEXT",
+     "description": "person responsible (empty = unknown)"
+    },
+    {
+     "name": "created",
+     "type": "TEXT",
+     "description": "date created"
+    }
+   ]
+  }
+ ]
+}

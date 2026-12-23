@@ -1,0 +1,19 @@
+# A door into your local cluster, so the load test reaches ALL pods. The next lessons explain Ingress.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: agent-api
+  namespace: mungocash
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: agents.mungocash.example
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: agent-api
+                port:
+                  name: http

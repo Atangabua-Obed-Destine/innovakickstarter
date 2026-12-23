@@ -235,7 +235,7 @@
                     </div>
                     <p class="mt-5 text-stone-600">{{ $track['story'] }}</p>
                     <div class="mt-5">
-                        <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">{{ $track['slug'] === 'cloud-engineering' ? 'You will work on' : 'Choose your direction' }}</p>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-stone-400">Choose your direction</p>
                         <ul class="mt-2 flex flex-wrap gap-2">
                             @foreach($track['pathways'] as $p)
                                 <li class="rounded-full px-3 py-1 text-xs font-semibold {{ $t['chip'] }}">{{ $p }}</li>

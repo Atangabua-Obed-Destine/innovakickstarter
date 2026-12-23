@@ -1,0 +1,47 @@
+# Nkwen Orders API stack (training copy): MySQL + the API + nginx.
+# Finish the TODOs, then check the file with:  docker compose config --quiet   (no output = valid)
+# Start: docker compose up -d --build     Stop and remove: docker compose down
+name: nkt-orders
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: nkt_orders
+      MYSQL_USER: orders_app
+      MYSQL_PASSWORD_FILE: /run/secrets/db_password
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+    secrets: [db_password, db_root_password]
+    volumes:
+      # TODO 1: keep the database files in a NAMED volume called db-data (mounted at /var/lib/mysql).
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  # TODO 2: add the "api" service.
+  #   - build it from the ./orders-api folder and name the image nkt/orders-api:1.4.0
+  #   - give it DB_HOST (the service NAME of the database), DB_NAME, DB_USER and APP_ENV
+  #   - give it the db_password secret and set DB_PASSWORD_FILE to /run/secrets/db_password
+  #   - start it only when the db service is HEALTHY (depends_on with a condition)
+  #   - do NOT publish its port: only nginx talks to it
+
+  # TODO 3: add the "web" service.
+  #   - image nginx:1.30-alpine
+  #   - publish container port 80 on 127.0.0.1:8080 of your laptop (local only)
+  #   - mount ./nginx/default.conf at /etc/nginx/conf.d/default.conf, read-only
+  #   - start it when the api service is healthy
+
+  # Every service above should have:  restart: unless-stopped
+
+# TODO 4: declare the named volume db-data here.
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+  db_root_password:
+    file: ./secrets/db_root_password.txt

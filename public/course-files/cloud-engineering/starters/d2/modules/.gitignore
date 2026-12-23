@@ -1,0 +1,7 @@
+# Terraform: never commit these
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tflock
+tfplan
+crash.log

@@ -1,0 +1,21 @@
+RAW NOTES - phone call, written fast during the call (Ops Desk trainee, Sanaga Cloud)
+-------------------------------------------------------------------------------------
+call 10h05 tuesday - Grassfields foundation (GHEF) - Mr Ewane Paul (their volunteer IT lead)
+his email: paul.ewane@ghef.example
+
+- AWS bill for october is "double"!! 335 dollars and something. september was about 160.
+- board meeting on thursday, Ms Manka’a (programme director) must explain the bill
+- he thinks Sanaga made a mistake, or AWS overcharged. he is angry.
+- our fault probably, we set up their moodle server last year
+- prob the NAT thing again
+- he says somebody "tested a big server in ireland" in october?? not sure who
+- he read me the access key from an email he sent last month to a new volunteer,
+  so the volunteer could "help with the server" from his own laptop:
+      AKIAIOSFODNN7EXAMPLE
+      wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+- their account 111122223333, regions cape town + paris
+- he wants an answer TODAY. asked if we can "just switch everything off"
+- I said yes we will switch it all off (??)
+- TODO check billing
+- TODO tell somebody
+- urgent!!!

@@ -1,0 +1,11 @@
+# Three steps for the job "plan" of pipeline.yml. Keep your own checkout, setup-terraform and init steps before them.
+      - name: Terraform plan
+        working-directory: infra
+        run: terraform plan -input=false -var-file=weekend.tfvars -var "api_image=${{ env.API_IMAGE }}" -out=tfplan
+      - name: Write the plan as JSON
+        working-directory: infra
+        # setup-terraform adds a wrapper that can put extra text in the output: set terraform_wrapper: false in that step
+        run: terraform show -json tfplan > plan.json
+      - name: Plan guard
+        run: python tools/plan_guard.py infra/plan.json
+# plan.json can hold secrets in plain text. Do not upload it as an artifact, and add tfplan and plan.json to .gitignore.

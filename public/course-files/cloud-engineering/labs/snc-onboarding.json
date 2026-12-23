@@ -1,0 +1,181 @@
+{
+ "id": "snc-onboarding",
+ "version": 1,
+ "title": "Sanaga Cloud: the Ops Desk jump box",
+ "description": "Your first login to snc-jump01, the Sanaga Cloud Ops Desk jump box (fictional). Find the runbook, verify a download, search the handbook and check which AWS identity the box uses.",
+ "hostname": "snc-jump01",
+ "user": "trainee",
+ "cwd": "/home/trainee",
+ "now": "2026-11-02T08:15:00Z",
+ "motd": "Sanaga Cloud Services - Ops Desk jump box snc-jump01 (Elig-Essono, Yaoundé)\nAuthorised staff and trainees only. Every command on this machine is logged.\nThis is a training copy in your browser: it reaches no real network and no real AWS account.\n\nStart here:  cat README.txt",
+ "env": {
+  "AWS_PROFILE": "snc-sandbox",
+  "TZ": "UTC"
+ },
+ "users": [
+  {
+   "name": "trainee",
+   "uid": 1007,
+   "groups": [
+    "opsdesk"
+   ],
+   "gecos": "Ops Desk trainee"
+  },
+  {
+   "name": "p.ngwa",
+   "uid": 1001,
+   "groups": [
+    "opsdesk",
+    "sudo"
+   ],
+   "gecos": "Ngwa Precious"
+  },
+  {
+   "name": "t.herve",
+   "uid": 1002,
+   "groups": [
+    "opsdesk",
+    "sudo"
+   ],
+   "gecos": "Tchamba Hervé"
+  }
+ ],
+ "groups": [
+  {
+   "name": "opsdesk",
+   "gid": 2001,
+   "members": [
+    "trainee",
+    "p.ngwa",
+    "t.herve"
+   ]
+  }
+ ],
+ "sudoers": {},
+ "dirs": {
+  "/home/trainee/.runbooks": {
+   "mode": "750",
+   "owner": "trainee",
+   "group": "trainee",
+   "mtime": "2026-10-30T14:20:00Z"
+  },
+  "/home/trainee/.aws": {
+   "mode": "700",
+   "owner": "trainee",
+   "group": "trainee",
+   "mtime": "2026-10-30T14:00:00Z"
+  }
+ },
+ "files": {
+  "/home/trainee/README.txt": {
+   "mtime": "2026-10-30T15:00:00Z",
+   "sealed": "IsfkLsIsIybK+Wn3IcDmyK/gUvoV0wMgekk7JgB6lG8btJDaFbdbk7v1ts2Z2iJICmNCW1H3BFY0xjf1trYP/20RVzBbimZX+jl+9rEzy0+ifRJK8te9phU/ZGGB5B1q32bQldt6R1tr7pnyJ0ZaIZHcg4iBsj4ozY8dDytMztTTA/G/sr0aBz0O2qXP5abeBOhAhEm9vMx3dsZnGyYE+QmegxbNvdQ+nQG5DcQyQlopl2jw2zfLXL0hvXMA6++yV/8u7oQuw7PzT19Sa5aJFVJubHDMV6iyYuCZYCYUesmLED4q70OC6R4rP8iLBZpsIWlMeUW+xcZkONDDf2+BQAP6CDE4nW7k9GcOsBJL4oxA7zNjKYT0XSkGiSHoHQYuCaPy1QSqo4Mhgd8V5227ytFP+RqSEF+wfYFdpq2r6d41xn0nVPyakThcCV6l9+5ccxF9YLsuW8pBPdD/A2w5udzmV/IJkVEMWeVTRWauw/J2CZRFlKK+H5e7+2IpV+s/xy2y9DHZZlB4Z8OWzb3fxD+4nOaUUli6DO9h7lzqp4S+1xZ5FudIySZ9tDJOwum4wvlz52Q6V6bxSS6X59LYh9VnEqrh9y8neYyQeN7D4f8+3DZiJBYvqjbbqw/jEhXw3ylR/ZTM9C4z5yUFClFoZtKI9LCodYvNMkslzmiKvvu6/Hiy0d1uh64BN330w6wiAqZhMisKVVLlbRotE89YUNlGCWHosAaiUTYQvcB421pgbcfBgz4GhEQ7MsmDoMm6kksxNmsnBLv2EiHn9kWN6jPYZj5Fepg2BBR+J+Ik3zUfkXWh0Zhym/TtMVqhRRrhEVK8bZMb4GDG2ISXi2MpdnxDwfzRSu3HJPsIKicRDIG7lbBvh0WTIBXsYMG4Qm1xMn/tR1jqmXvVxwAaGXGsdtcuHG0fScwgQDmrEonU5De1YGYsrHA1bAyHfekMSz83EqtNFJHAp3zb1A1O5dXgSu/N3j3KnSi76bvOO9VbF0Of/y1dge4wt/hXQ0dTbyCBrDT/rIw99yT3zyI3U5cSD/dNqltFYCXAV03lXMJmA+UNM1EgN3u0ZkflzqH95OgXWk14WujD6V9HB1SP3RYBeagkTKsOCLzzLPvkOlmPo8stooqCw4SrF8gbNxASOSVKVi/kD4ue3dDBE+EPPj/Q5FemWaINayErFaexQgNi5YTZQVvaT9gu/6mNjX0LCVkDmHAN+VVvVaI12eyQhTtQzcdcGvoP/TFybuTo1RWa3n2UYUpyNk8YUA9zjBzHOl2Du0txc1Qwg1+kpgP44B5WhQQtPYkW1YUSXFbpocpMzJAddY1uhhsns9dy8/9Z+oCBxzTzSnflH5fOMDzqL7TuJ1Z7YzCXJeNS1sJS6M7wqE24v9OARNso/ubrHvTyDynr3X68zUVa05DLANNnK/nqtseikufZ67fPpA0aQ0ycpY+Lz+0ZYCMwVVQ0/ge1LDhJAcgzhpWxoKWgaFni0uhfVsI/q/cjhTf1J/xPiO5a90oxYTXOnq0GsbGwDEv05aBAc0t66+hAVJSBFX5jJr83J025JgngUG/9KAPrJPOuoAs7L31vmI3XNGm9n3aRnjCjjHa7FWWV/PZ1yqK4I1PCBcE/ST87yHn36/CLQJiLbVX4SPBpg5QKgAACDClB1TgMxGCGJumFARHPXOfO86w="
+  },
+  "/home/trainee/.runbooks/RB-000-first-login.md": {
+   "mtime": "2026-10-30T14:20:00Z",
+   "sealed": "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"
+  },
+  "/home/trainee/.runbooks/RB-014-disk-almost-full.md": {
+   "content": "# RB-014: Disk almost full on a Linux server (draft)\n\nStatus: DRAFT. Ms. Ngwa will finish it after the Nkwen shop incident review.\nSteps will cover: df -h, du -sh, finding old logs, logrotate, and the\nticket note. Do not use this draft on a client server yet.\n",
+   "mtime": "2026-10-28T09:00:00Z"
+  },
+  "/home/trainee/downloads/snc-opskit-1.4.2.tar.gz.sha256": {
+   "content": "872a699885485e2179c28f4d53db944834b644f9311e557c8aa434e8fd153afe  snc-opskit-1.4.2.tar.gz\n",
+   "mtime": "2026-10-29T08:00:00Z"
+  },
+  "/home/trainee/downloads/mirror-a/snc-opskit-1.4.2.tar.gz": {
+   "base64": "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",
+   "mtime": "2026-10-29T08:05:00Z"
+  },
+  "/home/trainee/downloads/mirror-b/snc-opskit-1.4.2.tar.gz": {
+   "base64": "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",
+   "mtime": "2026-10-29T08:05:00Z"
+  },
+  "/home/trainee/downloads/mirror-c/snc-opskit-1.4.2.tar.gz": {
+   "base64": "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",
+   "mtime": "2026-10-29T08:05:00Z"
+  },
+  "/home/trainee/handbook/01-welcome.md": {
+   "content": "# 01. Welcome to the Ops Desk\n\nThe Ops Desk watches our clients' systems day and night: Nkwen Traders,\nMungoCash, Mbengwi Savings Bank, Bamenda Hillside Hospital and the\nGrassfields Foundation. We answer tickets, fix what breaks, and write\ndown what we did.\n\nOur three rules:\n1. If it is not in the ticket, it did not happen.\n2. Cost and credentials are everybody's job.\n3. Ask early. A question costs nothing; a guess can cost a client.\n"
+  },
+  "/home/trainee/handbook/02-priorities.md": {
+   "content": "# 02. Ticket priorities\n\n| Priority | Meaning | Example | First reply |\n|---|---|---|---|\n| P1 | A client's production service is down or losing data | The Nkwen online shop shows errors to all customers | 15 minutes |\n| P2 | Production is slow or partly broken; a security or cost alarm | One branch cannot reach the Orders API; a budget alert | 1 hour |\n| P3 | A problem with a work-around; a request with a date | A new staff member needs read access next week | 1 working day |\n| P4 | A question or a small improvement | \"Can we tag our test servers?\" | 3 working days |\n\nWhen you are not sure, choose the higher priority and say why.\n"
+  },
+  "/home/trainee/handbook/03-ticket-format.md": {
+   "content": "# 03. The Sanaga ticket note\n\nTicket | Client | Priority (P1-P4) | Status | Summary (1 line)\nTimeline (UTC) | What I checked | Finding (confirmed vs likely)\nFix / action | How I confirmed it | Next steps (who, by when)\n\n- Times are UTC, like 2026-11-02T08:15Z. Cameroon (WAT) is UTC+1 all year.\n- Facts and guesses are separate: \"confirmed\" or \"likely\".\n- No blame. Client words, not jargon.\n- End graded work with: What I did / What I found / What it means / What I'd do next.\n"
+  },
+  "/home/trainee/handbook/04-cost-and-credentials.md": {
+   "sealed": "VoK4eYNhBWnN4mniJ8Hm+LzrV/gahykteU9VDAp8gj0m8YveTOUPgPr6t9qbm1wBUjBfFAm5Vh57mG/o+f5csXwMGWIL0jQEoiQzqvV9zFL+YEwbpo/u7wQiCj3ljy5jmjWfjogjW0Amyfm2ZBYmf9KX14KB9B4q248gBS0HjMvPAuWl8KUKTjcI2pDP7a/fYexbgkS6vJZLcMB9G27nJ0jR/XeEo4EwglKvEZxiTlspi2/giXavC7Nsk34NovOyEOIp5YpB56G0eBpBb8GLH0d9bHjME/y9LueScnUPOsmoFDQ1tl+P8hVGaNTEAt9uMGQNbkz5qps+OOffYH6QSFCkQTU6kCa2/mET5Q9f6d8T8zR0fdr5WTpDiWDwXk0FO4T+kgSwotQljpZH8gi5wZxA+RiXXlWmL8ESpau67JJev0FkAe3WgiJaH1isqowBO0UTbaw4CYxeKdGrEi0rvI+pFMYDkEkMQexFHiq2zaJACI5GnvC+UI+n+2YxEvglhCGo9yiYal0ecoyKg7vFin75kerVURz7Ge988x/yqp/luFJjFvIA2zEvuCQAxemylrAl7yApUKHxBmiX59LAyNBgULLh92QDRILuHeXOvJ4rwzgDSwg482TarQz4XRLmniNG/JTM6S4wsj8CC1E3KJaL+r+4eY+ML0Al3nPT7K+69nv3hd5th+oQLTberPxxAsIkYWBscFngKUBPfKxWXMheDSPtsRXrXHkGrY5820crOdTOjnAFjlt3KtbM5c26gVYxMXcrB7v5HXO0oiLMsxzbYDECLcJJNhVpdNkL2H0+mlmohIVxkOWM"
+  },
+  "/home/trainee/handbook/05-escalation.md": {
+   "content": "# 05. Escalation\n\n| Situation | Who | How |\n|---|---|---|\n| Any P1 | Ops Desk Lead (Ms. Ngwa Precious) | Phone, then the ticket |\n| Cost alarm on a client account | Mrs. Fomba Lizette (FinOps) | Ticket + message |\n| Possible security incident | Ops Desk Lead, who calls Wouri Shield | Never investigate alone |\n| You are stuck for 30 minutes | Your mentor, Mr. Tchamba Hervé | Ticket comment |\n"
+  },
+  "/home/trainee/handbook/06-redaction.md": {
+   "content": "# 06. Redaction\n\nBefore you send a ticket, a screenshot or a video, remove:\n- access keys, secret keys, passwords, tokens;\n- full phone numbers (write 2376XXXX3456);\n- real account numbers of client accounts in public places;\n- personal data of a client's customers.\n"
+  },
+  "/home/trainee/tickets/template.md": {
+   "content": "# Ticket note SNC-OPS-2026-____\n\n| Field | Value |\n|---|---|\n| Ticket | SNC-OPS-2026-____ |\n| Client | |\n| Priority | P1 / P2 / P3 / P4 (and why) |\n| Status | Open / Waiting / Resolved |\n| Summary (1 line) | |\n\n## Timeline (UTC)\n| Time (UTC) | What happened |\n|---|---|\n| 2026-__-__T__:__Z | |\n\n## What I checked\n(One line per check: the command or query, and what it showed.)\n\n## Finding\n- Confirmed:\n- Likely:\n\n## Fix / action\n\n## How I confirmed it\n\n## Next steps (who, by when)\n\n## 4-part explanation\n- What I did:\n- What I found:\n- What it means:\n- What I'd do next:\n"
+  },
+  "/home/trainee/.aws/config": {
+   "content": "[profile snc-sandbox]\nsso_session = sanaga\nsso_account_id = 123456789012\nsso_role_name = OpsDeskTrainee\nregion = af-south-1\noutput = json\n\n[sso-session sanaga]\nsso_start_url = https://sso.sanagacloud.example/start\nsso_region = af-south-1\nsso_registration_scopes = sso:account:access\n",
+   "mode": "600",
+   "mtime": "2026-10-30T14:00:00Z"
+  },
+  "/home/trainee/.bash_logout": {
+   "content": "# ~/.bash_logout: executed by bash(1) when login shell exits.\n"
+  },
+  "/etc/motd": {
+   "content": ""
+  }
+ },
+ "fixtures": {
+  "aws": {
+   "output": "",
+   "err": "usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]\nTo see help text, you can run:\n\n  aws help\n  aws <command> help\n  aws <command> <subcommand> help\n\naws: error: the following arguments are required: command\n\n(Lab note: this lab copy answers only the commands listed by 'aws help'.)",
+   "code": 252
+  },
+  "aws help": "AWS CLI (lab copy). In this lab the AWS CLI answers only a few commands, with\ncanned output recorded on the real jump box:\n\n  aws --version\n  aws sts get-caller-identity        (also with --output table, or --query Account --output text)\n  aws configure list\n  aws configure get region\n  aws ec2 describe-instances\n  aws s3 ls\n  aws s3 ls s3://snc-ops-runbooks-123456789012/\n\nNothing here reaches a real AWS account.",
+  "aws --version": "aws-cli/2.22.35 Python/3.12.6 Linux/6.8.0-1018-aws exe/x86_64.ubuntu.24",
+  "aws sts get-caller-identity": "{\n    \"UserId\": \"AROA3XFRBF23EXAMPLE:trainee\",\n    \"Account\": \"123456789012\",\n    \"Arn\": \"arn:aws:sts::123456789012:assumed-role/AWSReservedSSO_OpsDeskTrainee_5f3c1a9e2b7d4c60/trainee\"\n}",
+  "aws sts get-caller-identity --output json": "{\n    \"UserId\": \"AROA3XFRBF23EXAMPLE:trainee\",\n    \"Account\": \"123456789012\",\n    \"Arn\": \"arn:aws:sts::123456789012:assumed-role/AWSReservedSSO_OpsDeskTrainee_5f3c1a9e2b7d4c60/trainee\"\n}",
+  "aws sts get-caller-identity --profile snc-sandbox": "{\n    \"UserId\": \"AROA3XFRBF23EXAMPLE:trainee\",\n    \"Account\": \"123456789012\",\n    \"Arn\": \"arn:aws:sts::123456789012:assumed-role/AWSReservedSSO_OpsDeskTrainee_5f3c1a9e2b7d4c60/trainee\"\n}",
+  "aws sts get-caller-identity --output table": "----------------------------------------------------------------------------------------------------------------------------------------------------\n|                                                                GetCallerIdentity                                                                 |\n+----------------+-------------------------------------------------------------------------------------------------+-------------------------------+\n|    Account     |                                               Arn                                               |             UserId            |\n+----------------+-------------------------------------------------------------------------------------------------+-------------------------------+\n|  123456789012  |  arn:aws:sts::123456789012:assumed-role/AWSReservedSSO_OpsDeskTrainee_5f3c1a9e2b7d4c60/trainee  |  AROA3XFRBF23EXAMPLE:trainee  |\n+----------------+-------------------------------------------------------------------------------------------------+-------------------------------+",
+  "aws sts get-caller-identity --query Account --output text": "123456789012",
+  "aws sts get-caller-identity --query Account": "\"123456789012\"",
+  "aws configure list": "      Name                    Value             Type    Location\n      ----                    -----             ----    --------\n   profile              snc-sandbox              env    ['AWS_PROFILE', 'AWS_DEFAULT_PROFILE']\naccess_key     ****************MPLE              sso\nsecret_key     ****************EKEY              sso\n    region               af-south-1      config-file    ~/.aws/config",
+  "aws configure list --profile snc-sandbox": "      Name                    Value             Type    Location\n      ----                    -----             ----    --------\n   profile              snc-sandbox              env    ['AWS_PROFILE', 'AWS_DEFAULT_PROFILE']\naccess_key     ****************MPLE              sso\nsecret_key     ****************EKEY              sso\n    region               af-south-1      config-file    ~/.aws/config",
+  "aws configure get region": "af-south-1",
+  "aws configure get region --profile snc-sandbox": "af-south-1",
+  "aws ec2 describe-instances": {
+   "output": "",
+   "err": "An error occurred (UnauthorizedOperation) when calling the DescribeInstances operation: You are not authorized to perform this operation. User: arn:aws:sts::123456789012:assumed-role/AWSReservedSSO_OpsDeskTrainee_5f3c1a9e2b7d4c60/trainee is not authorized to perform: ec2:DescribeInstances because no identity-based policy allows the ec2:DescribeInstances action",
+   "code": 254
+  },
+  "aws ec2 describe-instances --output table": {
+   "output": "",
+   "err": "An error occurred (UnauthorizedOperation) when calling the DescribeInstances operation: You are not authorized to perform this operation. User: arn:aws:sts::123456789012:assumed-role/AWSReservedSSO_OpsDeskTrainee_5f3c1a9e2b7d4c60/trainee is not authorized to perform: ec2:DescribeInstances because no identity-based policy allows the ec2:DescribeInstances action",
+   "code": 254
+  },
+  "aws s3 ls": {
+   "output": "",
+   "err": "An error occurred (AccessDenied) when calling the ListBuckets operation: User: arn:aws:sts::123456789012:assumed-role/AWSReservedSSO_OpsDeskTrainee_5f3c1a9e2b7d4c60/trainee is not authorized to perform: s3:ListAllMyBuckets because no identity-based policy allows the s3:ListAllMyBuckets action",
+   "code": 254
+  },
+  "aws s3 ls s3://snc-ops-runbooks-123456789012": {
+   "output": "                           PRE runbooks/",
+   "code": 0
+  },
+  "aws s3 ls s3://snc-ops-runbooks-123456789012/": {
+   "output": "                           PRE runbooks/",
+   "code": 0
+  },
+  "aws s3 ls s3://snc-ops-runbooks-123456789012/runbooks/": "2026-10-30 14:20:11       1931 RB-000-first-login.md\n2026-10-28 09:00:03        248 RB-014-disk-almost-full.md\n2026-09-16 11:42:57       2210 RB-020-budget-alert.md",
+  "aws sso login": "Your SSO session for \"sanaga\" is still valid until 2026-11-02T16:15:00Z. Nothing to do.",
+  "aws configure": {
+   "output": "",
+   "err": "This jump box uses AWS IAM Identity Center (SSO). Do not type access keys here. See RB-000.",
+   "code": 1
+  },
+  "uptime": " 08:15:00 up 12 days,  3:02,  1 user,  load average: 0.04, 0.03, 0.00"
+ }
+}

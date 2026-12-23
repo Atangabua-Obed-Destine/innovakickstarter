@@ -1,0 +1,17 @@
+account_id,sg_id,sg_name,direction,protocol,port_from,port_to,source,description,used_90d
+111122223333,sg-0ghefapp,ghef-app01-web,inbound,tcp,443,443,0.0.0.0/0,HTTPS for the registry app,1
+111122223333,sg-0ghefapp,ghef-app01-web,inbound,tcp,3389,3389,0.0.0.0/0,RDP temp,1
+111122223333,sg-0ghefapp,ghef-app01-web,outbound,all,,,0.0.0.0/0,,1
+111122223333,sg-0ghefdb,ghef-registry-db,inbound,tcp,3306,3306,sg-0ghefapp,MySQL from the app,1
+111122223333,sg-0ghefdb,ghef-registry-db,inbound,tcp,3306,3306,sg-0d7b2e4f6a8c1e359,MySQL from staging,1
+111122223333,sg-0ghefdb,ghef-registry-db,inbound,tcp,3306,3306,203.0.113.70/32,Paul laptop office,0
+111122223333,sg-0a3c5e7f9b1d2e468,ghef-moodle01-web,inbound,tcp,80,80,0.0.0.0/0,Moodle HTTP,1
+111122223333,sg-0a3c5e7f9b1d2e468,ghef-moodle01-web,inbound,tcp,22,22,0.0.0.0/0,,1
+111122223333,sg-0a3c5e7f9b1d2e468,ghef-moodle01-web,outbound,all,,,0.0.0.0/0,,1
+111122223333,sg-0f1e3d5c7b9a2e684,launch-wizard-1,inbound,tcp,22,22,0.0.0.0/0,launch-wizard-1 created 2026-11-02,1
+111122223333,sg-0f1e3d5c7b9a2e684,launch-wizard-1,inbound,tcp,8888,8888,0.0.0.0/0,jupyter,1
+111122223333,sg-0f1e3d5c7b9a2e684,launch-wizard-1,outbound,all,,,0.0.0.0/0,,1
+111122223333,sg-0d7b2e4f6a8c1e359,ghef-staging01,inbound,tcp,443,443,203.0.113.70/32,HTTPS from the Yaounde office,1
+111122223333,sg-0d7b2e4f6a8c1e359,ghef-staging01,inbound,tcp,3389,3389,203.0.113.70/32,RDP from the Yaounde office,1
+111122223333,sg-0d7b2e4f6a8c1e359,ghef-staging01,outbound,all,,,0.0.0.0/0,,1
+111122223333,sg-0b9d1f3a5c7e2b468,old-test,inbound,tcp,0,65535,0.0.0.0/0,open for test,0

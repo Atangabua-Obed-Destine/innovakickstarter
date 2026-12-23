@@ -1,0 +1,169 @@
+ts,account_id,user_identity,event_source,event_name,src_ip,user_agent,error_code,resource
+2026-12-08T07:27:31Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4145.pdf
+2026-12-08T07:31:04Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4193.pdf
+2026-12-08T07:43:36Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4137.pdf
+2026-12-08T08:00:19Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4387.pdf
+2026-12-08T08:20:16Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4366.pdf
+2026-12-08T08:31:15Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4297.pdf
+2026-12-08T08:37:07Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4244.pdf
+2026-12-08T08:55:12Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4152.pdf
+2026-12-08T09:00:50Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4169.pdf
+2026-12-08T09:01:02Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4302.pdf
+2026-12-08T09:24:07Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4183.pdf
+2026-12-08T09:31:32Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4205.pdf
+2026-12-08T09:59:17Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4361.pdf
+2026-12-08T10:09:31Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4380.pdf
+2026-12-08T10:18:14Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4194.pdf
+2026-12-08T10:22:22Z,444455556666,b.asong,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4321.pdf
+2026-12-08T10:40:41Z,444455556666,m.ayuk,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4188.pdf
+2026-12-08T10:45:44Z,444455556666,b.asong,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4325.pdf
+2026-12-08T11:21:45Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4194.pdf
+2026-12-08T11:24:34Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4284.pdf
+2026-12-08T12:06:59Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4285.pdf
+2026-12-08T12:27:30Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4179.pdf
+2026-12-08T13:17:15Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4369.pdf
+2026-12-08T13:36:54Z,444455556666,b.asong,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4191.pdf
+2026-12-08T14:04:39Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4141.pdf
+2026-12-08T14:23:02Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4361.pdf
+2026-12-08T14:30:06Z,444455556666,b.asong,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4334.pdf
+2026-12-08T14:53:42Z,444455556666,m.ayuk,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4309.pdf
+2026-12-08T16:03:24Z,444455556666,b.asong,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4104.pdf
+2026-12-08T16:36:48Z,444455556666,b.asong,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4394.pdf
+2026-12-08T16:43:37Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4133.pdf
+2026-12-08T17:21:44Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4385.pdf
+2026-12-08T17:26:07Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4309.pdf
+2026-12-09T07:06:11Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4237.pdf
+2026-12-09T08:03:35Z,444455556666,m.ayuk,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4218.pdf
+2026-12-09T08:20:50Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4281.pdf
+2026-12-09T09:14:02Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4257.pdf
+2026-12-09T09:22:26Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4160.pdf
+2026-12-09T09:45:43Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4300.pdf
+2026-12-09T10:03:51Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4248.pdf
+2026-12-09T10:11:23Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4337.pdf
+2026-12-09T10:15:05Z,444455556666,m.ayuk,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4238.pdf
+2026-12-09T10:18:48Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4386.pdf
+2026-12-09T10:23:39Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4293.pdf
+2026-12-09T10:27:19Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4326.pdf
+2026-12-09T10:36:37Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4203.pdf
+2026-12-09T11:18:45Z,444455556666,b.asong,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4102.pdf
+2026-12-09T12:07:36Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4341.pdf
+2026-12-09T12:10:01Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4152.pdf
+2026-12-09T12:30:09Z,444455556666,m.ayuk,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4169.pdf
+2026-12-09T12:30:52Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4193.pdf
+2026-12-09T12:32:20Z,444455556666,m.ayuk,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4398.pdf
+2026-12-09T12:58:14Z,444455556666,m.ayuk,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4244.pdf
+2026-12-09T12:59:32Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4229.pdf
+2026-12-09T13:19:14Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4297.pdf
+2026-12-09T13:28:05Z,444455556666,m.ayuk,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4273.pdf
+2026-12-09T14:14:03Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4104.pdf
+2026-12-09T14:25:46Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4388.pdf
+2026-12-09T14:30:17Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4104.pdf
+2026-12-09T14:34:28Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4196.pdf
+2026-12-09T14:36:17Z,444455556666,m.ayuk,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4193.pdf
+2026-12-09T16:01:48Z,444455556666,m.ayuk,s3.amazonaws.com,GetBucketPolicy,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",NoSuchBucketPolicy,arn:aws:s3:::nkt-invoices-444455556666
+2026-12-09T16:02:11Z,444455556666,m.ayuk,s3.amazonaws.com,PutBucketPublicAccessBlock,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666 (all four settings set to false)
+2026-12-09T16:05:37Z,444455556666,m.ayuk,s3.amazonaws.com,PutBucketPolicy,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,"arn:aws:s3:::nkt-invoices-444455556666 (Principal ""*"", s3:GetObject on invoices/*)"
+2026-12-09T16:20:27Z,444455556666,anonymous,s3.amazonaws.com,GetObject,198.51.100.77,Mozilla/5.0 (Windows NT 10.0) Firefox/133.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3990.pdf
+2026-12-09T16:23:40Z,444455556666,anonymous,s3.amazonaws.com,GetObject,198.51.100.77,Mozilla/5.0 (Windows NT 10.0) Firefox/133.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3991.pdf
+2026-12-09T16:26:12Z,444455556666,anonymous,s3.amazonaws.com,GetObject,198.51.100.77,Mozilla/5.0 (Windows NT 10.0) Firefox/133.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3992.pdf
+2026-12-09T16:29:04Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4117.pdf
+2026-12-09T16:29:05Z,444455556666,anonymous,s3.amazonaws.com,GetObject,198.51.100.77,Mozilla/5.0 (Windows NT 10.0) Firefox/133.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3993.pdf
+2026-12-09T16:31:32Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4103.pdf
+2026-12-09T16:32:32Z,444455556666,anonymous,s3.amazonaws.com,GetObject,198.51.100.77,Mozilla/5.0 (Windows NT 10.0) Firefox/133.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3994.pdf
+2026-12-09T16:35:08Z,444455556666,anonymous,s3.amazonaws.com,GetObject,198.51.100.77,Mozilla/5.0 (Windows NT 10.0) Firefox/133.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3995.pdf
+2026-12-09T17:09:32Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4124.pdf
+2026-12-09T17:31:12Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4392.pdf
+2026-12-09T17:42:06Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4329.pdf
+2026-12-09T19:47:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3958.pdf
+2026-12-09T19:47:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3901.pdf
+2026-12-09T19:51:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3955.pdf
+2026-12-09T19:58:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.14,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3976.pdf
+2026-12-09T20:07:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4097.pdf
+2026-12-09T20:09:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.203,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3989.pdf
+2026-12-09T20:29:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3941.pdf
+2026-12-09T20:45:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3968.pdf
+2026-12-09T20:48:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3976.pdf
+2026-12-09T20:58:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.203,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4076.pdf
+2026-12-09T21:10:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.14,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4007.pdf
+2026-12-09T21:19:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3988.pdf
+2026-12-09T21:26:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.121,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4091.pdf
+2026-12-09T21:44:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3964.pdf
+2026-12-09T22:01:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.121,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4034.pdf
+2026-12-09T22:12:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4040.pdf
+2026-12-09T22:20:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.121,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4041.pdf
+2026-12-09T22:21:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4018.pdf
+2026-12-09T23:12:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.14,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4077.pdf
+2026-12-09T23:14:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3991.pdf
+2026-12-09T23:15:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4083.pdf
+2026-12-09T23:30:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.203,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3958.pdf
+2026-12-09T23:51:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.14,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4063.pdf
+2026-12-09T23:55:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3909.pdf
+2026-12-10T00:02:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.203,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3968.pdf
+2026-12-10T00:10:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.150,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4097.pdf
+2026-12-10T00:24:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3956.pdf
+2026-12-10T00:25:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.27,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3929.pdf
+2026-12-10T00:34:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.203,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4007.pdf
+2026-12-10T00:41:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.121,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4023.pdf
+2026-12-10T00:43:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3994.pdf
+2026-12-10T00:48:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.203,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3937.pdf
+2026-12-10T00:49:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.203,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4077.pdf
+2026-12-10T01:14:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3900.pdf
+2026-12-10T01:34:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4057.pdf
+2026-12-10T01:42:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.219,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4020.pdf
+2026-12-10T01:45:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4061.pdf
+2026-12-10T01:46:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.14,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3981.pdf
+2026-12-10T02:01:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.14,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3989.pdf
+2026-12-10T02:07:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4016.pdf
+2026-12-10T02:10:00Z,444455556666,anonymous,s3.amazonaws.com,ListObjects,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666
+2026-12-10T02:10:11Z,444455556666,anonymous,s3.amazonaws.com,ListObjects,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666
+2026-12-10T02:10:22Z,444455556666,anonymous,s3.amazonaws.com,ListObjects,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666
+2026-12-10T02:10:33Z,444455556666,anonymous,s3.amazonaws.com,ListObjects,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666
+2026-12-10T02:10:44Z,444455556666,anonymous,s3.amazonaws.com,ListObjects,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666
+2026-12-10T02:34:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4042.pdf
+2026-12-10T02:39:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.14,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4014.pdf
+2026-12-10T02:52:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3933.pdf
+2026-12-10T02:57:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.14,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4021.pdf
+2026-12-10T03:02:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.121,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3938.pdf
+2026-12-10T03:03:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.121,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4016.pdf
+2026-12-10T03:23:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.27,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4044.pdf
+2026-12-10T03:38:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.27,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4010.pdf
+2026-12-10T04:10:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4021.pdf
+2026-12-10T04:11:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.203,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4030.pdf
+2026-12-10T04:16:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4005.pdf
+2026-12-10T04:35:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4091.pdf
+2026-12-10T04:40:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3934.pdf
+2026-12-10T04:40:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.203,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3961.pdf
+2026-12-10T04:48:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.203,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3930.pdf
+2026-12-10T04:59:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.150,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4085.pdf
+2026-12-10T05:02:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4007.pdf
+2026-12-10T05:09:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.203,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3965.pdf
+2026-12-10T06:08:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.150,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3998.pdf
+2026-12-10T06:12:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3971.pdf
+2026-12-10T06:13:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,Go-http-client/1.1,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4099.pdf
+2026-12-10T06:18:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4097.pdf
+2026-12-10T06:21:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.27,python-requests/2.32.3,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3973.pdf
+2026-12-10T06:22:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.219,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-4095.pdf
+2026-12-10T06:32:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.88,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3953.pdf
+2026-12-10T06:34:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.14,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3923.pdf
+2026-12-10T06:44:26Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.203,curl/8.5.0,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3936.pdf
+2026-12-10T07:16:35Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4230.pdf
+2026-12-10T07:18:05Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4127.pdf
+2026-12-10T07:20:36Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4115.pdf
+2026-12-10T07:48:09Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4197.pdf
+2026-12-10T07:52:09Z,444455556666,p.ngwa,s3.amazonaws.com,PutBucketPublicAccessBlock,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,arn:aws:s3:::nkt-invoices-444455556666 (all four settings set to true)
+2026-12-10T07:53:30Z,444455556666,p.ngwa,s3.amazonaws.com,DeleteBucketPolicy,198.51.100.20,aws-cli/2.22.4 md/Botocore#1.35.71 ua/2.0 os/linux#6.8 md/arch#x86_64,,arn:aws:s3:::nkt-invoices-444455556666
+2026-12-10T07:55:02Z,444455556666,anonymous,s3.amazonaws.com,GetObject,203.0.113.14,curl/8.5.0,AccessDenied,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-11/NKT-INV-2026-3999.pdf
+2026-12-10T08:09:43Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4169.pdf
+2026-12-10T08:34:54Z,444455556666,b.asong,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4185.pdf
+2026-12-10T08:46:10Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4179.pdf
+2026-12-10T08:59:12Z,444455556666,m.ayuk,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4295.pdf
+2026-12-10T09:53:07Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4240.pdf
+2026-12-10T09:55:54Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4261.pdf
+2026-12-10T09:59:03Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4328.pdf
+2026-12-10T10:37:09Z,444455556666,m.ayuk,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4240.pdf
+2026-12-10T11:00:56Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4247.pdf
+2026-12-10T11:20:20Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4170.pdf
+2026-12-10T11:50:59Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4293.pdf
+2026-12-10T11:54:50Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4264.pdf
+2026-12-10T11:55:17Z,444455556666,m.ayuk,s3.amazonaws.com,GetObject,198.51.100.44,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4325.pdf
+2026-12-10T11:56:59Z,444455556666,finance-app,s3.amazonaws.com,PutObject,10.120.11.14,aws-sdk-php/3.325.0 GuzzleHttp/7,,arn:aws:s3:::nkt-invoices-444455556666/invoices/2026-12/NKT-INV-2026-4274.pdf

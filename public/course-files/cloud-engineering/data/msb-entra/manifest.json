@@ -1,0 +1,103 @@
+{
+ "id": "msb-entra",
+ "title": "Mbengwi Savings Bank: Microsoft Entra ID users and one week of sign-ins (30 Nov - 6 Dec 2026)",
+ "description": "Tenant msb.example. entra_users is the user list on 7 December 2026 (most users are synced from Active Directory). entra_signins holds interactive sign-ins from Monday 30 November to Sunday 6 December 2026 (UTC; WAT = UTC + 1). Error codes: 50126 = wrong user name or password, 50053 = account locked, 53003 = blocked by Conditional Access. Fictional training data.",
+ "tables": [
+  {
+   "name": "entra_users",
+   "file": "entra_users.csv",
+   "rows": 176,
+   "description": "Users and their admin roles",
+   "columns": [
+    {
+     "name": "upn",
+     "type": "TEXT",
+     "description": "User principal name (the sign-in name), e.g. c.fotso@msb.example"
+    },
+    {
+     "name": "display_name",
+     "type": "TEXT",
+     "description": "Name shown in Microsoft 365"
+    },
+    {
+     "name": "department",
+     "type": "TEXT",
+     "description": "Department or agency"
+    },
+    {
+     "name": "enabled",
+     "type": "INTEGER",
+     "description": "1 if the account can sign in, 0 if it is blocked"
+    },
+    {
+     "name": "mfa_registered",
+     "type": "INTEGER",
+     "description": "1 if the user has registered an MFA method, 0 if not"
+    },
+    {
+     "name": "roles",
+     "type": "TEXT",
+     "description": "Microsoft Entra admin roles, separated by ; (empty = no admin role)"
+    },
+    {
+     "name": "last_signin",
+     "type": "TEXT",
+     "description": "Last successful sign-in (UTC, ISO 8601); empty = never"
+    }
+   ]
+  },
+  {
+   "name": "entra_signins",
+   "file": "entra_signins.csv",
+   "rows": 1109,
+   "description": "Interactive sign-ins",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Sign-in time (UTC, ISO 8601). Cameroon time (WAT) = UTC + 1 hour"
+    },
+    {
+     "name": "upn",
+     "type": "TEXT",
+     "description": "Who tried to sign in"
+    },
+    {
+     "name": "app",
+     "type": "TEXT",
+     "description": "Application, e.g. Office 365 Exchange Online, Microsoft Teams"
+    },
+    {
+     "name": "src_ip",
+     "type": "TEXT",
+     "description": "Public IP address the sign-in came from"
+    },
+    {
+     "name": "location",
+     "type": "TEXT",
+     "description": "City and country code worked out from the IP address"
+    },
+    {
+     "name": "result",
+     "type": "TEXT",
+     "description": "success, or failure with the error code, e.g. failure 53003"
+    },
+    {
+     "name": "mfa",
+     "type": "TEXT",
+     "description": "mfa (second factor passed), single_factor, or none (stopped before MFA)"
+    },
+    {
+     "name": "conditional_access",
+     "type": "TEXT",
+     "description": "Conditional Access result: success, failure: <policy name>, notApplied"
+    },
+    {
+     "name": "client",
+     "type": "TEXT",
+     "description": "Browser, Mobile Apps and Desktop clients, Exchange ActiveSync, IMAP4 ..."
+    }
+   ]
+  }
+ ]
+}

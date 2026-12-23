@@ -1,0 +1,23 @@
+service,item,unit,usd,fcfa,model
+AmazonEC2,t3.medium,hour,0.0544,32.64,on_demand
+AmazonEC2,t3.medium,hour,0.0381,22.86,savings_plan_1y
+AmazonEC2,t3.medium,hour,0.0163,9.78,spot
+AmazonEC2,m5.large,hour,0.124,74.4,on_demand
+AmazonEC2,m5.large,hour,0.0856,51.36,savings_plan_1y
+AmazonEC2,m5.large,hour,0.0605,36.3,savings_plan_3y
+AmazonEC2,m5.large,hour,0.0372,22.32,spot
+AmazonEC2,m5.xlarge,hour,0.248,148.8,on_demand
+AmazonEC2,m5.xlarge,hour,0.1712,102.72,savings_plan_1y
+AmazonEC2,m5.xlarge,hour,0.0744,44.64,spot
+AmazonEC2,c5.2xlarge,hour,0.428,256.8,on_demand
+AmazonEC2,c5.2xlarge,hour,0.2954,177.24,savings_plan_1y
+AmazonEC2,c5.2xlarge,hour,0.1284,77.04,spot
+AmazonRDS,db.t3.medium Multi-AZ,hour,0.196,117.6,on_demand
+AmazonRDS,db.t3.medium Multi-AZ,hour,0.131,78.6,reserved_1y
+AmazonS3,Standard storage,GB-month,0.0274,16.44,on_demand
+AmazonS3,Standard-IA storage,GB-month,0.015,9.0,on_demand
+AmazonS3,Glacier Deep Archive storage,GB-month,0.0024,1.44,on_demand
+AmazonEC2,NAT gateway,hour,0.065,39.0,on_demand
+AmazonEC2,NAT gateway data processed,GB,0.065,39.0,on_demand
+AmazonVPC,Public IPv4 address,hour,0.005,3.0,on_demand
+AmazonVPC,S3 gateway endpoint,hour,0.0,0.0,on_demand

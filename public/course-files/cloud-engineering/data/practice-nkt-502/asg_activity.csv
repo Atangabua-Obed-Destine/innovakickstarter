@@ -1,0 +1,6 @@
+ts,group_name,activity,cause,status
+2026-11-29T18:39:51Z,nkt-shop-asg,Launching a new EC2 instance: i-0a1b2c3d4e5f60007,At 2026-11-29T18:39:40Z a monitor alarm nkt-shop-cpu-high triggered policy scale-out-cpu changing the desired capacity from 2 to 3. Instance launched from launch template lt-0e7c1a2b3c4d5e6f7 version 6.,Successful
+2026-11-30T09:02:11Z,nkt-shop-asg,Terminating EC2 instance: i-0a1b2c3d4e5f60007,At 2026-11-30T09:01:58Z a monitor alarm nkt-shop-cpu-low triggered policy scale-in-cpu changing the desired capacity from 3 to 2.,Successful
+2026-11-30T14:12:40Z,nkt-shop-asg,Updating launch template to lt-0e7c1a2b3c4d5e6f7 version 7,Change SNC-CHG-2026-0139: new AMI build nkt-shop-2026-11-30 (PHP 8.3 update),Successful
+2026-11-30T18:41:07Z,nkt-shop-asg,Launching a new EC2 instance: i-0b7d3e9f1a2c4e6d8,At 2026-11-30T18:40:55Z a monitor alarm nkt-shop-cpu-high in state ALARM triggered policy scale-out-cpu changing the desired capacity from 2 to 3. Instance launched from launch template lt-0e7c1a2b3c4d5e6f7 version 7. Private IP 10.120.11.52.,Successful
+2026-11-30T18:44:30Z,nkt-shop-asg,Instance i-0b7d3e9f1a2c4e6d8 passed ELB health checks (path /health) and is InService,Target group nkt-shop-tg,Successful

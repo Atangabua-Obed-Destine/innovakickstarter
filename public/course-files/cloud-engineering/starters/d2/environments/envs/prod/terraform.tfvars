@@ -1,0 +1,11 @@
+environment             = "prod"
+vpc_cidr                = "10.140.0.0/16"
+zone_count              = 3
+agent_api_instance_type = "m5.large"
+agent_api_count         = 4
+db_engine_version       = "8.4"
+db_multi_az             = true
+db_backup_days          = 14
+db_deletion_protection  = true
+log_retention_days      = 90
+https_only              = true

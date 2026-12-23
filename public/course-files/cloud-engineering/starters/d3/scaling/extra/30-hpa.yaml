@@ -1,0 +1,14 @@
+# The autoscaler: more pods when they work hard, fewer when they are quiet.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: agent-api
+  namespace: mungocash
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: agent-api
+  # TODO: between 2 and 6 pods, aiming at 60% of the CPU each pod requests. Three fields are missing:
+  #   minReplicas, maxReplicas, and a metrics list with one "Resource" metric for cpu
+  #   (target type Utilization, averageUtilization). The HPA walkthrough in Resources shows the shape.

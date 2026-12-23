@@ -1,0 +1,110 @@
+{
+ "format_version": "1.2",
+ "terraform_version": "1.14.3",
+ "resource_changes": [
+  {
+   "address": "aws_lb_target_group.api",
+   "mode": "managed",
+   "type": "aws_lb_target_group",
+   "name": "api",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "name": "nkt-api-tg",
+     "port": 8000,
+     "protocol": "HTTP"
+    }
+   }
+  },
+  {
+   "address": "aws_lb_listener_rule.api",
+   "mode": "managed",
+   "type": "aws_lb_listener_rule",
+   "name": "api",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "create"
+    ],
+    "before": null,
+    "after": {
+     "priority": 20,
+     "condition": [
+      {
+       "host_header": [
+        {
+         "values": [
+          "api.nkwen.example"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "address": "aws_autoscaling_group.app",
+   "mode": "managed",
+   "type": "aws_autoscaling_group",
+   "name": "app",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "update"
+    ],
+    "before": {
+     "desired_capacity": 2,
+     "min_size": 2
+    },
+    "after": {
+     "desired_capacity": 4,
+     "min_size": 4
+    }
+   }
+  },
+  {
+   "address": "aws_db_instance.prod",
+   "mode": "managed",
+   "type": "aws_db_instance",
+   "name": "prod",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "identifier": "nkt-prod-mysql",
+     "multi_az": true
+    },
+    "after": {
+     "identifier": "nkt-prod-mysql",
+     "multi_az": true
+    }
+   }
+  },
+  {
+   "address": "aws_s3_bucket.backups",
+   "mode": "managed",
+   "type": "aws_s3_bucket",
+   "name": "backups",
+   "provider_name": "registry.terraform.io/hashicorp/aws",
+   "change": {
+    "actions": [
+     "no-op"
+    ],
+    "before": {
+     "bucket": "nkt-backups-444455556666"
+    },
+    "after": {
+     "bucket": "nkt-backups-444455556666"
+    }
+   }
+  }
+ ],
+ "errored": false
+}

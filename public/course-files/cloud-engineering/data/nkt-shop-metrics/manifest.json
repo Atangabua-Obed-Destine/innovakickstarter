@@ -1,0 +1,45 @@
+{
+ "id": "nkt-shop-metrics",
+ "title": "Nkwen shop: CloudWatch metrics, 24-30 Nov 2026",
+ "description": "Hourly CloudWatch metrics for the Nkwen online shop, Tuesday 24 Nov 00:00 to Monday 30 Nov 2026 23:00 UTC (WAT = UTC + 1). ts is the start of the hour. Statistics: CPUUtilization and TargetResponseTime are hourly Averages; RequestCount and the 5XX counts are hourly Sums; DatabaseConnections is the hourly Average. Instances: i-0a7b1c2d3e4f5a6b7 = nkt-api-a (AZ a), i-0b8c2d3e4f5a6b7c8 = nkt-api-b (AZ b). HTTPCode_Target_5XX_Count = errors made by the shop code; HTTPCode_ELB_5XX_Count = errors made by the load balancer itself (for example 502 when a target gives no valid answer).",
+ "tables": [
+  {
+   "name": "cw_metrics",
+   "file": "cw_metrics.csv",
+   "rows": 1344,
+   "description": "Hourly CloudWatch metrics for the Nkwen online shop, Tuesday 24 Nov 00:00 to Monday 30 Nov 2026 23:00 UTC (WAT = UTC + 1). ts is the start of the hour. Statistics: CPUUtilization and TargetResponseTime are hourly Averages; RequestCount and the 5XX counts are hourly Sums; DatabaseConnections is the hourly Average. Instances: i-0a7b1c2d3e4f5a6b7 = nkt-api-a (AZ a), i-0b8c2d3e4f5a6b7c8 = nkt-api-b (AZ b). HTTPCode_Target_5XX_Count = errors made by the shop code; HTTPCode_ELB_5XX_Count = errors made by the load balancer itself (for example 502 when a target gives no valid answer).",
+   "columns": [
+    {
+     "name": "ts",
+     "type": "TEXT",
+     "description": "Start of the period (UTC, ISO 8601). WAT = UTC + 1 hour"
+    },
+    {
+     "name": "namespace",
+     "type": "TEXT",
+     "description": "CloudWatch namespace, e.g. AWS/EC2, AWS/ApplicationELB, AWS/AutoScaling"
+    },
+    {
+     "name": "metric",
+     "type": "TEXT",
+     "description": "Metric name, e.g. CPUUtilization, RequestCount, TargetResponseTime"
+    },
+    {
+     "name": "dimension",
+     "type": "TEXT",
+     "description": "Which resource: InstanceId=..., LoadBalancer=..., AutoScalingGroupName=..."
+    },
+    {
+     "name": "value",
+     "type": "REAL",
+     "description": "The value for the period (average, sum or maximum: see the dataset description)"
+    },
+    {
+     "name": "unit",
+     "type": "TEXT",
+     "description": "Percent, Count, Seconds, ..."
+    }
+   ]
+  }
+ ]
+}
