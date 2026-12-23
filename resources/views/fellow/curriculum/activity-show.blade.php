@@ -521,7 +521,7 @@
     .lesson-md li + li { margin-top: 0.3rem; } .lesson-md li > ul, .lesson-md li > ol { margin-top: 0.3rem; }
     .lesson-md strong { color: #fff; font-weight: 600; }
     .lesson-md a { color: rgb(96 165 250); text-decoration: underline; }
-    .lesson-md code { background: rgba(148, 163, 184, 0.15); border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.85em; color: rgb(226 232 240); }
+    .lesson-md code { background: rgba(148, 163, 184, 0.15); border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.85em; color: rgb(226 232 240); overflow-wrap: break-word; }
     .lesson-md pre { background: rgba(2, 6, 23, 0.6); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 8px; padding: 0.85rem 1rem; overflow-x: auto; }
     .lesson-md pre code { background: none; padding: 0; font-size: 0.82rem; line-height: 1.55; }
     .lesson-md blockquote { border-left: 3px solid rgba(96, 165, 250, 0.6); padding-left: 0.9rem; color: rgb(148 163 184); }
