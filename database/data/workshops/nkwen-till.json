@@ -1,0 +1,1137 @@
+{
+ "title": "The missing 26,200 francs",
+ "language": "sql",
+ "file": "your query",
+ "hello": {
+  "who": "It is Saturday evening in the Nkwen shop, and the money does not add up.",
+  "ask": ["enow", "Good evening, {name}. The till says that 214,000 FCFA came in by Mobile Money today, but my phone says 187,800. Can you find out where the other 26,200 went?"],
+  "how": [
+   ["talk", "One question after the other", "Every step is one question about the sales of that day. You type the query yourself, and the answer changes while you type."],
+   ["check", "The goals tick themselves", "Not right yet? Press \"Check my query\". You get the line, or a sale that should not be there."],
+   ["save", "Stop when you like", "Everything is saved. You come back to the same step, on this device or another one."]
+  ],
+  "pro": {
+   "text": "The database on this page is a real one: SQLite. Its makers say it is also in every Android phone and every iPhone.",
+   "url": "https://www.sqlite.org/mostdeployed.html",
+   "source": "SQLite"
+  }
+ },
+ "case": {
+  "sum": 26200,
+  "unit": "FCFA",
+  "open": "missing",
+  "shut": "found"
+ },
+ "people": {
+  "enow": {
+   "name": "Mrs. Enow",
+   "role": "runs the Nkwen shop",
+   "sign": "E"
+  },
+  "tabe": {
+   "name": "Kingsley",
+   "role": "your mentor",
+   "sign": "TK"
+  }
+ },
+ "table": {
+  "name": "sales",
+  "one": "sale",
+  "many": "sales",
+  "when": "time",
+  "sum": "total",
+  "times": "quantity",
+  "columns": [
+   {
+    "name": "id",
+    "type": "number",
+    "says": "The number of the sale"
+   },
+   {
+    "name": "time",
+    "type": "time",
+    "says": "When it was saved, like '09:12'"
+   },
+   {
+    "name": "cashier",
+    "type": "text",
+    "says": "Who was at the till"
+   },
+   {
+    "name": "product",
+    "type": "text",
+    "says": "What was sold, like 'Rice 25kg'"
+   },
+   {
+    "name": "quantity",
+    "type": "number",
+    "says": "How many pieces"
+   },
+   {
+    "name": "total",
+    "type": "number",
+    "says": "What the customer paid, in FCFA"
+   },
+   {
+    "name": "paid_with",
+    "type": "text",
+    "says": "Cash, Mobile Money or Orange Money"
+   },
+   {
+    "name": "reference",
+    "type": "text",
+    "says": "The number of the payment on the phone"
+   }
+  ],
+  "rows": [
+   [1, "07:38", "Blaise", "Bread", 2, 1200, "Cash", null],
+   [2, "07:45", "Blaise", "Sugar 1kg", 1, 800, "Cash", null],
+   [3, "07:52", "Blaise", "Palm Oil 1L", 2, 2800, "Mobile Money", "MM-7K42"],
+   [4, "08:06", "Carine", "Soap (bar)", 3, 1200, "Cash", null],
+   [5, "08:14", "Blaise", "Rice 5kg", 2, 8000, "Mobile Money", "MM-2F19"],
+   [6, "08:29", "Carine", "Milk Powder 400g", 1, 2900, "Orange Money", "OM-5512"],
+   [7, "08:41", "Blaise", "Rice 50kg", 1, 36000, "Mobile Money", "MM-9C07"],
+   [8, "08:58", "Carine", "Matches", 5, 500, "Cash", null],
+   [9, "09:12", "Carine", "Palm Oil 5L", 1, 6600, "Mobile Money", "MM-4H83"],
+   [10, "09:27", "Blaise", "Maggi", 4, 2000, "Cash", null],
+   [11, "09:40", "Carine", "Rice 25kg", 1, 19000, "Orange Money", "OM-1840"],
+   [12, "09:55", "Blaise", "Salt 1kg", 2, 600, "Cash", null],
+   [13, "10:08", "Carine", "Detergent 1kg", 5, 9500, "Mobile Money", "MM-1B66"],
+   [14, "10:21", "Blaise", "Bread", 3, 1800, "Cash", null],
+   [15, "10:34", "Carine", "Vegetable Oil 5L", 2, 14400, "Mobile Money", "MM-8T35"],
+   [16, "10:47", "Blaise", "Tomato Paste", 4, 1400, "Cash", null],
+   [17, "11:03", "Carine", "Plantain (bunch)", 3, 7800, "Mobile Money", "MM-3M90"],
+   [18, "11:16", "Blaise", "Rice 5kg", 1, 4000, "Cash", null],
+   [19, "11:29", "Carine", "Vegetable Oil 5L", 1, 7200, "Orange Money", "OM-7731"],
+   [20, "11:44", "Blaise", "Red Beans 1kg", 4, 3600, "Mobile Money", "MM-6D24"],
+   [21, "11:52", "Carine", "Soap (bar)", 2, 800, "Cash", null],
+   [22, "12:00", "Blaise", "Sugar 1kg", 2, 1600, "Cash", null],
+   [23, "12:08", "Carine", "Bread", 1, 600, "Cash", null],
+   [24, "12:16", "Blaise", "Milk Powder 400g", 2, 5800, "Mobile Money", "MM-5R51"],
+   [25, "12:27", "Blaise", "Vegetable Oil 5L", 1, 7200, "Mobile Money", null],
+   [26, "12:35", "Carine", "Salt 1kg", 1, 300, "Cash", null],
+   [27, "12:41", "Carine", "Rice 25kg", 1, 19000, "Mobile Money", "MM-4W78"],
+   [28, "12:42", "Blaise", "Matches", 2, 200, "Cash", null],
+   [29, "12:43", "Carine", "Rice 25kg", 1, 19000, "Mobile Money", "MM-4W78"],
+   [30, "13:00", "Odette", "Palm Oil 1L", 1, 1400, "Orange Money", "OM-2096"],
+   [31, "13:08", "Odette", "Maggi", 2, 1000, "Cash", null],
+   [32, "13:25", "Blaise", "Rice 50kg", 1, 36000, "Mobile Money", "MM-2P60"],
+   [33, "13:47", "Odette", "Red Beans 1kg", 1, 900, "Cash", null],
+   [34, "14:10", "Odette", "Palm Oil 5L", 1, 6600, "Orange Money", "OM-6403"],
+   [35, "14:32", "Blaise", "Bread", 2, 1200, "Cash", null],
+   [36, "14:55", "Odette", "Milk Powder 400g", 5, 14500, "Mobile Money", "MM-9X13"],
+   [37, "15:20", "Blaise", "Detergent 1kg", 1, 1900, "Cash", null],
+   [38, "15:43", "Odette", "Soap (bar)", 5, 2000, "Cash", null],
+   [39, "16:05", "Blaise", "Rice 5kg", 1, 4000, "Orange Money", "OM-3378"],
+   [40, "16:31", "Odette", "Palm Oil 5L", 3, 19800, "Mobile Money", "MM-1V47"],
+   [41, "16:58", "Blaise", "Plantain (bunch)", 1, 2600, "Cash", null],
+   [42, "17:24", "Odette", "Sugar 1kg", 5, 4000, "Mobile Money", "MM-8G02"],
+   [43, "17:50", "Odette", "Tomato Paste", 2, 700, "Cash", null],
+   [44, "18:12", "Blaise", "Vegetable Oil 5L", 1, 7200, "Cash", null],
+   [45, "18:48", "Odette", "Detergent 1kg", 2, 3800, "Orange Money", "OM-9925"],
+   [46, "19:46", "Odette", "Bread", 1, 600, "Cash", null]
+  ],
+  "together": [
+   ["paid_with", "reference"],
+   ["product", "quantity", "total"],
+   ["time"],
+   ["cashier"]
+  ],
+  "other": [
+   ["total", 26200, 8]
+  ]
+ },
+ "ideas": {
+  "select": "Choosing columns",
+  "text": "Text in single quotes",
+  "distinct": "Every value once: DISTINCT",
+  "number": "Comparing numbers",
+  "and": "AND and OR",
+  "between": "BETWEEN and its two ends",
+  "in": "One of a list: IN",
+  "like": "Patterns: LIKE and %",
+  "order": "Sorting",
+  "limit": "Only the first rows",
+  "count": "Counting",
+  "sum": "Adding up",
+  "null": "Empty fields: NULL",
+  "tell": "Telling the result"
+ },
+ "cards": {
+  "text": "c7-where-order-by",
+  "order": "c7-where-order-by",
+  "between": "qc-c7-a1-1",
+  "sum": "qc-c7-a1-2",
+  "and": "qc-c7-a5-2",
+  "null": "c7-is-null"
+ },
+ "steps": [
+  {
+   "key": "table",
+   "part": "Look first",
+   "name": "See the whole table",
+   "idea": "select",
+   "ask": ["enow", "Here is today's table from the till. Every line is one sale."],
+   "text": "A database keeps its data in tables. A question to a table is called a **query**. `SELECT` says which columns you want to see, and `*` means all of them. `FROM` says which table they come from.",
+   "task": "Show the whole table. Its name is `sales`.",
+   "example": ["SELECT *", "FROM orders"],
+   "goals": [
+    {
+     "say": "All 8 columns are there",
+     "cols": ["id", "time", "cashier", "product", "quantity", "total", "paid_with", "reference"],
+     "hint": "After `SELECT`, write `*` for all columns.",
+     "hints": {
+      "gone": "Write `*` after `SELECT`: it means all columns."
+     }
+    },
+    {
+     "say": "All 46 sales are there",
+     "ids": "SELECT id FROM sales",
+     "see": ["total"],
+     "hint": "Show every sale: take away what stands after the name of the table."
+    }
+   ],
+   "show": ["SELECT *", "FROM sales"],
+   "found": "The table has {n} sales, from 07:38 to 19:46."
+  },
+  {
+   "key": "columns",
+   "part": "Look first",
+   "name": "Only the columns you need",
+   "idea": "select",
+   "carry": "table",
+   "mark": "list",
+   "text": "Eight columns are a lot to read. After `SELECT` you can also name the ones you want, with a comma between them. Tip: tap a name above your query, and it is written for you.",
+   "task": "Change the `*`. Show the columns `time`, `product`, `total` and `paid_with`.",
+   "example": ["SELECT customer, town", "FROM orders"],
+   "goals": [
+    {
+     "say": "Only these four columns are there",
+     "cols": ["time", "product", "total", "paid_with"],
+     "only": true,
+     "hint": "After `SELECT`, write the four names with a comma between them: `time`, `product`, `total`, `paid_with`."
+    },
+    {
+     "say": "Still all 46 sales",
+     "ids": "SELECT id FROM sales",
+     "see": ["total"],
+     "hint": "All sales should stay. Only the columns change."
+    }
+   ],
+   "show": ["SELECT time, product, total, paid_with", "FROM sales"],
+   "pro": {
+    "text": "Google gives the users of its big database the same advice: \"querying only the columns that you need\". There, every column that is read costs time and money.",
+    "url": "https://docs.cloud.google.com/bigquery/docs/best-practices-performance-compute",
+    "source": "BigQuery documentation"
+   }
+  },
+  {
+   "key": "where",
+   "part": "Only the sales that matter",
+   "name": "One way to pay",
+   "idea": "text",
+   "carry": "columns",
+   "line": true,
+   "ask": ["tabe", "The question is about Mobile Money. So first take everything else away."],
+   "text": "`WHERE` keeps only the rows that fit a condition. Text stands in single quotes, and it has to be the same letter by letter, with its capitals.",
+   "task": "On the new line, keep only the sales where `paid_with` is `Mobile Money`.",
+   "example": ["SELECT customer, town", "FROM orders", "WHERE town = 'Buea'"],
+   "goals": [
+    {
+     "say": "Only the Mobile Money sales are there, and all of them",
+     "ids": "SELECT id FROM sales WHERE paid_with = 'Mobile Money'",
+     "see": ["paid_with"],
+     "hint": "After the table, write `WHERE`, then the column, then `=`, then the text in single quotes.",
+     "hints": {
+      "all": "All 46 sales are still there. Write `WHERE`, then `paid_with`, then `=` and the text in single quotes."
+     }
+    }
+   ],
+   "show": ["SELECT time, product, total, paid_with", "FROM sales", "WHERE paid_with = 'Mobile Money'"],
+   "found": "{n} of the 46 sales say Mobile Money."
+  },
+  {
+   "key": "distinct",
+   "part": "Only the sales that matter",
+   "name": "What stands in a column",
+   "idea": "distinct",
+   "ask": ["tabe", "Before you trust a column, look at what is in it. If somebody typed MoMo or mobile money, your last query has just missed that sale."],
+   "text": "`SELECT DISTINCT` shows every value only once. So 46 lines become a short list, and another way of writing would show itself.",
+   "task": "Show every way to pay once: the different values of `paid_with`.",
+   "example": ["SELECT DISTINCT town", "FROM orders"],
+   "goals": [
+    {
+     "say": "Every way to pay is there, and only once",
+     "list": "SELECT DISTINCT paid_with FROM sales",
+     "hint": "Write `SELECT DISTINCT`, then the column `paid_with`, then `FROM sales`.",
+     "hints": {
+      "again": "The same values come again and again. Write `DISTINCT` right after `SELECT`.",
+      "cols": "Only the column `paid_with` is asked for. With a second column, more lines are different.",
+      "other": "These are not all the ways to pay. Ask the column `paid_with`, for all sales.",
+      "luck": "Ask the table itself: `SELECT DISTINCT`, then the column."
+     }
+    }
+   ],
+   "show": ["SELECT DISTINCT paid_with", "FROM sales"],
+   "found": "There are {n} ways to pay, each written in one way only. No Mobile Money sale is hiding."
+  },
+  {
+   "key": "number",
+   "part": "Only the sales that matter",
+   "name": "Look for one number",
+   "idea": "number",
+   "carry": "columns",
+   "line": true,
+   "ask": ["tabe", "Now the easy check. 26,200 FCFA are missing. Is there one sale of exactly 26,200? Then we are done already."],
+   "text": "A number has no quotes, and nothing between its digits: `5000`, not `5,000`. You can compare with `=`, `>` (more than), `<` (less than), `>=` (this or more) and `<=` (this or less).",
+   "task": "Show the sales with a `total` of exactly 26200.",
+   "example": ["SELECT customer, price", "FROM orders", "WHERE price = 7500"],
+   "goals": [
+    {
+     "say": "It looks for a total of exactly 26200",
+     "ids": "SELECT id FROM sales WHERE total = 26200",
+     "see": ["total"],
+     "hint": "Write `WHERE`, then `total`, then `=` and the number.",
+     "hints": {
+      "all": "All sales are still there. Write `WHERE`, then `total`, then `=` and the number.",
+      "luck": "No sale is a good answer here, but your query looks for something else. Compare `total` with 26200."
+     }
+    }
+   ],
+   "show": ["SELECT time, product, total, paid_with", "FROM sales", "WHERE total = 26200"],
+   "empty": "0 sales. That is an answer too: no sale is exactly 26,200.",
+   "found": "No sale is exactly 26,200 FCFA. So it is more than one thing."
+  },
+  {
+   "key": "and",
+   "part": "Only the sales that matter",
+   "name": "Two conditions together",
+   "idea": "and",
+   "carry": "where",
+   "line": true,
+   "ask": ["tabe", "More than one thing, then. Begin with the big sums: a mistake there costs the most."],
+   "text": "`AND` joins two conditions, and a row has to fit both. With `OR`, one of them is enough.",
+   "task": "Your Mobile Money query is back. Add a condition: a `total` of more than 10000.",
+   "example": ["SELECT customer, town, price", "FROM orders", "WHERE town = 'Buea'", "  AND price < 2000"],
+   "goals": [
+    {
+     "say": "Only Mobile Money sales of more than 10000",
+     "ids": "SELECT id FROM sales WHERE paid_with = 'Mobile Money' AND total > 10000",
+     "see": ["paid_with", "total"],
+     "hint": "On the new line, write `AND`, then `total`, then `>` and the number.",
+     "hints": {
+      "extra": "A sale has to fit both: Mobile Money, and more than 10000. That is what `AND` does."
+     }
+    }
+   ],
+   "show": ["SELECT time, product, total, paid_with", "FROM sales", "WHERE paid_with = 'Mobile Money'", "  AND total > 10000"],
+   "found": "{n} Mobile Money sales are over 10,000 FCFA."
+  },
+  {
+   "key": "between",
+   "part": "Only the sales that matter",
+   "name": "From one time to another",
+   "idea": "between",
+   "carry": "columns",
+   "line": true,
+   "ask": ["enow", "Now I remember something. From 12:00 to 13:00 the network was very bad today."],
+   "text": "`BETWEEN … AND …` takes everything from the first value to the last one, and both ends belong to it. In this table a time is text, so it stands in quotes.",
+   "task": "Show all sales from 12:00 to 13:00, however they were paid.",
+   "example": ["SELECT customer, price", "FROM orders", "WHERE price BETWEEN 500 AND 1000"],
+   "goals": [
+    {
+     "say": "Every sale from 12:00 to 13:00 is there, with both ends",
+     "ids": "SELECT id FROM sales WHERE time BETWEEN '12:00' AND '13:00'",
+     "see": ["time"],
+     "hint": "Write `WHERE time BETWEEN`, then the two times in quotes with `AND` between them.",
+     "hints": {
+      "missing": "Both ends belong to it: 12:00 and 13:00.",
+      "all": "All sales are still there. Write `WHERE time BETWEEN`, then the two times in quotes with `AND` between them."
+     }
+    }
+   ],
+   "show": ["SELECT time, product, total, paid_with", "FROM sales", "WHERE time BETWEEN '12:00' AND '13:00'"],
+   "tip": {
+    "unless": "between",
+    "say": "Right. With `BETWEEN` you would write it shorter: `time BETWEEN '12:00' AND '13:00'`"
+   },
+   "found": "{n} sales were made while the network was bad.",
+   "reply": ["tabe", "On a bad network, the till and the phone can stop agreeing. Keep that hour in mind."]
+  },
+  {
+   "key": "in",
+   "part": "Only the sales that matter",
+   "name": "One of several",
+   "idea": "in",
+   "carry": "columns",
+   "line": true,
+   "ask": ["enow", "There are two phones at the till: one for Mobile Money and one for Orange Money. Did a payment land on the wrong one?"],
+   "text": "`IN` fits when a value is one of a list. The list stands in brackets, with a comma between the values.",
+   "task": "Show the sales of both phones: `Mobile Money` and `Orange Money`.",
+   "example": ["SELECT customer, town", "FROM orders", "WHERE town IN ('Buea', 'Limbe')"],
+   "goals": [
+    {
+     "say": "The sales of both phones are there, and no others",
+     "ids": "SELECT id FROM sales WHERE paid_with IN ('Mobile Money', 'Orange Money')",
+     "see": ["paid_with"],
+     "hint": "Write `WHERE paid_with IN`, then both texts in quotes, in brackets, with a comma between them.",
+     "hints": {
+      "missing": "Both ways to pay belong in the list."
+     }
+    }
+   ],
+   "show": ["SELECT time, product, total, paid_with", "FROM sales", "WHERE paid_with IN ('Mobile Money', 'Orange Money')"],
+   "tip": {
+    "unless": "\\bin\\b",
+    "say": "Right. With `IN` you would write it shorter: `paid_with IN ('Mobile Money', 'Orange Money')`"
+   },
+   "found": "{n} sales were paid with a phone: 16 with Mobile Money and 7 with Orange Money.",
+   "reply": ["enow", "The Orange Money phone has 7 payments too, and the sum is right. So nothing landed there."]
+  },
+  {
+   "key": "like",
+   "part": "Only the sales that matter",
+   "name": "Words that begin the same",
+   "idea": "like",
+   "carry": "columns",
+   "line": true,
+   "ask": ["enow", "Rice brings in the big money. We sell it in bags of 5, 25 and 50 kg."],
+   "text": "`LIKE` compares with a pattern, and `%` stands for anything that may follow. `'Soap%'` fits every text that begins with Soap.",
+   "task": "Show every sale of rice, whatever the size of the bag.",
+   "example": ["SELECT customer, town", "FROM orders", "WHERE town LIKE 'B%'"],
+   "goals": [
+    {
+     "say": "Every sale of rice is there, in all sizes",
+     "ids": "SELECT id FROM sales WHERE product LIKE 'Rice%'",
+     "see": ["product"],
+     "hint": "Write `WHERE product LIKE`, then the pattern in quotes: Rice, and `%` for what follows.",
+     "hints": {
+      "missing": "The pattern should fit every bag of rice: only what they all begin with, then `%`."
+     }
+    }
+   ],
+   "show": ["SELECT time, product, total, paid_with", "FROM sales", "WHERE product LIKE 'Rice%'"],
+   "tip": {
+    "unless": "like",
+    "say": "Right today. With `LIKE 'Rice%'` it would also find a new size of bag."
+   },
+   "found": "{n} sales of rice, in three sizes."
+  },
+  {
+   "key": "order",
+   "part": "In the right order",
+   "name": "The largest first",
+   "idea": "order",
+   "carry": "where",
+   "line": true,
+   "ask": ["tabe", "Back to Mobile Money. Put the largest sum at the top."],
+   "text": "`ORDER BY` sorts the result by a column, the smallest first. `DESC` after the column turns it round: the largest first.",
+   "task": "Sort the Mobile Money sales by `total`, the largest first.",
+   "example": ["SELECT customer, price", "FROM orders", "ORDER BY price DESC"],
+   "goals": [
+    {
+     "say": "All Mobile Money sales are still there",
+     "ids": "SELECT id FROM sales WHERE paid_with = 'Mobile Money'",
+     "see": ["paid_with"],
+     "hint": "Keep the line with `WHERE`, and write the sorting below it."
+    },
+    {
+     "say": "The largest total stands at the top",
+     "sorted": {
+      "by": "total",
+      "desc": true
+     },
+     "hint": "On the new line, write `ORDER BY`, then `total`, then `DESC`.",
+     "hints": {
+      "turned": "It is sorted, but the smallest stands first. `DESC` after the column turns it round."
+     }
+    }
+   ],
+   "show": ["SELECT time, product, total, paid_with", "FROM sales", "WHERE paid_with = 'Mobile Money'", "ORDER BY total DESC"],
+   "found": "The two largest Mobile Money sales are bags of Rice 50kg, 36,000 FCFA each.",
+   "pro": {
+    "text": "If you don't say how to sort, a database promises nothing. The manual of PostgreSQL: \"If sorting is not chosen, the rows will be returned in an unspecified order.\"",
+    "url": "https://www.postgresql.org/docs/current/queries-order.html",
+    "source": "PostgreSQL manual"
+   }
+  },
+  {
+   "key": "limit",
+   "part": "In the right order",
+   "name": "Only the first ones",
+   "idea": "limit",
+   "carry": "order",
+   "line": true,
+   "game": true,
+   "text": "`LIMIT` stands at the very end and says how many rows you want at most. After sorting, the first rows are the top of the list.",
+   "task": "Show only the five largest Mobile Money sales.",
+   "example": ["SELECT customer, price", "FROM orders", "ORDER BY price DESC", "LIMIT 3"],
+   "goals": [
+    {
+     "say": "Five sales are shown, not more",
+     "rows": 5,
+     "hint": "On the new line, write `LIMIT` and the number 5.",
+     "hints": {
+      "few": "These are fewer than five. Look at the number after `LIMIT`.",
+      "many": "These are more than five. The number after `LIMIT` says how many you want."
+     }
+    },
+    {
+     "say": "They are the five largest",
+     "ids": "SELECT id FROM sales WHERE paid_with = 'Mobile Money' ORDER BY total DESC LIMIT 5",
+     "see": ["total"],
+     "hint": "Keep the line with `ORDER BY total DESC` above the `LIMIT`. Without it, you get just any five.",
+     "hints": {
+      "extra": "Keep `ORDER BY total DESC` above the `LIMIT`: then the first five are the largest five."
+     }
+    }
+   ],
+   "show": ["SELECT time, product, total, paid_with", "FROM sales", "WHERE paid_with = 'Mobile Money'", "ORDER BY total DESC", "LIMIT 5"],
+   "found": "In the five largest, two pairs look the same: Rice 50kg twice, and Rice 25kg twice.",
+   "reply": ["tabe", "You see the pairs? Is one of them a mistake, or did two people buy the same? The product and the total can't tell us. We come back to it."]
+  },
+  {
+   "key": "count",
+   "part": "One number",
+   "name": "How many?",
+   "idea": "count",
+   "carry": "where",
+   "mark": "list",
+   "ask": ["enow", "I have counted the payments on the Mobile Money phone. How many do you have, {name}?"],
+   "text": "`COUNT(*)` counts the rows and gives one number instead of a list. `AS` gives that number a name, so that everybody knows what it is. A name is one word, like `orders_today`.",
+   "task": "Count the Mobile Money sales, and give the number a name with `AS`.",
+   "example": ["SELECT COUNT(*) AS orders_buea", "FROM orders", "WHERE town = 'Buea'"],
+   "goals": [
+    {
+     "say": "One number: how many sales say Mobile Money",
+     "value": "SELECT COUNT(*) FROM sales WHERE paid_with = 'Mobile Money'",
+     "agg": "count",
+     "hint": "In the place of the columns, write `COUNT(*)`. Keep the lines below it.",
+     "hints": {
+      "rows": "This is still a list of sales. Write `COUNT(*)` in the place of the columns.",
+      "all": "This counts all sales. Keep the line with `WHERE`.",
+      "cols": "Only one number is asked for. Take the other columns away.",
+      "agg": "`COUNT` is the one that counts. What you use here does something else.",
+      "luck": "Let the database count: `COUNT(*)`, and the condition in `WHERE`."
+     }
+    },
+    {
+     "say": "The number has a name of its own",
+     "named": true,
+     "hint": "After `COUNT(*)`, write `AS` and a name in one word, like `mobile_sales`."
+    }
+   ],
+   "show": ["SELECT COUNT(*) AS mobile_sales", "FROM sales", "WHERE paid_with = 'Mobile Money'"],
+   "found": "The table has {v} Mobile Money sales, but the phone has only 14 payments.",
+   "reply": ["enow", "{v}? On the phone I count only 14."]
+  },
+  {
+   "key": "sum",
+   "part": "One number",
+   "name": "How much?",
+   "idea": "sum",
+   "carry": "count",
+   "mark": "list",
+   "ask": ["tabe", "Two sales too many, then. But can the till add? Check its 214,000 too."],
+   "text": "`SUM(…)` adds up a column. It has to know which one, so the name of the column stands in the brackets.",
+   "task": "Add up the `total` of the Mobile Money sales, and give the number a name.",
+   "example": ["SELECT SUM(price) AS sales_buea", "FROM orders", "WHERE town = 'Buea'"],
+   "goals": [
+    {
+     "say": "One number: the sum of all Mobile Money sales",
+     "value": "SELECT SUM(total) FROM sales WHERE paid_with = 'Mobile Money'",
+     "agg": "sum",
+     "hint": "In the place of `COUNT(*)`, write `SUM(total)`. Keep the lines below it.",
+     "hints": {
+      "rows": "This is still a list of sales. Write `SUM(total)` in the place of the columns.",
+      "all": "This adds up all sales. Keep the line with `WHERE`.",
+      "cols": "Only one number is asked for. Take the others away.",
+      "agg": "Not that one: `SUM` is the one that adds up.",
+      "other": "Add up the column `total`: what the customers paid.",
+      "luck": "Let the database add: `SUM(total)`, and the condition in `WHERE`."
+     }
+    },
+    {
+     "say": "The number has a name of its own",
+     "named": true,
+     "hint": "After `SUM(total)`, write `AS` and a name in one word, like `mobile_total`."
+    }
+   ],
+   "show": ["SELECT SUM(total) AS mobile_total", "FROM sales", "WHERE paid_with = 'Mobile Money'"],
+   "found": "The sum is {v} FCFA, the same as on the till. The till adds correctly, so the mistake is in the sales."
+  },
+  {
+   "key": "null",
+   "part": "Find the two",
+   "name": "Where something is missing",
+   "idea": "null",
+   "carry": "where",
+   "line": true,
+   "left": 19000,
+   "ask": ["tabe", "Every payment by phone gets a reference number. So what is a Mobile Money sale without one?"],
+   "text": "A field without a value holds `NULL`: nothing is known. You can't find it with `=`, because nothing is ever equal to `NULL`. Write `IS NULL`, or `IS NOT NULL` for the fields that are filled in.",
+   "task": "Find the Mobile Money sale that has no `reference`.",
+   "example": ["SELECT customer, phone", "FROM orders", "WHERE phone IS NULL"],
+   "goals": [
+    {
+     "say": "Only the Mobile Money sale without a reference is there",
+     "ids": "SELECT id FROM sales WHERE paid_with = 'Mobile Money' AND reference IS NULL",
+     "see": ["paid_with", "reference"],
+     "hint": "On the new line, write `AND reference IS NULL`.",
+     "hints": {
+      "all": "All sales are still there. Keep `WHERE`, and add `reference IS NULL`.",
+      "extra": "Two conditions have to fit: Mobile Money, and `reference IS NULL`.",
+      "missing": "Look for the sale that has no reference: `reference IS NULL`."
+     }
+    }
+   ],
+   "show": ["SELECT time, product, total, paid_with", "FROM sales", "WHERE paid_with = 'Mobile Money'", "  AND reference IS NULL"],
+   "tip": {
+    "always": true,
+    "unless": "^\\s*select\\s+(\\*|[^]*?\\breference\\b[^]*?\\bfrom\\b)",
+    "say": "Want to see the empty field itself? Write `reference` after `SELECT` as well."
+   },
+   "found": "The sale of 12:27, Vegetable Oil 5L for 7,200 FCFA, says Mobile Money but has no reference.",
+   "reply": ["enow", "12:27, yes! The network was gone, so that customer paid in cash. It never reached the phone."]
+  },
+  {
+   "key": "twice",
+   "part": "Find the two",
+   "name": "The same payment twice",
+   "idea": "order",
+   "carry": "where",
+   "left": 0,
+   "ask": ["tabe", "26,200 less 7,200 leaves 19,000. One payment has one reference. So look for a reference that is there twice."],
+   "text": "When you sort by a column, equal values stand next to each other. Then a double is easy to see.",
+   "task": "Show `id`, `time`, `product`, `total` and `reference` of the Mobile Money sales, sorted by `reference`. Then tap the two sales that share one.",
+   "example": ["SELECT id, customer, phone", "FROM orders", "ORDER BY phone"],
+   "goals": [
+    {
+     "say": "The columns id, time, product, total and reference are there",
+     "cols": ["id", "time", "product", "total", "reference"],
+     "hint": "Change the list after `SELECT`: `id`, `time`, `product`, `total`, `reference`."
+    },
+    {
+     "say": "All Mobile Money sales are there",
+     "ids": "SELECT id FROM sales WHERE paid_with = 'Mobile Money'",
+     "see": ["paid_with"],
+     "hint": "Keep the line with `WHERE paid_with = 'Mobile Money'`."
+    },
+    {
+     "say": "They are sorted by reference",
+     "sorted": {
+      "by": "reference"
+     },
+     "hint": "At the end, write `ORDER BY reference`."
+    },
+    {
+     "say": "You tapped the two sales with the same reference",
+     "pair": "reference",
+     "hint": "Look down the column `reference` in the result. Two that stand next to each other are the same: tap both.",
+     "hints": {
+      "other": "These two have different references. Look for two that are the same, letter by letter."
+     }
+    }
+   ],
+   "show": ["SELECT id, time, product, total, reference", "FROM sales", "WHERE paid_with = 'Mobile Money'", "ORDER BY reference"],
+   "found": "Sales 27 and 29 have the same reference. One payment of 19,000 FCFA was saved twice.",
+   "reply": ["enow", "The cashier says the screen was stuck, so they pressed again. Now I understand."],
+   "pro": {
+    "text": "Data teams let the computer do this every day. dbt, a tool for such teams, comes with four checks. You have just done three of them by hand: accepted_values (step 4), not_null (step 14) and unique (this step).",
+    "url": "https://docs.getdbt.com/docs/build/data-tests",
+    "source": "dbt documentation"
+   }
+  },
+  {
+   "key": "right",
+   "part": "Find the two",
+   "name": "The right total",
+   "idea": "and",
+   "alone": true,
+   "ask": ["enow", "So what is the right number for today?"],
+   "text": "Sale 25 was paid in cash, and sales 27 and 29 are one payment. This step has no example: you have used everything in it before. Only one sign is new. `<>` means: is not. `id <> 7` is every sale but number 7.",
+   "task": "Write one query that gives the right Mobile Money total: without the cash sale, and with the double payment only once. Give the number a name.",
+   "goals": [
+    {
+     "say": "One number: the right Mobile Money total",
+     "value": "SELECT SUM(total) FROM sales WHERE paid_with = 'Mobile Money' AND id NOT IN (25, 29)",
+     "on": "prices",
+     "agg": "sum",
+     "hint": "Begin with the sum of the Mobile Money sales. Then leave two of them out in `WHERE`.",
+     "hints": {
+      "rows": "This is a list of sales. One number is asked for: `SUM(total)`.",
+      "cols": "Only one number is asked for.",
+      "agg": "A sum is asked for: `SUM(total)`.",
+      "all": "This adds up all sales. Keep only Mobile Money, and leave two sales out.",
+      "is 214000": "214,000: both mistakes are still in it. Leave out sale 25, and one of the sales 27 and 29.",
+      "is 206800": "206,800: the cash sale is out. The double payment still counts twice: leave out sale 27 or sale 29.",
+      "is 195000": "195,000: the double payment is right now. The cash sale is still in it: leave out sale 25.",
+      "is 168800": "168,800: now both sales of the double payment are gone. One of them was a real payment, so keep one.",
+      "other": "This is not the right total yet. Begin with `WHERE paid_with = 'Mobile Money'`, then add with `AND` what has to stay out.",
+      "luck": "The number is right, but only for these prices. Leave the two sales out in `WHERE`, and let the database add."
+     }
+    },
+    {
+     "say": "The number has a name of its own",
+     "named": true,
+     "hint": "Give the number a name with `AS`, like `right_total`."
+    }
+   ],
+   "show": ["SELECT SUM(total) AS right_total", "FROM sales", "WHERE paid_with = 'Mobile Money'", "  AND reference IS NOT NULL", "  AND id <> 29"],
+   "found": "The right Mobile Money total is {v} FCFA, exactly what the phone says.",
+   "reply": ["enow", "{v}! That is the number on the phone."]
+  },
+  {
+   "key": "message",
+   "part": "Find the two",
+   "name": "Tell Mrs. Enow",
+   "idea": "tell",
+   "kind": "message",
+   "alone": true,
+   "to": "enow",
+   "ask": ["enow", "Can you write it down for me? Two or three sentences. I have to send it to the head office tonight."],
+   "text": "An answer is finished when the person who asked can use it. Begin with the result, then say what happened. And say what happened, not whose fault it was.",
+   "task": "Write to Mrs. Enow: what is the right total, and which two things made the difference?",
+   "goals": [
+    {
+     "say": "It says the right total",
+     "find": "187800",
+     "hint": "Begin with the result: the right total. It is in the list \"What you know so far\"."
+    },
+    {
+     "say": "It says that one sale was paid in cash",
+     "find": "\\bcash\\b",
+     "hint": "Say what was wrong with the sale of 12:27: it was paid in cash, and saved as Mobile Money."
+    },
+    {
+     "say": "It says that one payment was saved twice",
+     "find": "\\b(twice|two times|2 times|doubled?|duplicated?|same reference|again|repeated)\\b",
+     "hint": "Say what was wrong with the sales 27 and 29: one payment, saved twice."
+    },
+    {
+     "say": "It says what happened, and accuses nobody",
+     "not": "\\b(blaise|carine|odette|steal\\w*|stole\\w*|thie[fv]\\w*|fraud\\w*|fault|careless\\w*|blam\\w+|lazy|cheat\\w*)\\b",
+     "hint": "Leave out \"{got}\". You know what happened to the sales. You don't know why, so accuse nobody.",
+     "hints": {
+      "none": "Write whole sentences: the total first, then what happened."
+     }
+    },
+    {
+     "say": "20 words or more",
+     "words": 20,
+     "hint": "Say a little more, so that somebody who was not there understands it."
+    }
+   ],
+   "show": [
+    "The right Mobile Money total for today is 187,800 FCFA, as on the phone.",
+    "Two sales made the difference of 26,200. The sale of 12:27 (7,200) was paid in cash but saved as Mobile Money. And one payment of 19,000 was saved twice, at 12:41 and 12:43."
+   ],
+   "reply": ["enow", "Clear and short. I can send this as it is. Thank you, {name}, and good night!"],
+   "pro": {
+    "text": "When something goes wrong at Google, the engineers write it up in the same way: \"without indicting any individual or team for bad or inappropriate behavior\". To indict somebody is to accuse them.",
+    "url": "https://sre.google/sre-book/postmortem-culture/",
+    "source": "Google, Site Reliability Engineering"
+   }
+  }
+ ],
+ "more": [
+  {
+   "key": "more-text",
+   "idea": "text",
+   "name": "Paid in cash",
+   "task": "Show the sales that were paid in `Cash`.",
+   "goals": [
+    {
+     "say": "The right sales are there, and no others",
+     "ids": "SELECT id FROM sales WHERE paid_with = 'Cash'",
+     "see": ["paid_with"],
+     "hint": "Write `WHERE paid_with =`, then the text in single quotes, with its capital letter."
+    }
+   ],
+   "show": ["SELECT *", "FROM sales", "WHERE paid_with = 'Cash'"]
+  },
+  {
+   "key": "more-select",
+   "idea": "select",
+   "name": "Two columns",
+   "task": "Show only the `cashier` and the `time` of every sale.",
+   "goals": [
+    {
+     "say": "Only these two columns are there",
+     "cols": ["cashier", "time"],
+     "only": true,
+     "hint": "Write both names after `SELECT`, with a comma between them."
+    },
+    {
+     "say": "All 46 sales are there",
+     "ids": "SELECT id FROM sales",
+     "see": ["total"],
+     "hint": "All sales should stay."
+    }
+   ],
+   "show": ["SELECT cashier, time", "FROM sales"]
+  },
+  {
+   "key": "more-distinct",
+   "idea": "distinct",
+   "name": "Who was at the till?",
+   "task": "Show every `cashier` who worked today, each name only once.",
+   "goals": [
+    {
+     "say": "Every name is there, and only once",
+     "list": "SELECT DISTINCT cashier FROM sales",
+     "hint": "Write `SELECT DISTINCT`, then the column.",
+     "hints": {
+      "again": "The names come again and again. Write `DISTINCT` right after `SELECT`.",
+      "cols": "Only the column `cashier` is asked for."
+     }
+    }
+   ],
+   "show": ["SELECT DISTINCT cashier", "FROM sales"]
+  },
+  {
+   "key": "more-number",
+   "idea": "number",
+   "name": "Many pieces",
+   "task": "Show the sales with a `quantity` of 5 or more.",
+   "goals": [
+    {
+     "say": "The right sales are there, and no others",
+     "ids": "SELECT id FROM sales WHERE quantity >= 5",
+     "see": ["quantity"],
+     "hint": "5 belongs to it as well. Which sign means \"this or more\"?",
+     "hints": {
+      "missing": "5 itself belongs to it: use `>=`."
+     }
+    }
+   ],
+   "show": ["SELECT *", "FROM sales", "WHERE quantity >= 5"]
+  },
+  {
+   "key": "more-and",
+   "idea": "and",
+   "name": "Large cash sales",
+   "task": "Show the sales in `Cash` with a `total` of more than 2000.",
+   "goals": [
+    {
+     "say": "The right sales are there, and no others",
+     "ids": "SELECT id FROM sales WHERE paid_with = 'Cash' AND total > 2000",
+     "see": ["paid_with", "total"],
+     "hint": "Two conditions, and both have to fit: join them with `AND`."
+    }
+   ],
+   "show": ["SELECT *", "FROM sales", "WHERE paid_with = 'Cash'", "  AND total > 2000"]
+  },
+  {
+   "key": "more-between",
+   "idea": "between",
+   "name": "Middle sums",
+   "task": "Show the sales with a `total` from 1200 to 2000.",
+   "goals": [
+    {
+     "say": "The right sales are there, and no others",
+     "ids": "SELECT id FROM sales WHERE total BETWEEN 1200 AND 2000",
+     "see": ["total"],
+     "hint": "Write `WHERE total BETWEEN`, then the two numbers with `AND` between them.",
+     "hints": {
+      "missing": "Both ends belong to it: 1200 and 2000."
+     }
+    }
+   ],
+   "show": ["SELECT *", "FROM sales", "WHERE total BETWEEN 1200 AND 2000"]
+  },
+  {
+   "key": "more-in",
+   "idea": "in",
+   "name": "Two products",
+   "task": "Show the sales of `Bread` and of `Matches`.",
+   "goals": [
+    {
+     "say": "The right sales are there, and no others",
+     "ids": "SELECT id FROM sales WHERE product IN ('Bread', 'Matches')",
+     "see": ["product"],
+     "hint": "Write `WHERE product IN`, then both texts in brackets, with a comma between them."
+    }
+   ],
+   "show": ["SELECT *", "FROM sales", "WHERE product IN ('Bread', 'Matches')"]
+  },
+  {
+   "key": "more-like",
+   "idea": "like",
+   "name": "All kinds of oil",
+   "task": "Show every sale of oil: palm oil and vegetable oil, in all sizes.",
+   "goals": [
+    {
+     "say": "The right sales are there, and no others",
+     "ids": "SELECT id FROM sales WHERE product LIKE '%Oil%'",
+     "see": ["product"],
+     "hint": "Oil stands in the middle of the name. `%` can stand before it and after it.",
+     "hints": {
+      "missing": "Oil stands in the middle of the name, so `%` goes before it and after it."
+     }
+    }
+   ],
+   "show": ["SELECT *", "FROM sales", "WHERE product LIKE '%Oil%'"]
+  },
+  {
+   "key": "more-order",
+   "idea": "order",
+   "name": "The smallest first",
+   "task": "Show all sales, the smallest `total` at the top.",
+   "goals": [
+    {
+     "say": "All 46 sales are there",
+     "ids": "SELECT id FROM sales",
+     "see": ["total"],
+     "hint": "All sales should stay."
+    },
+    {
+     "say": "The smallest total stands at the top",
+     "sorted": {
+      "by": "total",
+      "desc": false
+     },
+     "hint": "Write `ORDER BY` and the column. Without `DESC`, the smallest comes first.",
+     "hints": {
+      "turned": "Now the largest stands at the top. Take `DESC` away."
+     }
+    }
+   ],
+   "show": ["SELECT *", "FROM sales", "ORDER BY total"]
+  },
+  {
+   "key": "more-limit",
+   "idea": "limit",
+   "name": "The top three",
+   "task": "Show the three largest sales in `Cash`.",
+   "goals": [
+    {
+     "say": "Three sales are shown",
+     "rows": 3,
+     "hint": "At the end, write `LIMIT 3`."
+    },
+    {
+     "say": "They are the three largest cash sales",
+     "ids": "SELECT id FROM sales WHERE paid_with = 'Cash' ORDER BY total DESC LIMIT 3",
+     "see": ["paid_with", "total"],
+     "hint": "Keep only `Cash`, sort by `total` with `DESC`, then `LIMIT 3`."
+    }
+   ],
+   "show": ["SELECT *", "FROM sales", "WHERE paid_with = 'Cash'", "ORDER BY total DESC", "LIMIT 3"]
+  },
+  {
+   "key": "more-count",
+   "idea": "count",
+   "name": "Count the cash sales",
+   "task": "How many sales were paid in `Cash`? One number.",
+   "goals": [
+    {
+     "say": "One number: how many sales were paid in cash",
+     "value": "SELECT COUNT(*) FROM sales WHERE paid_with = 'Cash'",
+     "agg": "count",
+     "hint": "Write `SELECT COUNT(*)`, then `FROM sales`, then the condition."
+    }
+   ],
+   "show": ["SELECT COUNT(*) AS cash_sales", "FROM sales", "WHERE paid_with = 'Cash'"]
+  },
+  {
+   "key": "more-sum",
+   "idea": "sum",
+   "name": "The other phone",
+   "task": "How much came in by `Orange Money`? One number.",
+   "goals": [
+    {
+     "say": "One number: the sum of the Orange Money sales",
+     "value": "SELECT SUM(total) FROM sales WHERE paid_with = 'Orange Money'",
+     "agg": "sum",
+     "hint": "Write `SELECT SUM(total)`, then `FROM sales`, then the condition."
+    }
+   ],
+   "show": ["SELECT SUM(total) AS orange_total", "FROM sales", "WHERE paid_with = 'Orange Money'"]
+  },
+  {
+   "key": "more-null",
+   "idea": "null",
+   "name": "Filled in",
+   "task": "Show the sales that do have a `reference`.",
+   "goals": [
+    {
+     "say": "The right sales are there, and no others",
+     "ids": "SELECT id FROM sales WHERE reference IS NOT NULL",
+     "see": ["reference"],
+     "hint": "Write `WHERE reference IS NOT NULL`."
+    }
+   ],
+   "show": ["SELECT *", "FROM sales", "WHERE reference IS NOT NULL"]
+  }
+ ],
+ "game": {
+  "name": "Find the wrong number",
+  "says": "You see a small table and three questions to it. Beside each stands how many rows come back. One of the three numbers is wrong: tap it.",
+  "ask": "Which number is wrong?",
+  "rounds": 4,
+  "pool": [
+   {
+    "idea": "between",
+    "columns": ["customer", "price"],
+    "rows": [
+     ["Ako", 500],
+     ["Bih", 1000],
+     ["Che", 1500],
+     ["Dione", 2000]
+    ],
+    "lines": ["WHERE price > 1000", "WHERE price BETWEEN 1000 AND 2000", "WHERE price < 1000"],
+    "gives": [2, 2, 1],
+    "bad": 1,
+    "why": "Both ends belong to `BETWEEN`: 1000, 1500 and 2000. That makes 3."
+   },
+   {
+    "idea": "text",
+    "columns": ["customer", "town"],
+    "rows": [
+     ["Ako", "Buea"],
+     ["Bih", "Limbe"],
+     ["Che", "Buea"],
+     ["Dione", "Kumba"]
+    ],
+    "lines": ["WHERE town = 'Buea'", "WHERE town <> 'Buea'", "WHERE town = 'buea'"],
+    "gives": [2, 2, 2],
+    "bad": 2,
+    "why": "No town is written `buea`, with a small b. A database compares letter by letter, so 0 rows fit."
+   },
+   {
+    "idea": "null",
+    "columns": ["customer", "phone"],
+    "rows": [
+     ["Ako", "6 77 01"],
+     ["Bih", null],
+     ["Che", null],
+     ["Dione", "6 99 04"]
+    ],
+    "lines": ["WHERE phone IS NULL", "WHERE phone = NULL", "WHERE phone IS NOT NULL"],
+    "gives": [2, 2, 2],
+    "bad": 1,
+    "why": "Nothing is ever equal to `NULL`, so `= NULL` gives 0 rows. `IS NULL` finds the empty ones.",
+    "after": "null"
+   },
+   {
+    "idea": "and",
+    "columns": ["customer", "town", "price"],
+    "rows": [
+     ["Ako", "Buea", 500],
+     ["Bih", "Limbe", 3000],
+     ["Che", "Buea", 2500]
+    ],
+    "lines": ["WHERE town = 'Buea'\n  AND price > 1000", "WHERE town = 'Buea'\n  OR price > 1000", "WHERE price > 1000"],
+    "gives": [1, 1, 2],
+    "bad": 1,
+    "why": "With `OR`, one of the two is enough. All 3 customers are from Buea or paid more than 1000."
+   },
+   {
+    "idea": "in",
+    "columns": ["customer", "town"],
+    "rows": [
+     ["Ako", "Buea"],
+     ["Bih", "Limbe"],
+     ["Che", "Buea"],
+     ["Dione", "Kumba"]
+    ],
+    "lines": ["WHERE town IN ('Buea', 'Limbe')", "WHERE town IN ('Limbe', 'Kumba')", "WHERE town = 'Kumba'"],
+    "gives": [3, 3, 1],
+    "bad": 1,
+    "why": "Limbe is there once and Kumba is there once. That makes 2."
+   },
+   {
+    "idea": "like",
+    "columns": ["product", "price"],
+    "rows": [
+     ["Palm Oil", 1400],
+     ["Vegetable Oil", 1500],
+     ["Oil Lamp", 3000],
+     ["Soap", 400]
+    ],
+    "lines": ["WHERE product LIKE '%Oil%'", "WHERE product LIKE 'Oil%'", "WHERE product LIKE '%Oil'"],
+    "gives": [3, 1, 3],
+    "bad": 2,
+    "why": "`'%Oil'` has nothing after Oil, so the name has to end with it: Palm Oil and Vegetable Oil. That makes 2."
+   },
+   {
+    "idea": "distinct",
+    "columns": ["customer", "town"],
+    "rows": [
+     ["Ako", "Buea"],
+     ["Bih", "Limbe"],
+     ["Che", "Buea"],
+     ["Dione", "Buea"]
+    ],
+    "lines": ["WHERE town = 'Buea'", "SELECT DISTINCT town", "SELECT town"],
+    "gives": [3, 4, 4],
+    "bad": 1,
+    "why": "`DISTINCT` shows every town only once: Buea and Limbe. That makes 2."
+   },
+   {
+    "idea": "limit",
+    "columns": ["customer", "price"],
+    "rows": [
+     ["Ako", 900],
+     ["Bih", 1200],
+     ["Che", 700]
+    ],
+    "lines": ["LIMIT 2", "WHERE price > 800 LIMIT 5", "LIMIT 10"],
+    "gives": [2, 2, 10],
+    "bad": 2,
+    "why": "`LIMIT 10` means at most 10. The table has only 3 rows, so 3 come back."
+   },
+   {
+    "idea": "number",
+    "columns": ["customer", "price"],
+    "rows": [
+     ["Ako", 900],
+     ["Bih", 1000],
+     ["Che", 1100]
+    ],
+    "lines": ["WHERE price >= 1000", "WHERE price > 1000", "WHERE price <> 1000"],
+    "gives": [2, 2, 2],
+    "bad": 1,
+    "why": "`>` means more than 1000, and 1000 itself is not more. Only 1 row fits."
+   },
+   {
+    "idea": "between",
+    "columns": ["customer", "time"],
+    "rows": [
+     ["Ako", "08:15"],
+     ["Bih", "12:00"],
+     ["Che", "13:00"],
+     ["Dione", "13:05"]
+    ],
+    "lines": ["WHERE time BETWEEN '12:00' AND '13:00'", "WHERE time < '12:00'", "WHERE time > '13:00'"],
+    "gives": [2, 1, 2],
+    "bad": 2,
+    "why": "13:00 is not later than 13:00. Only the row of 13:05 fits, so it is 1."
+   },
+   {
+    "idea": "order",
+    "columns": ["customer", "price"],
+    "rows": [
+     ["Ako", 900],
+     ["Bih", 1200],
+     ["Che", 700]
+    ],
+    "lines": ["ORDER BY price", "ORDER BY price DESC", "ORDER BY price DESC LIMIT 1"],
+    "gives": [3, 1, 1],
+    "bad": 1,
+    "why": "`ORDER BY` only sorts. All 3 rows come back, in another order."
+   }
+  ]
+ },
+ "end": {
+  "title": "The day is closed",
+  "says": "Two sales, 26,200 FCFA, and you can prove both.",
+  "pro": {
+   "text": "SQL is worth your time: in Stack Overflow's survey of 2025, 58.6% of all who answered use it.",
+   "url": "https://survey.stackoverflow.co/2025/technology",
+   "source": "Stack Overflow Developer Survey 2025"
+  },
+  "next": "Now the real job: five questions about six months of sales, in your own notebook. You know the SQL words they need. Two things are new there: dates, written like '2026-05-31', and a few lines of Python around your query."
+ }
+}

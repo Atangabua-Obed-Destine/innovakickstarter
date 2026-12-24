@@ -16,7 +16,6 @@ import { aboutme, letter, mypage, pace, shown, answer, paying, receipt } from '.
 import { askperson } from './portal/people.js';
 import { until, round, guide, ticks } from './portal/rounds.js';
 import { jobs } from './portal/jobs.js';
-import { workshop } from './portal/workshop.js';
 
 const token = $('meta[name=csrf-token]').content;
 const post = (url, data = {}) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': token }, body: JSON.stringify(data) });
@@ -255,7 +254,7 @@ document.addEventListener('alpine:init', () => { window.Alpine.magic('code', () 
     window.Alpine.data('lessonTalk', talk({ post, token })); window.Alpine.data('moment', moment({ post, token, cheer: (el) => cheer(el, 120) })); window.Alpine.data('dailywords', words({ post, cheer: (el) => cheer(el, 120) })); window.Alpine.data('paper', paper()); window.Alpine.data('bank', bank({ keep }));
     window.Alpine.data('askperson', askperson({ open }));
     window.Alpine.data('jobs', jobs({ keep })); window.Alpine.data('answer', answer({ keep })); window.Alpine.data('paying', paying()); window.Alpine.data('receipt', receipt()); window.Alpine.data('mypage', mypage({ post, cheer: (el) => cheer(el, 120) })); window.Alpine.data('aboutme', aboutme()); window.Alpine.data('pace', pace()); window.Alpine.data('shown', shown()); window.Alpine.data('letter', letter({ post, cheer: (el) => cheer(el, 120) }));
-    window.Alpine.data('until', until()); window.Alpine.data('round', round({ keep, cheer: (el) => cheer(el, 120) })); window.Alpine.data('guide', guide()); window.Alpine.data('ticks', ticks({ keep })); window.Alpine.data('workshop', workshop({ keep, token, cheer: (el) => cheer(el, 120) }));
+    window.Alpine.data('until', until()); window.Alpine.data('round', round({ keep, cheer: (el) => cheer(el, 120) })); window.Alpine.data('guide', guide()); window.Alpine.data('ticks', ticks({ keep }));
     window.Alpine.data('firstday', firstday({ token, calm, cheer: (el) => cheer(el, 120) })); });
 
 export { post, keep, cheer, open };

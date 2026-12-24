@@ -169,10 +169,36 @@ class WorkshopTest extends TestCase
             $this->assertCount(count($w['steps']), $page['steps']);
             foreach ($page['steps'] as $s) {
                 $this->assertStringNotContainsString('<p>', $s['text'] . $s['task'], $s['key']);
-                if (isset($s['mark'])) {
+                if (isset($s['mark']) && $w['language'] === 'html') {
                     $this->assertStringContainsString($s['mark'], $page['start'], $s['key']);
                 }
             }
+            $admin ??= tap(User::factory()->create(['profile_completed_at' => now(), 'role' => 'admin', 'is_active' => true]))->assignRole('admin');
+            $this->actingAs($admin)->get(route('admin.workshops.try', $w['key']))->assertOk()->assertSee($w['title']);
         }
+    }
+
+    /** SQL: the people of the story call the fellow by name, the queries of every step are kept, and the database comes from this server. */
+    public function test_a_workshop_with_a_database(): void
+    {
+        $this->lesson->forceFill(['workshop' => 'nkwen-till'])->save();
+        $this->fellow->update(['name' => 'Ada Lum']);
+        $this->start();
+        $url = route('curriculum.activity.workshop', $this->lesson);
+        $this->get($url)->assertOk()->assertSee('Good evening, Ada.')->assertSee('Check my query')->assertDontSee('Check my code')->assertSee('id="i-talk"', false);
+        $page = WorkshopService::page(WorkshopService::get('nkwen-till'), 'Ada');
+        foreach ($page['engine'] as $file) {
+            $this->assertStringStartsWith(url('/'), $file);
+            $this->assertFileExists(public_path('vendor/' . basename($file)));
+        }
+        $wasm = file_get_contents(public_path('vendor/' . basename($page['engine']['wasm'])));
+        $this->assertSame($wasm, gzdecode(file_get_contents(public_path('vendor/' . basename($page['engine']['wasm']) . '.gz'))), 'the packed copy is the same file');
+        $this->assertSame('colleague', WorkshopService::page(WorkshopService::get('nkwen-till'), ' ')['name']);
+
+        $queries = json_encode(['table' => "SELECT *\nFROM sales", 'message' => 'The total is 187,800.']);
+        $this->keep(['at' => 'columns', 'done' => ['table'], 'tries' => ['table' => ['wrong' => 2, 'shown' => false], 'more-text' => ['wrong' => 9, 'shown' => true]], 'code' => $queries])->assertOk();
+        $this->assertSame($queries, $this->run1()->code);
+        $this->assertSame(['table'], array_keys($this->run1()->tries), 'one more question is practice only');
+        $this->get($url)->assertOk()->assertSee('187,800.', false);
     }
 }

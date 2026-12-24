@@ -34,7 +34,7 @@ class WorkshopController extends Controller
         return view('fellow.curriculum.workshop', [
             'activity' => $activity, 'workshop' => $workshop, 'track' => $activity->track, 'mentor' => app(MentorService::class)->persona($activity->track),
             'back' => $lesson . (($step = LessonToolService::stepOf($activity, 'workshop')) ? '#step-' . str_replace(':', '-', $step) : ''),
-            'config' => WorkshopService::page($workshop) + [
+            'config' => WorkshopService::page($workshop, $fellow->first_name) + [
                 'save' => route('curriculum.activity.workshop.save', $activity), 'keep' => "iks-wk-{$fellow->id}-{$activity->id}",
                 'run' => $run ? ['round' => $run->round, 'at' => $run->at, 'done' => $run->done, 'code' => $run->code, 'tries' => (object) $run->tries, 'game' => $run->game, 'finished' => (bool) $run->finished_at, 't' => $run->updated_at->getTimestampMs()] : null,
             ],
@@ -62,7 +62,7 @@ class WorkshopController extends Controller
         abort_unless($workshop = WorkshopService::get($key), 404);
 
         return view('fellow.curriculum.workshop', ['activity' => null, 'workshop' => $workshop, 'track' => null, 'mentor' => null, 'back' => route('admin.dashboard'),
-            'config' => WorkshopService::page($workshop) + ['save' => null, 'keep' => "iks-wk-try-{$key}", 'run' => null]]);
+            'config' => WorkshopService::page($workshop, request()->user()?->first_name) + ['save' => null, 'keep' => "iks-wk-try-{$key}", 'run' => null]]);
     }
 
     protected function isOpen(Request $request, TrackCurriculumActivity $activity): bool

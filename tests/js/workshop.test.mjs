@@ -5,7 +5,7 @@ import { read, find, paint, tidy, place, straight } from '../../resources/js/por
 import { look, met, next, rounds, hardIdeas } from '../../resources/js/portal/workshop/checks.js';
 
 const dir = new URL('../../database/data/workshops/', import.meta.url);
-const workshops = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => [f, JSON.parse(readFileSync(new URL(f, dir), 'utf8'))]);
+const workshops = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => [f, JSON.parse(readFileSync(new URL(f, dir), 'utf8'))]).filter(([, w]) => w.language === 'html');
 const kinds = (code) => read(code).faults.map((f) => f.kind);
 const first = (code) => { const f = read(code).faults[0]; return f ? `${f.kind} ${f.line}` : null; };
 

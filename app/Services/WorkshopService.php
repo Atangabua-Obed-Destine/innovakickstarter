@@ -12,8 +12,8 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Guided workshops: a small thing is built inside the lesson, one change at a time, before the fellow does the real
- * work alone. The steps, their goals and hints are data (database/data/workshops/{key}.json); the page checks the code
- * in the browser (resources/js/portal/workshop). Nothing here is marked: it is practice, and the server only keeps how
+ * work alone. The steps, their goals and hints are data (database/data/workshops/{key}.json); the page checks the code,
+ * or the answer of a query, in the browser (resources/js/portal/workshop). Nothing here is marked: it is practice, and the server only keeps how
  * far the fellow is, so they can go on tomorrow or on another device.
  */
 class WorkshopService
@@ -58,19 +58,27 @@ class WorkshopService
             : ['text' => count(array_intersect(array_column($workshop['steps'], 'key'), $run->done)) . " of {$of} steps done", 'at' => $run->updated_at, 'whole' => false];
     }
 
-    /** Everything the page needs, with the texts ready to show. */
-    public static function page(array $workshop): array
+    /**
+     * Everything the page needs, with the texts ready to show.
+     *
+     * @param ?string $name how the people of the story call the fellow
+     */
+    public static function page(array $workshop, ?string $name = null): array
     {
         $line = fn (?string $text) => preg_replace('~^<p>(.*)</p>\s*$~s', '$1', trim((string) LessonMarkdown::render($text)));
         $lines = fn (?array $code) => $code === null ? null : implode("\n", $code);
+        $step = fn ($s) => array_intersect_key($s, array_flip(['key', 'part', 'name', 'idea', 'goals', 'put', 'mark', 'from', 'pro', 'kind', 'to', 'ask', 'reply', 'carry', 'line', 'tip', 'empty', 'found', 'left']))
+            + ['text' => $line($s['text'] ?? null), 'task' => $line($s['task']), 'example' => $lines($s['example'] ?? null), 'show' => $lines($s['show']), 'alone' => (bool) ($s['alone'] ?? false), 'game' => (bool) ($s['game'] ?? false)];
 
         return [
-            'title' => $workshop['title'], 'file' => $workshop['file'], 'start' => $lines($workshop['start']), 'look' => implode("\n", $workshop['look'] ?? []),
-            'files' => (object) array_map(fn ($path) => asset(ltrim($path, '/')), $workshop['files'] ?? []), 'ideas' => (object) $workshop['ideas'],
-            'steps' => array_map(fn ($s) => array_intersect_key($s, array_flip(['key', 'part', 'name', 'idea', 'goals', 'put', 'mark', 'from', 'pro']))
-                + ['text' => $line($s['text']), 'task' => $line($s['task']), 'example' => $lines($s['example'] ?? null), 'show' => $lines($s['show']), 'alone' => (bool) ($s['alone'] ?? false), 'game' => (bool) ($s['game'] ?? false)], $workshop['steps']),
+            'title' => $workshop['title'], 'language' => $workshop['language'], 'ideas' => (object) $workshop['ideas'], 'steps' => array_map($step, $workshop['steps']),
             'game' => $workshop['game'], 'hello' => $workshop['hello'], 'end' => $workshop['end'],
-        ];
+        ] + match ($workshop['language']) {
+            // the same engine as in the lesson's notebook, and as in the Practice Lab
+            'sql' => ['table' => $workshop['table'], 'case' => $workshop['case'] ?? null, 'people' => (object) $workshop['people'], 'name' => trim((string) $name) !== '' ? trim((string) $name) : 'colleague', 'more' => array_map($step, $workshop['more'] ?? []), 'keepAs' => "{$workshop['key']}.sql",
+                'engine' => ['js' => asset('vendor/sql-wasm-1.10.3.js'), 'wasm' => asset('vendor/sql-wasm-1.10.3.wasm')]],
+            default => ['file' => $workshop['file'], 'start' => $lines($workshop['start']), 'look' => implode("\n", $workshop['look'] ?? []), 'files' => (object) array_map(fn ($path) => asset(ltrim($path, '/')), $workshop['files'] ?? [])],
+        };
     }
 
     /**

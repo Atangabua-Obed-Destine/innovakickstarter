@@ -11,6 +11,7 @@
 @include('portal.icons')
 <main class="focus__in" id="main">@yield('content')</main>
 @include('portal.says')
+@stack('before')
 <script defer src="{{ asset('vendor/alpine-3.17.6.min.js') }}"></script>
 @stack('scripts')
 </body>
