@@ -1,7 +1,7 @@
 @extends('layouts.door')
 
 @section('title', 'Sign in')
-@section('description', 'Sign in to your I-NNOVA Kickstarter internship.')
+@section('description', 'Sign in to I-NNOVA Kickstarter.')
 @push('head') @include('pwa.head', ['light' => true]) @endpush
 @section('side')<span>New here?</span> <a class="btn btn--s btn--soft" href="{{ route('register') }}">Apply now</a>@endsection
 

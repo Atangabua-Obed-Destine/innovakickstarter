@@ -365,4 +365,45 @@ class SupportStandingTest extends TestCase
         $this->artisan('standing:announce')->assertSuccessful();
         $this->assertSame(1, Notification::where('user_id', $this->fellow->id)->where('title', '📏 New: the weekly bar')->count());
     }
+
+    public function test_the_support_page_keeps_fellows_who_cannot_come_in_apart(): void
+    {
+        $new = fn (string $name, array $user = [], array $profile = []) => tap(User::factory()->create(['name' => $name, 'role' => 'fellow', 'fellow_type' => \App\Enums\FellowType::ACADEMIC, 'profile_completed_at' => now(), 'onboarding_completed_at' => now()->subWeek(), ...$user]), function (User $u) use ($profile) {
+            $u->assignRole('fellow');
+            FellowTrack::create(['fellow_id' => $u->id, 'track_id' => $this->track->id, 'status' => 'approved', 'is_primary' => true, 'score' => 0, 'tier' => 'rookie', 'started_at' => now()->subWeeks(5)]);
+            if ($profile) {
+                \App\Models\InternshipProfile::create(['uuid' => (string) \Illuminate\Support\Str::uuid(), 'user_id' => $u->id, 'type' => 'academic', 'institution_name' => 'Test School', 'supervisor_name' => 'S', 'supervisor_email' => 's@example.test', ...$profile]);
+            }
+        });
+        $dates = ['approved_start_date' => now()->subMonth(), 'approved_end_date' => now()->addMonth()];
+        $people = [
+            'Working Wendy' => [null, $new('Working Wendy', [], ['status' => 'active'] + $dates)],
+            'Finished Fred' => ['finished', $new('Finished Fred', [], ['status' => 'completed'] + $dates)],
+            'Expired Eva' => ['finished', $new('Expired Eva', [], ['status' => 'active', 'approved_start_date' => now()->subMonths(3), 'approved_end_date' => now()->subDays(3)])],
+            'Refused Rita' => ['finished', $new('Refused Rita', [], ['status' => 'rejected'])],
+            'Waiting Will' => ['waits', $new('Waiting Will', [], ['status' => 'pending'])],
+            'Revised Rob' => ['unfinished', $new('Revised Rob', [], ['status' => 'needs_revision'])],
+            'Stopped Stan' => ['unfinished', $new('Stopped Stan', ['profile_completed_at' => null, 'onboarding_completed_at' => null])],
+            'Owing Olga' => ['fees', $new('Owing Olga', [], ['status' => 'active'] + $dates)],
+        ];
+        \App\Models\Fee::create(['reference' => 'T-2', 'fellow_id' => $people['Owing Olga'][1]->id, 'title' => 'Internship fee', 'amount_total' => 1000, 'amount_paid' => 0, 'currency' => 'XAF',
+            'plan_type' => 'one_time', 'first_due_date' => now()->subDays(9), 'final_due_date' => now()->subDays(9), 'grace_period_hours' => 48, 'status' => 'active', 'assigned_by' => $this->admin->id, 'assigned_at' => now()]);
+        foreach ($people as $name => [$group, $user]) {
+            $why = \App\Support\PortalAccess::why($user->fresh());
+            $this->assertSame($group, $why['group'] ?? null, $name);
+            $this->assertSame($group === null, \App\Support\PortalAccess::isOpen($user->fresh()), $name);
+        }
+
+        // Nobody of them has done anything: only the one who can come in stands in the list.
+        $named = app(SupportService::class)->atRisk()->map(fn ($r) => $r['fellow']->name);
+        $this->assertTrue($named->contains('Working Wendy'));
+        $this->assertSame([], $named->intersect(array_keys(array_filter($people, fn ($p) => $p[0] !== null)))->values()->all());
+
+        $page = $this->actingAs($this->admin)->get(route('admin.support.index'))->assertOk()->assertSee('Finished or not started (7)')
+            ->assertSee('Waits for your decision (1)')->assertSee('Closed because of a fee (1)')->assertSee('Never finished applying (2)')->assertSee('Finished or left (3)')
+            ->assertSee(route('admin.internships.show', $people['Waiting Will'][1]->internshipProfile));
+        // A study partner must be able to come in too.
+        $mates = $page->viewData('classmates')($people['Working Wendy'][1])->pluck('name');
+        $this->assertSame([$this->fellow->name], $mates->all());
+    }
 }

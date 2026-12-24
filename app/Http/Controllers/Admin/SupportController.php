@@ -12,6 +12,7 @@ use App\Models\WeeklyStanding;
 use App\Services\HelpService;
 use App\Services\StandingService;
 use App\Services\SupportService;
+use App\Support\PortalAccess;
 use Illuminate\Http\Request;
 
 /** Support: fellows who need help (early warning), the weekly bar, and "Ask a human" questions. */
@@ -22,16 +23,18 @@ class SupportController extends Controller
         $trackId = $request->query('track');
         $lastWeek = $standing->weekStart(now()->subWeek());
         $atRisk = $support->atRisk($trackId);
-        $trackOf = FellowTrack::where('is_primary', true)->pluck('track_id', 'fellow_id');
-        $byTrack = User::role('fellow')->whereIn('id', FellowTrack::where('is_primary', true)->select('fellow_id'))->orderBy('name')->get(['id', 'name'])
-            ->groupBy(fn ($u) => $trackOf[$u->id] ?? '');
+        $all = User::role('fellow')->with('internshipProfile', 'primaryTrack.track:id,name')->orderBy('name')->get()->map(fn (User $u) => ['fellow' => $u, 'track' => $u->primaryTrack?->track_id, 'why' => PortalAccess::why($u)]);
+        // A study partner has to be able to come in as well.
+        $byTrack = $all->filter(fn ($r) => $r['track'] && !$r['why'])->groupBy('track')->map->pluck('fellow');
+        $shut = $all->filter(fn ($r) => $r['why'] && (!$trackId || $r['track'] === $trackId))->groupBy('why.group');
 
         return view('admin.support.index', [
             'tab' => $request->query('tab', 'risk'),
             'tracks' => Track::orderBy('name')->get(['id', 'name']),
             'trackId' => $trackId,
             'atRisk' => $atRisk,
-            'classmates' => fn (User $u) => ($byTrack[$trackOf[$u->id] ?? ''] ?? collect())->where('id', '!=', $u->id),
+            'closed' => collect(PortalAccess::CLOSED)->map(fn ($name, $group) => ['name' => $name, 'rows' => $shut->get($group, collect())])->filter(fn ($g) => $g['rows']->isNotEmpty()),
+            'classmates' => fn (User $u) => ($byTrack[$u->primaryTrack?->track_id ?? ''] ?? collect())->where('id', '!=', $u->id),
             'settings' => $standing->settings(),
             'lastWeek' => $lastWeek,
             'standings' => WeeklyStanding::whereDate('week_start', $lastWeek->toDateString())->with('fellow:id,name,email', 'fee')

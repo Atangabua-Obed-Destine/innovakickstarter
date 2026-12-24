@@ -14,6 +14,7 @@ use App\Models\Track;
 use App\Models\TrackCurriculumActivity;
 use App\Models\User;
 use App\Models\WeeklyStanding;
+use App\Support\PortalAccess;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 
@@ -112,12 +113,13 @@ class SupportService
         return $out;
     }
 
-    /** Fellows needing support, most urgent first. */
+    /** Fellows who can work now and need support, most urgent first. */
     public function atRisk(?string $trackId = null): Collection
     {
         $ids = FellowTrack::where('is_primary', true)->when($trackId, fn ($q) => $q->where('track_id', $trackId))->pluck('fellow_id');
 
         return User::role('fellow')->whereIn('id', $ids)->where(fn ($q) => $q->whereNull('is_active')->orWhere('is_active', true))->get()
+            ->filter(fn (User $u) => PortalAccess::isOpen($u)) // finished or not started: they cannot work, so a missing day says nothing
             ->map(function (User $u) {
                 $signals = $this->signals($u);
 

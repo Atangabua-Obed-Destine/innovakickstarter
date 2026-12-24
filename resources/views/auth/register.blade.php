@@ -1,19 +1,19 @@
 @extends('layouts.door')
 
-@section('title', 'Apply for your internship')
-@section('description', 'Create your account and apply for a tech internship in Software Engineering, Data Science, Cybersecurity or Cloud Engineering.')
+@section('title', 'Start your tech career')
+@section('description', 'Create your account and start your tech career in Software Engineering, Data Science, Cybersecurity or Cloud Engineering.')
 @section('side')<span>Already have an account?</span> <a class="btn btn--s btn--soft" href="{{ route('login') }}">Sign in</a>@endsection
 
 @section('content')
 <div class="split">
     <div class="split__back paper paper--flat">@include('landing.pix')</div>
     <div class="split__say">
-        <h1 class="h1 words" data-in>@foreach(['Apply', 'for', 'your', 'internship'] as $i => $w)<span style="--w:{{ $i }}">{{ $w }}</span>@if($i < 3) @endif @endforeach</h1>
+        <h1 class="h1 words" data-in>@foreach(['Start', 'your', 'tech', 'career'] as $i => $w)<span style="--w:{{ $i }}">{{ $w }}</span>@if($i < 3) @endif @endforeach</h1>
         <p class="lead">Software Engineering, Data Science, Cybersecurity or Cloud Engineering.</p>
     </div>
     <ol class="next">
         <li><b>Create your account</b><span>Your name, email and a password.</span></li>
-        <li><b>Tell us about your internship</b><span>Your school, how long it lasts and the track you want.</span></li>
+        <li><b>Tell us how you join</b><span>From your school, from your company or on your own, for how long, and the track you want.</span></li>
         <li><b>Talk with us</b><span>The I-NNOVA team interviews you. Any fee is agreed after the interview.</span></li>
         <li><b>Start</b><span>Your portal opens with your first lesson.</span></li>
     </ol>

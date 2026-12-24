@@ -28,14 +28,14 @@
     @if($errors->any())<div class="p-4 rounded-xl border bg-red-500/10 border-red-500/30 text-red-400 text-sm">{{ $errors->first() }}</div>@endif
 
     <div class="flex flex-wrap gap-2">
-        @foreach(['risk' => '🚩 Needs support (' . $atRisk->count() . ')', 'standing' => '📏 Weekly bar', 'help' => '🙋 Ask a human' . ($openHelp ? " ({$openHelp} open)" : '')] as $k => $label)
+        @foreach(['risk' => '🚩 Needs support (' . $atRisk->count() . ')', 'standing' => '📏 Weekly bar', 'help' => '🙋 Ask a human' . ($openHelp ? " ({$openHelp} open)" : ''), 'closed' => 'Finished or not started (' . $closed->sum(fn ($g) => $g['rows']->count()) . ')'] as $k => $label)
             <button type="button" @click="tab = '{{ $k }}'" :class="tab === '{{ $k }}' ? 'bg-primary-600 text-white' : 'bg-dark-700 text-dark-300 hover:bg-dark-600'" class="px-4 py-2 rounded-lg font-medium">{{ $label }}</button>
         @endforeach
     </div>
 
     {{-- NEEDS SUPPORT --}}
     <div x-show="tab === 'risk'" class="space-y-3">
-        <p class="text-dark-400 text-sm">Signals come from what fellows actually do: quiet days, stuck activities, work sent back, deadlines, quiz accuracy, "Stuck?" presses, Base Camp gaps and the weekly bar. Fellows also receive kind nudges automatically (each at most once a week).</p>
+        <p class="text-dark-400 text-sm">Only fellows whose portal is open. Signals come from what fellows actually do: quiet days, stuck activities, work sent back, deadlines, quiz accuracy, "Stuck?" presses, Base Camp gaps and the weekly bar. Fellows also receive kind nudges automatically (each at most once a week).</p>
         @forelse($atRisk as $row)
             @php $f = $row['fellow']; @endphp
             <div class="card p-5" x-data="{ act: null }">
@@ -62,8 +62,9 @@
                 <form x-show="act === 'buddy'" x-cloak method="POST" action="{{ route('admin.support.buddy', $f) }}" class="mt-3 flex flex-wrap gap-2">
                     @csrf
                     <select name="buddy_id" class="{{ $input }}" style="max-width: 260px" required>
-                        <option value="">Choose a classmate...</option>
-                        @foreach($classmates($f) as $c)<option value="{{ $c->id }}">{{ $c->name }}</option>@endforeach
+                        @php $mates = $classmates($f); @endphp
+                        <option value="">{{ $mates->isEmpty() ? 'Nobody else in this track is active now' : 'Choose a classmate...' }}</option>
+                        @foreach($mates as $c)<option value="{{ $c->id }}">{{ $c->name }}</option>@endforeach
                     </select>
                     <input name="note" class="{{ $input }}" style="max-width: 360px" maxlength="500" placeholder="Note for both (optional)">
                     <button class="btn-primary text-sm">Assign and notify both</button>
@@ -71,6 +72,34 @@
             </div>
         @empty
             <div class="card p-8 text-center text-dark-400">No support signals right now. 🎉</div>
+        @endforelse
+    </div>
+
+    {{-- FINISHED OR NOT STARTED --}}
+    <div x-show="tab === 'closed'" x-cloak class="space-y-4">
+        <p class="text-dark-400 text-sm">The portal is closed for these fellows, so they cannot work now. The reason stands beside each name.</p>
+        @forelse($closed as $key => $group)
+            <details class="card p-5" @if($key !== 'finished') open @endif>
+                <summary class="text-white font-semibold cursor-pointer">{{ $group['name'] }} ({{ $group['rows']->count() }})</summary>
+                <ul class="mt-3 divide-y divide-dark-700">
+                    @foreach($group['rows'] as $row)
+                        @php $f = $row['fellow']; $chat = \App\Support\WhatsApp::link($f->phone); @endphp
+                        <li class="py-3 flex flex-wrap items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-white break-words">{{ $f->name }} <span class="text-dark-400 text-sm">· {{ $f->primaryTrack?->track?->name ?? 'No track yet' }}</span></p>
+                                <p class="text-dark-300 text-sm">{{ $row['why']['text'] }}{{ $f->is_active === false ? ' The account is switched off.' : '' }}</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 whitespace-nowrap">
+                                @if($key === 'waits')<a class="btn-primary text-sm" href="{{ route('admin.internships.show', $f->internshipProfile) }}">Decide</a>@endif
+                                @if($chat)<a class="btn-secondary text-sm" href="{{ $chat }}" target="_blank" rel="noopener">WhatsApp</a>@endif
+                                <a class="btn-secondary text-sm" href="{{ route('admin.fellows.show', $f) }}">Open page</a>
+                            </div>
+                        </li>
+                    @endforeach
+                </ul>
+            </details>
+        @empty
+            <div class="card p-8 text-center text-dark-400">Every fellow{{ $trackId ? ' in this track' : '' }} can come in.</div>
         @endforelse
     </div>
 
