@@ -1,0 +1,1524 @@
+{
+ "title": "A receipt for Odette",
+ "language": "python",
+ "file": "receipt.py",
+ "hello": {
+  "who": "In the Nkwen shop, receipts are still written by hand.",
+  "ask": [
+   "enow",
+   "Good morning, {name}. Yesterday we added up a receipt wrong again, and the customer noticed it before we did. Can a small program write our receipts?"
+  ],
+  "how": [
+   [
+    "talk",
+    "One small change after the other",
+    "You type every line yourself. The receipt beside your code changes while you type."
+   ],
+   [
+    "check",
+    "Every line in plain words",
+    "You see what each line does, with your own numbers. When Python stops, you get its message and what it means."
+   ],
+   [
+    "save",
+    "Stop when you like",
+    "Everything is saved. You come back to the same step, on this device or another one."
+   ]
+  ],
+  "pro": {
+   "text": "Python is worth your time: in Stack Overflow's survey of 2025, 57.9% of all who answered use it, 7 points more than the year before.",
+   "url": "https://survey.stackoverflow.co/2025/technology",
+   "source": "Stack Overflow Developer Survey 2025"
+  }
+ },
+ "people": {
+  "enow": {
+   "name": "Mrs. Enow",
+   "role": "runs the Nkwen shop",
+   "sign": "E"
+  },
+  "tabe": {
+   "name": "Kingsley",
+   "role": "your mentor",
+   "sign": "TK"
+  },
+  "odette": {
+   "name": "Odette Nfor",
+   "role": "customer",
+   "sign": "ON"
+  }
+ },
+ "ideas": {
+  "print": "Printing",
+  "name": "A name and its value",
+  "number": "Calculating",
+  "fstring": "Values inside a text: f-strings",
+  "commas": "Commas between the thousands",
+  "mixed": "Text and numbers",
+  "int": "From text to number: int()",
+  "strip": "Cleaning a text: strip() and title()",
+  "replace": "Taking signs out: replace()",
+  "floor": "Dividing with / and //",
+  "float": "Decimal numbers",
+  "bool": "True and False",
+  "order": "From top to bottom"
+ },
+ "cards": {
+  "int": "qc-c2-a1-2",
+  "strip": "c2-strip-upper",
+  "replace": "qc-c2-a1-2",
+  "floor": "c2-division-type",
+  "float": "qc-c2-a1-1"
+ },
+ "steps": [
+  {
+   "key": "shop",
+   "part": "The first lines",
+   "name": "Print the name of the shop",
+   "idea": "print",
+   "put": {
+    "end": true
+   },
+   "text": "`print()` shows something. What it shows stands in the round brackets. Text goes in quotes: that tells Python it is text, and not a command.",
+   "task": "Print the name of the shop: `NKWEN TRADERS`.",
+   "example": [
+    "print(\"Good morning\")"
+   ],
+   "goals": [
+    {
+     "say": "The receipt says NKWEN TRADERS",
+     "prints": "NKWEN TRADERS",
+     "stays": true,
+     "hint": "Write `print`, then round brackets, and inside them the text in quotes."
+    }
+   ],
+   "show": [
+    "print(\"NKWEN TRADERS\")"
+   ],
+   "right": "Your first line of Python. Beside it you see what it prints."
+  },
+  {
+   "key": "seller",
+   "part": "The first lines",
+   "name": "Give a value a name",
+   "idea": "name",
+   "put": {
+    "end": true
+   },
+   "text": "With `=` you give a value a name. Such a name is called a **variable**. `print()` can also show several things: put a comma between them. A variable stands there without quotes, because Python should print its value, not the word.",
+   "task": "Give `seller` your own first name as its value. Then print `Served by` and the value of `seller`.",
+   "example": [
+    "town = \"Buea\"",
+    "print(\"We live in\", town)"
+   ],
+   "goals": [
+    {
+     "say": "seller holds your name",
+     "var": "seller",
+     "type": "str",
+     "like": "\\p{L}",
+     "hint": "Write `seller`, then `=`, then your name in quotes.",
+     "hints": {
+      "value": "Put your name between the quotes."
+     }
+    },
+    {
+     "say": "The receipt says who served",
+     "prints": "Served by {seller}",
+     "uses": "seller",
+     "stays": true,
+     "hint": "On the next line, print two things with a comma between them: the text `\"Served by\"`, and `seller` without quotes."
+    }
+   ],
+   "show": [
+    "seller = \"Grace\"",
+    "print(\"Served by\", seller)"
+   ],
+   "right": "Look at “What Python remembers”: there is your first variable. Python shows a text in single quotes. For Python, both kinds are the same."
+  },
+  {
+   "key": "numbers",
+   "part": "The first lines",
+   "name": "Two numbers",
+   "idea": "number",
+   "put": {
+    "end": true
+   },
+   "ask": [
+    "enow",
+    "Odette Nfor wants 2 bags of rice. One bag costs 32,000 FCFA."
+   ],
+   "text": "Numbers stand without quotes, so that Python can calculate with them. Write only the digits: no spaces, no commas, no FCFA.",
+   "task": "Give `price` the value 32000 and `bags` the value 2, each on its own line.",
+   "example": [
+    "weight = 50",
+    "shops = 7"
+   ],
+   "goals": [
+    {
+     "say": "price is 32000",
+     "var": "price",
+     "is": "32000",
+     "type": "int",
+     "stays": true,
+     "hint": "Write `price`, then `=`, then the digits of the price."
+    },
+    {
+     "say": "bags is 2",
+     "var": "bags",
+     "is": "2",
+     "type": "int",
+     "stays": true,
+     "hint": "On the next line, give `bags` the value 2 in the same way."
+    }
+   ],
+   "show": [
+    "price = 32000",
+    "bags = 2"
+   ],
+   "pro": {
+    "text": "Python's own style guide asks for names like these, too: “lowercase, with words separated by underscores”.",
+    "url": "https://peps.python.org/pep-0008/#function-and-variable-names",
+    "source": "PEP 8"
+   }
+  },
+  {
+   "key": "total",
+   "part": "The first lines",
+   "name": "Let Python multiply",
+   "idea": "number",
+   "put": {
+    "end": true
+   },
+   "text": "Python calculates with `+`, `-`, `*` and `/`. The star means “times”. When you write names instead of numbers, the line works for every price and every number of bags.",
+   "task": "Let Python work out `total` from `price` and `bags`. Then print `Total:` and the value of `total`.",
+   "example": [
+    "boxes = 4",
+    "weight = 12",
+    "load = boxes * weight",
+    "print(\"Load:\", load)"
+   ],
+   "goals": [
+    {
+     "say": "total is the price times the bags",
+     "var": "total",
+     "is": "price * bags",
+     "from": [
+      "price",
+      "bags"
+     ],
+     "type": "int",
+     "hint": "Write `total =`, then `price`, the star, and `bags`.",
+     "hints": {
+      "value": "`total` is `{v}` now. It should be `price` times `bags`, and “times” is the star, `*`."
+     }
+    },
+    {
+     "say": "The receipt shows the total",
+     "prints": "Total: {total}",
+     "also": "Total: {total:,} FCFA",
+     "uses": "total",
+     "hint": "Print two things with a comma between them: `\"Total:\"` and `total`."
+    }
+   ],
+   "show": [
+    "total = price * bags",
+    "print(\"Total:\", total)"
+   ],
+   "right": "{total:,} FCFA, and nobody had to add it up by hand."
+  },
+  {
+   "key": "rice",
+   "part": "The first lines",
+   "name": "A value inside a text",
+   "idea": "fstring",
+   "put": {
+    "after": "total ="
+   },
+   "ask": [
+    "enow",
+    "Write what she bought as well, please. Above the total."
+   ],
+   "text": "An `f` before the quotes makes a text with places for values. It is called an **f-string**. In `{ }` stands a name, and Python prints its value there.",
+   "task": "On the marked line, print `2 bags of Rice 50kg`. The 2 has to come from `bags`.",
+   "example": [
+    "boxes = 4",
+    "print(f\"We sent {boxes} boxes today\")"
+   ],
+   "goals": [
+    {
+     "say": "The receipt says how many bags of rice",
+     "prints": "{bags} bags of Rice 50kg",
+     "uses": "bags",
+     "stays": true,
+     "hint": "Write `print(f\"…\")`. In the text, write `{bags}` where the number belongs."
+    }
+   ],
+   "show": [
+    "print(f\"{bags} bags of Rice 50kg\")"
+   ],
+   "right": "Try it: change `bags = 2` to 4, and two lines of the receipt follow. Then make it 2 again."
+  },
+  {
+   "key": "commas",
+   "part": "The first lines",
+   "name": "Numbers that are easy to read",
+   "idea": "commas",
+   "change": "print Total",
+   "text": "After a name in `{ }` you can say how the value should look. A colon and a comma, `:,`, put commas between the thousands. The number itself stays the same.",
+   "task": "Change this line to an f-string, so that it prints `Total: 64,000 FCFA`.",
+   "example": [
+    "litres = 12500",
+    "print(f\"Sold: {litres:,} litres\")"
+   ],
+   "goals": [
+    {
+     "say": "The receipt says Total: 64,000 FCFA",
+     "prints": "Total: {total:,} FCFA",
+     "uses": "total",
+     "once": "^\\s*Total",
+     "stays": true,
+     "hint": "Write `print(f\"…\")` with the whole text in it, and `{total:,}` where the number belongs."
+    }
+   ],
+   "show": [
+    "print(f\"Total: {total:,} FCFA\")"
+   ],
+   "reply": [
+    "enow",
+    "That is easier to read than my handwriting!"
+   ]
+  },
+  {
+   "key": "more",
+   "part": "Odette wants more",
+   "name": "A number that is a text",
+   "idea": "mixed",
+   "put": {
+    "after": "bags ="
+   },
+   "ask": [
+    "odette",
+    "Good morning! Please make it 3 more bags."
+   ],
+   "text": "What people type arrives in a program as text, even when it looks like a number. That is why her 3 stands in quotes.",
+   "task": "On the marked line, write `more = \"3\"`. Below it, try to add it: `bags = bags + more`. Then read what Python says.",
+   "goals": [
+    {
+     "say": "more is the text \"3\"",
+     "var": "more",
+     "is": "\"3\"",
+     "type": "str",
+     "hint": "Write `more = \"3\"`, with the quotes."
+    },
+    {
+     "say": "You have seen what Python says to it",
+     "stops": "TypeError",
+     "at": "more",
+     "or": {
+      "var": "bags",
+      "is": "5",
+      "type": "int",
+      "from": [
+       "more"
+      ]
+     },
+     "hint": "Now try to add them: `bags = bags + more`."
+    }
+   ],
+   "show": [
+    "more = \"3\"",
+    "bags = bags + more"
+   ],
+   "right": "It is meant to stop here: Python never guesses. Its message stands below the receipt. `int` is a whole number, `str` is a text, and `+` can't add the two.",
+   "reply": [
+    "tabe",
+    "I still see messages like this one, too. In Colab they are longer. Read the last line first: it is this one."
+   ],
+   "pro": {
+    "text": "Python's own tutorial says the same: “The last line of the error message indicates what happened.”",
+    "url": "https://docs.python.org/3/tutorial/errors.html",
+    "source": "The Python Tutorial"
+   }
+  },
+  {
+   "key": "int",
+   "part": "Odette wants more",
+   "name": "Turn the text into a number",
+   "idea": "int",
+   "change": "bags =",
+   "pick": "more",
+   "text": "`int()` makes a whole number of a text. From `int(\"3\")` you get the number 3.",
+   "task": "In this line, make a number of `more` before it is added.",
+   "example": [
+    "text = \"12\"",
+    "boxes = 4 + int(text)"
+   ],
+   "goals": [
+    {
+     "say": "bags is 5",
+     "var": "bags",
+     "is": "5",
+     "from": [
+      "more"
+     ],
+     "type": "int",
+     "stays": true,
+     "hint": "Put `int(` before `more` and `)` after it."
+    },
+    {
+     "say": "more is still the text \"3\"",
+     "var": "more",
+     "is": "\"3\"",
+     "type": "str",
+     "hint": "Leave `more = \"3\"` as it is.",
+     "hints": {
+      "type": "Leave `more = \"3\"` in quotes: that is how it arrives. Let `int()` do the work in the line below."
+     }
+    }
+   ],
+   "show": [
+    "bags = bags + int(more)"
+   ],
+   "right": "5 bags, and the receipt already says {total:,} FCFA. You did not touch the line with the total: it works with the names.",
+   "game": true
+  },
+  {
+   "key": "customer",
+   "part": "Clean what people type",
+   "name": "The way it was typed",
+   "idea": "name",
+   "put": {
+    "after": "print Served by"
+   },
+   "ask": [
+    "enow",
+    "Her name belongs on it, too. My cashier typed it in a hurry."
+   ],
+   "text": "Real lists are full of names like this one: spaces around them, capitals anywhere. The quotes keep all of it, the spaces too.",
+   "task": "Write `customer = \"  odette NFOR \"`, with the spaces and capitals just like that. Below it, print `For` and the value of `customer`.",
+   "goals": [
+    {
+     "say": "customer holds the name as it was typed",
+     "var": "customer",
+     "type": "str",
+     "like": "^ +odette +nfor *$|^ *odette +nfor +$",
+     "hint": "Write `customer =`, and then the name in quotes, just as it stands in the task.",
+     "hints": {
+      "value": "Copy it exactly from the task: with the spaces, all inside the quotes."
+     }
+    },
+    {
+     "say": "The receipt says who it is for",
+     "prints": "For {customer}",
+     "uses": "customer",
+     "stays": true,
+     "hint": "Print two things with a comma between them: `\"For\"` and `customer`."
+    }
+   ],
+   "show": [
+    "customer = \"  odette NFOR \"",
+    "print(\"For\", customer)"
+   ],
+   "right": "In “What Python remembers”, the small dots are the spaces that you usually don't see."
+  },
+  {
+   "key": "strip",
+   "part": "Clean what people type",
+   "name": "Take the spaces away",
+   "idea": "strip",
+   "put": {
+    "after": "customer ="
+   },
+   "text": "`.strip()` takes the spaces at both ends of a text away. The old text does not change: you get a new one. To keep it, give it a name again. It can be the same name.",
+   "task": "On the marked line, take the spaces away from `customer`, and keep the result as `customer`.",
+   "example": [
+    "town = \"  Bamenda \"",
+    "town = town.strip()"
+   ],
+   "goals": [
+    {
+     "say": "customer has no spaces around it",
+     "var": "customer",
+     "type": "str",
+     "like": "^odette +nfor$",
+     "from": [
+      "customer"
+     ],
+     "hint": "Write `customer =`, and after it `customer` with `.strip()`.",
+     "hints": {
+      "value": "`customer` is `{v}` now. Write `customer =`, and after it `customer` with `.strip()`."
+     }
+    }
+   ],
+   "show": [
+    "customer = customer.strip()"
+   ]
+  },
+  {
+   "key": "title",
+   "part": "Clean what people type",
+   "name": "Capitals where they belong",
+   "idea": "strip",
+   "change": "customer =",
+   "pick": "$",
+   "text": "You can write one command after the other. Python works from left to right. `.title()` gives every word a capital letter and makes the rest small. `.lower()` makes all letters small, `.upper()` makes all of them big.",
+   "task": "Add `.title()` at the end of this line.",
+   "example": [
+    "town = \"  BAMENDA \"",
+    "town = town.strip().title()"
+   ],
+   "goals": [
+    {
+     "say": "customer is Odette Nfor",
+     "var": "customer",
+     "is": "\"Odette Nfor\"",
+     "from": [
+      "customer"
+     ],
+     "type": "str",
+     "stays": true,
+     "hint": "Write `.title()` right after `.strip()`, with its dot and its brackets.",
+     "hints": {
+      "value": "`customer` is `{v}` now. Write `.title()` right after `.strip()`, with its dot and its brackets."
+     }
+    }
+   ],
+   "show": [
+    "customer = customer.strip().title()"
+   ],
+   "right": "Now it does not matter any more how somebody typed it."
+  },
+  {
+   "key": "cash",
+   "part": "Clean what people type",
+   "name": "Take signs out of a text",
+   "idea": "replace",
+   "put": {
+    "end": true
+   },
+   "ask": [
+    "odette",
+    "I pay with this: 200 000 F."
+   ],
+   "text": "`.replace()` needs two texts: what to look for, and what to write in its place. An empty text, `\"\"`, simply takes it out. You can use it twice in one line.",
+   "task": "At the end, write `cash = \"200 000 F\"`. Below it, take the spaces and the `F` out, and keep the result as `cash`.",
+   "example": [
+    "code = \"NK-204-B\"",
+    "code = code.replace(\"-\", \"\").replace(\"B\", \"\")"
+   ],
+   "goals": [
+    {
+     "say": "cash is the text \"200 000 F\"",
+     "var": "cash",
+     "type": "str",
+     "like": "^200[ ]?000[ ]?F$",
+     "hint": "Write `cash = \"200 000 F\"`, with the quotes.",
+     "hints": {
+      "value": "Write it just as Odette did: `cash = \"200 000 F\"`.",
+      "type": "Write it just as Odette did, in quotes: `cash = \"200 000 F\"`."
+     }
+    },
+    {
+     "say": "Only the digits are left in it",
+     "var": "cash",
+     "type": [
+      "str",
+      "int"
+     ],
+     "like": "^200000$",
+     "last": true,
+     "from": [
+      "cash"
+     ],
+     "hint": "Write `cash = cash.replace(\" \", \"\")`, and after it a second `.replace()` for the `F`.",
+     "hints": {
+      "value": "`cash` is `{v}` now. Only the digits should stay. Write `cash = cash.replace(\" \", \"\")`, and after it a second `.replace()` for the `F`."
+     }
+    }
+   ],
+   "stop": [
+    {
+     "on": "= *200 000",
+     "say": "What she writes is a text, with spaces and an F in it. So it goes in quotes: `cash = \"200 000 F\"`."
+    }
+   ],
+   "show": [
+    "cash = \"200 000 F\"",
+    "cash = cash.replace(\" \", \"\").replace(\"F\", \"\")"
+   ],
+   "right": "Only digits are left. But it is still a text: look at the quotes."
+  },
+  {
+   "key": "change",
+   "part": "The money",
+   "name": "The change",
+   "idea": "int",
+   "put": {
+    "end": true
+   },
+   "text": "Before, `int()` would have stopped at the spaces and the F. Now it can read the text.",
+   "task": "Make a whole number of `cash`. Then work out `change`: `cash` minus `total`. Print it like this: `Change: 40,000 FCFA`.",
+   "example": [
+    "paid = \"5000\"",
+    "paid = int(paid)",
+    "rest = paid - 3500",
+    "print(f\"Rest: {rest:,} FCFA\")"
+   ],
+   "goals": [
+    {
+     "say": "cash is a whole number",
+     "var": "cash",
+     "type": "int",
+     "like": "^200000$",
+     "last": true,
+     "hint": "Write `cash = int(cash)`.",
+     "hints": {
+      "type": "Write `cash = int(cash)`."
+     }
+    },
+    {
+     "say": "change is the cash minus the total",
+     "var": "change",
+     "is": "cash - total",
+     "from": [
+      "cash",
+      "total"
+     ],
+     "type": "int",
+     "hint": "Write `change =`, then `cash`, the minus sign, and `total`.",
+     "hints": {
+      "value": "`change` is `{v}` now. It should be `cash` minus `total`, in this order."
+     }
+    },
+    {
+     "say": "The receipt shows the change",
+     "prints": "Change: {change:,} FCFA",
+     "uses": "change",
+     "once": "^\\s*Change",
+     "stays": true,
+     "hint": "Print it with an f-string, like the total: `{change:,}` stands where the number belongs."
+    }
+   ],
+   "show": [
+    "cash = int(cash)",
+    "change = cash - total",
+    "print(f\"Change: {change:,} FCFA\")"
+   ],
+   "right": "{change:,} FCFA back."
+  },
+  {
+   "key": "discount",
+   "part": "The money",
+   "name": "5 percent off",
+   "idea": "floor",
+   "put": {
+    "after": "print bags of"
+   },
+   "ask": [
+    "enow",
+    "From 5 bags on, rice is 5 percent cheaper. Please take that off."
+   ],
+   "text": "For 5 percent, multiply by 5 and divide by 100. `/` always gives a decimal number, like `8000.0`. `//` leaves away what comes after the point and gives `8000`.",
+   "task": "On the marked line, work out `discount`: 5 percent of `total`. Then take it off the `total`. Print it like this: `Discount: 8,000 FCFA`.",
+   "example": [
+    "fee = 45000",
+    "cut = fee * 10 // 100",
+    "fee = fee - cut",
+    "print(f\"Cut: {cut:,} FCFA\")"
+   ],
+   "goals": [
+    {
+     "say": "discount is 5 percent of the rice",
+     "var": "discount",
+     "is": "price * bags * 5 // 100",
+     "from": "*",
+     "type": "int",
+     "hint": "Write `discount = total * 5 // 100`.",
+     "hints": {
+      "value": "`discount` is `{v}` now. That is not 5 percent of the total. Multiply `total` by 5, then divide by 100 with `//`."
+     }
+    },
+    {
+     "say": "It is taken off the total",
+     "var": "total",
+     "is": "price * bags - discount",
+     "type": "int",
+     "hint": "On the next line, `total` gets a new value: `total - discount`.",
+     "hints": {
+      "value": "On the next line, `total` gets a new value: `total - discount`.",
+      "none": "On the next line, `total` gets a new value: `total - discount`."
+     }
+    },
+    {
+     "say": "The receipt shows the discount",
+     "prints": "Discount: {discount:,} FCFA",
+     "uses": "discount",
+     "stays": true,
+     "hint": "Print it with an f-string, like the total: `{discount:,}` stands where the number belongs."
+    }
+   ],
+   "show": [
+    "discount = total * 5 // 100",
+    "total = total - discount",
+    "print(f\"Discount: {discount:,} FCFA\")"
+   ],
+   "right": "Did you see it? The change went up to {change:,} FCFA by itself. That is what names are good for.",
+   "pro": {
+    "text": "It is a rule in Python: “Division (`/`) always returns a float.” A float is a decimal number.",
+    "url": "https://docs.python.org/3/tutorial/introduction.html#numbers",
+    "source": "The Python Tutorial"
+   }
+  },
+  {
+   "key": "beans",
+   "part": "The money",
+   "name": "Two and a half kilos",
+   "idea": "float",
+   "put": {
+    "after": "print Discount"
+   },
+   "ask": [
+    "odette",
+    "And 2.5 kg of beans, please."
+   ],
+   "text": "Beans cost 900 FCFA a kilo. A number with a point is a decimal number. Python calls it a **float**. As soon as one float is in a calculation, the result is a float as well.",
+   "task": "Work out `beans`: 2.5 times 900. Add it to the `total`. Print it like this: `2.5 kg of beans:`, then the value of `beans` with commas, then `FCFA`.",
+   "example": [
+    "oil = 1.5 * 800",
+    "bill = bill + oil",
+    "print(f\"1.5 l of oil: {oil:,} FCFA\")"
+   ],
+   "goals": [
+    {
+     "say": "beans is 2.5 times 900",
+     "var": "beans",
+     "is": "2.5 * 900",
+     "type": [
+      "float",
+      "int"
+     ],
+     "hint": "Write `beans = 2.5 * 900`, with a point in 2.5.",
+     "hints": {
+      "comma": "In Python, decimals are written with a point: `2.5`, not `2,5`."
+     }
+    },
+    {
+     "say": "The beans are in the total",
+     "var": "total",
+     "is": "price * bags - discount + beans",
+     "hint": "On the next line, `total` gets a new value: `total + beans`.",
+     "hints": {
+      "value": "On the next line, `total` gets a new value: `total + beans`."
+     }
+    },
+    {
+     "say": "The receipt shows the beans",
+     "prints": "2.5 kg of beans: {beans:,} FCFA",
+     "uses": "beans",
+     "stays": true,
+     "hint": "Print it with an f-string. The text begins with `2.5 kg of beans:`, and `{beans:,}` stands where the number belongs."
+    }
+   ],
+   "show": [
+    "beans = 2.5 * 900",
+    "total = total + beans",
+    "print(f\"2.5 kg of beans: {beans:,} FCFA\")"
+   ],
+   "right": "The numbers are right, but look at the `.0` on the receipt. One float made the total and the change a float, too."
+  },
+  {
+   "key": "whole",
+   "part": "The money",
+   "name": "No .0 on a receipt",
+   "idea": "float",
+   "change": "beans =",
+   "pick": "2.5 * 900",
+   "text": "`int()` can also make a whole number of a decimal number. It cuts off what stands after the point. It does not round: `int(2.9)` is 2.",
+   "task": "Change this line, so that `beans` is a whole number.",
+   "example": [
+    "oil = int(1.5 * 850)"
+   ],
+   "goals": [
+    {
+     "say": "beans is a whole number",
+     "var": "beans",
+     "is": "2250",
+     "from": "+",
+     "type": "int",
+     "last": true,
+     "stays": true,
+     "hint": "Put `int(` before the calculation and `)` after it.",
+     "hints": {
+      "value": "`beans` is `{v}` now. The whole calculation belongs in the brackets of `int()`.",
+      "type": "Put `int(` before the calculation and `)` after it."
+     }
+    },
+    {
+     "say": "The total is a whole number again",
+     "var": "total",
+     "is": "price * bags - discount + beans",
+     "type": "int",
+     "last": true,
+     "hint": "Look at the lines with `total`: one of them still works with a decimal number."
+    }
+   ],
+   "show": [
+    "beans = int(2.5 * 900)"
+   ],
+   "right": "{total:,} FCFA, and no `.0` any more, not in the change either."
+  },
+  {
+   "key": "paid",
+   "part": "The money",
+   "name": "True or False",
+   "idea": "bool",
+   "put": {
+    "end": true
+   },
+   "ask": [
+    "enow",
+    "And did she give enough? I want to see it at once."
+   ],
+   "text": "When Python compares two values, the answer is `True` or `False`. `>=` means “at least as much as”.",
+   "task": "At the end, let `paid` remember whether `cash` is at least as much as `total`. Then print `Paid in full:` and the value of `paid`.",
+   "example": [
+    "stock = 12",
+    "enough = stock >= 10",
+    "print(\"Enough:\", enough)"
+   ],
+   "goals": [
+    {
+     "say": "paid compares the cash with the total",
+     "var": "paid",
+     "is": "cash >= total",
+     "from": [
+      "cash",
+      "total"
+     ],
+     "type": "bool",
+     "hint": "Write `paid =`, then `cash`, then `>=`, then `total`.",
+     "hints": {
+      "typed": "The answer is right, but you wrote it yourself. Let Python compare `cash` and `total`.",
+      "value": "`paid` is `{v}` now, but she did give enough. “At least as much” is `>=`.",
+      "type": "`paid` is `{v}` now. It should be an answer, `True` or `False`. Let Python compare the two: `cash >= total`."
+     }
+    },
+    {
+     "say": "The receipt says whether it is paid",
+     "prints": "Paid in full: {paid}",
+     "uses": "paid",
+     "stays": true,
+     "hint": "Print two things with a comma between them: `\"Paid in full:\"` and `paid`."
+    }
+   ],
+   "show": [
+    "paid = cash >= total",
+    "print(\"Paid in full:\", paid)"
+   ]
+  },
+  {
+   "key": "delivery",
+   "part": "The money",
+   "name": "All by yourself",
+   "idea": "order",
+   "alone": true,
+   "ask": [
+    "odette",
+    "Can you bring it to my house, please? I know that costs 1,500 more."
+   ],
+   "text": "No example this time: you have everything you need. Only one question is new. Where do the lines belong? Python works from top to bottom.",
+   "task": "Give `delivery` the value 1500, add it to the `total`, and print `Delivery: 1,500 FCFA`. Afterwards, the total and the change have to be right.",
+   "goals": [
+    {
+     "say": "delivery is 1500",
+     "var": "delivery",
+     "is": "1500",
+     "type": "int",
+     "hint": "Write `delivery = 1500`. It has to stand above the line that prints the total."
+    },
+    {
+     "say": "The receipt shows the delivery",
+     "prints": "Delivery: {delivery:,} FCFA",
+     "uses": "delivery",
+     "hint": "Print it with an f-string, like the discount."
+    },
+    {
+     "say": "The total includes the delivery",
+     "prints": "Total: {price * bags - discount + beans + delivery:,} FCFA",
+     "uses": "total",
+     "once": "^\\s*Total",
+     "hint": "Add `delivery` to `total`, above the line that prints the total.",
+     "hints": {
+      "near": "The receipt still shows the old total. Python works from top to bottom: `delivery` has to be added above the line that prints the total.",
+      "wait": "First, `delivery` needs its value."
+     }
+    },
+    {
+     "say": "The change is right as well",
+     "prints": "Change: {cash - (price * bags - discount + beans + delivery):,} FCFA",
+     "uses": "change",
+     "hint": "The change has to be worked out after the delivery was added.",
+     "hints": {
+      "near": "The change was worked out before the delivery was added. Move the lines with `delivery` further up."
+     }
+    },
+    {
+     "say": "The 5 percent are for the rice only",
+     "prints": "Discount: {price * bags * 5 // 100:,} FCFA",
+     "uses": "discount",
+     "hint": "Print the discount as before.",
+     "hints": {
+      "near": "Now Python takes 5 percent off the delivery, too. Add the delivery after the discount."
+     }
+    }
+   ],
+   "show": [
+    "delivery = 1500",
+    "total = total + delivery",
+    "print(f\"Delivery: {delivery:,} FCFA\")"
+   ],
+   "right": "You found the right place without help.",
+   "reply": [
+    "enow",
+    "This is a receipt I can give to anybody. Thank you, {name}!"
+   ]
+  }
+ ],
+ "more": [
+  {
+   "idea": "print",
+   "name": "A sign for the door",
+   "task": "Print `Open until 7 pm`.",
+   "goals": [
+    {
+     "say": "It prints the text",
+     "prints": "Open until 7 pm",
+     "hint": "The text goes in quotes, inside the brackets of `print()`."
+    }
+   ],
+   "show": [
+    "print(\"Open until 7 pm\")"
+   ],
+   "key": "more-print"
+  },
+  {
+   "idea": "name",
+   "name": "From the variable",
+   "start": [
+    "city = \"Bamenda\""
+   ],
+   "task": "Print `We deliver to Bamenda`. The name of the city has to come from `city`.",
+   "goals": [
+    {
+     "say": "It prints the text with the city",
+     "prints": "We deliver to {city}",
+     "uses": "city",
+     "hint": "Print two things with a comma between them: the text in quotes, and `city` without quotes."
+    }
+   ],
+   "show": [
+    "print(\"We deliver to\", city)"
+   ],
+   "key": "more-name"
+  },
+  {
+   "idea": "number",
+   "name": "The weight of it all",
+   "start": [
+    "weight = 50",
+    "bags = 12"
+   ],
+   "task": "Let Python work out `load`: the weight of all 12 bags.",
+   "goals": [
+    {
+     "say": "load is the weight of all bags",
+     "var": "load",
+     "is": "weight * bags",
+     "from": [
+      "weight",
+      "bags"
+     ],
+     "type": "int",
+     "hint": "Write `load =`, then `weight` times `bags`."
+    }
+   ],
+   "show": [
+    "load = weight * bags"
+   ],
+   "key": "more-number"
+  },
+  {
+   "idea": "fstring",
+   "name": "Ready to go",
+   "start": [
+    "boxes = 8"
+   ],
+   "task": "Print `8 boxes are ready`. The 8 has to come from `boxes`.",
+   "goals": [
+    {
+     "say": "It prints the text with the number",
+     "prints": "{boxes} boxes are ready",
+     "uses": "boxes",
+     "hint": "Write `print(f\"…\")`, with `{boxes}` in the text."
+    }
+   ],
+   "show": [
+    "print(f\"{boxes} boxes are ready\")"
+   ],
+   "key": "more-fstring"
+  },
+  {
+   "idea": "commas",
+   "name": "A good month",
+   "start": [
+    "sales = 1450000"
+   ],
+   "task": "Print `Sales: 1,450,000 FCFA`. The number has to come from `sales`.",
+   "goals": [
+    {
+     "say": "It prints the sales with commas",
+     "prints": "Sales: {sales:,} FCFA",
+     "uses": "sales",
+     "hint": "In an f-string, write `{sales:,}` where the number belongs."
+    }
+   ],
+   "show": [
+    "print(f\"Sales: {sales:,} FCFA\")"
+   ],
+   "key": "more-commas"
+  },
+  {
+   "idea": "mixed",
+   "name": "Repair it",
+   "start": [
+    "stock = 20",
+    "new = \"15\"",
+    "stock = stock + new"
+   ],
+   "change": "stock =",
+   "task": "This program stops. Change the last line, so that `stock` is 35.",
+   "goals": [
+    {
+     "say": "stock is 35",
+     "var": "stock",
+     "is": "35",
+     "from": [
+      "new"
+     ],
+     "type": "int",
+     "last": true,
+     "hint": "`new` is a text. Make a number of it with `int()`."
+    },
+    {
+     "say": "new is still a text",
+     "var": "new",
+     "type": "str",
+     "hint": "Leave `new = \"15\"` as it is.",
+     "hints": {
+      "type": "Leave `new = \"15\"` as it is, in quotes. Change only the last line."
+     }
+    }
+   ],
+   "show": [
+    "stock = stock + int(new)"
+   ],
+   "key": "more-mixed"
+  },
+  {
+   "idea": "int",
+   "name": "Next year",
+   "start": [
+    "age = \"19\""
+   ],
+   "task": "Let `next_year` be the age plus 1, as a number.",
+   "goals": [
+    {
+     "say": "next_year is 20",
+     "var": "next_year",
+     "is": "20",
+     "from": [
+      "age"
+     ],
+     "type": "int",
+     "hint": "Write `next_year =`, then `int(age)` plus 1."
+    }
+   ],
+   "show": [
+    "next_year = int(age) + 1"
+   ],
+   "key": "more-int"
+  },
+  {
+   "idea": "strip",
+   "name": "A town, typed in a hurry",
+   "start": [
+    "town = \"  bAMENDA \""
+   ],
+   "task": "Make `Bamenda` of it, and keep it as `town`.",
+   "goals": [
+    {
+     "say": "town is Bamenda",
+     "var": "town",
+     "is": "\"Bamenda\"",
+     "type": "str",
+     "hint": "Write `town =`, then `town` with `.strip()` and `.title()` after it.",
+     "hints": {
+      "value": "Write `town =`, then `town` with `.strip()` and `.title()` after it."
+     }
+    }
+   ],
+   "show": [
+    "town = town.strip().title()"
+   ],
+   "key": "more-strip"
+  },
+  {
+   "idea": "replace",
+   "name": "An amount with a dot",
+   "start": [
+    "amount = \"12.500 F\""
+   ],
+   "task": "Take the dot, the space and the `F` out. Keep the result as `amount`.",
+   "goals": [
+    {
+     "say": "Only the digits are left",
+     "var": "amount",
+     "type": [
+      "str",
+      "int"
+     ],
+     "like": "^12500$",
+     "last": true,
+     "hint": "Write `amount =`, then `amount` with a `.replace()` for each sign.",
+     "hints": {
+      "value": "Something else is still in it. For each sign, add one `.replace()`."
+     }
+    }
+   ],
+   "show": [
+    "amount = amount.replace(\".\", \"\").replace(\" F\", \"\")"
+   ],
+   "key": "more-replace"
+  },
+  {
+   "idea": "floor",
+   "name": "Full boxes only",
+   "start": [
+    "eggs = 100"
+   ],
+   "task": "30 eggs fit in one box. Let `boxes` be the number of full boxes, as a whole number.",
+   "goals": [
+    {
+     "say": "boxes is 3",
+     "var": "boxes",
+     "is": "3",
+     "from": [
+      "eggs"
+     ],
+     "type": "int",
+     "hint": "Divide `eggs` by 30 with `//`."
+    }
+   ],
+   "show": [
+    "boxes = eggs // 30"
+   ],
+   "key": "more-floor"
+  },
+  {
+   "idea": "float",
+   "name": "A kilo and a half",
+   "start": [
+    "price = 800"
+   ],
+   "task": "Let `cost` be the price of 1.5 kilos, as a whole number.",
+   "goals": [
+    {
+     "say": "cost is 1200",
+     "var": "cost",
+     "is": "1200",
+     "from": [
+      "price"
+     ],
+     "type": "int",
+     "hint": "Put the whole calculation in `int()`: 1.5 times `price`.",
+     "hints": {
+      "type": "It still has a `.0`. Put the whole calculation in `int()`."
+     }
+    }
+   ],
+   "show": [
+    "cost = int(1.5 * price)"
+   ],
+   "key": "more-float"
+  },
+  {
+   "idea": "bool",
+   "name": "Enough in stock?",
+   "start": [
+    "stock = 8"
+   ],
+   "task": "Let `enough` remember whether `stock` is at least 10. Then print `enough`.",
+   "goals": [
+    {
+     "say": "enough compares the stock with 10",
+     "var": "enough",
+     "is": "stock >= 10",
+     "from": [
+      "stock"
+     ],
+     "type": "bool",
+     "hint": "Write `enough = stock >= 10`."
+    },
+    {
+     "say": "It prints the answer",
+     "prints": "{enough}",
+     "uses": "enough",
+     "hint": "Print `enough`, without quotes."
+    }
+   ],
+   "show": [
+    "enough = stock >= 10",
+    "print(enough)"
+   ],
+   "key": "more-bool"
+  },
+  {
+   "idea": "order",
+   "name": "The right order",
+   "start": [
+    "fee = 5000",
+    "print(\"Fee:\", fee)",
+    "fee = fee + 500"
+   ],
+   "change": "print Fee",
+   "task": "This should print `Fee: 5500`. Nothing is missing: only the order of the lines is wrong.",
+   "goals": [
+    {
+     "say": "It prints Fee: 5500",
+     "prints": "Fee: 5500",
+     "uses": "fee",
+     "hint": "The line that adds 500 has to come before the line that prints.",
+     "hints": {
+      "near": "It prints the fee before the 500 are added. Python works from top to bottom."
+     }
+    }
+   ],
+   "show": [
+    "fee = 5000",
+    "fee = fee + 500",
+    "print(\"Fee:\", fee)"
+   ],
+   "key": "more-order"
+  }
+ ],
+ "game": {
+  "name": "What does it print?",
+  "says": "You see a very small program. Be Python: work through it line by line, then tap what it prints.",
+  "ask": "What does it print?",
+  "rounds": 6,
+  "pool": [
+   {
+    "idea": "name",
+    "code": [
+     "town = \"Buea\"",
+     "print(\"town\")"
+    ],
+    "lines": [
+     "Buea",
+     "town",
+     "\"Buea\""
+    ],
+    "bad": 1,
+    "why": "In quotes, `town` is only a word. Without the quotes, Python would print its value: Buea."
+   },
+   {
+    "idea": "mixed",
+    "code": [
+     "print(\"3\" + \"4\")"
+    ],
+    "lines": [
+     "7",
+     "It stops with a TypeError",
+     "34"
+    ],
+    "bad": 2,
+    "why": "Both are texts. With texts, `+` puts one after the other."
+   },
+   {
+    "idea": "mixed",
+    "code": [
+     "print(\"3\" + 4)"
+    ],
+    "lines": [
+     "7",
+     "34",
+     "It stops with a TypeError"
+    ],
+    "bad": 2,
+    "why": "A text and a number: Python does not guess, it stops."
+   },
+   {
+    "idea": "order",
+    "code": [
+     "price = 500",
+     "price = price + 100",
+     "print(price)"
+    ],
+    "lines": [
+     "600",
+     "500",
+     "price + 100"
+    ],
+    "bad": 0,
+    "why": "The right side is worked out first, with the old value. Then `price` gets the new one."
+   },
+   {
+    "idea": "order",
+    "code": [
+     "a = 5",
+     "b = a",
+     "a = 9",
+     "print(b)"
+    ],
+    "lines": [
+     "9",
+     "5",
+     "a"
+    ],
+    "bad": 1,
+    "why": "In line 2, `b` got the value that `a` had then. What happens to `a` later does not change it."
+   },
+   {
+    "idea": "floor",
+    "code": [
+     "print(10 / 2)"
+    ],
+    "lines": [
+     "5",
+     "5.0",
+     "5.2"
+    ],
+    "bad": 1,
+    "why": "`/` always gives a decimal number, even when nothing is left over."
+   },
+   {
+    "idea": "floor",
+    "code": [
+     "print(7 // 2)"
+    ],
+    "lines": [
+     "3",
+     "3.5",
+     "4"
+    ],
+    "bad": 0,
+    "why": "`//` leaves away what comes after the point. It does not round up."
+   },
+   {
+    "idea": "fstring",
+    "code": [
+     "bags = 4",
+     "print(\"{bags} bags\")"
+    ],
+    "lines": [
+     "4 bags",
+     "{bags} bags",
+     "bags bags"
+    ],
+    "bad": 1,
+    "why": "The `f` before the quotes is missing, so Python prints the text as it stands."
+   },
+   {
+    "idea": "fstring",
+    "code": [
+     "bags = 4",
+     "print(f\"bags: {bags}\")"
+    ],
+    "lines": [
+     "bags: 4",
+     "4: 4",
+     "bags: bags"
+    ],
+    "bad": 0,
+    "why": "Only what stands in { } becomes a value. The rest of the text stays as it is."
+   },
+   {
+    "idea": "commas",
+    "code": [
+     "print(f\"{1500000:,}\")"
+    ],
+    "lines": [
+     "1500000",
+     "1.500.000",
+     "1,500,000"
+    ],
+    "bad": 2,
+    "why": "`:,` puts a comma between the thousands."
+   },
+   {
+    "idea": "number",
+    "code": [
+     "print(\"12\" * 2)"
+    ],
+    "lines": [
+     "24",
+     "1212",
+     "It stops with a TypeError"
+    ],
+    "bad": 1,
+    "why": "In quotes, 12 is a text. A text times 2 is the same text twice."
+   },
+   {
+    "idea": "print",
+    "code": [
+     "total = 2500",
+     "print(\"Total:\", total)"
+    ],
+    "lines": [
+     "Total: 2500",
+     "Total: total",
+     "\"Total:\", 2500"
+    ],
+    "bad": 0,
+    "why": "Python prints the text without its quotes, a space, and then the value."
+   },
+   {
+    "idea": "int",
+    "code": [
+     "print(int(\"8\") + 2)"
+    ],
+    "lines": [
+     "82",
+     "It stops with a TypeError",
+     "10"
+    ],
+    "bad": 2,
+    "why": "`int()` makes a number of the text first. Then Python can add 2."
+   },
+   {
+    "idea": "strip",
+    "code": [
+     "print(\" AKO \".strip().title())"
+    ],
+    "lines": [
+     "Ako",
+     "AKO",
+     "ako"
+    ],
+    "bad": 0,
+    "after": "title",
+    "why": "First the spaces go, then every word gets one capital letter, and the rest becomes small."
+   },
+   {
+    "idea": "replace",
+    "code": [
+     "code = \"NK-20\"",
+     "code.replace(\"-\", \"\")",
+     "print(code)"
+    ],
+    "lines": [
+     "NK20",
+     "NK-20",
+     "NK 20"
+    ],
+    "bad": 1,
+    "after": "cash",
+    "why": "Line 2 makes a new text, but nobody keeps it. `code =` is missing before it."
+   },
+   {
+    "idea": "float",
+    "code": [
+     "print(int(7.9))"
+    ],
+    "lines": [
+     "8",
+     "7",
+     "7.9"
+    ],
+    "bad": 1,
+    "after": "whole",
+    "why": "`int()` cuts off what stands after the point. It does not round."
+   },
+   {
+    "idea": "bool",
+    "code": [
+     "print(5 >= 5)"
+    ],
+    "lines": [
+     "True",
+     "False",
+     "5"
+    ],
+    "bad": 0,
+    "after": "paid",
+    "why": "`>=` means at least as much. 5 is at least 5."
+   }
+  ]
+ },
+ "end": {
+  "title": "Your first program is finished",
+  "says": "From now on, Mrs. Enow's receipts add up. And you know why every line is there.",
+  "form": {
+   "title": "The next customer, please",
+   "says": "Your program does not only work for Odette. Change what people type, and the same lines write another receipt.",
+   "fields": [
+    {
+     "name": "customer",
+     "label": "Name",
+     "value": " paul TABOD"
+    },
+    {
+     "name": "more",
+     "label": "More bags",
+     "value": "4"
+    },
+    {
+     "name": "cash",
+     "label": "Cash",
+     "value": "190 000 F"
+    }
+   ],
+   "others": [
+    {
+     "customer": "MIRABEL  ",
+     "more": "18",
+     "cash": "650 000 F"
+    },
+    {
+     "customer": " odette nfor",
+     "more": "3",
+     "cash": "150 000 F"
+    },
+    {
+     "customer": "lucas ABE",
+     "more": "1",
+     "cash": "100 000 F"
+    },
+    {
+     "customer": "john",
+     "more": "two",
+     "cash": "90 000 F"
+    }
+   ],
+   "names": [
+    "Mirabel buys a lot",
+    "Odette has less cash",
+    "Lucas takes 3 bags",
+    "John writes a word"
+   ],
+   "stops": "A program can also ask again instead of stopping. That comes later in this chapter, in “Exception and File Handling”.",
+   "look": [
+    {
+     "when": "bags < 5",
+     "says": "Look at the discount: with {bags} bags, there should be none. Your program can't decide that yet. That is the next lesson, “Control Flow: Conditionals”."
+    },
+    {
+     "when": "cash < total",
+     "says": "The cash is not enough, and the last line says so: {paid}. A person still has to look at it."
+    }
+   ]
+  },
+  "next": "Now the real job: one product of your own, in your own notebook. You know every line it needs. Two things are new there: `type()`, which tells you what kind of value something is, and why `0.1 + 0.2` is not exactly 0.3."
+ }
+}

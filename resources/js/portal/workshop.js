@@ -1,10 +1,9 @@
 /* A guided workshop: one small change at a time, what it makes live beside the code, a hint that fits the mistake, and a
    short game on the way. The page is fellow/curriculum/workshop.blade.php; the steps are data (WorkshopService). Here is
-   what every workshop has in common; what a language does with the code is in workshop/on-html.js and workshop/on-sql.js. */
+   what every workshop has in common; what a language does with the code is in workshop/on-html.js, on-sql.js and
+   on-python.js, and a page only loads the one it needs (resources/js/workshop/). */
 import { calm } from '../landing/stage.js';
 import { rounds, hardIdeas } from './workshop/checks.js';
-import { onHtml } from './workshop/on-html.js';
-import { onSql } from './workshop/on-sql.js';
 
 const small = matchMedia('(max-width: 899px)');
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -17,10 +16,10 @@ export function newest(server, here) {
     if (here.round < server.round || here.done.length < server.done.length) return server;
     return here.done.length > server.done.length || here.t + 5000 >= server.t ? { ...here, finished: server.finished } : server;
 }
-const LANGUAGES = { html: onHtml, sql: onSql };
 const away = ['hello', 'wait']; // screens on which nothing is written yet
 
-export function workshop({ keep, token, cheer }) {
+/** @param {function(Object, Object): Object} on what this language does with the code */
+export function workshop({ keep, token, cheer, on }) {
     return (cfg) => {
         let refs = {}, later = 0, saved = '', undo = [];
         const steps = cfg.steps, key = (n) => steps[n]?.key;
@@ -82,7 +81,7 @@ export function workshop({ keep, token, cheer }) {
                 const seen = this.see();
                 this.goals = seen.done; this.ok = seen.ok;
                 if (this.ok) { this.hint = null; this.bad = 0; }
-                this.ink = this.lines(this.code).map((html, i) => `<div class="ln${this.bad === i + 1 ? ' is-bad' : ''}${this.here !== i + 1 ? '' : !html.trim() ? ' is-here' : this.marked(html) ? ' is-here is-old' : ''}">${html}</div>`).join('');
+                this.ink = this.lines(this.code).map((html, i) => `<div class="ln${this.bad === i + 1 ? ' is-bad' : ''}${this.row?.(i + 1) ?? ''}${this.here !== i + 1 ? '' : !html.trim() ? ' is-here' : this.marked(html) ? ' is-here is-old' : ''}">${html}</div>`).join('');
                 this.live(seen);
             },
             colour(code) { return this.lines(code).join('\n'); },
@@ -209,6 +208,6 @@ export function workshop({ keep, token, cheer }) {
             restart() { this.round++; this.done = []; this.tries = {}; this.at = 0; this.game = null; this.back = []; this.clear(); this.open(0); this.save(); },
         };
         // not spread: a getter has to stay a getter
-        return Object.defineProperties(core, Object.getOwnPropertyDescriptors((LANGUAGES[cfg.language] ?? onHtml)(cfg, { small })));
+        return Object.defineProperties(core, Object.getOwnPropertyDescriptors(on(cfg, { small })));
     };
 }

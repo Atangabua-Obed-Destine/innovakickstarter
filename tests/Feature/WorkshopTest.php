@@ -201,4 +201,28 @@ class WorkshopTest extends TestCase
         $this->assertSame(['table'], array_keys($this->run1()->tries), 'one more question is practice only');
         $this->get($url)->assertOk()->assertSee('187,800.', false);
     }
+
+    /** Python: one program that grows. What people of the story ask, and what is said when a step is right, goes along. */
+    public function test_a_workshop_with_a_program(): void
+    {
+        $this->lesson->forceFill(['workshop' => 'odette-receipt'])->save();
+        $this->fellow->update(['name' => 'Ada Lum']);
+        $this->start();
+        $url = route('curriculum.activity.workshop', $this->lesson);
+        $this->get($url)->assertOk()->assertSee('Good morning, Ada.')->assertSee('Check my code')->assertSee('What it prints')->assertSee('What Python remembers')->assertDontSee('Check my query');
+        $page = WorkshopService::page(WorkshopService::get('odette-receipt'), 'Ada');
+        $steps = collect($page['steps'])->keyBy('key');
+        $this->assertSame('receipt.py', $page['file']);
+        $this->assertSame(['more', 'bags ='], [$steps['int']['pick'], $steps['int']['change']]);
+        $this->assertNotEmpty($steps['int']['right']);
+        $this->assertNotEmpty($steps['cash']['stop']);
+        $this->assertTrue($steps['delivery']['alone']);
+        $this->assertSame(['fee = 5000', 'print("Fee:", fee)', 'fee = fee + 500'], collect($page['more'])->firstWhere('key', 'more-order')['start']);
+        $this->assertCount(count($page['end']['form']['others']), $page['end']['form']['names']);
+
+        $program = "print(\"NKWEN TRADERS\")\nseller = \"Ada\"\nprint(\"Served by\", seller)";
+        $this->keep(['at' => 'numbers', 'done' => ['shop', 'seller'], 'code' => $program])->assertOk();
+        $this->assertSame($program, $this->run1()->code);
+        $this->get($url)->assertOk()->assertSee('NKWEN TRADERS');
+    }
 }

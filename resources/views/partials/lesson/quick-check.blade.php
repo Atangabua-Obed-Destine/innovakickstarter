@@ -33,7 +33,7 @@
 <script>
 function quickCheck(c) {
     return {
-        peek: null, fresh: !c.answered, line: String(c.question).replace(/[`*_#]/g, ''),
+        peek: null, fresh: !c.answered, line: String(c.question).replace(/```[a-z]*\s*/g, ' ').replace(/`|\*\*|^#+ /gm, ''),
         options: c.options, busy: false, error: '', xp: 0, chosen: null, firstTime: !c.answered,
         answerIndex: c.answered ? c.answer_index : null, correct: c.answered ? c.first_try_correct : false, explanation: c.explanation || '',
         // A tap only selects (it can be changed); "Check answer" submits it.
