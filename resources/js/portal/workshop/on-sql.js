@@ -6,6 +6,7 @@ import { paint, tidy, sentence, tokens } from './query.js';
 import { engine, base, otherDay } from './base.js';
 import { look, seed, finding, funnel, remark, twins } from './answers.js';
 import { bins, strip, hours, tells, spoken } from './strip.js';
+import { talks } from './talk.js';
 
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ADDRESS = /^\d+(\.\d+){3}$/;
@@ -16,9 +17,9 @@ export function onSql(cfg, { small }) {
     const steps = cfg.steps, table = cfg.table, num = (c) => table.columns.find((x) => x.name === c)?.type === 'number';
     const line = table.strip ? bins(table) : null, piece = cfg.writing ?? 'message'; // a ticket, or a message
 
-    return {
-        loaded: 0, broken: false, words: '', flow: null, peek: false, stale: true, sheet: '', note: '', big: null, tip: null, picked: [], about: false, sent: false, grown: [], flagged: 0, inView: false,
-        night: '', nightSays: '', bin: null, only: null, grouped: false, said: null, noes: [], told2: '', hours: line ? hours(table, line) : '',
+    return talks(cfg, {
+        loaded: 0, broken: false, words: '', flow: null, peek: false, stale: true, sheet: '', note: '', big: null, tip: null, picked: [], about: false, grown: [], flagged: 0, inView: false,
+        night: '', nightSays: '', bin: null, only: null, grouped: false, hours: line ? hours(table, line) : '',
 
         /* ---------- the database ---------- */
         ready(r, from) {
@@ -44,20 +45,17 @@ export function onSql(cfg, { small }) {
         /** The first page can be read while the database comes; whoever is faster waits a moment. */
         start() { if (world) this.begin(); else { this.screen = 'wait'; if (this.broken) this.load(); } },
 
-        clear() { codes = {}; this.grown = []; this.sent = false; },
+        clear() { codes = {}; this.grown = []; },
         fresh() {
             const over = this.screen === 'step' && !this.extra && this.isDone(this.at);
-            this.said = over ? this.s.verdict?.right ?? null : null; this.noes = []; this.told2 = ''; this.only = this.bin = null; this.night = '';
-            this.picked = over ? twins(this.s, world) : []; this.peek = this.about = this.sent = false; this.tip = null; marks = { extra: [], missing: [] }; this.flagged = 0; last = null; this.stale = true; this.sheet = this.note = this.words = ''; this.big = this.flow = null;
+            this.quiet(over); this.only = this.bin = null; this.night = '';
+            this.picked = over ? twins(this.s, world) : []; this.peek = this.about = false; this.tip = null; marks = { extra: [], missing: [] }; this.flagged = 0; last = null; this.stale = true; this.sheet = this.note = this.words = ''; this.big = this.flow = null;
         },
         pack() { return JSON.stringify(codes); },
         lines(code) { return this.s.kind === 'message' ? [''] : paint(code); }, neatly: tidy, colour: (code) => paint(code).join('\n'),
         marked() { return this.old && this.code === this.begun; }, old: false,
         onto: (n) => n + 1,
         point() {}, away() { this.typing = false; },
-        get writes() { return this.s.kind === 'message'; },
-        fill(text) { return text.replaceAll('{name}', cfg.name); },
-        who(k) { return cfg.people[k]; },
 
         see() { return world ? look(this.s, this.code, { ...world, picked: this.picked, said: this.said }) : { done: [], ok: false, hint: null }; },
         live(seen) {
@@ -180,14 +178,6 @@ export function onSql(cfg, { small }) {
         },
         atBin(e) { const i = e.target.closest?.('[data-bin]')?.dataset.bin; this.bin = i === undefined ? null : tells(table, line[i]); },
 
-        /* ---------- the verdict: what the rows mean ---------- */
-        /** The query is right, and now it has to be said what it shows. */
-        get judges() { const v = this.goals.findIndex((x, i) => this.s.goals[i]?.verdict); return v >= 0 && !this.goals[v] && this.goals.every((x, i) => x || i === v); },
-        rules(i) {
-            const { right, options } = this.s.verdict, k = this.s.key;
-            if (i === right) { this.said = i; this.told2 = ''; } else { this.noes.push(i); this.told2 = options[i][1]; this.tries[k] = { wrong: this.wrong + 1, shown: this.tries[k]?.shown ?? false }; }
-            this.hint = null; this.draw();
-        },
         reached(k) { return this.done.includes(k) || (this.ok && !this.extra && this.s.key === k); },
         /** The questions of the case, and which of them are answered. */
         get board() { return (cfg.board ?? []).map((b) => ({ ...b, ok: this.reached(b.step), n: steps.findIndex((s) => s.key === b.step) })); },
@@ -197,13 +187,6 @@ export function onSql(cfg, { small }) {
         get left() { return steps.reduce((left, s) => s.left !== undefined && this.reached(s.key) ? s.left : left, cfg.case?.sum ?? 0); },
         get fact() { return this.extra ? null : facts[this.s.key]; },
         get known() { return this.loaded < 100 ? [] : steps.map((s, n) => ({ key: s.key, n, text: facts[s.key]?.found })).filter((x) => x.text && this.done.includes(x.key)); },
-        /** Goals can tick while somebody is still writing a sentence, so a message goes only when they send it. */
-        sends() {
-            if (!this.writes || this.sent) return false;
-            this.sent = true; this.away(); refs.letter.blur();
-            this.$nextTick(() => refs.says.scrollIntoView({ block: 'nearest' }));
-            return true;
-        },
 
         /* ---------- the end ---------- */
         get letter() { return this.screen === 'end' ? codes.message ?? '' : ''; },
@@ -212,5 +195,5 @@ export function onSql(cfg, { small }) {
             const parts = steps.filter((s) => s.kind !== 'message' && codes[s.key]).map((s) => `-- ${steps.indexOf(s) + 1}. ${s.name}\n${facts[s.key]?.found ? `-- ${facts[s.key].found}\n` : ''}${tidy(codes[s.key]).trim().replace(/;*$/, ';')}\n`);
             this.keepFile(`-- ${cfg.title}\n\n${parts.join('\n')}${codes.message ? `\n/* The ${piece}\n${codes.message.replaceAll('*/', '* /')}\n*/\n` : ''}`, 'text/plain');
         },
-    };
+    });
 }

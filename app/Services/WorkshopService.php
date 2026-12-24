@@ -67,7 +67,7 @@ class WorkshopService
     {
         $line = fn (?string $text) => preg_replace('~^<p>(.*)</p>\s*$~s', '$1', trim((string) LessonMarkdown::render($text)));
         $lines = fn (?array $code) => $code === null ? null : implode("\n", $code);
-        $step = fn ($s) => array_intersect_key($s, array_flip(['key', 'part', 'name', 'idea', 'goals', 'put', 'mark', 'from', 'pro', 'kind', 'to', 'ask', 'reply', 'carry', 'line', 'tip', 'empty', 'found', 'left', 'change', 'pick', 'stop', 'right', 'values', 'verdict', 'parts']))
+        $step = fn ($s) => array_intersect_key($s, array_flip(['key', 'part', 'name', 'idea', 'goals', 'put', 'mark', 'from', 'pro', 'kind', 'to', 'ask', 'reply', 'carry', 'line', 'tip', 'empty', 'found', 'left', 'change', 'pick', 'stop', 'right', 'values', 'verdict', 'parts', 'doc', 'who', 'persons', 'sign', 'add', 'go', 'cut', 'keys', 'plain', 'replies']))
             + ['text' => $line($s['text'] ?? null), 'task' => $line($s['task']), 'example' => $lines($s['example'] ?? null), 'show' => $lines($s['show']), 'start' => $s['start'] ?? null, 'alone' => (bool) ($s['alone'] ?? false), 'game' => (bool) ($s['game'] ?? false)];
 
         $people = fn () => ['people' => (object) $workshop['people'], 'name' => trim((string) $name) !== '' ? trim((string) $name) : 'colleague', 'more' => array_map($step, $workshop['more'] ?? [])];
@@ -80,6 +80,7 @@ class WorkshopService
             'sql' => $people() + ['table' => $workshop['table'], 'case' => $workshop['case'] ?? null, 'board' => $workshop['board'] ?? [], 'writing' => $workshop['writing'] ?? 'message', 'keepAs' => "{$workshop['key']}.sql",
                 'engine' => ['js' => asset('vendor/sql-wasm-1.10.3.js'), 'wasm' => asset('vendor/sql-wasm-1.10.3.wasm')]],
             'python' => $people() + ['file' => $workshop['file']],
+            'policy' => $people() + ['world' => $workshop['world'], 'docs' => array_map($lines, $workshop['docs']), 'keepAs' => "{$workshop['key']}.txt"],
             default => ['file' => $workshop['file'], 'start' => $lines($workshop['start']), 'look' => implode("\n", $workshop['look'] ?? []), 'files' => (object) array_map(fn ($path) => asset(ltrim($path, '/')), $workshop['files'] ?? [])],
         };
     }

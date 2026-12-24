@@ -1,0 +1,1329 @@
+{
+ "title": "The file that would not open",
+ "language": "policy",
+ "file": "j.mankaa.json",
+ "writing": "message",
+ "hello": {
+  "who": "It is morning at Sanaga Cloud Services. One new ticket came in, from the Grassfields Health & Education Foundation.",
+  "ask": [
+   "mankaa",
+   "Good morning, {name}. Paul put the report of December into our office folder. When I open it, I only see \"Access Denied\". November opens without a problem. The board meets today. Can you help me?"
+  ],
+  "how": [
+   ["lock", "Doors that answer at once", "Beside her policy you see every file, and what Ms. Manka'a may do with it. While you type, doors open and shut."],
+   ["check", "The goals tick themselves", "Not right yet? Press \"Check my policy\". You get the line, and the reason."],
+   ["save", "Stop when you like", "Everything is saved. You come back to the same step, on this device or another one."]
+  ],
+  "pro": {
+   "text": "You will open exactly what is needed, and nothing more. Many companies are far from that: Microsoft counted in 2023 that cloud identities used only 1% of the permissions they had.",
+   "url": "https://techcommunity.microsoft.com/blog/identity/2023-state-of-cloud-permissions-risks-report-now-published/1061397",
+   "source": "State of Cloud Permissions Risks, 2023"
+  }
+ },
+ "people": {
+  "mankaa": {
+   "name": "Ms. Manka'a",
+   "role": "GHEF, your client",
+   "sign": "MJ"
+  },
+  "herve": {
+   "name": "Hervé",
+   "role": "your mentor",
+   "sign": "TH"
+  },
+  "ebai": {
+   "name": "Mrs. Ebai",
+   "role": "your manager",
+   "sign": "EC"
+  },
+  "ewane": {
+   "name": "Mr. Ewane",
+   "role": "volunteer for IT at GHEF",
+   "sign": "EP"
+  }
+ },
+ "world": {
+  "account": "111122223333",
+  "bucket": "ghef-office",
+  "person": "j.mankaa",
+  "admin": "p.ewane",
+  "compare": "line",
+  "persons": {
+   "j.mankaa": {
+    "name": "Ms. Manka'a"
+   },
+   "p.ewane": {
+    "name": "Mr. Ewane",
+    "admin": true
+   },
+   "l.grace": {
+    "name": "Mrs. Lum"
+   }
+  },
+  "files": [
+   {
+    "key": "reports/2026-11.pdf",
+    "says": "Report of November"
+   },
+   {
+    "key": "reports/2026-12.pdf",
+    "says": "Report of December"
+   },
+   {
+    "key": "reports/2027-01.pdf",
+    "says": "Comes next month",
+    "from": "star",
+    "soon": true
+   },
+   {
+    "key": "plans/clinics-2027.xlsx",
+    "says": "Plans for the clinics"
+   },
+   {
+    "key": "children/register.csv",
+    "says": "640 children: names, villages, illnesses"
+   }
+  ],
+  "behind": ["open reports-old/2019.pdf", "open plans-old/2019.xlsx", "open notes.txt", "open //ghef-field-photos/2026/bafut.jpg", "s3:PutBucketPolicy"]
+ },
+ "docs": {
+  "policy": [
+   "{",
+   "  \"Version\": \"2012-10-17\",",
+   "  \"Statement\": [",
+   "    {",
+   "      \"Sid\": \"ReadReports\",",
+   "      \"Effect\": \"Allow\",",
+   "      \"Action\": \"s3:GetObject\",",
+   "      \"Resource\": \"arn:aws:s3:::ghef-office/reports/2026-11.pdf\"",
+   "    }",
+   "  ]",
+   "}"
+  ],
+  "bucket": ["{", "  \"Version\": \"2012-10-17\",", "  \"Statement\": [", "  ]", "}"]
+ },
+ "ideas": {
+  "request": "Reading a request",
+  "resource": "The exact address (ARN)",
+  "star": "The star in an address",
+  "list": "The bucket, and the files in it",
+  "action": "The right action",
+  "least": "Least privilege",
+  "deny": "Deny counts more than Allow",
+  "condition": "A condition",
+  "prove": "Testing both sides",
+  "tell": "Writing to a client",
+  "case": "Small and capital letters"
+ },
+ "cards": {
+  "request": "c4-implicit-deny",
+  "deny": "c4-explicit-deny",
+  "least": "c4-least-privilege"
+ },
+ "steps": [
+  {
+   "key": "knock",
+   "part": "What is wrong?",
+   "name": "Ask as Ms. Manka'a",
+   "idea": "request",
+   "kind": "doors",
+   "plain": true,
+   "ask": ["herve", "Do not change anything yet. First see what she sees."],
+   "text": "When somebody opens a file, AWS gets a **request**. It says who asks, what they want to do, and on what. Here you see every file in the bucket `ghef-office`. For each file there are three doors: open it, save it, delete it.",
+   "task": "Tap the lock under **Open** in the row `reports/2026-12.pdf`. That sends the same request that Ms. Manka'a sent. Then read what AWS answers.",
+   "goals": [
+    {
+     "say": "You asked to open the report of December",
+     "try": "open reports/2026-12.pdf",
+     "is": "shut",
+     "hint": "Look for the row `reports/2026-12.pdf`, and tap the first lock in it.",
+     "hints": {
+      "other": "That was another door. Look for the row `reports/2026-12.pdf`, and tap the first lock in it."
+     }
+    }
+   ],
+   "show": ["The row reports/2026-12.pdf, and in it the first lock, under Open."],
+   "right": "Read the sentence in parts. Who: `user/j.mankaa`. What: `s3:GetObject`, that is opening a file. On what: `reports/2026-12.pdf`. And the reason stands at the end: no policy allows it.",
+   "pro": {
+    "after": true,
+    "text": "The reason at the end of the message is always worth reading. AWS explains there which kind of policy said no.",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html",
+    "source": "IAM User Guide"
+   }
+  },
+  {
+   "key": "line",
+   "part": "What is wrong?",
+   "name": "The line that stops her",
+   "idea": "request",
+   "kind": "line",
+   "plain": true,
+   "pick": "open reports/2026-12.pdf",
+   "ask": ["herve", "Now her policy. Somebody at the foundation wrote it in November."],
+   "text": "A **policy** is a list of statements. A statement opens a door only when every part of it fits the request: the **Action** (what) and the **Resource** (on what). Her request was `s3:GetObject` on `reports/2026-12.pdf`.",
+   "task": "Compare the statement with the request, line by line. Then tap the line that does not fit.",
+   "goals": [
+    {
+     "say": "You found the line that does not fit",
+     "line": "Resource",
+     "hint": "The request is `s3:GetObject` on `reports/2026-12.pdf`. In which line stands something else?",
+     "hints": {
+      "Sid": "`Sid` is only a name, for people. AWS never compares it.",
+      "Effect": "`Allow` is right: this statement is there to open something. Look further down.",
+      "Action": "This line fits: opening a file is `s3:GetObject`, and so says the request. What about the next one?"
+     }
+    }
+   ],
+   "show": ["The line that begins with \"Resource\"."],
+   "right": "The policy says `2026-11`, the request says `2026-12`. One digit is different, so the statement does not fit, and nothing else allows it. From now on, you see this comparison below the doors.",
+   "pro": {
+    "after": true,
+    "text": "A shut door is the normal case. AWS: \"By default, all requests are implicitly denied with the exception of the AWS account root user, which has full access.\"",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
+    "source": "IAM User Guide"
+   }
+  },
+  {
+   "key": "exact",
+   "part": "Open the right doors",
+   "name": "December, please",
+   "idea": "resource",
+   "mark": ["2026-11"],
+   "text": "The full address of a thing in AWS is its **ARN**. `arn:aws:s3:::` says that it is in S3. Then come the bucket, a slash, and the name of the file.",
+   "task": "Change the address so that the report of December opens. Watch its lock while you type.",
+   "goals": [
+    {
+     "say": "The report of December opens",
+     "open": ["open reports/2026-12.pdf"],
+     "hint": "Only the month is different: `2026-12`.",
+     "hints": {
+      "exact": "The address still fits the report of November. Change the month to `2026-12`."
+     }
+    }
+   ],
+   "show": ["{", "  \"Sid\": \"ReadReports\",", "  \"Effect\": \"Allow\",", "  \"Action\": \"s3:GetObject\",", "  \"Resource\": \"arn:aws:s3:::ghef-office/reports/2026-12.pdf\"", "}"],
+   "right": "The address fits the request, and the door is open.",
+   "replies": [
+    ["open reports/2026-11.pdf", "mankaa", "December opens, thank you! But now November is shut?"],
+    [null, "mankaa", "December opens, thank you! And November still does."]
+   ]
+  },
+  {
+   "key": "star",
+   "part": "Open the right doors",
+   "name": "Every report, also the next one",
+   "idea": "star",
+   "mark": ["2026-12.pdf", "2026-11.pdf"],
+   "ask": ["herve", "There is a new report every month. We do not want a new ticket every month."],
+   "text": "A star in an address stands for any letters, as many as there are. So one line can fit a whole folder, and even files that do not exist yet.",
+   "task": "Change the address so that it fits every file in the folder `reports/`, and nothing else.",
+   "example": ["\"Resource\": \"arn:aws:s3:::bafut-school/photos/*\""],
+   "goals": [
+    {
+     "say": "Both reports open",
+     "open": ["open reports/2026-11.pdf", "open reports/2026-12.pdf"],
+     "hint": "Put a star where the name of the file was.",
+     "hints": {
+      "exact": "This address fits exactly one file. Put a star where the name of the file was."
+     }
+    },
+    {
+     "say": "The report of next month will open too",
+     "open": ["open reports/2027-01.pdf", "open reports/2027-02.pdf"],
+     "hint": "With the names of the files you would have to come back every month. A star fits them all, also the ones that come later.",
+     "hints": {
+      "exact": "With the names of the files you would have to come back every month. A star fits them all, also the ones that come later.",
+      "pattern": "This still says too much about the name. Put the star right after `reports/`, and nothing behind it."
+     }
+    },
+    {
+     "say": "Nothing else opened",
+     "shut": "rest",
+     "hint": "The folder has to stand before the star."
+    }
+   ],
+   "show": ["{", "  \"Sid\": \"ReadReports\",", "  \"Effect\": \"Allow\",", "  \"Action\": \"s3:GetObject\",", "  \"Resource\": \"arn:aws:s3:::ghef-office/reports/*\"", "}"],
+   "right": "Three doors with one line. The report of next month will open by itself, and nobody has to write a ticket."
+  },
+  {
+   "key": "list",
+   "part": "Open the right doors",
+   "name": "See what is there",
+   "idea": "list",
+   "put": true,
+   "keys": ["Sid", "Effect", "Action", "Resource"],
+   "values": ["s3:ListBucket", "arn:aws:s3:::ghef-office"],
+   "ask": ["mankaa", "Can I also see which files there are? I only know their names because Paul writes them to me."],
+   "text": "The list of files belongs to the bucket itself, not to a file. So its address ends after the name of the bucket, with nothing behind it. The action is `s3:ListBucket`. In a policy with several statements, a comma stands between them.",
+   "task": "Write a second statement with the name `SeeNames`. It lets Ms. Manka'a see the list of files in the bucket.",
+   "example": ["},", "{", "  \"Sid\": \"SeeServers\",", "  \"Effect\": \"Allow\",", "  \"Action\": \"ec2:DescribeInstances\",", "  \"Resource\": \"*\"", "}"],
+   "goals": [
+    {
+     "say": "She sees the list of files",
+     "open": ["list"],
+     "hint": "The new statement needs `\"Effect\": \"Allow\"`, `\"Action\": \"s3:ListBucket\"`, and the address of the bucket as its `Resource`.",
+     "hints": {
+      "elsewhere": "The action fits. The `Resource` has to be the address of the bucket: `arn:aws:s3:::ghef-office`."
+     }
+    },
+    {
+     "say": "Nothing else opened",
+     "shut": "rest",
+     "hint": "Only the list was asked for."
+    }
+   ],
+   "show": ["{", "  \"Sid\": \"SeeNames\",", "  \"Effect\": \"Allow\",", "  \"Action\": \"s3:ListBucket\",", "  \"Resource\": \"arn:aws:s3:::ghef-office\"", "}"],
+   "right": "Seeing a name and opening a file are two different doors. In the list she also sees that there is a register, but it stays shut."
+  },
+  {
+   "key": "save",
+   "part": "Open the right doors",
+   "name": "Two actions, one folder",
+   "idea": "action",
+   "put": true,
+   "keys": ["Sid", "Effect", "Action", "Resource"],
+   "values": ["s3:PutObject", "arn:aws:s3:::ghef-office"],
+   "ask": ["mankaa", "And there are the plans for our clinics. I open them every week, change something, and save them again."],
+   "text": "One statement can hold several actions: in square brackets, with a comma between them. Saving a file is `s3:PutObject`. Deleting one would be `s3:DeleteObject`, but she did not ask for that.",
+   "task": "Write a third statement, `WritePlans`. Ms. Manka'a may open and save every file in the folder `plans/`.",
+   "example": ["\"Action\": [\"ec2:StartInstances\", \"ec2:StopInstances\"],"],
+   "goals": [
+    {
+     "say": "She can open the plans",
+     "open": ["open plans/clinics-2027.xlsx", "open plans/budget-2027.xlsx"],
+     "hint": "Opening is `s3:GetObject`. The address of the folder is `arn:aws:s3:::ghef-office/plans/*`.",
+     "hints": {
+      "exact": "This fits only one file. With a star it fits every plan, also the ones that come later.",
+      "elsewhere": "Write a new statement for the folder `plans/`, with its address: `arn:aws:s3:::ghef-office/plans/*`.",
+      "action": "Saving is there, opening is missing. Put both into square brackets: `[\"s3:GetObject\", \"s3:PutObject\"]`."
+     }
+    },
+    {
+     "say": "She can save them",
+     "open": ["save plans/clinics-2027.xlsx", "save plans/budget-2027.xlsx"],
+     "hint": "Saving is `s3:PutObject`. Put both actions into square brackets, with a comma between them.",
+     "hints": {
+      "action": "Opening is there, saving is missing. Put both into square brackets: `[\"s3:GetObject\", \"s3:PutObject\"]`."
+     }
+    },
+    {
+     "say": "Nothing else opened: nothing can be deleted",
+     "shut": "rest",
+     "hint": "Name only the two actions, and only this folder."
+    }
+   ],
+   "show": ["{", "  \"Sid\": \"WritePlans\",", "  \"Effect\": \"Allow\",", "  \"Action\": [\"s3:GetObject\", \"s3:PutObject\"],", "  \"Resource\": \"arn:aws:s3:::ghef-office/plans/*\"", "}"],
+   "right": "You did not open the third door, and you can say why: nobody asked for it."
+  },
+  {
+   "key": "quick",
+   "part": "Not one door too many",
+   "name": "The quick fix",
+   "idea": "least",
+   "add": ["{", "  \"Sid\": \"JustWorks\",", "  \"Effect\": \"Allow\",", "  \"Action\": \"*\",", "  \"Resource\": \"*\"", "}"],
+   "cut": "JustWorks",
+   "plain": true,
+   "game": true,
+   "alone": true,
+   "ask": ["ewane", "I saw the ticket and wanted to help. I added one statement, and now everything works! You can close it."],
+   "text": "His statement `JustWorks` has a star as its action and a star as its resource. It is true, nobody will see \"Access Denied\" any more. Look at the doors.",
+   "task": "Take the statement `JustWorks` out again. Then say what was wrong with it.",
+   "goals": [
+    {
+     "say": "What Ms. Manka'a needs still works",
+     "open": ["open reports/2026-12.pdf", "list", "open plans/clinics-2027.xlsx", "save plans/clinics-2027.xlsx"],
+     "hint": "Take out only `JustWorks`, and keep your own three statements."
+    },
+    {
+     "say": "Every other door is shut again",
+     "shut": "rest",
+     "hint": "Take out the whole statement: from its `{` to its `}`.",
+     "hints": {
+      "both": "Take out the whole statement `JustWorks`: from its `{` to its `}`, and the comma before it."
+     }
+    },
+    {
+     "say": "You know what was wrong with it",
+     "verdict": true,
+     "hint": "Choose one of the answers."
+    }
+   ],
+   "verdict": {
+    "ask": "What was wrong with the quick fix?",
+    "right": 1,
+    "options": [
+     ["It does not work: Ms. Manka'a still can't open her files.", "It does work, and that is the trap. Everybody is happy, and nobody looks at what else was opened."],
+     ["Whoever has her password can now open, change and delete everything in this account.", ""],
+     ["A star is not allowed in a policy.", "It is allowed, and you used one yourself: `reports/*`. It depends on where it stands."]
+    ]
+   },
+   "show": ["The policy has your three statements again: ReadReports, SeeNames and WritePlans. After the last one there is no comma."],
+   "right": "Open what is needed, and nothing more. This is called least privilege, and you will hear it in every cloud team.",
+   "reply": ["ewane", "Oh. I only looked if it works. I will take my hands off."],
+   "pro": {
+    "after": true,
+    "text": "It happens everywhere. In 2022, Unit 42 looked at 680,000 identities in more than 200 organisations: 99% of the cloud users, roles and services had permissions that they did not use.",
+    "url": "https://unit42.paloaltonetworks.com/iam-cloud-threat-research/",
+    "source": "Unit 42, Palo Alto Networks"
+   }
+  },
+  {
+   "key": "deny",
+   "part": "The register of the children",
+   "name": "Nobody, not even the administrator",
+   "idea": "deny",
+   "doc": "bucket",
+   "who": "p.ewane",
+   "persons": ["p.ewane", "j.mankaa"],
+   "put": true,
+   "alone": true,
+   "keys": ["Sid", "Effect", "Principal", "Action", "Resource"],
+   "values": ["s3:DeleteObject", "arn:aws:s3:::ghef-office"],
+   "ask": ["ewane", "On Friday I was tidying up, and I nearly deleted the register of our 640 children. Can you make that impossible? For everybody, also for me."],
+   "text": "Mr. Ewane is an administrator: he has `Allow` for everything. But a `Deny` counts more than every `Allow`. This one goes into the **policy of the bucket**. It stands at the door itself, so it also has to say for whom: `Principal`. With `\"*\"`, everybody is meant.",
+   "task": "Write a statement `KeepRegister` into the policy of the bucket: nobody can delete a file in the folder `children/`.",
+   "example": [
+    "{",
+    "  \"Sid\": \"KeepLogs\",",
+    "  \"Effect\": \"Deny\",",
+    "  \"Principal\": \"*\",",
+    "  \"Action\": \"s3:PutObject\",",
+    "  \"Resource\": \"arn:aws:s3:::bafut-logs/2026/*\"",
+    "}"
+   ],
+   "goals": [
+    {
+     "say": "Nobody can delete the register, not even Mr. Ewane",
+     "deny": ["p.ewane: delete children/register.csv", "delete children/register.csv", "p.ewane: delete children/register-2027.csv"],
+     "hint": "You need `\"Effect\": \"Deny\"`, `\"Principal\": \"*\"`, the action `s3:DeleteObject`, and the address of the folder: `arn:aws:s3:::ghef-office/children/*`.",
+     "hints": {
+      "exact": "This protects one file. With a star, `children/*`, also the next register is safe."
+     }
+    },
+    {
+     "say": "Everything else works as before",
+     "open": [
+      "p.ewane: open children/register.csv",
+      "p.ewane: save children/register.csv",
+      "p.ewane: delete plans/clinics-2027.xlsx",
+      "p.ewane: list",
+      "open reports/2026-12.pdf",
+      "save plans/clinics-2027.xlsx"
+     ],
+     "hint": "Refuse only deleting, and only in `children/`."
+    }
+   ],
+   "show": [
+    "{",
+    "  \"Sid\": \"KeepRegister\",",
+    "  \"Effect\": \"Deny\",",
+    "  \"Principal\": \"*\",",
+    "  \"Action\": \"s3:DeleteObject\",",
+    "  \"Resource\": \"arn:aws:s3:::ghef-office/children/*\"",
+    "}"
+   ],
+   "right": "One `Deny`, and even the administrator gets \"Access Denied\", this time with another reason at the end: \"with an explicit deny\".",
+   "reply": ["herve", "He could still take this policy away, he is the administrator. But that does not happen by accident on a Friday."],
+   "pro": {
+    "text": "AWS writes the rule like this: \"An explicit deny overrides an explicit allow.\"",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html",
+    "source": "IAM User Guide",
+    "after": true
+   }
+  },
+  {
+   "key": "code",
+   "part": "The register of the children",
+   "name": "Only with the code from the phone",
+   "idea": "condition",
+   "add": ["{", "  \"Sid\": \"OpenRegister\",", "  \"Effect\": \"Allow\",", "  \"Action\": \"s3:GetObject\",", "  \"Resource\": \"arn:aws:s3:::ghef-office/children/register.csv\"", "}"],
+   "go": ["OpenRegister", "Resource"],
+   "sign": true,
+   "alone": true,
+   "keys": ["Condition"],
+   "values": ["aws:MultiFactorAuthPresent"],
+   "ask": ["mankaa", "Every three months I compare the register with the lists of the clinics. Can I open it too?"],
+   "text": "The names, villages and illnesses of 640 children: for this, a password alone is not enough, because passwords get stolen. Hervé has begun the statement. It still needs a **Condition**: one more thing that has to be true. Here, that she signed in with the code from her phone (MFA).",
+   "task": "Add a `Condition` to `OpenRegister`. Compare with `Bool`, the key is `aws:MultiFactorAuthPresent`, and the value `\"true\"`. Above the doors you can switch how she signed in.",
+   "example": ["\"Resource\": \"*\",", "\"Condition\": {", "  \"StringEquals\": { \"aws:RequestedRegion\": \"eu-west-1\" }", "}"],
+   "goals": [
+    {
+     "say": "With the code, the register opens",
+     "open": ["open children/register.csv +code"],
+     "hint": "Keep `Allow`, `s3:GetObject` and the address, and add the condition.",
+     "hints": {
+      "condition": "The door is shut even with the code. The value has to be `\"true\"`: the code was used."
+     }
+    },
+    {
+     "say": "With the password alone, it stays shut",
+     "shut": ["open children/register.csv"],
+     "hint": "Write a comma after the line `Resource`, and below it: `\"Condition\": { \"Bool\": { \"aws:MultiFactorAuthPresent\": \"true\" } }`."
+    },
+    {
+     "say": "Nothing else opened",
+     "shut": "rest",
+     "hint": "Only the register, and only opening it."
+    }
+   ],
+   "show": [
+    "{",
+    "  \"Sid\": \"OpenRegister\",",
+    "  \"Effect\": \"Allow\",",
+    "  \"Action\": \"s3:GetObject\",",
+    "  \"Resource\": \"arn:aws:s3:::ghef-office/children/register.csv\",",
+    "  \"Condition\": {",
+    "    \"Bool\": { \"aws:MultiFactorAuthPresent\": \"true\" }",
+    "  }",
+    "}"
+   ],
+   "right": "A stolen password does not open the register. Somebody would need her phone too.",
+   "reply": ["mankaa", "The code takes me ten seconds. For the children, that is all right."],
+   "pro": {
+    "after": true,
+    "text": "A second proof at sign-in is on the list of AWS itself: \"require MFA for additional security\".",
+    "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+    "source": "Security best practices in IAM"
+   }
+  },
+  {
+   "key": "prove",
+   "part": "Is it really right?",
+   "name": "Test both sides",
+   "idea": "prove",
+   "kind": "doors",
+   "plain": true,
+   "sign": true,
+   "persons": ["j.mankaa", "p.ewane"],
+   "ask": ["ebai", "If it is not in the ticket, it did not happen. So: what did you test?"],
+   "text": "A good test has two sides: what has to work, and what has to be refused. The second one is easy to forget, because nobody complains about a door that is open.",
+   "task": "Send these four requests, in any order. Take care who asks, and how they signed in.",
+   "goals": [
+    {
+     "say": "Ms. Manka'a opens the report of December: it works",
+     "try": ["open reports/2026-12.pdf", "open reports/2026-12.pdf +code"],
+     "is": "open",
+     "hint": "Choose Ms. Manka'a above the doors. Then tap Open in the row `reports/2026-12.pdf`."
+    },
+    {
+     "say": "She opens the register with her password only: refused",
+     "try": "open children/register.csv",
+     "is": "shut",
+     "hint": "Ms. Manka'a, signed in with the password only. Then tap Open in the row `children/register.csv`."
+    },
+    {
+     "say": "The same with the code from her phone: it works",
+     "try": "open children/register.csv +code",
+     "is": "open",
+     "hint": "Switch the sign-in above the doors to the code from the phone. Then tap Open in the row `children/register.csv`."
+    },
+    {
+     "say": "Mr. Ewane deletes the register: refused",
+     "try": ["p.ewane: delete children/register.csv", "p.ewane: delete children/register.csv +code"],
+     "is": "shut",
+     "hint": "Choose Mr. Ewane above the doors. Then tap Delete in the row `children/register.csv`."
+    }
+   ],
+   "show": ["Four locks: December for Ms. Manka'a, the register for her without and with the code, and deleting the register for Mr. Ewane."],
+   "right": "Two requests work, two are refused, exactly as planned. These four lines belong in the ticket.",
+   "reply": ["ebai", "This is what I wanted to read. Now tell our client."]
+  },
+  {
+   "key": "message",
+   "part": "Is it really right?",
+   "name": "Tell Ms. Manka'a",
+   "idea": "tell",
+   "kind": "message",
+   "to": "mankaa",
+   "plain": true,
+   "sign": true,
+   "alone": true,
+   "ask": ["mankaa", "The board meets in an hour. What can I open now, and what do I have to know?"],
+   "text": "Ms. Manka'a does not know AWS, and she does not have to. She wants to know what works now, why the register is different, and what to do when something is missing.",
+   "task": "Write to Ms. Manka'a in your own words. Begin with what works now.",
+   "goals": [
+    {
+     "say": "The reports open now",
+     "find": ["report|december", "\\b(open|opens|opened|works?|working|see|read|access|available|ready)\\b"],
+     "hint": "Say first that the report of December opens now."
+    },
+    {
+     "say": "She can work on the plans",
+     "find": ["\\bplans?\\b"],
+     "hint": "Say that she can open the plans for the clinics, and save them."
+    },
+    {
+     "say": "The register needs the code from her phone",
+     "find": ["regist|children", "\\bcodes?\\b|phone|mobile"],
+     "hint": "Say that the register opens only when she signs in with the code from her phone."
+    },
+    {
+     "say": "She knows what to do when something is missing",
+     "find": ["\\b(write|tell|reply|answer|call|contact|ask|send|reach|message|inform|email|text|ring|ping)\\b[^.!?]{0,40}\\b(me|us|back|here|out)\\b|let (me|us) know|get in touch|contact|reply to this"],
+     "hint": "End with what she can do when something does not open, for example write to you."
+    },
+    {
+     "say": "No words that only cloud people know",
+     "not": "\\b(s3|arns?|iam|json|buckets?|polic(?:y|ies)|getobject|putobject|listbucket|principals?|mfa)\\b",
+     "hint": "Ms. Manka'a does not know the word \"{got}\". Say it in the words of her office."
+    },
+    {
+     "say": "It is long enough to understand",
+     "words": 30,
+     "hint": "Write a little more: what works, what is different with the register, and what she can do."
+    }
+   ],
+   "show": [
+    "Good morning Ms. Manka'a. The report of December is open now, and every new report will open by itself. You can also see the list of all files, and you can open and save the plans for the clinics. The register of the children opens too, but only when you sign in with the code from your phone: it has names and illnesses in it, so a password alone is not enough. If something does not open, please write to me."
+   ],
+   "right": "Everything is in it.",
+   "reply": ["mankaa", "Thank you, {name}! The report is open in front of me. And now I understand why the register asks for my phone."]
+  }
+ ],
+ "more": [
+  {
+   "key": "more-resource",
+   "idea": "resource",
+   "name": "An address that fits nothing",
+   "task": "Mrs. Lum keeps the books, and she should be able to open every file in `plans/`. The address looks right, but the doors stay shut. Repair it.",
+   "start": [
+    "{",
+    "  \"Version\": \"2012-10-17\",",
+    "  \"Statement\": [",
+    "    {",
+    "      \"Sid\": \"ReadPlans\",",
+    "      \"Effect\": \"Allow\",",
+    "      \"Action\": \"s3:GetObject\",",
+    "      \"Resource\": \"arn:aws:s3:::ghef-office/plan/*\"",
+    "    }",
+    "  ]",
+    "}"
+   ],
+   "goals": [
+    {
+     "say": "Mrs. Lum opens the plans",
+     "open": ["open plans/clinics-2027.xlsx", "open plans/budget-2027.xlsx"],
+     "hint": "Compare the address with the names of the files, letter by letter."
+    },
+    {
+     "say": "Nothing else opened",
+     "shut": "rest",
+     "hint": "Name only what was asked for."
+    }
+   ],
+   "show": ["{", "  \"Sid\": \"ReadPlans\",", "  \"Effect\": \"Allow\",", "  \"Action\": \"s3:GetObject\",", "  \"Resource\": \"arn:aws:s3:::ghef-office/plans/*\"", "}"],
+   "mark": "arn:aws:s3:::ghef-office/plan/*",
+   "right": "AWS does not guess. One letter is enough, and the address fits nothing.",
+   "who": "l.grace"
+  },
+  {
+   "key": "more-star",
+   "idea": "star",
+   "name": "Not only one file",
+   "task": "Mrs. Lum should be able to open every file in the folder `plans/`, also the ones that come next year.",
+   "start": [
+    "{",
+    "  \"Version\": \"2012-10-17\",",
+    "  \"Statement\": [",
+    "    {",
+    "      \"Sid\": \"ReadPlans\",",
+    "      \"Effect\": \"Allow\",",
+    "      \"Action\": \"s3:GetObject\",",
+    "      \"Resource\": \"arn:aws:s3:::ghef-office/plans/clinics-2027.xlsx\"",
+    "    }",
+    "  ]",
+    "}"
+   ],
+   "goals": [
+    {
+     "say": "Every plan opens, also a new one",
+     "open": ["open plans/clinics-2027.xlsx", "open plans/clinics-2028.xlsx"],
+     "hint": "Put a star where the name of the file is.",
+     "hints": {
+      "exact": "This address fits exactly one file. Put a star where the name of the file is."
+     }
+    },
+    {
+     "say": "Nothing else opened",
+     "shut": "rest",
+     "hint": "Name only what was asked for."
+    }
+   ],
+   "show": ["{", "  \"Sid\": \"ReadPlans\",", "  \"Effect\": \"Allow\",", "  \"Action\": \"s3:GetObject\",", "  \"Resource\": \"arn:aws:s3:::ghef-office/plans/*\"", "}"],
+   "mark": "clinics-2027.xlsx",
+   "right": "The star fits every file in the folder, also those that nobody has written yet.",
+   "who": "l.grace"
+  },
+  {
+   "key": "more-list",
+   "idea": "list",
+   "name": "A list that stays shut",
+   "task": "Somebody wrote this statement so that Mrs. Lum can see the list of files. She can't. Repair it.",
+   "start": [
+    "{",
+    "  \"Version\": \"2012-10-17\",",
+    "  \"Statement\": [",
+    "    {",
+    "      \"Sid\": \"SeeNames\",",
+    "      \"Effect\": \"Allow\",",
+    "      \"Action\": \"s3:ListBucket\",",
+    "      \"Resource\": \"arn:aws:s3:::ghef-office/*\"",
+    "    }",
+    "  ]",
+    "}"
+   ],
+   "goals": [
+    {
+     "say": "Mrs. Lum sees the list of files",
+     "open": ["list"],
+     "hint": "The list belongs to the bucket itself."
+    },
+    {
+     "say": "Nothing else opened",
+     "shut": "rest",
+     "hint": "Name only what was asked for."
+    }
+   ],
+   "show": ["{", "  \"Sid\": \"SeeNames\",", "  \"Effect\": \"Allow\",", "  \"Action\": \"s3:ListBucket\",", "  \"Resource\": \"arn:aws:s3:::ghef-office\"", "}"],
+   "mark": "arn:aws:s3:::ghef-office/*",
+   "right": "For the list, the address ends after the bucket. For the files, it goes on.",
+   "who": "l.grace"
+  },
+  {
+   "key": "more-action",
+   "idea": "action",
+   "name": "One more action",
+   "task": "Mrs. Lum can open the plans. Now she should also be able to save them.",
+   "start": [
+    "{",
+    "  \"Version\": \"2012-10-17\",",
+    "  \"Statement\": [",
+    "    {",
+    "      \"Sid\": \"WritePlans\",",
+    "      \"Effect\": \"Allow\",",
+    "      \"Action\": \"s3:GetObject\",",
+    "      \"Resource\": \"arn:aws:s3:::ghef-office/plans/*\"",
+    "    }",
+    "  ]",
+    "}"
+   ],
+   "goals": [
+    {
+     "say": "She can still open the plans",
+     "open": ["open plans/clinics-2027.xlsx"],
+     "hint": "Keep `s3:GetObject`, and put a second action beside it, in square brackets.",
+     "hints": {
+      "action": "Now saving is there, but opening is gone. Put both into square brackets: `[\"s3:GetObject\", \"s3:PutObject\"]`."
+     }
+    },
+    {
+     "say": "She can save them",
+     "open": ["save plans/clinics-2027.xlsx"],
+     "hint": "Saving is `s3:PutObject`.",
+     "hints": {
+      "action": "Put both actions into square brackets: `[\"s3:GetObject\", \"s3:PutObject\"]`."
+     }
+    },
+    {
+     "say": "Nothing else opened",
+     "shut": "rest",
+     "hint": "Name only what was asked for."
+    }
+   ],
+   "show": ["{", "  \"Sid\": \"WritePlans\",", "  \"Effect\": \"Allow\",", "  \"Action\": [\"s3:GetObject\", \"s3:PutObject\"],", "  \"Resource\": \"arn:aws:s3:::ghef-office/plans/*\"", "}"],
+   "mark": "\"s3:GetObject\"",
+   "right": "Two actions, one statement, and still no way to delete.",
+   "who": "l.grace"
+  },
+  {
+   "key": "more-least",
+   "idea": "least",
+   "name": "Make it smaller",
+   "task": "Mrs. Lum only has to open the reports. Her policy gives her a lot more. Make it as small as it should be.",
+   "start": [
+    "{",
+    "  \"Version\": \"2012-10-17\",",
+    "  \"Statement\": [",
+    "    {",
+    "      \"Sid\": \"BookKeeper\",",
+    "      \"Effect\": \"Allow\",",
+    "      \"Action\": \"s3:*\",",
+    "      \"Resource\": \"arn:aws:s3:::ghef-office/*\"",
+    "    }",
+    "  ]",
+    "}"
+   ],
+   "goals": [
+    {
+     "say": "Mrs. Lum opens the reports",
+     "open": ["open reports/2026-11.pdf", "open reports/2026-12.pdf", "open reports/2027-01.pdf"],
+     "hint": "Opening is `s3:GetObject`, and the folder is `reports/*`."
+    },
+    {
+     "say": "Every other door is shut",
+     "shut": "rest",
+     "hint": "Make both lines smaller: the action and the address."
+    }
+   ],
+   "show": ["{", "  \"Sid\": \"BookKeeper\",", "  \"Effect\": \"Allow\",", "  \"Action\": \"s3:GetObject\",", "  \"Resource\": \"arn:aws:s3:::ghef-office/reports/*\"", "}"],
+   "mark": "s3:*",
+   "right": "The same work, with a fraction of the doors.",
+   "who": "l.grace"
+  },
+  {
+   "key": "more-deny",
+   "idea": "deny",
+   "name": "The opposite of what was meant",
+   "task": "Nobody should be able to delete a report. But this statement does the opposite. Repair it.",
+   "start": [
+    "{",
+    "  \"Version\": \"2012-10-17\",",
+    "  \"Statement\": [",
+    "    {",
+    "      \"Sid\": \"KeepReports\",",
+    "      \"Effect\": \"Allow\",",
+    "      \"Principal\": \"*\",",
+    "      \"Action\": \"s3:DeleteObject\",",
+    "      \"Resource\": \"arn:aws:s3:::ghef-office/reports/*\"",
+    "    }",
+    "  ]",
+    "}"
+   ],
+   "goals": [
+    {
+     "say": "Nobody can delete a report",
+     "deny": ["p.ewane: delete reports/2026-12.pdf", "delete reports/2026-12.pdf"],
+     "hint": "To refuse something for good, the `Effect` is `Deny`."
+    },
+    {
+     "say": "Mr. Ewane can still open and save them",
+     "open": ["p.ewane: open reports/2026-12.pdf", "p.ewane: save reports/2026-12.pdf"],
+     "hint": "Refuse only `s3:DeleteObject`."
+    }
+   ],
+   "show": [
+    "{",
+    "  \"Sid\": \"KeepReports\",",
+    "  \"Effect\": \"Deny\",",
+    "  \"Principal\": \"*\",",
+    "  \"Action\": \"s3:DeleteObject\",",
+    "  \"Resource\": \"arn:aws:s3:::ghef-office/reports/*\"",
+    "}"
+   ],
+   "mark": "Allow",
+   "right": "`Allow` for `\"*\"` was an invitation to the whole world. One word makes the difference.",
+   "doc": "bucket",
+   "who": "p.ewane"
+  },
+  {
+   "key": "more-condition",
+   "idea": "condition",
+   "name": "Only with the code",
+   "task": "Mrs. Lum may open the files in `children/`, but only when she signed in with the code from her phone. What is missing?",
+   "start": [
+    "{",
+    "  \"Version\": \"2012-10-17\",",
+    "  \"Statement\": [",
+    "    {",
+    "      \"Sid\": \"OpenChildren\",",
+    "      \"Effect\": \"Allow\",",
+    "      \"Action\": \"s3:GetObject\",",
+    "      \"Resource\": \"arn:aws:s3:::ghef-office/children/*\"",
+    "    }",
+    "  ]",
+    "}"
+   ],
+   "goals": [
+    {
+     "say": "With the code, they open",
+     "open": ["open children/register.csv +code"],
+     "hint": "Keep the three lines as they are, and add the condition.",
+     "hints": {
+      "condition": "The door is shut even with the code. The value has to be `\"true\"`."
+     }
+    },
+    {
+     "say": "With the password alone, they stay shut",
+     "shut": ["open children/register.csv"],
+     "hint": "After the line `Resource`, write a comma and then `\"Condition\": { \"Bool\": { \"aws:MultiFactorAuthPresent\": \"true\" } }`."
+    },
+    {
+     "say": "Nothing else opened",
+     "shut": "rest",
+     "hint": "Name only what was asked for."
+    }
+   ],
+   "show": [
+    "{",
+    "  \"Sid\": \"OpenChildren\",",
+    "  \"Effect\": \"Allow\",",
+    "  \"Action\": \"s3:GetObject\",",
+    "  \"Resource\": \"arn:aws:s3:::ghef-office/children/*\",",
+    "  \"Condition\": {",
+    "    \"Bool\": { \"aws:MultiFactorAuthPresent\": \"true\" }",
+    "  }",
+    "}"
+   ],
+   "go": ["OpenChildren", "Resource"],
+   "keys": ["Condition"],
+   "values": ["aws:MultiFactorAuthPresent"],
+   "sign": true,
+   "right": "The password and the phone: both have to be there.",
+   "who": "l.grace"
+  }
+ ],
+ "game": {
+  "kind": "doors",
+  "name": "Who gets in?",
+  "says": "One file, four people, and a short rule for each of them. Exactly one gets in: tap who it is. The rules leave out the name of the bucket.",
+  "ask": "Who gets in?",
+  "rounds": 5,
+  "pool": [
+   {
+    "idea": "star",
+    "ask": "Who can open photos/bafut.jpg?",
+    "asks": "open photos/bafut.jpg",
+    "lines": [
+     {
+      "name": "Ada",
+      "rules": [
+       ["Allow", "s3:GetObject", "photos/bali.jpg"]
+      ]
+     },
+     {
+      "name": "Brice",
+      "rules": [
+       ["Allow", "s3:GetObject", "photos/"]
+      ]
+     },
+     {
+      "name": "Carine",
+      "rules": [
+       ["Allow", "s3:GetObject", "photos/*"]
+      ]
+     },
+     {
+      "name": "Divine",
+      "rules": [
+       ["Allow", "s3:GetObject", "videos/*"]
+      ]
+     }
+    ],
+    "bad": 2,
+    "why": "Only `photos/*` fits every file in the folder. `photos/` without the star is just a name that no file has."
+   },
+   {
+    "idea": "deny",
+    "ask": "Who can open letters/board.pdf?",
+    "asks": "open letters/board.pdf",
+    "lines": [
+     {
+      "name": "Ada",
+      "rules": [
+       ["Allow", "*", "*"],
+       ["Deny", "s3:GetObject", "letters/*"]
+      ]
+     },
+     {
+      "name": "Brice",
+      "rules": [
+       ["Allow", "s3:GetObject", "letters/*"]
+      ]
+     },
+     {
+      "name": "Carine",
+      "rules": [
+       ["Allow", "s3:GetObject", "letters/*"],
+       ["Deny", "*", "letters/board.pdf"]
+      ]
+     },
+     {
+      "name": "Divine",
+      "rules": [
+       ["Deny", "s3:GetObject", "photos/*"]
+      ]
+     }
+    ],
+    "bad": 1,
+    "why": "Ada may do everything, and is still refused: one `Deny` that fits counts more than every `Allow`."
+   },
+   {
+    "idea": "action",
+    "ask": "Who can save plans/2027.xlsx?",
+    "asks": "save plans/2027.xlsx",
+    "lines": [
+     {
+      "name": "Ada",
+      "rules": [
+       ["Allow", "s3:GetObject", "plans/*"]
+      ]
+     },
+     {
+      "name": "Brice",
+      "rules": [
+       ["Allow", "s3:PutObject", "plans/2026.xlsx"]
+      ]
+     },
+     {
+      "name": "Carine",
+      "rules": [
+       ["Allow", "s3:DeleteObject", "plans/*"]
+      ]
+     },
+     {
+      "name": "Divine",
+      "rules": [
+       ["Allow", "s3:PutObject", "plans/*"]
+      ]
+     }
+    ],
+    "bad": 3,
+    "why": "Saving is `s3:PutObject`. Ada can only open the file, and Carine could only delete it."
+   },
+   {
+    "idea": "list",
+    "ask": "Who can see the list of files in the bucket ghef-office?",
+    "asks": "list",
+    "lines": [
+     {
+      "name": "Ada",
+      "rules": [
+       ["Allow", "s3:ListBucket", "ghef-office/*"]
+      ]
+     },
+     {
+      "name": "Brice",
+      "rules": [
+       ["Allow", "s3:GetObject", "*"]
+      ]
+     },
+     {
+      "name": "Carine",
+      "rules": [
+       ["Allow", "s3:ListBucket", "ghef-office"]
+      ]
+     },
+     {
+      "name": "Divine",
+      "rules": [
+       ["Allow", "s3:GetObject", "ghef-office"]
+      ]
+     }
+    ],
+    "bad": 2,
+    "why": "The list belongs to the bucket itself, so the address ends after its name. With `/*` it would be about files, and files have no list."
+   },
+   {
+    "idea": "star",
+    "ask": "Who can open reports/2026/bamenda.pdf?",
+    "asks": "open reports/2026/bamenda.pdf",
+    "lines": [
+     {
+      "name": "Ada",
+      "rules": [
+       ["Allow", "s3:GetObject", "reports/*"]
+      ]
+     },
+     {
+      "name": "Brice",
+      "rules": [
+       ["Allow", "s3:GetObject", "2026/*"]
+      ]
+     },
+     {
+      "name": "Carine",
+      "rules": [
+       ["Allow", "s3:GetObject", "bamenda.pdf"]
+      ]
+     },
+     {
+      "name": "Divine",
+      "rules": [
+       ["Allow", "s3:GetObject", "reports/2025/*"]
+      ]
+     }
+    ],
+    "bad": 0,
+    "why": "The star also goes through folders. For S3, a slash is a letter like every other."
+   },
+   {
+    "idea": "case",
+    "ask": "Who can open Photos/team.jpg?",
+    "asks": "open Photos/team.jpg",
+    "lines": [
+     {
+      "name": "Ada",
+      "rules": [
+       ["Allow", "s3:GetObject", "photos/*"]
+      ]
+     },
+     {
+      "name": "Brice",
+      "rules": [
+       ["Allow", "s3:GetObject", "photos/team.jpg"]
+      ]
+     },
+     {
+      "name": "Carine",
+      "rules": [
+       ["Allow", "s3:GetObject", "PHOTOS/*"]
+      ]
+     },
+     {
+      "name": "Divine",
+      "rules": [
+       ["Allow", "s3:GetObject", "Photos/*"]
+      ]
+     }
+    ],
+    "bad": 3,
+    "why": "In an address, small and capital letters are different. Here the folder begins with a capital P."
+   },
+   {
+    "idea": "request",
+    "ask": "Who can open photos/bali.jpg?",
+    "asks": "open photos/bali.jpg",
+    "lines": [
+     {
+      "name": "Ada",
+      "rules": [
+       ["Deny", "s3:DeleteObject", "photos/*"]
+      ]
+     },
+     {
+      "name": "Brice",
+      "rules": [
+       ["Allow", "s3:PutObject", "photos/*"]
+      ]
+     },
+     {
+      "name": "Carine",
+      "rules": [
+       ["Allow", "s3:ListBucket", "ghef-office"]
+      ]
+     },
+     {
+      "name": "Divine",
+      "rules": [
+       ["Allow", "s3:GetObject", "photos/bali.jpg"]
+      ]
+     }
+    ],
+    "bad": 3,
+    "why": "It is not enough that nothing forbids it. Somebody has to allow exactly this, and only Divine has that."
+   },
+   {
+    "idea": "action",
+    "ask": "Who can open plans/clinics.xlsx?",
+    "asks": "open plans/clinics.xlsx",
+    "lines": [
+     {
+      "name": "Ada",
+      "rules": [
+       ["Allow", "s3:Put*", "plans/*"]
+      ]
+     },
+     {
+      "name": "Brice",
+      "rules": [
+       ["Allow", "s3:Get*", "plans/*"]
+      ]
+     },
+     {
+      "name": "Carine",
+      "rules": [
+       ["Allow", "s3:Delete*", "plans/*"]
+      ]
+     },
+     {
+      "name": "Divine",
+      "rules": [
+       ["Allow", "s3:List*", "plans/*"]
+      ]
+     }
+    ],
+    "bad": 1,
+    "why": "Opening is `s3:GetObject`, and `s3:Get*` fits it. It also fits a few more actions, so naming the one you need is better."
+   },
+   {
+    "idea": "least",
+    "ask": "Who can delete photos/old.jpg?",
+    "asks": "delete photos/old.jpg",
+    "lines": [
+     {
+      "name": "Ada",
+      "rules": [
+       ["Allow", "*", "*"],
+       ["Deny", "s3:DeleteObject", "*"]
+      ]
+     },
+     {
+      "name": "Brice",
+      "rules": [
+       ["Allow", "s3:*", "photos/*"]
+      ]
+     },
+     {
+      "name": "Carine",
+      "rules": [
+       ["Allow", "s3:GetObject", "photos/*"],
+       ["Allow", "s3:PutObject", "photos/*"]
+      ]
+     },
+     {
+      "name": "Divine",
+      "rules": [
+       ["Allow", "s3:DeleteObject", "photos/new.jpg"]
+      ]
+     }
+    ],
+    "bad": 1,
+    "why": "`s3:*` looks harmless, but it is every action in S3, also deleting. Maybe nobody wanted that for Brice."
+   },
+   {
+    "idea": "resource",
+    "ask": "Who can open reports/december.pdf?",
+    "asks": "open reports/december.pdf",
+    "lines": [
+     {
+      "name": "Ada",
+      "rules": [
+       ["Allow", "s3:GetObject", "report/*"]
+      ]
+     },
+     {
+      "name": "Brice",
+      "rules": [
+       ["Allow", "s3:GetObject", "reports/*"]
+      ]
+     },
+     {
+      "name": "Carine",
+      "rules": [
+       ["Allow", "s3:GetObjekt", "reports/*"]
+      ]
+     },
+     {
+      "name": "Divine",
+      "rules": [
+       ["Allow", "s3:GetObject", "reports/decmber.pdf"]
+      ]
+     }
+    ],
+    "bad": 1,
+    "why": "A folder without its s, an action with a k, a month without its e: AWS does not guess, it compares."
+   },
+   {
+    "idea": "request",
+    "ask": "Who can open letters/board.pdf?",
+    "asks": "open letters/board.pdf",
+    "lines": [
+     {
+      "name": "Ada",
+      "rules": [
+       ["Allow", "s3:GetObject", "photos/*"],
+       ["Allow", "s3:PutObject", "letters/*"]
+      ]
+     },
+     {
+      "name": "Brice",
+      "rules": [
+       ["Allow", "s3:GetObject", "letters/board.pdf"]
+      ]
+     },
+     {
+      "name": "Carine",
+      "rules": [
+       ["Allow", "s3:DeleteObject", "letters/*"],
+       ["Allow", "s3:ListBucket", "ghef-office"]
+      ]
+     },
+     {
+      "name": "Divine",
+      "rules": [
+       ["Allow", "s3:GetObject", "letters/minutes.pdf"]
+      ]
+     }
+    ],
+    "bad": 1,
+    "why": "One statement has to fit in every part. Ada has the action in one and the folder in the other: two halves do not open a door."
+   },
+   {
+    "idea": "deny",
+    "ask": "Who can open photos/bafut.jpg?",
+    "asks": "open photos/bafut.jpg",
+    "lines": [
+     {
+      "name": "Ada",
+      "rules": [
+       ["Deny", "s3:GetObject", "photos/*"],
+       ["Allow", "s3:GetObject", "photos/bafut.jpg"]
+      ]
+     },
+     {
+      "name": "Brice",
+      "rules": [
+       ["Deny", "s3:*", "*"],
+       ["Allow", "s3:GetObject", "photos/*"]
+      ]
+     },
+     {
+      "name": "Carine",
+      "rules": [
+       ["Deny", "s3:DeleteObject", "photos/*"],
+       ["Allow", "s3:GetObject", "photos/*"]
+      ]
+     },
+     {
+      "name": "Divine",
+      "rules": [
+       ["Deny", "s3:GetObject", "photos/bafut.jpg"]
+      ]
+     }
+    ],
+    "bad": 2,
+    "why": "The order does not matter: a `Deny` that fits always wins. Carine's `Deny` is about deleting, so it does not fit here."
+   },
+   {
+    "idea": "condition",
+    "ask": "Who can open staff/salaries.xlsx with the password alone?",
+    "asks": "open staff/salaries.xlsx",
+    "lines": [
+     {
+      "name": "Ada",
+      "rules": [
+       ["Allow", "s3:GetObject", "staff/*", "code"]
+      ]
+     },
+     {
+      "name": "Brice",
+      "rules": [
+       ["Allow", "s3:GetObject", "staff/*"]
+      ]
+     },
+     {
+      "name": "Carine",
+      "rules": [
+       ["Allow", "*", "*", "code"]
+      ]
+     },
+     {
+      "name": "Divine",
+      "rules": [
+       ["Allow", "s3:GetObject", "staff/salaries.xlsx", "code"]
+      ]
+     }
+    ],
+    "bad": 1,
+    "why": "The others need the code from the phone too. For the salaries, that would be right for Brice as well.",
+    "after": "code"
+   }
+  ]
+ },
+ "end": {
+  "title": "The ticket is closed",
+  "says": "Ms. Manka'a can do her work, and nobody can do more than that. You found the line, repaired it, and tested both sides.",
+  "quick": ["{", "  \"Sid\": \"JustWorks\",", "  \"Effect\": \"Allow\",", "  \"Action\": \"*\",", "  \"Resource\": \"*\"", "}"],
+  "next": "Now the same for a whole company, alone. Three things are new there: groups, roles, and a ceiling for permissions. You predict ten requests, and then you ask the IAM simulator. It compares exactly like the doors here."
+ }
+}

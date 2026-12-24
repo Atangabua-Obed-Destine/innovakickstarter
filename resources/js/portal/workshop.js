@@ -1,7 +1,7 @@
 /* A guided workshop: one small change at a time, what it makes live beside the code, a hint that fits the mistake, and a
    short game on the way. The page is fellow/curriculum/workshop.blade.php; the steps are data (WorkshopService). Here is
-   what every workshop has in common; what a language does with the code is in workshop/on-html.js, on-sql.js and
-   on-python.js, and a page only loads the one it needs (resources/js/workshop/). */
+   what every workshop has in common; what a language does with the code is in workshop/on-html.js, on-sql.js,
+   on-python.js and on-policy.js, and a page only loads the one it needs (resources/js/workshop/). */
 import { calm } from '../landing/stage.js';
 import { rounds, hardIdeas } from './workshop/checks.js';
 
@@ -115,7 +115,7 @@ export function workshop({ keep, token, cheer, on }) {
                 const target = was === this.done.length ? Math.max(steps.findIndex((s) => !this.done.includes(s.key)), 0) : (to < steps.length ? to : steps.findIndex((s) => !this.done.includes(s.key)));
                 if (this.last) { this.finish(false); return; }
                 this.at = target; this.save();
-                const names = over.map((s) => s.name.toLowerCase()).join(', ');
+                const all = over.map((s) => `"${s.name}"`), names = [all.slice(0, -1).join(', '), all.at(-1)].filter(Boolean).join(' and ');
                 this.told = over.length ? `You had already written ${over.length === 1 ? `the next step: ${names}` : over.length < 5 ? `the next steps: ${names}` : `the next ${over.length} steps`}. We go on here.` : '';
                 if (stop) { this.pause(target); return; }
                 this.open(target);

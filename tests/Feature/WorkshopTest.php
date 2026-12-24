@@ -249,4 +249,30 @@ class WorkshopTest extends TestCase
         $this->assertSame($program, $this->run1()->code);
         $this->get($url)->assertOk()->assertSee('NKWEN TRADERS');
     }
+
+    /** Permissions: the policy beside every file and its doors, a verdict, a second policy at the bucket, and a message at the end. */
+    public function test_a_workshop_with_permissions(): void
+    {
+        $this->lesson->forceFill(['workshop' => 'ghef-closed-file'])->save();
+        $this->fellow->update(['name' => 'Ada Lum']);
+        $this->start();
+        $url = route('curriculum.activity.workshop', $this->lesson);
+        $this->get($url)->assertOk()->assertSee('Good morning, Ada.')->assertSee('Check my policy')->assertSee('Check my message')->assertSee('ws__grid', false)->assertSee('ws__letter', false)->assertDontSee('Check my query')->assertDontSee('What Python remembers');
+        $page = WorkshopService::page(WorkshopService::get('ghef-closed-file'), 'Ada');
+        $steps = collect($page['steps'])->keyBy('key');
+        $this->assertStringContainsString("\n  \"Statement\": [\n", $page['docs']['policy']);
+        $this->assertSame(['bucket', 'p.ewane'], [$steps['deny']['doc'], $steps['deny']['who']]);
+        $this->assertSame(['JustWorks', '  "Sid": "JustWorks",'], [$steps['quick']['cut'], $steps['quick']['add'][1]]);
+        $this->assertTrue($steps['quick']['pro']['after'], 'the note would give the answer away');
+        $this->assertCount(2, $steps['exact']['replies']);
+        $this->assertTrue($steps['knock']['plain']);
+        foreach ([['start', 1], ['who', 1], ['keys', 0]] as [$key, $all]) {
+            $this->assertGreaterThan($all ? count($page['more']) - 1 : 0, collect($page['more'])->whereNotNull($key)->count(), $key);
+        }
+
+        $work = json_encode(['policy' => $page['docs']['policy'], 'bucket' => $page['docs']['bucket'], 'message' => 'The report of December opens.', 'from' => ['deny', '{}']]);
+        $this->keep(['at' => 'code', 'done' => ['knock', 'line'], 'code' => $work])->assertOk();
+        $this->assertSame($work, $this->run1()->code);
+        $this->get($url)->assertOk()->assertSee('The report of December opens.', false);
+    }
 }

@@ -2,6 +2,7 @@
    letters: every query that gives the right rows is right. What is wrong is said with a row, not with a rule. */
 import { read, faultSays, errorSays, meant, tidy, lineOf } from './query.js';
 import { ask, fitting } from './base.js';
+import { letter } from './talk.js';
 
 const code = (t) => `\`${t}\``, some = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const sql = (v, type) => (v === null ? 'NULL' : type === 'number' ? String(v) : `'${v}'`);
@@ -156,28 +157,6 @@ export function funnel(r, answer, world) {
     if (!answer || r.deep) return null;
     const all = world.today.size, fit = fitting(world.today, r);
     return { all, fit: r.clauses.where ? fit.length : null, shown: r.clauses.group ? answer.rows.length : r.aggregate ? null : r.distinct || answer.rows.length !== fit.length ? answer.rows.length : null, ids: fit };
-}
-
-/* ---------- a message to a person ---------- */
-/** The text under every heading of a message that has fixed parts. @returns {?(?string)[]} null in it: this heading is gone */
-function parts(step, text) {
-    const at = (step.parts ?? []).map((p) => { const m = new RegExp(`${p.replace(/['’]/g, "['’]?")}\\s*:?`, 'i').exec(text); return m && { from: m.index, end: m.index + m[0].length }; });
-    return step.parts ? at.map((a) => a && text.slice(a.end, Math.min(text.length, ...at.filter((b) => b && b.from > a.from).map((b) => b.from))).trim()) : null;
-}
-function letter(step, text) {
-    const plain = text.replace(/(\d)[ ,.\u00a0\u202f](?=\d{3}(?!\d))/g, '$1'), count = (t) => t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length, under = parts(step, text), words = count(under ? under.join(' ') : text);
-    const thin = under ? under.findIndex((t) => t === null || count(t) < 3) : -1;
-    const has = (x, t) => new RegExp(x, 'iu').test(t);
-    const why = (g) => {
-        if (g.filled) return thin < 0 ? null : `part ${thin}`;
-        if (g.words) return words >= g.words ? null : 'few';
-        if (g.not) return words < 5 ? 'none' : has(g.not, plain) ? 'not' : null;
-        const where = g.part === undefined ? [plain, text] : [under?.[g.part] ?? '']; // an address has dots, and is not a number
-        return [].concat(g.find).every((x) => where.some((t) => has(x, t))) ? null : 'none';
-    };
-    const all = step.goals.map(why), n = all.findIndex(Boolean);
-    const got = n < 0 ? '' : all[n] === 'not' ? new RegExp(step.goals[n].not, 'iu').exec(plain)[0] : step.goals[n].filled ? step.parts[thin] : '';
-    return { done: all.map((x) => !x), ok: n < 0, hint: n < 0 ? null : { say: words || under ? step.goals[n].hint.replace('{got}', got) : 'Nothing is written yet. Begin with the result.', line: null, key: `${n} ${all[n]}` }, r: null, answer: null, extra: [], missing: [], tip: null };
 }
 
 /* ---------- what stands in the editor when a step opens ---------- */

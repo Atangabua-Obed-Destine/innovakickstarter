@@ -1,0 +1,2 @@
+{{-- How many doors are open, and how many it would have been --}}
+<p class="ws__sum"><b x-text="totals.mine"></b> of <span x-text="totals.all"></span> doors are open for {{ $workshop['world']['persons'][$workshop['world']['person']]['name'] }}: those that are needed. With the quick fix, all <span x-text="totals.quick"></span> would be open.<span x-show="grown.length" x-text="' You also answered ' + grown.length + (grown.length === 1 ? ' more question.' : ' more questions.')"></span></p>
