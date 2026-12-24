@@ -1,0 +1,178 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Enums\CurriculumStatus;
+use App\Models\FellowCurriculumProgress;
+use App\Models\FellowTrack;
+use App\Models\FlashCard;
+use App\Models\FlashReview;
+use App\Models\Track;
+use App\Models\TrackCurriculumActivity;
+use App\Models\TrackMilestone;
+use App\Models\TrackOrientation;
+use App\Models\User;
+use App\Models\WorkshopRun;
+use App\Services\WorkshopService;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
+use Spatie\Permission\Models\Role;
+use Tests\TestCase;
+
+/** The guided workshop of a lesson: who may open it, what is kept, and how it comes back into the lesson. */
+class WorkshopTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected User $fellow;
+    protected Track $track;
+    protected TrackCurriculumActivity $lesson;
+    protected array $keys;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        Http::preventStrayRequests();
+        foreach (['fellow', 'admin'] as $r) {
+            Role::findOrCreate($r);
+        }
+        $this->track = Track::create(['name' => 'Software Engineering', 'slug' => 'software-engineering', 'category' => 'technical', 'description' => 'D.', 'is_active' => true]);
+        $chapter = TrackMilestone::create(['track_id' => $this->track->id, 'title' => 'Web pages', 'description' => 'W.', 'sequence_order' => 1, 'is_active' => true]);
+        $this->lesson = TrackCurriculumActivity::create(['track_id' => $this->track->id, 'milestone_id' => $chapter->id, 'title' => 'HTML', 'description' => 'L.', 'type' => 'project', 'career_capital_category' => 'technical',
+            'points' => 10, 'is_active' => true, 'is_required' => true, 'sequence_order' => 1, 'evidence_requirements' => ['text'], 'workshop' => 'limbe-page',
+            'instructions' => "### Goal\nA page.\n\n### Steps\n1. **Do the guided workshop.** One line at a time.\n2. **Build the page** on your own."]);
+        $this->fellow = User::factory()->create(['profile_completed_at' => now(), 'role' => 'fellow', 'is_active' => true]);
+        $this->fellow->assignRole('fellow');
+        FellowTrack::create(['fellow_id' => $this->fellow->id, 'track_id' => $this->track->id, 'status' => 'approved', 'is_primary' => true, 'score' => 0, 'tier' => 'rookie', 'started_at' => now()->subWeek()]);
+        TrackOrientation::create(['fellow_id' => $this->fellow->id, 'track_id' => $this->track->id, 'completed_at' => now()->subWeek()]);
+        $this->keys = array_column(WorkshopService::get('limbe-page')['steps'], 'key');
+        $this->actingAs($this->fellow);
+    }
+
+    protected function start(CurriculumStatus $s = CurriculumStatus::IN_PROGRESS): FellowCurriculumProgress
+    {
+        return FellowCurriculumProgress::create(['fellow_id' => $this->fellow->id, 'curriculum_activity_id' => $this->lesson->id, 'status' => $s, 'started_at' => now()]);
+    }
+
+    protected function keep(array $with)
+    {
+        return $this->postJson(route('curriculum.activity.workshop.save', $this->lesson), $with + ['round' => 1, 'at' => 'heading', 'done' => [], 'code' => '<h1>Hi</h1>', 'tries' => [], 'game' => null]);
+    }
+
+    protected function run1(): WorkshopRun
+    {
+        return WorkshopRun::firstOrFail();
+    }
+
+    public function test_the_lesson_leads_to_the_workshop_and_the_workshop_leads_back(): void
+    {
+        $this->start();
+        $url = route('curriculum.activity.workshop', $this->lesson);
+        $this->get(route('curriculum.activity.show', $this->lesson))->assertOk()->assertSee($url)->assertSee('Open the workshop');
+        $this->get($url)->assertOk()->assertSee('A page for the Limbe shop')->assertSee('Begin with step 1 of ' . count($this->keys))
+            ->assertSee(route('curriculum.activity.show', $this->lesson) . '#step-steps-1', false);
+    }
+
+    public function test_it_opens_when_the_lesson_is_started_and_only_for_its_track(): void
+    {
+        $url = route('curriculum.activity.workshop', $this->lesson);
+        $this->get($url)->assertRedirect(route('curriculum.activity.show', $this->lesson));
+        $this->keep([])->assertNotFound();
+        $p = $this->start(CurriculumStatus::AVAILABLE);
+        $this->get($url)->assertRedirect(route('curriculum.activity.show', $this->lesson));
+        $p->update(['status' => CurriculumStatus::COMPLETED]);
+        $this->get($url)->assertOk(); // finished lessons stay open for practice
+
+        $other = Track::create(['name' => 'Cloud', 'slug' => 'cloud', 'category' => 'technical', 'description' => 'D.', 'is_active' => true]);
+        $this->lesson->forceFill(['track_id' => $other->id])->save();
+        $this->get($url)->assertRedirect(route('curriculum.index'));
+        $this->lesson->forceFill(['track_id' => $this->track->id, 'workshop' => null])->save();
+        $this->get($url)->assertNotFound();
+        $this->get(route('curriculum.activity.show', $this->lesson))->assertOk()->assertDontSee('Open the workshop');
+    }
+
+    public function test_two_devices_add_up_and_nothing_goes_backwards(): void
+    {
+        $this->start();
+        $this->keep(['at' => 'title', 'done' => ['heading', 'paragraph'], 'tries' => ['paragraph' => ['wrong' => 3, 'shown' => true]], 'code' => 'one'])->assertOk();
+        $this->keep(['at' => 'picture', 'done' => ['heading', 'title', 'not a step'], 'tries' => ['paragraph' => ['wrong' => 1, 'shown' => false], 'x' => ['wrong' => 1]], 'code' => 'two'])
+            ->assertOk()->assertJsonPath('done', ['heading', 'paragraph', 'title'])->assertJsonPath('finished', false);
+        $run = $this->run1();
+        $this->assertSame(['picture', 'two'], [$run->at, $run->code]);
+        $this->assertSame(['paragraph' => ['wrong' => 3, 'shown' => true]], $run->tries);
+
+        $this->keep(['game' => ['found' => 5, 'of' => 6, 'seconds' => 40, 'missed' => ['list', 'nonsense']]])->assertOk();
+        $this->keep(['game' => ['found' => 2, 'of' => 6, 'seconds' => 20, 'missed' => []]])->assertOk();
+        $this->assertSame(5, $this->run1()->game['found'], 'the best game stays');
+        $this->assertSame(['list'], $this->run1()->game['missed']);
+        $this->assertSame(1, WorkshopRun::count());
+        $this->keep(['done' => 'x'])->assertUnprocessable();
+        $this->keep(['code' => str_repeat('a', 20001)])->assertUnprocessable();
+    }
+
+    public function test_the_end_ticks_the_step_and_goes_with_the_work(): void
+    {
+        $p = $this->start();
+        $page = fn () => $this->get(route('curriculum.activity.show', $this->lesson))->assertOk();
+        $this->keep(['done' => array_slice($this->keys, 0, 3)])->assertOk();
+        $page()->assertSee('Go on with the workshop')->assertSee('3 of ' . count($this->keys) . ' steps done');
+        $this->assertSame([], (array) $p->fresh()->checked_steps);
+
+        $this->keep(['done' => $this->keys])->assertOk()->assertJsonPath('finished', true);
+        $page()->assertSee('Open it again')->assertSee('All ' . count($this->keys) . ' steps done');
+        $this->assertSame(['steps:1'], $p->fresh()->checked_steps);
+
+        // from the start again: what was finished stays finished, and an old tab changes nothing
+        $this->keep(['round' => 2, 'done' => [], 'code' => 'new'])->assertOk()->assertJsonPath('finished', true)->assertJsonPath('done', []);
+        $this->keep(['round' => 1, 'done' => $this->keys, 'code' => 'old'])->assertOk()->assertJsonPath('done', []);
+        $this->assertSame('new', $this->run1()->code);
+        $page()->assertSee('All ' . count($this->keys) . ' steps done');
+
+        $this->post(route('curriculum.submit', $p), ['evidence_text' => 'What I did: I built the page on my own after the workshop.', 'ai_used' => 'no'])->assertSessionHasNoErrors();
+        $this->assertSame(['workshop'], array_column($p->fresh()->evidence['portal'], 'key'));
+    }
+
+    public function test_what_was_hard_comes_back_in_the_daily_review(): void
+    {
+        $this->start();
+        $card = fn (string $key) => FlashCard::create(['track_id' => $this->track->id, 'key' => $key, 'chapter' => 3, 'skill' => 'html_css', 'question' => 'Q?', 'options' => ['a', 'b'], 'answer_index' => 0, 'explanation' => 'E.', 'is_active' => true]);
+        $label = $card('c3-label-id-mismatch');
+        $alt = $card('c3-alt-decorative');
+        FlashReview::create(['fellow_id' => $this->fellow->id, 'card_id' => $label->id, 'box' => 4, 'due_on' => now()->addDays(20)->toDateString(), 'times_right' => 3, 'times_wrong' => 0]);
+
+        $back = $this->keep(['done' => $this->keys, 'tries' => ['label' => ['wrong' => 4, 'shown' => false], 'picture' => ['wrong' => 1, 'shown' => false]]])->assertOk()->json('back');
+        $this->assertSame([WorkshopService::get('limbe-page')['ideas']['label']], $back);
+        $review = FlashReview::where('card_id', $label->id)->firstOrFail();
+        $this->assertSame([now()->addDay()->toDateString(), 4], [$review->due_on->toDateString(), $review->box], 'sooner, and not back to the first box');
+        $this->assertFalse(FlashReview::where('card_id', $alt->id)->exists(), 'one slip is not a hard idea');
+        $this->assertSame([], $this->keep(['done' => $this->keys])->json('back'), 'once');
+    }
+
+    public function test_the_team_can_try_it_and_nothing_is_saved(): void
+    {
+        $this->get(route('admin.workshops.try', 'limbe-page'))->assertStatus($this->get(route('admin.dashboard'))->status());
+        $admin = User::factory()->create(['profile_completed_at' => now(), 'role' => 'admin', 'is_active' => true]);
+        $admin->assignRole('admin');
+        $this->actingAs($admin)->get(route('admin.workshops.try', 'limbe-page'))->assertOk()->assertSee('A page for the Limbe shop')->assertDontSee('Ask a person');
+        $this->get(route('admin.workshops.try', 'nothing-here'))->assertNotFound();
+        $this->assertSame(0, WorkshopRun::count());
+    }
+
+    public function test_every_workshop_is_whole(): void
+    {
+        foreach (glob(database_path('data/workshops/*.json')) as $file) {
+            $w = WorkshopService::get(basename($file, '.json'));
+            foreach ($w['files'] ?? [] as $path) {
+                $this->assertFileExists(public_path($path));
+            }
+            $page = WorkshopService::page($w);
+            $this->assertCount(count($w['steps']), $page['steps']);
+            foreach ($page['steps'] as $s) {
+                $this->assertStringNotContainsString('<p>', $s['text'] . $s['task'], $s['key']);
+                if (isset($s['mark'])) {
+                    $this->assertStringContainsString($s['mark'], $page['start'], $s['key']);
+                }
+            }
+        }
+    }
+}

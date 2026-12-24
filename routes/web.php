@@ -276,6 +276,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/progress/{progress}/contract-check/{token}', [\App\Http\Controllers\Fellow\LessonController::class, 'contractResult'])->name('contract-check.result')->middleware('throttle:60,1,contract-poll')->where('token', '[0-9a-f-]{36}');
             Route::post('/progress/{progress}/unity-check', [\App\Http\Controllers\Fellow\LessonController::class, 'unityCheck'])->name('unity-check')->middleware('throttle:6,1,unity-check');
 
+            // The guided workshop of a lesson
+            Route::get('/activities/{activity}/workshop', [\App\Http\Controllers\Fellow\WorkshopController::class, 'show'])->name('activity.workshop');
+            Route::post('/activities/{activity}/workshop', [\App\Http\Controllers\Fellow\WorkshopController::class, 'save'])->name('activity.workshop.save')->middleware('throttle:60,1,workshop');
+
             // Activity interactions
             Route::get('/activities/{activity}', [FellowCurriculumController::class, 'showActivity'])->name('activity.show');
             Route::post('/activities/{activity}/start', [FellowCurriculumController::class, 'startActivity'])->name('activity.start')->middleware(\App\Http\Middleware\EnsureNoPenaltyHold::class);
@@ -771,6 +775,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/fellows/{fellow}/nudge', [\App\Http\Controllers\Admin\SupportController::class, 'nudge'])->name('nudge');
             Route::post('/help/{help}/answer', [\App\Http\Controllers\Admin\SupportController::class, 'answer'])->name('help.answer');
         });
+        Route::get('/workshops/{key}', [\App\Http\Controllers\Fellow\WorkshopController::class, 'tryOut'])->name('workshops.try')->where('key', '[a-z0-9-]{1,60}');
         Route::get('/curriculum/lesson-feedback', [\App\Http\Controllers\Admin\LessonFeedbackController::class, 'index'])->name('curriculum.lesson-feedback');
         Route::get('/curriculum/reviews', [AdminCurriculumController::class, 'reviewQueue'])->name('curriculum.reviews');
         Route::get('/curriculum/updates/{update}', [AdminCurriculumController::class, 'updateShow'])->name('curriculum.updates.show');

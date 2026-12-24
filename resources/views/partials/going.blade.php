@@ -82,11 +82,11 @@
                 var u = new URL(e.destination.url); if (leaves(u) || e.navigationType === 'reload') { go(null, u.href, e.formData ? 'words' : null); }
             });
         }
-        // Answers fetched without leaving the page: only after a press, never for what the page does by itself.
+        // Answers fetched without leaving the page: only after a press, never for what the page does by itself or calls quiet.
         var real = w.fetch;
         if (real) {
             w.fetch = function () {
-                var asked = Date.now() - pressed < 400, t, p = real.apply(w, arguments);
+                var asked = Date.now() - pressed < 400 && !(arguments[1] && arguments[1].quiet), t, p = real.apply(w, arguments);
                 if (!asked) { return p; }
                 asking++; t = setTimeout(function () { if (box.className === '') { top(); box.className = 'is-go'; } }, 120);
                 var done = function () { clearTimeout(t); if (--asking === 0 && !leaving && box.className === 'is-go') { end(); } };

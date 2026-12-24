@@ -1,0 +1,287 @@
+{
+  "title": "A page for the Limbe shop",
+  "language": "html",
+  "file": "index.html",
+  "hello": {
+    "who": "Nkwen Traders opens a new shop at Down Beach in Limbe in 2027. You write its first page.",
+    "how": [
+      ["pencil", "One small change at a time", "Every step asks for one thing. You type it yourself, and your page changes while you type."],
+      ["check", "The goals tick themselves", "Not right yet? Press \"Check my code\". You get the line and what is missing there."],
+      ["save", "Stop when you like", "Everything is saved. You come back to the same step, on this device or another one."]
+    ],
+    "pro": {"text": "Strong teams work in small steps too. Google's guide for its own engineers says the right size for a change is \"one self-contained change\".", "url": "https://google.github.io/eng-practices/review/developer/small-cls.html", "source": "Google Engineering Practices"}
+  },
+  "files": {"shop.svg": "/course-files/workshops/limbe-page/shop.svg"},
+  "start": [
+    "<!DOCTYPE html>",
+    "<html lang=\"en\">",
+    "  <head>",
+    "    <meta charset=\"utf-8\">",
+    "    <title>My page</title>",
+    "  </head>",
+    "  <body>",
+    "    <h1>Hello</h1>",
+    "  </body>",
+    "</html>"
+  ],
+  "ideas": {
+    "heading": "Headings", "paragraph": "Paragraphs", "title": "The name of a page", "alt": "Pictures and their alt text", "list": "Lists", "id": "Giving an element a name with id",
+    "link": "Links", "table": "Tables", "form": "Forms", "label": "Labels that belong to their field", "parts": "The parts of a page: header, nav, main, footer", "closing": "Closing what you open"
+  },
+  "cards": {"label": "c3-label-id-mismatch", "parts": "c3-nav-tag", "alt": "c3-alt-decorative"},
+  "steps": [
+    {
+      "key": "heading", "part": "The first words", "name": "The main heading", "idea": "heading",
+      "text": "Your page is made of the code you see here. `<h1>` opens the main heading. `</h1>`, with a slash, closes it. People read what stands between the two.",
+      "task": "Change **Hello**. The heading should say that Nkwen Traders is coming to Limbe.",
+      "example": ["<h1>Fresh bread every day</h1>"],
+      "goals": [
+        {"say": "There is one main heading", "el": "h1", "count": 1, "hint": "The heading is gone. Inside <body>, write <h1>, then your words, then </h1>.", "hints": {"count": "A page has only one <h1>. Keep one of them."}},
+        {"say": "It says that the shop comes to Limbe", "el": "h1", "text": "limbe", "words": 3, "hint": "Write the name of the town, Limbe, in the heading.", "hints": {"text": "The name of the town is missing in the heading: Limbe.", "words": "Say a little more: who is coming, and where."}}
+      ],
+      "mark": "Hello", "swap": [["<h1>Hello</h1>", "<h1>Nkwen Traders is coming to Limbe</h1>"]],
+      "show": ["<h1>Nkwen Traders is coming to Limbe</h1>"]
+    },
+    {
+      "key": "paragraph", "part": "The first words", "name": "A paragraph", "idea": "paragraph",
+      "text": "`<p>` is a paragraph: normal text. It works like the heading. You open it, write, and close it with `</p>`.",
+      "task": "On the empty line under the heading, write a paragraph that says where the shop is: at Down Beach in Limbe.",
+      "example": ["<p>We bake from five in the morning.</p>"],
+      "put": {"after": "h1"},
+      "goals": [
+        {"say": "A paragraph stands under the heading", "el": "p", "after": "h1", "hint": "There is no paragraph yet. Under the heading, write <p>, then your words, then </p>.", "hints": {"order": "The paragraph should stand under the heading, not above it."}},
+        {"say": "It says where the shop is", "el": "p", "text": "down\\s*beach", "words": 4, "hint": "Say in the paragraph where the shop is: at Down Beach.", "hints": {"text": "The place is missing: Down Beach.", "words": "Make it a whole sentence."}}
+      ],
+      "show": ["<p>Our new shop opens at Down Beach in 2027.</p>"]
+    },
+    {
+      "key": "title", "part": "The first words", "name": "The name of the page", "idea": "title",
+      "text": "`<title>` is the name of the page. It stands on the tab of the browser and in search results, not on the page itself. Look at the tab above your page while you type.",
+      "task": "Change **My page**. The tab should name the shop and the town.",
+      "example": ["<title>Mama Grace Bakery, Buea</title>"],
+      "goals": [
+        {"say": "The tab names Nkwen Traders and Limbe", "el": "title", "text": "nkwen.*limbe|limbe.*nkwen", "hint": "Between <title> and </title>, write the name of the shop and the town.", "hints": {"text": "The tab needs both names: Nkwen Traders and Limbe."}}
+      ],
+      "mark": "My page", "swap": [["<title>My page</title>", "<title>Nkwen Traders Limbe</title>"]],
+      "show": ["<title>Nkwen Traders Limbe</title>"]
+    },
+    {
+      "key": "picture", "part": "The first words", "name": "A picture", "idea": "alt",
+      "text": "`<img>` shows a picture. It has no closing tag, because nothing stands inside it. `src` is the name of the file. `alt` says in words what the picture shows, for people who can't see it.",
+      "task": "Under the paragraph, show the file `shop.svg`. Say in `alt` what is on the picture.",
+      "example": ["<img src=\"bread.jpg\" alt=\"Three loaves on a wooden table\">"],
+      "put": {"after": "p"},
+      "goals": [
+        {"say": "The picture of the shop is there", "el": "img", "attr": {"src": "^shop\\.svg$"}, "after": "p", "hint": "Under the paragraph, write <img src=\"shop.svg\" alt=\"…\">.", "hints": {"no src": "The picture needs to know its file: src=\"shop.svg\"", "src": "The name of the file has to be exact: shop.svg, in small letters.", "order": "The picture should stand under the paragraph."}},
+        {"say": "alt says what it shows", "el": "img", "attr": {"alt": "\\S+\\s+\\S+"}, "hint": "Describe the picture in alt=\"…\", in two words or more.", "hints": {"no alt": "The words for the picture are missing: add alt=\"…\" to the <img>.", "alt": "Describe what you see on the picture, in two words or more."}}
+      ],
+      "show": ["<img src=\"shop.svg\" alt=\"The new shop beside the sea\">"],
+      "pro": {"text": "In February 2026, WebAIM looked at one million home pages. On 53.1% of them, a picture had no words like yours.", "url": "https://webaim.org/projects/million/", "source": "The WebAIM Million, 2026"}
+    },
+    {
+      "key": "part", "part": "A list and a link", "name": "A heading for a new part", "idea": "heading",
+      "text": "Headings have levels, like a book: `<h1>` is the title, `<h2>` is a chapter. Choose the level for what it means, not for how big it looks.",
+      "task": "Under the picture, start a new part with the heading **What you can buy**.",
+      "example": ["<h2>Today's bread</h2>"],
+      "put": {"after": "img"},
+      "goals": [
+        {"say": "A second-level heading stands under the picture", "el": "h2", "after": "img", "words": 2, "hint": "Under the picture, write <h2>, then What you can buy, then </h2>.", "hints": {"order": "This heading should stand under the picture.", "words": "Write the words of the heading: What you can buy."}}
+      ],
+      "show": ["<h2>What you can buy</h2>"]
+    },
+    {
+      "key": "list", "part": "A list and a link", "name": "A list", "idea": "list",
+      "text": "`<ul>` is a list. Every point stands in its own `<li>`, between `<ul>` and `</ul>`. The browser draws the dots.",
+      "task": "Write a list of three things people can buy, for example rice, palm oil and soap.",
+      "example": ["<ul>", "  <li>White bread</li>", "  <li>Milk</li>", "</ul>"],
+      "put": {"after": "h2"},
+      "goals": [
+        {"say": "There is a list under the heading", "el": "ul", "after": "h2", "hint": "Write <ul> on one line and </ul> on the line below. The points go between them.", "hints": {"order": "The list should stand under the heading What you can buy."}},
+        {"say": "It has three points", "el": "ul > li", "min": 3, "words": 1, "hint": "Between <ul> and </ul>, write each thing in its own <li>…</li>.", "hints": {"few": "Right so far. The list needs three points, each in its own <li>…</li>.", "words": "This point is still empty. Write a thing people can buy."}}
+      ],
+      "show": ["<ul>", "  <li>Rice</li>", "  <li>Palm oil</li>", "  <li>Soap</li>", "</ul>"]
+    },
+    {
+      "key": "named", "part": "A list and a link", "name": "A heading with a name", "idea": "id",
+      "text": "`id` gives one element a name of its own, so that a link can find it. Nobody sees this name on the page. Use each name only once.",
+      "task": "Under the list, add an `<h2>` for the opening hours, and give it the name `hours`.",
+      "example": ["<h2 id=\"prices\">Our prices</h2>"],
+      "put": {"after": "ul"},
+      "goals": [
+        {"say": "A heading stands under the list", "el": "h2", "after": "ul", "words": 1, "hint": "Under the list, write a new <h2> with the words Opening hours.", "hints": {"order": "Write a new <h2> under the list. The first one stays where it is.", "words": "Write the words of the heading: Opening hours."}},
+        {"say": "Its name is hours", "el": "h2[id]", "attr": {"id": "^hours$"}, "hint": "Give the new heading its name inside the opening tag: <h2 id=\"hours\">", "hints": {"id": "The name has to be exact: id=\"hours\", in small letters."}}
+      ],
+      "show": ["<h2 id=\"hours\">Opening hours</h2>"]
+    },
+    {
+      "key": "link", "part": "A list and a link", "name": "A link that jumps", "idea": "link",
+      "text": "`<a>` is a link, and `href` says where it goes. `#hours` means: the element on this page with the name `hours`.",
+      "task": "Under the paragraph, write a link to the opening hours. Then click it on your page.",
+      "example": ["<a href=\"#prices\">See our prices</a>"],
+      "put": {"after": "p"},
+      "goals": [
+        {"say": "There is a link above the list", "el": "a", "before": "ul", "words": 1, "hint": "Under the paragraph, write <a href=\"#hours\">, then the words to click, then </a>.", "hints": {"words": "The link has no words, so nobody can click it. Write them before </a>.", "order": "The link should stand near the top, above the list."}},
+        {"say": "It goes to the opening hours", "el": "a", "attr": {"href": "^#hours$"}, "lands": true, "hint": "Say where the link goes: href=\"#hours\"", "hints": {"no href": "The link does not know where to go. Add href=\"#hours\"", "href": "To jump inside the page, write # and the name: href=\"#hours\"", "lands": "No element has this name. The heading needs id=\"hours\"."}}
+      ],
+      "show": ["<a href=\"#hours\">See our opening hours</a>"]
+    },
+    {
+      "key": "table", "part": "A table", "name": "A table with its first row", "idea": "table",
+      "text": "A table is made of rows, `<tr>`, and every row of cells. The cells of the first row say what is below them. They are `<th>`: table heading.",
+      "task": "Under the heading of the opening hours, start a table. Its first row has two cells: **Day** and **Open**.",
+      "example": ["<table>", "  <tr>", "    <th>Bread</th>", "    <th>Price</th>", "  </tr>", "</table>"],
+      "put": {"after": "h2[id]"},
+      "goals": [
+        {"say": "There is a table under the opening hours", "el": "table", "after": "h2[id]", "hint": "Write <table> on one line and </table> on a line below. The rows go between them.", "hints": {"order": "The table should stand under the heading Opening hours."}},
+        {"say": "Its first row has two heading cells", "el": "table tr > th", "min": 2, "words": 1, "hint": "Inside the table, write a row <tr>…</tr>, and in it two cells: <th>Day</th> and <th>Open</th>.", "hints": {"few": "One cell is right. Add the second one in the same row: <th>Open</th>", "words": "This cell is still empty."}}
+      ],
+      "show": ["<table>", "  <tr>", "    <th>Day</th>", "    <th>Open</th>", "  </tr>", "</table>"]
+    },
+    {
+      "key": "rows", "part": "A table", "name": "Two more rows", "idea": "table",
+      "text": "The other rows hold the facts. Their cells are `<td>`: table data. Each row has as many cells as the first one.",
+      "task": "Add two rows under the first one: Monday to Saturday, and Sunday. You choose the hours.",
+      "example": ["<tr>", "  <td>Small loaf</td>", "  <td>300 FCFA</td>", "</tr>"],
+      "put": {"in": "table"},
+      "goals": [
+        {"say": "Two rows hold a day and its hours", "el": "table tr", "min": 2, "has": {"td": 2}, "hint": "Under the first row, write a new <tr>…</tr> with two cells in it: <td> for the day, <td> for the hours.", "hints": {"has td": "A row for a day needs two cells: <td>Sunday</td> and <td>Closed</td>, for example.", "few": "One row is right. Add the second one under it."}},
+        {"say": "No cell is empty", "el": "td", "min": 4, "words": 1, "hint": "Write the days and the hours in the cells.", "hints": {"words": "This cell is still empty.", "few": "Two rows with two cells make four cells."}}
+      ],
+      "show": ["<tr>", "  <td>Monday to Saturday</td>", "  <td>08:00 to 18:00</td>", "</tr>", "<tr>", "  <td>Sunday</td>", "  <td>Closed</td>", "</tr>"]
+    },
+    {
+      "key": "caption", "part": "A table", "name": "The title of the table", "idea": "table",
+      "text": "`<caption>` is the title of a table. It comes right after `<table>`, before the first row. A program that reads the page aloud says it first.",
+      "task": "Give your table a title that says what it shows.",
+      "example": ["<caption>Prices in December</caption>"],
+      "put": {"first": "table"},
+      "goals": [
+        {"say": "The table begins with its title", "el": "table > caption", "before": "tr", "words": 2, "hint": "Right after <table>, write <caption>, then the title, then </caption>.", "hints": {"order": "The title stands before the first row, right after <table>.", "words": "Say what the table shows, in two words or more."}}
+      ],
+      "show": ["<caption>When the shop is open</caption>"],
+      "game": true
+    },
+    {
+      "key": "form", "part": "A form", "name": "A field to fill in", "idea": "form",
+      "text": "`<form>` holds what people fill in, and `<input>` is one field. `type=\"tel\"` makes a phone show its number keys. `id` names the field on the page, `name` names it when it is sent.",
+      "task": "Under the table, make a form with one field for a phone number. Call the field `phone`, in `id` and in `name`.",
+      "example": ["<form>", "  <input type=\"email\" id=\"email\" name=\"email\">", "</form>"],
+      "put": {"after": "table"},
+      "goals": [
+        {"say": "There is a form under the table", "el": "form", "after": "table", "hint": "Write <form> on one line and </form> on a line below. The field goes between them.", "hints": {"order": "The form should stand under the table, after </table>."}},
+        {"say": "It has a field for a phone number", "el": "form input", "attr": {"type": "^tel$"}, "hint": "Inside the form, write <input type=\"tel\" id=\"phone\" name=\"phone\">", "hints": {"no type": "Say what kind of field it is: type=\"tel\"", "type": "A field for a phone number has type=\"tel\""}},
+        {"say": "The field is called phone", "el": "form input", "attr": {"id": "^phone$", "name": "^phone$"}, "hint": "Give the field its names: id=\"phone\" name=\"phone\"", "hints": {"no id": "The field has no id yet: id=\"phone\"", "id": "The id has to be exact: id=\"phone\"", "no name": "The field has no name yet: name=\"phone\"", "name": "The name has to be exact: name=\"phone\""}}
+      ],
+      "show": ["<form>", "  <input type=\"tel\" id=\"phone\" name=\"phone\">", "</form>"]
+    },
+    {
+      "key": "label", "part": "A form", "name": "Words for the field", "idea": "label",
+      "text": "A field alone says nothing. `<label>` says what to write in it. `for` ties it to the field with that `id`, so a tap on the words puts the cursor in the field.",
+      "task": "Above the field, inside the form, write a label that asks for the phone number. Then click the words on your page.",
+      "example": ["<label for=\"email\">Your email address</label>"],
+      "put": {"before": "input"},
+      "goals": [
+        {"say": "A label stands above the field", "el": "form label", "before": "input", "words": 2, "hint": "Inside the form, above the field, write <label for=\"phone\">Your phone number</label>.", "hints": {"order": "The label should stand above the field.", "words": "Say what to write in the field: Your phone number."}},
+        {"say": "It belongs to the field", "el": "form label", "joined": "input", "hint": "Tie the label to the field: for=\"phone\"", "hints": {"joined": "for and id have to be the same word. The field has id=\"phone\", so the label needs for=\"phone\"."}}
+      ],
+      "show": ["<label for=\"phone\">Your phone number</label>"],
+      "pro": {"text": "The same check of one million home pages: 51% had a field without its label. A blind visitor hears \"edit text\" there and has to guess.", "url": "https://webaim.org/projects/million/", "source": "The WebAIM Million, 2026"}
+    },
+    {
+      "key": "button", "part": "A form", "name": "The button", "idea": "form",
+      "text": "`<button type=\"submit\">` sends the form. Good words on a button say what happens when you press it.",
+      "task": "Under the field, inside the form, add a button that says **Tell me when you open**.",
+      "example": ["<button type=\"submit\">Send me the price list</button>"],
+      "put": {"in": "form"},
+      "goals": [
+        {"say": "The form has a button under the field", "el": "form button", "after": "input", "words": 2, "hint": "Inside the form, under the field, write <button type=\"submit\">Tell me when you open</button>.", "hints": {"order": "The button should stand under the field.", "words": "Write on the button what happens: Tell me when you open."}},
+        {"say": "It sends the form", "el": "form button", "attr": {"type": "^submit$"}, "hint": "Say what the button does: type=\"submit\"", "hints": {"type": "A button that sends the form has type=\"submit\""}}
+      ],
+      "show": ["<button type=\"submit\">Tell me when you open</button>"]
+    },
+    {
+      "key": "main", "part": "The parts of a page", "name": "The content", "idea": "parts",
+      "text": "You see at once what is what on your page. A program does not. `<main>` tells it: this is the content.",
+      "task": "Write `<main>` on a new line above the heading, and `</main>` on a new line under the form. Then press **Tidy**: your lines move to where they belong.",
+      "example": ["<main>", "  <h1>Fresh bread every day</h1>", "  <p>We bake from five in the morning.</p>", "</main>"],
+      "goals": [
+        {"say": "Everything stands in main, from the heading to the form", "el": "main", "count": 1, "has": {"h1": 1, "table": 1, "form": 1}, "hint": "Write <main> on a new line above <h1>, and </main> on a new line under </form>.", "hints": {"has h1": "The heading is still outside. <main> goes above <h1>.", "has table": "The table is still outside. </main> goes under </form>.", "has form": "The form is still outside. </main> goes under </form>."}}
+      ],
+      "from": "<body>", "swap": [["<h1>", "<main>\n<h1>"], ["</form>", "</form>\n</main>"]],
+      "show": ["<main>", "  <h1>…</h1>", "  …", "  <form>…</form>", "</main>"],
+      "pro": {"text": "Teams do not move lines by hand either. Many let a tool called Prettier do it each time they save.", "url": "https://prettier.io/docs/", "source": "Prettier"}
+    },
+    {
+      "key": "header", "part": "The parts of a page", "name": "The top, with its links", "idea": "parts",
+      "text": "`<header>` is the top of the page. `<nav>` holds the links that lead around it. Someone who hears the page can jump straight to it.",
+      "task": "Above `<main>`, write a `<header>` with a `<nav>` in it. Then cut your link out of the page and paste it into the `<nav>`.",
+      "example": ["<header>", "  <nav>", "    <a href=\"#prices\">See our prices</a>", "  </nav>", "</header>"],
+      "put": {"before": "main"},
+      "goals": [
+        {"say": "The page begins with a header", "el": "header", "before": "main", "hint": "Above <main>, write <header> and, on a line below, </header>.", "hints": {"order": "The header stands above <main>."}},
+        {"say": "The link stands in its nav", "el": "header nav a", "attr": {"href": "^#hours$"}, "words": 1, "hint": "Inside the header, write <nav>…</nav> and put your link in it.", "hints": {"href": "This link should still go to #hours."}},
+        {"say": "The link is there only once", "el": "a", "count": 1, "hint": "The link is gone. Write it in the <nav>: <a href=\"#hours\">See our opening hours</a>", "hints": {"count": "Now the link is there twice. Take the old one away: it stands under the paragraph."}}
+      ],
+      "swap": [["<a href=\"#hours\">See our opening hours</a>\n", ""], ["<main>", "<header>\n<nav>\n<a href=\"#hours\">See our opening hours</a>\n</nav>\n</header>\n<main>"]],
+      "show": ["<header>", "  <nav>", "    <a href=\"#hours\">See our opening hours</a>", "  </nav>", "</header>"]
+    },
+    {
+      "key": "footer", "part": "The parts of a page", "name": "The end of the page", "idea": "parts",
+      "text": "`<footer>` is the end of the page. It says who the page is from.",
+      "task": "Under `</main>`, write a footer with the name of the company, **Nkwen Traders Ltd.**, and its town, **Bamenda**.",
+      "example": ["<footer>Mama Grace Bakery, Buea</footer>"],
+      "put": {"after": "main"},
+      "goals": [
+        {"say": "The page ends with a footer", "el": "footer", "after": "main", "hint": "Under </main>, write <footer>, then the name and the town, then </footer>.", "hints": {"order": "The footer stands under </main>."}},
+        {"say": "It names the company and its town", "el": "footer", "text": "nkwen.*bamenda|bamenda.*nkwen", "hint": "Write the name and the town in the footer: Nkwen Traders Ltd., Bamenda"}
+      ],
+      "show": ["<footer>Nkwen Traders Ltd., Bamenda</footer>"]
+    },
+    {
+      "key": "own", "part": "The parts of a page", "name": "Now you, without an example", "idea": "list", "alone": true,
+      "text": "You have done both things in this step before. Try it before you look back. One word is new: a list with numbers is `<ol>`, and its points are the same `<li>`.",
+      "task": "Inside `<main>`, under the form, add a new part: a second-level heading **How to find us**, and a numbered list with two steps or more.",
+      "put": {"in": "main"},
+      "goals": [
+        {"say": "A new heading stands under the form", "el": "main h2", "after": "form", "words": 2, "hint": "You wrote a heading like this in step 5. Write one here, under </form>.", "hints": {"order": "Under </form>, write a new heading of the second level.", "words": "Write the words of the heading: How to find us."}},
+        {"say": "The numbered list has two steps", "el": "main ol > li", "min": 2, "words": 2, "hint": "It works like the list in step 6, only with <ol> and </ol>.", "hints": {"few": "One step is right. Write the second one.", "words": "Write a whole step, for example where to turn."}}
+      ],
+      "show": ["<h2>How to find us</h2>", "<ol>", "  <li>Go down to the beach.</li>", "  <li>Look for the green roof.</li>", "</ol>"]
+    }
+  ],
+  "game": {
+    "name": "Find the broken line", "rounds": 6,
+    "says": "One line in each piece of code is wrong. Tap it. It takes a minute, and it is only for fun: nothing is marked.",
+    "pool": [
+      {"idea": "closing", "lines": ["<main>", "  <h1>Nkwen Traders<h1>", "  <p>Open every day.</p>", "</main>"], "bad": 1, "why": "The closing tag has no slash. It should be </h1>."},
+      {"idea": "closing", "lines": ["<ul>", "  <li>Rice</li>", "  <li>Palm oil", "  <li>Soap</li>", "</ul>"], "bad": 2, "why": "This point is never closed. </li> is missing at the end."},
+      {"idea": "closing", "lines": ["<h1>Nkwen Traders</h1>", "<h2>Opening hours</h3>", "<p>Closed on Sunday.</p>"], "bad": 1, "why": "It opens with <h2> but closes with </h3>. Both have to be the same."},
+      {"idea": "alt", "lines": ["<h2>Our shop</h2>", "<img src=\"shop.svg\">", "<p>Down Beach, Limbe</p>"], "bad": 1, "why": "The picture has no alt. Someone who can't see it does not know what it shows."},
+      {"idea": "alt", "lines": ["<img src=\"shop.svg\" alt=\"The new shop\">", "<img src=\"rice.jpg alt=\"Bags of rice\">", "<p>New: 50 kg bags.</p>"], "bad": 1, "why": "The quote mark after rice.jpg is missing, so the browser looks for a file with a very strange name."},
+      {"idea": "link", "lines": ["<nav>", "  <a href=\"#hour\">Opening hours</a>", "</nav>", "<h2 id=\"hours\">Opening hours</h2>"], "bad": 1, "also": [3], "why": "The link looks for \"hour\", but the heading is called \"hours\". One letter, and the link goes nowhere."},
+      {"idea": "link", "lines": ["<p>Read more about us.</p>", "<a>See our prices</a>", "<h2 id=\"prices\">Prices</h2>"], "bad": 1, "why": "A link without href goes nowhere. It needs href=\"#prices\"."},
+      {"idea": "label", "lines": ["<form>", "  <label for=\"tel\">Your phone number</label>", "  <input type=\"tel\" id=\"phone\" name=\"phone\">", "</form>"], "bad": 1, "also": [2], "why": "for says \"tel\", but the field is called \"phone\". A tap on the words does nothing."},
+      {"idea": "list", "lines": ["<ul>", "  <li>Rice</li>", "  Palm oil", "  <li>Soap</li>", "</ul>"], "bad": 2, "why": "Every point of a list goes between <li> and </li>. This one stands loose."},
+      {"idea": "table", "lines": ["<tr>", "  <th>Day</th>", "  <th>Open</th>", "</tr>", "<tr>", "  <td>Sunday</td>", "</tr>"], "bad": 5, "also": [4, 6], "why": "This row has only one cell. The hours for Sunday are missing."},
+      {"idea": "table", "lines": ["<table>", "  <tr>", "    <th>Day</th>", "    <th>Open</th>", "  <tr>", "</table>"], "bad": 4, "why": "The row is not closed: the slash is missing. It should be </tr>."},
+      {"idea": "heading", "lines": ["<h1>Nkwen Traders</h1>", "<p>Our fifth shop.</p>", "<h1>What you can buy</h1>", "<p>Rice, oil and soap.</p>"], "bad": 2, "why": "A page has one main heading. A new part starts with <h2>."},
+      {"idea": "form", "lines": ["<form>", "  <label for=\"phone\">Your phone number</label>", "  <input type=\"tel\" name=\"phone\">", "  <button type=\"submit\">Send</button>", "</form>"], "bad": 2, "why": "The label looks for a field with id=\"phone\", but this field has no id."}
+    ]
+  },
+  "end": {
+    "title": "Your page is done",
+    "says": "You built it yourself, step by step. It has no colours yet, and it works all the same.",
+    "look": "Nothing in your code has changed. Because you said what each part is, a style can find it. That is the next lesson: CSS.",
+    "pro": {"text": "Britain's government asks this of all its services: \"Government services should be functional using only HTML.\"", "url": "https://www.gov.uk/service-manual/technology/using-progressive-enhancement", "source": "GOV.UK Service Manual"},
+    "next": "Now the real job: the first page of Nkwen Traders, on your own computer. You know most of the tags it needs. Two fields are new there: <select>, a list to choose from, and <textarea>, for a longer text."
+  },
+  "look": [
+    "*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,sans-serif;color:#1c2b22;background:#f6fbf7}",
+    "header{background:#14532d;padding:14px 20px}header a{color:#fde68a;font-weight:600;text-decoration:none}header a:hover{text-decoration:underline}",
+    "main{max-width:44rem;margin:0 auto;padding:24px 20px}h1{font-size:2.1rem;line-height:1.15;color:#14532d;margin:.4em 0}h2{color:#14532d;margin:1.6em 0 .4em}",
+    "img{width:100%;height:auto;border-radius:14px;display:block;margin:18px 0}ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}ul li{background:#fff;border:1px solid #cfe5d6;border-left:5px solid #fbbf24;border-radius:8px;padding:10px 16px;font-weight:600}",
+    "table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px #0002}caption{text-align:left;color:#4b6355;padding:0 0 8px}th,td{text-align:left;padding:11px 16px;border-bottom:1px solid #e3efe7}th{background:#e6f4ea}",
+    "form{margin:28px 0;padding:20px;background:#fff;border-radius:14px;box-shadow:0 1px 3px #0002;display:grid;gap:10px}label{font-weight:600}input{font:inherit;padding:11px 14px;border:1px solid #9dbfa9;border-radius:8px}button{font:inherit;font-weight:700;padding:12px 18px;border:0;border-radius:8px;background:#fbbf24;color:#14532d}",
+    "ol{padding-left:22px}footer{background:#14532d;color:#d9f0df;padding:18px 20px;text-align:center}"
+  ]
+}

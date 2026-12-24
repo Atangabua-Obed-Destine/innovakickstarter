@@ -38,6 +38,8 @@ class LessonToolService
         'practice' => ['name' => 'Practice Lab', 'says' => '~(?<![\w/])/practice(?![\w/-])|\bPractice Lab\b~', 'icon' => 'code', 'cta' => 'Open the Practice Lab', 'route' => 'practice.index', 'pages' => ['practice.*']],
         'interviews' => ['name' => 'Interviews', 'says' => '~(?<![\w/])/interviews(?![\w/-])|\bInterviews page\b~', 'icon' => 'mic', 'cta' => 'Open the Interviews page', 'route' => 'interviews.index', 'pages' => ['interviews.*']],
         'help' => ['name' => 'Ask a person', 'says' => '~(?<![\w/])/help(?![\w/-])|\bAsk a human\b~', 'icon' => 'users', 'cta' => 'Ask a person', 'route' => 'help.index', 'pages' => ['help.*']],
+        'workshop' => ['name' => 'Workshop', 'says' => '~\bguided workshop\b~i', 'icon' => 'code', 'cta' => 'Open the workshop', 'again' => 'Open it again', 'on' => 'Go on with the workshop',
+            'route' => 'curriculum.activity.workshop', 'pages' => [], 'knows' => 'workshop'],
         'first-lesson' => ['name' => 'Your first lesson', 'says' => '~\bOpen your first submission\b~i', 'icon' => 'book', 'cta' => 'Open my first lesson', 'route' => 'curriculum.activity.show', 'pages' => []],
     ];
 
@@ -67,7 +69,12 @@ class LessonToolService
             foreach ($section['items'] as $item) {
                 foreach (self::named(self::text($item['html'])) as $key) {
                     $t = self::TOOLS[$key];
-                    if ($key === 'first-lesson') {
+                    if ($key === 'workshop') {
+                        if (!WorkshopService::of($activity)) {
+                            continue;
+                        }
+                        $url = route($t['route'], $activity);
+                    } elseif ($key === 'first-lesson') {
                         $first = TrackCurriculumActivity::where('track_id', $activity->track_id)->where('is_active', true)->orderBy('sequence_order')->first(['id']);
                         if (!$first || $first->id === $activity->id) {
                             continue;
@@ -76,14 +83,21 @@ class LessonToolService
                     } else {
                         $url = route($t['route'], ($t['with'] ?? []) + ['from' => $activity->id, 'step' => $item['key']]);
                     }
-                    $result = isset($t['knows']) ? $this->result($fellow, $t['knows']) : null;
-                    $out[$item['key']][] = ['key' => $key, 'name' => $t['name'], 'icon' => $t['icon'], 'cta' => $result && $result['whole'] ? $t['again'] : $t['cta'], 'url' => $url,
+                    $result = isset($t['knows']) ? ($key === 'workshop' ? app(WorkshopService::class)->result($fellow, $activity) : $this->result($fellow, $t['knows'])) : null;
+                    $out[$item['key']][] = ['key' => $key, 'name' => $t['name'], 'icon' => $t['icon'], 'cta' => $result ? ($result['whole'] ? $t['again'] : ($t['on'] ?? $t['cta'])) : $t['cta'], 'url' => $url,
                         'asks' => isset($t['knows']), 'result' => $result, 'tells' => isset($t['tells']) ? $this->gaps($fellow) : null];
                 }
             }
         }
 
         return $out;
+    }
+
+    /** The step of a lesson that names a page, to lead back to it. */
+    public static function stepOf(TrackCurriculumActivity $activity, string $key): ?string
+    {
+        return collect(LessonSteps::parse($activity->instructions) ?? [])->where('kind', 'steps')->flatMap(fn ($s) => $s['items'])
+            ->first(fn ($i) => in_array($key, self::named(self::text($i['html'])), true))['key'] ?? null;
     }
 
     /**

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="480" height="270" role="img" aria-labelledby="t">
+  <title id="t">A shop with a green roof beside the sea</title>
+  <rect width="640" height="360" fill="#bfe7f5"/>
+  <circle cx="540" cy="70" r="34" fill="#fbbf24"/>
+  <path d="M0 214h640v64H0z" fill="#3b9fc4"/>
+  <path d="M0 232q20-9 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+  <path d="M0 272q160-22 320-8t320-6v102H0z" fill="#e9cf9b"/>
+  <path d="M70 296q14-70 2-128" fill="none" stroke="#7c5a35" stroke-width="11" stroke-linecap="round"/>
+  <path d="M72 168q-40-26-66 6 34-10 66-6zM72 168q-22-42-60-34 36 6 60 34zM72 168q14-44 52-40-34 10-52 40zM72 168q42-22 66 10-34-14-66-10z" fill="#2f7d4f"/>
+  <rect x="190" y="150" width="280" height="160" fill="#fffaf0"/>
+  <path d="M168 152l40-62h244l40 62z" fill="#14532d"/>
+  <path d="M168 152h41v14a20 14 0 0 1-41 0zM209 152h40v14a20 14 0 0 1-40 0zM249 152h41v14a20 14 0 0 1-41 0zM290 152h40v14a20 14 0 0 1-40 0zM330 152h41v14a20 14 0 0 1-41 0zM371 152h40v14a20 14 0 0 1-40 0zM411 152h41v14a20 14 0 0 1-41 0zM452 152h40v14a20 14 0 0 1-40 0z" fill="#fbbf24"/>
+  <text x="330" y="130" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#fbbf24">NKWEN TRADERS</text>
+  <rect x="216" y="202" width="74" height="108" fill="#14532d"/>
+  <circle cx="278" cy="258" r="4" fill="#fbbf24"/>
+  <rect x="318" y="202" width="126" height="66" fill="#cdeef8" stroke="#14532d" stroke-width="5"/>
+  <path d="M330 262v-20h22v20zM358 262v-30h20v30zM384 262v-16h24v16z" fill="#d97706"/>
+  <path d="M190 310h280v8H190z" fill="#c9ab6f"/>
+</svg>

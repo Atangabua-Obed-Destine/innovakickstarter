@@ -116,6 +116,7 @@ class TrackCurriculumActivity extends Model
         'pathways',
         'api_contract',
         'build_check',
+        'workshop',
         'lab',
         'lab_checks',
         'lab_required',
