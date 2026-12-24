@@ -91,6 +91,6 @@ class LandingPageTest extends TestCase
 
     public function test_the_page_opens_even_before_any_track_exists(): void
     {
-        $this->get('/')->assertOk()->assertSee('Your tech internship, done like a real job');
+        $this->get('/')->assertOk()->assertSee('Build your tech career by doing the work');
     }
 }

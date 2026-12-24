@@ -10,8 +10,8 @@
     $faqs = [
         ['Do I need experience?', 'No. Every track starts from the beginning, and Base Camp helps you with the basics, typing included. What you need is the will to practise every week.'],
         ['How much does it cost?', "There is no fixed price. Any fee is agreed with you after your interview. You pay in the portal with MTN Mobile Money or Orange Money, all at once or in parts, and every payment comes with a receipt."],
-        ['Who can apply?', 'Students who need an academic internship, people sent by their company, and anyone who wants to build tech skills on their own.'],
-        ['How long does it last?', 'As long as your internship: from 1 to 12 months. Each track is split into chapters of 14 days.'],
+        ['Who can apply?', 'Anyone who wants to build a career in tech: people who learn on their own, students who need an academic internship, and staff sent by their company.'],
+        ['How long does it last?', 'From 1 to 12 months, depending on what you apply for. Each track is split into chapters of 14 days.'],
         ['Is it online?', 'Yes. You work from wherever you are, in your browser. The I-NNOVA team is based in Bamenda, Cameroon.'],
         ['What do I need?', 'An internet connection, and a laptop or computer for the projects. Many daily tasks, reminders and practice also work on a phone.'],
         ['What do I get at the end?', 'Real projects in your portfolio, Show & Tell videos, interview practice, and an attestation in English and French that anyone can check online.'],
@@ -25,12 +25,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>I-NNOVA Kickstarter (IKS) | Tech internships in Software, Data, Cybersecurity and Cloud</title>
-    <meta name="description" content="Do your tech internship like a real job. Pick Software Engineering, Data Science, Cybersecurity or Cloud Engineering, build company projects in your browser, practise interviews, and finish with an attestation anyone can verify. By {{ $org['name'] }}, Bamenda, Cameroon.">
+    <title>I-NNOVA Kickstarter (IKS) | Build your tech career in Software, Data, Cybersecurity or Cloud</title>
+    <meta name="description" content="Build your tech career by doing the work. Pick Software Engineering, Data Science, Cybersecurity or Cloud Engineering, build company projects in your browser, practise interviews, and finish with an attestation anyone can verify. By {{ $org['name'] }}, Bamenda, Cameroon.">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="{{ url('/') }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="I-NNOVA Kickstarter: your tech internship, done like a real job">
+    <meta property="og:title" content="I-NNOVA Kickstarter: build your tech career by doing the work">
     <meta property="og:description" content="Software Engineering, Data Science, Cybersecurity and Cloud. Company projects, voice interview practice and an attestation anyone can verify.">
     <meta property="og:url" content="{{ url('/') }}">
     <meta property="og:image" content="{{ asset('pwa/icon-512.png') }}">
@@ -51,7 +51,7 @@
         <a class="brand" href="{{ url('/') }}" aria-label="I-NNOVA Kickstarter, home"><svg><use href="#i-logo"/></svg><span>I-NNOVA Kickstarter</span></a>
         <nav class="nav__menu" aria-label="Main">
             <button type="button" class="nav__top" aria-expanded="false" aria-controls="m-tracks">Tracks <svg><use href="#i-caret"/></svg></button>
-            <button type="button" class="nav__top" aria-expanded="false" aria-controls="m-inside">Your internship <svg><use href="#i-caret"/></svg></button>
+            <button type="button" class="nav__top" aria-expanded="false" aria-controls="m-inside">How it works <svg><use href="#i-caret"/></svg></button>
             <a class="nav__top" href="#employers">Schools and companies</a>
             <a class="nav__top" href="{{ route('attestation.lookup') }}">Check an attestation</a>
         </nav>
@@ -117,7 +117,7 @@
 
     <div class="drawer" id="drawer">
         <details><summary>Tracks <svg><use href="#i-down"/></svg></summary>@foreach($tracks as $t)<button type="button" data-track="{{ $t['slug'] }}">{{ $t['name'] }}</button>@endforeach</details>
-        <details><summary>Your internship <svg><use href="#i-down"/></svg></summary><a href="#demo">A lesson, start to finish</a><a href="#interviews">Mock interviews</a><a href="#more">More ways to get ready</a><a href="#join">How to join</a><a href="#projects">Projects you'll build</a></details>
+        <details><summary>How it works <svg><use href="#i-down"/></svg></summary><a href="#demo">A lesson, start to finish</a><a href="#interviews">Mock interviews</a><a href="#more">More ways to get ready</a><a href="#join">How to join</a><a href="#projects">Projects you'll build</a></details>
         <details><summary>Questions <svg><use href="#i-down"/></svg></summary>@foreach($faqs as $i => [$q])<a href="#questions" data-faq="{{ $i }}">{{ $q }}</a>@endforeach</details>
         <details><summary>Schools and companies <svg><use href="#i-down"/></svg></summary><a href="#employers">Work with us</a><a href="{{ route('attestation.lookup') }}">Check an attestation</a></details>
         <div class="btns">
@@ -134,7 +134,7 @@
 {{-- ================= HERO ================= --}}
 <section class="hero">
     <div class="frame">
-        <h1 class="h1 words" data-in aria-label="Your tech internship, done like a real job"><span style="--w:0">Your</span> <span style="--w:1">tech</span> <span style="--w:2">internship,</span><br><span style="--w:3">done</span> <span style="--w:4">like</span> <span style="--w:5">a</span> <span style="--w:6">real</span> <span style="--w:7">job</span></h1>
+        <h1 class="h1 words" data-in aria-label="Build your tech career by doing the work"><span style="--w:0">Build</span> <span style="--w:1">your</span> <span style="--w:2">tech</span> <span style="--w:3">career</span><br><span style="--w:4">by</span> <span style="--w:5">doing</span> <span style="--w:6">the</span> <span style="--w:7">work</span></h1>
         <div class="hero__form" data-in>
             @auth
                 <a class="btn btn--main" style="min-height:54px;border-radius:8px;padding-inline:26px" href="{{ route('dashboard') }}">Open my portal</a>
@@ -331,7 +331,7 @@
     <div class="frame">
         @include('landing.stripe', ['colours' => ['#d8d3e4', '#bbb5c9', '#7dd3fc', '#ff80c8', '#c4a7ff', '#7c3aed', '#10b981', '#f59e0b'], 'ball' => true])
         <ol class="join3">
-            <li><p class="label">Step 1</p><h3 class="h4">Apply online</h3><p>Create your account, choose your track and tell us about your internship: from your school, from your company, or on your own.</p>
+            <li><p class="label">Step 1</p><h3 class="h4">Apply online</h3><p>Create your account, choose your track and tell us how you join: from your school, from your company, or on your own.</p>
                 @guest<a class="go-btn" href="{{ $applyUrl }}"><i><svg><use href="#i-arrow"/></svg></i>Apply now</a>@endguest</li>
             <li><p class="label">Step 2</p><h3 class="h4">Talk with us</h3><p>The I-NNOVA team interviews you and looks at your application. If there is a fee, you agree on it together after the interview.</p>
                 <a class="go-btn" href="#questions" data-faq="1"><i><svg><use href="#i-arrow"/></svg></i>What does it cost?</a></li>
@@ -358,7 +358,7 @@
             @endforeach
         </div>
         <div class="last">
-            <div><p class="label typed" data-in><span data-typed>Your turn</span><i class="block"></i></p><h2 class="h2--s">Start your internship<br>the right way</h2></div>
+            <div><p class="label typed" data-in><span data-typed>Your turn</span><i class="block"></i></p><h2 class="h2--s">Start your tech career<br>the right way</h2></div>
             <div>
                 <p class="lead">Apply in a few minutes. We'll get back to you about your interview.</p>
                 @auth
@@ -384,7 +384,7 @@
         </div>
         <nav class="foot__cols" aria-label="Footer">
             <div><h2 class="label">Tracks</h2><ul>@foreach($tracks as $t)<li><button type="button" data-track="{{ $t['slug'] }}">{{ $t['name'] }}</button></li>@endforeach</ul></div>
-            <div><h2 class="label">Your internship</h2><ul><li><a href="#demo">A lesson, start to finish</a></li><li><a href="#interviews">Mock interviews</a></li><li><a href="#more">More ways to get ready</a></li><li><a href="#join">How to join</a></li>@guest<li><a href="{{ $applyUrl }}">Apply</a></li><li><a href="{{ route('login') }}">Sign in</a></li>@endguest</ul></div>
+            <div><h2 class="label">How it works</h2><ul><li><a href="#demo">A lesson, start to finish</a></li><li><a href="#interviews">Mock interviews</a></li><li><a href="#more">More ways to get ready</a></li><li><a href="#join">How to join</a></li>@guest<li><a href="{{ $applyUrl }}">Apply</a></li><li><a href="{{ route('login') }}">Sign in</a></li>@endguest</ul></div>
             <div><h2 class="label">Questions</h2><ul>@foreach($faqs as $i => [$q])<li><a href="#questions" data-faq="{{ $i }}">{{ $q }}</a></li>@endforeach</ul></div>
             <div><h2 class="label">Contact</h2><ul><li><a href="mailto:{{ $org['email'] }}">{!! str_replace('@', '<wbr>@', e($org['email'])) !!}</a></li>@if($website)<li><a href="{{ $website }}" rel="noopener">{{ preg_replace('#^https?://#', '', $website) }}</a></li>@endif<li><a href="#employers">Schools and companies</a></li><li><span>{{ $org['address'] }}</span></li></ul></div>
         </nav>
