@@ -156,6 +156,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/messages/{recipient}/acknowledge', [\App\Http\Controllers\AnnouncementController::class, 'acknowledge'])->name('announcements.acknowledge')->middleware('throttle:60,1');
     Route::post('/portal/look', [\App\Http\Controllers\Fellow\PortalController::class, 'look'])->name('portal.look')->middleware(['role:fellow', 'throttle:60,1,portal-look']); // dark or light, also while the lessons are closed
 
+    // The activity bubble of a fellow (App\Services\Bubble)
+    Route::middleware(['role:fellow', 'profile.complete', 'internship.approved'])->prefix('bubble')->name('bubble.')->controller(\App\Http\Controllers\Fellow\BubbleController::class)->group(function () {
+        Route::get('/', 'index')->name('index')->middleware('throttle:60,1,bubble');
+        Route::get('/cards', 'cards')->name('cards')->middleware('throttle:30,1,bubble-cards');
+        Route::post('/away', 'away')->name('away')->middleware('throttle:60,1,bubble-away');
+        Route::post('/answers/{help}/thanks', 'thanks')->name('thanks')->middleware('throttle:20,1,bubble-thanks');
+    });
+
     /*
     |--------------------------------------------------------------------------
     | Fellow Onboarding Routes (outside profile.complete middleware)
@@ -766,6 +774,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::post('/{squad}/members', [\App\Http\Controllers\Admin\SquadController::class, 'assign'])->name('assign');
             Route::delete('/members/{member}', [\App\Http\Controllers\Admin\SquadController::class, 'remove'])->name('remove');
             Route::delete('/{squad}', [\App\Http\Controllers\Admin\SquadController::class, 'destroy'])->name('destroy');
+        });
+
+        // The activity bubble of the team (App\Services\Bubble)
+        Route::prefix('bubble')->name('bubble.')->controller(\App\Http\Controllers\Admin\BubbleController::class)->group(function () {
+            Route::get('/', 'index')->name('index')->middleware('throttle:60,1,bubble');
+            Route::post('/away', 'away')->name('away')->middleware('throttle:60,1,bubble-away');
+            Route::get('/fellows', 'find')->name('find')->middleware('throttle:90,1,bubble-find');
+            Route::get('/fellows/{user}', 'person')->name('person')->middleware('throttle:60,1,bubble-person');
+            Route::post('/fellows/{user}/write', 'write')->name('write')->middleware('throttle:20,1,bubble-write');
+            Route::post('/questions/{help}', 'reply')->name('reply')->middleware('throttle:20,1,bubble-reply');
+            Route::post('/follow-ups/{note}', 'follow')->name('follow')->middleware('throttle:30,1,bubble-follow');
         });
 
         Route::prefix('support')->name('support.')->group(function () {

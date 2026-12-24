@@ -225,6 +225,9 @@
     <!-- Pop-up messages from the team -->
     @include('partials.announcement-modal')
 
+    <!-- What waits for the team, on every page -->
+    @if(\App\Services\Bubble\Bubble::side(auth()->user(), request()) === 'admin')@include('partials.bubble', ['side' => 'admin'])@endif
+
     <!-- Additional Scripts -->
     @stack('scripts')
 </body>

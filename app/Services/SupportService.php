@@ -27,7 +27,8 @@ class SupportService
     public function __construct(protected FellowActivityService $activity) {}
 
     /**
-     * @return array<int, array{key: string, label: string, detail: string, weight: int, nudge: ?string}>
+     * @return array<int, array{key: string, label: string, detail: string, weight: int, nudge: ?string, days?: ?int, lesson?: ?string}>
+     *         days: how long a quiet fellow has been away (null: never began); lesson: the one it is about
      */
     public function signals(User $fellow, ?Track $track = null): array
     {
@@ -53,7 +54,7 @@ class SupportService
         ])->filter()->map(fn ($d) => Carbon::parse($d))->max();
         $quietDays = $last ? (int) $last->startOfDay()->diffInDays(now()->startOfDay()) : null;
         if ($quietDays === null || $quietDays >= 5) {
-            $out[] = ['key' => 'inactive', 'label' => 'Gone quiet', 'detail' => $quietDays === null ? 'No learning activity recorded yet' : "No learning activity for {$quietDays} days", 'weight' => $quietDays === null || $quietDays >= 10 ? 3 : 2,
+            $out[] = ['key' => 'inactive', 'days' => $quietDays, 'label' => 'Gone quiet', 'detail' => $quietDays === null ? 'No learning activity recorded yet' : "No learning activity for {$quietDays} days", 'weight' => $quietDays === null || $quietDays >= 10 ? 3 : 2,
                 'nudge' => 'We miss you! Even 20 minutes today keeps your momentum: open your curriculum and pick up your next step.'];
         }
 
@@ -61,14 +62,14 @@ class SupportService
         $stuck = $progress->filter(fn ($p) => $p->status === CurriculumStatus::IN_PROGRESS && $p->started_at && $p->started_at->lt(now()->subDays(4)));
         if ($stuck->isNotEmpty()) {
             $p = $stuck->sortBy('started_at')->first();
-            $out[] = ['key' => 'stuck', 'label' => 'Stuck on an activity', 'detail' => '"' . ($p->curriculumActivity?->title ?? 'activity') . '" started ' . $p->started_at->diffForHumans(), 'weight' => 2,
+            $out[] = ['key' => 'stuck', 'lesson' => $p->curriculumActivity?->title, 'label' => 'Stuck on an activity', 'detail' => '"' . ($p->curriculumActivity?->title ?? 'activity') . '" started ' . $p->started_at->diffForHumans(), 'weight' => 2,
                 'nudge' => 'Stuck on "' . ($p->curriculumActivity?->title ?? 'your activity') . '"? Press 🆘 Stuck? on the step that blocks you, or use 🙋 Ask a person: the team will answer.'];
         }
 
         // 3. Work sent back twice.
         $rejected = $progress->filter(fn ($p) => $p->status === CurriculumStatus::REJECTED)->count();
         if ($rejected >= 2) {
-            $out[] = ['key' => 'rejected', 'label' => 'Work sent back', 'detail' => "{$rejected} activities need fixing", 'weight' => 2,
+            $out[] = ['key' => 'rejected', 'lesson' => $progress->where('status', CurriculumStatus::REJECTED)->sortByDesc('reviewed_at')->first()?->curriculumActivity?->title, 'label' => 'Work sent back', 'detail' => "{$rejected} activities need fixing", 'weight' => 2,
                 'nudge' => 'You have work to fix. Read the reviewer feedback, use "Check my work first" before resubmitting, and ask a human if the feedback is unclear.'];
         }
 

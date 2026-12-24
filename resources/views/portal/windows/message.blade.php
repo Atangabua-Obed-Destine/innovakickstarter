@@ -16,6 +16,7 @@
     <p class="told">{{ $msg->body }}</p>
     <form method="POST" action="{{ route('announcements.acknowledge', $told) }}">@csrf
         <footer>@if($after > 0)<span class="faint">{{ $after }} more after this one</span>@endif
+            @if(\App\Services\Bubble\Bubble::side(auth()->user(), request()))<button type="button" class="b" data-write-back="msg:{{ $told->id }}">Write back</button>@endif
             <button class="b {{ $msg->action_url ? '' : 'b--main' }}">I've read this</button>@if($msg->action_url)<button class="b b--main" name="open" value="1">{{ $msg->action_label ?: 'Open it' }}</button>@endif</footer></form>
 </dialog>
 @endif

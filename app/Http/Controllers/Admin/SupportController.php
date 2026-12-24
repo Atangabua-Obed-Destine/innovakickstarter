@@ -9,10 +9,10 @@ use App\Models\Notification;
 use App\Models\Track;
 use App\Models\User;
 use App\Models\WeeklyStanding;
+use App\Services\HelpService;
 use App\Services\StandingService;
 use App\Services\SupportService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 /** Support: fellows who need help (early warning), the weekly bar, and "Ask a human" questions. */
 class SupportController extends Controller
@@ -67,12 +67,10 @@ class SupportController extends Controller
         return back()->with('success', "Message sent to {$fellow->name}.");
     }
 
-    public function answer(Request $request, HelpRequest $help)
+    public function answer(Request $request, HelpRequest $help, HelpService $service)
     {
         $data = $request->validate(['answer' => ['required', 'string', 'min:5', 'max:3000']]);
-        $help->update(['answer' => $data['answer'], 'status' => 'answered', 'answered_by' => $request->user()->id, 'answered_at' => now()]);
-        Notification::send($help->fellow, Notification::TYPE_NEW_MESSAGE, '🙋 The team answered your question',
-            Str::limit($data['answer'], 200), ['action_url' => route('help.index'), 'action_label' => 'Read the answer']);
+        $service->answer($help, $request->user(), $data['answer']);
 
         return back()->with('success', 'Answer sent.');
     }

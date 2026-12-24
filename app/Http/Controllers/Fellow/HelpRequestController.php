@@ -10,6 +10,8 @@ use App\Models\HelpRequest;
 use App\Models\Notification;
 use App\Models\TrackCurriculumActivity;
 use App\Models\User;
+use App\Services\Bubble\Bubble;
+use App\Services\Bubble\FellowBubble;
 use App\Services\FellowActivityService;
 use App\Services\MentorService;
 use Illuminate\Http\Request;
@@ -25,8 +27,14 @@ class HelpRequestController extends Controller
         $lesson = $track ? FellowCurriculumProgress::where('fellow_id', $fellow->id)->whereIn('status', [CurriculumStatus::IN_PROGRESS->value, CurriculumStatus::REJECTED->value])
             ->whereHas('curriculumActivity', fn ($q) => $q->where('track_id', $track->id))->with('curriculumActivity:id,title')->latest('updated_at')->first()?->curriculumActivity : null;
 
+        $requests = HelpRequest::where('fellow_id', $fellow->id)->with('activity:id,title', 'answerer:id,name')->latest()->get();
+        if (!$request->session()->has('impersonate_original_id')) {
+            // The answers stand on this page: the bubble does not have to bring them again.
+            Bubble::putAway($fellow, $requests->where('status', 'answered')->map(fn ($h) => FellowBubble::answerKey($h))->all());
+        }
+
         return view('fellow.help.index', [
-            'requests' => HelpRequest::where('fellow_id', $fellow->id)->with('activity:id,title', 'answerer:id,name')->latest()->get(),
+            'requests' => $requests,
             'about' => $lesson ? $lesson->only(['id', 'title']) : null,
             'mentor' => $track ? app(MentorService::class)->persona($track) : null,
         ]);

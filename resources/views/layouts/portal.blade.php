@@ -104,6 +104,11 @@
 <script defer src="{{ asset('vendor/alpine-3.17.6.min.js') }}"></script>
 @include('portal.windows.message')
 @include('partials.fellow-prompts')
+@if(\App\Services\Bubble\Bubble::side($me, request()) === 'fellow')
+    {{-- The bubble holds the mentor and "Ask a person", so both are there on every page. --}}
+    @if($myTrack && !request()->attributes->has('mentorHere'))@include('partials.mentor.chat', ['track' => $myTrack, 'contextType' => 'general', 'contextId' => null, 'button' => false, 'inline' => false, 'draft' => ''])@endif
+    @include('partials.bubble', ['side' => 'fellow'])
+@endif
 @stack('scripts')
 </body>
 </html>

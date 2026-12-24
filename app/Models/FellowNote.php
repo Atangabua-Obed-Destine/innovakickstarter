@@ -37,6 +37,15 @@ class FellowNote extends Model
         return $q->whereNotNull('follow_up_on')->whereNull('follow_up_done_at');
     }
 
+    /** The follow-up is done; what came out of it becomes a note of its own. */
+    public function finish(User $admin, ?string $outcome = null): void
+    {
+        $this->update(['follow_up_done_at' => now(), 'done_by' => $admin->id]);
+        if (filled($outcome)) {
+            self::create(['fellow_id' => $this->fellow_id, 'author_id' => $admin->id, 'body' => 'Follow-up done: ' . $outcome]);
+        }
+    }
+
     public function isOverdue(): bool
     {
         return $this->follow_up_on && !$this->follow_up_done_at && $this->follow_up_on->lt(today());

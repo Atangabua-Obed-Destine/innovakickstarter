@@ -8,6 +8,7 @@
 @php
     $persona = app(\App\Services\MentorService::class)->persona($track);
     $inline = $inline ?? false;
+    request()->attributes->set('mentorHere', "{$contextType}:{$contextId}"); // the bubble (layouts/portal) needs no second chat, and knows the lesson
     $mentorConfig = [
         'historyUrl' => route('ai-mentor.history', ['context_type' => $contextType, 'context_id' => $contextId]),
         'askUrl' => route('ai-mentor.ask'),

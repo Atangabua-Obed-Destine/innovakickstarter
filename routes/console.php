@@ -34,6 +34,9 @@ Schedule::command('standing:evaluate')->weeklyOn(1, '01:00')->withoutOverlapping
 // Early warning: kind nudges for fellows who are struggling (each signal at most once a week)
 Schedule::command('support:nudge')->dailyAt('08:30')->withoutOverlapping();
 
+// Who the team should write to: worked out a few times a day for the activity bubble (nothing is sent)
+Schedule::command('support:watch')->cron('10 6,10,14,18 * * *')->timezone('Africa/Douala')->withoutOverlapping();
+
 // Evening phone reminder about what is left on today's list (Cameroon time; only devices that turned it on)
 Schedule::command('today:remind')->dailyAt(config('pwa.push.reminder_at', '19:00'))->timezone('Africa/Douala')->withoutOverlapping();
 

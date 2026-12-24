@@ -40,6 +40,7 @@ class FellowActivityService
                 $row->save();
             });
             Cache::forget(TodayService::cacheKey($fellow->id)); // the menu badge counts again
+            Cache::forget(Bubble\FellowBubble::cacheKey($fellow->id)); // and so does the bubble
         } catch (Throwable $e) {
             report($e); // never let tracking break the action itself
         }

@@ -86,10 +86,7 @@ class FollowUpController extends Controller
     public function doneNote(Request $request, FellowNote $note)
     {
         $data = $request->validate(['outcome' => ['nullable', 'string', 'max:1000']]);
-        $note->update(['follow_up_done_at' => now(), 'done_by' => $request->user()->id]);
-        if (!empty($data['outcome'])) {
-            FellowNote::create(['fellow_id' => $note->fellow_id, 'author_id' => $request->user()->id, 'body' => 'Follow-up done: ' . $data['outcome']]);
-        }
+        $note->finish($request->user(), $data['outcome'] ?? null);
 
         return back()->with('success', 'Follow-up marked done.');
     }

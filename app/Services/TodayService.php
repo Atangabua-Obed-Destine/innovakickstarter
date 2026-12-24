@@ -213,7 +213,9 @@ class TodayService
         }
 
         return match ($step['kind']) {
-            'fix' => $this->task('learn', 'pencil', 'Fix and send again: ' . $step['title'], 'A reviewer left feedback. Read it, improve your work, then submit again.', 20, $step['url'], 'Open', $done),
+            // They moved forward today, but this work still waits: a tick on "Fix and send again" would say that it was sent.
+            'fix' => $done ? $this->task('learn', 'pencil', 'Work on your lessons', '"' . $step['title'] . '" came back with advice. Look at it next, if you have time.', 20, $step['url'], 'Open', true)
+                : $this->task('learn', 'pencil', 'Fix and send again: ' . $step['title'], 'A reviewer left feedback. Read it, improve your work, then submit again.', 20, $step['url'], 'Open', false),
             'continue' => $this->task('learn', 'book', 'Continue your lesson: ' . $step['title'], ($step['deadline'] ? $step['deadline'] . '. ' : '') . $this->whereAt($fellow, $step['activity']), 20, $step['url'], $done ? 'Keep going' : 'Continue', $done),
             'start' => $this->task('learn', 'book', ($done ? 'Next lesson: ' : 'Start your next lesson: ') . $step['title'], $done ? 'You already moved forward today. Open the next one if you have time.' : 'You work ' . LessonShape::where($step['activity']) . '. Press Start and do the first steps.', 20, $step['url'], 'Open', $done),
             'pathway' => $this->task('learn', 'route', 'Choose your pathway', 'Your next chapter opens as soon as you choose.', 10, $step['url'], 'Choose', false),

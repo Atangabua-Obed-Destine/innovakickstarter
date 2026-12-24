@@ -1,0 +1,134 @@
+/* The activity bubble. It stands in two frames: the fellow portal (dark or light) and the pages of the team.
+   Its colours come from the portal's names; where those are unknown, the slate of the team's pages is used.
+   Everything here is about .kb and .kb-panel only. The mascot's own rules (kick.css) are not loaded a second time: they
+   would come after the portal's, and change its size on other parts of the page. */
+
+.kb, .kb-panel {
+    --k-bg: var(--panel, #131c2f); --k-2: var(--panel-2, #1e293b); --k-line: var(--line, #2b384e); --k-line-2: var(--line-2, #475569);
+    --k-ink: var(--ink, #f1f5f9); --k-ink-2: var(--ink-2, #cbd5e1); --k-ink-3: var(--ink-3, #94a3b8);
+    --k-link: var(--link, #c4b5fd); --k-brand: var(--brand, #7c3aed); --k-soft: var(--soft, rgba(139, 92, 246, .18));
+    --k-ok: var(--ok, #3fb950); --k-ok-bg: var(--ok-bg, rgba(63, 185, 80, .14)); --k-warn: var(--warn, #e3a93b); --k-warn-bg: var(--warn-bg, rgba(227, 169, 59, .13)); --k-bad: var(--bad, #ff7b72);
+    --k-shade: var(--shade, 0 16px 48px rgba(0, 0, 0, .5), 0 0 0 1px var(--k-line-2)); --k-ease: cubic-bezier(.16, 1, .3, 1);
+    color: var(--k-ink);
+}
+.kb[hidden], .kb [hidden], .kb-panel [hidden] { display: none !important; }
+.kb-icons { position: absolute; width: 0; height: 0; overflow: hidden; }
+.kb .sr, .kb-panel .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kb .i, .kb-panel .i { width: 16px; height: 16px; flex: none; display: block; }
+
+/* ---------- The button ---------- */
+.kb { position: fixed; z-index: 45; width: 58px; height: 58px; transition: left .45s var(--k-ease), top .45s var(--k-ease), opacity .2s; }
+.kb.is-drag { transition: none; }
+.kb__btn { position: relative; display: block; width: 58px; height: 58px; border-radius: 50%; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; background: var(--k-bg); box-shadow: 0 8px 26px rgba(10, 4, 30, .38), 0 0 0 1px var(--k-line-2); transition: transform .25s var(--k-ease); }
+@media (hover: hover) { .kb__btn:hover { transform: scale(1.06); } } .kb__btn:active { transform: scale(.96); } .kb.is-drag .kb__btn { transform: scale(1.1); cursor: grabbing; }
+.kb__btn:focus-visible { outline: 3px solid var(--k-link); outline-offset: 3px; }
+.kb__ring { position: absolute; inset: 0; border-radius: 50%; }
+.kb.has-ring .kb__ring { background: conic-gradient(var(--k-brand) calc(var(--part, 0) * 360deg), var(--k-line) 0); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px)); mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3.5px)); }
+.kb.is-whole .kb__ring { background: var(--k-ok); }
+.kb__face { position: absolute; left: 8px; right: 8px; bottom: 11px; pointer-events: none; }
+.kb__num { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; font-size: 12.5px; font-weight: 700; line-height: 22px; text-align: center; color: var(--k-ink); background: var(--k-line-2); box-shadow: 0 0 0 2px var(--k-bg); font-variant-numeric: tabular-nums; }
+.kb.is-hot .kb__num { color: #fff; background: #d92d4f; }
+.kb.is-left .kb__num { right: auto; left: -4px; }
+.kb__btn.is-hop .kb__face { animation: kb-hop .9s var(--k-ease); }
+@keyframes kb-hop { 0%, 100% { transform: none; } 20% { transform: translateY(-9px) rotate(-7deg); } 45% { transform: none; } 65% { transform: translateY(-4px) rotate(5deg); } }
+
+.kb__peek { position: absolute; bottom: 3px; right: calc(100% + 12px); display: grid; gap: 2px; width: max-content; max-width: min(290px, calc(100vw - 100px)); padding: 11px 15px 12px; text-align: left; border-radius: 16px 16px 4px 16px; background: var(--k-bg); color: var(--k-ink); box-shadow: var(--k-shade); cursor: pointer; font-size: 14px; line-height: 1.4; animation: kb-in .4s var(--k-ease); }
+.kb.is-left .kb__peek { right: auto; left: calc(100% + 12px); border-radius: 16px 16px 16px 4px; }
+.kb__peek b { font-weight: 640; } .kb__peek span { color: var(--k-ink-2); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .kb__peek span:empty { display: none; }
+@keyframes kb-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+
+/* The mentor has a place in the bubble now, so the old button goes; pages without the bubble keep it. */
+body:has(.kb:not([hidden])) .mc-fab { display: none; }
+/* Nothing floats over a test, a mentor's window, or the field somebody writes in on a small screen. */
+body:has([data-exam]) .kb { display: none; }
+@media (max-width: 1023px) { body:has(:is(textarea, input:not([type=checkbox], [type=radio], [type=file], [type=range])):focus) .kb { opacity: 0; pointer-events: none; } }
+/* Room at the end of every page, so that the last button of a page can always be scrolled out from under it. */
+body:has(.kb) .main__in { padding-bottom: 104px; } body:has(.kb) .main-content { padding-bottom: 72px; }
+@media (max-width: 1023px) { body:has(.kb) .main__in { padding-bottom: calc(172px + env(safe-area-inset-bottom, 0px)); } body:has(.kb) .main-content { padding-bottom: 0; } }
+@media print { .kb, .kb-panel { display: none !important; } }
+
+/* ---------- The panel: a card on computers, a sheet from below on phones ---------- */
+.kb-panel { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; z-index: 46; width: 396px; max-width: calc(100vw - 24px); max-height: min(660px, calc(100vh - 104px)); border-radius: 18px; background: var(--k-bg); box-shadow: var(--k-shade); overflow: hidden; font-size: 15px; line-height: 1.5; text-align: left; }
+.kb-panel[open] { display: flex; flex-direction: column; animation: kb-in .32s var(--k-ease); }
+.kb-panel::backdrop { background: rgba(5, 3, 10, .6); }
+.kb-panel :is(a, button, input, textarea):focus-visible { outline: 2px solid var(--k-link); outline-offset: 2px; }
+.kb-panel :is(button, a) { -webkit-tap-highlight-color: transparent; }
+.kb-panel button { cursor: pointer; }
+.kb-head { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 12px 12px 18px; border-bottom: 1px solid var(--k-line); }
+.kb-head__face { flex: none; width: 42px; }
+.kb-panel.is-view .kb-head { padding-left: 10px; } .kb-panel.is-view .kb-head__face { display: none; }
+.kb-head__t { flex: 1; min-width: 0; } .kb-title { font-size: 16.5px; font-weight: 640; line-height: 1.3; color: var(--k-ink); outline: 0 !important; overflow-wrap: anywhere; } .kb-line { font-size: 13.5px; line-height: 1.4; color: var(--k-ink-2); } .kb-line:empty { display: none; }
+.kb-i { position: relative; flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; color: var(--k-ink-3); transition: background-color .15s, color .15s; } @media (hover: hover) { .kb-i:hover { background: var(--k-2); color: var(--k-ink); } } .kb-i .i { width: 18px; height: 18px; }
+.kb-i--sound { margin-right: -8px; } .kb-i--sound.is-off::after { content: ''; position: absolute; left: 9px; right: 9px; top: 17px; height: 2px; border-radius: 2px; background: currentColor; transform: rotate(45deg); box-shadow: 0 0 0 1.5px var(--k-bg); } .kb-panel.is-view .kb-i--sound { display: none; }
+.kb-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 10px; scrollbar-width: thin; scrollbar-color: var(--k-line-2) transparent; }
+.kb-says { display: flex; gap: 9px; align-items: flex-start; padding: 10px 18px; font-size: 14px; color: var(--k-ink); background: var(--k-ok-bg); animation: kb-in .3s var(--k-ease); } .kb-says .i { margin-top: 3px; color: var(--k-ok); }
+.kb-confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- The list ---------- */
+.kb-g { padding: 12px 0 0; } .kb-body h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 0 18px; margin-bottom: 4px; font-size: 13px; font-weight: 600; color: var(--k-ink-3); } .kb-body h3 span { font-weight: 500; font-variant-numeric: tabular-nums; }
+.kb-g + .kb-g { margin-top: 10px; border-top: 1px solid var(--k-line); }
+.kb-row { display: flex; gap: 12px; padding: 10px 18px 12px; }
+.kb-ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--k-2); color: var(--k-ink-2); }
+.is-now .kb-ic { background: var(--k-soft); color: var(--k-link); } .is-hot .kb-ic { background: var(--k-warn-bg); color: var(--k-warn); } .is-good .kb-ic { background: var(--k-ok-bg); color: var(--k-ok); }
+.kb-t { flex: 1; min-width: 0; } .kb-t b { font-weight: 600; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; } .kb-t > p { margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--k-ink-2); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kb-since { margin-left: 8px; font-size: 13px; color: var(--k-ink-3); white-space: nowrap; } .kb-row.is-hot .kb-since { color: var(--k-warn); font-weight: 560; }
+.kb-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 9px; }
+.kb-b { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--k-line-2); background: transparent; color: var(--k-ink); font-size: 14px; font-weight: 560; line-height: 1.3; transition: background-color .15s, border-color .15s, transform .15s; }
+@media (hover: hover) { .kb-b:hover { background: var(--k-2); border-color: var(--k-ink-3); } } .kb-b:active { transform: scale(.97); }
+.kb-b.is-main { background: var(--k-brand); border-color: transparent; color: #fff; } @media (hover: hover) { .kb-b.is-main:hover { filter: brightness(1.12); } }
+.kb-b.is-busy { opacity: .6; cursor: progress; }
+.kb-later { padding: 6px 8px; font-size: 14px; color: var(--k-ink-3); border-radius: 8px; } @media (hover: hover) { .kb-later:hover { color: var(--k-ink); background: var(--k-2); } }
+
+.kb-task > * { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 18px; text-align: left; transition: background-color .15s; } @media (hover: hover) { .kb-task > :hover { background: var(--k-2); } }
+.kb-task .kb-t b { font-weight: 560; } .kb-task .kb-t small { display: block; font-size: 13px; color: var(--k-ink-3); } .kb-task .i { color: var(--k-ink-3); }
+.kb-tick { flex: none; width: 20px; height: 20px; margin: 0 7px; border-radius: 50%; border: 2px solid var(--k-line-2); display: grid; place-items: center; } .is-done .kb-tick { border-color: transparent; background: #7c3aed; } .is-done .kb-tick .i { width: 12px; height: 12px; --sw: 3; color: #fff; } .is-done .kb-t b { color: var(--k-ink-3); font-weight: 460; }
+
+.kb-pulse { padding: 12px 18px 0; font-size: 14px; color: var(--k-ink-2); }
+.kb-here { padding-top: 12px; } .kb-here > div { display: flex; gap: 4px; padding: 4px 12px 2px; overflow-x: auto; scrollbar-width: none; }
+.kb-face { flex: none; display: grid; justify-items: center; gap: 4px; width: 64px; padding: 6px 2px; border-radius: 10px; } @media (hover: hover) { .kb-face:hover { background: var(--k-2); } } .kb-face small { max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--k-ink-2); }
+.kb-sign { position: relative; flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 13.5px; font-weight: 640; background: var(--k-soft); color: var(--k-link); }
+.kb-sign.is-here::after { content: ''; position: absolute; right: 0; bottom: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--k-ok); box-shadow: 0 0 0 2px var(--k-bg); }
+.kb-team { display: flex; align-items: center; gap: 10px; width: calc(100% - 24px); margin: 10px 12px 2px; padding: 9px 12px; border-radius: 10px; background: var(--k-ok-bg); font-size: 14px; line-height: 1.4; text-align: left; } .kb-team i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--k-ok); animation: kb-beat 2.4s infinite; } .kb-team span { flex: 1; } .kb-team .i { color: var(--k-ink-3); }
+@keyframes kb-beat { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--k-ok) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+.kb-empty { padding: 34px 24px 30px; text-align: center; } .kb-empty b { font-size: 17px; font-weight: 640; } .kb-empty p { margin-top: 4px; color: var(--k-ink-2); font-size: 14.5px; }
+
+.kb-foot { padding: 12px 14px; border-top: 1px solid var(--k-line); display: grid; gap: 9px; } .kb-foot:empty { display: none; }
+.kb-mentor { display: flex; align-items: center; padding: 3px 3px 3px 14px; border-radius: 11px; border: 1px solid var(--k-line-2); background: var(--k-2); } .kb-mentor:focus-within { border-color: var(--k-link); } .kb-mentor input { flex: 1; min-width: 0; padding: 7px 0; font-size: 15px; background: none; border: 0; color: var(--k-ink); outline: 0 !important; box-shadow: none; } .kb-mentor input::placeholder, .kb-field::placeholder { color: var(--k-ink-3); opacity: 1; } .kb-mentor button { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; background: var(--k-brand); color: #fff; }
+.kb-chips { display: flex; flex-wrap: wrap; gap: 4px; } .kb-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--k-ink-2); } @media (hover: hover) { .kb-chip:hover { background: var(--k-2); color: var(--k-ink); } } .kb-chip .i { color: var(--k-ink-3); }
+
+/* ---------- One thing, opened ---------- */
+.kb-view { padding: 14px 18px 10px; } .kb-view > :first-child { margin-top: 0; } .kb-view h3 { display: block; padding: 0; margin: 0 0 2px; font-size: 16px; font-weight: 640; line-height: 1.35; color: var(--k-ink); }
+.kb-by { margin: 0 0 8px; font-size: 13.5px; color: var(--k-ink-3); } .kb-said { white-space: pre-line; overflow-wrap: anywhere; } .kb-low { margin-top: 12px; font-size: 13.5px; line-height: 1.45; color: var(--k-ink-3); } .kb-low:empty { display: none; }
+.kb-ask { margin: 0 0 12px; padding: 11px 14px; border-radius: 4px 12px 12px; background: var(--k-2); font-size: 14.5px; color: var(--k-ink); } .kb-ask small { display: block; margin-bottom: 3px; font-size: 13px; color: var(--k-ink-3); }
+.kb-answer { padding: 11px 14px; border-radius: 4px 12px 12px; background: var(--k-soft); }
+.kb-note { display: flex; gap: 9px; margin: 0 0 12px; padding: 9px 12px; border-radius: 9px; background: var(--k-warn-bg); font-size: 14px; line-height: 1.45; } .kb-note .i { margin-top: 2px; color: var(--k-warn); } .kb-note.is-good { background: var(--k-ok-bg); } .kb-note.is-good .i { color: var(--k-ok); }
+.kb-view .kb-acts { margin-top: 14px; }
+.kb-label { display: grid; gap: 6px; margin-top: 14px; } .kb-label b { font-size: 14px; font-weight: 600; }
+.kb-field { display: block; width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--k-line-2); background: var(--k-2); color: var(--k-ink); font: inherit; font-size: 15px; line-height: 1.5; resize: none; } .kb-field:focus { border-color: var(--k-link); outline: 0 !important; box-shadow: 0 0 0 3px var(--k-soft); }
+.kb-check { display: flex; align-items: center; gap: 9px; margin-top: 12px; font-size: 14.5px; cursor: pointer; } .kb-check input { width: 18px; height: 18px; accent-color: var(--k-brand); }
+.kb-tells { margin-top: 10px; padding: 9px 12px; border-radius: 9px; font-size: 14px; background: color-mix(in srgb, var(--k-bad) 14%, transparent); color: var(--k-ink); }
+.kb-who { display: flex; align-items: center; gap: 12px; } .kb-who b, .kb-person b { display: block; font-weight: 620; line-height: 1.35; } .kb-who small, .kb-person small { font-size: 13.5px; color: var(--k-ink-3); }
+.kb-signs { display: grid; gap: 5px; margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--k-2); font-size: 14px; line-height: 1.45; color: var(--k-ink-2); } .kb-signs li { overflow-wrap: anywhere; }
+.kb-people { margin: 8px -10px 0; } .kb-person { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; border-radius: 10px; text-align: left; } @media (hover: hover) { .kb-person:hover { background: var(--k-2); } }
+
+.kb-steps { display: flex; gap: 5px; margin-bottom: 14px; } .kb-steps i { flex: 1; height: 5px; border-radius: 9px; background: var(--k-line-2); transition: background-color .3s; } .kb-steps .is-on { background: var(--k-link); } .kb-steps .is-ok { background: var(--k-ok); } .kb-steps .is-no { background: var(--k-warn); }
+.kb-q { font-size: 16px; font-weight: 560; line-height: 1.5; overflow-wrap: anywhere; } .kb-options { display: grid; gap: 8px; margin-top: 14px; }
+.kb-option { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--k-line-2); text-align: left; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; transition: border-color .15s, background-color .15s; } @media (hover: hover) { .kb-option:hover:not(:disabled) { border-color: var(--k-link); background: var(--k-soft); } } .kb-option:disabled { cursor: default; opacity: .62; } .kb-option.is-ok { opacity: 1; border-color: var(--k-ok); background: var(--k-ok-bg); } .kb-option.is-no { opacity: 1; border-color: var(--k-warn); background: var(--k-warn-bg); }
+.kb-verdict { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 640; } .kb-verdict.is-ok { color: var(--k-ok); } .kb-verdict.is-no { color: var(--k-warn); }
+.kb-why { margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: var(--k-ink-2); }
+:is(.kb-q, .kb-option, .kb-why) code { padding: 1px 5px; border-radius: 5px; background: var(--k-2); font-family: var(--font-mono, ui-monospace, monospace); font-size: .92em; } :is(.kb-q, .kb-option, .kb-why) pre { margin: 8px 0; padding: 10px 12px; border-radius: 9px; background: var(--k-2); font-size: 13.5px; line-height: 1.5; overflow-x: auto; } :is(.kb-q, .kb-option, .kb-why) pre code { padding: 0; background: none; } :is(.kb-q, .kb-why) p + p { margin-top: 8px; }
+.kb-end { padding: 18px 8px 4px; text-align: center; } .kb-end b { font-size: 24px; font-weight: 660; } .kb-end p { margin-top: 4px; color: var(--k-ink-2); } .kb-end + .kb-acts { justify-content: center; }
+.kb-dots { display: flex; gap: 6px; padding: 26px 0; justify-content: center; } .kb-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--k-ink-3); animation: kb-dot 1s infinite alternate; } .kb-dots i:nth-child(2) { animation-delay: .2s; } .kb-dots i:nth-child(3) { animation-delay: .4s; } @keyframes kb-dot { from { opacity: .25; } }
+:is(.kb, .kb-panel) .kick { display: block; width: 100%; overflow: visible; } :is(.kb, .kb-panel) .k-lid { transform-box: fill-box; transform-origin: 50% 50%; animation: kb-blink 5.2s infinite; } @keyframes kb-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5%, 97% { transform: scaleY(.08); } }
+.kb-panel .kick.is-happy .k-lid { animation: none; transform: scaleY(.32) translateY(-4px); transition: transform .2s; }
+
+@media (max-width: 639px) {
+    .kb-panel { inset: auto 0 0; width: 100%; max-width: none; max-height: min(86vh, 760px); max-height: min(86dvh, 760px); border-radius: 20px 20px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .kb-panel[open] { animation: kb-up .38s var(--k-ease); } .kb-panel::backdrop { animation: kb-show .25s; }
+    .kb-head { padding-top: 20px; touch-action: none; } .kb-head::before { content: ''; position: absolute; left: 50%; top: 8px; width: 40px; height: 4px; margin-left: -20px; border-radius: 9px; background: var(--k-line-2); }
+    .kb-i { width: 44px; height: 44px; } .kb-b, .kb-later { min-height: 42px; } .kb-task > * { min-height: 50px; } .kb-chips { flex-wrap: nowrap; justify-content: space-between; gap: 0; } .kb-chip { min-height: 42px; padding: 6px 7px; gap: 6px; white-space: nowrap; font-size: 13.5px; }
+    .kb-field, .kb-mentor input { font-size: 16px; } .kb-mentor button { width: 42px; height: 42px; }
+    .kb-lock, .kb-lock body { overflow: hidden; }
+}
+@keyframes kb-up { from { transform: translateY(100%); } } @keyframes kb-show { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .kb, .kb *, .kb-panel, .kb-panel *, .kb-panel::backdrop { animation: none !important; transition: none !important; } }
