@@ -202,6 +202,30 @@ class WorkshopTest extends TestCase
         $this->get($url)->assertOk()->assertSee('187,800.', false);
     }
 
+    /** SQL on a log: the questions of the case, a line of time, a verdict, and a ticket instead of a message. The till has none of them. */
+    public function test_a_workshop_with_a_log(): void
+    {
+        $this->lesson->forceFill(['workshop' => 'nkwen-mail-log'])->save();
+        $this->fellow->update(['name' => 'Ada Lum']);
+        $this->start();
+        $url = route('curriculum.activity.workshop', $this->lesson);
+        $this->get($url)->assertOk()->assertSee('Good morning, Ada.')->assertSee('ws__night', false)->assertSee('ws__five', false)->assertSee('Check my ticket')->assertSee('ws__lines--log', false)->assertSee('--n: 54', false)->assertDontSee('Check my message');
+        $page = WorkshopService::page(WorkshopService::get('nkwen-mail-log'), 'Ada');
+        $steps = collect($page['steps'])->keyBy('key');
+        $this->assertSame([5, 'ticket'], [count($page['board']), $page['writing']]);
+        $this->assertCount(3, $steps['phone']['verdict']['options']);
+        $this->assertSame(['198.51.100.8'], $steps['phone']['values']);
+        $this->assertCount(4, $steps['message']['parts']);
+        $this->assertStringStartsWith("What I did: \nWhat I found: ", $steps['message']['start']);
+        foreach ($steps->whereNotNull('verdict') as $s) {
+            $this->assertTrue($s['pro']['after'], "{$s['key']}: the note would give the answer away");
+            $this->assertStringNotContainsString($s['verdict']['options'][$s['verdict']['right']][0], $s['text'] . $s['task']);
+        }
+
+        $this->lesson->forceFill(['workshop' => 'nkwen-till'])->save();
+        $this->get($url)->assertOk()->assertDontSee('ws__night', false)->assertDontSee('ws__five', false)->assertSee('Check my message')->assertSee('What you found out');
+    }
+
     /** Python: one program that grows. What people of the story ask, and what is said when a step is right, goes along. */
     public function test_a_workshop_with_a_program(): void
     {

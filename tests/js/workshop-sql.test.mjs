@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { read, faultSays, sentence, tidy, paint, tokens } from '../../resources/js/portal/workshop/query.js';
 import { base, otherDay } from '../../resources/js/portal/workshop/base.js';
 import { look, seed, finding, funnel, remark, twins } from '../../resources/js/portal/workshop/answers.js';
+import { bins, strip, tells, spoken } from '../../resources/js/portal/workshop/strip.js';
 
 const vendor = new URL('../../public/vendor/', import.meta.url), require = createRequire(import.meta.url);
 const engine = { exports: {} };
@@ -14,6 +15,7 @@ const dir = new URL('../../database/data/workshops/', import.meta.url);
 const workshops = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => [f, JSON.parse(readFileSync(new URL(f, dir), 'utf8'))]).filter(([, w]) => w.language === 'sql');
 const world = (w) => ({ table: w.table, today: base(SQL, w.table, w.table.rows), moved: base(SQL, w.table, otherDay(w.table, 'rows')), prices: base(SQL, w.table, otherDay(w.table, 'prices')), picked: [] });
 const T = workshops.find(([f]) => f === 'nkwen-till.json')[1], W = world(T), by = (key) => [...T.steps, ...T.more].find((s) => s.key === key);
+const M = workshops.find(([f]) => f === 'nkwen-mail-log.json')[1], N = world(M), step = (key) => [...M.steps, ...M.more].find((s) => s.key === key);
 const fault = (code) => read(code, T.table).faults[0]?.kind ?? null;
 
 for (const [file, w] of workshops) {
@@ -24,10 +26,10 @@ for (const [file, w] of workshops) {
             const from = seed(step, w.steps, codes, x), before = look(step, from.code, { ...x, picked: [] });
             assert.equal(before.ok, false, `${step.key} is done before it began`);
             assert.ok(before.hint.say, `${step.key} has a hint`);
-            const code = step.show.join('\n'), after = look(step, code, { ...x, picked: twins(step, x) });
+            const code = step.show.join('\n'), after = look(step, code, { ...x, picked: twins(step, x), said: step.verdict?.right });
             assert.ok(after.ok, `${step.key}: ${after.hint?.say}`);
             assert.deepEqual(after.done, step.goals.map(() => true), step.key);
-            if (step.kind !== 'message') { assert.equal(tidy(code), code, `${step.key} is shown tidy`); assert.ok(sentence(after.r, w.table), `${step.key} can be said in words`); if (!step.tip?.always) assert.equal(after.tip, null); } // "always": the tip is an extra look for everybody
+            if (step.kind !== 'message') { assert.equal(tidy(code), code, `${step.key} is shown tidy`); assert.ok(sentence(after.r, w.table), `${step.key} can be said in words`); assert.equal(remark(after.r, after.answer, x), null, step.key); if (!step.tip?.always) assert.equal(after.tip, null); } // "always": the tip is an extra look for everybody
             codes[step.key] = code;
         }
     });
@@ -47,7 +49,11 @@ for (const [file, w] of workshops) {
         assert.deepEqual([...new Set(w.steps.map((s) => s.idea))].filter((i) => i !== 'tell' && !w.more.some((m) => m.idea === i)), [], 'every idea has one more question');
         for (const k of Object.keys(w.cards)) assert.ok(ideas.includes(k), k);
     });
-    test(`${file}: in the game exactly one number is wrong, and the reason names the right one`, () => {
+    if (w.game.kind === 'log') test(`${file}: every log of the game has its suspicious line`, () => {
+        for (const p of w.game.pool) assert.ok(w.ideas[p.idea] && p.says && p.why && p.lines.length > 3 && p.lines[p.bad] && p.lines.every((l) => l.length === p.lines[0].length && l.length < 5), p.why);
+        assert.ok(w.game.pool.length >= w.game.rounds * 2);
+    });
+    else test(`${file}: in the game exactly one number is wrong, and the reason names the right one`, () => {
         for (const p of w.game.pool) {
             const db = base(SQL, { name: 't', columns: p.columns.map((name, i) => ({ name, type: typeof p.rows.find((r) => r[i] !== null)[i] === 'number' ? 'number' : 'text' })) }, p.rows);
             p.lines.forEach((l, i) => {
@@ -208,4 +214,69 @@ test('painting and tidying lose no letter', () => {
     const code = "select time ,product  from sales where paid_with='Mobile Money' and time between '12:00' and '13:00' order by total desc limit 5;";
     assert.equal(tidy(code), "SELECT time, product\nFROM sales\nWHERE paid_with = 'Mobile Money'\n  AND time BETWEEN '12:00' AND '13:00'\nORDER BY total DESC\nLIMIT 5;");
     for (const c of [code, "SELECT 'a\nb", '/* x\ny */ <b>&', 'é “q”', '']) { assert.equal(tokens(c).map((t) => t.v).join(''), c); assert.equal(paint(c).join('\n').replace(/<\/?i[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'), c); }
+});
+
+/* ---------- the night at the mail server ---------- */
+const [OLD, BAD, NEW, OFFICE] = ['198.51.100.8', '203.0.113.79', '198.51.100.126', '192.0.2.66'], E = 'SELECT time, username, src_ip, action, result FROM mail_log', G = "SELECT src_ip, COUNT(*) FROM mail_log WHERE result = 'failure' GROUP BY src_ip";
+
+test('the story of the mail log adds up', () => {
+    const run = (sql) => N.today.run(sql).rows;
+    assert.deepEqual(run(`${G} ORDER BY COUNT(*) DESC, src_ip`), [[OLD, 18], [BAD, 13], [OFFICE, 2], ['203.0.113.124', 1], ['203.0.113.16', 1]]);
+    assert.deepEqual(run("SELECT MIN(time), MAX(time), COUNT(*) FROM mail_log"), [['00:08:12', '08:38:12', 57]]);
+    assert.deepEqual(run(`SELECT COUNT(*), COUNT(DISTINCT username), MIN(time) FROM mail_log WHERE src_ip = '${BAD}'`), [[15, 14, '02:11:07']]);
+    assert.deepEqual(run(`SELECT time, action FROM mail_log WHERE src_ip IN ('${BAD}', '${NEW}') AND result = 'success' ORDER BY time`), [['02:16:17', 'login'], ['02:21:44', 'forward'], ['04:40:26', 'login'], ['04:43:10', 'export']]);
+    assert.deepEqual(run(`SELECT DISTINCT username FROM mail_log WHERE src_ip = '${OLD}'`), [['s.wirba']]);
+    assert.deepEqual(run("SELECT DISTINCT action FROM mail_log WHERE result = 'failure'"), [['login']], 'every failure is a wrong password');
+    assert.deepEqual(run(`SELECT DISTINCT src_ip FROM mail_log WHERE username = 'accounts'`).flat().sort(), [NEW, BAD, OFFICE].sort(), 'one address without a label');
+    const phone = run(`SELECT time FROM mail_log WHERE src_ip = '${OLD}'`).map(([t]) => t.split(':').reduce((a, x) => a * 60 + Number(x), 0)); assert.ok(phone.every((s, i) => !i || Math.abs(s - phone[i - 1] - 1800) < 5), 'every half hour');
+    const typo = run(`SELECT time FROM mail_log WHERE username = 'g.tanyi' AND src_ip = '${OFFICE}'`).flat(); assert.deepEqual(typo, ['07:19:36', '07:20:05'], '29 seconds');
+    assert.ok(M.table.rows.every((r, i) => r[0] === i + 1 && (!i || r[1] > M.table.rows[i - 1][1])));
+    for (const b of M.board) assert.ok(M.steps.some((s) => s.key === b.step) && b.says);
+});
+
+test('groups are read by what they count, not by how they are written', () => {
+    const right = (key, ...codes) => codes.forEach((c) => { const l = look(step(key), c, { ...N, said: step(key).verdict?.right }); assert.ok(l.ok, `${c}: ${l.hint?.say}`); });
+    right('group', 'select src_ip, count(*) from mail_log where result = \'failure\' group by src_ip', "SELECT COUNT(*) AS tries, src_ip FROM mail_log WHERE result <> 'success' GROUP BY src_ip", "SELECT src_ip AS address, COUNT(id) FROM mail_log WHERE result = 'failure' GROUP BY 1".replace('GROUP BY 1', 'GROUP BY src_ip'));
+    right('order', `${G} ORDER BY COUNT(*) DESC`, `${G} ORDER BY 2 DESC`, G.replace('COUNT(*)', 'COUNT(*) AS n') + ' ORDER BY n DESC, src_ip');
+    right('names', "SELECT src_ip, COUNT(DISTINCT username), COUNT(*) FROM mail_log WHERE result = 'failure' GROUP BY src_ip");
+    right('scope', `SELECT DISTINCT username FROM mail_log WHERE src_ip IN ('${BAD}', '${NEW}') AND result = 'success' AND action = 'login'`, `SELECT username FROM mail_log WHERE (src_ip = '${BAD}' OR src_ip = '${NEW}') AND result = 'success' GROUP BY username`);
+    right('in', `${E} WHERE src_ip = '${BAD}' OR src_ip = '${NEW}'`);
+    const says = (key, code, re, more = {}) => { const l = look(step(key), code, { ...N, ...more }); assert.equal(l.ok, false, code); assert.match(l.hint.say, re, code); };
+    says('group', G.replace('src_ip, ', ''), /whose they are/); says('group', G.replace(' GROUP BY src_ip', ''), /one number for all/); says('group', G.replace(" WHERE result = 'failure'", ''), /counts every event/); says('group', G.replace('BY src_ip', 'BY src_ip, username'), /more than once/); says('group', G.replace(', COUNT(*)', ''), /nothing is counted/);
+    says('order', `${G} ORDER BY COUNT(*)`, /smallest stands at the top/); says('order', `${G} ORDER BY src_ip DESC`, /ORDER BY COUNT/);
+    says('names', G, /Two numbers/); says('names', G.replace('COUNT(*)', 'COUNT(*), COUNT(username)'), /only once/);
+    says('first', `${E} WHERE src_ip = '${BAD}' LIMIT 1`, /only by luck/); says('first', `SELECT MIN(time) FROM mail_log WHERE src_ip = '${BAD}'`, /whole event/); says('first', `${E} WHERE src_ip = '${BAD}' ORDER BY time DESC LIMIT 1`, /earliest comes first/);
+    says('scope', `SELECT DISTINCT username FROM mail_log WHERE src_ip IN ('${BAD}', '${NEW}')`, /Two conditions/); says('scope', "SELECT DISTINCT username FROM mail_log WHERE username = 'accounts'", /this night only/);
+    says('phone', `${E} WHERE src_ip = '${OLD}'`, /choose one/); says('phone', `${E} WHERE src_ip = '${OLD}'`, /choose one/, { said: 0 });
+    const own = `${E} WHERE username = 'accounts' ORDER BY time`, at = (ip) => M.table.rows.find((r) => r[2] === 'accounts' && r[3] === ip)[0];
+    says('pivot', own, /one has none/); says('pivot', own, /office/, { picked: [at(OFFICE)] }); says('pivot', own, /know already/, { picked: [at(BAD)] }); assert.ok(look(step('pivot'), own, { ...N, picked: [at(NEW)] }).ok);
+});
+
+test('addresses, names with a dot and groups: the mistakes are named', () => {
+    const kind = (c) => read(c, M.table).faults[0];
+    for (const [code, k, re] of [[`${E} WHERE src_ip = ${BAD}`, 'address', /'203\.0\.113\.79'/], [`${E} WHERE src_ip IN (${BAD}, ${NEW})`, 'address', /quotes/], [`${E} WHERE username = p.enow`, 'bare', /'p\.enow'/], [`${E} WHERE time = 02:11:07`, 'time', /'02:11:07'/], ['SELECT src_ip COUNT(*) FROM mail_log', 'comma', /`src_ip` and `COUNT\(\*\)`/], ['SELECT src_ip, COUNT(*) COUNT(DISTINCT username) FROM mail_log', 'comma', /comma/],
+        ['SELECT src_ip, DISTINCT username FROM mail_log', 'distinctin', /COUNT\(DISTINCT username\)/], ['SELECT COUNT DISTINCT username FROM mail_log', 'fn', /COUNT\(DISTINCT username\)/], ['SELECT src_ip, COUNT(*) FROM mail_log GROUP BY', 'bywhat', /GROUP BY/], ["SELECT src_ip, COUNT(*) FROM mail_log GROUP BY 'src_ip'", 'strcol', /no quotes/], ['SELECT src_ip, COUNT(*) FROM mail_log GROUP BY src_ip, COUNT(*)', 'groupagg', /by a column/], [`${G.replace(" WHERE result = 'failure'", '')} WHERE result = 'failure'`, 'order', /`WHERE` stands before `GROUP BY`/]]) {
+        const f = kind(code); assert.equal(f?.kind, k, code); assert.match(faultSays(f, M.table), re, code);
+    }
+    const say = (c) => sentence(read(c, M.table), M.table);
+    assert.equal(say(`${G} ORDER BY COUNT(*) DESC`), "For every src_ip, count the events where result is 'failure'. The largest number first.");
+    assert.equal(say('SELECT src_ip, COUNT(*), COUNT(DISTINCT username) FROM mail_log GROUP BY src_ip'), 'For every src_ip, give me the number of events and the number of different usernames, from all events.');
+    const l = look(step('group'), "SELECT src_ip, username, COUNT(*) FROM mail_log WHERE result = 'failure' GROUP BY src_ip", N); assert.match(remark(l.r, l.answer, N), /`username` comes from just one event/);
+});
+
+test('the ticket is read part by part', () => {
+    const s = step('message'), m = (t) => look(s, t, N), good = s.show.join('\n');
+    assert.deepEqual(m(s.start).done, s.goals.map(() => false), 'an empty form ticks nothing');
+    assert.match(m(s.start).hint.say, /"What I did" is still open/); assert.match(m(s.start.replace('did: ', 'did: I searched the log.')).hint.say, /"What I found" is still open/); assert.match(m(good.replace('What it means: ', '')).hint.say, /"What it means"/);
+    assert.match(m(good.replace(NEW, 'another one')).hint.say, /both addresses/); assert.match(m(good.replace('02:11 UTC (03:11 in Cameroon)', '02:11').replace('08:38 UTC', '08:38')).hint.say, /with its zone/);
+    assert.match(m(good.replace('turn the forwarding off, ', '')).hint.say, /they stay in/); assert.match(m(`${good} They are Russian.`).hint.say, /Leave out "Russian"/);
+    assert.ok(m("what i did - read the log\nWhat I found - 203.0.113.79 tried all names from 3:11 Cameroon time, got into accounts, set forwarding. 198.51.100.126 downloaded everything\nWhat it means - the mailbox was copied\nWhat Id do next - change the password, stop the forwarding").ok, 'small letters, another dash, no apostrophe');
+});
+
+test('the line of time holds every event, and says what stands where', () => {
+    const all = bins(M.table), rows = all.flatMap((b) => b.rows);
+    assert.equal(all.length, 54); assert.equal(rows.length, 57); assert.equal(rows.filter((r) => r.bad).length, 35);
+    assert.equal(tells(M.table, all[13]), '02:10 to 02:20: 14 events, 13 wrong passwords'); assert.equal(tells(M.table, all[0]), '00:00 to 00:10: 1 event, 1 wrong password'); assert.equal(tells(M.table, all[2 * 6 + 3]), '02:30 to 02:40: 1 event, 1 wrong password'); assert.equal(tells(M.table, all[1]), '00:10 to 00:20: no events');
+    assert.equal((strip(M.table, all, new Set([1, 2])).match(/is-lit/g) ?? []).length, 2); assert.equal((strip(M.table, all, null).match(/is-lit/g) ?? []).length, 57);
+    assert.equal(spoken(M.table, all, null), '57 events on a line of time. Most of them between 02:10 and 02:20: 14.'); assert.equal(spoken(M.table, all, new Set()), '0 events on a line of time.');
 });

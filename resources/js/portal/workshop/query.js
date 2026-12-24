@@ -10,7 +10,7 @@ const AGG = set('count sum avg min max');
 const CLAUSES = ['select', 'from', 'where', 'group', 'having', 'order', 'limit'];
 const COMPARE = set('= <> != == < > <= >=');
 const CURLY = /[\u201c\u201d\u201e\u2018\u2019\u201a\u00b4]/;
-const KINDS = [['gap', /\s+/y], ['note', /--[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/y], ['str', /'(?:[^'\n]|'')*'?/y], ['name', /"(?:[^"\n]|"")*"?/y], ['num', /\d+(?:\.\d+)?/y], ['word', /[\p{L}_][\p{L}\p{N}_]*/uy],
+const KINDS = [['gap', /\s+/y], ['note', /--[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/y], ['str', /'(?:[^'\n]|'')*'?/y], ['name', /"(?:[^"\n]|"")*"?/y], ['ip', /\d+(?:\.\d+){3}/y], ['num', /\d+(?:\.\d+)?/y], ['word', /[\p{L}_][\p{L}\p{N}_]*/uy],
     ['op', /<=|>=|<>|!=|==|=>|=<|[=<>+\-*/%]/y], ['sign', /[(),;.:]/y], ['odd', /./uy]];
 
 /** @returns {{k: string, v: string, low: string, at: number, end: number}[]} every letter of the code belongs to one of them */
@@ -46,7 +46,7 @@ export function meant(word, list) {
  */
 export function read(code, table) {
     const all = tokens(code), ts = all.filter((t) => t.k !== 'gap' && t.k !== 'note'), cols = table.columns.map((c) => c.name), low = cols.map((c) => c.toLowerCase());
-    const out = { code, faults: [], clauses: {}, items: [], where: null, order: [], limit: null, plain: false, aggregate: false, distinct: false, from: null, list: null, uses: [], aliases: [] };
+    const out = { code, faults: [], clauses: {}, items: [], where: null, order: [], groups: [], limit: null, plain: false, aggregate: false, distinct: false, from: null, list: null, uses: [], aliases: [] };
     const fault = (kind, t, more = {}) => { out.faults.push({ kind, at: t?.at ?? 0, line: lineOf(code, t?.at ?? 0), ...more }); };
     const isCol = (t) => t && ((t.k === 'word' && low.includes(t.low)) || (t.k === 'name' && low.includes(inside(t).toLowerCase())));
     const isTable = (t) => t?.k === 'word' && t.low === table.name;
@@ -90,7 +90,7 @@ export function read(code, table) {
         const pct = prev.v === '%' && ts[i - 2]?.low === 'like', begin = pct ? prev : t;
         const value = pct || COMPARE.has(prev.v) || ['=>', '=<'].includes(prev.v) || prev.low === 'like' || prev.low === 'between' || (depth[i].in && ['(', ','].includes(prev.v)) || (prev.low === 'and' && ts[i - 3]?.low === 'between');
         if (value && (!known(t) || (next?.k === 'word' && !KEYS.has(next.low)))) {
-            let j = i; while ((ts[j + 1]?.k === 'word' && !KEYS.has(ts[j + 1].low)) || ts[j + 1]?.k === 'num' || ts[j + 1]?.v === '%') j++;
+            let j = i; while ((ts[j + 1]?.k === 'word' && !KEYS.has(ts[j + 1].low)) || ts[j + 1]?.k === 'num' || ts[j + 1]?.v === '%' || (ts[j + 1]?.v === '.' && ts[j + 2]?.k === 'word')) j++; // p.enow is one name
             const like = j === i ? meant(t.v, cols) : null;
             if (like?.d < 1.1 && table.columns.find((c) => c.name === like.v)?.type === 'number') { fault('column', t, { got: t.v, like: like.v }); continue; }
             fault('bare', begin, { text: code.slice(begin.at, ts[j].end) }); i = j; continue;
@@ -134,11 +134,14 @@ export function read(code, table) {
         if (as >= 0 && !p[as + 1]) fault('asend', p[as]);
         const two = body.findIndex((t, i) => i > 0 && isCol(t) && (isCol(body[i - 1]) || body[i - 1].v === ')' || (body[0].v === '*' && i === 1)));
         if (two > 0) fault('comma', body[two], { a: body[two - 1].v, b: body[two].v });
+        const call = body.findIndex((t, i) => i > 0 && FNS.has(t.low) && body[i + 1]?.v === '(' && (isCol(body[i - 1]) || body[i - 1].v === ')'));
+        if (call > 0) fault('comma', body[call], { a: code.slice(body[0].at, body[call - 1].end), b: code.slice(body[call].at, body.find((t, i) => i > call && t.v === ')').end) });
+        if (p !== items[0] && p[0].low === 'distinct') fault('distinctin', p[0], { col: p[1]?.v ?? '…' });
         const str = body.findIndex((t) => t.k === 'str');
         if (str === 0 && body.length === 1) fault('strcol', body[0], { text: inside(body[0]), col: low.includes(inside(body[0]).toLowerCase()) });
         out.items.push({ text: code.slice(p[0].at, body.at(-1)?.end ?? p[0].end), as: as >= 0 ? p[as + 1]?.v : null, agg: agg?.low ?? null, col: body.length === 1 && isCol(body[0]) ? body[0].low : null, inner: agg ? body.filter((t) => isCol(t)).map((t) => t.low)[0] ?? '*' : null, once: agg ? body.some((t) => t.low === 'distinct') : false, all: body.length === 1 && body[0].v === '*' });
         const bare = body.findIndex((t, i) => FNS.has(t.low) && t.k === 'word' && !low.includes(t.low) && body[i + 1]?.v !== '(');
-        if (bare >= 0) fault('fn', body[bare], { got: body[bare].v.toUpperCase(), rest: body[bare + 1]?.v ?? '…' });
+        if (bare >= 0) fault('fn', body[bare], { got: body[bare].v.toUpperCase(), rest: body.slice(bare + 1, body[bare + 1]?.low === 'distinct' ? bare + 3 : bare + 2).map((t) => t.v).join(' ') || '…' });
         const star = body.findIndex((t, i) => t.low !== 'count' && AGG.has(t.low) && body[i + 1]?.v === '(' && (body[i + 2]?.v === '*' || body[i + 2]?.v === ')'));
         if (star >= 0) fault('star', body[star], { got: body[star].v.toUpperCase() });
     }
@@ -160,10 +163,18 @@ export function read(code, table) {
     /* ---------- WHERE, ORDER BY, LIMIT ---------- */
     if (w) out.where = conditions(w, code, { fault, isCol, deep });
     if (h) conditions(h, code, { fault, isCol, deep: true });
-    if (g && g.body[0]?.low !== 'by') fault('by', g.t, { name: 'GROUP' });
+    if (g) {
+        const by = g.body.slice(1);
+        if (g.body[0]?.low !== 'by') fault('by', g.t, { name: 'GROUP' });
+        else if (!by.length) fault('bywhat', g.t, { name: 'GROUP' });
+        else if (by.at(-1).v === ',') fault('commaend', by.at(-1));
+        else if (by[0].k === 'str') fault('strcol', by[0], { text: inside(by[0]), col: low.includes(inside(by[0]).toLowerCase()) });
+        else if (by.some((t, i) => AGG.has(t.low) && by[i + 1]?.v === '(')) fault('groupagg', by[0], { got: code.slice(by[0].at, by.at(-1).end) });
+        else out.groups = by.filter(isCol).map((t) => (t.k === 'name' ? inside(t) : t.v).toLowerCase());
+    }
     if (o) {
         if (o.body[0]?.low !== 'by') fault('by', o.t, { name: 'ORDER' });
-        else if (o.body.length === 1) fault('bywhat', o.t);
+        else if (o.body.length === 1) fault('bywhat', o.t, { name: 'ORDER' });
         else {
             let p = [];
             const parts = [p]; { let d = 0; for (const t of o.body.slice(1)) { if (t.v === '(') d++; if (t.v === ')') d--; if (t.v === ',' && !d) parts.push(p = []); else p.push(t); } }
@@ -201,13 +212,14 @@ function conditions({ t: word, body: ts }, code, { fault, isCol, deep }) {
         if (!t) return null;
         if (t.v === '(') { let d = 0; const from = i; do { if (ts[i].v === '(') d++; if (ts[i].v === ')') d--; i++; } while (d && ts[i]); return { k: 'expr', text: code.slice(ts[from].at, ts[i - 1].end) }; }
         if (t.k === 'str') { i++; return { k: 'str', v: inside(t), t }; }
+        if (t.k === 'ip') stop('address', t, { text: t.v });
         if (t.k === 'num') {
             i++;
             const next = ts[i], more = ts[i + 1];
             if (/^\d{1,3}\.\d{3}$/.test(t.v)) thousands(t);
             if (next?.v === ',' && more?.k === 'num' && more.v.length === 3 && !listed) thousands(t, more);
             if (next?.k === 'num' && /^\d{3}/.test(next.v)) thousands(t, next);
-            if (next?.v === ':') stop('time', t, { text: code.slice(t.at, ts[i + 1]?.end ?? next.end) });
+            if (next?.v === ':') { while (ts[i]?.v === ':' || (ts[i]?.k === 'num' && ts[i - 1].v === ':')) i++; stop('time', t, { text: code.slice(t.at, ts[i - 1].end) }); }
             return { k: 'num', v: Number(t.v), t };
         }
         if (t.v === '-' && ts[i + 1]?.k === 'num') { i += 2; return { k: 'num', v: -Number(ts[i - 1].v), t }; }
@@ -295,7 +307,7 @@ const SAYS = {
     look: (f) => `${q(f.got)} changes a table. Here we only look, so the query begins with \`SELECT\`.`,
     begin: () => 'A query begins with `SELECT`, then the columns, then `FROM` and the table.',
     word: (f) => `${q(f.got)} is not a word of SQL. Did you mean ${q(f.like)}?`,
-    function: (f) => `There is no function called ${q(f.got)}. You know \`COUNT\` and \`SUM\`.`,
+    function: (f, t) => `There is no function called ${q(f.got)}. You know ${t.sum ? '`COUNT` and `SUM`' : '`COUNT`'}.`,
     column: (f, t) => (f.like ? `There is no column called ${q(f.got)}. Did you mean ${q(f.like)}?` : `The table has no column called ${q(f.got)}. It has: ${t.columns.map((c) => c.name).join(', ')}.`),
     table: (f, t) => `There is no table called ${q(f.got)}. This one is called ${q(t.name)}.`,
     tabquote: (f, t) => `The name of a table has no quotes: ${q(`FROM ${t.name}`)}.`,
@@ -304,6 +316,7 @@ const SAYS = {
     bare: (f) => `Text needs single quotes: ${q(`'${f.text}'`)}. Without them, the database looks for a column with that name.`,
     double: (f) => `Text goes in single quotes: ${q(`'${f.text}'`)}. Double quotes are for the names of columns.`,
     time: (f) => `A time is text in this table, so it needs quotes: ${q(`'${f.text}'`)}.`,
+    address: (f) => `An address is text, so it needs quotes: ${q(`'${f.text}'`)}.`,
     asgap: (f) => `A name is one word. Write it with a _ : ${q(`AS ${f.one}`)}`,
     askey: (f) => `${q(f.got)} is a word of SQL itself. Take another name after \`AS\`.`,
     asend: () => 'After `AS` the new name is missing.',
@@ -317,13 +330,15 @@ const SAYS = {
     comma: (f) => `Between ${q(f.a)} and ${q(f.b)} a comma is missing.`,
     strcol: (f) => (f.col ? `The name of a column has no quotes: write ${q(f.text)}.` : `${q(`'${f.text}'`)} in quotes is a text, not a column.`),
     fn: (f) => `${q(f.got)} needs brackets: ${q(`${f.got}(${f.rest})`)}`,
-    star: (f) => `${q(f.got)} has to know which column. Write its name in the brackets: ${q(`${f.got}(total)`)}`,
+    distinctin: (f) => `Here \`DISTINCT\` belongs into the brackets: ${q(`COUNT(DISTINCT ${f.col})`)}`,
+    star: (f, t) => `${q(f.got)} has to know which column. Write its name in the brackets: ${q(`${f.got}(${t.sum ?? t.when})`)}`,
     nofrom: (f, t) => `The query does not say which table. Add ${q(`FROM ${t.name}`)}.`,
     fromwhat: (f, t) => `After \`FROM\` the name of the table is missing: ${q(t.name)}.`,
-    one: (f, t) => `One table is enough here: ${q(`FROM ${t.name}`)}. How to join two tables comes later in this chapter.`,
+    one: (f, t) => `One table is enough here: ${q(`FROM ${t.name}`)}. How to join two tables comes later.`,
     by: (f) => `The words belong together: ${q(`${f.name} BY`)}.`,
-    bywhat: () => 'After `ORDER BY` the column is missing.',
-    turn: (f) => `${q(f.got)} stands after the column, without a comma: ${q(`ORDER BY total ${f.got}`)}`,
+    bywhat: (f) => `After ${q(`${f.name} BY`)} the column is missing.`,
+    groupagg: () => 'You group by a column. The counting stands after `SELECT`.',
+    turn: (f, t) => `${q(f.got)} stands after the column, without a comma: ${q(`ORDER BY ${t.sum ?? t.when} ${f.got}`)}`,
     limit: () => 'After `LIMIT` stands one whole number, like `LIMIT 10`.',
     nocond: () => 'After `WHERE` the condition is missing: a column, a sign and a value.',
     half: (f) => `After ${q(f.word)} something is missing.`,
@@ -332,7 +347,7 @@ const SAYS = {
     nocol: (f) => `Before ${q(f.sign)} the name of the column is missing.`,
     nosign: (f) => (f.col ? `What about ${q(f.col)}? Here a sign and a value are missing, like ${q(`${f.col} = …`)}` : 'A condition needs a column, a sign and a value.'),
     nosignin: (f) => `Between ${q(f.col)} and ${q(f.text)} the sign is missing: \`=\``,
-    alone: (f) => `After ${q(f.word ?? 'OR')} the column has to be named again: ${q(`${f.col ?? 'column'} = ${f.text}`)}`,
+    alone: (f) => f.word === 'AND' ? `After \`AND\` stands a whole condition: a column, a sign, and then ${q(f.text)}.` : `After ${q(f.word ?? 'OR')} the column has to be named again: ${q(`${f.col ?? 'column'} = ${f.text}`)}`,
     sign: (f) => `Turn the two signs round: ${q(f.sign)}, not ${q(f.got)}.`,
     thousands: (f) => `Write the number without anything between its digits: ${q(f.num)}, not ${q(f.got)}.`,
     null: (f) => `Nothing can be equal to \`NULL\`, so this fits no row at all. Write ${q(`${f.col ?? 'column'} IS ${f.not ? 'NOT ' : ''}NULL`)}.`,
@@ -363,8 +378,8 @@ const list = (a, word = 'and') => (a.length < 2 ? a.join('') : `${a.slice(0, -1)
 
 /** @returns {?string} null when there is a mistake, or something this workshop does not teach */
 export function sentence(r, table) {
-    if (r.faults.length || !r.from || r.deep || r.clauses.group || r.clauses.having) return null;
-    const type = (c) => table.columns.find((x) => x.name === c)?.type ?? 'text', S = table.name;
+    if (r.faults.length || !r.from || r.deep || r.clauses.having || (r.clauses.group && !r.groups.length)) return null;
+    const type = (c) => table.columns.find((x) => x.name === c)?.type ?? 'text', S = table.many;
     const val = (x) => (x.k === 'str' ? `'${x.v}'` : x.k === 'num' ? money(x.v) : x.k === 'col' ? x.v : x.text);
     const bare = (x) => (x.k === 'str' ? x.v : val(x));
     const SIGN = { number: { '=': 'is', '<>': 'is not', '>': 'is more than', '<': 'is less than' }, time: { '=': 'is', '<>': 'is not', '>': 'is after', '<': 'is before' }, text: { '=': 'is', '<>': 'is not', '>': 'comes after', '<': 'comes before', '>=': 'does not come before', '<=': 'does not come after' } };
@@ -395,21 +410,26 @@ export function sentence(r, table) {
     if (r.clauses.where && !w) return null;
     const which = w ? `the ${S} where ${w}` : `all ${S}`;
     let head;
-    if (r.aggregate) {
+    if (r.clauses.group && !r.aggregate) head = `Show every different ${list(r.groups)} once, from ${which}.`;
+    else if (r.aggregate) {
         const say = r.items.map((x) => {
             if (!x.agg) return `one ${x.text}`;
+            if (x.agg === 'count' && r.clauses.group && x.once) return `the number of different ${x.inner}s`.replace(/ss$/, 's');
             if (x.agg === 'count') return x.once ? `the number of different values of ${x.inner}` : x.inner === '*' ? `the number of ${S}` : `the number of ${S} that have a ${x.inner}`;
             return { sum: `the sum of ${x.inner}`, total: `the sum of ${x.inner}`, avg: `the average of ${x.inner}`, min: `the smallest ${x.inner}`, max: `the largest ${x.inner}` }[x.agg];
         });
         const only = r.items.length === 1 ? r.items[0] : null, plainly = only && !only.once && { count: only.inner === '*' ? 'Count' : `Count the ${only.inner} values that are filled in, in`, sum: `Add up the ${only.inner} of`, avg: `Give me the average ${only.inner} of`, min: `Give me the smallest ${only.inner} of`, max: `Give me the largest ${only.inner} of` }[only.agg];
-        head = plainly ? `${plainly} ${which}.` : `Give me ${list(say)}, for ${which}.`;
+        if (r.clauses.group) { // the column of the group needs no word of its own: it is what "for every" says
+            const rest = r.items.map((x, i) => (r.groups.includes(x.col) ? null : say[i])).filter(Boolean);
+            head = `For every ${list(r.groups)}, ${rest.length === 1 && r.items.find((x) => x.agg)?.agg === 'count' && r.items.find((x) => x.agg).inner === '*' ? `count ${which}` : `give me ${list(rest)}, from ${which}`}.`;
+        } else head = plainly ? `${plainly} ${which}.` : `Give me ${list(say)}, for ${which}.`;
         if (only?.as) head += ` Call the number ${only.as}.`;
     } else {
         const names = r.items.some((x) => x.all) ? 'every column' : list(r.items.map((x) => (x.as ? `${x.text} (called ${x.as})` : x.text)));
         head = r.distinct ? `Show every different ${names} once, from ${which}.` : `Show ${names} of ${which}.`;
     }
     const sorts = r.order.map((o) => {
-        const ty = o.col ? type(o.col) : 'number', n = o.col ?? o.text;
+        const ty = o.col ? type(o.col) : 'number', n = o.col ?? (/^count\s*\(/i.test(o.text) ? 'number' : o.text);
         return ty === 'number' ? `the ${o.desc ? 'largest' : 'smallest'} ${n} first` : ty === 'time' ? `the ${o.desc ? 'latest' : 'earliest'} ${n} first` : `sorted by ${n}, ${o.desc ? 'Z to A' : 'A to Z'}`;
     });
     if (sorts.length) head += ` ${(sorts.join(', then ')).replace(/^./, (c) => c.toUpperCase())}.`;
@@ -421,7 +441,7 @@ export function sentence(r, table) {
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** The code with colours, one string for every line. */
 export function paint(code) {
-    const css = (t, next) => (t.k === 'str' || t.k === 'name' ? 'k-v' : t.k === 'num' ? 'k-n' : t.k === 'note' ? 'k-c' : t.k === 'op' || t.k === 'sign' ? 'k-p' : t.k !== 'word' ? '' : KEYS.has(t.low) ? 'k-t' : FNS.has(t.low) && next?.v === '(' ? 'k-a' : '');
+    const css = (t, next) => (t.k === 'str' || t.k === 'name' ? 'k-v' : t.k === 'num' || t.k === 'ip' ? 'k-n' : t.k === 'note' ? 'k-c' : t.k === 'op' || t.k === 'sign' ? 'k-p' : t.k !== 'word' ? '' : KEYS.has(t.low) ? 'k-t' : FNS.has(t.low) && next?.v === '(' ? 'k-a' : '');
     const all = tokens(code);
     return all.map((t, i) => { const c = css(t, all[i + 1]); return t.v.split('\n').map((x) => (c && x ? `<i class="${c}">${esc(x)}</i>` : esc(x))).join('\n'); }).join('').split('\n');
 }

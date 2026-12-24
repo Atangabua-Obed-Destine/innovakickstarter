@@ -8,7 +8,7 @@
 
 @section('title', $workshop['title'])
 @php
-    $lang = $workshop['language']; $asks = $lang !== 'html';
+    $lang = $workshop['language']; $asks = $lang !== 'html'; $log = ($workshop['game']['kind'] ?? null) === 'log'; $writing = $workshop['writing'] ?? 'message';
     // the signs that are hard to find on a phone, and the words that are different in each language
     [$signs, $say] = match ($lang) {
         'sql' => [["'" => 'quote mark', '*' => 'star', ',' => 'comma', '=' => 'equals', '>' => 'greater than', '<' => 'less than', '(' => 'open bracket', ')' => 'close bracket', '%' => 'percent'],
@@ -18,6 +18,7 @@
         default => [['<' => 'less than', '>' => 'greater than', '/' => 'slash', '"' => 'quote mark', '=' => 'equals', '#' => 'hash', '-' => 'dash'],
             ['check' => 'Check my code', 'keep' => 'Keep my page', 'again' => 'an empty page', 'piece' => 'Piece', 'next' => 'Next piece', 'off' => 'Not that one. That line is fine: look again.']],
     };
+    $say = ($log ? ['piece' => 'Log', 'next' => 'Next log', 'off' => 'Not that one. That line is what you would expect: look again.'] : []) + $say;
 @endphp
 
 @push('before')@vite("resources/js/workshop/{$lang}.js")@endpush
@@ -67,6 +68,7 @@
         <section class="ws__task" aria-label="What to do" x-show="screen === 'step'">
             <div class="ws__read" x-ref="task">
                 <div class="ws__part"><span x-text="s.part"></span>@isset($workshop['case'])<b class="ws__left" x-show="!extra" :class="!left && 'is-ok'"><span x-text="(left || {{ (int) $workshop['case']['sum'] }}).toLocaleString('en-US') + ' {{ $workshop['case']['unit'] }} ' + (left ? '{{ $workshop['case']['open'] }}' : '{{ $workshop['case']['shut'] }}')"></span></b>@endisset</div>
+                @isset($workshop['board'])<ol class="ws__five" x-show="!extra" aria-label="The questions of this case"><template x-for="b in board" :key="b.step"><li :class="b.ok && 'is-ok'"><span x-text="b.name"></span><span class="sr" x-text="b.ok ? 'answered' : 'open'"></span></li></template></ol>@endisset
                 <h1><span x-text="at + 1" x-show="!extra"></span><span x-text="s.name"></span></h1>
                 <p class="ws__told" x-show="told" x-cloak role="status"><span x-text="told"></span> <button type="button" class="text-link" x-show="canUndo" @click="undo()">Undo</button></p>
                 @if($asks)<template x-if="s.ask"><div class="ws__msg"><span class="ava" x-text="who(s.ask[0]).sign"></span><p><b x-text="who(s.ask[0]).name"></b> <small x-text="who(s.ask[0]).role"></small><span x-text="fill(s.ask[1])"></span></p></div></template>@endif
@@ -77,7 +79,7 @@
                     <template x-for="(g, i) in s.goals" :key="s.key + i"><li :class="goals[i] && 'is-ok'"><i aria-hidden="true"><svg class="i"><use href="#i-check"/></svg></i><span x-text="g.say"></span><span class="sr" x-text="goals[i] ? 'done' : 'open'"></span></li></template>
                 </ul>
                 <div class="ws__show" x-show="shown" x-cloak><small>This is how it can look. Type it yourself: your fingers learn it too.</small>@if($lang === 'sql')<p x-show="writes" x-text="s.show"></p><pre x-show="!writes" x-html="writes ? '' : colour(s.show)"></pre>@else<pre x-html="colour(s.show)"></pre>@endif</div>
-                <template x-if="s.pro"><p class="ws__pro">@include('portal.i', ['i' => 'bag'])<span><span x-text="s.pro.text"></span> <a class="text-link" :href="s.pro.url" target="_blank" rel="noopener noreferrer" x-text="s.pro.source"></a></span></p></template>
+                <template x-if="s.pro && (!s.pro.after || ok)"><p class="ws__pro">@include('portal.i', ['i' => 'bag'])<span><span x-text="s.pro.text"></span> <a class="text-link" :href="s.pro.url" target="_blank" rel="noopener noreferrer" x-text="s.pro.source"></a></span></p></template>
                 @if($lang === 'sql')<details class="ws__know" x-show="known.length && !writes && !extra" :open="!matchMedia('(max-width: 899px)').matches"><summary>What you know so far <span x-text="known.length"></span></summary><ol><template x-for="k in known" :key="k.key"><li x-text="k.text"></li></template></ol></details>@endif
             </div>
             <div class="ws__foot" x-ref="foot">
@@ -87,14 +89,14 @@
                 @if($lang === 'sql')<button type="button" class="ws__jump only-small" x-show="jump && !inView && !writes" x-cloak @click="toAnswer()">@include('portal.i', ['i' => 'grid'])<b x-text="jump"></b><span>See the answer</span>@include('portal.i', ['i' => 'down'])</button>@endif
                 @if($lang === 'python')<button type="button" class="ws__jump only-small" :class="fault && !meant && 'is-no1'" x-show="jump && !inView" x-cloak @click="toAnswer()">@include('portal.i', ['i' => 'paper'])<b x-text="jump"></b><span>See it</span>@include('portal.i', ['i' => 'down'])</button>@endif
                 <div class="ws__says" x-ref="says" aria-live="polite">
-                    <template x-if="hint && !ok"><div class="ws__hint">@include('portal.i', ['i' => 'pin'])<div>
+                    <template x-if="hint && !ok{{ $lang === 'sql' ? ' && !judges' : '' }}"><div class="ws__hint">@include('portal.i', ['i' => 'pin'])<div>
                         <p><button type="button" class="ws__line" x-show="hint.line" @click="{{ $lang === 'html' ? "pane = 'code'; " : '' }}$nextTick(() => reveal(hint.line))" x-text="'Line ' + hint.line"></button> <span x-html="tagged(hint.say)"></span></p>
                         <p class="faint" x-show="same > 1 && s.example">Look at the example once more and compare it with your line, sign by sign.</p>
                     </div></div></template>
                     @include("fellow.curriculum.workshop.{$lang}-right")
                 </div>
                 <div class="ws__act">
-                    <button type="button" class="b b--l" :class="ok && 'b--main'" @click="go()"><span x-text="ok ? {{ $lang === 'sql' ? "writes && !sent ? 'Send it' : " : '' }}extra ? 'Back to the end' : finishes ? 'Finish' : 'Next step' : {{ $lang === 'sql' ? "(writes ? 'Check my message' : 'Check my query')" : "'{$say['check']}'" }}"></span><template x-if="ok"><svg class="i i-go"><use href="#i-arrow"/></svg></template></button>
+                    <button type="button" class="b b--l" :class="ok && 'b--main'" @click="go()"><span x-text="ok ? {{ $lang === 'sql' ? "writes && !sent ? 'Send it' : " : '' }}extra ? 'Back to the end' : finishes ? 'Finish' : 'Next step' : {{ $lang === 'sql' ? "(writes ? 'Check my {$writing}' : 'Check my query')" : "'{$say['check']}'" }}"></span><template x-if="ok"><svg class="i i-go"><use href="#i-arrow"/></svg></template></button>
                     <button type="button" class="ws__stuck" x-show="!ok" @click="help = !help" :aria-expanded="help ? 'true' : 'false'">@include('portal.i', ['i' => 'help'])Stuck?</button>
                     @if($lang === 'html')<span class="ws__tabs only-small" role="tablist"><button type="button" role="tab" :aria-selected="pane === 'code' ? 'true' : 'false'" @click="pane = 'code'">Code</button><button type="button" role="tab" :aria-selected="pane === 'page' ? 'true' : 'false'" @click="pane = 'page'">Page</button></span>@endif
                     <kbd class="only-wide">Ctrl Enter</kbd>
@@ -118,7 +120,7 @@
             <h1>{{ $workshop['end']['title'] }}</h1>
             <p>{{ $workshop['end']['says'] }}</p>
             @include("fellow.curriculum.workshop.{$lang}-end")
-            <template x-if="hard.length"><div class="ws__hard"><b>Worth a second look</b><ul><template x-for="h in hard" :key="h.name"><li><span x-text="h.name"></span>@if($asks)<span class="ws__did1" x-show="didMore(h.idea)">@include('portal.i', ['i' => 'check'])Done</span><button type="button" class="text-link" x-show="hasMore(h.idea) && !didMore(h.idea)" @click="more(h.idea)">One more question</button>@else<button type="button" class="text-link" x-show="h.n >= 0" @click="told = ''; open(h.n)" x-text="'Step ' + (h.n + 1)"></button>@endif</li></template></ul>
+            <template x-if="hard.length"><div class="ws__hard"><b>Worth a second look</b><ul><template x-for="h in hard" :key="h.name"><li><span x-text="h.name"></span>@if($asks)<span class="ws__did1" x-show="didMore(h.idea)">@include('portal.i', ['i' => 'check'])Done</span><button type="button" class="text-link" x-show="hasMore(h.idea) && !didMore(h.idea)" @click="more(h.idea)">One more question</button>@endif<button type="button" class="text-link"@if($asks) x-show="!hasMore(h.idea)"@endif @click="told = ''; h.n < 0 ? pause(at) : open(h.n)" x-text="h.n < 0 ? 'Play again' : 'Step ' + (h.n + 1)"></button></li></template></ul>
                 <p class="faint" x-show="back.length" x-text="'Comes back in your Daily Review tomorrow: ' + back.join(', ') + '.'"></p></div></template>
             @include('portal.parts.source', ['pro' => $workshop['end']['pro'] ?? null])
             <p class="lesson-md">{!! preg_replace(['~&lt;/?[a-z]+&gt;|&#039;\d[\d-]+&#039;~', '~`([^`]+)`~'], ['<code>$0</code>', '<code>$1</code>'], e($workshop['end']['next'])) !!}</p>
@@ -139,9 +141,9 @@
             <template x-if="piece && ['ask', 'right'].includes(play.state)"><div class="ws__play">
                 <p class="faint" x-text="'{{ $say['piece'] }} ' + (play.n + 1) + ' of ' + play.list.length"></p>
                 <h2 x-text="play.state === 'right' ? 'That is the one' : {{ Js::from($workshop['game']['ask'] ?? 'Which line is wrong?') }}"></h2>
-                @if($lang === 'sql')<div class="ws__table ws__table--game"><table><thead><tr><template x-for="c in piece.columns" :key="play.n + c"><th x-text="c" :class="typeof piece.rows[0][piece.columns.indexOf(c)] === 'number' && 'is-num'"></th></template></tr></thead><tbody><template x-for="(row, k) in piece.rows" :key="play.n + '-' + k"><tr><template x-for="(v, m) in row" :key="m"><td :class="typeof v === 'number' && 'is-num'" x-html="v === null ? '<i>NULL</i>' : v"></td></template></tr></template></tbody></table></div>@endif
+                @if($log)<p class="ws__about1" x-text="piece.says"></p>@elseif($lang === 'sql')<div class="ws__table ws__table--game"><table><thead><tr><template x-for="c in piece.columns" :key="play.n + c"><th x-text="c" :class="typeof piece.rows[0][piece.columns.indexOf(c)] === 'number' && 'is-num'"></th></template></tr></thead><tbody><template x-for="(row, k) in piece.rows" :key="play.n + '-' + k"><tr><template x-for="(v, m) in row" :key="m"><td :class="typeof v === 'number' && 'is-num'" x-html="v === null ? '<i>NULL</i>' : v"></td></template></tr></template></tbody></table></div>@endif
                 @if($lang === 'python')<pre class="ws__small" x-html="colour(piece.code.join('\n'))"></pre>@endif
-                <ol class="ws__lines"><template x-for="(l, i) in piece.lines" :key="play.n + '-' + i"><li><button type="button" @click="tap(i, $el)" :disabled="play.state === 'right' && !hits(i)" :class="{ 'is-off': play.off.includes(i), 'is-hit': play.state === 'right' && hits(i) }"><span x-text="i + 1"></span>@if($lang === 'python')<span class="ws__out1" :class="l.startsWith('It stops') && 'is-words'" x-text="l"></span>@else<code x-html="colour(l)"></code>@endif @if($lang === 'sql')<b x-text="piece.gives[i] + (piece.gives[i] === 1 ? ' row' : ' rows')"></b>@endif</button></li></template></ol>
+                <ol class="ws__lines{{ $log ? ' ws__lines--log' : '' }}"><template x-for="(l, i) in piece.lines" :key="play.n + '-' + i"><li><button type="button" @click="tap(i, $el)" :disabled="play.state === 'right' && !hits(i)" :class="{ 'is-off': play.off.includes(i), 'is-hit': play.state === 'right' && hits(i) }"><span x-text="i + 1"></span>@if($lang === 'python')<span class="ws__out1" :class="l.startsWith('It stops') && 'is-words'" x-text="l"></span>@elseif($log)<template x-for="(v, k) in l" :key="k"><span class="ws__cell" :class="{ failure: 'is-bad', success: 'is-ok' }[v]" x-text="v"></span></template>@else<code x-html="colour(l)"></code>@endif @if($lang === 'sql' && !$log)<b x-text="piece.gives[i] + (piece.gives[i] === 1 ? ' row' : ' rows')"></b>@endif</button></li></template></ol>
                 <p class="ws__why" aria-live="polite"><span x-show="play.state === 'right'" x-html="tagged(piece.why)"></span><span class="faint" x-show="play.state === 'ask' && play.off.length">{{ $say['off'] }}</span></p>
                 <div class="ws__out"><button type="button" class="b b--main b--l" x-ref="onward" x-show="play.state === 'right'" @click="onward()" x-text="play.n + 1 < play.list.length ? '{{ $say['next'] }}' : 'See how it went'"></button><button type="button" class="text-link" x-show="play.state === 'ask'" @click="leave()">Stop the game</button></div>
             </div></template>

@@ -1,0 +1,1187 @@
+{
+ "title": "Who was at the door last night?",
+ "language": "sql",
+ "file": "your query",
+ "writing": "ticket",
+ "hello": {
+  "who": "It is morning on the Watch Floor of Wouri Shield. Nkwen Traders, one of the clients, is on the phone.",
+  "ask": ["asong", "Good morning, {name}. Last night, shortly after three, our mail server sent me a warning: more wrong passwords than on other nights. Was somebody at the door? And did they get in?"],
+  "how": [
+   ["talk", "Five questions to answer", "How? When? Did they get in? And then? How far? These five stand above every step. You type each query yourself, and the answer changes while you type."],
+   ["check", "The goals tick themselves", "Not right yet? Press \"Check my query\". You get the line, or an event that should not be there."],
+   ["save", "Stop when you like", "Everything is saved. You come back to the same step, on this device or another one."]
+  ],
+  "pro": {
+   "text": "You will meet this attack at work. Microsoft counts: more than 97% of all attacks on accounts are attacks on passwords.",
+   "url": "https://blogs.microsoft.com/on-the-issues/2025/10/16/mddr-2025/",
+   "source": "Microsoft Digital Defense Report 2025"
+  }
+ },
+ "board": [
+  {
+   "name": "How?",
+   "step": "names",
+   "says": "Password spraying from 203.0.113.79: 14 names, one try each."
+  },
+  {
+   "name": "When?",
+   "step": "first",
+   "says": "From 02:11:07 UTC. In Cameroon it was 03:11:07."
+  },
+  {
+   "name": "Did they get in?",
+   "step": "and",
+   "says": "Yes. At 02:16:17, into the mailbox \"accounts\"."
+  },
+  {
+   "name": "And then?",
+   "step": "pivot",
+   "says": "They turned on forwarding. At 04:43:10 the whole mailbox was exported, by 198.51.100.126."
+  },
+  {
+   "name": "How far?",
+   "step": "scope",
+   "says": "One account. The other 13 stayed shut."
+  }
+ ],
+ "people": {
+  "kenmogne": {
+   "name": "Ms. Kenmogne",
+   "role": "leads your shift",
+   "sign": "KA"
+  },
+  "emmanuel": {
+   "name": "Emmanuel",
+   "role": "your mentor",
+   "sign": "FE"
+  },
+  "asong": {
+   "name": "Mr. Asong",
+   "role": "Nkwen Traders, your client",
+   "sign": "AB"
+  }
+ },
+ "table": {
+  "name": "mail_log",
+  "one": "event",
+  "many": "events",
+  "when": "time",
+  "columns": [
+   {
+    "name": "id",
+    "type": "number",
+    "says": "The number of the event"
+   },
+   {
+    "name": "time",
+    "type": "time",
+    "says": "When it happened, in UTC, like '02:11:07'"
+   },
+   {
+    "name": "username",
+    "type": "text",
+    "says": "The account that was used, or tried"
+   },
+   {
+    "name": "src_ip",
+    "type": "text",
+    "says": "The address it came from (source IP)"
+   },
+   {
+    "name": "program",
+    "type": "text",
+    "says": "What was used: a mail program, a browser or a script"
+   },
+   {
+    "name": "action",
+    "type": "text",
+    "says": "login, logout, forward (every mail also goes to another address) or export (the whole mailbox is saved)"
+   },
+   {
+    "name": "result",
+    "type": "text",
+    "says": "success or failure"
+   }
+  ],
+  "rows": [
+   [1, "00:08:12", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [2, "00:21:35", "e.ngum", "198.51.100.69", "Chrome", "login", "success"],
+   [3, "00:38:12", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [4, "00:52:08", "e.ngum", "198.51.100.69", "Chrome", "logout", "success"],
+   [5, "01:08:13", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [6, "01:26:50", "admin", "203.0.113.16", "python-requests", "login", "failure"],
+   [7, "01:38:12", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [8, "02:08:14", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [9, "02:11:07", "info", "203.0.113.79", "python-requests", "login", "failure"],
+   [10, "02:11:38", "admin", "203.0.113.79", "python-requests", "login", "failure"],
+   [11, "02:12:09", "sales", "203.0.113.79", "python-requests", "login", "failure"],
+   [12, "02:12:40", "support", "203.0.113.79", "python-requests", "login", "failure"],
+   [13, "02:13:11", "orders", "203.0.113.79", "python-requests", "login", "failure"],
+   [14, "02:13:42", "b.asong", "203.0.113.79", "python-requests", "login", "failure"],
+   [15, "02:14:13", "e.ngum", "203.0.113.79", "python-requests", "login", "failure"],
+   [16, "02:14:44", "g.tanyi", "203.0.113.79", "python-requests", "login", "failure"],
+   [17, "02:15:15", "l.fon", "203.0.113.79", "python-requests", "login", "failure"],
+   [18, "02:15:46", "p.enow", "203.0.113.79", "python-requests", "login", "failure"],
+   [19, "02:16:17", "accounts", "203.0.113.79", "python-requests", "login", "success"],
+   [20, "02:16:48", "r.kenfack", "203.0.113.79", "python-requests", "login", "failure"],
+   [21, "02:17:19", "s.wirba", "203.0.113.79", "python-requests", "login", "failure"],
+   [22, "02:17:50", "n.achu", "203.0.113.79", "python-requests", "login", "failure"],
+   [23, "02:21:44", "accounts", "203.0.113.79", "python-requests", "forward", "success"],
+   [24, "02:38:13", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [25, "03:08:12", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [26, "03:38:12", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [27, "04:08:13", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [28, "04:38:14", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [29, "04:40:26", "accounts", "198.51.100.126", "Chrome", "login", "success"],
+   [30, "04:43:10", "accounts", "198.51.100.126", "Chrome", "export", "success"],
+   [31, "05:08:12", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [32, "05:38:13", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [33, "05:57:12", "info", "203.0.113.124", "python-requests", "login", "failure"],
+   [34, "06:08:13", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [35, "06:24:40", "b.asong", "198.51.100.109", "Android Mail", "login", "success"],
+   [36, "06:38:12", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [37, "06:41:05", "r.kenfack", "192.0.2.66", "Outlook", "login", "success"],
+   [38, "06:48:33", "orders", "192.0.2.66", "Chrome", "login", "success"],
+   [39, "06:52:19", "accounts", "192.0.2.66", "Outlook", "login", "success"],
+   [40, "06:55:47", "l.fon", "192.0.2.66", "Outlook", "login", "success"],
+   [41, "07:03:28", "p.enow", "192.0.2.66", "Outlook", "login", "failure"],
+   [42, "07:03:51", "p.enow", "192.0.2.66", "Outlook", "login", "success"],
+   [43, "07:06:14", "info", "192.0.2.66", "Chrome", "login", "success"],
+   [44, "07:08:14", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [45, "07:12:02", "sales", "192.0.2.66", "Outlook", "login", "success"],
+   [46, "07:19:36", "g.tanyi", "192.0.2.66", "Chrome", "login", "failure"],
+   [47, "07:20:05", "g.tanyi", "192.0.2.66", "Chrome", "login", "success"],
+   [48, "07:26:41", "e.ngum", "192.0.2.66", "Outlook", "login", "success"],
+   [49, "07:34:10", "support", "192.0.2.66", "Chrome", "login", "success"],
+   [50, "07:38:12", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [51, "07:45:58", "b.asong", "192.0.2.66", "Outlook", "login", "success"],
+   [52, "08:01:22", "orders", "192.0.2.66", "Chrome", "logout", "success"],
+   [53, "08:05:09", "accounts", "192.0.2.66", "Outlook", "logout", "success"],
+   [54, "08:08:13", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"],
+   [55, "08:17:44", "n.achu", "192.0.2.66", "Outlook", "login", "success"],
+   [56, "08:29:30", "orders", "192.0.2.66", "Chrome", "login", "success"],
+   [57, "08:38:12", "s.wirba", "198.51.100.8", "Android Mail", "login", "failure"]
+  ],
+  "together": [
+   ["result"],
+   ["src_ip", "program"],
+   ["username"],
+   ["time"],
+   ["action"]
+  ],
+  "tags": [
+   {
+    "col": "src_ip",
+    "is": "192.0.2.66",
+    "says": "office",
+    "after": "columns",
+    "kind": "ok"
+   },
+   {
+    "col": "src_ip",
+    "is": "198.51.100.8",
+    "says": "old phone",
+    "after": "phone"
+   },
+   {
+    "col": "src_ip",
+    "is": "203.0.113.79",
+    "says": "attacker",
+    "after": "and",
+    "kind": "bad"
+   },
+   {
+    "col": "src_ip",
+    "is": "203.0.113.79",
+    "says": "suspicious",
+    "after": "names",
+    "kind": "warn"
+   },
+   {
+    "col": "src_ip",
+    "is": "198.51.100.126",
+    "says": "attacker",
+    "after": "pivot",
+    "kind": "bad"
+   }
+  ],
+  "strip": {
+   "from": "00:00",
+   "to": "09:00",
+   "each": 10,
+   "bad": ["result", "failure"],
+   "says": ["wrong password", "wrong passwords"],
+   "rest": "the rest",
+   "zone": "Hours in UTC"
+  }
+ },
+ "ideas": {
+  "select": "Choosing columns",
+  "text": "Text in single quotes",
+  "count": "Counting",
+  "group": "Counting in groups: GROUP BY",
+  "order": "Sorting",
+  "read": "Reading the lines behind a number",
+  "distinct": "Every value once: DISTINCT",
+  "limit": "Only the first rows",
+  "and": "AND and OR",
+  "pivot": "Following an account",
+  "in": "One of a list: IN",
+  "tell": "Writing a ticket",
+  "after": "A success that should not be there",
+  "place": "One person in two places",
+  "names": "Many names from one address",
+  "mail": "Mail that leaves the company",
+  "hour": "Logins at a strange hour",
+  "machine": "Machines and people",
+  "time": "UTC and Cameroon time"
+ },
+ "cards": {
+  "text": "qc-cy-c2-2-1",
+  "group": "c2-group-by",
+  "order": "qc-cy-c2-2-2"
+ },
+ "steps": [
+  {
+   "key": "table",
+   "part": "Look first",
+   "name": "See the whole night",
+   "idea": "select",
+   "ask": ["emmanuel", "This is the log of their mail server, from midnight to this morning. Nkwen Traders asked us in writing to look into it, so we may."],
+   "text": "A log is the diary of a machine: one line for every event. A question to a table is called a **query**. `SELECT` says which columns you want to see, and `*` means all of them. `FROM` says which table they come from.",
+   "task": "Show the whole log. The table is called `mail_log`.",
+   "example": ["SELECT *", "FROM orders"],
+   "goals": [
+    {
+     "say": "All 7 columns are there",
+     "cols": ["id", "time", "username", "src_ip", "program", "action", "result"],
+     "hint": "After `SELECT`, write `*` for all columns.",
+     "hints": {
+      "gone": "Write `*` after `SELECT`: it means all columns."
+     }
+    },
+    {
+     "say": "All 57 events are there",
+     "ids": "SELECT id FROM mail_log",
+     "see": ["time"],
+     "hint": "Show every event: take away what stands after the name of the table."
+    }
+   ],
+   "show": ["SELECT *", "FROM mail_log"],
+   "found": "The log has {n} events, from 00:08 to 08:38. Its times are UTC. In Cameroon it is one hour later.",
+   "reply": ["emmanuel", "Do you see the picture above the table? One small mark is one event. The tall one after two o'clock is why they called us."]
+  },
+  {
+   "key": "columns",
+   "part": "Look first",
+   "name": "Only the columns you need",
+   "idea": "select",
+   "carry": "table",
+   "mark": "list",
+   "text": "Seven columns are a lot to read. After `SELECT` you can also name the ones you want, with a comma between them. `src_ip` is the address that an event came from. Tip: tap a name above your query, and it is written for you.",
+   "task": "Change the `*`. Show the columns `time`, `username`, `src_ip`, `action` and `result`.",
+   "example": ["SELECT customer, town", "FROM orders"],
+   "goals": [
+    {
+     "say": "Only these five columns are there",
+     "cols": ["time", "username", "src_ip", "action", "result"],
+     "only": true,
+     "hint": "After `SELECT`, write the five names with a comma between them: `time`, `username`, `src_ip`, `action`, `result`."
+    },
+    {
+     "say": "Still all 57 events",
+     "ids": "SELECT id FROM mail_log",
+     "see": ["time"],
+     "hint": "All events should stay. Only the columns change."
+    }
+   ],
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log"],
+   "found": "192.0.2.66 is the office of Nkwen Traders. We know this address, so it has a label from now on."
+  },
+  {
+   "key": "failed",
+   "part": "Look first",
+   "name": "The wrong passwords",
+   "idea": "text",
+   "carry": "columns",
+   "line": true,
+   "ask": ["emmanuel", "Whoever tries a door that is not theirs leaves traces: passwords that did not work. Begin with those."],
+   "text": "`WHERE` keeps only the rows that fit a condition. Text stands in single quotes, and it has to be the same letter by letter.",
+   "task": "On the new line, keep only the events where `result` is `failure`.",
+   "example": ["SELECT customer, town", "FROM orders", "WHERE town = 'Buea'"],
+   "goals": [
+    {
+     "say": "Only the failures are there, and all of them",
+     "ids": "SELECT id FROM mail_log WHERE result = 'failure'",
+     "see": ["result"],
+     "hint": "After the table, write `WHERE`, then the column, then `=`, then the text in single quotes.",
+     "hints": {
+      "all": "All 57 events are still there. Write `WHERE`, then `result`, then `=` and the text in single quotes."
+     }
+    }
+   ],
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log", "WHERE result = 'failure'"],
+   "found": "{n} of the 57 events are failures. Every one is a login with a wrong password."
+  },
+  {
+   "key": "count",
+   "part": "Look first",
+   "name": "A number for the ticket",
+   "idea": "count",
+   "carry": "failed",
+   "mark": "list",
+   "ask": ["kenmogne", "Good morning. When you write this up for me, please don't write \"many\". Write how many."],
+   "text": "`COUNT(*)` counts the rows. With `WHERE` in the query, it counts only the rows that fit.",
+   "task": "Change the columns into `COUNT(*)`: how many events are failures?",
+   "example": ["SELECT COUNT(*)", "FROM orders", "WHERE town = 'Buea'"],
+   "goals": [
+    {
+     "say": "One number: how many failures there are",
+     "value": "SELECT COUNT(*) FROM mail_log WHERE result = 'failure'",
+     "agg": "count",
+     "hint": "In the place of the columns, write `COUNT(*)`. Keep the lines below it.",
+     "hints": {
+      "rows": "This is still a list of events. Write `COUNT(*)` in the place of the columns.",
+      "all": "This counts every event. Keep the line with `WHERE`.",
+      "cols": "Only one number is asked for. Take the others away.",
+      "agg": "Not that one: `COUNT` is the one that counts.",
+      "other": "Count the failures: `COUNT(*)`, with `WHERE result = 'failure'`.",
+      "luck": "Let the database count: `COUNT(*)`, and the condition in `WHERE`."
+     }
+    }
+   ],
+   "show": ["SELECT COUNT(*)", "FROM mail_log", "WHERE result = 'failure'"],
+   "tip": {
+    "always": true,
+    "unless": "\\bas\\b",
+    "say": "You can give the number a short name, like n: `COUNT(*) AS n`. You will see this often."
+   },
+   "found": "There were {v} wrong passwords in one night."
+  },
+  {
+   "key": "group",
+   "part": "Who is knocking?",
+   "name": "From how many addresses?",
+   "idea": "group",
+   "carry": "count",
+   "line": true,
+   "ask": ["emmanuel", "35 wrong passwords from one address are one story. One each from 35 addresses is another. Which is it?"],
+   "text": "`GROUP BY` puts the rows with the same value together, and `COUNT(*)` then counts every group for itself. The column that you group by also stands after `SELECT`. Else you see numbers, and not whose they are.",
+   "task": "Count the failures of every address. Write `src_ip` before `COUNT(*)`, and `GROUP BY src_ip` on the new line.",
+   "example": ["SELECT town, COUNT(*)", "FROM orders", "WHERE price > 5000", "GROUP BY town"],
+   "goals": [
+    {
+     "say": "Every address is there once, with its number of failures",
+     "groups": "SELECT src_ip, COUNT(*) FROM mail_log WHERE result = 'failure' GROUP BY src_ip",
+     "by": "src_ip",
+     "hint": "Write `SELECT src_ip, COUNT(*)`, and at the end `GROUP BY src_ip`.",
+     "hints": {
+      "none": "This is still a list of events. Count with `COUNT(*)`, and put the events of every address together with `GROUP BY src_ip`.",
+      "one": "This is one number for all addresses. Add a line at the end: `GROUP BY src_ip`.",
+      "bare": "Numbers, but nobody sees whose they are. Write `src_ip,` right after `SELECT`.",
+      "again": "An address stands here more than once. Group by `src_ip` alone.",
+      "all": "This counts every event. Keep the line with `WHERE`: only the failures count.",
+      "other": "Some addresses are missing, or too many. Keep the failures: `WHERE result = 'failure'`.",
+      "count": "The number is not the number of events. Write `COUNT(*)`.",
+      "uncounted": "The groups are there, but nothing is counted yet. Write `COUNT(*)` after `src_ip`, with a comma between them.",
+      "more": "One column is too many here.",
+      "luck": "Let the database count: `COUNT(*)`, and `GROUP BY src_ip`."
+     }
+    }
+   ],
+   "show": ["SELECT src_ip, COUNT(*)", "FROM mail_log", "WHERE result = 'failure'", "GROUP BY src_ip"],
+   "tip": {
+    "always": true,
+    "unless": "limit",
+    "say": "Tap an address in the answer: the picture shows when it came."
+   },
+   "found": "The wrong passwords come from {n} addresses."
+  },
+  {
+   "key": "order",
+   "part": "Who is knocking?",
+   "name": "The loudest first",
+   "idea": "order",
+   "carry": "group",
+   "line": true,
+   "ask": ["emmanuel", "Today there are five addresses. On other days there are five hundred. So let the database put the loudest at the top."],
+   "text": "`ORDER BY` sorts the answer. The smallest comes first, and with `DESC` behind it, the largest. You can also sort by a number that was counted.",
+   "task": "On the new line, sort by `COUNT(*)`, with the largest number at the top.",
+   "example": ["SELECT town, COUNT(*)", "FROM orders", "GROUP BY town", "ORDER BY COUNT(*) DESC"],
+   "goals": [
+    {
+     "say": "Every address is there once, with its number of failures",
+     "groups": "SELECT src_ip, COUNT(*) FROM mail_log WHERE result = 'failure' GROUP BY src_ip",
+     "by": "src_ip",
+     "hint": "Keep the lines that you had, and only add one.",
+     "hints": {
+      "none": "This is still a list of events. Count with `COUNT(*)`, and put the events of every address together with `GROUP BY src_ip`.",
+      "one": "This is one number for all addresses. Add a line at the end: `GROUP BY src_ip`.",
+      "bare": "Numbers, but nobody sees whose they are. Write `src_ip,` right after `SELECT`.",
+      "again": "An address stands here more than once. Group by `src_ip` alone.",
+      "all": "This counts every event. Keep the line with `WHERE`: only the failures count.",
+      "other": "Some addresses are missing, or too many. Keep the failures: `WHERE result = 'failure'`.",
+      "count": "The number is not the number of events. Write `COUNT(*)`.",
+      "uncounted": "The groups are there, but nothing is counted yet. Write `COUNT(*)` after `src_ip`, with a comma between them.",
+      "more": "One column is too many here.",
+      "luck": "Let the database count: `COUNT(*)`, and `GROUP BY src_ip`."
+     }
+    },
+    {
+     "say": "The largest number stands at the top",
+     "sorted": {
+      "desc": true
+     },
+     "hint": "At the end, write `ORDER BY COUNT(*) DESC`.",
+     "hints": {
+      "turned": "Now the smallest stands at the top. Write `DESC` behind it.",
+      "none": "First every address needs its own number: `GROUP BY src_ip`."
+     }
+    }
+   ],
+   "show": ["SELECT src_ip, COUNT(*)", "FROM mail_log", "WHERE result = 'failure'", "GROUP BY src_ip", "ORDER BY COUNT(*) DESC"],
+   "found": "198.51.100.8 is the loudest, with 18 wrong passwords. 203.0.113.79 follows with 13.",
+   "reply": ["emmanuel", "18 from one address. Many people would raise the alarm now. We look at it first."]
+  },
+  {
+   "key": "phone",
+   "part": "Who is knocking?",
+   "name": "Look before you raise the alarm",
+   "idea": "read",
+   "carry": "columns",
+   "line": true,
+   "values": ["198.51.100.8"],
+   "text": "A number tells you where to look. It never tells you what happened. For that you read the lines behind it: which name, and at what times?",
+   "task": "Show the events from `198.51.100.8`. You don't have to type the address: tap it above your query. Then say what you see.",
+   "example": ["SELECT customer, phone", "FROM orders", "WHERE customer = 'Ako'"],
+   "goals": [
+    {
+     "say": "Only the events from this address are there",
+     "ids": "SELECT id FROM mail_log WHERE src_ip = '198.51.100.8'",
+     "see": ["src_ip"],
+     "hint": "Write `WHERE src_ip =`, then the address in single quotes: `'198.51.100.8'`",
+     "hints": {
+      "all": "All events are still there. Write `WHERE src_ip =`, then the address in quotes."
+     }
+    },
+    {
+     "say": "You said what it is",
+     "verdict": true,
+     "hint": "Your query is right. Now choose one of the three answers."
+    }
+   ],
+   "verdict": {
+    "ask": "What is this address?",
+    "right": 1,
+    "options": [
+     ["Somebody who guesses the password", "Look at the times. Whoever guesses wants to be quick, and tries many passwords in one minute. Here it is one every half hour, all night."],
+     ["A phone that still has an old password", ""],
+     ["Somebody who types badly", "At 00:08, 00:38, 01:08, and so on until the morning? Nobody types a password every half hour all night. That is a machine."]
+    ]
+   },
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log", "WHERE src_ip = '198.51.100.8'"],
+   "tip": {
+    "always": true,
+    "unless": "^\\s*select\\s+(\\*|[^]*?\\bprogram\\b[^]*?\\bfrom\\b)",
+    "say": "Want one more proof? Write `program` after `SELECT` as well: it says Android Mail."
+   },
+   "found": "The loudest address is harmless: a phone with an old password. It asks every half hour, all night.",
+   "reply": ["emmanuel", "I called them. S. Wirba got a new password yesterday, and the phone still has the old one. So this is a false positive. We write it down, and go on."],
+   "pro": {
+    "after": true,
+    "text": "False positives are a part of the work. Splunk asked 2,058 security leaders: 55% have to deal with too many of them.",
+    "url": "https://www.splunk.com/en_us/campaigns/state-of-security.html",
+    "source": "Splunk, State of Security 2025"
+   }
+  },
+  {
+   "key": "names",
+   "part": "Who is knocking?",
+   "name": "How many names?",
+   "idea": "distinct",
+   "carry": "order",
+   "mark": "list",
+   "game": true,
+   "ask": ["emmanuel", "Now the second one: 203.0.113.79, with 13. Is that somebody who forgot their password?"],
+   "text": "One person has one name. `COUNT(DISTINCT username)` counts every name only once, so it says how many different names an address tried.",
+   "task": "Add a third column after `COUNT(*)`: the number of different usernames. Then compare the two numbers of every address.",
+   "example": ["SELECT town, COUNT(*), COUNT(DISTINCT customer)", "FROM orders", "GROUP BY town"],
+   "goals": [
+    {
+     "say": "Every address has two numbers: failures, and different names",
+     "groups": "SELECT src_ip, COUNT(*), COUNT(DISTINCT username) FROM mail_log WHERE result = 'failure' GROUP BY src_ip",
+     "by": "src_ip",
+     "hint": "After `COUNT(*)`, write a comma and `COUNT(DISTINCT username)`.",
+     "hints": {
+      "none": "This is still a list of events. Count with `COUNT(*)`, and put the events of every address together with `GROUP BY src_ip`.",
+      "one": "This is one number for all addresses. Add a line at the end: `GROUP BY src_ip`.",
+      "bare": "Numbers, but nobody sees whose they are. Write `src_ip,` right after `SELECT`.",
+      "again": "An address stands here more than once. Group by `src_ip` alone.",
+      "all": "This counts every event. Keep the line with `WHERE`: only the failures count.",
+      "other": "Some addresses are missing, or too many. Keep the failures: `WHERE result = 'failure'`.",
+      "count": "Two numbers are asked for: `COUNT(*)` and `COUNT(DISTINCT username)`.",
+      "uncounted": "The groups are there, but nothing is counted yet. Write `COUNT(*)` after `src_ip`, with a comma between them.",
+      "more": "One column is too many here.",
+      "luck": "Let the database count: `COUNT(*)`, and `GROUP BY src_ip`.",
+      "second": "The first number is right. The second should count every name only once: `COUNT(DISTINCT username)`."
+     }
+    },
+    {
+     "say": "You said what it is",
+     "verdict": true,
+     "hint": "Your query is right. Now choose one of the three answers."
+    }
+   ],
+   "verdict": {
+    "ask": "203.0.113.79: 13 wrong passwords, 13 names. What is it?",
+    "right": 2,
+    "options": [
+     ["One person who forgot the password", "One person has one name. This address tried 13 of them."],
+     ["Somebody who tries many passwords on one account", "Then it would be one name with 13 tries. Look at the third column: 13 different names."],
+     ["Somebody who tries every account once", ""]
+    ]
+   },
+   "show": ["SELECT src_ip, COUNT(*), COUNT(DISTINCT username)", "FROM mail_log", "WHERE result = 'failure'", "GROUP BY src_ip", "ORDER BY COUNT(*) DESC"],
+   "found": "203.0.113.79 tried 13 names, each only once. This looks like password spraying.",
+   "reply": ["emmanuel", "One common password, tried on everybody. With only one try for each name, no account gets locked, and nobody notices. Well seen."],
+   "pro": {
+    "after": true,
+    "text": "Password spraying has a number in MITRE ATT&CK, the list of attack methods that security teams all over the world share: T1110.003. Write it into your ticket, and everybody knows what you mean.",
+    "url": "https://attack.mitre.org/techniques/T1110/003/",
+    "source": "MITRE ATT&CK"
+   }
+  },
+  {
+   "key": "first",
+   "part": "Did they get in?",
+   "name": "When did it begin?",
+   "idea": "limit",
+   "carry": "columns",
+   "line": true,
+   "values": ["203.0.113.79"],
+   "ask": ["kenmogne", "When did it start? To the second, please."],
+   "text": "Sorted by `time`, the earliest event stands at the top. `LIMIT 1` then keeps only the first row.",
+   "task": "Show the first event from `203.0.113.79`: only this address, sorted by `time`, and only one row.",
+   "example": ["SELECT customer, price", "FROM orders", "WHERE town = 'Buea'", "ORDER BY price", "LIMIT 1"],
+   "goals": [
+    {
+     "say": "One event is shown",
+     "rows": 1,
+     "hint": "At the end, write `LIMIT 1`.",
+     "hints": {
+      "few": "No event is left. Look at the address in your `WHERE` once more.",
+      "many": "More than one. Write `LIMIT 1`.",
+      "number": "That is the right time. Here we want to see the whole event: the columns, then `ORDER BY time` and `LIMIT 1`."
+     }
+    },
+    {
+     "say": "It is the first one from this address",
+     "ids": "SELECT id FROM mail_log WHERE src_ip = '203.0.113.79' ORDER BY time LIMIT 1",
+     "see": ["src_ip", "time"],
+     "hint": "Three lines: `WHERE src_ip = '203.0.113.79'`, then `ORDER BY time`, then `LIMIT 1`.",
+     "hints": {
+      "extra": "Keep only this address with `WHERE`, and sort by `time` before `LIMIT 1`. Without `DESC`, the earliest comes first.",
+      "luck": "The right one, but only by luck: without `ORDER BY time`, the database may show you any of them."
+     }
+    }
+   ],
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log", "WHERE src_ip = '203.0.113.79'", "ORDER BY time", "LIMIT 1"],
+   "found": "It began at 02:11:07 UTC. In Cameroon it was 03:11:07.",
+   "reply": ["asong", "Yes. The warning on my phone came a few minutes later."]
+  },
+  {
+   "key": "and",
+   "part": "Did they get in?",
+   "name": "The question that counts",
+   "idea": "and",
+   "carry": "columns",
+   "line": true,
+   "values": ["203.0.113.79"],
+   "ask": ["emmanuel", "13 doors stayed shut. But an attacker needs only one that opens."],
+   "text": "`AND` joins two conditions, and a row has to fit both. With `OR`, one of them is enough.",
+   "task": "Show what worked for `203.0.113.79`: the events from this address with the result `success`.",
+   "example": ["SELECT customer, town, price", "FROM orders", "WHERE town = 'Buea'", "  AND price < 2000"],
+   "goals": [
+    {
+     "say": "Only what worked for this address",
+     "ids": "SELECT id FROM mail_log WHERE src_ip = '203.0.113.79' AND result = 'success'",
+     "see": ["src_ip", "result"],
+     "hint": "Write `WHERE` with the address, then `AND result = 'success'`.",
+     "hints": {
+      "extra": "An event has to fit both: this address, and the result `success`. That is what `AND` does.",
+      "all": "All events are still there. Write `WHERE` with the address, then `AND result = 'success'`."
+     }
+    }
+   ],
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log", "WHERE src_ip = '203.0.113.79'", "  AND result = 'success'"],
+   "found": "They got in. At 02:16:17 one password was right, for the mailbox \"accounts\". At 02:21:44 they turned on forwarding: from then on, every mail also goes to another address.",
+   "reply": ["kenmogne", "Good that you tell me now, and not at the end. I am having the account locked. Go on: what else happened in it?"],
+   "pro": {
+    "after": true,
+    "text": "Forwarding is a known second step. The attackers go on reading, even after the password has been changed.",
+    "url": "https://attack.mitre.org/techniques/T1114/003/",
+    "source": "MITRE ATT&CK, T1114.003"
+   }
+  },
+  {
+   "key": "pivot",
+   "part": "Did they get in?",
+   "name": "Follow the account",
+   "idea": "pivot",
+   "carry": "columns",
+   "line": true,
+   "ask": ["emmanuel", "Whoever has the password can come back from anywhere. So stop following the address. Follow the account."],
+   "text": "From one clue you go on to the next: from an address to an account, from the account to other addresses. Analysts call this a **pivot**.",
+   "task": "Show everything about the username `accounts`, sorted by `time`. Then tap an event from an address that you have not met yet.",
+   "example": ["SELECT customer, price", "FROM orders", "WHERE customer = 'Ako'", "ORDER BY price"],
+   "goals": [
+    {
+     "say": "Every event of this account is there",
+     "ids": "SELECT id FROM mail_log WHERE username = 'accounts'",
+     "see": ["username"],
+     "hint": "Write `WHERE username = 'accounts'`.",
+     "hints": {
+      "all": "All events are still there. Write `WHERE username = 'accounts'`."
+     }
+    },
+    {
+     "say": "They are sorted by time",
+     "sorted": {
+      "by": "time",
+      "desc": false
+     },
+     "hint": "At the end, write `ORDER BY time`.",
+     "hints": {
+      "turned": "Now the latest stands at the top. Take `DESC` away."
+     }
+    },
+    {
+     "say": "You tapped an event from a new address",
+     "tap": "SELECT id FROM mail_log WHERE username = 'accounts' AND src_ip = '198.51.100.126'",
+     "hint": "Look down the column `src_ip` in the answer. Two addresses have a label, one has none: tap one of its events.",
+     "no": {
+      "src_ip": {
+       "192.0.2.66": "That is the office of Nkwen Traders: it has a label. Look for the address without one.",
+       "203.0.113.79": "That address you know already. Look for the one without a label."
+      }
+     }
+    }
+   ],
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log", "WHERE username = 'accounts'", "ORDER BY time"],
+   "found": "At 04:40:26 a second address, 198.51.100.126, came in with the right password at once. At 04:43:10 it exported the whole mailbox.",
+   "reply": ["emmanuel", "No wrong password at all. In the list of failures you would never have seen this address."],
+   "pro": {
+    "after": true,
+    "text": "Microsoft describes the same path in its report of 2025: attackers get in by phishing or password spraying, and then change the rules of the mailbox.",
+    "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Microsoft-Digital-Defense-Report-2025.pdf",
+    "source": "Digital Defense Report 2025 (PDF, 10 MB)"
+   }
+  },
+  {
+   "key": "in",
+   "part": "How far did it go?",
+   "name": "Both addresses in one list",
+   "idea": "in",
+   "carry": "columns",
+   "line": true,
+   "values": ["203.0.113.79", "198.51.100.126"],
+   "ask": ["kenmogne", "Give me everything that these two addresses did, in one list. I will keep it as evidence."],
+   "text": "`IN` fits when a value is one of a list. The list stands in brackets, with a comma between the values.",
+   "task": "Show the events of both addresses: `203.0.113.79` and `198.51.100.126`.",
+   "example": ["SELECT customer, town", "FROM orders", "WHERE town IN ('Buea', 'Limbe')"],
+   "goals": [
+    {
+     "say": "The events of both addresses are there, and no others",
+     "ids": "SELECT id FROM mail_log WHERE src_ip IN ('203.0.113.79', '198.51.100.126')",
+     "see": ["src_ip"],
+     "hint": "Write `WHERE src_ip IN`, then both addresses in quotes, in brackets, with a comma between them.",
+     "hints": {
+      "missing": "Both addresses belong in the list."
+     }
+    }
+   ],
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log", "WHERE src_ip IN ('203.0.113.79', '198.51.100.126')"],
+   "tip": {
+    "unless": "\\bin\\b",
+    "say": "Right. With `IN` you would write it shorter: `src_ip IN ('…', '…')`"
+   },
+   "found": "{n} events belong to the attack: 15 from the first address, and 2 from the second."
+  },
+  {
+   "key": "scope",
+   "part": "How far did it go?",
+   "name": "Only this one account?",
+   "idea": "distinct",
+   "alone": true,
+   "values": ["203.0.113.79", "198.51.100.126"],
+   "ask": ["kenmogne", "My last question before you write: which accounts did they get into? Only this one, or others too?"],
+   "text": "Analysts call this the **scope**: how far did it go? `SELECT DISTINCT` shows every value only once. The rest you have used before, so there is no example this time.",
+   "task": "Show every username that the two addresses got into, each name only once.",
+   "goals": [
+    {
+     "say": "Every account that they got into, and no other",
+     "list": [
+      "SELECT DISTINCT username FROM mail_log WHERE src_ip IN ('203.0.113.79', '198.51.100.126') AND result = 'success'",
+      "SELECT DISTINCT username FROM mail_log WHERE src_ip IN ('203.0.113.79', '198.51.100.126') AND result = 'success' AND action = 'login'"
+     ],
+     "hint": "Write `SELECT DISTINCT username`, then the two addresses with `IN`, then `AND result = 'success'`.",
+     "hints": {
+      "again": "The same name comes again and again. Write `DISTINCT` right after `SELECT`.",
+      "cols": "Only the column `username` is asked for.",
+      "other": "These are not the accounts they got into. Two conditions: one of the two addresses, and the result `success`.",
+      "luck": "Right for this night only. Say in `WHERE` what you look for: the two addresses, and the result."
+     }
+    }
+   ],
+   "show": ["SELECT DISTINCT username", "FROM mail_log", "WHERE src_ip IN ('203.0.113.79', '198.51.100.126')", "  AND result = 'success'"],
+   "found": "They got into one mailbox: \"accounts\". The other 13 stayed shut.",
+   "reply": ["asong", "Only one? That is a relief. Thank you."]
+  },
+  {
+   "key": "message",
+   "part": "How far did it go?",
+   "name": "Write the ticket",
+   "idea": "tell",
+   "kind": "message",
+   "alone": true,
+   "to": "kenmogne",
+   "ask": ["kenmogne", "I know the pieces now. Mr. Asong and the night shift do not. Write it so that somebody who was not here can act on it."],
+   "text": "A ticket on the Watch Floor has four parts, always in the same order. Whoever reads it should not have to ask you anything. Write what the log shows. Who it was, it can't show.",
+   "task": "Fill in the four parts. One or two sentences are enough for each.",
+   "start": "What I did: \nWhat I found: \nWhat it means: \nWhat I'd do next: ",
+   "parts": ["What I did", "What I found", "What it means", "What I'd do next"],
+   "goals": [
+    {
+     "say": "All four parts are filled in",
+     "filled": true,
+     "hint": "The part \"{got}\" is still open. Write a sentence behind it, and keep the four headings."
+    },
+    {
+     "say": "It names the account that was opened",
+     "find": "\\baccounts\\b",
+     "hint": "Name the account. It is in the list \"What you know so far\"."
+    },
+    {
+     "say": "It gives both addresses",
+     "find": ["203\\.0\\.113\\.79", "198\\.51\\.100\\.126"],
+     "hint": "Give both addresses, so that they can be blocked: 203.0.113.79 and 198.51.100.126."
+    },
+    {
+     "say": "It says when it began, and in which time zone",
+     "find": ["\\b0?[23] ?[:h.] ?11\\b", "\\b(utc|gmt|wat|cameroon\\w*|local time|douala|bamenda)\\b"],
+     "hint": "Write the time with its zone: 02:11 UTC, or 03:11 in Cameroon."
+    },
+    {
+     "say": "It says what they did in the mailbox",
+     "find": ["\\bforward\\w*", "\\b(export\\w*|cop(y|ied|ies)|download\\w*)\\b"],
+     "hint": "They did two things after they got in, one at 02:21 and one at 04:43. Write both."
+    },
+    {
+     "say": "The last part changes the password, and turns the forwarding off",
+     "part": 3,
+     "find": ["\\bpassword", "\\bforward\\w*"],
+     "hint": "In the part \"What I'd do next\": a new password, and the forwarding turned off. If one of them is forgotten, they stay in."
+    },
+    {
+     "say": "It does not guess who it was",
+     "not": "\\b(russia\\w*|china|chinese|nigeria\\w*|ghana\\w*|korea\\w*|iran\\w*|insiders?|employees? did|wirba|anonymous)\\b",
+     "hint": "Leave out \"{got}\". The log shows addresses, not people.",
+     "hints": {
+      "none": "Fill in the four parts first."
+     }
+    }
+   ],
+   "show": [
+    "What I did: I searched last night's log of the mail server with SQL, from 00:08 to 08:38 UTC.",
+    "What I found: 203.0.113.79 tried 14 accounts, one try each, from 02:11 UTC (03:11 in Cameroon). At 02:16 it got into the mailbox accounts and turned on forwarding. At 04:40 198.51.100.126 logged in with the right password and exported the mailbox.",
+    "What it means: The mails of one account were copied. The other 13 accounts stayed shut.",
+    "What I'd do next: Give accounts a new password, turn the forwarding off, block both addresses, and ask for a second proof at every login (MFA)."
+   ],
+   "reply": ["kenmogne", "What, when, how far, and what to do now. I can act on this without asking you anything. Good work, {name}."],
+   "pro": {
+    "text": "Why MFA belongs in this ticket: Microsoft writes that it can block over 99% of the attacks on accounts.",
+    "url": "https://blogs.microsoft.com/on-the-issues/2025/10/16/mddr-2025/",
+    "source": "Microsoft Digital Defense Report 2025"
+   }
+  }
+ ],
+ "more": [
+  {
+   "key": "more-select",
+   "idea": "select",
+   "name": "Two columns",
+   "task": "Show only the `username` and the `program` of every event.",
+   "goals": [
+    {
+     "say": "Only these two columns are there",
+     "cols": ["username", "program"],
+     "only": true,
+     "hint": "Write both names after `SELECT`, with a comma between them."
+    },
+    {
+     "say": "All 57 events are there",
+     "ids": "SELECT id FROM mail_log",
+     "see": ["time"],
+     "hint": "All events should stay."
+    }
+   ],
+   "show": ["SELECT username, program", "FROM mail_log"]
+  },
+  {
+   "key": "more-text",
+   "idea": "text",
+   "name": "Who logged out?",
+   "task": "Show the events where `action` is `logout`.",
+   "goals": [
+    {
+     "say": "The right events are there, and no others",
+     "ids": "SELECT id FROM mail_log WHERE action = 'logout'",
+     "see": ["action"],
+     "hint": "Write `WHERE action =`, then the text in single quotes."
+    }
+   ],
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log", "WHERE action = 'logout'"]
+  },
+  {
+   "key": "more-count",
+   "idea": "count",
+   "name": "Count what worked",
+   "task": "How many events have the result `success`? One number.",
+   "goals": [
+    {
+     "say": "One number: how many events worked",
+     "value": "SELECT COUNT(*) FROM mail_log WHERE result = 'success'",
+     "agg": "count",
+     "hint": "Write `SELECT COUNT(*)`, then `FROM mail_log`, then the condition."
+    }
+   ],
+   "show": ["SELECT COUNT(*)", "FROM mail_log", "WHERE result = 'success'"]
+  },
+  {
+   "key": "more-group",
+   "idea": "group",
+   "name": "Which programs?",
+   "task": "Count the events of every `program`.",
+   "goals": [
+    {
+     "say": "Every program is there once, with its number of events",
+     "groups": "SELECT program, COUNT(*) FROM mail_log GROUP BY program",
+     "by": "program",
+     "hint": "Write `SELECT program, COUNT(*)`, then `FROM mail_log`, then `GROUP BY program`.",
+     "hints": {
+      "one": "This is one number for all. Add `GROUP BY program`.",
+      "bare": "Write `program,` right after `SELECT`, so that you see whose number it is.",
+      "other": "All events count here: take the `WHERE` away."
+     }
+    }
+   ],
+   "show": ["SELECT program, COUNT(*)", "FROM mail_log", "GROUP BY program"]
+  },
+  {
+   "key": "more-order",
+   "idea": "order",
+   "name": "The latest first",
+   "task": "Show all events, the latest at the top.",
+   "goals": [
+    {
+     "say": "All 57 events are there",
+     "ids": "SELECT id FROM mail_log",
+     "see": ["time"],
+     "hint": "All events should stay."
+    },
+    {
+     "say": "The latest event stands at the top",
+     "sorted": {
+      "by": "time",
+      "desc": true
+     },
+     "hint": "Write `ORDER BY time DESC`.",
+     "hints": {
+      "turned": "Now the earliest stands at the top. Write `DESC` behind `time`."
+     }
+    }
+   ],
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log", "ORDER BY time DESC"]
+  },
+  {
+   "key": "more-read",
+   "idea": "read",
+   "name": "Another failure",
+   "task": "Show the events of `g.tanyi` from the office, `192.0.2.66`. Then say what you see.",
+   "goals": [
+    {
+     "say": "The right events are there, and no others",
+     "ids": "SELECT id FROM mail_log WHERE username = 'g.tanyi' AND src_ip = '192.0.2.66'",
+     "see": ["username", "src_ip"],
+     "hint": "Two conditions, and both have to fit: the username, and the address. Join them with `AND`."
+    },
+    {
+     "say": "You said what it is",
+     "verdict": true,
+     "hint": "Your query is right. Now choose one of the three answers."
+    }
+   ],
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log", "WHERE username = 'g.tanyi'", "  AND src_ip = '192.0.2.66'"],
+   "values": ["192.0.2.66"],
+   "verdict": {
+    "ask": "One failure, and 29 seconds later a success. What is it?",
+    "right": 0,
+    "options": [
+     ["A typing mistake", ""],
+     ["A break-in", "One mistake from the own office, and the right password half a minute later: that happens to everybody."],
+     ["A phone with an old password", "That would go on and on. Here the second try worked."]
+    ]
+   }
+  },
+  {
+   "key": "more-distinct",
+   "idea": "distinct",
+   "name": "What can happen?",
+   "task": "Show every `action` that is in the log, each only once.",
+   "goals": [
+    {
+     "say": "Every action is there, and only once",
+     "list": "SELECT DISTINCT action FROM mail_log",
+     "hint": "Write `SELECT DISTINCT`, then the column.",
+     "hints": {
+      "again": "The same words come again and again. Write `DISTINCT` right after `SELECT`.",
+      "cols": "Only the column `action` is asked for."
+     }
+    }
+   ],
+   "show": ["SELECT DISTINCT action", "FROM mail_log"]
+  },
+  {
+   "key": "more-limit",
+   "idea": "limit",
+   "name": "The last three",
+   "task": "Show the last three events of the log, the latest at the top.",
+   "goals": [
+    {
+     "say": "Three events are shown",
+     "rows": 3,
+     "hint": "At the end, write `LIMIT 3`."
+    },
+    {
+     "say": "They are the last three",
+     "ids": "SELECT id FROM mail_log ORDER BY time DESC LIMIT 3",
+     "see": ["time"],
+     "hint": "Sort by `time` with `DESC`, then `LIMIT 3`."
+    }
+   ],
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log", "ORDER BY time DESC", "LIMIT 3"]
+  },
+  {
+   "key": "more-and",
+   "idea": "and",
+   "name": "Mistakes in the office",
+   "task": "Show the failures from the office: the address `192.0.2.66`, with the result `failure`.",
+   "goals": [
+    {
+     "say": "The right events are there, and no others",
+     "ids": "SELECT id FROM mail_log WHERE src_ip = '192.0.2.66' AND result = 'failure'",
+     "see": ["src_ip", "result"],
+     "hint": "Two conditions, and both have to fit: join them with `AND`."
+    }
+   ],
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log", "WHERE src_ip = '192.0.2.66'", "  AND result = 'failure'"],
+   "values": ["192.0.2.66"]
+  },
+  {
+   "key": "more-pivot",
+   "idea": "pivot",
+   "name": "Follow another account",
+   "task": "Follow the account `p.enow`: show all its events, sorted by `time`.",
+   "goals": [
+    {
+     "say": "Every event of this account is there",
+     "ids": "SELECT id FROM mail_log WHERE username = 'p.enow'",
+     "see": ["username"],
+     "hint": "Write `WHERE username = 'p.enow'`."
+    },
+    {
+     "say": "They are sorted by time",
+     "sorted": {
+      "by": "time",
+      "desc": false
+     },
+     "hint": "At the end, write `ORDER BY time`."
+    }
+   ],
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log", "WHERE username = 'p.enow'", "ORDER BY time"]
+  },
+  {
+   "key": "more-in",
+   "idea": "in",
+   "name": "After the login",
+   "task": "Show the events where `action` is `forward` or `export`.",
+   "goals": [
+    {
+     "say": "The right events are there, and no others",
+     "ids": "SELECT id FROM mail_log WHERE action IN ('forward', 'export')",
+     "see": ["action"],
+     "hint": "Write `WHERE action IN`, then both texts in quotes, in brackets, with a comma between them."
+    }
+   ],
+   "show": ["SELECT time, username, src_ip, action, result", "FROM mail_log", "WHERE action IN ('forward', 'export')"]
+  }
+ ],
+ "game": {
+  "kind": "log",
+  "name": "Which line is suspicious?",
+  "says": "You see a few lines from a log. One of them needs a closer look: tap it.",
+  "ask": "Which line is suspicious?",
+  "rounds": 5,
+  "pool": [
+   {
+    "idea": "after",
+    "says": "One account, one address, and then the staff in the morning.",
+    "lines": [
+     ["03:02:10", "orders", "unknown", "failure"],
+     ["03:02:12", "orders", "unknown", "failure"],
+     ["03:02:14", "orders", "unknown", "success"],
+     ["07:31:05", "orders", "office", "success"]
+    ],
+    "bad": 2,
+    "why": "Two failures, and then a success from the same unknown address: the guess was right. From this moment on, somebody is in."
+   },
+   {
+    "idea": "place",
+    "says": "One person, one morning.",
+    "lines": [
+     ["07:58", "b.asong", "Bamenda", "success"],
+     ["08:06", "b.asong", "Oslo", "success"],
+     ["08:31", "b.asong", "Bamenda", "success"],
+     ["09:12", "b.asong", "Bamenda", "success"]
+    ],
+    "bad": 1,
+    "why": "Nobody is in Bamenda at 07:58 and in Oslo 8 minutes later. It can have a harmless reason, like a VPN. So you ask, but you do ask."
+   },
+   {
+    "idea": "names",
+    "says": "Four addresses, with how often they tried in one night.",
+    "lines": [
+     ["office", "40 tries", "12 names"],
+     ["at home", "6 tries", "1 name"],
+     ["unknown", "30 tries", "30 names"],
+     ["on the road", "3 tries", "1 name"]
+    ],
+    "bad": 2,
+    "why": "30 names with one try each: that is no person at a keyboard. It looks like password spraying."
+   },
+   {
+    "idea": "mail",
+    "says": "What one account did on a Tuesday morning.",
+    "lines": [
+     ["08:02", "login", "office"],
+     ["08:04", "read 3 mails", "office"],
+     ["08:15", "forward all mail", "to an address outside"],
+     ["08:20", "send 1 mail", "office"]
+    ],
+    "bad": 2,
+    "why": "Every mail now leaves the company, without anybody seeing it. Even if it was a member of staff: somebody has to ask why."
+   },
+   {
+    "idea": "hour",
+    "says": "The shop is open from 07:00 to 19:00. Nobody works at night.",
+    "lines": [
+     ["06:58", "p.enow", "office", "success"],
+     ["12:31", "p.enow", "office", "success"],
+     ["18:55", "p.enow", "office", "success"],
+     ["02:47", "p.enow", "unknown", "success"]
+    ],
+    "bad": 3,
+    "why": "At 02:47 nobody is in the shop, and the address is unknown too. The password was right, so no alarm rang."
+   },
+   {
+    "idea": "machine",
+    "says": "The staff use Outlook and Chrome.",
+    "lines": [
+     ["09:14", "l.fon", "Outlook", "success"],
+     ["09:20", "info", "Chrome", "success"],
+     ["09:21", "orders", "python-requests", "success"],
+     ["09:40", "sales", "Outlook", "success"]
+    ],
+    "bad": 2,
+    "why": "python-requests is no mail program. A script logged into this mailbox, and somebody has to know which one."
+   },
+   {
+    "idea": "names",
+    "says": "Nkwen Traders has the accounts info, orders, sales and p.enow.",
+    "lines": [
+     ["11:02", "orders", "office", "failure"],
+     ["11:02", "orders", "office", "success"],
+     ["11:07", "test", "unknown", "failure"],
+     ["11:15", "p.enow", "office", "success"]
+    ],
+    "bad": 2,
+    "why": "There is no account called test. Whoever tries it is guessing names that many companies have."
+   },
+   {
+    "idea": "machine",
+    "says": "Wrong passwords, and how long it took.",
+    "lines": [
+     ["g.tanyi", "2 tries", "25 seconds"],
+     ["r.kenfack", "1 try", "1 second"],
+     ["orders", "60 tries", "30 seconds"],
+     ["l.fon", "3 tries", "50 seconds"]
+    ],
+    "bad": 2,
+    "why": "60 tries in 30 seconds are two passwords every second. No hand types that fast: it is a program."
+   },
+   {
+    "idea": "after",
+    "says": "p.enow got a new password at 10:00.",
+    "lines": [
+     ["10:05", "p.enow", "office", "success"],
+     ["10:20", "p.enow", "own phone", "failure"],
+     ["10:26", "p.enow", "own phone", "success"],
+     ["23:10", "p.enow", "unknown", "success"]
+    ],
+    "bad": 3,
+    "why": "Whoever came in at 23:10 knows the new password too. The failure at 10:20 is harmless: the phone still had the old one."
+   },
+   {
+    "idea": "mail",
+    "says": "How much left the mail server, and when.",
+    "lines": [
+     ["09:10", "sales", "2 MB"],
+     ["11:45", "info", "4 MB"],
+     ["04:43", "accounts", "2,400 MB"],
+     ["16:20", "orders", "1 MB"]
+    ],
+    "bad": 2,
+    "why": "2,400 MB are not one mail. That is a whole mailbox, and it left in the middle of the night."
+   },
+   {
+    "idea": "machine",
+    "says": "What an administrator did this week.",
+    "lines": [
+     ["Mon 09:01", "new account for n.achu"],
+     ["Tue 14:20", "update installed"],
+     ["Wed 02:55", "log deleted"],
+     ["Thu 10:10", "password of l.fon changed"]
+    ],
+    "bad": 2,
+    "why": "Whoever deletes a log may want to hide what was in it. That is why good teams keep a copy on another machine."
+   },
+   {
+    "idea": "time",
+    "says": "The office closes at 19:00, Cameroon time. This log is in UTC.",
+    "lines": [
+     ["16:05 UTC", "sales", "office", "success"],
+     ["17:40 UTC", "info", "office", "success"],
+     ["17:55 UTC", "orders", "office", "success"],
+     ["18:20 UTC", "orders", "office", "success"]
+    ],
+    "bad": 3,
+    "why": "Cameroon is one hour ahead of UTC: 18:20 UTC is 19:20 there. The office was closed already."
+   }
+  ]
+ },
+ "end": {
+  "title": "The case is written up",
+  "says": "You found out what happened, how far it went, and what has to be done now. Who it was, no log can tell you, and you said so.",
+  "next": "Now the real job: a whole day of the firewall of a bank, in the Log Lab. You know the words you need. Three things are new there: thousands of rows, a time with the date in it, like '2026-11-12T14:30:00Z', and port numbers."
+ }
+}
