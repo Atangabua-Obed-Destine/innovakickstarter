@@ -1,6 +1,6 @@
 @once
 <style>
-    .readiness-md { color: var(--ink-2, #d4d4dc); line-height: 1.65; }
+    .readiness-md { color: var(--ink-2, #d1d5dc); line-height: 1.65; }
     .readiness-md h1, .readiness-md h2, .readiness-md h3 { color: var(--ink, #fff); font-weight: 600; margin: 1.2rem 0 .5rem; }
     .readiness-md h2 { font-size: 1.15rem; } .readiness-md h3 { font-size: 1.02rem; }
     .readiness-md p { margin: .6rem 0; }

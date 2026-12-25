@@ -10,24 +10,24 @@
 
 html { color-scheme: light; }
 :root {
-    --canvas: #fff; --subtle: #f4f3f8; --muted: #faf9fd;
-    --line: #e8e5f0; --line-2: #d8d3e4; --line-3: #bbb5c9;
-    --ink: #0d0a14; --ink-2: #5c566b;
-    --brand: #6d28d9; --brand-2: #5b21b6; --brand-soft: #ede9fe;
-    --violet: #7c3aed; --lilac: #c4a7ff; --sky: #0ea5e9; --sky-2: #7dd3fc; --pink: #ff80c8;
-    --green: #10b981; --amber: #f59e0b; --amber-2: #fcd34d; --deep: #3b0f86;
+    --canvas: #fff; --subtle: #f2f4f8; --muted: #f8fafd;
+    --line: #e2e7f1; --line-2: #cfd6e6; --line-3: #b0b9cb;
+    --ink: #080c15; --ink-2: #515a6d;
+    --brand: #0b3b8f; --brand-2: #07286b; --brand-soft: #e3edff;
+    --blue: #1b5fb4; --blue-2: #8fb5f0; --sky: #0ea5e9; --sky-2: #7dd3fc; --peach: #ff9a4d; --hot: #f7650c;
+    --green: #10b981; --amber: #f59e0b; --amber-2: #fcd34d; --deep: #00145c;
     --ease: cubic-bezier(.16, 1, .3, 1);
     --gut: clamp(20px, calc((100vw - 768px) / 4), 128px);
     --sans: 'Mona Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
     --mono: 'Monaspace Neon', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 /* One colour per track. --c paints shapes, --t is the readable text version. */
-.tone-se { --c: #7c3aed; --t: #6d28d9; }
+.tone-se { --c: #1b5fb4; --t: #0b3b8f; }
 .tone-ds { --c: #0ea5e9; --t: #0369a1; }
 .tone-cy { --c: #10b981; --t: #047857; }
 .tone-cl { --c: #f59e0b; --t: #92400e; }
-.tone-pk { --c: #ec4899; --t: #be185d; }
-.tone-in { --c: #4f46e5; --t: #4338ca; }
+.tone-pk { --c: #f7650c; --t: #b3430a; }
+.tone-in { --c: #0b3b8f; --t: #0b3b8f; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -57,10 +57,10 @@ h1, h2, h3 { text-wrap: balance; }
 .btn--s { min-height: 36px; padding: 6px 14px; }
 .btn--main { background: var(--brand); color: #fff; }
 .btn--main:hover { background: var(--brand-2); }
-.btn--soft { background: rgba(13, 10, 20, .055); border-color: rgba(13, 10, 20, .07); }
-.btn--soft:hover { background: rgba(13, 10, 20, .1); }
+.btn--soft { background: rgba(8, 12, 21, .055); border-color: rgba(8, 12, 21, .07); }
+.btn--soft:hover { background: rgba(8, 12, 21, .1); }
 .btn--ink { background: var(--ink); color: #fff; }
-.btn--ink:hover { background: #2a2338; }
+.btn--ink:hover { background: #1e273a; }
 .btns { display: flex; flex-wrap: wrap; gap: 12px 16px; justify-content: center; }
 
 /* ---------- Brand ---------- */

@@ -181,7 +181,7 @@ const cheer = (el, spread = 70) => {
         fire = sheet.fire; box = sheet.getBoundingClientRect();
     }
     const r = el.getBoundingClientRect();
-    fire({ particleCount: 60, spread, startVelocity: 26, scalar: .8, ticks: 120, colors: ['#7c3aed', '#c4a7ff', '#0ea5e9', '#ff80c8', '#10b981', '#f59e0b'], origin: { x: (r.left + r.width / 2 - box.left) / box.width, y: (r.top + r.height / 2 - box.top) / box.height } });
+    fire({ particleCount: 60, spread, startVelocity: 26, scalar: .8, ticks: 120, colors: ['#1b5fb4', '#8fb5f0', '#0ea5e9', '#ff9a4d', '#10b981', '#f59e0b'], origin: { x: (r.left + r.width / 2 - box.left) / box.width, y: (r.top + r.height / 2 - box.top) / box.height } });
 };
 $$('[data-kick-says]').forEach((b) => {
     const lines = JSON.parse(b.dataset.kickSays), body = $('span', b), kick = $('.kick', b);

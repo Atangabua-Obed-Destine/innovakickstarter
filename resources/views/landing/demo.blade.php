@@ -127,7 +127,7 @@
                                 <div class="card tone-se" data-at="1900">
                                     <div class="card__h">Attestation</div>
                                     <div style="padding:14px;display:grid;gap:10px;justify-items:start">
-                                        <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" fill="#0d0a14"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z" fill-rule="evenodd"/><path d="M9 0h1v2H9zM11 1h2v1h-2zM8 3h2v1H8zM11 4h1v3h-1zM9 6h1v1H9zM8 8h3v1H8zM0 9h2v1H0zM3 8h2v2H3zM6 10h2v1H6zM12 9h2v2h-2zM16 8h1v2h-1zM18 9h3v1h-3zM9 11h2v2H9zM13 12h3v1h-3zM17 12h2v2h-2zM8 14h1v3H8zM10 15h3v1h-3zM14 15h2v2h-2zM18 16h3v1h-3zM9 18h2v1H9zM12 18h1v3h-1zM15 19h3v2h-3zM19 18h2v1h-2z"/></svg>
+                                        <svg class="qr" viewBox="0 0 21 21" shape-rendering="crispEdges" fill="#080c15"><path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z" fill-rule="evenodd"/><path d="M9 0h1v2H9zM11 1h2v1h-2zM8 3h2v1H8zM11 4h1v3h-1zM9 6h1v1H9zM8 8h3v1H8zM0 9h2v1H0zM3 8h2v2H3zM6 10h2v1H6zM12 9h2v2h-2zM16 8h1v2h-1zM18 9h3v1h-3zM9 11h2v2H9zM13 12h3v1h-3zM17 12h2v2h-2zM8 14h1v3H8zM10 15h3v1h-3zM14 15h2v2h-2zM18 16h3v1h-3zM9 18h2v1H9zM12 18h1v3h-1zM15 19h3v2h-3zM19 18h2v1h-2z"/></svg>
                                         <span>In English and French. Anyone can check it online.</span>
                                         <span class="tag tone-cy" data-at="3600">Checked: genuine</span>
                                     </div>

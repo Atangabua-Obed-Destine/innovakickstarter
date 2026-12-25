@@ -220,7 +220,7 @@
                         @if($activity->user->avatar ?? false)
                             <img src="{{ $activity->user->avatar }}" alt="{{ $activity->user->name }}" class="w-16 h-16 rounded-full object-cover">
                         @else
-                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white text-xl font-bold">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary-600 to-primary-800 flex items-center justify-center text-white text-xl font-bold">
                                 {{ strtoupper(substr($activity->user->name ?? 'U', 0, 1)) }}
                             </div>
                         @endif

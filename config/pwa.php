@@ -14,7 +14,7 @@ return [
 
     'name' => 'IKS Career Capital',
     'short_name' => 'IKS',
-    'theme_color' => '#08070d',
+    'theme_color' => '#06080d',
 
     // The admins' own app, once they have an address of their own (config/portals.php).
     'admin' => ['name' => 'IKS Admin', 'short_name' => 'IKS Admin'],

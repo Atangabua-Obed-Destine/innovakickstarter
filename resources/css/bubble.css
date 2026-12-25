@@ -6,7 +6,7 @@
 .kb, .kb-panel {
     --k-bg: var(--panel, #131c2f); --k-2: var(--panel-2, #1e293b); --k-line: var(--line, #2b384e); --k-line-2: var(--line-2, #475569);
     --k-ink: var(--ink, #f1f5f9); --k-ink-2: var(--ink-2, #cbd5e1); --k-ink-3: var(--ink-3, #94a3b8);
-    --k-link: var(--link, #c4b5fd); --k-brand: var(--brand, #7c3aed); --k-soft: var(--soft, rgba(139, 92, 246, .18));
+    --k-link: var(--link, #a9c6f5); --k-brand: var(--brand, #1b5fb4); --k-soft: var(--soft, rgba(59, 122, 217, .18));
     --k-ok: var(--ok, #3fb950); --k-ok-bg: var(--ok-bg, rgba(63, 185, 80, .14)); --k-warn: var(--warn, #e3a93b); --k-warn-bg: var(--warn-bg, rgba(227, 169, 59, .13)); --k-bad: var(--bad, #ff7b72);
     --k-shade: var(--shade, 0 16px 48px rgba(0, 0, 0, .5), 0 0 0 1px var(--k-line-2)); --k-ease: cubic-bezier(.16, 1, .3, 1);
     color: var(--k-ink);
@@ -19,7 +19,7 @@
 /* ---------- The button ---------- */
 .kb { position: fixed; z-index: 45; width: 58px; height: 58px; transition: left .45s var(--k-ease), top .45s var(--k-ease), opacity .2s; }
 .kb.is-drag { transition: none; }
-.kb__btn { position: relative; display: block; width: 58px; height: 58px; border-radius: 50%; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; background: var(--k-bg); box-shadow: 0 8px 26px rgba(10, 4, 30, .38), 0 0 0 1px var(--k-line-2); transition: transform .25s var(--k-ease); }
+.kb__btn { position: relative; display: block; width: 58px; height: 58px; border-radius: 50%; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; background: var(--k-bg); box-shadow: 0 8px 26px rgba(0, 8, 30, .38), 0 0 0 1px var(--k-line-2); transition: transform .25s var(--k-ease); }
 @media (hover: hover) { .kb__btn:hover { transform: scale(1.06); } } .kb__btn:active { transform: scale(.96); } .kb.is-drag .kb__btn { transform: scale(1.1); cursor: grabbing; }
 .kb__btn:focus-visible { outline: 3px solid var(--k-link); outline-offset: 3px; }
 .kb__ring { position: absolute; inset: 0; border-radius: 50%; }
@@ -50,7 +50,7 @@ body:has(.kb) .main__in { padding-bottom: 104px; } body:has(.kb) .main-content {
 /* ---------- The panel: a card on computers, a sheet from below on phones ---------- */
 .kb-panel { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; z-index: 46; width: 396px; max-width: calc(100vw - 24px); max-height: min(660px, calc(100vh - 104px)); border-radius: 18px; background: var(--k-bg); box-shadow: var(--k-shade); overflow: hidden; font-size: 15px; line-height: 1.5; text-align: left; }
 .kb-panel[open] { display: flex; flex-direction: column; animation: kb-in .32s var(--k-ease); }
-.kb-panel::backdrop { background: rgba(5, 3, 10, .6); }
+.kb-panel::backdrop { background: rgba(2, 4, 11, .6); }
 .kb-panel :is(a, button, input, textarea):focus-visible { outline: 2px solid var(--k-link); outline-offset: 2px; }
 .kb-panel :is(button, a) { -webkit-tap-highlight-color: transparent; }
 .kb-panel button { cursor: pointer; }
@@ -81,7 +81,7 @@ body:has(.kb) .main__in { padding-bottom: 104px; } body:has(.kb) .main-content {
 
 .kb-task > * { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 18px; text-align: left; transition: background-color .15s; } @media (hover: hover) { .kb-task > :hover { background: var(--k-2); } }
 .kb-task .kb-t b { font-weight: 560; } .kb-task .kb-t small { display: block; font-size: 13px; color: var(--k-ink-3); } .kb-task .i { color: var(--k-ink-3); }
-.kb-tick { flex: none; width: 20px; height: 20px; margin: 0 7px; border-radius: 50%; border: 2px solid var(--k-line-2); display: grid; place-items: center; } .is-done .kb-tick { border-color: transparent; background: #7c3aed; } .is-done .kb-tick .i { width: 12px; height: 12px; --sw: 3; color: #fff; } .is-done .kb-t b { color: var(--k-ink-3); font-weight: 460; }
+.kb-tick { flex: none; width: 20px; height: 20px; margin: 0 7px; border-radius: 50%; border: 2px solid var(--k-line-2); display: grid; place-items: center; } .is-done .kb-tick { border-color: transparent; background: #1b5fb4; } .is-done .kb-tick .i { width: 12px; height: 12px; --sw: 3; color: #fff; } .is-done .kb-t b { color: var(--k-ink-3); font-weight: 460; }
 
 .kb-pulse { padding: 12px 18px 0; font-size: 14px; color: var(--k-ink-2); }
 .kb-here { padding-top: 12px; } .kb-here > div { display: flex; gap: 4px; padding: 4px 12px 2px; overflow-x: auto; scrollbar-width: none; }

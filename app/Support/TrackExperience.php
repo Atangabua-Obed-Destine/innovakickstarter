@@ -157,6 +157,6 @@ class TrackExperience
     {
         $c = $this->config['theme']['500'] ?? null;
 
-        return is_string($c) && preg_match('/^#[0-9a-fA-F]{6}$/', $c) ? $c : '#8b5cf6';
+        return is_string($c) && preg_match('/^#[0-9a-fA-F]{6}$/', $c) ? $c : '#1b5fb4';
     }
 }

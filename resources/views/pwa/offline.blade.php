@@ -9,15 +9,15 @@
     <title>No connection - {{ $pwa['name'] }}</title>
     <style>
         * { box-sizing: border-box; }
-        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #0c0a12; color: #b9b3c9;
+        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #080b12; color: #adb7cb;
             font: 16px/1.55 Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-        main { width: 100%; max-width: 440px; background: #14111c; border: 1px solid #2a2438; border-radius: 16px; padding: 30px 24px; text-align: center; }
+        main { width: 100%; max-width: 440px; background: #0e131d; border: 1px solid #1f283a; border-radius: 16px; padding: 30px 24px; text-align: center; }
         img { width: 64px; height: 64px; border-radius: 16px; }
-        h1 { color: #f3f0fa; font-weight: 600; font-size: 1.35rem; margin: 16px 0 8px; }
+        h1 { color: #edf2fb; font-weight: 600; font-size: 1.35rem; margin: 16px 0 8px; }
         p { margin: 0 0 14px; }
-        button { width: 100%; min-height: 48px; border: 0; border-radius: 8px; background: #7c3aed; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-        button:focus-visible { outline: 3px solid #c4b5fd; outline-offset: 2px; }
-        .status { color: #8d86a0; font-size: .9rem; margin: 14px 0 0; }
+        button { width: 100%; min-height: 48px; border: 0; border-radius: 8px; background: #1b5fb4; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+        button:focus-visible { outline: 3px solid #a9c6f5; outline-offset: 2px; }
+        .status { color: #7f8ba2; font-size: .9rem; margin: 14px 0 0; }
     </style>
 </head>
 <body>

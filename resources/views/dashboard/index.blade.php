@@ -126,7 +126,7 @@
         @endif
 
         @if($pod)
-            <a class="box row row--box" href="{{ route('mentorship-pod.show') }}"><span class="face face--l" style="background:{{ $pod->color ?? 'var(--violet)' }};font-size:20px" aria-hidden="true">{{ $pod->emoji ?? '🫂' }}</span><span><b>{{ $pod->display_name }}</b><small>{{ $pod->active_member_count }} members, led by {{ $pod->isLead($user) ? 'you' : $pod->lead?->first_name }}</small></span><span class="end">@include('portal.i', ['i' => 'right'])</span></a>
+            <a class="box row row--box" href="{{ route('mentorship-pod.show') }}"><span class="face face--l" style="background:{{ $pod->color ?? 'var(--blue)' }};font-size:20px" aria-hidden="true">{{ $pod->emoji ?? '🫂' }}</span><span><b>{{ $pod->display_name }}</b><small>{{ $pod->active_member_count }} members, led by {{ $pod->isLead($user) ? 'you' : $pod->lead?->first_name }}</small></span><span class="end">@include('portal.i', ['i' => 'right'])</span></a>
         @endif
 
         @if($internship && $internship->approved_start_date && $internship->approved_end_date && !$internship->is_expired)

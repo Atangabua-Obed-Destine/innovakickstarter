@@ -147,13 +147,13 @@
         </div>
         <div class="kick__rise" data-in>
             <svg class="burst" viewBox="0 0 230 144" aria-hidden="true">
-                <rect x="14" y="24" width="10" height="10" fill="#c4a7ff" style="--x:14px;--y:7px;--d:.36s"/><rect x="38" y="42" width="10" height="10" fill="#f59e0b" style="--x:13px;--y:3px;--d:.12s"/><rect x="24" y="62" width="10" height="10" fill="#10b981" style="--x:15px;--y:0px;--d:.48s"/>
-                <rect x="180" y="36" width="10" height="10" fill="#7c3aed" style="--x:-14px;--y:3px;--d:.18s"/><rect x="194" y="58" width="10" height="10" fill="#0ea5e9" style="--x:-12px;--y:-5px;--d:.3s"/><rect x="212" y="26" width="10" height="10" fill="#ff80c8" style="--x:-13px;--y:6px;--d:.6s"/>
+                <rect x="14" y="24" width="10" height="10" fill="#8fb5f0" style="--x:14px;--y:7px;--d:.36s"/><rect x="38" y="42" width="10" height="10" fill="#f59e0b" style="--x:13px;--y:3px;--d:.12s"/><rect x="24" y="62" width="10" height="10" fill="#10b981" style="--x:15px;--y:0px;--d:.48s"/>
+                <rect x="180" y="36" width="10" height="10" fill="#1b5fb4" style="--x:-14px;--y:3px;--d:.18s"/><rect x="194" y="58" width="10" height="10" fill="#0ea5e9" style="--x:-12px;--y:-5px;--d:.3s"/><rect x="212" y="26" width="10" height="10" fill="#ff9a4d" style="--x:-13px;--y:6px;--d:.6s"/>
             </svg>
             <div class="kick__clip"><div>@include('landing.kick', ['id' => 'k1'])</div></div>
         </div>
     </div>
-    @include('landing.stripe', ['colours' => ['#7c3aed', '#f59e0b', '#0ea5e9', '#c4a7ff', '#ff80c8', '#10b981']])
+    @include('landing.stripe', ['colours' => ['#1b5fb4', '#f59e0b', '#0ea5e9', '#8fb5f0', '#ff9a4d', '#10b981']])
 </section>
 
 {{-- ================= DEMO ================= --}}
@@ -234,7 +234,7 @@
             </article>
         @endforeach
     </div>
-    @include('landing.stripe', ['colours' => ['#c4a7ff', '#ff80c8', '#7dd3fc', '#10b981', '#7dd3fc', '#3b0f86']])
+    @include('landing.stripe', ['colours' => ['#8fb5f0', '#ff9a4d', '#7dd3fc', '#10b981', '#7dd3fc', '#00145c']])
 </section>
 
 {{-- ================= MORE WAYS ================= --}}
@@ -331,7 +331,7 @@
 <section id="join" class="row">
     <h2 class="sr">How to join</h2>
     <div class="frame">
-        @include('landing.stripe', ['colours' => ['#d8d3e4', '#bbb5c9', '#7dd3fc', '#ff80c8', '#c4a7ff', '#7c3aed', '#10b981', '#f59e0b'], 'ball' => true])
+        @include('landing.stripe', ['colours' => ['#cfd6e6', '#b0b9cb', '#7dd3fc', '#ff9a4d', '#8fb5f0', '#1b5fb4', '#10b981', '#f59e0b'], 'ball' => true])
         <ol class="join3">
             <li><p class="label">Step 1</p><h3 class="h4">Apply online</h3><p>Create your account, choose your track and tell us how you join: from your school, from your company, or on your own.</p>
                 @guest<a class="go-btn" href="{{ $applyUrl }}"><i><svg><use href="#i-arrow"/></svg></i>Apply now</a>@endguest</li>

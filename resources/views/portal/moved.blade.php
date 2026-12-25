@@ -19,20 +19,20 @@
     <title>IKS has a new address</title>
     <style>
         * { box-sizing: border-box; }
-        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #0c0a12; color: #b9b3c9;
+        body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #080b12; color: #adb7cb;
             font: 16px/1.55 Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
         [hidden] { display: none !important; }
-        main { width: 100%; max-width: 460px; background: #14111c; border: 1px solid #2a2438; border-radius: 16px; padding: 28px 24px; }
+        main { width: 100%; max-width: 460px; background: #0e131d; border: 1px solid #1f283a; border-radius: 16px; padding: 28px 24px; }
         img { width: 56px; height: 56px; border-radius: 14px; }
-        h1 { color: #f3f0fa; font-weight: 600; font-size: 1.4rem; line-height: 1.3; margin: 16px 0 8px; }
+        h1 { color: #edf2fb; font-weight: 600; font-size: 1.4rem; line-height: 1.3; margin: 16px 0 8px; }
         p { margin: 0 0 14px; }
-        b { color: #f3f0fa; font-weight: 600; overflow-wrap: anywhere; }
+        b { color: #edf2fb; font-weight: 600; overflow-wrap: anywhere; }
         ol { margin: 0 0 20px; padding-left: 22px; } li { margin: 0 0 10px; }
-        .btn { display: block; width: 100%; min-height: 48px; padding: 12px 16px; border: 0; border-radius: 8px; background: #7c3aed; color: #fff; font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
-        .btn--soft { margin-top: 10px; background: #231d31; color: #ded8ec; }
-        :focus-visible { outline: 3px solid #c4b5fd; outline-offset: 2px; }
+        .btn { display: block; width: 100%; min-height: 48px; padding: 12px 16px; border: 0; border-radius: 8px; background: #1b5fb4; color: #fff; font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+        .btn--soft { margin-top: 10px; background: #182132; color: #d3dcee; }
+        :focus-visible { outline: 3px solid #a9c6f5; outline-offset: 2px; }
         .go { text-align: center; }
-        textarea { width: 100%; margin-bottom: 14px; padding: 10px; border: 1px solid #2a2438; border-radius: 8px; background: #0c0a12; color: #f3f0fa; font: inherit; }
+        textarea { width: 100%; margin-bottom: 14px; padding: 10px; border: 1px solid #1f283a; border-radius: 8px; background: #080b12; color: #edf2fb; font: inherit; }
     </style>
 </head>
 <body>

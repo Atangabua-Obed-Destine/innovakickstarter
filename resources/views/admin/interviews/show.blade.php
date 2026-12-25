@@ -62,7 +62,7 @@
                 <div class="flex items-start gap-6">
                     <!-- Mode Icon -->
                     <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl shadow-lg
-                        {{ $interview->mode->value === 'ai' ? 'bg-gradient-to-br from-purple-500 to-indigo-600' : 'bg-gradient-to-br from-cyan-500 to-blue-600' }}">
+                        {{ $interview->mode->value === 'ai' ? 'bg-gradient-to-br from-primary-600 to-primary-800' : 'bg-gradient-to-br from-cyan-500 to-blue-600' }}">
                         {{ $interview->mode->value === 'ai' ? '🤖' : '👤' }}
                     </div>
 

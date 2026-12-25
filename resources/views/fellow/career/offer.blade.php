@@ -14,11 +14,11 @@
     $passed = collect($hiringLoop)->where('status', 'passed')->pluck('name');
 @endphp
 <style>
-    .of-paper { position: relative; max-width: 760px; background: #fff; color: #221c31; border-radius: 6px; padding: 48px 56px; box-shadow: var(--shade); overflow: hidden; line-height: 1.6; }
-    .of-paper::before { content: 'MOCK OFFER'; position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%) rotate(-24deg); font-size: 96px; font-weight: 800; color: rgba(124, 58, 237, .06); white-space: nowrap; pointer-events: none; }
-    .of-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; border-bottom: 2px solid #7c3aed; padding-bottom: 14px; }
+    .of-paper { position: relative; max-width: 760px; background: #fff; color: #172032; border-radius: 6px; padding: 48px 56px; box-shadow: var(--shade); overflow: hidden; line-height: 1.6; }
+    .of-paper::before { content: 'MOCK OFFER'; position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%) rotate(-24deg); font-size: 96px; font-weight: 800; color: rgba(27, 95, 180, .06); white-space: nowrap; pointer-events: none; }
+    .of-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; border-bottom: 2px solid #1b5fb4; padding-bottom: 14px; }
     .of-sig { font-family: 'Segoe Script', 'Brush Script MT', cursive; font-size: 26px; color: #1e3a8a; }
-    .of-paper h2 { font-size: 18px; font-weight: 700; margin-top: 20px; } .of-paper li { margin: 3px 0; } .of-paper a { color: #6d28d9; text-decoration: underline; }
+    .of-paper h2 { font-size: 18px; font-weight: 700; margin-top: 20px; } .of-paper li { margin: 3px 0; } .of-paper a { color: #0b3b8f; text-decoration: underline; }
     @media print { body > :not(main), .bar, .of-noprint { display: none !important; } .of-paper { box-shadow: none; } }
     @media (max-width: 640px) { .of-paper { padding: 28px 20px; } .of-paper::before { font-size: 52px; } }
 </style>
@@ -29,7 +29,7 @@
     <div class="of-paper">
         <div class="of-head">
             <div>
-                <p style="font-size: 22px; font-weight: 700; color: #6d28d9">{{ $company }}</p>
+                <p style="font-size: 22px; font-weight: 700; color: #0b3b8f">{{ $company }}</p>
                 <p style="font-size: 12px; color: #6b7280">{{ $experience?->team() ?? $track->name }}, a training company of I-NNOVA Kickstarter</p>
             </div>
             <p style="font-size: 13px; color: #6b7280; text-align: right">{{ $enrolment->offer_unlocked_at->format('j F Y') }}<br>Ref. MOCK-{{ str_pad((string) $fellow->id, 4, '0', STR_PAD_LEFT) }}</p>

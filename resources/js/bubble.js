@@ -250,7 +250,7 @@ function start(conf) {
         if (calm || !window.confetti || conf.side === 'admin') return;
         let sheet = $('.kb-confetti', panel); // on a phone the sheet lies above the page, so its confetti does too
         if (!sheet) { sheet = h('canvas.kb-confetti', { 'aria-hidden': 'true' }); panel.append(sheet); sheet.fire = window.confetti.create(sheet, { resize: true }); }
-        sheet.fire({ particleCount: 50, spread: 80, startVelocity: 24, scalar: .75, ticks: 110, origin: { x: .5, y: .35 }, colors: ['#7c3aed', '#c4a7ff', '#0ea5e9', '#ff80c8', '#10b981', '#f59e0b'] });
+        sheet.fire({ particleCount: 50, spread: 80, startVelocity: 24, scalar: .75, ticks: 110, origin: { x: .5, y: .35 }, colors: ['#1b5fb4', '#8fb5f0', '#0ea5e9', '#ff9a4d', '#10b981', '#f59e0b'] });
     }
 
     /* ---------- Where it stands ---------- */

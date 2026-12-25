@@ -7,21 +7,21 @@
     <div class="going__over"><div class="going__box" role="status">@if($kick)<span class="going__k">@include('landing.kick', ['id' => 'going'])</span>@else<span class="going__o"></span>@endif<p><b>One moment</b><span></span></p><button type="button" hidden>Try again</button></div></div></div>
 <style>
     #going { position: fixed; inset: 0 0 auto 0; width: 100%; height: 0; max-width: none; margin: 0; padding: 0; border: 0; overflow: visible; background: none; color: inherit; z-index: 200; pointer-events: none; display: block; }
-    #going > i { position: absolute; z-index: 1; left: 0; top: env(safe-area-inset-top, 0px); width: 100%; height: 4px; transform: scaleX(0); transform-origin: 0 50%; opacity: 0; background: linear-gradient(90deg, #7c3aed, #a78bfa 60%, #fbbf24); }
+    #going > i { position: absolute; z-index: 1; left: 0; top: env(safe-area-inset-top, 0px); width: 100%; height: 4px; transform: scaleX(0); transform-origin: 0 50%; opacity: 0; background: linear-gradient(90deg, #1b5fb4, #7aa7ee 60%, #fbbf24); }
     #going.is-here > i { animation: going-on 12s .2s cubic-bezier(.1, .7, .3, 1) both; }
     #going.is-go > i { animation: going-go 20s cubic-bezier(.08, .7, .25, 1) both; }
     #going.is-end > i { animation: none; opacity: 0; transform: scaleX(1); transition: transform .18s ease-out, opacity .25s .16s; }
     @keyframes going-go { 0% { transform: scaleX(.02); opacity: 1; } 100% { transform: scaleX(.93); opacity: 1; } }
     @keyframes going-on { 0% { transform: scaleX(.6); opacity: 1; } 100% { transform: scaleX(.96); opacity: 1; } }
     /* The loading screen. Its start is written in CSS, so it comes even while the browser is busy. A page that is there within a blink never shows it. */
-    .going__over { --gv: rgba(8, 7, 13, .8); --gc: #1b1626; --gi: #f4f1fb; --gs: #b9b1cc; --gl: #3a3150; position: fixed; inset: 0; display: none; place-items: center; padding: 24px; background: var(--gv); pointer-events: auto; cursor: progress; }
-    [data-look=light] .going__over { --gv: rgba(247, 246, 251, .84); --gc: #fff; --gi: #17121f; --gs: #5d5669; --gl: #e3dff0; }
+    .going__over { --gv: rgba(6, 8, 13, .8); --gc: #121927; --gi: #eef3fc; --gs: #aab6ce; --gl: #263852; position: fixed; inset: 0; display: none; place-items: center; padding: 24px; background: var(--gv); pointer-events: auto; cursor: progress; }
+    [data-look=light] .going__over { --gv: rgba(245, 247, 251, .84); --gc: #fff; --gi: #0f1520; --gs: #515a6b; --gl: #dae2f1; }
     #going.is-over .going__over { display: grid; animation: going-in .12s .04s ease-out both; }
-    .going__box { display: grid; justify-items: center; gap: 12px; width: 236px; max-width: 100%; padding: 22px 20px 20px; border-radius: 20px; background: var(--gc); color: var(--gi); border: 1px solid var(--gl); box-shadow: 0 24px 70px rgba(8, 7, 13, .35); font-size: 14.5px; line-height: 1.45; text-align: center; }
+    .going__box { display: grid; justify-items: center; gap: 12px; width: 236px; max-width: 100%; padding: 22px 20px 20px; border-radius: 20px; background: var(--gc); color: var(--gi); border: 1px solid var(--gl); box-shadow: 0 24px 70px rgba(6, 8, 13, .35); font-size: 14.5px; line-height: 1.45; text-align: center; }
     .going__box p { margin: 0; } .going__box b { display: block; font-size: 16px; font-weight: 640; } .going__box b::after { content: ''; display: inline-block; width: 1.2em; text-align: left; animation: going-dots 1.2s steps(1) infinite; } .is-still .going__box b::after { display: none; } .going__box p > span:not(:empty) { display: block; margin-top: 4px; color: var(--gs); }
     .going__k { width: 76px; } .going__k svg { display: block; width: 100%; height: auto; animation: going-hop 1s ease-in-out infinite; } .is-still .going__k svg { animation: none; }
-    .going__o { width: 40px; height: 40px; border: 4px solid var(--gl); border-top-color: #7c3aed; border-radius: 50%; animation: going-turn .8s linear infinite; } .is-still .going__o { animation: none; }
-    .going__box button { min-height: 40px; padding: 0 18px; border-radius: 10px; background: #7c3aed; color: #fff; font-weight: 600; cursor: pointer; border: 0; } .going__box button[hidden] { display: none; }
+    .going__o { width: 40px; height: 40px; border: 4px solid var(--gl); border-top-color: #1b5fb4; border-radius: 50%; animation: going-turn .8s linear infinite; } .is-still .going__o { animation: none; }
+    .going__box button { min-height: 40px; padding: 0 18px; border-radius: 10px; background: #1b5fb4; color: #fff; font-weight: 600; cursor: pointer; border: 0; } .going__box button[hidden] { display: none; }
     @keyframes going-in { from { opacity: 0; } } @keyframes going-hop { 0%, 100% { transform: none; } 50% { transform: translateY(-7px); } } @keyframes going-turn { to { transform: rotate(1turn); } } @keyframes going-dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
     [data-going] { cursor: progress; } a[data-going]:not(.b), button[data-going]:not(.b) { opacity: .65; transition: opacity .2s; } button[data-going] { pointer-events: none; }
     .b[data-going] .i-go { display: none; } .b[data-going]::after { content: ''; width: 14px; height: 14px; margin-left: 2px; flex: none; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: going-turn .7s linear infinite; }

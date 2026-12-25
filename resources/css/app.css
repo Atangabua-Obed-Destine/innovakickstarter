@@ -17,18 +17,31 @@
     /* Typography */
     --font-sans: 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
-    /* Brand Colors - Primary Palette (Purple) */
-    --color-primary-50: #f5f3ff;
-    --color-primary-100: #ede9fe;
-    --color-primary-200: #ddd6fe;
-    --color-primary-300: #c4b5fd;
-    --color-primary-400: #a78bfa;
-    --color-primary-500: #8b5cf6;
-    --color-primary-600: #7c3aed;
-    --color-primary-700: #6d28d9;
-    --color-primary-800: #5b21b6;
-    --color-primary-900: #4c1d95;
-    --color-primary-950: #2e1065;
+    /* Brand Colors - Primary Palette (the navy and blue of the company) */
+    --color-primary-50: #eff5ff;
+    --color-primary-100: #dce9fe;
+    --color-primary-200: #bdd6fc;
+    --color-primary-300: #94bbf6;
+    --color-primary-400: #6b9cec;
+    --color-primary-500: #3b7ad9;
+    --color-primary-600: #1b5fb4;
+    --color-primary-700: #124a9c;
+    --color-primary-800: #0b3b8f;
+    --color-primary-900: #082c6d;
+    --color-primary-950: #00145c;
+
+    /* Indigo follows the brand: the mentors' pages were written with it */
+    --color-indigo-50: #eff5ff;
+    --color-indigo-100: #dce9fe;
+    --color-indigo-200: #bdd6fc;
+    --color-indigo-300: #94bbf6;
+    --color-indigo-400: #6b9cec;
+    --color-indigo-500: #3b7ad9;
+    --color-indigo-600: #1b5fb4;
+    --color-indigo-700: #124a9c;
+    --color-indigo-800: #0b3b8f;
+    --color-indigo-900: #082c6d;
+    --color-indigo-950: #00145c;
 
     /* Accent Blue */
     --color-accent-50: #eff6ff;
@@ -72,8 +85,8 @@
 }
 
 @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px rgba(124, 58, 237, 0.3); }
-    50% { box-shadow: 0 0 40px rgba(124, 58, 237, 0.5); }
+    0%, 100% { box-shadow: 0 0 20px rgba(27, 95, 180, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(27, 95, 180, 0.5); }
 }
 
 @keyframes float {
@@ -127,7 +140,7 @@ body {
 
 /* Gradient text */
 .text-gradient {
-    background: linear-gradient(135deg, #7c3aed 0%, #1e40af 50%, #14b8a6 100%);
+    background: linear-gradient(135deg, #1b5fb4 0%, #1e40af 50%, #14b8a6 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -153,7 +166,7 @@ body {
 
 /* Card glow on hover */
 .card-glow:hover {
-    box-shadow: 0 0 30px rgba(124, 58, 237, 0.2);
+    box-shadow: 0 0 30px rgba(27, 95, 180, 0.2);
 }
 
 /* Gradient border effect */
@@ -168,7 +181,7 @@ body {
     position: absolute;
     inset: -2px;
     border-radius: 1rem;
-    background: linear-gradient(135deg, #7c3aed, #1e40af, #14b8a6);
+    background: linear-gradient(135deg, #1b5fb4, #1e40af, #14b8a6);
     z-index: -1;
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -217,9 +230,9 @@ body {
 }
 
 .tier-proficient {
-    background-color: rgba(139, 92, 246, 0.2);
-    color: #a78bfa;
-    border: 1px solid rgba(139, 92, 246, 0.3);
+    background-color: rgba(59, 122, 217, 0.2);
+    color: #7aa7ee;
+    border: 1px solid rgba(59, 122, 217, 0.3);
 }
 
 .tier-advanced {
@@ -304,7 +317,7 @@ body {
 }
 
 .card-hover:hover {
-    border-color: rgba(124, 58, 237, 0.5);
+    border-color: rgba(27, 95, 180, 0.5);
     transform: translateY(-2px) scale(1.01);
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
 }
@@ -342,9 +355,9 @@ body {
 }
 
 .nav-link.active {
-    background-color: rgba(124, 58, 237, 0.2);
-    color: #a78bfa;
-    border-left: 3px solid #7c3aed;
+    background-color: rgba(27, 95, 180, 0.2);
+    color: #7aa7ee;
+    border-left: 3px solid #1b5fb4;
 }
 
 /* ==========================================================================
@@ -471,8 +484,8 @@ body {
 
 .form-input:focus {
     outline: none;
-    border-color: #7c3aed;
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+    border-color: #1b5fb4;
+    box-shadow: 0 0 0 3px rgba(27, 95, 180, 0.2);
 }
 
 .form-label {
@@ -500,16 +513,16 @@ body {
 
 .btn:focus {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.3);
+    box-shadow: 0 0 0 3px rgba(27, 95, 180, 0.3);
 }
 
 .btn-primary {
-    background-color: #7c3aed;
+    background-color: #1b5fb4;
     color: white;
 }
 
 .btn-primary:hover {
-    background-color: #6d28d9;
+    background-color: #0b3b8f;
 }
 
 .btn-secondary {
@@ -566,9 +579,9 @@ body {
 }
 
 .badge-primary {
-    background-color: rgba(124, 58, 237, 0.2);
-    color: #a78bfa;
-    border: 1px solid rgba(124, 58, 237, 0.3);
+    background-color: rgba(27, 95, 180, 0.2);
+    color: #7aa7ee;
+    border: 1px solid rgba(27, 95, 180, 0.3);
 }
 
 .badge-success {
@@ -679,7 +692,7 @@ body {
     align-items: center;
     justify-content: center;
     border-radius: 9999px;
-    background: linear-gradient(135deg, #7c3aed 0%, #1e40af 100%);
+    background: linear-gradient(135deg, #1b5fb4 0%, #1e40af 100%);
     color: white;
     font-weight: 600;
     overflow: hidden;

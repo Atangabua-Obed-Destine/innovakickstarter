@@ -2,7 +2,7 @@
      $today from plan(), $yesterday from yesterday(), $tip one insight from CoachService, $about one about the next task itself. --}}
 @php $week = $today['week']; $tip = $tip ?? null; $about = $about ?? null; @endphp
 <section id="today" class="box today {{ $class ?? '' }}" aria-labelledby="today-title" data-today="{{ now()->toDateString() }}">
-    <div class="stripe in" aria-hidden="true"><div class="stripe__in">@foreach(['#7c3aed', '#c4a7ff', '#0ea5e9', '#ff80c8', '#10b981', '#f59e0b'] as $c)<i style="--s:{{ $c }}"></i>@endforeach</div></div>
+    <div class="stripe in" aria-hidden="true"><div class="stripe__in">@foreach(['#1b5fb4', '#8fb5f0', '#0ea5e9', '#ff9a4d', '#10b981', '#f59e0b'] as $c)<i style="--s:{{ $c }}"></i>@endforeach</div></div>
     <div class="today__head">
         @if($today['total'])
             <div class="dial" style="--v:{{ round($today['done'] / $today['total'], 3) }}" role="img" aria-label="{{ $today['done'] }} of {{ $today['total'] }} done"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="dial__v" cx="22" cy="22" r="18"/></svg><b>{{ $today['done'] }}/{{ $today['total'] }}</b></div>

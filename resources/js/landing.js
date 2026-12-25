@@ -4,7 +4,7 @@
 import { countAt, decodeAt, neighbours, share, bar, clock } from './landing/motion.js';
 import { $, $$, calm, whenSeen, loop, runFor, watchKicks } from './landing/stage.js';
 
-const COLOURS = ['#7c3aed', '#c4a7ff', '#0ea5e9', '#7dd3fc', '#10b981', '#f59e0b', '#ff80c8', 'linear-gradient(20deg,#ff80c8,#c4a7ff 55%,#fcd34d)', 'linear-gradient(200deg,#7dd3fc,#c4a7ff 60%,#ff80c8)'];
+const COLOURS = ['#1b5fb4', '#8fb5f0', '#0ea5e9', '#7dd3fc', '#10b981', '#f59e0b', '#ff9a4d', 'linear-gradient(20deg,#ff9a4d,#8fb5f0 55%,#fcd34d)', 'linear-gradient(200deg,#7dd3fc,#8fb5f0 60%,#ff9a4d)'];
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
 whenSeen($$('[data-in]'), (el) => el.classList.add('in'));
@@ -196,7 +196,7 @@ $$('[data-demo]').forEach((demo) => {
 /* ---------- the pixel band: Kick flies after the pointer and lights the squares it passes ---------- */
 $$('[data-band]').forEach((band) => {
     const grid = $('.band__grid', band), kick = $('.band__kick', band), W = 25, H = 8;
-    const greys = ['transparent', 'transparent', 'transparent', 'rgba(109,40,217,.03)', 'rgba(60,40,110,.05)', 'rgba(60,40,110,.075)', 'rgba(60,40,110,.11)'];
+    const greys = ['transparent', 'transparent', 'transparent', 'rgba(11, 59, 143,.03)', 'rgba(29, 56, 97,.05)', 'rgba(29, 56, 97,.075)', 'rgba(29, 56, 97,.11)'];
     grid.innerHTML = Array.from({ length: W * H }, () => `<i style="--b:${pick(greys)};--p:${pick(COLOURS)};--o:${pick([1, 1, .7])};--d:${(1 + Math.random() * .3).toFixed(2)}s"></i>`).join('');
     const cells = [...grid.children], me = { x: 0, y: 90, tilt: 0 };
     let lit = [], inside = false, target = { x: 0, y: 90 };

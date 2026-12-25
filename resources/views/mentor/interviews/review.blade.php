@@ -348,7 +348,7 @@
                         @if($interview->fellow->avatar ?? false)
                             <img src="{{ $interview->fellow->avatar }}" alt="{{ $interview->fellow->name }}" class="w-16 h-16 rounded-full object-cover">
                         @else
-                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white text-xl font-bold">
+                            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-primary-600 to-primary-800 flex items-center justify-center text-white text-xl font-bold">
                                 {{ strtoupper(substr($interview->fellow->name ?? 'U', 0, 1)) }}
                             </div>
                         @endif
@@ -477,7 +477,7 @@
             @endif
 
             <!-- Interview Guidelines -->
-            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl shadow-sm p-6 text-white">
+            <div class="bg-gradient-to-br from-primary-600 to-primary-800 rounded-xl shadow-sm p-6 text-white">
                 <h3 class="font-semibold mb-3">Scoring Guidelines</h3>
                 <div class="space-y-3 text-sm text-indigo-100">
                     <div class="flex items-start gap-2">

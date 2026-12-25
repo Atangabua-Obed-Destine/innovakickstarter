@@ -51,8 +51,8 @@
         .tiny { font-size: 7pt; }
         .center { text-align: center; }
         .right { text-align: right; }
-        .purple { color: #5b21b6; }
-        .rule { border-top: 2px solid #5b21b6; height: 0; margin: 6pt 0 10pt 0; }
+        .navy { color: #07286b; }
+        .rule { border-top: 2px solid #07286b; height: 0; margin: 6pt 0 10pt 0; }
 
         .footer { position: fixed; bottom: -11mm; left: 0; right: 0; font-size: 7pt; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 3pt; }
         .pagenum:before { content: counter(page); }
@@ -60,17 +60,17 @@
         .watermark { position: fixed; top: 105mm; left: 5mm; width: 170mm; text-align: center; font-size: 90pt; font-weight: bold; color: #dc2626; opacity: 0.12; transform: rotate(-30deg); }
 
         .title { font-size: 20pt; font-weight: bold; letter-spacing: 2pt; color: #111827; }
-        .subtitle { font-size: 13pt; letter-spacing: 1.5pt; color: #5b21b6; }
+        .subtitle { font-size: 13pt; letter-spacing: 1.5pt; color: #07286b; }
         .name { font-size: 19pt; font-weight: bold; color: #111827; }
         .lang { width: 50%; vertical-align: top; padding: 0 8pt; text-align: justify; }
-        .lang-tag { font-size: 7pt; font-weight: bold; letter-spacing: 1pt; color: #5b21b6; }
-        .mention { border: 1.5px solid #5b21b6; padding: 7pt 10pt; }
-        .mention-value { font-size: 14pt; font-weight: bold; color: #5b21b6; }
+        .lang-tag { font-size: 7pt; font-weight: bold; letter-spacing: 1pt; color: #07286b; }
+        .mention { border: 1.5px solid #07286b; padding: 7pt 10pt; }
+        .mention-value { font-size: 14pt; font-weight: bold; color: #07286b; }
 
         .page-break { page-break-before: always; }
-        h2 { font-size: 11pt; color: #5b21b6; margin: 14pt 0 5pt 0; border-bottom: 1px solid #ddd6fe; padding-bottom: 2pt; }
+        h2 { font-size: 11pt; color: #07286b; margin: 14pt 0 5pt 0; border-bottom: 1px solid #c8defe; padding-bottom: 2pt; }
         h3 { font-size: 9.5pt; margin: 9pt 0 3pt 0; color: #111827; }
-        .data th { background: #f5f3ff; text-align: left; font-size: 8pt; padding: 4pt 5pt; color: #4b5563; border-bottom: 1px solid #ddd6fe; }
+        .data th { background: #f0f5ff; text-align: left; font-size: 8pt; padding: 4pt 5pt; color: #4b5563; border-bottom: 1px solid #c8defe; }
         .data td { font-size: 8.5pt; padding: 3.5pt 5pt; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
         .tile { border: 1px solid #e5e7eb; padding: 6pt 4pt; text-align: center; }
         .tile-value { font-size: 14pt; font-weight: bold; color: #111827; }
@@ -223,7 +223,7 @@
 <table>
     <tr>
         <td>
-            <div style="font-size: 14pt; font-weight: bold;" class="serif">INTERNSHIP RECORD <span class="purple">/ RELEVÉ DE STAGE</span></div>
+            <div style="font-size: 14pt; font-weight: bold;" class="serif">INTERNSHIP RECORD <span class="navy">/ RELEVÉ DE STAGE</span></div>
             <div class="small muted">Annex to attestation {{ $reference }} &middot; Annexe à l'attestation {{ $reference }}</div>
         </td>
     </tr>

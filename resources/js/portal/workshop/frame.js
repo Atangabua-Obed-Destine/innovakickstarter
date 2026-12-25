@@ -7,7 +7,7 @@ function inside() {
     const say = (d) => parent.postMessage({ __wk: 1, ...d }, '*');
     let files = {}, look = null, on = null;
     const style = document.createElement('style');
-    style.textContent = '[data-wk-on]{outline:3px solid #8b5cf6!important;outline-offset:3px;border-radius:3px}[data-wk-new]{animation:wk 1.5s ease-out}@keyframes wk{0%{box-shadow:0 0 0 0 rgba(139,92,246,.75)}100%{box-shadow:0 0 0 22px rgba(139,92,246,0)}}html{scroll-behavior:smooth}img{max-width:100%}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-wk-new]{animation:none}}';
+    style.textContent = '[data-wk-on]{outline:3px solid #3b7ad9!important;outline-offset:3px;border-radius:3px}[data-wk-new]{animation:wk 1.5s ease-out}@keyframes wk{0%{box-shadow:0 0 0 0 rgba(59, 122, 217,.75)}100%{box-shadow:0 0 0 22px rgba(59, 122, 217,0)}}html{scroll-behavior:smooth}img{max-width:100%}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-wk-new]{animation:none}}';
     const nth = (m) => m && document.body.getElementsByTagName(m.tag)[m.n];
     const mark = () => {
         document.querySelectorAll('[data-wk-on]').forEach((e) => e.removeAttribute('data-wk-on'));

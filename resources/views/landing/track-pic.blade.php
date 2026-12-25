@@ -3,9 +3,9 @@
     @case('software-engineering')
         <div class="ui"><p class="ui__h"><span>Nkwen Shop</span><span class="tag tone-se"><svg width="12" height="12"><use href="#i-bag"/></svg> 2 in basket</span></p>
             <div class="shop">
-                <div style="--k:#7c3aed"><i><svg><use href="#i-shirt"/></svg></i><p><b>School shirt</b>4 500 F</p></div>
+                <div style="--k:#1b5fb4"><i><svg><use href="#i-shirt"/></svg></i><p><b>School shirt</b>4 500 F</p></div>
                 <div style="--k:#0ea5e9"><i><svg><use href="#i-bag"/></svg></i><p><b>Rice 25kg</b>17 000 F</p></div>
-                <div style="--k:#ec4899"><i><svg><use href="#i-phone"/></svg></i><p><b>Phone cover</b>2 000 F</p></div>
+                <div style="--k:#f7650c"><i><svg><use href="#i-phone"/></svg></i><p><b>Phone cover</b>2 000 F</p></div>
             </div></div>
         <pre class="term"><span class="b">Route</span>::<span class="y">get</span>(<span class="g">'/products'</span>, [<span class="b">Products</span>::class, <span class="g">'index'</span>]);
 <span class="b">Route</span>::<span class="y">post</span>(<span class="g">'/orders'</span>, [<span class="b">Orders</span>::class, <span class="g">'store'</span>]);

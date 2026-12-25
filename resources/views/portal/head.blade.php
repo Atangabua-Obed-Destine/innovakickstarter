@@ -14,7 +14,7 @@
                 if (pick) { d.dataset.pick = pick; }
                 d.dataset.look = d.dataset.pick === 'auto' ? (light.matches ? 'light' : 'dark') : d.dataset.pick;
                 var m = document.querySelector('meta[name=theme-color]');
-                if (m) { m.content = d.dataset.look === 'light' ? '#ffffff' : '#08070d'; }
+                if (m) { m.content = d.dataset.look === 'light' ? '#ffffff' : '#06080d'; }
             };
             window.iksLook();
             light.addEventListener('change', function () { window.iksLook(); });

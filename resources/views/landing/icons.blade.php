@@ -23,5 +23,5 @@
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
     <symbol id="i-start" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
     <symbol id="i-caret" viewBox="0 0 10 10"><path d="M1.500 3.500h7L5 7z" fill="currentColor"/></symbol>
-    <symbol id="i-pointer" viewBox="0 0 22 22"><path d="M4 2.500v15l4-3.800 2.600 5.800 2.900-1.300-2.600-5.600h5.600z" fill="#0d0a14" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 22 22"><path d="M4 2.500v15l4-3.800 2.600 5.800 2.900-1.300-2.600-5.600h5.600z" fill="#080c15" stroke="#fff" stroke-width="1.500" stroke-linejoin="round"/></symbol>
 </svg>

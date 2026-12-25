@@ -130,7 +130,7 @@
                     <div class="p-4 hover:bg-gray-50 transition-colors">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary-600 to-primary-800 flex items-center justify-center text-white font-bold">
                                     {{ strtoupper(substr($interview->fellow->name ?? 'U', 0, 1)) }}
                                 </div>
                                 <div>
@@ -303,7 +303,7 @@
                     @forelse($mentees ?? [] as $mentee)
                     <div class="p-4 hover:bg-gray-50 transition-colors">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-sm">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-600 to-primary-800 flex items-center justify-center text-white font-bold text-sm">
                                 {{ strtoupper(substr($mentee->name ?? 'U', 0, 1)) }}
                             </div>
                             <div class="flex-1 min-w-0">
@@ -328,7 +328,7 @@
             </div>
 
             <!-- Interview Tips -->
-            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl shadow-sm p-6 text-white">
+            <div class="bg-gradient-to-br from-primary-600 to-primary-800 rounded-xl shadow-sm p-6 text-white">
                 <h3 class="font-semibold mb-3">Interview Tips</h3>
                 <ul class="space-y-2 text-sm text-indigo-100">
                     <li class="flex items-start gap-2">
