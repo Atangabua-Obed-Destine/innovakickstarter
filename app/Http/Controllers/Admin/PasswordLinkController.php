@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Support\Portals;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
@@ -16,7 +17,8 @@ class PasswordLinkController extends Controller
     {
         abort_unless($user->hasRole('fellow'), 404);
 
-        $link = route('password.reset', ['token' => Password::broker()->createToken($user), 'email' => $user->email]);
+        $token = Password::broker()->createToken($user);
+        $link = Portals::at(Portals::APP, fn () => route('password.reset', ['token' => $token, 'email' => $user->email])); // the fellow's address, not the admins'
 
         AuditLog::create([
             'fellow_id' => $user->id,

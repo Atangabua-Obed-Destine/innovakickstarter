@@ -237,7 +237,7 @@ class FeePayment extends Model
      */
     public function getVerifyUrlAttribute(): string
     {
-        return url('/receipt/verify/' . $this->verify_uuid);
+        return route('receipt.verify', $this->verify_uuid); // on paper for good: always the website's address
     }
 
     // ==========================================

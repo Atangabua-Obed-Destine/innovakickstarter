@@ -55,7 +55,7 @@
     $config = [
         'key' => 'iks-send-' . $progress->id, 'start' => $start, 'returned' => $errors->any() || session()->has('error'), 'asks' => $asks, 'want' => $form['link']['want'] ?? 'any', 'oldFiles' => count($oldFiles),
         'measured' => $measured, 'lab' => ['found' => (int) ($lab['summary']['found'] ?? 0), 'total' => (int) ($lab['summary']['total'] ?? 0)], 'terminal' => $lab['terminalKey'] ?? null, 'attach' => (bool) old('attach_terminal'),
-        'answers' => ['id' => $activity->id, 'url' => route('curriculum.activity.answer', $activity), 'open' => true,
+        'answers' => ['id' => $progress->id, 'was' => $activity->id, 'url' => route('curriculum.activity.answer', $activity), 'open' => true,
             'asks' => (object) ($keys = \App\Support\LessonAnswers::asks($activity)), 'values' => (object) array_intersect_key((array) $progress->answers, $keys)],
         'urls' => ['check' => route('curriculum.precheck', $progress), 'video' => route('curriculum.video-check', $progress)],
     ];

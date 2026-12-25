@@ -10,6 +10,10 @@ class PortalHome
 {
     public static function url(User $user): string
     {
+        if (Portals::here() === Portals::APP && $user->isAdmin() && Portals::seat($user) === Portals::APP) {
+            return route('dashboard'); // an admin who is also a fellow, at the fellows' address
+        }
+
         return route(match ($user->role) {
             UserRole::ADMIN => 'admin.dashboard',
             UserRole::MENTOR => 'mentor.dashboard',

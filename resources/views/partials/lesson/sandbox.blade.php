@@ -32,7 +32,7 @@
         'terminal' => $terminal ? ['scenarioUrl' => url($terminal['url']), 'storageKey' => $terminal['storageKey']] : null,
         'iam' => $iam ? ['scenarioUrl' => url($iam['url']), 'storageKey' => $iam['storageKey']] : null,
         'web' => ['html' => "<h1>Nkwen Traders</h1>\n<p id=\"msg\">Loading products...</p>", 'css' => "body { font-family: system-ui, sans-serif; padding: 12px; }\nh1 { color: #0f766e; }",
-            'js' => "const res = await fetch('" . url('/api/course/nkwen/products?category=Grains') . "');\nconst data = await res.json();\nconsole.log(data.count, 'products');\ndocument.getElementById('msg').textContent = data.products.map(p => p.name).join(', ');"],
+            'js' => "const res = await fetch('" . \App\Support\Portals::link('site', '/api/course/nkwen/products?category=Grains') . "');\nconst data = await res.json();\nconsole.log(data.count, 'products');\ndocument.getElementById('msg').textContent = data.products.map(p => p.name).join(', ');"],
         'py' => $pyStart, 'sql' => $sqlStart,
     ];
 @endphp
@@ -79,7 +79,7 @@
         <textarea class="sb-editor" x-show="webPane === 'js'" x-cloak x-model="web.js" spellcheck="false" aria-label="JavaScript" @keydown.tab.prevent="indent($event)" @keydown.ctrl.enter.prevent="runWeb()" @keydown.meta.enter.prevent="runWeb()"></textarea>
         <div class="flex flex-wrap items-center gap-2">
             <button type="button" class="btn-primary text-sm px-4 py-2" @click="runWeb()">Run</button>
-            <span class="text-dark-400 text-xs">Your page runs in a safe box. <code>await</code> works at the top level of your JavaScript. Practice API: <code>{{ url('/api/course/nkwen') }}</code></span>
+            <span class="text-dark-400 text-xs">Your page runs in a safe box. <code>await</code> works at the top level of your JavaScript. Practice API: <code>{{ \App\Support\Portals::link('site', '/api/course/nkwen') }}</code></span>
         </div>
         <iframe x-ref="preview" class="sb-preview" title="Preview of your page" sandbox="allow-scripts allow-modals" x-show="ranWeb"></iframe>
         <div class="sb-out" x-show="logs.length" x-cloak><template x-for="(l, i) in logs" :key="i"><div :style="l.kind === 'error' ? 'color:#fca5a5' : (l.kind === 'warn' ? 'color:#fcd34d' : '')" x-text="(l.kind === 'error' ? '✖ ' : '› ') + l.text"></div></template></div>

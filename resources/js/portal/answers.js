@@ -4,11 +4,13 @@
 import { answered, whichText } from './logic.js';
 
 /**
- * @param {{id: string, url: string, open: boolean, asks: Object<string, string>, values: Object<string, {text: string, rate: ?number}>}} cfg
+ * @param {{id: string, was: ?string, url: string, open: boolean, asks: Object<string, string>, values: Object<string, {text: string, rate: ?number}>}} cfg
  * @param {function(string, boolean): void} changed called (as the page) after every change: step key, is it answered now
  */
 export function answers(cfg, { keep, token }, changed = () => {}) {
     const store = `iks-answers-${cfg.id}`, timers = {}, line = {}, there = {}, ans = {};
+    // Until 26 December 2026 they were kept under the lesson alone, also when two fellows shared a computer.
+    if (cfg.was && !keep.get(store) && keep.get(`iks-answers-${cfg.was}`)) { keep.set(store, keep.get(`iks-answers-${cfg.was}`)); keep.set(`iks-answers-${cfg.was}`, ''); }
     const held = () => { try { return JSON.parse(keep.get(store) || '{}') || {}; } catch { return {}; } };
     const hold = (k, v) => { const all = held(); if (v) all[k] = v; else delete all[k]; keep.set(store, JSON.stringify(all)); };
     for (const k of Object.keys(cfg.asks)) {

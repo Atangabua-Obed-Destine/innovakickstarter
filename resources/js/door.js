@@ -5,10 +5,13 @@ import { lengthFields, payload } from './door/answers.js';
 
 whenSeen($$('[data-in]'), (el) => el.classList.add('in'), '0px');
 watchKicks();
+if (calm) $('.stem')?.pauseAnimations(); // the atom moves by SMIL, which no stylesheet can stop
 
 /* ---------- An email typed on the landing page is waiting in this browser: put it in, once ---------- */
 try {
-    const saved = sessionStorage.getItem('iks_email'), box = $('form[action$="/register"] [name=email]');
+    const along = location.hash.startsWith('#email=') ? decodeURIComponent(location.hash.slice(7)) : ''; // from the landing page at its own address
+    if (along) history.replaceState(null, '', location.pathname + location.search);
+    const saved = along || sessionStorage.getItem('iks_email'), box = $('form[action$="/register"] [name=email]');
     if (box) { if (saved && !box.value) box.value = saved; sessionStorage.removeItem('iks_email'); }
 } catch { /* private mode: the person types it again */ }
 

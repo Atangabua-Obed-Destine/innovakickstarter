@@ -420,7 +420,7 @@ class AttestationService
         $host = parse_url($attestation->verify_url, PHP_URL_HOST);
 
         if (in_array($host, ['localhost', '127.0.0.1'], true) && !app()->environment('local', 'testing')) {
-            throw new DomainException('The verification link would point to "' . $host . '". Set APP_URL to the public address before issuing.');
+            throw new DomainException('The verification link would point to "' . $host . '". Set APP_URL (or PORTAL_SITE_URL, when the portal has its own address) to the public address before issuing.');
         }
     }
 

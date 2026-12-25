@@ -13,7 +13,10 @@
     <link href="https://fonts.bunny.net/css?family=jetbrains-mono:400,500&display=swap" rel="stylesheet" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    <link rel="icon" type="image/png" href="{{ \App\Http\Controllers\PwaController::icon(\App\Http\Controllers\PwaController::app()['icons'] . '-192.png') }}">
+
+    {{-- The installable app of this address: IKS Admin at the admins', IKS at the portal's (config/portals.php) --}}
+    @if(\App\Support\Portals::on())@include('pwa.head')@endif
 
     <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -66,15 +69,11 @@
     >
         <!-- Sidebar Header -->
         <div class="sidebar-header">
-            <a href="{{ auth()->user()->hasRole('client') ? route('readiness.home') : route('dashboard') }}" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-600 to-accent-600 flex items-center justify-center">
-                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                    </svg>
-                </div>
+            <a href="{{ \App\Support\PortalHome::url(auth()->user()) }}" class="flex items-center gap-3">
+                <img src="{{ \App\Http\Controllers\PwaController::icon(\App\Http\Controllers\PwaController::app()['icons'] . '-192.png') }}" alt="" width="40" height="40" class="w-10 h-10 rounded-xl">
                 <div>
-                    <h1 class="text-lg font-bold text-dark-100">IKS</h1>
-                    <p class="text-xs text-dark-400">Career Capital</p>
+                    <h1 class="text-lg font-bold text-dark-100">{{ \App\Http\Controllers\PwaController::app()['short_name'] }}</h1>
+                    <p class="text-xs text-dark-400">I-NNOVA Kickstarter</p>
                 </div>
             </a>
         </div>
@@ -86,6 +85,7 @@
 
         <!-- Sidebar Footer -->
         <div class="sidebar-footer">
+            @includeWhen(\App\Support\Portals::on() && config('pwa.enabled'), 'partials.install-row')
             <div class="flex items-center gap-3">
                 <div class="avatar avatar-md">
                     @if(auth()->user()->avatar)
@@ -208,6 +208,7 @@
     <main class="main-content">
         <!-- Alerts -->
         @include('partials.alerts')
+        @includeWhen(\App\Support\Portals::on() && request()->url() === \App\Support\PortalHome::url(auth()->user()), 'pwa.install-card', ['class' => 'mb-6'])
 
         <!-- Page Content -->
         <div class="p-4 sm:p-6 pb-36 lg:pb-6">

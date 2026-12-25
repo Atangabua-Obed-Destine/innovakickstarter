@@ -1,9 +1,11 @@
 {{-- Line icons used on the public pages, as symbols: <svg><use href="#i-name"/></svg> --}}
 <svg class="sr" aria-hidden="true">
     <defs>
-        <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+        <linearGradient id="logo-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#144ab0"/><stop offset="1" stop-color="#0e7cbe"/></linearGradient>
+        <linearGradient id="logo-o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faa31a"/><stop offset="1" stop-color="#f04e23"/></linearGradient>
     </defs>
-    <symbol id="i-logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="url(#logo-g)"/><path d="M21.500 17V6.500L9 22.500h9.500V33.500L31 17z" fill="none" stroke="#fff" stroke-width="2.800" stroke-linejoin="round"/></symbol>
+    {{-- I-NNOVA's own mark, redrawn from the company shirt. The app icons in public/pwa have the same shapes: white for the portal, navy for the admins. --}}
+    <symbol id="i-logo" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.700" fill="#fff" stroke="#1b5fb4" stroke-width="2.300"/><path d="M11.670 6.920 25.610 20.530V13.700H24.190V16.590L21.630 14.070V10.980H28.330V26.990L11.670 10.740z" fill="url(#logo-b)"/><path d="M28.330 33.080 14.390 19.470V26.300H15.810V23.410L18.370 25.930V29.020H11.670V13.010L28.330 29.260z" fill="url(#logo-o)"/></symbol>
     @php
         $lines = [
             'down' => 'M5 9l7 7 7-7', 'left' => 'M15 5l-7 7 7 7', 'right' => 'M9 5l7 7-7 7', 'arrow' => 'M4 12h16M13 5l7 7-7 7', 'x' => 'M6 6l12 12M18 6 6 18', 'bars' => 'M4 7h16M4 12h16M4 17h16',

@@ -31,7 +31,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // Sign out switched-off and suspended accounts at once, not only at their next sign-in.
         // A notice counts as read when the page it is about was opened.
         // Requests from behind the page do not write the session: they would swallow the sentence after a form.
-        $middleware->web(append: [\App\Http\Middleware\EnsureAccountUsable::class, \App\Http\Middleware\NoticesSeen::class],
+        // Before all of them: a page asked for at the wrong one of our addresses (config/portals.php) moves to its own.
+        $middleware->web(prepend: [\App\Http\Middleware\PortalHosts::class], append: [\App\Http\Middleware\EnsureAccountUsable::class, \App\Http\Middleware\NoticesSeen::class],
             replace: [\Illuminate\Session\Middleware\StartSession::class => \App\Http\Middleware\StartSession::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -39,6 +40,19 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpException $e, \Illuminate\Http\Request $request) {
             if (!in_array($e->getStatusCode(), [419, 429], true) || !$request->isMethod('POST') || $request->expectsJson()) {
                 return null;
+            }
+            if ($e->getStatusCode() === 419 && $request->is('logout', 'leave-impersonation') && \App\Support\Portals::on()
+                && $request->header('Sec-Fetch-Site', $request->header('Origin') === $request->getSchemeAndHttpHost() ? 'same-origin' : 'other') === 'same-origin') {
+                // Somebody who presses "Sign out" has to be out, also from a page that was open for hours. Only on our own page:
+                // a shop below innovakickstarter.com can send this form too.
+                $viewing = $request->is('leave-impersonation') || $request->session()->has('impersonate_original_id');
+                if (!$viewing && $request->user()) {
+                    \App\Support\PortalMove::left($request->user());
+                }
+                $viewing ? auth()->guard('web')->logoutCurrentDevice() : auth()->guard('web')->logout();
+                $request->session()->invalidate();
+
+                return $viewing ? redirect()->route('admin.fellows.index') : redirect()->route('login')->with('status', 'You are signed out.');
             }
             if ($e->getStatusCode() === 419 && $request->is('logout')) {
                 return redirect()->route('home');

@@ -32,6 +32,9 @@ class AppServiceProvider extends ServiceProvider
         // Register policies
         Gate::policy(\App\Models\InterviewSession::class, \App\Policies\InterviewSessionPolicy::class);
 
+        // Every link gets the address of its page (config/portals.php).
+        \App\Support\Portals::boot();
+
         $this->applyIntegrationSettings();
     }
 

@@ -7,6 +7,7 @@ use App\Models\FellowBadge;
 use App\Models\TrackCurriculumActivity;
 use App\Models\User;
 use App\Support\Portal;
+use App\Support\Portals;
 use App\Support\TrackExperience;
 use Illuminate\Support\Str;
 
@@ -40,7 +41,7 @@ class ProfileService
             'medals' => $this->medals($fellow),
             'can' => $this->can($fellow),
             'start' => ['immediate' => 'Can start now', '2_weeks' => 'Can start in 2 weeks', '1_month' => 'Can start in 1 month', '3_months' => 'Can start in 3 months'][$fellow->availability] ?? null,
-            'address' => $fellow->username ? route('talent.profile', $fellow) : route('public.profile.show', $fellow),
+            'address' => Portals::at(Portals::SITE, fn () => $fellow->username ? route('talent.profile', $fellow) : route('public.profile.show', $fellow)), // the one to share
             'ready' => $mine ? $this->ready($fellow, $p) : null,
             'next' => $mine ? $this->nextProject($fellow) : null,
         ];

@@ -18,7 +18,7 @@
     <p>{{ $say }}</p>
     <div class="acts">
         @if($again ?? false)<button type="button" class="b b--main b--l" onclick="location.reload()">Try again</button>@endif
-        <a class="b b--l {{ ($again ?? false) ? '' : 'b--main' }}" href="{{ url('/dashboard') }}">Open my portal</a>
+        <a class="b b--l {{ ($again ?? false) ? '' : 'b--main' }}" href="{{ \App\Support\Portals::on() ? \App\Support\Portals::link(\App\Support\Portals::isAdmin() ? \App\Support\Portals::ADMIN : \App\Support\Portals::APP) : url('/dashboard') }}">Open my portal</a>
         <button type="button" class="b b--l" onclick="history.length > 1 ? history.back() : location.assign('{{ url('/') }}')">Go back</button>
     </div>
 </main>

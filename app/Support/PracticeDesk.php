@@ -52,7 +52,7 @@ class PracticeDesk
         $first = $code && (!$tables || preg_match('/\bJS\b|JavaScript|\bfetch\b|\bAPI:/', $case->data_note . $case->story)) ? 'javascript' : array_key_first($tabs);
 
         return self::desk(array_keys($tabs), self::tables($tables), null, $base + ['tables' => $tables, 'files' => $files, 'start' => [
-            'javascript' => "const res = await fetch('" . url('/api/course/nkwen/products') . "');\nconst data = await res.json();\nconsole.log(data.count, 'products');\nconsole.log(data.products[0]);",
+            'javascript' => "const res = await fetch('" . Portals::link(Portals::SITE, '/api/course/nkwen/products') . "');\nconst data = await res.json();\nconsole.log(data.count, 'products');\nconsole.log(data.products[0]);",
             'sql' => self::look(array_key_first($tables)),
             'python' => $files ? "import pandas as pd\n\ndata = pd.read_csv(\"" . array_key_first($files) . "\")\nprint(data.head())" : 'print("Start here")',
         ]], $first);

@@ -2,6 +2,7 @@
 
 namespace App\Services\WhatsApp;
 
+use App\Support\Portals;
 use App\Models\Notification;
 use App\Models\User;
 use App\Models\WhatsAppContact;
@@ -159,6 +160,6 @@ class Notices
     /** The public address of the portal, also for commands that run without a visitor. */
     public static function site(): string
     {
-        return rtrim((string) (WhatsAppState::read('site') ?: config('app.url')), '/');
+        return Portals::on() ? Portals::base(Portals::APP) : rtrim((string) (WhatsAppState::read('site') ?: config('app.url')), '/');
     }
 }

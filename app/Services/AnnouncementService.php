@@ -10,6 +10,7 @@ use App\Models\FellowTrack;
 use App\Models\Notification;
 use App\Models\Track;
 use App\Models\User;
+use App\Support\Portals;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -65,7 +66,7 @@ class AnnouncementService
             // Also in the bell, so it stays findable after the pop-up is closed.
             foreach ($users as $u) {
                 $note = Notification::send($u, Notification::TYPE_SYSTEM_ANNOUNCEMENT, ($kind === Announcement::KIND_MESSAGE ? '💬 ' : '⚠️ ') . $title,
-                    \Illuminate\Support\Str::limit($body, 300), ['action_url' => $actionUrl ?: route('notifications.index'), 'action_label' => $actionLabel ?: 'Read',
+                    \Illuminate\Support\Str::limit($body, 300), ['action_url' => $actionUrl ?: Portals::at(Portals::APP, fn () => route('notifications.index')), 'action_label' => $actionLabel ?: 'Read',
                         'priority' => $kind === Announcement::KIND_MESSAGE ? Notification::PRIORITY_NORMAL : Notification::PRIORITY_HIGH, 'data' => ['announcement' => $a->id]]);
                 // A warning or a sanction never shows its words outside the portal.
                 app(\App\Services\WhatsApp\Notices::class)->follow($note, 'team_message', [], ['url' => route('dashboard')] + ($kind === Announcement::KIND_MESSAGE ? ['rich' => "{$title}\n\n" . \Illuminate\Support\Str::limit($body, 3000)] : []));

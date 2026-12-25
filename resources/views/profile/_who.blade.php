@@ -17,7 +17,7 @@
                 <button type="button" class="row" @click="copy()">@include('portal.i', ['i' => 'link'])<span x-text="copied ? 'Copied' : 'Copy the link'">Copy the link</span></button>
                 <a class="row" target="_blank" rel="noopener" href="https://wa.me/?text={{ rawurlencode('Have a look at my portfolio: ' . $address) }}">@include('portal.i', ['i' => 'phone'])WhatsApp</a>
                 <a class="row" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url={{ rawurlencode($address) }}">@include('portal.i', ['i' => 'users'])LinkedIn</a>
-                <a class="row" target="_blank" href="{{ $address }}">@include('portal.i', ['i' => 'eye'])See it as an employer</a>
+                <a class="row" target="_blank" href="{{ route('public.profile.show', $fellow) }}">@include('portal.i', ['i' => 'eye'])See it as an employer</a>
             </div></div></div>
     <button type="button" class="tick who__open" role="switch" :aria-checked="String(open)" aria-checked="{{ $fellow->is_public ? 'true' : 'false' }}" @click="flip()"><i></i><span x-text="open ? 'Employers can see this page' : 'Only you can see this page'">{{ $fellow->is_public ? 'Employers can see this page' : 'Only you can see this page' }}</span></button>
     <p class="err" x-show="error" x-text="error" x-cloak role="alert"></p>

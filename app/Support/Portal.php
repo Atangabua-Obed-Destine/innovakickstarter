@@ -66,7 +66,7 @@ class Portal
     /** Fellows get the portal frame; team areas keep the staff frame, also for somebody who is both. */
     public static function frames(?User $user, Request $request): bool
     {
-        return (bool) $user?->hasRole('fellow') && !$request->routeIs('admin.*', 'mentor.*', 'recruiter.*');
+        return (bool) $user?->hasRole('fellow') && !Portals::isAdmin() && !$request->routeIs('admin.*', 'mentor.*', 'recruiter.*');
     }
 
     /**

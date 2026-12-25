@@ -157,7 +157,7 @@ class WhatsAppController extends Controller
         if (!Meta::hasKeys() || blank(config('whatsapp.account_id'))) {
             return $this->back($request, 'error', 'Do steps 3 and 4 first.');
         }
-        ['sent' => $sent, 'why' => $why] = $this->setup->sendTexts($request->root());
+        ['sent' => $sent, 'why' => $why] = $this->setup->sendTexts(\App\Support\Portals::link(\App\Support\Portals::APP));
         $said = $sent ? "{$sent} " . ($sent === 1 ? 'text is' : 'texts are') . ' at Meta now. It reads them within a day, most often within minutes.' : 'Meta has all the texts already.';
 
         return $why ? $this->back($request, 'error', ($sent ? $said . ' The others did not go: ' : '') . $why) : $this->back($request, 'success', $said);

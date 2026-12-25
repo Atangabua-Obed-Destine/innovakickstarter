@@ -6,6 +6,7 @@ use App\Models\WhatsAppMessage;
 use App\Models\WhatsAppState;
 use App\Services\WhatsApp\Inbox;
 use App\Services\WhatsApp\Notices;
+use App\Support\Portals;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -50,12 +51,15 @@ class WhatsAppController extends Controller
     public function open(Request $request, string $code): RedirectResponse
     {
         $m = WhatsAppMessage::with('notification')->where('code', $code)->first();
+        if ($m?->user && Portals::on() && Portals::seat($m->user) === Portals::ADMIN && !Portals::isAdmin()) {
+            return redirect()->away(Portals::link(Portals::ADMIN, '/w/' . $code)); // the team is signed in there
+        }
         // Only the person themselves counts as "has read it", not a team member who looks at their account.
         if ($m && $request->user()?->id === $m->user_id && !$request->session()->has('impersonate_original_id')) {
             $m->update(['opened_at' => $m->opened_at ?? now()]);
             $m->notification?->markAsRead();
         }
 
-        return redirect()->to(url($m?->url ? Notices::path($m->url) : '/dashboard'));
+        return redirect()->to(Portals::forReader(url($m?->url ? Notices::path($m->url) : '/dashboard')));
     }
 }

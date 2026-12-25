@@ -121,6 +121,7 @@
                     @if(!empty($step['links']))
                         <div class="flex flex-wrap gap-3 mt-2">
                             @foreach($step['links'] as $link)
+                                @if(($audience ?? null) === 'reviewer' && \App\Support\Portals::on())<span class="text-dark-300 text-sm">{{ ($link['kind'] ?? '') === 'practice' ? '🧪' : '📘' }} {{ $link['title'] }}</span>@continue @endif
                                 <a href="{{ $link['url'] }}" class="text-primary-400 hover:text-primary-300 text-sm">{{ ($link['kind'] ?? '') === 'practice' ? '🧪' : '📘' }} {{ $link['title'] }}</a>
                             @endforeach
                         </div>

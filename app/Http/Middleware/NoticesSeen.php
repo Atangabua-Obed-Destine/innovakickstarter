@@ -37,7 +37,7 @@ class NoticesSeen
             }
             $path = '/' . ltrim($request->path(), '/');
             Notification::where('user_id', $user->id)->where('is_read', false)->whereNotIn('type', self::WORDS)
-                ->whereIn('action_url', array_unique([$request->url(), url($path), rtrim((string) config('app.url'), '/') . $path]))
+                ->whereIn('action_url', array_unique([$request->url(), url($path), rtrim((string) config('app.url'), '/') . $path, ...\App\Support\Portals::spellings($path)]))
                 ->update(['is_read' => true, 'read_at' => now()]);
         } catch (\Throwable $e) {
             report($e);

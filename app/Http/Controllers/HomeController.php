@@ -6,6 +6,9 @@ use App\Models\AdminSetting;
 use App\Models\Track;
 use App\Models\TrackCurriculumActivity;
 use App\Models\TrackMilestone;
+use App\Support\PortalHome;
+use App\Support\Portals;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
@@ -53,8 +56,13 @@ class HomeController extends Controller
         'case_study' => 'Case study', 'mock_interview' => 'Mock interview', 'blog_post' => 'Write-up',
     ];
 
-    public function index(): View
+    public function index(): View|RedirectResponse
     {
+        // "/" at the portal's and at the admins' address is their front door.
+        if (in_array(Portals::here(), [Portals::APP, Portals::ADMIN], true)) {
+            return redirect()->to(auth()->check() ? PortalHome::url(auth()->user()) : route('login'));
+        }
+
         $facts = Cache::remember('home:facts:v2', 600, fn () => $this->facts());
 
         return view('welcome', $facts + [

@@ -1,11 +1,12 @@
 {{-- The only page the app keeps on the phone, so it holds nothing personal. --}}
+@php $pwa = \App\Http\Controllers\PwaController::app(); $team = \App\Support\Portals::isAdmin(); @endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="{{ config('pwa.theme_color') }}">
-    <title>No connection - {{ config('pwa.name') }}</title>
+    <title>No connection - {{ $pwa['name'] }}</title>
     <style>
         * { box-sizing: border-box; }
         body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; background: #0c0a12; color: #b9b3c9;
@@ -21,10 +22,11 @@
 </head>
 <body>
 <main>
-    <img src="{{ \App\Http\Controllers\PwaController::icon('icon-192.png') }}" alt="">
+    <img src="{{ \App\Http\Controllers\PwaController::icon($pwa['icons'] . '-192.png') }}" alt="">
     <h1>You have no connection</h1>
-    <p>Lessons and practice need the internet. Work you already sent in is safe.</p>
-    <p>While you wait, write down what you want to do next on paper.</p>
+    @if($team)<p>The admin pages need the internet. What you already saved is safe.</p>@else<p>Lessons and practice need the internet. Work you already sent in is safe.</p>
+    <p>While you wait, write down what you want to do next on paper.</p>@endif
+
     <button type="button" onclick="location.reload()">Try again</button>
     <p class="status" id="status" role="status">This page opens again by itself when you are back online.</p>
 </main>

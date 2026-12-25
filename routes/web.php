@@ -90,6 +90,12 @@ Route::middleware('guest')->group(function () {
     Route::post('reset-password', [PasswordController::class, 'update'])->name('password.store')->middleware('throttle:10,1');
 });
 
+// What a browser kept at the website's address before the portal had its own (views portal/carry and pwa/carry)
+Route::get('/carry', [\App\Http\Controllers\PwaController::class, 'carry'])->name('portal.carry')->withoutMiddleware('web');
+
+// Arriving from another of our addresses with a one-time pass (App\Support\PortalPass)
+Route::match(['get', 'post'], '/enter/{token}', [\App\Http\Controllers\Auth\PortalDoorController::class, 'enter'])->name('portal.enter')->where('token', '[A-Za-z0-9]{48}')->middleware('throttle:60,1,portal-enter');
+
 Route::middleware('auth')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });
@@ -142,6 +148,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Leave Impersonation
     Route::post('/leave-impersonation', function () {
+        if (session()->has('impersonate_original_id') && \App\Support\Portals::on()) {
+            return app(\App\Http\Controllers\Auth\PortalDoorController::class)->leave(request()); // the admin is still signed in at their own address
+        }
         if (session()->has('impersonate_original_id')) {
             $originalId = session()->pull('impersonate_original_id');
             $admin = \App\Models\User::find($originalId);
@@ -156,7 +165,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             }
         }
         return redirect()->route('dashboard');
-    })->name('leave-impersonation');
+    })->name('leave-impersonation')->withoutMiddleware('verified');
 
     // Notifications (the bell shows the latest five) and pop-up messages from the team
     Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'index'])->name('notifications.index');
@@ -579,6 +588,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/fellows/{user}/impersonate', function (\App\Models\User $user) {
             if ($user->hasRole('admin')) {
                 return redirect()->back()->with('error', 'Cannot impersonate an admin.');
+            }
+            if (\App\Support\Portals::on()) {
+                // The portal has its own address and its own sign-in: a one-time pass opens it as this fellow.
+                return redirect()->away(\App\Support\PortalPass::issue(\App\Support\Portals::APP,
+                    ['kind' => \App\Support\PortalPass::VIEW_AS, 'user' => $user->id, 'by' => auth()->id(), 'session' => session()->getId()], request()));
             }
             session()->put('impersonate_original_id', auth()->id());
             auth()->login($user);

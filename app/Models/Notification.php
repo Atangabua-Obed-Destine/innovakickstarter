@@ -150,6 +150,12 @@ class Notification extends Model
         $this->attributes['message'] = $value;
     }
 
+    /** Where the reader is signed in (config/portals.php), also for links from before each side had its own address. */
+    public function getActionUrlAttribute(?string $value): ?string
+    {
+        return \App\Support\Portals::forReader($value);
+    }
+
     /**
      * Alias: 'action_label' reads from 'action_text' column.
      */

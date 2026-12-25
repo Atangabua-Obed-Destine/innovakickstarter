@@ -2,6 +2,7 @@
 
 namespace App\Services\WhatsApp;
 
+use App\Support\Portals;
 use App\Models\Notification;
 use App\Models\User;
 use App\Models\WhatsAppContact;
@@ -194,7 +195,7 @@ class Setup
         $t = Texts::ALL[$kind];
         $words = Texts::clean([Str::before(trim($admin->name) . ' ', ' '), ...array_slice($t[3], 1)]);
         $m = WhatsAppMessage::create(['contact_id' => $contact->id, 'user_id' => $admin->id, 'direction' => 'out', 'kind' => $kind, 'key' => 'try:' . Str::uuid(), 'code' => WhatsAppMessage::newCode(),
-            'url' => '/', 'values' => ['words' => $words], 'status' => 'sending', 'tries' => 9, 'sent_by' => $admin->id]);
+            'url' => Portals::on() ? '/admin/support' : '/', 'values' => ['words' => $words], 'status' => 'sending', 'tries' => 9, 'sent_by' => $admin->id]);
 
         return $this->outbox->now($m, $contact);
     }

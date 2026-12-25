@@ -16,6 +16,9 @@ return [
     'short_name' => 'IKS',
     'theme_color' => '#08070d',
 
+    // The admins' own app, once they have an address of their own (config/portals.php).
+    'admin' => ['name' => 'IKS Admin', 'short_name' => 'IKS Admin'],
+
     // Phone notifications (App\Services\PushService). Off until both keys are in .env; make them with
     // `php artisan push:keys` (it writes them to .env and never prints them).
     'push' => [

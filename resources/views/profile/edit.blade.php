@@ -60,7 +60,7 @@
                 <label class="lab-l" for="f-portfolio_url">Your own website</label>
                 <input id="f-portfolio_url" class="field" name="portfolio_url" maxlength="255" inputmode="url" autocapitalize="off" x-model="d.portfolio_url" placeholder="Leave it empty if you have none">
                 <label class="lab-l" for="f-username">The address of this page</label>
-                <div class="addr"><span>{{ preg_replace('#^https?://#', '', url('/talent')) }}/</span><input id="f-username" class="field" name="username" maxlength="50" pattern="[A-Za-z0-9_\-]{3,50}" autocapitalize="off" spellcheck="false" x-model="d.username"></div>
+                <div class="addr"><span>{{ preg_replace('#^https?://#', '', route('public.talent.directory')) }}/</span><input id="f-username" class="field" name="username" maxlength="50" pattern="[A-Za-z0-9_\-]{3,50}" autocapitalize="off" spellcheck="false" x-model="d.username"></div>
                 <p class="faint small-t" x-show="d.username !== {{ Js::from($user->username ?? '') }}" x-cloak>Links you shared before stop working.</p>
             </section>
 

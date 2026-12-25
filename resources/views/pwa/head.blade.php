@@ -1,12 +1,13 @@
-{{-- In <head> of the login page ($light) and the fellow portal. --}}
+{{-- In <head> of the login page ($light), the fellow portal and, once each side has its own address, every signed-in page. --}}
+@php $pwa = \App\Http\Controllers\PwaController::app(); @endphp
 @if(config('pwa.enabled'))
-    <link rel="manifest" href="{{ route('pwa.manifest') }}">
+    <link rel="manifest" href="{{ \App\Http\Controllers\PwaController::manifestUrl() }}">
     @unless($light ?? false)<meta name="theme-color" content="{{ config('pwa.theme_color') }}">@endunless
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="{{ ($light ?? false) ? 'default' : 'black' }}">
-    <meta name="apple-mobile-web-app-title" content="{{ config('pwa.short_name') }}">
-    <link rel="apple-touch-icon" href="{{ \App\Http\Controllers\PwaController::icon('apple-touch-icon.png') }}">
+    <meta name="apple-mobile-web-app-title" content="{{ $pwa['short_name'] }}">
+    <link rel="apple-touch-icon" href="{{ \App\Http\Controllers\PwaController::icon($pwa['touch']) }}">
 @endif
 <script>
     // One small object for everything about installing. The browser's install event can come before the
@@ -25,3 +26,5 @@
         });
     }
 </script>
+{{-- Not on a page that has something to say once: this may show the page a second time. --}}
+@if(\App\Support\Portals::isNew() && !session('_flash.old'))@include('pwa.carry')@endif

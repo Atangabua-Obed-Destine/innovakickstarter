@@ -18,7 +18,7 @@
     @if($fellow->avatar)<meta property="og:image" content="{{ $fellow->avatar }}">@endif
     @unless($fellow->is_public)<meta name="robots" content="noindex">@endunless
 @endsection
-@section('top')@if(auth()->id() === $fellow->id)<a class="b b--s" href="{{ route('profile.show') }}">Back to my profile</a>@endif @endsection
+@section('top')@if(auth()->id() === $fellow->id)<a class="b b--s" href="{{ \App\Support\Portals::fromSite(route('profile.show')) }}">Back to my profile</a>@endif @endsection
 
 @section('content')
 @unless($fellow->is_public)<div class="note">@include('portal.i', ['i' => 'lock'])<div><p>Only you can see this page. Open it to employers on your profile.</p></div></div>@endunless

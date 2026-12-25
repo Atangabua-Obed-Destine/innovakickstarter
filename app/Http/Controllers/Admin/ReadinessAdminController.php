@@ -9,6 +9,7 @@ use App\Models\Readiness\Member;
 use App\Models\Readiness\Programme;
 use App\Models\User;
 use App\Services\Readiness\ReadinessService;
+use App\Support\Portals;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -100,7 +101,7 @@ class ReadinessAdminController extends Controller
         if ($password) {
             // Shown once so the admin can send it (e.g. on WhatsApp). The person should change it after logging in.
             return back()->with('success', "Account created for {$user->name}.")->with('credentials', [
-                'name' => $user->name, 'email' => $user->email, 'password' => $password, 'url' => route('login'),
+                'name' => $user->name, 'email' => $user->email, 'password' => $password, 'url' => Portals::at(Portals::APP, fn () => route('login')),
             ]);
         }
 
@@ -162,7 +163,7 @@ class ReadinessAdminController extends Controller
         $summary = count($created) . ' new ' . Str::plural('account', count($created)) . ', ' . count($added) . ' existing ' . Str::plural('account', count($added)) . ' added'
             . ($problems ? ', ' . count($problems) . ' ' . Str::plural('line', count($problems)) . ' skipped' : '') . '.';
 
-        return back()->with('success', $summary)->with('credentials_many', ['url' => route('login'), 'people' => $created])
+        return back()->with('success', $summary)->with('credentials_many', ['url' => Portals::at(Portals::APP, fn () => route('login')), 'people' => $created])
             ->with('add_problems', $problems)->withInput($problems ? ['people' => $request->input('people')] : []);
     }
 
@@ -213,7 +214,7 @@ class ReadinessAdminController extends Controller
         $member->user->update(['password' => Hash::make($password)]);
 
         return back()->with('success', "New temporary password for {$member->user->name}.")->with('credentials', [
-            'name' => $member->user->name, 'email' => $member->user->email, 'password' => $password, 'url' => route('login'),
+            'name' => $member->user->name, 'email' => $member->user->email, 'password' => $password, 'url' => Portals::at(Portals::APP, fn () => route('login')),
         ]);
     }
 

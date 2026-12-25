@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\PushSubscription;
 use App\Models\User;
+use App\Support\Portals;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Minishlink\WebPush\Subscription;
@@ -30,12 +31,26 @@ class PushService
     public function subscribe(User $user, array $data, ?string $device = null): PushSubscription
     {
         $hash = hash('sha256', $data['endpoint']);
+        $address = Portals::here() === Portals::APP ? Portals::name(Portals::APP) : null; // a page still open at the old address stays an old one
+
+        // The same phone agreed before, when the portal was at another address (also after switching off again): one phone, one reminder.
+        if (($address || !Portals::on()) && $device) {
+            PushSubscription::where('user_id', $user->id)->where('endpoint_hash', '!=', $hash)
+                ->when($address, fn ($q) => $q->where(fn ($q) => $q->whereNull('address')->orWhere('address', '!=', $address)), fn ($q) => $q->whereNotNull('address'))->get()
+                ->filter(fn ($s) => self::kind($s->device) === self::kind($device))->each->delete();
+        }
 
         // The same device moving to another account (a shared phone): it now belongs to the new one.
         return PushSubscription::updateOrCreate(['endpoint_hash' => $hash], [
             'user_id' => $user->id, 'endpoint' => $data['endpoint'], 'p256dh' => $data['keys']['p256dh'], 'auth' => $data['keys']['auth'],
-            'device' => $device ? mb_substr($device, 0, 120) : null,
+            'device' => $device ? mb_substr($device, 0, 120) : null, 'address' => $address,
         ]);
+    }
+
+    /** The browser and phone without version numbers, which change with every update. */
+    private static function kind(?string $device): string
+    {
+        return (string) preg_replace('/[\d._]+/', '', mb_substr((string) $device, 0, 120));
     }
 
     public function unsubscribe(User $user, string $endpoint): void
@@ -63,10 +78,14 @@ class PushService
         if ($subs->isEmpty()) {
             return 0;
         }
-        $payload = json_encode(['title' => $title, 'body' => $body, 'url' => $url, 'tag' => $tag], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $payload = fn (string $url) => json_encode(['title' => $title, 'body' => $body, 'url' => $url, 'tag' => $tag], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
         try {
-            $results = $this->deliver($subs, $payload);
+            $results = [];
+            foreach ($subs->groupBy(fn ($s) => Portals::on() && $s->address === null ? 'old' : 'now') as $when => $some) {
+                // A phone that agreed at the website's address only opens links to that address; from there it is sent on.
+                $results += $this->deliver($some->values(), $payload($when === 'old' ? Portals::viaSite($url) : $url));
+            }
         } catch (\Throwable $e) {
             Log::warning('Push: sending failed', ['error' => $e->getMessage()]);
 

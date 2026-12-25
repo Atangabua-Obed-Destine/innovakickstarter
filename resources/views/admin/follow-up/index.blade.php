@@ -94,7 +94,7 @@
             <div><label class="form-label">Title</label><input name="title" value="{{ old('title') }}" required maxlength="160" class="form-input"></div>
             <div><label class="form-label">Message</label><textarea name="body" required minlength="10" rows="5" class="form-input">{{ old('body') }}</textarea></div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div><label class="form-label">Link (optional)</label><input name="action_url" type="url" value="{{ old('action_url') }}" class="form-input" placeholder="{{ url('/curriculum') }}"></div>
+                <div><label class="form-label">Link (optional)</label><input name="action_url" type="url" value="{{ old('action_url') }}" class="form-input" placeholder="{{ route('curriculum.index') }}"></div>
                 <div><label class="form-label">Button text</label><input name="action_label" value="{{ old('action_label') }}" maxlength="60" class="form-input" placeholder="Open"></div>
             </div>
             <div class="flex justify-end"><button class="btn btn-primary" onclick="return confirm('Send this pop-up now?')">Send</button></div>

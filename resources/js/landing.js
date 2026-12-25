@@ -96,7 +96,10 @@ $$('[data-slides]').forEach((box) => {
 
 /* ---------- the email travels to the sign-up page inside the browser ---------- */
 $$('[data-join]').forEach((f) => f.addEventListener('submit', () => {
-    const v = $('input', f).value.trim();
+    const v = $('input', f).value.trim(), to = new URL(f.action);
+    // The sign-up page has an address of its own, where this browser keeps other things: the email goes along
+    // behind the "#", which is never sent to any server.
+    if (to.origin !== location.origin) { to.hash = v ? `email=${encodeURIComponent(v)}` : ''; f.action = to.href; return; }
     try { if (v) sessionStorage.setItem('iks_email', v); } catch { /* private mode: the person types it again */ }
 }));
 

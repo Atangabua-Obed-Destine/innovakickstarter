@@ -21,6 +21,10 @@
             </form>
         @else
             <div class="card">
+                @if(\App\Support\Portals::isAdmin())
+                    <p>A link for a new password can only be made for fellows. If you are an admin, ask the person who runs the platform to help you.</p>
+                    <a class="btn btn--soft btn--wide" href="{{ \App\Support\Portals::link('app', '/forgot-password') }}">I am a fellow</a>
+                @else
                 <p>The I-NNOVA team sends you a private link, and you choose a new password yourself.</p>
                 <ol class="dots">
                     <li>Write to <b>{{ $orgEmail }}</b> from the email you signed up with.</li>
@@ -29,6 +33,7 @@
                 </ol>
                 <a class="btn btn--main btn--wide" href="mailto:{{ $orgEmail }}?subject={{ rawurlencode('New password for my IKS account') }}&body={{ rawurlencode("Hello,\n\nI forgot my IKS password. Please send me a link to choose a new one.\n\nMy full name: \nMy WhatsApp number: \n") }}">Write the email</a>
                 <button type="button" class="btn btn--soft btn--wide" data-copy="{{ $orgEmail }}">Copy the address</button>
+                @endif
             </div>
         @endif
     </div>

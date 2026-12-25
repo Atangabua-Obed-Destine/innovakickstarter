@@ -22,7 +22,7 @@
     $nothing = !$submission->evidence_url && empty($submission->evidence['live_url']) && !$submission->evidence_text && !$files && !$submission->show_tell_video && !$contract && !$unity && !$measured;
 @endphp
 <div class="space-y-4 text-sm">
-    @if($submission->evidence_url)
+    @if($submission->evidence_url && ($admin || !isset($submission->evidence['interview']))) {{-- the team's page about the interview is not for the fellow --}}
         <div>
             <p class="text-dark-500 text-xs font-medium mb-1">Link</p>
             <a href="{{ $submission->evidence_url }}" target="_blank" rel="noopener nofollow" class="text-primary-400 hover:text-primary-300 break-all">{{ $submission->evidence_url }}</a>

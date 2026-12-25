@@ -48,7 +48,7 @@ class SkillCertificate extends Model
             'organizationName' => 'I-NNOVA Kickstarter',
             'issueYear' => $this->issued_at->year,
             'issueMonth' => $this->issued_at->month,
-            'certUrl' => route('certificates.show', $this),
+            'certUrl' => \App\Support\Portals::at('site', fn () => route('certificates.show', $this)),
             'certId' => $this->code(),
         ]);
     }

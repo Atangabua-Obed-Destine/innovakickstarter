@@ -31,6 +31,7 @@
     (function (w, d) {
         var box = d.getElementById('going'), over = box.querySelector('.going__over'), again = over.querySelector('button'), timers = [], what = null, leaving = false, pressed = 0, asking = 0, since = 0;
         var files = /(\/(download|export|calendar|receipt|letter|input|answer|results\.pdf)|\/(files?|sample)\/.+|\.(pdf|zip|ics|csv|ipynb|xlsx?|docx?|pptx?|png|jpe?g|svg|mp4))$/i; // these arrive as a file: the page stays
+        var family = {{ Js::from(\App\Support\Portals::on() ? array_map(fn ($w) => \App\Support\Portals::base($w), ['site', 'app', 'admin']) : []) }};
         function top() { try { if (box.matches(':popover-open')) { box.hidePopover(); } box.showPopover(); } catch (e) { /* an older browser shows it all the same */ } }
         function later(f, ms) { timers.push(setTimeout(f, ms)); }
         function quiet() { timers.forEach(clearTimeout); timers = []; leaving = false; again.hidden = true; say('One moment', ''); if (what) { what.removeAttribute('data-going'); what = null; } }
@@ -39,7 +40,9 @@
         function end() { if (box.className === '') { return; } quiet(); box.className = 'is-end'; later(function () { box.className = ''; }, 500); }
         /** @param el what was pressed; @param link where it leads; @param sends 'words', 'files' or nothing */
         function go(el, link, sends) {
-            var ours = !link || new URL(link, location.href).origin === location.origin; // another site may open beside this one: only the bar then
+            // Another site may open beside this one: only the bar then. Inside the installed app that is also true for our other addresses.
+            var to = link ? new URL(link, location.href).origin : location.origin;
+            var ours = to === location.origin || (family.indexOf(to) >= 0 && !matchMedia('(display-mode: standalone)').matches);
             quiet(); leaving = true; since = Date.now(); what = el || null; if (what) { what.setAttribute('data-going', ''); }
             box.className = ''; box.getBoundingClientRect(); top(); box.className = 'is-go' + (ours ? ' is-over' : '');
             if (sends === 'files') { say('Sending your files', 'Big files take a while. Keep this page open.'); }

@@ -73,7 +73,7 @@
         'way' => $desk['way'], 'found' => $found, 'working' => $working && $state !== 'back' && !$isInterviewActivity,
         'checks' => array_map(fn ($c) => ['key' => $c['key'], 'done' => $c['done'], 'must' => $c['must'], 'keys' => $c['keys'], 'asks' => $c['asks']], $desk['checks']),
         'names' => (object) collect($lessonSections)->where('kind', 'steps')->flatMap(fn ($s) => $s['items'])->pluck('name', 'key')->all(),
-        'answers' => ['id' => $activity->id, 'url' => $progress ? route('curriculum.activity.answer', $activity) : null, 'open' => $working && !$isInterviewActivity,
+        'answers' => ['id' => $progress?->id, 'was' => $progress ? $activity->id : null, 'url' => $progress ? route('curriculum.activity.answer', $activity) : null, 'open' => $working && !$isInterviewActivity,
             'asks' => (object) ($asks = \App\Support\LessonAnswers::asks($activity)), 'values' => (object) array_intersect_key((array) $progress?->answers, $asks)],
         'lab' => $realLab && $opened, 'doing' => $working, 'tools' => $tools !== [], 'id' => $activity->id, 'sent' => $state === 'waiting' || $pendingUpdate ? $progress->id : null,
     ];

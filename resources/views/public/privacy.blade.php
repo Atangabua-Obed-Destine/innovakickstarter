@@ -84,7 +84,7 @@
     <p>Artificial intelligence gives comments and scores in exercises, talks and mock interviews. The work you hand in is decided by a person. The weekly bar is counted by the platform: after missed weeks it can give a warning, a fee, and a pause until the fee is settled. If another fee is still open two days after its date, the portal closes by itself until it is paid or the team gives you more time. If your internship has a last day, the portal also closes by itself after it. If you think that a result is wrong, ask the team: a person looks at it and can change it.</p>
 
     <h2 class="h4">Cookies</h2>
-    <p>We use only the cookies that are needed: one that keeps you signed in and one that protects forms. Your browser also remembers drafts and small choices, so you do not lose your text. They stay on your device: on a shared computer, sign out and clear the browser when you leave.</p>
+    <p>We use only the cookies that are needed: one that keeps you signed in and one that protects forms. Your browser also remembers drafts and small choices, so you do not lose your text. They stay on your device: on a shared computer, sign out and clear the browser when you leave.@if(\App\Support\Portals::on()) The portal and the pages of the team each have their own sign-in: sign out at each one you used.@endif</p>
 
     <h2 class="h4">How long we keep it</h2>
     <p>We keep your account and your work during your internship and afterwards, so that your certificate and your attestation can still be checked years later. We delete them earlier if you ask us.</p>

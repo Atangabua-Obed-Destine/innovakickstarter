@@ -21,7 +21,7 @@
 <body class="portal portal--open antialiased @yield('tone')" x-data>
 @include('partials.going', ['kick' => true])
 @include('portal.icons')
-<header class="open-top"><a href="{{ route('home') }}">@include('portal.i', ['i' => 'logo'])<b>I-NNOVA Kickstarter</b></a>@yield('top')</header>
+<header class="open-top"><a href="{{ auth()->check() && \App\Support\Portals::on() ? \App\Support\Portals::fromSite(\App\Support\PortalHome::url(auth()->user())) : route('home') }}">@include('portal.i', ['i' => 'logo'])<b>I-NNOVA Kickstarter</b></a>@yield('top')</header>
 <main class="main__in" id="main">@yield('content')</main>
 <footer class="open-end">@yield('end')</footer>
 <script defer src="{{ asset('vendor/alpine-3.17.6.min.js') }}"></script>

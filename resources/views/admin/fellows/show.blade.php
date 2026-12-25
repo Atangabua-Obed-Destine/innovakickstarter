@@ -465,7 +465,7 @@
             <div><label class="form-label">Title</label><input name="title" required maxlength="160" class="form-input" placeholder="e.g. Let's get you back on track"></div>
             <div><label class="form-label">Message</label><textarea name="body" required minlength="10" rows="5" class="form-input" placeholder="Write it as you would say it to them."></textarea></div>
             <div class="grid grid-cols-2 gap-2">
-                <div><label class="form-label">Link (optional)</label><input name="action_url" type="url" class="form-input" placeholder="{{ url('/curriculum') }}"></div>
+                <div><label class="form-label">Link (optional)</label><input name="action_url" type="url" class="form-input" placeholder="{{ route('curriculum.index') }}"></div>
                 <div><label class="form-label">Button text</label><input name="action_label" maxlength="60" class="form-input" placeholder="Open my curriculum"></div>
             </div>
             <div class="flex justify-end gap-2 pt-2"><button type="button" class="btn btn-ghost" @click="modal = null">Cancel</button><button class="btn btn-primary">Send</button></div>

@@ -25,6 +25,12 @@ class TrackFeedEvent extends Model
 
     protected $fillable = ['track_id', 'fellow_id', 'type', 'title', 'body', 'url', 'subject_key'];
 
+    /** Where the reader is signed in (config/portals.php): a certificate is recorded while an admin approves the work. */
+    public function getUrlAttribute(?string $value): ?string
+    {
+        return \App\Support\Portals::forReader($value);
+    }
+
     public function fellow(): BelongsTo
     {
         return $this->belongsTo(User::class, 'fellow_id');

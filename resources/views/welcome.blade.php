@@ -5,6 +5,8 @@
     $tone = fn (string $slug) => $look[$slug][0] ?? 'se';
     $kindIcon = ['Lesson' => 'book', 'Project' => 'folder', 'Debug challenge' => 'bug', 'Case study' => 'help', 'Mock interview' => 'mic', 'Write-up' => 'pencil'];
     $applyUrl = route('register');
+    // Somebody still signed in here, from before the portal had its own address, is taken along signed in (App\Support\PortalMove).
+    $portal = \App\Support\Portals::viaSite(route('dashboard'));
     $website = $org['website'] ? (str_starts_with($org['website'], 'http') ? $org['website'] : 'https://' . $org['website']) : null;
     $mail = 'mailto:' . $org['email'] . '?subject=' . rawurlencode('Working with I-NNOVA Kickstarter');
     $faqs = [
@@ -57,14 +59,14 @@
         </nav>
         <div class="nav__side">
             @auth
-                <a class="btn btn--s btn--ink" href="{{ route('dashboard') }}">Open my portal</a>
+                <a class="btn btn--s btn--ink" href="{{ $portal }}">Open my portal</a>
             @else
                 <a href="{{ route('login') }}">Sign in</a>
                 <a class="btn btn--s btn--ink" href="{{ $applyUrl }}">Apply now</a>
             @endauth
         </div>
         <div class="nav__mob">
-            <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" aria-label="{{ auth()->check() ? 'Open my portal' : 'Sign in' }}"><svg><use href="#i-user"/></svg></a>
+            <a href="{{ auth()->check() ? $portal : route('login') }}" aria-label="{{ auth()->check() ? 'Open my portal' : 'Sign in' }}"><svg><use href="#i-user"/></svg></a>
             <button type="button" id="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><svg class="i-bars"><use href="#i-bars"/></svg><svg class="i-x"><use href="#i-x"/></svg></button>
         </div>
     </div>
@@ -122,7 +124,7 @@
         <details><summary>Schools and companies <svg><use href="#i-down"/></svg></summary><a href="#employers">Work with us</a><a href="{{ route('attestation.lookup') }}">Check an attestation</a></details>
         <div class="btns">
             @auth
-                <a class="btn btn--ink" href="{{ route('dashboard') }}">Open my portal</a>
+                <a class="btn btn--ink" href="{{ $portal }}">Open my portal</a>
             @else
                 <a class="btn btn--soft" href="{{ route('login') }}">Sign in</a><a class="btn btn--ink" href="{{ $applyUrl }}">Apply now</a>
             @endauth
@@ -137,7 +139,7 @@
         <h1 class="h1 words" data-in aria-label="Build your tech career by doing the work"><span style="--w:0">Build</span> <span style="--w:1">your</span> <span style="--w:2">tech</span> <span style="--w:3">career</span><br><span style="--w:4">by</span> <span style="--w:5">doing</span> <span style="--w:6">the</span> <span style="--w:7">work</span></h1>
         <div class="hero__form" data-in>
             @auth
-                <a class="btn btn--main" style="min-height:54px;border-radius:8px;padding-inline:26px" href="{{ route('dashboard') }}">Open my portal</a>
+                <a class="btn btn--main" style="min-height:54px;border-radius:8px;padding-inline:26px" href="{{ $portal }}">Open my portal</a>
             @else
                 @include('landing.join-form', ['id' => 'email-top'])
             @endauth
@@ -206,7 +208,7 @@
             <h2 class="h2">Practise the interview<br>before it counts</h2>
             <p class="lead">Questions come in writing and you answer by voice. No camera needed. A mentor reviews how you did and tells you what to work on.</p>
             <div class="btns">
-                @auth<a class="btn btn--main" href="{{ route('dashboard') }}">Open my portal</a>@else<a class="btn btn--main" href="{{ $applyUrl }}">Apply as a fellow</a>@endauth
+                @auth<a class="btn btn--main" href="{{ $portal }}">Open my portal</a>@else<a class="btn btn--main" href="{{ $applyUrl }}">Apply as a fellow</a>@endauth
                 <a class="btn btn--soft" href="#join">How to join</a>
             </div>
         </div>
@@ -362,7 +364,7 @@
             <div>
                 <p class="lead">Apply in a few minutes. We'll get back to you about your interview.</p>
                 @auth
-                    <div class="btns"><a class="btn btn--main" href="{{ route('dashboard') }}">Open my portal</a></div>
+                    <div class="btns"><a class="btn btn--main" href="{{ $portal }}">Open my portal</a></div>
                 @else
                     @include('landing.join-form', ['id' => 'email-end'])
                 @endauth

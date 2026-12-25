@@ -28,7 +28,7 @@
                 @endforeach
             </fieldset>
             <p class="err" data-err="track_id" role="alert" @unless($errors->has('track_id')) hidden @endunless>{{ $errors->first('track_id') }}</p>
-            <p class="under under--left">Not sure? <a href="{{ url('/#tracks') }}" target="_blank" rel="noopener">See what's inside each track</a></p>
+            <p class="under under--left">Not sure? <a href="{{ route('home') }}#tracks" target="_blank" rel="noopener">See what's inside each track</a></p>
         @endif
 
         <div class="card">
