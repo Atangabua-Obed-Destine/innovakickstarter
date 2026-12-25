@@ -156,6 +156,8 @@ class EngagementFeaturesTest extends TestCase
         $this->assertSame('winner', $submission->fresh()->status);
         $this->assertSame(1, TrackFeedEvent::where('type', 'brief')->count());
 
+        $this->get(route('public.profile.show', $this->fellow))->assertNotFound(); // the application is not finished
+        $this->fellow->forceFill(['profile_completed_at' => now()])->save();
         $this->get(route('public.profile.show', $this->fellow))->assertOk()->assertSee('Rainy season stock plan')->assertSee('Winner');
 
         // Fellows can't change a reviewed submission.

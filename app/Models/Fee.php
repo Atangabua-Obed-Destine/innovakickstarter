@@ -228,6 +228,12 @@ class Fee extends Model
     /**
      * Billable label (human-readable).
      */
+    /** The title for places where somebody else can read along: a penalty is not named there. */
+    public function getQuietTitleAttribute(): string
+    {
+        return $this->billable_type === WeeklyStanding::class ? 'Programme fee' : (string) $this->title;
+    }
+
     public function getBillableLabelAttribute(): string
     {
         if (!$this->billable_type) {

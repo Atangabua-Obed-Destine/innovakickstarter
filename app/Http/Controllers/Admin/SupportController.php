@@ -9,6 +9,7 @@ use App\Models\Notification;
 use App\Models\Track;
 use App\Models\User;
 use App\Models\WeeklyStanding;
+use App\Models\WhatsAppContact;
 use App\Services\HelpService;
 use App\Services\StandingService;
 use App\Services\SupportService;
@@ -41,7 +42,26 @@ class SupportController extends Controller
                 ->when($trackId, fn ($q) => $q->where('track_id', $trackId))->orderBy('met')->orderByDesc('consecutive_misses')->get(),
             'recentMisses' => WeeklyStanding::where('met', false)->where('week_start', '>=', now()->subWeeks(6)->toDateString())->with('fellow:id,name', 'fee')->orderByDesc('week_start')->limit(50)->get(),
             'help' => HelpRequest::with('fellow:id,name', 'activity:id,title', 'answerer:id,name')->orderByRaw("status = 'open' DESC")->latest()->limit(60)->get(),
+            'chats' => rescue(fn () => $this->chats(), collect()), // trouble here never closes the page
         ]);
+    }
+
+    /** Everybody who wrote to us on WhatsApp: who waits for an answer first. Of our notices only what really went out is shown. */
+    protected function chats()
+    {
+        $chats = WhatsAppContact::with(['user:id,name', 'messages' => fn ($q) => $q->with('sender:id,name')->where(fn ($m) => $m->where('direction', 'in')->orWhereNotNull('sent_at')->orWhere('kind', 'reply'))->latest('id')->limit(12)])
+            ->withCount(['messages as open' => fn ($q) => $q->where('direction', 'in')->where('status', 'received')])
+            ->whereHas('messages', fn ($q) => $q->where('direction', 'in'))
+            ->orderByRaw('case when exists (select 1 from whatsapp_messages m where m.contact_id = whatsapp_contacts.id and m.direction = ? and m.status = ?) then 0 else 1 end', ['in', 'received'])
+            ->latest('last_in_at')->limit(40)->get();
+        // Does somebody on this phone get our notices? Then the team can stop them, when they ask for it.
+        $yes = WhatsAppContact::agreed()->whereIn('number', $chats->pluck('number')->merge($chats->pluck('wrote_from'))->filter()->unique())->pluck('number')->flip();
+
+        foreach ($chats as $c) {
+            $c->gets = $c->agrees() || $yes->has((string) $c->number) || $yes->has((string) $c->wrote_from);
+        }
+
+        return $chats;
     }
 
     public function excuse(Request $request, WeeklyStanding $standing, StandingService $service)
@@ -64,8 +84,9 @@ class SupportController extends Controller
     public function nudge(Request $request, User $fellow)
     {
         $data = $request->validate(['message' => ['required', 'string', 'min:10', 'max:1000']]);
-        Notification::send($fellow, Notification::TYPE_SYSTEM_ANNOUNCEMENT, '💬 A message from the I-NNOVA team', $data['message'],
+        $note = Notification::send($fellow, Notification::TYPE_SYSTEM_ANNOUNCEMENT, '💬 A message from the I-NNOVA team', $data['message'],
             ['action_url' => route('curriculum.index'), 'action_label' => 'Open my curriculum']);
+        app(\App\Services\WhatsApp\Notices::class)->follow($note, 'team_message', [], ['url' => route('notifications.index'), 'rich' => "A message from the I-NNOVA team:\n\n" . $data['message']]);
 
         return back()->with('success', "Message sent to {$fellow->name}.");
     }

@@ -308,11 +308,14 @@ class FeeGatewayPayment
                 return;
             }
             $cleared = $fee->billable_type === \App\Models\WeeklyStanding::class && $fee->status === Fee::STATUS_PAID;
-            Notification::send($fellow, Notification::TYPE_ACHIEVEMENT, '✅ Payment received',
+            $note = Notification::send($fellow, Notification::TYPE_ACHIEVEMENT, '✅ Payment received',
                 'We received your Mobile Money payment of ' . number_format((float) $transaction->charged_amount) . ' FCFA for "' . $fee->title . '".'
                 . ($cleared ? ' Your penalty is paid: if nothing else is owed, the hold is lifted and you can start and submit activities again.' : '')
                 . ((float) $fee->balance > 0 && $fee->status !== Fee::STATUS_WAIVED ? ' ' . number_format((float) $fee->balance) . ' FCFA is still left to pay on this fee.' : ''),
-                ['action_url' => route('fees.show', $fee), 'action_label' => 'See the receipt']);
+                ['action_url' => route('fees.show', $fee), 'action_label' => 'See the receipt', 'data' => ['payment_id' => $transaction->fee_payment_id]]);
+            $whatsapp = app(\App\Services\WhatsApp\Notices::class);
+            $whatsapp->drop("fee:{$fee->id}", $fellow); // a reminder that still waits is no longer true
+            $whatsapp->follow($note, 'payment_received', [number_format((float) $transaction->charged_amount, 0, '.', ' '), $fee->quiet_title], ['subject' => "payment:{$transaction->fee_payment_id}"]);
         } catch (\Throwable $e) {
             report($e);
         }

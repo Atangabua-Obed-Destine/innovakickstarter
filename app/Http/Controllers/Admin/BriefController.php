@@ -55,7 +55,7 @@ class BriefController extends Controller
 
     public function show(EmployerBrief $brief)
     {
-        $brief->load(['track', 'recruiter', 'submissions.fellow']);
+        $brief->load(['track', 'recruiter', 'submissions' => fn ($q) => $q->whereHas('fellow')->with('fellow')]);
 
         return view('admin.briefs.show', compact('brief'));
     }

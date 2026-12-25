@@ -171,13 +171,16 @@ class InternshipController extends Controller
             default => "Your internship at {$internship->institution_name} was approved but the window has already ended.",
         };
 
-        Notification::create([
+        $note = Notification::create([
             'user_id' => $internship->user_id,
             'type' => 'internship_status',
             'title' => 'Internship approved',
             'message' => $msg,
             'action_url' => route('fellow.onboarding'),
         ]);
+        if ($status !== InternshipProfile::STATUS_COMPLETED) {
+            app(\App\Services\WhatsApp\Notices::class)->follow($note, 'application_accepted', [], ['subject' => "application:{$internship->id}"]);
+        }
 
         if ($request->boolean('assign_fee') && !empty($validated['fees'])) {
             foreach ($validated['fees'] as $feeData) {
@@ -410,12 +413,13 @@ class InternshipController extends Controller
             'new_values' => ['status' => $status],
         ]);
 
-        Notification::create([
+        $note = Notification::create([
             'user_id' => $internship->user_id,
             'type' => 'internship_status',
             'title' => 'Internship profile ' . str_replace('_', ' ', $status),
             'message' => $notificationMessage,
             'action_url' => route('fellow.onboarding'),
         ]);
+        app(\App\Services\WhatsApp\Notices::class)->follow($note, $status === InternshipProfile::STATUS_NEEDS_REVISION ? 'application_change' : 'application_answer', [], ['subject' => "application:{$internship->id}"]);
     }
 }

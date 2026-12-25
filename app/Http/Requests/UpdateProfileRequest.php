@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Support\WhatsApp;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -22,7 +23,9 @@ class UpdateProfileRequest extends FormRequest
         $rules = [
             'name' => ['sometimes', 'required', 'string', 'max:255'],
             'username' => ['sometimes', 'nullable', 'string', 'min:3', 'max:50', 'alpha_dash:ascii', Rule::unique('users', 'username')->ignore($user->id)],
-            'phone' => ['sometimes', 'nullable', 'string', 'max:50'],
+            'phone' => ['sometimes', 'nullable', 'string', 'max:20'], // the column holds 20
+            'whatsapp' => ['sometimes', 'boolean'],
+            'whatsapp_evening' => ['sometimes', 'boolean'],
             'bio' => ['sometimes', 'nullable', 'string', 'max:2000'],
             'avatar' => ['sometimes', 'nullable', 'image', 'max:5120', 'mimes:jpg,jpeg,png,webp'],
             'no_photo' => ['sometimes', 'boolean'],
@@ -65,10 +68,21 @@ class UpdateProfileRequest extends FormRequest
             'company_website.*' => 'This is not a web address. Example: your-company.com',
             'avatar.max' => 'This photo is too big. Choose one below 5 MB.',
             'avatar.*' => 'Choose a photo: a JPG, PNG or WebP file.',
+            'phone.*' => 'Write one number only, for example 6 77 12 34 56 or +237 677 123 456.',
             'skills.max' => '20 things at most: keep the strongest.',
             'skills.*' => 'Each thing has 60 letters at most.',
             'availability.*' => 'Choose when you can start.',
         ];
+    }
+
+    public function withValidator(\Illuminate\Contracts\Validation\Validator $validator): void
+    {
+        // Somebody who wants messages on WhatsApp needs a number that WhatsApp can reach.
+        $validator->after(function ($v) {
+            if ($this->boolean('whatsapp') && !$v->errors()->has('phone') && !WhatsApp::digits($this->input('phone', $this->user()->phone))) {
+                $v->errors()->add('phone', 'For WhatsApp we need a mobile number, for example 6 77 12 34 56.');
+            }
+        });
     }
 
     protected function prepareForValidation(): void

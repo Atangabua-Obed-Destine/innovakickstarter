@@ -5,9 +5,11 @@
 @section('content')
 @php
     $openHelp = $help->where('status', 'open')->count();
+    $openChats = $chats->where('open', '>', 0)->count();
+    $hasChats = $chats->isNotEmpty() || \App\Services\WhatsApp\Meta::mode() !== 'off';
     $input = 'w-full bg-dark-800 border border-dark-600 rounded-lg px-3 py-2 text-white text-sm placeholder-dark-500 focus:border-primary-500';
 @endphp
-<div class="space-y-5" x-data="{ tab: @js($tab) }">
+<div class="space-y-5" x-data="{ tab: @js($tab === 'whatsapp' && !$hasChats ? 'risk' : $tab) }">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-2xl font-bold text-white">Support</h1>
@@ -28,7 +30,7 @@
     @if($errors->any())<div class="p-4 rounded-xl border bg-red-500/10 border-red-500/30 text-red-400 text-sm">{{ $errors->first() }}</div>@endif
 
     <div class="flex flex-wrap gap-2">
-        @foreach(['risk' => '🚩 Needs support (' . $atRisk->count() . ')', 'standing' => '📏 Weekly bar', 'help' => '🙋 Ask a human' . ($openHelp ? " ({$openHelp} open)" : ''), 'closed' => 'Finished or not started (' . $closed->sum(fn ($g) => $g['rows']->count()) . ')'] as $k => $label)
+        @foreach(['risk' => '🚩 Needs support (' . $atRisk->count() . ')', 'standing' => '📏 Weekly bar', 'help' => '🙋 Ask a human' . ($openHelp ? " ({$openHelp} open)" : ''), ...($hasChats ? ['whatsapp' => '💬 WhatsApp' . ($openChats ? " ({$openChats} open)" : '')] : []), 'closed' => 'Finished or not started (' . $closed->sum(fn ($g) => $g['rows']->count()) . ')'] as $k => $label)
             <button type="button" @click="tab = '{{ $k }}'" :class="tab === '{{ $k }}' ? 'bg-primary-600 text-white' : 'bg-dark-700 text-dark-300 hover:bg-dark-600'" class="px-4 py-2 rounded-lg font-medium">{{ $label }}</button>
         @endforeach
     </div>
@@ -155,6 +157,11 @@
             </div>
         @endif
     </div>
+
+    @if($hasChats)
+        {{-- WHATSAPP --}}
+        @include('admin.support._whatsapp')
+    @endif
 
     {{-- ASK A HUMAN --}}
     <div x-show="tab === 'help'" x-cloak class="space-y-3">

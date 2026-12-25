@@ -20,6 +20,10 @@
                     <input type="{{ $type }}" name="{{ $name }}" id="{{ $name }}" value="{{ old($name, $user->$name) }}" class="{{ $field }}" @required(in_array($name, ['name', 'company_name'], true))>
                     @error($name)<p class="text-red-400 text-sm mt-1">{{ $message }}</p>@enderror</div>
             @endforeach
+            @if($offered ?? false)
+                <div class="rounded-lg bg-dark-800/60 border border-dark-700 p-4"><input type="hidden" name="whatsapp" value="0">
+                    <label class="flex items-start gap-3 text-dark-200 text-sm"><input type="checkbox" name="whatsapp" value="1" class="mt-1" @checked(old('whatsapp', $chat?->agrees()))><span><b class="text-white">Tell me on WhatsApp</b> when a fellow asks for help and nobody has answered after {{ config('whatsapp.wait') }} minutes.</span></label></div>
+            @endif
             <div><label for="bio" class="block text-sm font-medium text-dark-300 mb-1">About</label><textarea name="bio" id="bio" rows="4" class="{{ $field }}">{{ old('bio', $user->bio) }}</textarea>@error('bio')<p class="text-red-400 text-sm mt-1">{{ $message }}</p>@enderror</div>
             <div><label for="avatar" class="block text-sm font-medium text-dark-300 mb-1">Photo</label><input type="file" name="avatar" id="avatar" accept="image/jpeg,image/png,image/webp" class="text-dark-300 text-sm">@error('avatar')<p class="text-red-400 text-sm mt-1">{{ $message }}</p>@enderror</div>
             <div class="flex gap-3 justify-end pt-2"><a href="{{ route('profile.show') }}" class="btn btn-secondary">Cancel</a><button type="submit" class="btn btn-primary">Save Changes</button></div>

@@ -35,6 +35,7 @@
                 @if($missing)<span class="ml-1 text-amber-400" title="Not configured">●</span>@endif
             </a>
         @endforeach
+        <a href="{{ route('admin.whatsapp.index') }}" class="px-3 py-1.5 rounded-lg bg-dark-800 border border-dark-700 text-sm text-dark-200 hover:border-primary-500/50">WhatsApp →</a>
     </nav>
 
     @foreach($groups as $group => $meta)

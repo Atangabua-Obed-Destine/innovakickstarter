@@ -91,7 +91,10 @@
         @csrf
         <h1 class="h2">How can we reach you?</h1>
         <div class="card">
-            @include('door.field', ['name' => 'phone', 'label' => 'Phone or WhatsApp', 'type' => 'tel', 'value' => $user->phone, 'autocomplete' => 'tel', 'max' => 50, 'placeholder' => '+237 6', 'hint' => 'We use it to plan your interview.'])
+            @include('door.field', ['name' => 'phone', 'label' => 'Phone or WhatsApp', 'type' => 'tel', 'value' => $user->phone, 'autocomplete' => 'tel', 'max' => 20, 'placeholder' => '+237 6', 'hint' => 'We use it to plan your interview.'])
+            @if(\App\Services\WhatsApp\Notices::offered())
+                <div class="field"><label class="tick"><input type="checkbox" name="whatsapp" value="1" @checked(\App\Models\WhatsAppContact::where('user_id', $user->id)->first()?->agrees())><span>I-NNOVA may send me WhatsApp messages about my application, my work, my interviews, my fees, and messages from the team. I can stop them at any time by writing STOP. <a class="link" href="{{ route('privacy') }}" target="_blank" rel="noopener">How we use your number</a></span></label></div>
+            @endif
             @include('door.field', ['name' => 'name', 'label' => 'Full name', 'value' => $user->name, 'autocomplete' => 'name', 'max' => 255, 'hint' => 'This is how it will appear on your attestation.'])
         </div>
         <div class="ends"><button type="button" class="btn btn--soft" data-back>Back</button><button type="submit" class="btn btn--main">Continue</button></div>

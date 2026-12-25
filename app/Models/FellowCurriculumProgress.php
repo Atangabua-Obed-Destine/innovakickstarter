@@ -563,6 +563,9 @@ class FellowCurriculumProgress extends Model
 
         // Calculate score from rubric
         $totalScore = $this->calculateRubricScore($rubricScores, $curriculumActivity->evaluation_rubric);
+        if (!$rubricScores && $curriculumActivity->requiresInterviewSession()) {
+            $totalScore = (int) $this->score_awarded; // the interview gave the score already: approving it must not make it 0
+        }
 
         $this->update([
             'status' => CurriculumStatus::COMPLETED,
@@ -612,7 +615,7 @@ class FellowCurriculumProgress extends Model
             'reviewed_at' => null,
             'completed_at' => null,
             'rubric_scores' => null,
-            'score_awarded' => 0,
+            'score_awarded' => (int) round((float) ($this->evidence['interview']['score'] ?? 0)), // what an interview gave stays
             'points_awarded' => 0,
             'attempt_number' => $newAttempt,
         ]);

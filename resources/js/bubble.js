@@ -194,6 +194,7 @@ function start(conf) {
     const kit = {
         get, post, urls: conf.urls, mentor: () => data?.mentor, open, leave, cheer,
         away: (key) => post(conf.urls.away, { key }),
+        seen: (key) => { post(conf.urls.seen, { key }, true).catch(() => {}); }, // read in here: the bell need not say it again
         draft: (key) => ({ get: () => ss.get(`${name}-d-${key}`), set: (v) => ss.set(`${name}-d-${key}`, v) }),
         /** Finished: back to the list, with one sentence about what happened. */
         done(text) { const r = view; back(); if (r) drop(r.key); if (text) say(text); news(); },

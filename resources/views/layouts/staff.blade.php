@@ -177,7 +177,7 @@
                                         <p class="text-sm font-semibold text-white truncate">{{ $notification->title }}</p>
                                         <p class="text-sm text-dark-100 leading-tight mt-0.5 line-clamp-2">
                                             @if($notification->action_url)
-                                                <a href="{{ $notification->action_url }}" class="hover:text-primary-400">{{ $notification->message ?? 'New notification' }}</a>
+                                                <a href="{{ route('notifications.open', $notification) }}" class="hover:text-primary-400">{{ $notification->message ?? 'New notification' }}</a>
                                             @else
                                                 {{ $notification->message ?? 'New notification' }}
                                             @endif

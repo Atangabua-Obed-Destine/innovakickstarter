@@ -34,7 +34,7 @@
                         @foreach($people as $list)
                             @php $who = $list->first()->fellow; $me = $who?->id === $user->id; @endphp
                             <li class="mate">
-                                @if($who?->is_public && !$me)<a class="face face--l" href="{{ route('public.profile.show', $who) }}" aria-label="The page of {{ $first($who) }}">@include('portal.face', ['me' => $who])</a>@else<span class="face face--l" aria-hidden="true">@if($who)@include('portal.face', ['me' => $who])@endif</span>@endif
+                                @if($who?->hasOpenPage() && !$me)<a class="face face--l" href="{{ route('public.profile.show', $who) }}" aria-label="The page of {{ $first($who) }}">@include('portal.face', ['me' => $who])</a>@else<span class="face face--l" aria-hidden="true">@if($who)@include('portal.face', ['me' => $who])@endif</span>@endif
                                 <div class="mate__in"><p class="mate__who"><b>{{ $short($who) }}</b>@if($me)<span class="faint">You</span>@endif</p>
                                     <ul>
                                         @foreach($list as $e)

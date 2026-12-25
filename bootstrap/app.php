@@ -29,7 +29,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // Somebody already signed in who opens the login or sign-up page goes to their own home.
         $middleware->redirectUsersTo(fn ($request) => \App\Support\PortalHome::url($request->user()));
         // Sign out switched-off and suspended accounts at once, not only at their next sign-in.
-        $middleware->web(append: [\App\Http\Middleware\EnsureAccountUsable::class]);
+        // A notice counts as read when the page it is about was opened.
+        // Requests from behind the page do not write the session: they would swallow the sentence after a form.
+        $middleware->web(append: [\App\Http\Middleware\EnsureAccountUsable::class, \App\Http\Middleware\NoticesSeen::class],
+            replace: [\Illuminate\Session\Middleware\StartSession::class => \App\Http\Middleware\StartSession::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // A sign-in page left open for hours, or too many tries at once: go back to the form with a sentence, not an error page.

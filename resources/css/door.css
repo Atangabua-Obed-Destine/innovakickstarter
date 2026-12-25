@@ -211,3 +211,16 @@ form.note small { color: inherit; }
 .facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; }
 .facts dt { color: var(--ink-2); }
 .facts dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- A page to read (privacy) ---------- */
+.text { font-size: 16.5px; line-height: 1.6; }
+.text > .h2 { margin-bottom: 6px; text-align: left; margin-inline: 0; }
+.text > .hint { margin-bottom: 20px; }
+.text > .lead { margin-bottom: 18px; }
+.text > h2:not(.h2) { margin: 40px 0 10px; scroll-margin-top: 80px; }
+.text > p + p { margin-top: 12px; }
+.text > ul { display: grid; gap: 9px; margin: 12px 0; padding-left: 20px; list-style: disc; }
+.text li { overflow-wrap: anywhere; text-wrap: pretty; }
+.text li::marker { color: var(--brand); }
+.text b { font-weight: 580; }
+.text h2:target { color: var(--brand); }

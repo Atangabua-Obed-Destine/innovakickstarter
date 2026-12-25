@@ -11,15 +11,16 @@ use Illuminate\Support\Str;
 /** "Ask a person": the team answers, the fellow says whether it helped. */
 class HelpService
 {
-    public function __construct(protected PushService $push) {}
+    public function __construct(protected PushService $push, protected WhatsApp\Notices $whatsapp) {}
 
-    /** The answer goes to the bell, to the bubble and to the fellow's phone. */
+    /** The answer goes to the bell, to the bubble and to the fellow's phone; to WhatsApp if they agreed and have not read it by then. */
     public function answer(HelpRequest $help, User $admin, string $answer): void
     {
         $help->update(['answer' => $answer, 'status' => 'answered', 'answered_by' => $admin->id, 'answered_at' => now()]);
-        Notification::send($help->fellow, Notification::TYPE_NEW_MESSAGE, '🙋 The team answered your question',
-            Str::limit($answer, 200), ['action_url' => route('help.index'), 'action_label' => 'Read the answer']);
+        $note = Notification::send($help->fellow, Notification::TYPE_NEW_MESSAGE, '🙋 The team answered your question',
+            Str::limit($answer, 200), ['action_url' => route('help.index'), 'action_label' => 'Read the answer', 'data' => ['help_id' => $help->id]]);
         $this->push->send($help->fellow, 'The team answered your question', Str::limit($answer, 120), route('help.index'), 'help-' . $help->id);
+        $this->whatsapp->follow($note, 'answer', [$help->created_at->format('j F')], ['subject' => "answer:{$help->id}", 'rich' => "The I-NNOVA team has answered your question:\n\n" . Str::limit($answer, 3000)]);
     }
 
     /** "That helps": the person who answered hears it. */

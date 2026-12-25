@@ -66,17 +66,29 @@
 
             <section class="box ask-for">
                 <h2>Work</h2>
-                <label class="tick"><input type="hidden" name="is_public" value="0"><input type="checkbox" id="f-is_public" name="is_public" value="1" x-model="d.is_public"><span>Employers can open this page<small>When it is off, only you and the team see it.</small></span></label>
+                <label class="tick"><input type="hidden" name="is_public" value="0"><input type="checkbox" id="f-is_public" name="is_public" value="1" x-model="d.is_public"><span>Employers can open this page<small>Then everybody with the link can open it, and search engines can find it. When it is off, only you and the team see it.</small></span></label>
                 <label class="tick"><input type="hidden" name="open_to_opportunities" value="0"><input type="checkbox" name="open_to_opportunities" value="1" x-model="d.open_to_opportunities"><span>I look for a job or an internship</span></label>
                 <div x-show="d.open_to_opportunities"><label class="lab-l" for="f-availability">When can you start?</label><select id="f-availability" class="field" name="availability" x-model="d.availability">@foreach(['immediate' => 'Now', '2_weeks' => 'In 2 weeks', '1_month' => 'In 1 month', '3_months' => 'In 3 months'] as $v => $l)<option value="{{ $v }}">{{ $l }}</option>@endforeach</select></div>
             </section>
 
             <section class="box ask-for">
-                <h2>Only for the team</h2>
+                <h2>How we reach you</h2>
                 <label class="lab-l" for="f-phone">Phone or WhatsApp</label>
-                <input id="f-phone" class="field" type="tel" name="phone" maxlength="50" value="{{ old('phone', $user->phone) }}" autocomplete="tel">
-                <p class="muted" style="margin-top:12px">Your email is {{ $user->email }}. <a class="text-link" href="{{ route('help.index') }}">Ask the team</a> if it has to change.</p>
+                <input id="f-phone" class="field" type="tel" name="phone" maxlength="20" value="{{ old('phone', $user->phone) }}" autocomplete="tel" @input="dirty = true">
+                @error('phone')<p class="tells is-no" role="alert">{{ $message }}</p>@enderror
+                <p class="muted" style="margin-top:12px">Only the team sees your number. Your email is {{ $user->email }}: employers with an account see it too when your page is open. <a class="text-link" href="{{ route('help.index') }}">Ask the team</a> if it has to change.</p>
             </section>
+
+            @if($offered)
+            <section class="box ask-for" id="f-whatsapp-box" x-data="{ on: {{ old('whatsapp', $chat?->agrees()) ? 'true' : 'false' }} }">
+                <h2>News on WhatsApp</h2>
+                <label class="tick"><input type="hidden" name="whatsapp" value="0"><input type="checkbox" id="f-whatsapp" name="whatsapp" value="1" x-model="on" @change="dirty = true"><span>Send me my news on WhatsApp<small>I-NNOVA may send me messages about my application, my work, my interviews, my fees, and messages from the team. No advertising, and nothing is sent at night.</small></span></label>
+                <div x-show="on" x-cloak><label class="tick"><input type="hidden" name="whatsapp_evening" value="0"><input type="checkbox" name="whatsapp_evening" value="1" @checked(old('whatsapp_evening', $chat?->evening)) @change="dirty = true"><span>Remind me in the evening too<small>Once a day at 19:00, only when something is left on your list.</small></span></label></div>
+                @php $ours = \App\Models\WhatsAppState::read('phone')['number'] ?? null; $ourLink = \App\Support\WhatsApp::link($ours); @endphp
+                @if($chat?->agrees() && $chat->problem)<div class="note note--warn">@include('portal.i', ['i' => 'alert'])<div><p>WhatsApp could not reach this number, so nothing is sent to it now. Is it the number of your WhatsApp? If not, change it above. If it is right, @if($ourLink)write any message to our number on WhatsApp, <a class="text-link" href="{{ $ourLink }}" target="_blank" rel="noopener noreferrer">{{ $ours }}</a>: then it starts again.@else switch this off and save, then switch it on and save again.@endif</p></div></div>@endif
+                <p class="muted" style="margin-top:12px">You can also write STOP in the chat. <a class="text-link" href="{{ route('privacy') }}" target="_blank" rel="noopener">How we use your number</a></p>
+            </section>
+            @endif
         </div>
 
         <aside class="only-wide"><div class="preview" aria-hidden="true"><p class="faint small-t">What employers see</p>

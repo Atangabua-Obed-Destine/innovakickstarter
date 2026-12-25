@@ -59,8 +59,9 @@ class HelpRequestController extends Controller
         ]);
         app(FellowActivityService::class)->record($fellow, 'help');
         foreach (User::role('admin')->get() as $admin) {
-            Notification::send($admin, Notification::TYPE_NEW_MESSAGE, "🙋 {$fellow->name} asked for help",
+            $note = Notification::send($admin, Notification::TYPE_NEW_MESSAGE, "🙋 {$fellow->name} asked for help",
                 Str::limit(($activity ? "[{$activity->title}] " : '') . $help->question, 180), ['action_url' => route('admin.support.index', ['tab' => 'help']), 'action_label' => 'Answer']);
+            app(\App\Services\WhatsApp\Notices::class)->follow($note, 'admin_help', [\App\Services\Bubble\Bubble::first($fellow->name)], ['subject' => "help:{$help->id}"]);
         }
 
         return response()->json(['ok' => true, 'message' => 'Sent! The team will answer here and in your notifications.', 'url' => route('help.index')]);

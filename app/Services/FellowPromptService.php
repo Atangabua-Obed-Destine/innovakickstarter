@@ -5,18 +5,21 @@ namespace App\Services;
 use App\Models\FellowPrompt;
 use App\Models\Track;
 use App\Models\User;
+use App\Models\WhatsAppContact;
+use App\Services\WhatsApp\Notices;
 use App\Support\PageGuides;
 
 /**
  * Decides which window, if any, opens on this page: never more than one per page.
  * A message from the team comes first, then the welcome (home, until it was read or closed), then the page's guide (first visit only),
+ * then, once, the question about notices on WhatsApp (home, until it is answered),
  * then the daily "today" window (once a day, only while nothing is done yet).
  */
 class FellowPromptService
 {
     public function __construct(protected AnnouncementService $announcements, protected TodayService $today) {}
 
-    /** @return array{type: 'welcome'|'guide'|'today', fresh?: bool, plan?: array}|null Opening a guide or the day's plan also records it as seen; the welcome is recorded when it is finished or closed. */
+    /** @return array{type: 'welcome'|'guide'|'whatsapp'|'today', fresh?: bool, plan?: array}|null Opening a guide or the day's plan also records it as seen; the welcome and the WhatsApp question are recorded when they are answered. */
     public function open(User $fellow, ?string $route, ?Track $track): ?array
     {
         $guide = PageGuides::for($route);
@@ -35,6 +38,11 @@ class FellowPromptService
             }
 
             return ['type' => 'guide'];
+        }
+
+        if ($route === 'dashboard' && Notices::offered() && !$this->seen($fellow, 'whatsapp')
+            && WhatsAppContact::where('user_id', $fellow->id)->where(fn ($q) => $q->whereNotNull('agreed_at')->orWhereNotNull('stopped_at'))->doesntExist()) {
+            return ['type' => 'whatsapp'];
         }
 
         if (!PageGuides::allowsDailyWindow($route) || $this->seen($fellow, 'today')?->isToday()) {
@@ -60,6 +68,12 @@ class FellowPromptService
         foreach (['welcome', 'guide:dashboard', 'today'] as $key) {
             $this->mark($fellow, $key);
         }
+    }
+
+    /** A window that waits for an answer has got one. */
+    public function answered(User $fellow, string $key): void
+    {
+        $this->mark($fellow, $key);
     }
 
     protected function mark(User $fellow, string $key): void

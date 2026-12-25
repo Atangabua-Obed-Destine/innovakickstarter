@@ -64,9 +64,11 @@ class AnnouncementService
             }
             // Also in the bell, so it stays findable after the pop-up is closed.
             foreach ($users as $u) {
-                Notification::send($u, Notification::TYPE_SYSTEM_ANNOUNCEMENT, ($kind === Announcement::KIND_MESSAGE ? '💬 ' : '⚠️ ') . $title,
+                $note = Notification::send($u, Notification::TYPE_SYSTEM_ANNOUNCEMENT, ($kind === Announcement::KIND_MESSAGE ? '💬 ' : '⚠️ ') . $title,
                     \Illuminate\Support\Str::limit($body, 300), ['action_url' => $actionUrl ?: route('notifications.index'), 'action_label' => $actionLabel ?: 'Read',
-                        'priority' => $kind === Announcement::KIND_MESSAGE ? Notification::PRIORITY_NORMAL : Notification::PRIORITY_HIGH]);
+                        'priority' => $kind === Announcement::KIND_MESSAGE ? Notification::PRIORITY_NORMAL : Notification::PRIORITY_HIGH, 'data' => ['announcement' => $a->id]]);
+                // A warning or a sanction never shows its words outside the portal.
+                app(\App\Services\WhatsApp\Notices::class)->follow($note, 'team_message', [], ['url' => route('dashboard')] + ($kind === Announcement::KIND_MESSAGE ? ['rich' => "{$title}\n\n" . \Illuminate\Support\Str::limit($body, 3000)] : []));
             }
 
             return $a;
@@ -101,6 +103,8 @@ class AnnouncementService
     public function acknowledge(AnnouncementRecipient $r): void
     {
         $r->update(['seen_at' => $r->seen_at ?? now(), 'acknowledged_at' => $r->acknowledged_at ?? now()]);
+        // The same message in the bell is read as well, and WhatsApp stays quiet about it.
+        Notification::where('user_id', $r->user_id)->where('is_read', false)->where('data->announcement', $r->announcement_id)->update(['is_read' => true, 'read_at' => now()]);
     }
 
     /** Read receipts for one message: counts plus who has not read it yet. */

@@ -8,7 +8,7 @@
         'activity' => str_starts_with($about, 'activity:') ? substr($about, 9) : null,
         'urls' => $side === 'admin'
             ? ['news' => route('admin.bubble.index'), 'away' => route('admin.bubble.away'), 'people' => route('admin.bubble.find'), 'many' => route('admin.follow-up.index'), 'support' => route('admin.support.index')]
-            : ['news' => route('bubble.index'), 'away' => route('bubble.away'), 'cards' => route('bubble.cards'), 'help' => route('help.store'), 'bell' => route('notifications.index')],
+            : ['news' => route('bubble.index'), 'away' => route('bubble.away'), 'seen' => route('bubble.seen'), 'cards' => route('bubble.cards'), 'help' => route('help.store'), 'bell' => route('notifications.index')],
     ];
 @endphp
 @if($side === 'admin')<div class="kb-icons" aria-hidden="true">@include('portal.icons')</div>@endif

@@ -50,7 +50,7 @@
                     <a href="{{ $certificate->linkedInUrl() }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Add to LinkedIn</a>
                 @endif
                 <button type="button" onclick="window.print()" class="btn btn-secondary">Print or save as PDF</button>
-                @if($certificate->fellow->is_public)
+                @if($certificate->fellow->isOpenToEmployers())
                     <a href="{{ route('public.profile.show', $certificate->fellow) }}" class="btn btn-secondary">View {{ explode(' ', trim($certificate->fellow->name))[0] }}'s portfolio</a>
                 @endif
             </div>

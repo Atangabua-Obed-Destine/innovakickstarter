@@ -46,6 +46,9 @@
             <p class="text-dark-400 text-sm mt-1">
                 {{ $fellow->email }}@if($fellow->phone) · <a href="tel:{{ $fellow->phone }}" class="hover:text-white">{{ $fellow->phone }}</a> · <a href="{{ \App\Support\WhatsApp::link($fellow->phone) ?? 'tel:' . $fellow->phone }}" target="_blank" rel="noopener" class="text-green-400 hover:text-green-300">WhatsApp</a>@endif
             </p>
+            @if(\App\Services\WhatsApp\Notices::offered() && ($wa = \App\Models\WhatsAppContact::where('user_id', $fellow->id)->agreed()->first()))
+                <form method="POST" action="{{ route('admin.whatsapp.stop', $wa) }}" class="text-dark-400 text-sm mt-1" onsubmit="return confirm('Stop the notices? Only the fellow can switch them on again.')">@csrf<input type="hidden" name="from" value="fellow">{{ $wa->problem ? 'Said yes to notices on WhatsApp, but the number cannot be reached.' : 'Gets our notices on WhatsApp.' }} <button class="underline hover:text-white">Stop them</button></form>
+            @endif
         </div>
         <div class="flex flex-wrap gap-2">
             <button type="button" class="btn btn-primary" @click="modal = 'message'">💬 Message</button>

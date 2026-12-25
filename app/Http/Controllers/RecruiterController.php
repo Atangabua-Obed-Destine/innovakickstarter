@@ -115,6 +115,8 @@ class RecruiterController extends Controller
      */
     public function viewProfile(Request $request, User $user): View|RedirectResponse
     {
+        // "Only you and the team can see it": that holds for employers with an account as well.
+        abort_unless($user->isOpenToEmployers(), 404);
         $recruiter = $request->user();
         
         // Check if can view
@@ -162,6 +164,7 @@ class RecruiterController extends Controller
      */
     public function addToShortlist(Request $request, User $user): RedirectResponse
     {
+        abort_unless($user->isOpenToEmployers(), 404);
         $recruiter = $request->user();
         
         $notes = $request->input('notes');
@@ -213,6 +216,7 @@ class RecruiterController extends Controller
      */
     public function contact(Request $request, User $user): RedirectResponse
     {
+        abort_unless($user->isOpenToEmployers(), 404);
         $recruiter = $request->user();
         
         // Check if can contact

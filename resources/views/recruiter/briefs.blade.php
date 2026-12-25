@@ -22,7 +22,7 @@
                     </div>
                     <div class="flex gap-2 flex-shrink-0">
                         <a href="{{ $s->url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Their solution</a>
-                        <a href="{{ route('recruiter.talent.show', $s->fellow) }}" class="btn btn-primary btn-sm">Profile</a>
+                        @if($s->fellow->isOpenToEmployers())<a href="{{ route('recruiter.talent.show', $s->fellow) }}" class="btn btn-primary btn-sm">Profile</a>@endif
                     </div>
                 </div>
             @empty

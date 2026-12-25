@@ -52,6 +52,8 @@
                 <div><h2>The team is planning it</h2><p class="muted">They choose a mentor, a time and a meeting link. You get a notification as soon as it is fixed.</p></div>
             @endif
         </section>
+    @elseif(!$ai && $status === 'cancelled' && $interview->cancellation_reason && $interview->cancellation_reason !== 'abandoned')
+        <p class="note">@include('portal.i', ['i' => 'info'])<span>This interview will not take place. Reason: {{ $interview->cancellation_reason }}</span></p>
     @elseif($status === 'no_show')
         <p class="note note--warn">@include('portal.i', ['i' => 'info'])<span>You were marked absent. It does not count. You can ask for a new one from the lesson.</span></p>
     @endif

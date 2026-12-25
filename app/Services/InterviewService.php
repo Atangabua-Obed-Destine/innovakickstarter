@@ -79,6 +79,7 @@ class InterviewService
             throw new \RuntimeException('This interview is no longer open for scheduling.');
         }
 
+        $before = $interview->status === InterviewStatus::SCHEDULED ? $interview->scheduled_at : null;
         $interview->update([
             'interviewer_id' => $mentor->id,
             'scheduled_at' => $at,
@@ -87,9 +88,14 @@ class InterviewService
         ]);
 
         $when = \Carbon\Carbon::instance($at)->format('D j M Y, g:i A');
-        $this->safely('notification', fn () => Notification::send($interview->fellow, Notification::TYPE_INTERVIEW_SCHEDULED, 'Interview scheduled',
-            "Your interview \"{$interview->title}\" with {$mentor->name} is on {$when}.",
-            ['action_url' => route('interviews.show', $interview), 'action_label' => 'View details', 'data' => ['interview_id' => $interview->id]]));
+        $this->safely('notification', function () use ($interview, $mentor, $when, $before) {
+            $note = Notification::send($interview->fellow, Notification::TYPE_INTERVIEW_SCHEDULED, 'Interview scheduled',
+                "Your interview \"{$interview->title}\" with {$mentor->name} is on {$when}.",
+                ['action_url' => route('interviews.show', $interview), 'action_label' => 'View details', 'data' => ['interview_id' => $interview->id]]);
+            if (!$before?->equalTo($interview->scheduled_at)) { // only the link or the interviewer changed: the bell is enough
+                $this->whatsapp($note, $interview, $before ? 'interview_moved' : 'interview_booked');
+            }
+        });
         $this->safely('notification', fn () => Notification::send($mentor, Notification::TYPE_INTERVIEW_SCHEDULED, 'You have an interview to run',
             "Interview \"{$interview->title}\" with {$interview->fellow->name} on {$when}.",
             ['action_url' => route('mentor.interviews.review', $interview), 'action_label' => 'Open the interview', 'data' => ['interview_id' => $interview->id]]));
@@ -180,6 +186,64 @@ class InterviewService
         return $interview->fresh();
     }
 
+    /** The team moved the interview, or gave it a time for the first time: both sides hear it. */
+    public function tellMoved(InterviewSession $interview, bool $first = false): void
+    {
+        $when = $interview->scheduled_at->format('D j M Y, g:i A');
+        $data = ['interview_id' => $interview->id];
+        $this->safely('notification', function () use ($interview, $when, $data, $first) {
+            $note = Notification::send($interview->fellow, Notification::TYPE_INTERVIEW_SCHEDULED, $first ? 'Interview scheduled' : 'Your interview was moved',
+                "\"{$interview->title}\" is " . ($first ? '' : 'now ') . "on {$when}. If this does not suit you, tell the team.",
+                ['action_url' => route('interviews.show', $interview), 'action_label' => 'View details', 'data' => $data]);
+            $this->whatsapp($note, $interview, $first ? 'interview_booked' : 'interview_moved');
+        });
+        if ($interview->interviewer) {
+            $this->safely('notification', fn () => Notification::send($interview->interviewer, Notification::TYPE_INTERVIEW_SCHEDULED, $first ? 'An interview was planned' : 'An interview was moved',
+                "\"{$interview->title}\" with {$interview->fellow->name} is on {$when}.", ['action_url' => route('mentor.interviews.review', $interview), 'action_label' => 'Open the interview', 'data' => $data]));
+        }
+    }
+
+    /** The team cancelled the interview: both sides hear it, with the reason. */
+    public function tellCancelled(InterviewSession $interview, string $reason): void
+    {
+        $this->safely('notification', function () use ($interview, $reason) {
+            $note = Notification::send($interview->fellow, Notification::TYPE_INTERVIEW_SCHEDULED, 'Your interview was cancelled',
+                "\"{$interview->title}\" will not take place. Reason: {$reason}", ['action_url' => route('interviews.show', $interview), 'action_label' => 'View details', 'data' => ['interview_id' => $interview->id]]);
+            $this->whatsapp($note, $interview, 'interview_cancelled');
+        });
+        if ($interview->interviewer) {
+            $this->safely('notification', fn () => Notification::send($interview->interviewer, Notification::TYPE_SYSTEM_ANNOUNCEMENT, 'Interview cancelled',
+                "The interview with {$interview->fellow->name} was cancelled: {$reason}", ['action_url' => route('mentor.interviews')]));
+        }
+    }
+
+    /** Also on WhatsApp. An interview without a time (never booked) has nothing to say there. */
+    protected function whatsapp(Notification $note, InterviewSession $interview, string $kind): void
+    {
+        $at = $interview->scheduled_at;
+        if ($at) {
+            // The last time they heard of, on WhatsApp or in the portal.
+            $known = \App\Models\WhatsAppMessage::where('subject', "interview:{$interview->id}")
+                ->where(fn ($q) => $q->whereIn('status', ['sent', 'delivered', 'read'])->orWhereHas('notification', fn ($n) => $n->where('is_read', true)))->latest('id')->first();
+            // They have not heard of the first time yet: then nothing was "moved" or "cancelled" for them.
+            if ($kind !== 'interview_booked' && !$known && app(\App\Services\WhatsApp\Notices::class)->waits("interview:{$interview->id}", 'interview_booked')) {
+                if ($kind === 'interview_cancelled') {
+                    app(\App\Services\WhatsApp\Notices::class)->drop("interview:{$interview->id}", $interview->fellow);
+
+                    return;
+                }
+                $kind = 'interview_booked';
+            }
+            $day = $at->format('l j F');
+            if ($kind === 'interview_cancelled' && app(\App\Services\WhatsApp\Notices::class)->waits("interview:{$interview->id}", 'interview_moved')) {
+                // They have not heard of the move: the day they know is the one that does not take place.
+                $day = $known?->values['words'][2] ?? $day;
+            }
+            app(\App\Services\WhatsApp\Notices::class)->follow($note, $kind, [$interview->title, $day, ...($kind === 'interview_cancelled' ? [] : [$at->format('H:i')])],
+                ['subject' => "interview:{$interview->id}", 'until' => $at->copy()->subHour()]);
+        }
+    }
+
     /** Start an old pending/scheduled AI session (sessions from the engine start in the room). */
     public function start(InterviewSession $interview): InterviewSession
     {
@@ -202,6 +266,7 @@ class InterviewService
         }
 
         $interview->update(['status' => InterviewStatus::CANCELLED, 'cancellation_reason' => $reason]);
+        app(\App\Services\WhatsApp\Notices::class)->drop("interview:{$interview->id}");
 
         if ($interview->interviewer) {
             $this->safely('notification', fn () => Notification::send($interview->interviewer, Notification::TYPE_SYSTEM_ANNOUNCEMENT, 'Interview cancelled',

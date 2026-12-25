@@ -40,6 +40,14 @@ Schedule::command('support:watch')->cron('10 6,10,14,18 * * *')->timezone('Afric
 // Evening phone reminder about what is left on today's list (Cameroon time; only devices that turned it on)
 Schedule::command('today:remind')->dailyAt(config('pwa.push.reminder_at', '19:00'))->timezone('Africa/Douala')->withoutOverlapping();
 
+// WhatsApp notices: send what waits (nothing happens while WhatsApp is off), and look after the connection before the day starts
+Schedule::command('whatsapp:send')->everyMinute()->withoutOverlapping(5);
+Schedule::command('whatsapp:check')->dailyAt('06:30')->timezone('Africa/Douala')->withoutOverlapping();
+
+// Things with a date: a fee that is due in 3 days, and the interview tomorrow (the bell, and WhatsApp for those who agreed)
+Schedule::command('notices:ahead fees')->dailyAt('09:00')->timezone('Africa/Douala')->withoutOverlapping();
+Schedule::command('notices:ahead interviews')->dailyAt('16:00')->timezone('Africa/Douala')->withoutOverlapping();
+
 // Mock interviews left open (30 min idle or 2 h after start) are cancelled as abandoned: never scored or counted
 Schedule::command('interviews:expire')->everyTenMinutes()->withoutOverlapping();
 

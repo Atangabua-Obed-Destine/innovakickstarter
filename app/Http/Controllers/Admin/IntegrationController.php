@@ -8,6 +8,7 @@ use App\Services\Integrations\IntegrationTester;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\View\View;
 
 /**
@@ -25,7 +26,7 @@ class IntegrationController extends Controller
     public function index(): View
     {
         $groups = [];
-        foreach (IntegrationSettings::GROUPS as $group => $meta) {
+        foreach (Arr::except(IntegrationSettings::GROUPS, 'whatsapp') as $group => $meta) { // WhatsApp has a page of its own
             $groups[$group] = $meta + ['rows' => $this->settings->status($group)];
         }
 

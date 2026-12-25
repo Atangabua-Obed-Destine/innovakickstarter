@@ -126,9 +126,10 @@ class FeePayment extends Model
         return $this->belongsTo(FeeInstallment::class, 'installment_id');
     }
 
+    /** Also somebody whose account was deleted: the record of the payment stays. */
     public function fellow(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'fellow_id');
+        return $this->belongsTo(User::class, 'fellow_id')->withTrashed();
     }
 
     public function verifier(): BelongsTo

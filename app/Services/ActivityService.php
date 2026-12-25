@@ -84,7 +84,8 @@ class ActivityService
             $this->calculator->updateScore($activity->fellow, $activity->track);
 
             // Send notification to fellow
-            Notification::sendActivityApproved($activity->fellow, $activity);
+            $note = Notification::sendActivityApproved($activity->fellow, $activity);
+            app(\App\Services\WhatsApp\Notices::class)->follow($note, 'work_approved', [$activity->title], ['subject' => "activity:{$activity->id}"]);
 
             // Create audit log
             AuditLog::logActivityApproval($activity, $admin, 'approved', $feedback ?? 'Activity approved');
@@ -107,7 +108,8 @@ class ActivityService
             ]);
 
             // Send notification to fellow
-            Notification::sendActivityRejected($activity->fellow, $activity, $reason);
+            $note = Notification::sendActivityRejected($activity->fellow, $activity, $reason);
+            app(\App\Services\WhatsApp\Notices::class)->follow($note, 'work_checked', [$activity->title], ['subject' => "activity:{$activity->id}"]);
 
             // Create audit log
             AuditLog::logActivityApproval($activity, $admin, 'rejected', $reason);
@@ -130,7 +132,7 @@ class ActivityService
             ]);
 
             // Send notification
-            Notification::send(
+            $note = Notification::send(
                 $activity->fellow,
                 Notification::TYPE_ACTIVITY_NEEDS_REVISION,
                 'Activity Needs Revision',
@@ -141,6 +143,7 @@ class ActivityService
                     'priority' => Notification::PRIORITY_HIGH,
                 ]
             );
+            app(\App\Services\WhatsApp\Notices::class)->follow($note, 'work_back', [$activity->title], ['subject' => "activity:{$activity->id}"]);
 
             return $activity->fresh();
         });

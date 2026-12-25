@@ -52,7 +52,7 @@
                 </div>
                 <div class="field"><label for="f-availability">When can you start?</label>
                     <select id="f-availability" name="availability">@foreach(['immediate' => 'Now', '2_weeks' => 'In 2 weeks', '1_month' => 'In 1 month', '3_months' => 'In 3 months'] as $v => $l)<option value="{{ $v }}" @selected(old('availability', $user->availability) === $v)>{{ $l }}</option>@endforeach</select></div>
-                <label class="tick"><input type="checkbox" name="open_to_opportunities" value="1" @checked($errors->any() ? old('open_to_opportunities') : (!$again || $user->is_public))><span>Show my profile to employers. I can change this later in My profile.</span></label>
+                <label class="tick"><input type="checkbox" name="open_to_opportunities" value="1" @checked($errors->any() ? old('open_to_opportunities') : (!$again || $user->is_public))><span>Show my profile to employers. Everybody with the link can open it. I can change this later in My profile.</span></label>
             @endif
             @if($recruiter)
                 @include('door.field', ['name' => 'company_name', 'label' => 'Company name', 'value' => old('company_name', $user->company_name), 'required' => true, 'max' => 255])

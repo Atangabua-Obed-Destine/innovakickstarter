@@ -131,9 +131,28 @@ class FeeService
             ]);
 
             $this->allocatePaymentToFee($fee, (float) $data['amount'], $data['installment_id'] ?? null);
+            $this->tellPaid($payment);
 
             return $payment;
         });
+    }
+
+    /** The fellow hears that the team has their money: in the bell, and on WhatsApp if they agreed. */
+    protected function tellPaid(FeePayment $payment): void
+    {
+        $fee = $payment->fee()->first();
+        $fellow = $fee?->fellow;
+        if (!$fellow) {
+            return;
+        }
+        $amount = number_format((float) $payment->amount, 0, '.', ' ');
+        $left = $fee->status === Fee::STATUS_WAIVED ? 0 : (float) $fee->balance;
+        $note = \App\Models\Notification::send($fellow, \App\Models\Notification::TYPE_ACHIEVEMENT, '✅ Payment received',
+            "We received your payment of {$amount} FCFA for \"{$fee->title}\"." . ($left > 0 ? ' ' . number_format($left, 0, '.', ' ') . ' FCFA are still left to pay on this fee.' : ''),
+            ['action_url' => route('fees.show', $fee), 'action_label' => 'See the receipt', 'data' => ['payment_id' => $payment->id]]);
+        $whatsapp = app(\App\Services\WhatsApp\Notices::class);
+        $whatsapp->drop("fee:{$fee->id}", $fellow); // a reminder that still waits is no longer true
+        $whatsapp->follow($note, 'payment_received', [$amount, $fee->quiet_title], ['subject' => "payment:{$payment->id}"]);
     }
 
     /**
@@ -229,6 +248,7 @@ class FeeService
                 (float) $payment->amount,
                 $payment->installment_id
             );
+            $this->tellPaid($payment);
 
             return $payment->fresh();
         });
@@ -245,6 +265,11 @@ class FeeService
             'rejected_at'      => now(),
             'rejection_reason' => $reason,
         ]);
+        if (($fee = $payment->fee) && $fee->fellow) {
+            $note = \App\Models\Notification::send($fee->fellow, \App\Models\Notification::TYPE_ACTIVITY_NEEDS_REVISION, 'Your payment receipt could not be confirmed',
+                "For \"{$fee->title}\". Reason: {$reason}", ['action_url' => route('fees.show', $fee), 'action_label' => 'See the fee', 'priority' => \App\Models\Notification::PRIORITY_HIGH]);
+            app(\App\Services\WhatsApp\Notices::class)->follow($note, 'payment_refused', [$fee->quiet_title], ['subject' => "payment:{$payment->id}"]);
+        }
 
         return $payment->fresh();
     }
@@ -257,6 +282,9 @@ class FeeService
         DB::transaction(function () use ($payment) {
             $fee = $payment->fee;
             $installmentId = $payment->installment_id;
+
+            // "Payment received" was about this record: the fellow must not read it any more.
+            \App\Models\Notification::where('user_id', $payment->fellow_id)->where('data->payment_id', $payment->id)->delete();
 
             // Delete the payment record
             $payment->delete();

@@ -1,5 +1,5 @@
 {{-- The windows of the portal: the welcome (first visit to home), the guide of this page ("?" in the header, or by itself on
-     the first visit) and the day's plan, once a day. Never more than one per page, and never opened or ticked while an admin
+     the first visit), the question about WhatsApp, and the day's plan, once a day. Never more than one per page, and never opened or ticked while an admin
      views the account. --}}
 @php
     $promptUser = auth()->user();
@@ -13,4 +13,5 @@
 @endphp
 @if($guide)@include('portal.windows.guide', ['auto' => $type === 'guide'])@endif
 @if($type === 'welcome')@include('portal.windows.welcome', ['fresh' => $opened['fresh'], 'track' => $promptTrack])@endif
+@if($type === 'whatsapp')@include('portal.windows.whatsapp', ['me' => $promptUser])@endif
 @if($type === 'today')@include('portal.windows.day')@endif

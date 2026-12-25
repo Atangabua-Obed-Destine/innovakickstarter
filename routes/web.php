@@ -49,11 +49,19 @@ Route::get('/profile/{user}', [ProfileController::class, 'publicById'])->name('p
 // Public Receipt Verification (no auth needed)
 Route::get('/certificates/{certificate}', function (\App\Models\SkillCertificate $certificate) {
     $certificate->load(['fellow', 'track']);
+    abort_unless($certificate->fellow, 404); // the account was deleted
 
     return view('public.certificate', ['certificate' => $certificate, 'experience' => \App\Support\TrackExperience::for($certificate->track)]);
 })->name('certificates.show');
 // Fapshi webhook: no session, no CSRF (exempted in bootstrap/app.php); checked by x-wh-secret.
 Route::post('/payments/fapshi/webhook', [\App\Http\Controllers\Payment\FapshiController::class, 'webhook'])->name('payments.fapshi.webhook')->middleware('throttle:120,1');
+// WhatsApp: Meta checks the address (GET) and reports deliveries and answers (POST, signed), without a session. /w/... is the button in our messages.
+Route::withoutMiddleware('web')->controller(\App\Http\Controllers\WhatsAppController::class)->group(function () {
+    Route::get('/webhooks/whatsapp', 'verify')->name('whatsapp.webhook')->middleware('throttle:30,1');
+    Route::post('/webhooks/whatsapp', 'receive')->middleware('throttle:600,1');
+});
+Route::get('/w/{code}', [\App\Http\Controllers\WhatsAppController::class, 'open'])->name('whatsapp.open')->where('code', '[a-z0-9]{1,16}')->middleware('throttle:60,1');
+Route::view('/privacy', 'public.privacy')->name('privacy');
 Route::get('/receipt/verify/{uuid}', [AdminFeeController::class, 'publicVerify'])->name('receipt.verify');
 
 // Public Internship Attestation Verification (no auth needed; QR code target)
@@ -152,6 +160,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Notifications (the bell shows the latest five) and pop-up messages from the team
     Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('/notifications/{notification}/open', [\App\Http\Controllers\NotificationController::class, 'open'])->name('notifications.open');
     Route::post('/notifications/read-all', [\App\Http\Controllers\NotificationController::class, 'readAll'])->name('notifications.mark-all-read');
     Route::post('/messages/{recipient}/acknowledge', [\App\Http\Controllers\AnnouncementController::class, 'acknowledge'])->name('announcements.acknowledge')->middleware('throttle:60,1');
     Route::post('/portal/look', [\App\Http\Controllers\Fellow\PortalController::class, 'look'])->name('portal.look')->middleware(['role:fellow', 'throttle:60,1,portal-look']); // dark or light, also while the lessons are closed
@@ -161,6 +170,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/', 'index')->name('index')->middleware('throttle:60,1,bubble');
         Route::get('/cards', 'cards')->name('cards')->middleware('throttle:30,1,bubble-cards');
         Route::post('/away', 'away')->name('away')->middleware('throttle:60,1,bubble-away');
+        Route::post('/seen', 'seen')->name('seen')->middleware('throttle:60,1,bubble-seen');
         Route::post('/answers/{help}/thanks', 'thanks')->name('thanks')->middleware('throttle:20,1,bubble-thanks');
     });
 
@@ -201,6 +211,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/today/next', [DashboardController::class, 'nextTask'])->name('today.next');
         Route::get('/portal/lessons', [\App\Http\Controllers\Fellow\PortalController::class, 'lessons'])->name('portal.lessons')->middleware('throttle:30,1,portal-lessons');
         Route::post('/portal/welcome', [\App\Http\Controllers\Fellow\PortalController::class, 'welcomed'])->name('portal.welcomed')->middleware('throttle:10,1,portal-welcome');
+        Route::post('/portal/whatsapp', [\App\Http\Controllers\Fellow\WhatsAppChoiceController::class, 'store'])->name('portal.whatsapp')->middleware('throttle:20,1');
         Route::post('/push/devices', [\App\Http\Controllers\PushController::class, 'store'])->name('push.store');
         Route::post('/push/devices/remove', [\App\Http\Controllers\PushController::class, 'destroy'])->name('push.destroy');
         Route::get('/dashboard/stats', [DashboardController::class, 'stats'])->name('dashboard.stats');
@@ -784,6 +795,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/fellows/{user}', 'person')->name('person')->middleware('throttle:60,1,bubble-person');
             Route::post('/fellows/{user}/write', 'write')->name('write')->middleware('throttle:20,1,bubble-write');
             Route::post('/questions/{help}', 'reply')->name('reply')->middleware('throttle:20,1,bubble-reply');
+            Route::post('/chats/{contact}', 'chat')->name('chat')->middleware('throttle:20,1,bubble-reply');
             Route::post('/follow-ups/{note}', 'follow')->name('follow')->middleware('throttle:30,1,bubble-follow');
         });
 
@@ -840,6 +852,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->whereIn('group', ['openai', 'github', 'mail', 'fapshi'])->name('integrations.update');
         Route::post('/integrations/{group}/test', [\App\Http\Controllers\Admin\IntegrationController::class, 'test'])
             ->whereIn('group', ['openai', 'github', 'mail', 'fapshi'])->middleware('throttle:20,1')->name('integrations.test');
+
+        // WhatsApp notices: connecting, texts, what was sent; answering people (App\Services\WhatsApp)
+        Route::prefix('whatsapp')->name('whatsapp.')->controller(\App\Http\Controllers\Admin\WhatsAppController::class)->group(function () {
+            Route::get('/', 'index')->name('index');
+            foreach (['keys', 'check', 'tick', 'register', 'connect', 'word', 'texts', 'switches', 'phone', 'example', 'mode'] as $act) {
+                Route::post("/{$act}", $act)->name($act)->middleware('throttle:30,1,whatsapp-setup');
+            }
+            Route::post('/people/{contact}/answer', 'answer')->name('answer')->middleware('throttle:30,1,whatsapp-answer');
+            Route::post('/people/{contact}/done', 'done')->name('done');
+            Route::post('/people/{contact}/stop', 'stop')->name('stop');
+        });
 
         // Content Management (CMS)
         Route::get('/content', [ContentController::class, 'index'])->name('content.index');

@@ -6,6 +6,9 @@ use App\Enums\FellowType;
 use App\Http\Controllers\Controller;
 use App\Models\AdminSetting;
 use App\Models\InternshipProfile;
+use App\Models\WhatsAppContact;
+use App\Services\WhatsApp\Notices;
+use App\Support\WhatsApp;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -209,7 +212,8 @@ class OnboardingController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|min:2|max:255',
             // The team calls or writes on WhatsApp to plan the interview.
-            'phone' => ['required', 'string', 'max:50', 'regex:/^[+\d][\d\s().-]{7,}$/'],
+            'phone' => ['required', 'string', 'max:20', 'regex:/^[+\d][\d\s().-]{7,}$/',
+                fn ($a, $v, $fail) => Notices::offered() && $request->boolean('whatsapp') && !WhatsApp::digits($v) ? $fail('For WhatsApp we need a mobile number, for example 6 77 12 34 56.') : null],
         ], [
             'name.*' => 'Write your full name.',
             'phone.required' => 'Write a phone number, so we can reach you for your interview.',
@@ -217,11 +221,27 @@ class OnboardingController extends Controller
         ]);
 
         $request->user()->update($validated);
+        $this->whatsapp($request);
 
         return response()->json([
             'success' => true,
             'message' => 'Basic info saved.',
         ]);
+    }
+
+    /** The tick below the phone number: news about the application on WhatsApp. Without the tick nothing changes for somebody who never said yes. */
+    protected function whatsapp(Request $request): void
+    {
+        if (!Notices::offered() || $request->session()->has('impersonate_original_id')) {
+            return;
+        }
+        $user = $request->user();
+        $contact = WhatsAppContact::where('user_id', $user->id)->first();
+        if ($request->boolean('whatsapp')) {
+            app(Notices::class)->agree($user, 'application');
+        } elseif ($contact?->agrees()) {
+            app(Notices::class)->stop($contact);
+        }
     }
 
     /**

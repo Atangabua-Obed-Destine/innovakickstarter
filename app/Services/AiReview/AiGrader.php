@@ -182,7 +182,7 @@ PROMPT;
                 . ' · Created: ' . ($repo['created_at'] ?? '?')
                 . ' · Commits: ' . ($h['commits_total'] ?? '?')
                 . ' · Commits since activity start: ' . ($h['commits_during_activity'] ?? 'unknown')
-                . ' · Authors: ' . json_encode($h['authors'] ?? []) . "\n";
+                . ' · Number of authors: ' . (isset($h['authors']) ? count($h['authors']) : 'unknown') . "\n";
             if (!empty($repo['focus_path'])) {
                 $head .= "Link points to: {$repo['focus_path']}\n";
             }

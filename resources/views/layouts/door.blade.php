@@ -34,7 +34,7 @@
 </main>
 <footer class="low">
     <span>© {{ date('Y') }} I-NNOVA CMR</span>
-    <nav aria-label="Footer"><a href="{{ url('/') }}">Home</a><a href="{{ route('attestation.lookup') }}">Check an attestation</a><a href="mailto:{{ $orgEmail }}">Contact</a></nav>
+    <nav aria-label="Footer"><a href="{{ url('/') }}">Home</a><a href="{{ route('attestation.lookup') }}">Check an attestation</a><a href="{{ route('privacy') }}">Privacy</a><a href="mailto:{{ $orgEmail }}">Contact</a></nav>
 </footer>
 </body>
 </html>

@@ -141,6 +141,7 @@ class PresentationService
 
             $this->audit($admin, $presentation, 'presentation_reopened', ['previous_boosts' => $old, 'reason' => $reason]);
 
+            app(\App\Services\WhatsApp\Notices::class)->drop("presentation:{$presentation->id}", $presentation->fellow);
             Notification::send(
                 $presentation->fellow,
                 Notification::TYPE_ACTIVITY_REVIEW_REVERTED,
@@ -198,7 +199,7 @@ class PresentationService
         $options = ['action_url' => route('presentations.show', $presentation), 'action_label' => 'View presentation'];
         $title = $presentation->title;
 
-        match ($decision) {
+        $note = match ($decision) {
             'approve' => Notification::send($presentation->fellow, Notification::TYPE_ACHIEVEMENT, 'Presentation approved',
                 "Your presentation \"{$title}\" was approved" . ($scoreChange > 0 ? ' and added ' . rtrim(rtrim(number_format($scoreChange, 2), '0'), '.') . ' to your Career Capital.' : '.'), $options),
             'changes' => Notification::send($presentation->fellow, Notification::TYPE_ACTIVITY_NEEDS_REVISION, 'Presentation: changes requested',
@@ -206,5 +207,6 @@ class PresentationService
             default => Notification::send($presentation->fellow, Notification::TYPE_ACTIVITY_REJECTED, 'Presentation not accepted',
                 "Your presentation \"{$title}\" was not accepted. See the team's feedback.", $options),
         };
+        app(\App\Services\WhatsApp\Notices::class)->follow($note, ['approve' => 'work_approved', 'changes' => 'work_back'][$decision] ?? 'work_checked', [$title], ['subject' => "presentation:{$presentation->id}"]);
     }
 }

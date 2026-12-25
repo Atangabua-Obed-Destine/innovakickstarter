@@ -110,6 +110,7 @@ class Notification extends Model
     public const TYPE_NEW_MESSAGE = 'new_message';
     public const TYPE_ACHIEVEMENT = 'achievement';
     public const TYPE_SYSTEM_ANNOUNCEMENT = 'system_announcement';
+    public const TYPE_FEE_DUE = 'fee_due';
 
     // Priority Levels
     public const PRIORITY_LOW = 'low';
@@ -184,7 +185,7 @@ class Notification extends Model
             self::TYPE_TIER_DEMOTION => 'arrow-down-circle',
             self::TYPE_WEEKLY_REMINDER => 'clock',
             self::TYPE_SCORE_UPDATE => 'chart-bar',
-            self::TYPE_INTERVIEW_SCHEDULED, self::TYPE_INTERVIEW_REMINDER => 'calendar',
+            self::TYPE_INTERVIEW_SCHEDULED, self::TYPE_INTERVIEW_REMINDER, self::TYPE_FEE_DUE => 'calendar',
             self::TYPE_INTERVIEW_COMPLETED => 'video-camera',
             self::TYPE_RECRUITER_VIEW => 'eye',
             self::TYPE_RECRUITER_CONTACT => 'phone',
@@ -207,7 +208,7 @@ class Notification extends Model
             self::TYPE_ACTIVITY_APPROVED, self::TYPE_TIER_PROMOTION => 'green',
             self::TYPE_ACTIVITY_REJECTED, self::TYPE_TIER_DEMOTION => 'red',
             self::TYPE_ACTIVITY_NEEDS_REVISION => 'yellow',
-            self::TYPE_WEEKLY_REMINDER, self::TYPE_INTERVIEW_REMINDER => 'orange',
+            self::TYPE_WEEKLY_REMINDER, self::TYPE_INTERVIEW_REMINDER, self::TYPE_FEE_DUE => 'orange',
             self::TYPE_INTERVIEW_SCHEDULED => 'blue',
             self::TYPE_INTERVIEW_COMPLETED => 'purple',
             self::TYPE_RECRUITER_VIEW, self::TYPE_RECRUITER_CONTACT, 
@@ -270,6 +271,7 @@ class Notification extends Model
             self::TYPE_NEW_MESSAGE => 'New Message',
             self::TYPE_ACHIEVEMENT => 'Achievement Unlocked',
             self::TYPE_SYSTEM_ANNOUNCEMENT => 'Announcement',
+            self::TYPE_FEE_DUE => 'Fee due',
             default => 'Notification',
         };
     }

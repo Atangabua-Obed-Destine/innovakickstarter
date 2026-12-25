@@ -389,7 +389,7 @@
             <div><h2 class="label">Contact</h2><ul><li><a href="mailto:{{ $org['email'] }}">{!! str_replace('@', '<wbr>@', e($org['email'])) !!}</a></li>@if($website)<li><a href="{{ $website }}" rel="noopener">{{ preg_replace('#^https?://#', '', $website) }}</a></li>@endif<li><a href="#employers">Schools and companies</a></li><li><span>{{ $org['address'] }}</span></li></ul></div>
         </nav>
     </div>
-    <p class="foot__legal label"><span>© {{ date('Y') }} {{ $org['name'] }}</span></p>
+    <p class="foot__legal label"><span>© {{ date('Y') }} {{ $org['name'] }}</span><a href="{{ route('privacy') }}">Privacy</a></p>
 </footer>
 
 {{-- ================= WHAT'S INSIDE EACH TRACK ================= --}}

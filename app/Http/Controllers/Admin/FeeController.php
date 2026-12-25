@@ -36,7 +36,7 @@ class FeeController extends Controller
     {
         $stats = $this->feeService->getAdminStats();
 
-        $query = Fee::with(['fellow', 'installments']);
+        $query = Fee::with(['fellow' => fn ($q) => $q->withTrashed(), 'installments']); // a fee stays when its account is deleted
 
         // Filters
         if ($search = $request->input('search')) {
@@ -129,7 +129,7 @@ class FeeController extends Controller
      */
     public function show(Fee $fee)
     {
-        $fee->load(['fellow', 'installments', 'payments.verifier', 'payments.rejector', 'assignedByAdmin', 'waivedByAdmin']);
+        $fee->load(['fellow' => fn ($q) => $q->withTrashed(), 'installments', 'payments.verifier', 'payments.rejector', 'assignedByAdmin', 'waivedByAdmin']);
 
         return view('admin.fees.show', compact('fee'));
     }
@@ -193,7 +193,7 @@ class FeeController extends Controller
      */
     public function printReceipt(FeePayment $payment)
     {
-        $payment->load(['fee.fellow', 'fee.installments', 'verifier']);
+        $payment->load(['fee.fellow' => fn ($q) => $q->withTrashed(), 'fee.installments', 'verifier']);
 
         return view('admin.fees.receipt', compact('payment'));
     }
@@ -258,7 +258,7 @@ class FeeController extends Controller
      */
     public function showVerification(FeePayment $payment)
     {
-        $payment->load(['fee.fellow', 'fee.installments', 'fellow', 'verifier', 'rejector', 'installment']);
+        $payment->load(['fee.fellow' => fn ($q) => $q->withTrashed(), 'fee.installments', 'fellow', 'verifier', 'rejector', 'installment']);
 
         return view('admin.payment-verifications.show', compact('payment'));
     }
@@ -310,6 +310,7 @@ class FeeController extends Controller
             ->where('verify_uuid', $uuid)
             ->where('status', FeePayment::STATUS_VERIFIED)
             ->firstOrFail();
+        abort_unless($payment->fee?->fellow, 404); // the account was deleted
 
         return view('public.receipt-verify', compact('payment'));
     }

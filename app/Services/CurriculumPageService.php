@@ -128,7 +128,7 @@ class CurriculumPageService
     public function classmates(User $fellow, Track $track, Collection $milestones): array
     {
         $fellowIds = FellowTrack::where('track_id', $track->id)->where('fellow_id', '!=', $fellow->id)->pluck('fellow_id');
-        $people = User::whereIn('id', $fellowIds)->where('show_in_track_feed', true)->get(['id', 'name', 'avatar_url', 'is_public'])->keyBy('id');
+        $people = User::whereIn('id', $fellowIds)->where('show_in_track_feed', true)->get(['id', 'name', 'avatar_url', 'is_public', 'is_active', 'profile_completed_at'])->keyBy('id');
         $activityIds = $milestones->flatMap(fn ($m) => ($m->curriculumActivities ?? collect())->pluck('id'));
         if ($people->isEmpty() || $activityIds->isEmpty()) {
             return ['chapters' => [], 'finished' => [], 'activities' => []];
@@ -171,7 +171,7 @@ class CurriculumPageService
     {
         $parts = preg_split('/\s+/', trim($u->name));
 
-        return ['id' => $u->id, 'first' => $parts[0] ?? '', 'initials' => mb_strtoupper(mb_substr($parts[0] ?? '', 0, 1) . mb_substr($parts[1] ?? '', 0, 1)), 'photo' => $u->avatar, 'open' => (bool) $u->is_public];
+        return ['id' => $u->id, 'first' => $parts[0] ?? '', 'initials' => mb_strtoupper(mb_substr($parts[0] ?? '', 0, 1) . mb_substr($parts[1] ?? '', 0, 1)), 'photo' => $u->avatar, 'open' => $u->hasOpenPage()];
     }
 
     /** Small extras for the next-step card: daily review left and this week's case. */

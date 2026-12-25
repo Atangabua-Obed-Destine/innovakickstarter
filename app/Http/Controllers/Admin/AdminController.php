@@ -332,8 +332,8 @@ class AdminController extends Controller
             $this->activityService->approve(
                 $activity,
                 $request->user(),
-                $feedback,
-                $validated['points'] ?? null
+                (int) ($validated['points'] ?? $activity->estimated_points ?? 50), // the number the review page starts with
+                $feedback
             );
             $message = 'Activity approved successfully!';
         } elseif ($decision === 'rejected') {
@@ -374,8 +374,8 @@ class AdminController extends Controller
         $this->activityService->approve(
             $activity,
             $request->user(),
-            $validated['feedback'] ?? null,
-            $validated['points_override'] ?? null
+            (int) ($validated['points_override'] ?? $activity->estimated_points ?? 50),
+            $validated['feedback'] ?? null
         );
 
         return redirect()->route('admin.activities.queue')
@@ -1594,12 +1594,14 @@ class AdminController extends Controller
             'cancellation_reason' => $request->reason,
         ]);
 
+        app(\App\Services\InterviewService::class)->tellCancelled($interview->fresh(['fellow', 'interviewer']), $request->reason);
+
         $this->auditService->log('interview_cancelled', auth()->user(), $interview, 'Interview cancelled by admin', [
             'reason' => $request->reason,
         ]);
 
         return redirect()->route('admin.interviews.index')
-            ->with('success', 'Interview cancelled successfully.');
+            ->with('success', 'Interview cancelled. The fellow was told.');
     }
 
     /**
@@ -1617,13 +1619,17 @@ class AdminController extends Controller
             'status' => InterviewStatus::SCHEDULED,
         ]);
 
+        if (!$oldDate?->equalTo($interview->scheduled_at)) {
+            app(\App\Services\InterviewService::class)->tellMoved($interview->fresh(['fellow', 'interviewer']), $oldDate === null);
+        }
+
         $this->auditService->log('interview_rescheduled', auth()->user(), $interview, 'Interview rescheduled by admin', [
             'old_date' => $oldDate?->toIso8601String(),
             'new_date' => $interview->scheduled_at->toIso8601String(),
         ]);
 
         return redirect()->route('admin.interviews.show', $interview)
-            ->with('success', 'Interview rescheduled successfully.');
+            ->with('success', $oldDate?->equalTo($interview->scheduled_at) ? 'The time is the same as before.' : 'Interview moved. The fellow was told the new time.');
     }
 
     /**
@@ -1641,6 +1647,7 @@ class AdminController extends Controller
         );
 
         $interview->delete();
+        app(\App\Services\WhatsApp\Notices::class)->drop("interview:{$interview->id}"); // nothing that waits is true any more
 
         return redirect()->back()->with('success', 'Interview session deleted successfully.');
     }

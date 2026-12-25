@@ -194,6 +194,7 @@ class RecruiterSubscriptionTest extends TestCase
             'role' => 'fellow',
             'is_active' => true,
             'is_public' => true,
+            'profile_completed_at' => now(), // employers only see people who finished their application
             'skills' => ['Laravel', 'React', 'goals' => ['first_job'], 'primary_goal' => 'first_job', 'goal_timeline' => '3_months'],
         ]);
         $fellow->assignRole('fellow');

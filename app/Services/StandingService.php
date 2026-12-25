@@ -286,7 +286,7 @@ class StandingService
         $fee = number_format($s['fee']) . ' FCFA';
         $link = ['action_url' => route('standing.show'), 'action_label' => 'See my weekly bar'];
 
-        match ($w->action) {
+        $note = match ($w->action) {
             'none' => Notification::send($fellow, Notification::TYPE_ACHIEVEMENT, '✅ You met the weekly bar', 'Well done: you showed up and kept learning last week. Keep the rhythm going.', $link),
             'warning' => Notification::send($fellow, Notification::TYPE_WEEKLY_REMINDER, '⚠️ You missed the weekly bar', $got
                 . ($s['fee'] > 0 ? " If you miss it again, a {$fee} penalty applies and starting or submitting activities goes on hold until it is paid." : '')
@@ -297,6 +297,9 @@ class StandingService
                 . " You have missed the weekly bar {$w->consecutive_misses} weeks in a row. Another {$fee} penalty was added and your progress stays on hold. The team will now review your place in the program. Please contact them.", ['action_url' => route('fees.index'), 'action_label' => 'Pay and talk to the team']),
             default => null,
         };
+        if ($w->action === 'fee' || $w->action === 'final') {
+            app(\App\Services\WhatsApp\Notices::class)->follow($note, 'team_message', [], ['url' => route('notifications.index')]); // without the words: only that there is a message, and the button leads to it
+        }
 
         if ($w->action === 'final') {
             foreach (User::role('admin')->get() as $admin) {

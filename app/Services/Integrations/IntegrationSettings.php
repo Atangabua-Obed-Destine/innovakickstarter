@@ -230,6 +230,19 @@ class IntegrationSettings
                 ],
             ],
         ],
+        // Filled in on its own page (Admin → WhatsApp), step by step with the guide.
+        'whatsapp' => [
+            'title' => 'WhatsApp',
+            'used_for' => 'Important notices on WhatsApp for fellows who agree, and their answers on the Support page.',
+            'fields' => [
+                'whatsapp_mode' => ['label' => 'WhatsApp notices', 'config' => 'whatsapp.mode', 'env' => 'WHATSAPP_MODE',
+                    'options' => ['off' => 'Off', 'test' => 'Test: only the team', 'on' => 'On'], 'rules' => 'in:off,test,on'],
+                'whatsapp_phone_number_id' => ['label' => 'Phone number ID', 'config' => 'whatsapp.phone_number_id', 'env' => 'WHATSAPP_PHONE_NUMBER_ID', 'rules' => 'string|regex:/^\d{5,30}$/'],
+                'whatsapp_account_id' => ['label' => 'WhatsApp account ID', 'config' => 'whatsapp.account_id', 'env' => 'WHATSAPP_ACCOUNT_ID', 'rules' => 'string|regex:/^\d{5,30}$/'],
+                'whatsapp_token' => ['label' => 'Access key', 'config' => 'whatsapp.token', 'env' => 'WHATSAPP_TOKEN', 'secret' => true, 'rules' => 'string|min:20|max:1000'],
+                'whatsapp_app_secret' => ['label' => 'App secret', 'config' => 'whatsapp.app_secret', 'env' => 'WHATSAPP_APP_SECRET', 'secret' => true, 'rules' => 'string|regex:/^[a-f0-9]{20,100}$/i'],
+            ],
+        ],
         'fapshi' => [
             'title' => 'Fapshi (Mobile Money)',
             'used_for' => 'Fellows pay fees and penalties online with MTN Mobile Money or Orange Money. Payments are confirmed automatically and clear a penalty hold at once.',

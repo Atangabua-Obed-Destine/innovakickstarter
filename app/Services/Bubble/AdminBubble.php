@@ -17,6 +17,9 @@ use App\Models\Notification;
 use App\Models\Presentation;
 use App\Models\Subscription;
 use App\Models\User;
+use App\Models\WhatsAppContact;
+use App\Services\WhatsApp\Notices;
+use App\Services\WhatsApp\Texts;
 use App\Support\WhatsApp;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -38,7 +41,7 @@ class AdminBubble
         $away = Bubble::away($admin);
         $next = $this->reach->next($away);
         $groups = Bubble::groups([
-            'now' => ['Waiting for you', [...$this->questions(), ...$this->followUps(), ...$this->queues($away)]],
+            'now' => ['Waiting for you', [...$this->questions(), ...$this->chats(), ...$this->followUps(), ...$this->queues($away)]],
             'reach' => ['Write to them today', $next['rows']->map(fn ($r) => Bubble::row("reach:{$r['fellow']->id}", 'users', $r['fellow']->name, implode('. ', $r['why']) . '.', 'Write',
                 ['view' => 'write', 'later' => 'Tomorrow', 'data' => ['id' => $r['fellow']->id, 'name' => $r['fellow']->name]]))->all()],
             'good' => ['Good news', [...$this->back(), ...$this->good($admin)]],
@@ -63,6 +66,35 @@ class AdminBubble
                 'id' => $h->fellow_id, 'name' => $h->fellow->name, 'question' => $h->question, 'lesson' => $h->activity?->title, 'when' => $h->created_at->diffForHumans(),
                 'send' => route('admin.bubble.reply', $h), 'open' => route('admin.fellows.show', $h->fellow_id),
             ]]))->all();
+    }
+
+    /** People who wrote to our WhatsApp number and have no answer yet. The bubble is on every page of the team: trouble here never closes it. */
+    protected function chats(): array
+    {
+        try {
+            return $this->waitingChats();
+        } catch (\Throwable $e) {
+            report($e);
+
+            return [];
+        }
+    }
+
+    protected function waitingChats(): array
+    {
+        return WhatsAppContact::waiting()->with(['user:id,name', 'messages' => fn ($q) => $q->where('direction', 'in')->where('status', 'received')->oldest('id')])->oldest('last_in_at')->limit(6)->get()
+            ->map(function ($c) {
+                $name = $c->user?->name ?? ($c->name ?: '+' . $c->number);
+                $said = $c->messages->pluck('body')->implode("\n");
+                $at = $c->messages->first()->created_at;
+                $last = $c->messages->last()->id; // a new message is a new row: it is announced again, and an answer only counts for what was on the screen
+                $more = ['since' => Bubble::ago($at), 'hot' => $this->long($at)];
+
+                return Bubble::row("chat:{$c->id}:{$last}", 'talk', Bubble::first($name) . ' wrote on WhatsApp', $said, $c->canWrite() ? 'Answer' : 'Open', $more + ($c->canWrite() ? ['view' => 'reply', 'data' => [
+                    'id' => $c->user_id, 'name' => $name, 'question' => $said, 'lesson' => null, 'when' => $at->diffForHumans(), 'min' => 2, 'chat' => true, 'draft' => "chat-{$c->id}",
+                    'send' => route('admin.bubble.chat', [$c, 'upto' => $last]), 'open' => route('admin.support.index', ['tab' => 'whatsapp']) . '#chat-' . $c->id,
+                ]] : ['url' => route('admin.support.index', ['tab' => 'whatsapp']) . '#chat-' . $c->id]));
+            })->all();
     }
 
     /** Follow-ups that are due. When the fellow did something since the note, it says so: often that is the answer. */
@@ -137,6 +169,7 @@ class AdminBubble
             'id' => $fellow->id, 'name' => $fellow->name, 'sign' => self::initials($fellow->name), 'track' => $fellow->primaryTrack?->track?->name, 'here' => (bool) Bubble::here([$fellow->id]),
             'last' => $last ? 'Last active ' . Bubble::ago(Carbon::parse($last)) : 'No activity yet', 'why' => array_map(fn ($s) => $s['label'] . ': ' . $s['detail'], array_slice($signals, 0, 4)),
             'draft' => $back ? 'Hello ' . Bubble::first($fellow->name, 'there') . ', it is good to see you back. Well done! What are you working on now, and can I help with something?' : $this->reach->draft($fellow, $admin, $signals),
+            'notices' => Notices::offered() && Texts::isOn('team_message') && WhatsAppContact::where('user_id', $fellow->id)->agreed()->whereNull('problem')->exists(), // the message also reaches their WhatsApp
             'whatsapp' => WhatsApp::link($fellow->phone), 'send' => route('admin.bubble.write', $fellow), 'open' => route('admin.fellows.show', $fellow),
         ];
     }

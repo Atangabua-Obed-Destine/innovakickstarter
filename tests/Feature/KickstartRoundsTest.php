@@ -484,7 +484,7 @@ class KickstartRoundsTest extends TestCase
         $results = app(KickstartService::class)->publicResults($this->ada);
         $this->assertSame(1, $results['placings']->count());
 
-        $this->ada->forceFill(['is_public' => true])->save();
+        $this->ada->forceFill(['is_public' => true, 'profile_completed_at' => now()])->save();
         $this->has($this->get(route('public.profile.show', $this->ada))->assertOk(), 'Kickstart Rounds', 'in the Rookie division', 'explained these solutions to the team', 'Points in 1 timed round');
     }
 }

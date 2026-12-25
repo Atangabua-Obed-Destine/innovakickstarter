@@ -36,6 +36,18 @@ class BubbleController extends Controller
         return response()->json(['ok' => true]);
     }
 
+    /** An answer or an advice was opened in here: its notice in the bell is read too, and WhatsApp stays quiet. */
+    public function seen(Request $request)
+    {
+        $data = $request->validate(['key' => ['required', 'string', 'max:80', 'regex:/^(help|fix):[\w-]+(:\d+)?$/']]);
+        [$what, $id] = explode(':', $data['key']);
+        if (!$this->looking($request)) {
+            Notification::where('user_id', $request->user()->id)->where('is_read', false)->where(...($what === 'help' ? ['data->help_id', (int) $id] : ['data->progress_id', $id]))->update(['is_read' => true, 'read_at' => now()]);
+        }
+
+        return response()->json(['ok' => true]);
+    }
+
     /** Today's review questions, to answer inside the bubble. */
     public function cards(Request $request, FlashReviewService $review, PracticeService $practice)
     {

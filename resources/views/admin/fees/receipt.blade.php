@@ -135,7 +135,7 @@
             
             <div class="text-center">
                 <div class="w-24 h-24 bg-white border border-gray-200 mx-auto flex items-center justify-center mb-2 p-1">
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data={{ urlencode(route('receipt.verify', $payment->receipt_number)) }}" alt="QR Code" width="90" height="90" />
+                    <img src="{{ app(\App\Services\AttestationPdfRenderer::class)->qrDataUri($payment->verify_url) }}" alt="QR code to check this receipt" width="90" height="90" />
                 </div>
                 <p class="text-xs text-gray-400">Scan to Verify</p>
             </div>

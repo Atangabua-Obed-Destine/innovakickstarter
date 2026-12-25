@@ -21,7 +21,7 @@
     </div>
 
     <form method="GET" action="{{ route('admin.fellows.index') }}" class="card p-4 flex flex-col lg:flex-row gap-3">
-        <input type="text" name="search" value="{{ $filters['search'] ?? '' }}" placeholder="Name, email or phone" class="form-input flex-1">
+        <input type="text" name="search" value="{{ $filters['search'] ?? '' }}" placeholder="Name, email or phone" aria-label="Name, email or phone" class="form-input flex-1 lg:min-w-56">
         <select name="track_id" class="form-input lg:w-52">
             <option value="">All tracks</option>
             @foreach($tracks as $track)

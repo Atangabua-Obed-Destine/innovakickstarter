@@ -34,7 +34,7 @@ class PortfolioAndCertificatesTest extends TestCase
         Role::findOrCreate('admin');
         $this->admin = User::factory()->create(['role' => 'admin']);
         $this->admin->assignRole('admin');
-        $this->fellow = User::factory()->create(['role' => 'fellow', 'name' => 'Ada Lovelace', 'headline' => 'Aspiring Data Analyst', 'is_public' => true,
+        $this->fellow = User::factory()->create(['role' => 'fellow', 'name' => 'Ada Lovelace', 'headline' => 'Aspiring Data Analyst', 'is_public' => true, 'profile_completed_at' => now(),
             'linkedin_url' => 'https://www.linkedin.com/in/ada', 'github_url' => 'javascript:alert(1)']);
         $this->fellow->assignRole('fellow');
         $this->track = Track::create(['name' => 'Data Science', 'slug' => 'data-science', 'category' => 'technical', 'description' => 'D.', 'is_active' => true,

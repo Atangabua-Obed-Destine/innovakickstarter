@@ -1,5 +1,5 @@
 /* What opens inside the bubble. Each view gets the row it belongs to and a small set of helpers (see bubble.js):
-   get, post, urls, open, done(text), away(key), cheer, draft(key), leave(event, detail), mentor(). It returns { title, body }. */
+   get, post, urls, open, done(text), away(key), seen(key), cheer, draft(key), leave(event, detail), mentor(). It returns { title, body }. */
 import { h, icon, said, dots } from './dom.js';
 import { chat } from './logic.js';
 
@@ -58,6 +58,7 @@ export function message(row, kit) {
 /** The team's answer to a question. */
 export function answer(row, kit) {
     const d = row.data, first = d.by.split(' ')[0];
+    kit.seen(row.key);
     const field = writing(kit, row.key, { label: 'What is still open?', hint: 'What you tried now, and what you see' });
     const thanks = act('Thank you, that helps', async () => { await kit.post(d.thanks); kit.cheer(); kit.done(`${first} will hear that it helped.`); }, { main: true, ic: 'heart' });
     const send = act('Send', async () => {
@@ -73,6 +74,7 @@ export function answer(row, kit) {
 /** Work that came back with advice. */
 export function fix(row, kit) {
     const d = row.data, name = kit.mentor();
+    kit.seen(row.key);
     const mentor = name ? plain(`Ask ${name} where to begin`, () => kit.leave('mentor-ask', { message: `My work "${d.title}" came back with this advice: "${(d.notes ?? '').slice(0, 1000)}". What should I do first?` })) : null;
     return { title: 'Make it better', body: h('div.kb-view', {}, h('h3', {}, d.title), h('p.kb-by', {}, [d.by ?? 'The reviewer', d.when].filter(Boolean).join(', ')), h('div.kb-answer', {}, said(d.notes || 'Open your work to see what the reviewer marked.')),
         h('p.kb-low', {}, 'Work that comes back is a normal part of the job. Follow the advice, then send it again.'), acts(link('Open my work', d.open, true), mentor)) };
@@ -118,12 +120,12 @@ export function cards(row, kit) {
 
 /** Answer a fellow's question. */
 export function reply(row, kit) {
-    const d = row.data, first = d.name.split(' ')[0], field = writing(kit, row.key, { label: `Your answer to ${first}`, hint: 'What to try first, in simple words' });
+    const d = row.data, first = d.name.split(' ')[0], field = writing(kit, d.draft ?? row.key, { label: `Your answer to ${first}`, hint: d.chat ? 'It goes to their WhatsApp at once.' : 'What to try first, in simple words' });
     const send = act('Send the answer', async () => {
-        need(field, 5, 'Write your answer first.');
+        need(field, d.min ?? 5, 'Write your answer first.');
         const r = await kit.post(d.send, { text: field.text() }); field.forget(); kit.done(r.said);
     }, { main: true });
-    return { title: `${first} asks`, body: h('div.kb-view', {}, h('p.kb-by', {}, `${d.name}, ${d.when}`), h('blockquote.kb-ask', {}, d.lesson ? h('small', {}, `About: ${d.lesson}`) : null, said(d.question)), field.box, acts(send, link(`Page of ${first}`, d.open))) };
+    return { title: d.chat ? `${first} on WhatsApp` : `${first} asks`, body: h('div.kb-view', {}, h('p.kb-by', {}, `${d.name}, ${d.when}`), h('blockquote.kb-ask', {}, d.lesson ? h('small', {}, `About: ${d.lesson}`) : null, said(d.question)), field.box, acts(send, link(d.chat ? 'The whole chat' : `Page of ${first}`, d.open))) };
 }
 
 /** Write to one fellow, with words to begin with. */
@@ -144,7 +146,7 @@ export function write(row, kit) {
             h('div.kb-who', {}, h(`span.kb-sign${p.here ? '.is-here' : ''}`, {}, p.sign), h('div', {}, h('b', {}, p.name), h('small', {}, [p.track, p.here ? 'Here now' : p.last].filter(Boolean).join(' · ')))),
             p.why.length ? h('ul.kb-signs', {}, p.why.map((w) => h('li', {}, w))) : '', field.box, h('label.kb-check', {}, remind, h('span', {}, 'Remind me in 3 days')),
             ...acts(act(`Send to ${first}`, send('portal'), { main: true }), p.whatsapp ? act('WhatsApp', send('whatsapp'), { ic: 'phone' }) : null, link(`Page of ${first}`, p.open)),
-            h('p.kb-low', {}, `${p.here ? `${first} is here now and sees it within a minute.` : `${first} sees it on the next visit to the portal.`} It is also kept in the notes on their page.`));
+            h('p.kb-low', {}, `${p.here ? `${first} is here now and sees it within a minute.` : p.notices ? `${first} sees it on the next visit to the portal, and WhatsApp says that there is a message.` : `${first} sees it on the next visit to the portal.`} It is also kept in the notes on their page.`));
         field.fit();
     }).catch((e) => body.replaceChildren(failed(e)));
     return { title: row.data.name ? `Write to ${row.data.name.split(' ')[0]}` : 'Write', body };

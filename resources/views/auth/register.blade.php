@@ -28,7 +28,7 @@
                 @include('door.field', ['name' => 'email', 'label' => 'Email', 'type' => 'email', 'value' => old('email'), 'autocomplete' => 'email', 'required' => true, 'max' => 255])
                 @include('door.field', ['name' => 'password', 'label' => 'Password', 'type' => 'password', 'autocomplete' => 'new-password', 'required' => true, 'hint' => '<span data-long="8">8 characters or more</span>'])
                 <div class="field">
-                    <label class="tick"><input type="checkbox" name="terms" value="1" required @checked(old('terms')) @error('terms') aria-invalid="true" @enderror><span>I agree that I-NNOVA may use the details I give to review my application and run my internship, and I will follow the programme's rules.</span></label>
+                    <label class="tick"><input type="checkbox" name="terms" value="1" required @checked(old('terms')) @error('terms') aria-invalid="true" @enderror><span>I agree that I-NNOVA may use the details I give to review my application and run my internship, and I will follow the programme's rules. <a class="link" href="{{ route('privacy') }}" target="_blank" rel="noopener">What we do with your details</a></span></label>
                     <p class="err" data-err="terms" role="alert" @unless($errors->has('terms')) hidden @endunless>{{ $errors->first('terms') }}</p>
                 </div>
                 <button type="submit" class="btn btn--main btn--wide">Create my account</button>

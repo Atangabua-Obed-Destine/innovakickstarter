@@ -530,6 +530,7 @@ class RecruiterService
         return RecruiterAction::with('fellow.fellowTracks.track')
             ->where('recruiter_id', $recruiter->id)
             ->where('action', 'shortlist')
+            ->whereHas('fellow', fn ($q) => $q->openToEmployers()) // somebody who closed their page is not shown here either
             ->orderByDesc('created_at')
             ->get();
     }

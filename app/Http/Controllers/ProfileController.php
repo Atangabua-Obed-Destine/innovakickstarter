@@ -7,7 +7,10 @@ use App\Http\Requests\UpdateProfileRequest;
 use App\Models\FellowCurriculumProgress;
 use App\Models\Track;
 use App\Models\User;
+use App\Models\WhatsAppContact;
 use App\Services\ProfileService;
+use App\Services\WhatsApp\Meta;
+use App\Services\WhatsApp\Notices;
 use App\Support\PortalHome;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -40,17 +43,18 @@ class ProfileController extends Controller
     public function edit(Request $request, ProfileService $profiles): View
     {
         $user = $request->user();
+        $chat = Meta::mode() === 'off' ? null : WhatsAppContact::where('user_id', $user->id)->first();
         if (!$user->hasRole('fellow')) {
-            return view('profile.staff', ['user' => $user, 'edit' => true]);
+            return view('profile.staff', ['user' => $user, 'edit' => true, 'chat' => $chat, 'offered' => $user->isAdmin() && Meta::mode() !== 'off']);
         }
 
-        return view('profile.edit', ['user' => $user, 'can' => $profiles->can($user), 'proved' => $profiles->proved($user), 'headlines' => $profiles->headlines($user), 'starters' => $profiles->starters($user)]);
+        return view('profile.edit', ['user' => $user, 'chat' => $chat, 'offered' => Notices::offered(), 'can' => $profiles->can($user), 'proved' => $profiles->proved($user), 'headlines' => $profiles->headlines($user), 'starters' => $profiles->starters($user)]);
     }
 
     public function update(UpdateProfileRequest $request): RedirectResponse
     {
         $user = $request->user();
-        $data = Arr::except($request->validated(), ['avatar', 'no_photo']);
+        $data = Arr::except($request->validated(), ['avatar', 'no_photo', 'whatsapp', 'whatsapp_evening']);
 
         if ($request->hasFile('avatar') || $request->boolean('no_photo')) {
             $old = $user->avatar_url;
@@ -66,12 +70,29 @@ class ProfileController extends Controller
             unset($data['username']); // the page keeps its address
         }
         $user->update($data);
+        $this->whatsapp($request, $user);
 
         if ($user->profile_completed_at === null && $this->isProfileComplete($user->fresh())) {
             $user->update(['profile_completed_at' => now()]);
         }
 
         return redirect()->route('profile.show')->with('success', 'Your profile is saved.');
+    }
+
+    /** Notices on WhatsApp: only the person themselves can say yes. A new number is a new number there too. */
+    protected function whatsapp(Request $request, User $user): void
+    {
+        if ($request->has('whatsapp') && !$request->session()->has('impersonate_original_id')) {
+            $notices = app(Notices::class);
+            if ($request->boolean('whatsapp')) {
+                $notices->agree($user, 'profile', $request->has('whatsapp_evening') ? $request->boolean('whatsapp_evening') : null);
+            } elseif ($contact = WhatsAppContact::where('user_id', $user->id)->first()) {
+                $notices->stop($contact);
+            }
+        }
+        if (Meta::mode() !== 'off' && $user->wasChanged('phone') && WhatsAppContact::where('user_id', $user->id)->exists()) {
+            WhatsAppContact::of($user);
+        }
     }
 
     /** Show a project first on my page, or put it back. */
@@ -239,7 +260,8 @@ class ProfileController extends Controller
     /** The page of a fellow for employers, under their own address. */
     public function public(User $user, ProfileService $profiles): View
     {
-        abort_unless($user->hasRole('fellow') && ($user->is_public || $user->id === auth()->id()), 404);
+        // The last step of the application asks whether employers may open it: before that it is closed, and also when the account is switched off.
+        abort_unless($user->isOpenToEmployers() || ($user->id === auth()->id() && $user->hasRole('fellow')), 404);
 
         return view('profile.public', $profiles->page($user, false));
     }

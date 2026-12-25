@@ -92,7 +92,7 @@ class TrackFeedService
     public function feed(Track $track, User $viewer, int $perPage = 20, ?string $show = null): LengthAwarePaginator
     {
         return $this->seen($track, $viewer)
-            ->with('fellow:id,name,avatar_url,is_public')
+            ->with('fellow:id,name,avatar_url,is_public,is_active,profile_completed_at')
             ->withCount('kudos')
             ->withExists(['kudos as given_kudos' => fn ($q) => $q->where('fellow_id', $viewer->id)])
             ->when($show && isset(self::SHOW[$show]), fn ($q) => $q->whereIn('type', self::SHOW[$show][1]))

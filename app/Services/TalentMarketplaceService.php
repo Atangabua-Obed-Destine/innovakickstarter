@@ -30,7 +30,7 @@ class TalentMarketplaceService
     {
         $query = User::role('fellow')
             ->where('is_active', true)
-            ->where('is_public', true)
+            ->openToEmployers()
             ->with([
                 'primaryTrack.track',
                 'fellowTracks' => fn($q) => $q->with('track')->orderByDesc('score'),
@@ -210,7 +210,7 @@ class TalentMarketplaceService
     {
         return User::role('fellow')
             ->where('is_active', true)
-            ->where('is_public', true)
+            ->openToEmployers()
             ->whereHas('primaryTrack', fn($q) => $q->where('score', '>=', 75))
             ->with(['primaryTrack.track'])
             ->orderByRaw('(
@@ -231,7 +231,7 @@ class TalentMarketplaceService
     {
         return User::role('fellow')
             ->where('is_active', true)
-            ->where('is_public', true)
+            ->openToEmployers()
             ->whereHas('primaryTrack', fn($q) => $q->where('tier', $tier))
             ->with(['primaryTrack.track'])
             ->orderByRaw('(
@@ -252,7 +252,7 @@ class TalentMarketplaceService
     {
         return User::role('fellow')
             ->where('is_active', true)
-            ->where('is_public', true)
+            ->openToEmployers()
             ->whereHas('fellowTracks', fn($q) => $q->where('track_id', $track->id))
             ->with(['primaryTrack.track', 'fellowTracks' => fn($q) => $q->where('track_id', $track->id)])
             ->orderByRaw('(
@@ -274,7 +274,7 @@ class TalentMarketplaceService
         // Rising stars = fellows with biggest score increase in last 30 days
         return User::role('fellow')
             ->where('is_active', true)
-            ->where('is_public', true)
+            ->openToEmployers()
             ->whereHas('activities', function ($q) {
                 $q->where('created_at', '>=', now()->subDays(30))
                     ->where('status', 'approved');
@@ -296,7 +296,7 @@ class TalentMarketplaceService
     {
         return User::role('fellow')
             ->where('is_active', true)
-            ->where('is_public', true)
+            ->openToEmployers()
             ->orderByDesc('last_login_at')
             ->with(['primaryTrack.track'])
             ->limit($limit)
@@ -310,7 +310,7 @@ class TalentMarketplaceService
     {
         return User::role('fellow')
             ->where('is_active', true)
-            ->where('is_public', true)
+            ->openToEmployers()
             ->whereJsonContains('skills', $skill)
             ->with(['primaryTrack.track'])
             ->orderByRaw('(
@@ -333,7 +333,7 @@ class TalentMarketplaceService
             ->withCount(['fellowTracks' => function ($q) {
                 $q->whereHas('fellow', fn($f) => 
                     $f->where('is_active', true)
-                        ->where('is_public', true)
+                        ->openToEmployers()
                 );
             }])
             ->orderBy('name')
@@ -347,7 +347,7 @@ class TalentMarketplaceService
     {
         $fellows = User::role('fellow')
             ->where('is_active', true)
-            ->where('is_public', true)
+            ->openToEmployers()
             ->whereNotNull('skills')
             ->get();
 
@@ -380,7 +380,7 @@ class TalentMarketplaceService
     {
         $baseQuery = User::role('fellow')
             ->where('is_active', true)
-            ->where('is_public', true);
+            ->openToEmployers();
 
         return [
             'total_talent' => (clone $baseQuery)->count(),
@@ -406,7 +406,7 @@ class TalentMarketplaceService
     {
         return User::role('fellow')
             ->where('is_active', true)
-            ->where('is_public', true)
+            ->openToEmployers()
             ->whereHas('primaryTrack', fn($q) => $q->where('tier', $tier))
             ->count();
     }
@@ -420,7 +420,7 @@ class TalentMarketplaceService
             ->withCount(['fellowTracks' => function ($q) {
                 $q->whereHas('fellow', fn($f) => 
                     $f->where('is_active', true)
-                        ->where('is_public', true)
+                        ->openToEmployers()
                 );
             }])
             ->orderByDesc('fellow_tracks_count')
@@ -436,7 +436,7 @@ class TalentMarketplaceService
     {
         $result = FellowTrack::whereHas('fellow', fn($q) => 
             $q->where('is_active', true)
-                ->where('is_public', true)
+                ->openToEmployers()
         )
             ->where('is_primary', true)
             ->avg('score');
@@ -457,7 +457,7 @@ class TalentMarketplaceService
 
         return User::role('fellow')
             ->where('is_active', true)
-            ->where('is_public', true)
+            ->openToEmployers()
             ->where('id', '!=', $fellow->id)
             ->whereHas('fellowTracks', fn($q) => $q->where('track_id', $primaryTrack->track_id))
             ->whereHas('primaryTrack', function ($q) use ($primaryTrack) {

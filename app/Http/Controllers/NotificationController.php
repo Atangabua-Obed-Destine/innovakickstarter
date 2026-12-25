@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\AnnouncementRecipient;
+use App\Http\Middleware\NoticesSeen;
+use App\Models\Notification;
 use Illuminate\Http\Request;
 
 /**
@@ -22,6 +24,17 @@ class NotificationController extends Controller
         }
 
         return view(\App\Support\Portal::frames($user, $request) ? 'notifications.index' : 'notifications.staff', compact('notifications', 'messages'));
+    }
+
+    /** One notice from the bell: it is read now, and leads where it is about. When its words stand nowhere else, it stays new until they were read in the list. */
+    public function open(Request $request, Notification $notification)
+    {
+        abort_unless($notification->user_id === $request->user()->id, 404);
+        if (!$request->session()->has('impersonate_original_id') && !in_array($notification->type, NoticesSeen::WORDS, true)) {
+            $notification->markAsRead();
+        }
+
+        return redirect()->to($notification->action_url ?: route('notifications.index'));
     }
 
     public function readAll(Request $request)

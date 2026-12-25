@@ -7,11 +7,13 @@ use App\Models\FellowNote;
 use App\Models\HelpRequest;
 use App\Models\Notification;
 use App\Models\User;
+use App\Models\WhatsAppContact;
 use App\Services\Bubble\AdminBubble;
 use App\Services\Bubble\Bubble;
 use App\Services\Bubble\ReachOut;
 use App\Services\HelpService;
 use App\Services\SupportService;
+use App\Services\WhatsApp\Outbox;
 use Illuminate\Http\Request;
 
 /** The activity bubble of the team: see what waits, answer, write, follow up. Marking work stays on its own page. */
@@ -43,6 +45,23 @@ class BubbleController extends Controller
         $service->answer($help, $request->user(), trim($data['text']));
 
         return response()->json(['ok' => true, 'said' => 'Sent to ' . Bubble::first($help->fellow?->name, 'the fellow') . '.']);
+    }
+
+    /** An answer to somebody who wrote on WhatsApp. */
+    public function chat(Request $request, WhatsAppContact $contact, Outbox $outbox)
+    {
+        $data = $request->validate(['text' => ['required', 'string', 'min:2', 'max:3000']], ['text.*' => 'Write your answer first.']);
+        $upTo = $request->integer('upto') ?: null;
+        $waits = $contact->messages()->where('direction', 'in')->where('status', 'received');
+        if ((clone $waits)->when($upTo, fn ($q) => $q->where('id', '<=', $upTo))->doesntExist()) {
+            return response()->json(['ok' => false, 'error' => 'Somebody has answered this already.'], 409);
+        }
+        $reply = $outbox->answer($contact, $request->user(), trim($data['text']), $upTo);
+        if (!$reply->ok) {
+            return response()->json(['ok' => false, 'error' => 'Not sent. ' . $reply->whyNow()], 422);
+        }
+
+        return response()->json(['ok' => true, 'said' => $waits->exists() ? 'Sent on WhatsApp. They wrote again in the meantime.' : 'Sent on WhatsApp.']);
     }
 
     /** Find a fellow by a part of the name or the email address. */

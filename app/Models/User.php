@@ -648,6 +648,23 @@ class User extends Authenticatable implements MustVerifyEmail
         return $query->where('is_public', true);
     }
 
+    /** Employers can open the page: the last step of the application asked, and the answer is still yes. */
+    public function scopeOpenToEmployers($query)
+    {
+        return $query->where('is_active', true)->where('is_public', true)->whereNotNull('profile_completed_at');
+    }
+
+    /** The same for somebody who is a fellow anyway, for example in a list of classmates. */
+    public function hasOpenPage(): bool
+    {
+        return $this->is_active && $this->is_public && $this->profile_completed_at !== null;
+    }
+
+    public function isOpenToEmployers(): bool
+    {
+        return $this->hasOpenPage() && $this->hasRole('fellow');
+    }
+
     /**
      * Scope to users open to opportunities.
      */

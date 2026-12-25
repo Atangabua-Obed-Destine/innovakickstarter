@@ -666,9 +666,23 @@ class CurriculumService
                 $decision,
                 $decision === 'approve' ? (int) $progress->score_awarded : null,
             );
+            $this->tellReviewed($progress->fresh(['curriculumActivity', 'fellow']), $decision === 'approve');
 
             return $progress->fresh();
         });
+    }
+
+    /** The fellow hears that their work was checked: in the bell, and on WhatsApp if they agreed. */
+    protected function tellReviewed(FellowCurriculumProgress $progress, bool $approved): void
+    {
+        $activity = $progress->curriculumActivity;
+        $notes = trim((string) $progress->review_notes);
+        $note = \App\Models\Notification::send($progress->fellow, $approved ? \App\Models\Notification::TYPE_ACTIVITY_APPROVED : \App\Models\Notification::TYPE_ACTIVITY_NEEDS_REVISION,
+            ($approved ? 'Approved: ' : 'Changes needed: ') . \Illuminate\Support\Str::limit($activity->title, 200),
+            ($approved ? ($progress->score_awarded ? "Score: {$progress->score_awarded}/100, " : '') . "{$progress->points_awarded} points." : 'Read the advice, change your work and send it again.')
+                . ($notes !== '' ? ' Reviewer: ' . \Illuminate\Support\Str::limit($notes, 200) : ''),
+            ['action_url' => route('curriculum.activity.show', $activity), 'action_label' => 'See the review', 'data' => ['progress_id' => $progress->id]]);
+        app(\App\Services\WhatsApp\Notices::class)->follow($note, $approved ? 'work_approved' : 'work_back', [$activity->title], ['subject' => "work:{$progress->id}"]);
     }
 
     // ==========================================
@@ -781,16 +795,19 @@ class CurriculumService
                     $this->recalculateCareerCapital($progress->fellow, $activity->track);
                 }
                 $gain = $points - (int) $update->previous_points;
-                $notify->send($progress->fellow, \App\Models\Notification::TYPE_ACTIVITY_APPROVED, 'Update accepted: ' . $activity->title,
+                $note = $notify->send($progress->fellow, \App\Models\Notification::TYPE_ACTIVITY_APPROVED, 'Update accepted: ' . $activity->title,
                     'Your updated work replaces the earlier version' . ($gain > 0 ? " and earned {$gain} more points" : '') . ". Score: {$score}/100, {$points} points.",
                     ['progress_id' => $progress->id], route('curriculum.activity.show', $activity), 'See feedback');
             } else {
                 $update->update(['status' => \App\Models\CurriculumSubmissionUpdate::DECLINED, 'reviewer_id' => $reviewer->id,
                     'review_notes' => $feedback ?: null, 'reviewed_at' => now()]);
-                $notify->send($progress->fellow, \App\Models\Notification::TYPE_ACTIVITY_NEEDS_REVISION, 'Update not accepted: ' . $activity->title,
+                $note = $notify->send($progress->fellow, \App\Models\Notification::TYPE_ACTIVITY_NEEDS_REVISION, 'Update not accepted: ' . $activity->title,
                     'Your approved work and points stay as they were. ' . ($feedback !== '' ? 'Reviewer: ' . \Illuminate\Support\Str::limit($feedback, 200) : 'You can send another update.'),
                     ['progress_id' => $progress->id], route('curriculum.activity.show', $activity), 'See feedback');
             }
+
+            // A declined update changes nothing about the approved work: the message must not sound as if it did.
+            app(\App\Services\WhatsApp\Notices::class)->follow($note, $decision === 'accept' ? 'work_approved' : 'work_checked', [$activity->title], ['subject' => "work:{$progress->id}"]);
 
             \App\Models\AiReview::where('update_id', $update->id)->latest()->first()?->update([
                 'human_decision' => $decision === 'accept' ? 'approve' : 'reject',
@@ -819,6 +836,11 @@ class CurriculumService
 
             // Recalculate Career Capital
             $this->recalculateCareerCapital($progress->fellow, $progress->curriculumActivity->track);
+
+            // The decision no longer counts: nothing about it goes out, and the bubble stops cheering.
+            app(\App\Services\WhatsApp\Notices::class)->drop("work:{$progress->id}", $progress->fellow);
+            \App\Models\Notification::where('user_id', $progress->fellow_id)->where('is_read', false)->where('data->progress_id', $progress->id)
+                ->whereIn('type', [\App\Models\Notification::TYPE_ACTIVITY_APPROVED, \App\Models\Notification::TYPE_ACTIVITY_NEEDS_REVISION])->update(['is_read' => true, 'read_at' => now()]);
 
             // Send notification
             $notificationService = app()->make(\App\Services\NotificationService::class);
