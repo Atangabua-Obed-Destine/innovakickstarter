@@ -50,8 +50,8 @@
                 
                 <div class="mt-4 text-sm text-gray-600 space-y-1">
                     <p>Cameroon</p>
-                    <p>contact@innovacmr.com</p>
-                    <p>www.innovacmr.com</p>
+                    <p>{{ \App\Models\AdminSetting::get('attestation_org_email', 'contact@i-nnovacmr.com') }}</p>
+                    <p>{{ \App\Models\AdminSetting::get('attestation_org_website', 'www.i-nnovacmr.com') }}</p>
                 </div>
             </div>
             <div class="text-right">

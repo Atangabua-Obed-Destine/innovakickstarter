@@ -8,7 +8,7 @@
 
 @php
     $org = \App\Models\AdminSetting::get('company_name', 'I-NNOVA CMR');
-    $mail = (string) \App\Models\AdminSetting::get('attestation_org_email', 'contact@innovacmr.com');
+    $mail = (string) \App\Models\AdminSetting::get('attestation_org_email', 'contact@i-nnovacmr.com');
     $place = (string) \App\Models\AdminSetting::get('attestation_org_address', 'Bamenda, Cameroon');
     // The companies that are connected right now, by name.
     $ai = collect(\App\Services\Ai\AiProvider::chain())->map(fn ($p) => \App\Services\Ai\AiProvider::label($p))->join(', ', ' and ') ?: 'an AI company';

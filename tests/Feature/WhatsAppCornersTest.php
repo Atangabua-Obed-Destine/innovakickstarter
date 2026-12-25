@@ -662,7 +662,7 @@ class WhatsAppCornersTest extends WhatsAppCase
     {
         $payment = app(FeeService::class)->recordPayment($this->parts(), ['amount' => 5000, 'method' => 'cash', 'payment_date' => '2026-12-15'], $this->admin)->fresh();
         $code = app(\App\Services\AttestationPdfRenderer::class)->qrDataUri($payment->verify_url);
-        $this->actingAs($this->admin)->get(route('admin.fees.receipt', $payment))->assertOk()->assertSee($code, false)->assertDontSee('api.qrserver.com');
+        $this->actingAs($this->admin)->get(route('admin.fees.receipt', $payment))->assertOk()->assertSee($code, false)->assertDontSee('api.qrserver.com')->assertSee('contact@i-nnovacmr.com');
         $this->get($payment->verify_url)->assertOk()->assertSee('Ada Lovelace');
     }
 
