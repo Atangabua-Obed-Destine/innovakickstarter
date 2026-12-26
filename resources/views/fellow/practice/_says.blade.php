@@ -1,4 +1,4 @@
-{{-- What the check says: right (points, Kick), or not yet (what came out, a hint, how close the explanation is). --}}
+{{-- What the check says: right (points, Nova), or not yet (what came out, a hint, how close the explanation is). --}}
 <p class="tells is-no" x-show="lost" x-cloak role="alert">@include('portal.i', ['i' => 'alert'])<span x-text="lost"></span></p>
 <div x-ref="says" role="status">
     <template x-if="says === 'right'"><div class="verdict is-ok"><span class="verdict__k">@include('landing.kick', ['id' => 'right', 'full' => true])</span><div><b x-text="xp ? `Correct. ${xp} XP for you.` : 'Correct.'"></b><p x-show="!xp">You solved this one before, so it gives no new points.</p><p x-show="xp && why">Read below why it works: that is what stays with you.</p></div></div></template>

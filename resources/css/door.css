@@ -40,7 +40,7 @@ small { font-size: 13px; font-weight: 400; color: var(--ink-2); }
 .me__box a:hover, .me__box button:hover { background: var(--subtle); }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
 
-/* ---------- Kick, perched on a card ---------- */
+/* ---------- Nova, perched on a card ---------- */
 .perched { position: relative; }
 .perch { position: relative; }
 .perch .kick__rise { width: 150px; height: 82px; margin-top: 0; }

@@ -93,7 +93,7 @@ function start(conf) {
     function hello() {
         if (!mayTalk()) return;
         ss.set(`${name}-hello`, true);
-        if (conf.side === 'admin') hint('Everything that waits for you is in here', 'Answer, write and follow up from any page.'); else hint('I am on every page now', 'Press me to see what needs you, or to ask something.');
+        if (conf.side === 'admin') hint('Everything that waits for you is in here', 'Answer, write and follow up from any page.'); else hint("I'm Nova, and I'm on every page now", 'Press me to see what needs you, or to ask something.');
     }
     let hintTimer = 0;
     const unhint = () => { peek.hidden = true; clearTimeout(hintTimer); };

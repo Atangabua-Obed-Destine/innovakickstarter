@@ -1,4 +1,4 @@
-{{-- Messages after an action. Kick brings them; they leave by themselves, except mistakes, which stay until closed. --}}
+{{-- Messages after an action. Nova brings them; they leave by themselves, except mistakes, which stay until closed. --}}
 <div class="says" role="status" aria-live="polite">
     @foreach(['success' => 7, 'info' => 7, 'warning' => 12, 'error' => 0] as $kind => $stay)
         @if(session($kind) && !session('verdict'))

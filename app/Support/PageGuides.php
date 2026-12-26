@@ -14,7 +14,7 @@ class PageGuides
     protected const GUIDES = [
         'dashboard' => ['page' => 'Home', 'title' => 'How your home page works', 'auto' => true, 'steps' => [
             ['sun', 'Start with "Today"', 'The list at the top shows the few things to do today. Press the button beside a task to open it.'],
-            ['check', 'Tasks tick themselves', 'Do the task, then come back here: it is ticked. Little time? Press 5, 15 or 30 minutes and Kick picks what fits.'],
+            ['check', 'Tasks tick themselves', 'Do the task, then come back here: it is ticked. Little time? Press 5, 15 or 30 minutes and Nova picks what fits.'],
             ['ruler', 'Keep your weekly bar', 'Each week, be active on {active} days, practise on {practice} days and do at least {progress} in your curriculum. The line under the list tells you what is left.'],
             ['help', 'Stuck? Ask', 'Type your question in the search box at the top, or open People to write to the team.'],
         ]],

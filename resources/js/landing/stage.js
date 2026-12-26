@@ -1,5 +1,5 @@
 /* Shared by the public pages: things that start when they are seen, frame loops that stop off screen,
-   and Kick, the mascot, who looks at the pointer (or at the field somebody is typing in). */
+   and Nova, the mascot, who looks at the pointer (or at the field somebody is typing in). */
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -26,7 +26,7 @@ export function runFor(ms, step, done) {
     requestAnimationFrame(frame);
 }
 
-/* ---------- Kick looks at the pointer ---------- */
+/* ---------- Nova looks at the pointer ---------- */
 const pointer = { x: innerWidth / 2, y: innerHeight * 0.4, moved: -1e9 };
 /** Point at something else than the mouse, e.g. the letters being typed. */
 export const lookAt = (x, y) => { pointer.x = x; pointer.y = y; pointer.moved = performance.now(); };

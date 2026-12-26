@@ -1,4 +1,4 @@
-{{-- "Kick", the IKS mascot: a small robot that wears the logo's lightning bolt.
+{{-- "Nova", the IKS mascot (called Kick at first; file and class names still say kick): a small robot that wears the logo's lightning bolt.
      $id keeps the gradient names unique on the page; $full adds the body and the jet flame. --}}
 @php $full = $full ?? false; @endphp
 <svg class="kick" viewBox="0 0 200 {{ $full ? 262 : 178 }}" aria-hidden="true">

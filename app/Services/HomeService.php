@@ -152,7 +152,7 @@ class HomeService
     }
 
     /**
-     * What Kick says when he is clicked: first what is true about this fellow today, then small helps with the portal.
+     * What Nova says when he is clicked: first what is true about this fellow today, then small helps with the portal.
      *
      * @return string[]
      */

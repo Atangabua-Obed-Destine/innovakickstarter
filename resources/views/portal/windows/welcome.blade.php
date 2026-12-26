@@ -1,4 +1,4 @@
-{{-- The first time in the portal: Kick opens the door in four short scenes. Fellows who were here before the new look
+{{-- The first time in the portal: Nova opens the door in four short scenes. Fellows who were here before the new look
      get the short version. It comes back until it was closed or finished (portal.welcomed), so nobody misses it by accident.
      @param bool $fresh somebody on their very first day; @param App\Models\Track $track --}}
 @php
@@ -15,7 +15,7 @@
 
     <section data-scene>
         <h2 id="hi-0" tabindex="-1">{{ $fresh ? "You're in, {$first}!" : "Welcome to the new portal, {$first}" }}</h2>
-        <p>{{ $fresh ? 'Here you learn a real job, one real task at a time. I\'m Kick, and I show you the way.' : 'Everything you did is still here. It is easier to find, and I tell you what to do next.' }}</p>
+        <p>{{ $fresh ? 'Here you learn a real job, one real task at a time. I\'m Nova, and I show you the way.' : 'Everything you did is still here. It is easier to find. I\'m Nova, and I tell you what to do next.' }}</p>
         <p class="hi__ask">How do you like it best?</p>
         <div class="hi__looks" role="group" aria-label="How the portal looks">
             @foreach(['dark' => 'Dark', 'light' => 'Light'] as $k => $name)

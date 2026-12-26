@@ -1,5 +1,5 @@
 /* The fellow portal's frame: dark or light, menus, quick search, the phone sheet, small tips on things,
-   meters that fill when they are seen, and Kick. Pages work without it; it makes them pleasant. */
+   meters that fill when they are seen, and Nova. Pages work without it; it makes them pleasant. */
 import { $, $$, calm, whenSeen, watchKicks } from './landing/stage.js';
 import { search, marked, newlyDone, fit, isQuestion, coded } from './portal/logic.js';
 import { lesson } from './portal/lesson.js';
@@ -170,7 +170,7 @@ $$('[data-clap]').forEach((b) => b.addEventListener('click', async () => {
     } finally { b.disabled = false; }
 }));
 
-/* ---------- Kick: click him, and he hops and says something useful ---------- */
+/* ---------- Nova: click him, and he hops and says something useful ---------- */
 const cheer = (el, spread = 70) => {
     if (calm || !window.confetti || !el) return;
     const win = el.closest('dialog[open]'); // a window lies above the page, so its confetti needs a sheet of its own
@@ -217,7 +217,7 @@ if (today) {
     }, 900 + fresh.length * 450);
 }
 
-/* ---------- "I have 15 minutes": Kick picks what fits ---------- */
+/* ---------- "I have 15 minutes": Nova picks what fits ---------- */
 if (today) {
     const rows = $$('.do:not(.is-done)', today), says = $('[data-today-says]', today), usual = says?.textContent, kick = $('[data-kick-says]');
     const names = { learn: 'your lesson', review: 'the daily review', practice: 'one challenge', talk: 'the talk with your team', words: 'the words', base_camp: 'Base Camp', peer: "your classmate's work" };

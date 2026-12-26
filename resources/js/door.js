@@ -1,4 +1,4 @@
-/* The front door: small helps while typing, the application steps, and Kick, who follows what you write
+/* The front door: small helps while typing, the application steps, and Nova, who follows what you write
    and shuts his eyes when it is a password. Sign-in, sign-up and passwords also work without this script. */
 import { $, $$, calm, whenSeen, watchKicks, lookAt } from './landing/stage.js';
 import { lengthFields, payload } from './door/answers.js';
@@ -15,7 +15,7 @@ try {
     if (box) { if (saved && !box.value) box.value = saved; sessionStorage.removeItem('iks_email'); }
 } catch { /* private mode: the person types it again */ }
 
-/* ---------- Kick ---------- */
+/* ---------- Nova ---------- */
 const kick = $('.perched .kick'), perched = $('.perched');
 const react = (name, on = true) => {
     if (!perched) return;

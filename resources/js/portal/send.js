@@ -1,5 +1,5 @@
 /* Sending a lesson: what is asked and what is there, a draft that is never lost, links and files looked at
-   before they go, and Kick's check of the whole. The markup is in fellow/curriculum/submit. */
+   before they go, and Nova's check of the whole. The markup is in fellow/curriculum/submit. */
 import { linkSays, words, partsIn, PARTS } from './logic.js';
 import { answers } from './answers.js';
 
@@ -88,7 +88,7 @@ export function send({ keep, token }) {
             v.busy = false;
         },
 
-        /* ---------- Kick reads it first ---------- */
+        /* ---------- Nova reads it first ---------- */
         async check() {
             const d = this.d;
             if (!`${d.evidence_url}${d.live_url}${d.evidence_text}`.trim() && !this.files.length && !this.answeredIn(Object.keys(cfg.answers.asks))) { this.checkError = 'Add your work first, then I can look at it.'; return; }

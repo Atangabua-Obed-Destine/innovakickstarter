@@ -291,14 +291,14 @@ dialog.sheet[open] { animation: up .38s var(--ease); }
 .say button { margin-left: auto; color: var(--ink-3); padding: 2px; }
 @media (max-width: 1023px) { .says { left: 16px; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); } }
 
-/* Nothing here yet: Kick looks over the edge, one sentence, one thing to do */
+/* Nothing here yet: Nova looks over the edge, one sentence, one thing to do */
 .empty { text-align: center; padding: 36px 20px; }
 .empty__kick { width: 92px; margin: 0 auto 12px; }
 .empty h3 { font-size: 18px; font-weight: 600; }
 .empty p { color: var(--ink-2); margin: 6px auto 0; max-width: 440px; }
 .empty .b { margin-top: 18px; }
 
-/* ---------- Kick in the portal ---------- */
+/* ---------- Nova in the portal ---------- */
 .kick.is-happy .k-lid { animation: none; transform: scaleY(.32) translateY(-4px); transition: transform .2s var(--ease); }
 .kick.is-sleepy .k-lid { animation: none; transform: scaleY(.12); }
 .hop { animation: hop .8s var(--ease); }

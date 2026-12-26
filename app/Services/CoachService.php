@@ -21,7 +21,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 /**
- * What Kick knows about a fellow. It reads what the fellow really did and turns it into a few
+ * What Nova knows about a fellow. It reads what the fellow really did and turns it into a few
  * plain sentences: what matters most now, why, and the exact place to continue.
  *
  * Two rules. Every sentence comes from the database, never from a guess: when there is too little

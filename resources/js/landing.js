@@ -193,7 +193,7 @@ $$('[data-demo]').forEach((demo) => {
     });
 });
 
-/* ---------- the pixel band: Kick flies after the pointer and lights the squares it passes ---------- */
+/* ---------- the pixel band: Nova flies after the pointer and lights the squares it passes ---------- */
 $$('[data-band]').forEach((band) => {
     const grid = $('.band__grid', band), kick = $('.band__kick', band), W = 25, H = 8;
     const greys = ['transparent', 'transparent', 'transparent', 'rgba(11, 59, 143,.03)', 'rgba(29, 56, 97,.05)', 'rgba(29, 56, 97,.075)', 'rgba(29, 56, 97,.11)'];

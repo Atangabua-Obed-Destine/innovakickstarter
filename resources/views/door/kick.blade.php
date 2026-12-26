@@ -1,4 +1,4 @@
-{{-- Kick rises behind the colour line on top of a card, as on the landing page. --}}
+{{-- Nova rises behind the colour line on top of a card, as on the landing page. --}}
 <div class="perch" data-in style="--wait:.25s" aria-hidden="true">
     <div class="kick__rise">
         <div class="kick__clip"><div data-kick>@include('landing.kick', ['id' => 'door'])</div></div>

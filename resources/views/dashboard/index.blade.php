@@ -1,4 +1,4 @@
-{{-- Home: today first. Kick greets the fellow with something true about them; everything about growth lives on My growth. --}}
+{{-- Home: today first. Nova greets the fellow with something true about them; everything about growth lives on My growth. --}}
 @extends('layouts.app')
 @section('title', 'Home')
 @section('content')
@@ -6,7 +6,7 @@
     $first = explode(' ', trim($user->name))[0];
     $manager = $experience?->hasStory() ? $experience->manager() : null;
     $left = $today['left'] ?? 0;
-    // What Kick knows about the very task that is next is said on that task; only something else gets its own line.
+    // What Nova knows about the very task that is next is said on that task; only something else gets its own line.
     $on = strtok((string) ($today['next']['url'] ?? ''), '#');
     $about = $on ? collect($insights)->first(fn ($i) => $i['url'] && strtok($i['url'], '#') === $on) : null;
     $rest = collect($insights)->filter(fn ($i) => $i['url'] && strtok($i['url'], '#') !== $on);
@@ -47,7 +47,7 @@
     <div>
         <header class="hello">
             <div class="hello__text"><h1>{{ \App\Support\Portal::greeting() }}, {{ $first }}</h1><p>{{ $line }}</p></div>
-            <button type="button" class="hello__kick" data-kick-says="{{ json_encode($kickLines, JSON_UNESCAPED_UNICODE) }}" @if($moment['cheer'] ?? false) data-cheer="{{ md5($line) }}" @endif aria-label="Kick, your helper. Press for a tip."><span><span class="block">@include('landing.kick', ['id' => 'home'])</span></span></button>
+            <button type="button" class="hello__kick" data-kick-says="{{ json_encode($kickLines, JSON_UNESCAPED_UNICODE) }}" @if($moment['cheer'] ?? false) data-cheer="{{ md5($line) }}" @endif aria-label="Nova, your helper. Press for a tip."><span><span class="block">@include('landing.kick', ['id' => 'home'])</span></span></button>
         </header>
         @if($today)@include('portal.today', ['class' => 'perched-on'])@else<div class="box empty perched-on"><h2>Nothing to plan yet</h2><p>This track has no lessons on the site yet. Use the time in the Practice Lab or Base Camp.</p><a class="b b--main" href="{{ route('base-camp.index') }}">Open Base Camp</a></div>@endif
 
