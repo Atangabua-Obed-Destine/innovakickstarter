@@ -6,11 +6,14 @@ use App\Enums\InterviewMode;
 use App\Enums\InterviewStatus;
 use App\Models\InterviewSession;
 use App\Services\Interview\InterviewEngine;
+use App\Services\Interview\InterviewScorer;
 use Illuminate\Console\Command;
 
 /**
  * Close AI interviews that were left open: 30 minutes without activity, or 2 hours after
  * the start. They are cancelled as "abandoned" and never scored or counted.
+ *
+ * Finished interviews whose scoring failed are sent to scoring again (InterviewScorer::tryAgain).
  *
  * --stuck also closes sessions from the old interview room that never finished
  * (in progress for more than 2 hours). Use --dry-run first.
@@ -21,7 +24,7 @@ class ExpireInterviews extends Command
 
     protected $description = 'Cancel abandoned AI mock interviews (never scored, never counted)';
 
-    public function handle(InterviewEngine $engine): int
+    public function handle(InterviewEngine $engine, InterviewScorer $scorer): int
     {
         $dry = (bool) $this->option('dry-run');
         $closed = 0;
@@ -55,7 +58,8 @@ class ExpireInterviews extends Command
                 });
         }
 
-        $this->info(($dry ? 'Would close ' : 'Closed ') . $closed . ' interview(s).');
+        $again = $scorer->tryAgain($dry);
+        $this->info(($dry ? 'Would close ' : 'Closed ') . $closed . ' interview(s).' . ($again ? ($dry ? ' Would score ' : ' Scoring ') . $again . ' again.' : ''));
 
         return self::SUCCESS;
     }

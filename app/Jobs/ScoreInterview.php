@@ -34,7 +34,7 @@ class ScoreInterview implements ShouldQueue
     public function failed(\Throwable $e): void
     {
         $session = InterviewSession::find($this->interviewId);
-        if ($session && $session->scoring_status !== 'done') {
+        if ($session) { // markFailed only touches an interview that still waits for its score
             app(InterviewScorer::class)->markFailed($session, $e->getMessage());
         }
     }

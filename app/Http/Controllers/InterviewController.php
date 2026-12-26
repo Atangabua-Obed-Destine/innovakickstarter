@@ -42,6 +42,7 @@ class InterviewController extends Controller
 
         return view('fellow.interviews.index', [
             'active' => $sessions->filter(fn ($s) => in_array($s->status, [InterviewStatus::IN_PROGRESS, InterviewStatus::PENDING, InterviewStatus::SCHEDULED], true))->values(),
+            'sentBack' => app(\App\Services\CurriculumService::class)->interviewsSentBack($user),
             'past' => $sessions->filter(fn ($s) => in_array($s->status, [InterviewStatus::COMPLETED, InterviewStatus::CANCELLED, InterviewStatus::NO_SHOW], true))->values(),
             'stats' => [
                 'completed' => $counted->count(),
@@ -79,6 +80,7 @@ class InterviewController extends Controller
             'canCancel' => $this->canCancel($interview),
             'standing' => $interview->curriculumActivity && !$interview->is_practice
                 ? app(\App\Services\CurriculumService::class)->interviewStanding($interview->fellow, $interview->curriculumActivity) : null,
+            'behind' => $interview->isBehind(app(\App\Services\CurriculumService::class)->interviewsSentBack($interview->fellow)),
         ]);
     }
 

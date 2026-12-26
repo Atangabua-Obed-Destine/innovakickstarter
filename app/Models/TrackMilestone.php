@@ -250,12 +250,7 @@ class TrackMilestone extends Model
 
     protected function lookCompletedBy(User $fellow, \App\Services\PathwayService $pathways): bool
     {
-        $requiredActivities = $pathways->hasPathways($this->track)
-            ? $pathways->requiredIdsIn($fellow, $this)
-            : $this->curriculumActivities()
-                ->where('is_required', true)
-                ->where('is_active', true)
-                ->pluck('id');
+        $requiredActivities = $pathways->requiredIdsIn($fellow, $this); // without the ones that came later (catch-up)
 
         if ($requiredActivities->isEmpty()) {
             return false;

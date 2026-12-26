@@ -5,7 +5,9 @@
 @elseif($isInterviewActivity && $working)
     @if($activeSession)
         <a class="b b--main {{ $size }}" href="{{ $activeSession->mode === \App\Enums\InterviewMode::AI ? route('interviews.room', $activeSession) : route('interviews.show', $activeSession) }}">{{ $activeSession->mode !== \App\Enums\InterviewMode::AI ? 'See the interview' : (empty($activeSession->plan['begun_at']) ? 'Open the briefing' : 'Continue interview') }}</a>
-    @elseif(empty($interviewStanding['retake_at']))
+    @elseif(!empty($interviewStanding['waiting']))
+        <a class="b b--main {{ $size }}" href="{{ route('interviews.show', $interviewStanding['waiting_id']) }}">See the interview</a>
+    @elseif(empty($interviewStanding['retake_at']) && empty($interviewStanding['passed']))
         <form action="{{ route('curriculum.activity.interview', $activity) }}" method="POST">@csrf<button class="b b--main {{ $size }}">{{ $completedSessions->isNotEmpty() ? 'Take it again' : 'Start the interview' }}</button></form>
     @endif
 @elseif($state === 'back')

@@ -94,6 +94,7 @@ class InterviewRoomController extends Controller
             'stats' => ['nullable', 'array'],
             'stats.keystrokes' => ['nullable', 'integer', 'min:0'],
             'stats.max_burst' => ['nullable', 'integer', 'min:0'],
+            'stats.heard_chars' => ['nullable', 'integer', 'min:0', 'max:20000'],
             'events' => ['nullable', 'array', 'max:200'],
         ]);
 
@@ -176,7 +177,7 @@ class InterviewRoomController extends Controller
 
         // If no queue worker picked the scoring up after a few minutes, run it after this response.
         if ($interview->status === InterviewStatus::COMPLETED && $interview->scoring_status === 'queued'
-            && $interview->completed_at && $interview->completed_at->lt(now()->subMinutes(3))
+            && $interview->updated_at->lt(now()->subMinutes(3))
             && \Illuminate\Support\Facades\Cache::add('interview-score-fallback:' . $interview->id, 1, now()->addMinutes(10))) {
             \App\Jobs\ScoreInterview::dispatchAfterResponse($interview->id);
         }

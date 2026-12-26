@@ -4,24 +4,28 @@
     $card = (array) ($interview->scorecard ?? []);
     $score = $interview->score !== null ? (float) $interview->score : null;
     $pass = (int) ($card['pass_mark'] ?? $interview->context['pass_mark'] ?? 70);
-    $passed = $score !== null && $score >= $pass;
+    $warm = $interview->isWarmUp();
+    $behind = !empty($behind); // the reviewer saw this one and asks for a new one
+    $passed = $interview->reached($pass) && !$behind;
+    $wait = $interview->waitsForScore();
     $shown = $score !== null ? rtrim(rtrim(number_format($score, 1), '0'), '.') : null;
     $parts = collect((array) ($card['dimensions'] ?? []))->sortBy(fn ($d) => (int) ($d['score'] ?? 0))->values();
     $answers = collect((array) ($interview->responses ?? []));
     $questions = !empty($card['questions']) ? $card['questions'] : collect((array) ($interview->plan['items'] ?? []))->map(fn ($i) => ['n' => $i['n'], 'round' => $i['round_label'] ?? '', 'question' => $i['question'], 'strong_answer' => null, 'assessment' => null, 'asked' => false])->all();
     $talk = (array) ($interview->communication_metrics ?? []);
     $pace = isset($talk['words_per_minute']) ? (int) $talk['words_per_minute'] : null;
+    $time = fn (int $s) => $s < 60 ? $s . ' ' . Str::plural('second', $s) : intdiv($s, 60) . ':' . sprintf('%02d', $s % 60) . ' minutes';
     $how = fn ($r) => match (true) { !empty($r['skipped']) => 'skipped', in_array($r['answer_mode'] ?? '', ['sql', 'code'], true) => 'in the editor', ($r['explanation_mode'] ?? '') === 'typed' => 'typed', default => 'spoken' };
 @endphp
 
 @if($score === null)
-    <section class="box asker"><div><h2>Not scored</h2><p class="muted">{{ $interview->scoring_status === 'failed' ? 'The automatic scoring did not work. A reviewer will score this interview. Until then it does not count, and you do not have to do anything.' : 'This interview has no score and does not count.' }}</p></div></section>
+    <section class="box asker"><div><h2>{{ $wait ? 'Your scorecard comes later' : 'Not scored' }}</h2><p class="muted">{{ ['later' => 'Your answers are saved. The scoring did not work just now, and it is tried again by itself. You get a message when it is ready, and you do not have to do anything.', 'person' => 'Your answers are saved. The automatic scoring did not work, so a person on the team gives the score. You get a message, and you do not have to do anything.'][$wait] ?? 'This interview has no score and does not count.' }}</p></div></section>
 @else
     <section class="box result">
-        <div class="result__d {{ $passed ? 'is-ok' : '' }}" data-seen style="--v: {{ round($score / 100, 3) }}; --p: {{ round($pass / 100, 3) }}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="result__v" cx="60" cy="60" r="52" pathLength="100"/><circle class="result__p" cx="60" cy="60" r="52" pathLength="100"/></svg><p><b>{{ $shown }}</b><small>of 100</small></p></div>
+        <div class="result__d {{ $passed ? 'is-ok' : '' }}" data-seen style="--v: {{ round($score / 100, 3) }}; --p: {{ round($pass / 100, 3) }}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="result__v" cx="60" cy="60" r="52" pathLength="100"/>@unless($warm)<circle class="result__p" cx="60" cy="60" r="52" pathLength="100"/>@endunless</svg><p><b>{{ $shown }}</b><small>of 100</small></p></div>
         <div class="result__t">
-            <h2>{{ $passed ? ($interview->is_practice ? 'That would have passed' : 'Passed') : ($score >= $pass - 10 ? 'So close' : 'Not there yet') }}</h2>
-            <p class="muted">{{ $passed ? '' : (int) ceil($pass - $score) . ' points were missing. ' }}The pass mark is {{ $pass }}.@if($interview->hire_signal) An employer would say: <b class="ink">{{ \App\Services\Interview\BlueprintService::signalLabel($interview->hire_signal) }}</b>.@endif @if(($card['by'] ?? 'ai') !== 'ai') Scored by {{ ($card['by'] ?? '') === 'mentor' ? 'your mentor' : 'a reviewer' }}{{ !empty($card['mentor']) ? ', ' . $card['mentor'] : '' }}.@endif</p>
+            <h2>{{ $behind ? 'Your reviewer asks for a new one' : ($warm ? ($passed ? 'Your warm-up is done' : 'Too few answers to count') : ($passed ? ($interview->is_practice ? 'That would have passed' : 'Passed') : ($score >= $pass - 10 ? 'So close' : 'Not there yet'))) }}</h2>
+            <p class="muted">@if($behind)This one is behind you. Read in the lesson what your reviewer wrote, then take it again: the new one counts.@elseif($warm){{ $passed ? 'It counts, whatever the score: a warm-up has no pass mark. From the next interview on there is one, so use the points below.' : 'You answered ' . implode(' of ', $interview->answeredCount()) . ' questions. When you answer at least half of them, it counts, whatever the score. ' . (empty($standing['passed']) ? 'You can take it again now.' : 'A later try counts.') }}@else{{ $passed ? '' : (int) ceil($pass - $score) . ' points were missing. ' }}The pass mark is {{ $pass }}.@endif @if($interview->hire_signal && !$warm && !$behind) An employer would say: <b class="ink">{{ \App\Services\Interview\BlueprintService::signalLabel($interview->hire_signal) }}</b>.@endif @if(($card['by'] ?? 'ai') !== 'ai') Scored by {{ ($card['by'] ?? '') === 'mentor' ? 'your mentor' : 'a reviewer' }}{{ !empty($card['mentor']) ? ', ' . $card['mentor'] : '' }}.@endif</p>
             @if(!empty($card['summary']))<div class="lesson-md">{{ $md($card['summary']) }}</div>@endif
         </div>
         @if($passed)<span class="verdict__k" data-kick-says="[]" data-cheer="iv-{{ $interview->id }}"><span>@include('landing.kick', ['id' => 'res', 'full' => true])</span></span>@endif
@@ -60,7 +64,7 @@
                 <div class="qa__in">
                     @foreach($mine as $r)
                         @if(($r['kind'] ?? 'main') === 'follow_up')<div class="lesson-md qa__q"><b>Then:</b> {{ $md($r['question']) }}</div>@elseif(mb_strlen((string) $r['question']) > 120)<div class="lesson-md qa__q">{{ $md($r['question']) }}</div>@endif
-                        <p class="faint qa__h">Your answer, {{ $how($r) }}{{ isset($r['time_taken_seconds']) ? ', ' . ltrim(gmdate('i:s', min(3599, (int) $r['time_taken_seconds'])), '0') . ' minutes' : '' }}{{ !empty($r['late']) ? ', after the time' : '' }}</p>
+                        <p class="faint qa__h">Your answer, {{ $how($r) }}{{ isset($r['time_taken_seconds']) ? ', ' . $time((int) $r['time_taken_seconds']) : '' }}{{ !empty($r['late']) ? ', after the time' : '' }}</p>
                         @if(!empty($r['code']))<pre class="sb-out">{{ $r['code'] }}</pre>@endif
                         @if(trim((string) ($r['answer'] ?? '')) !== '')<p class="qa__me">{{ $r['answer'] }}</p>@elseif(!empty($r['skipped']))<p class="faint">You skipped it.</p>@endif
                     @endforeach

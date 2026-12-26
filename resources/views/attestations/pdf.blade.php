@@ -296,7 +296,7 @@
                         <td>{{ $activity['title'] }}</td>
                         <td>{{ $activity['type'] }}</td>
                         <td>{{ $activity['completed_at'] ? Carbon::parse($activity['completed_at'])->format('d M Y') : '—' }}</td>
-                        <td class="right">{{ $activity['score'] }}%</td>
+                        <td class="right">{{ $activity['score'] !== null ? $activity['score'] . '%' : '—' }}</td>
                     </tr>
                 @endforeach
             </table>

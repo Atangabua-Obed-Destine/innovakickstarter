@@ -423,7 +423,7 @@
                         </div>
                         <div>
                             <p class="text-dark-400 text-xs">Score Awarded</p>
-                            <p class="text-white text-sm font-medium">{{ $progress->score_awarded }} / 100</p>
+                            <p class="text-white text-sm font-medium">{{ $progress->score_awarded !== null ? $progress->score_awarded . ' / 100' : 'None (warm-up interview)' }}</p>
                         </div>
                         <div>
                             <p class="text-dark-400 text-xs">Points Awarded</p>

@@ -14,6 +14,10 @@ use Illuminate\Support\Facades\Log;
  */
 class InterviewPlanner
 {
+    /** Words that say nothing about the topic of a question. */
+    private const COMMON = ['what', 'which', 'when', 'where', 'with', 'your', 'that', 'this', 'they', 'them', 'have', 'from', 'would', 'about', 'tell', 'explain', 'does', 'into', 'than', 'then', 'their', 'there',
+        'example', 'nkwen', 'traders', 'chapter', 'project', 'client', 'time', 'work', 'walk', 'walking', 'through', 'each', 'more', 'most', 'before', 'after', 'could', 'should', 'first', 'last', 'make', 'made', 'give', 'words'];
+
     public function __construct(protected BlueprintService $blueprints, protected AiJson $ai) {}
 
     /**
@@ -68,13 +72,14 @@ class InterviewPlanner
         return $slots;
     }
 
-    /** Bank questions that fit this chapter, pathway and level, unseen first. */
+    /** Bank questions that fit this chapter, pathway and level: unseen first, then those about what the fellow was told to prepare. */
     public function candidates(array $bp, array $context, array $seen): array
     {
         $title = $this->blueprints->norm((string) ($context['chapter']['milestone_title'] ?? ''));
         $max = BlueprintService::DIFFICULTIES[$context['chapter']['difficulty'] ?? 'intermediate'] ?? 2;
         $pathway = $context['pathway'] ?? null;
         $seenIds = array_flip((array) ($seen['bank_ids'] ?? []));
+        $prepared = $this->words(implode(' ', (array) ($context['announced'] ?? [])));
 
         $fits = array_values(array_filter((array) ($bp['bank'] ?? []), function ($q) use ($title, $max, $pathway) {
             $titles = array_map(fn ($t) => $this->blueprints->norm((string) $t), (array) ($q['milestone_titles'] ?? []));
@@ -89,15 +94,28 @@ class InterviewPlanner
             return $paths === null || $pathway === null || in_array($pathway, (array) $paths, true);
         }));
 
-        usort($fits, function ($a, $b) use ($seenIds, $max) {
+        $near = [];
+        foreach ($fits as $q) {
+            $near[$q['id'] ?? ''] = min(3, count(array_intersect($this->words(($q['question'] ?? '') . ' ' . implode(' ', (array) ($q['skills'] ?? []))), $prepared)));
+        }
+
+        usort($fits, function ($a, $b) use ($seenIds, $max, $near) {
             $seenA = isset($seenIds[$a['id'] ?? '']) ? 1 : 0;
             $seenB = isset($seenIds[$b['id'] ?? '']) ? 1 : 0;
-            // Unseen first, then questions at the chapter's level, then a stable random order.
-            return [$seenA, $max - (BlueprintService::DIFFICULTIES[$a['difficulty']] ?? 1), crc32(($a['id'] ?? '') . date('W'))]
-                <=> [$seenB, $max - (BlueprintService::DIFFICULTIES[$b['difficulty']] ?? 1), crc32(($b['id'] ?? '') . date('W'))];
+            // Unseen first, then nearest to the prepared topics, then the chapter's level, then a stable random order.
+            return [$seenA, -$near[$a['id'] ?? ''], $max - (BlueprintService::DIFFICULTIES[$a['difficulty']] ?? 1), crc32(($a['id'] ?? '') . date('W'))]
+                <=> [$seenB, -$near[$b['id'] ?? ''], $max - (BlueprintService::DIFFICULTIES[$b['difficulty']] ?? 1), crc32(($b['id'] ?? '') . date('W'))];
         });
 
         return array_map(fn ($q) => $q + ['seen' => isset($seenIds[$q['id'] ?? ''])], $fits);
+    }
+
+    /** The words of a text that carry its topic, cut to their stem ("permissions" and "permission" are one). @return string[] */
+    protected function words(string $text): array
+    {
+        preg_match_all('/\p{L}{4,}/u', mb_strtolower($text), $m);
+
+        return array_values(array_unique(array_map(fn ($w) => mb_substr($w, 0, 6), array_diff($m[0], self::COMMON))));
     }
 
     protected function fromAi(array $bp, array $context, array $slots, array $candidates, array $seen): ?array
@@ -122,6 +140,7 @@ class InterviewPlanner
             'chapter' => ['title' => $chapter['milestone_title'] ?? null, 'number' => $context['milestone']['chapter'] ?? null,
                 'stage' => $chapter['stage'] ?? 'technical', 'difficulty' => $chapter['difficulty'] ?? 'intermediate',
                 'topics' => array_slice((array) ($chapter['topics'] ?? []), 0, 12), 'skills' => $chapter['skills'] ?? []],
+            'topics_to_prepare' => $context['announced'] ?? [],
             'pathway' => $context['pathway'] ?? null,
             'rounds' => $rounds,
             'question_slots_in_order' => $slots,
@@ -141,6 +160,7 @@ You plan a mock job interview for INNOVA KICKSTARTER (IKS), a career programme f
 
 Write exactly one main question per slot in question_slots_in_order, in that order, each for its round. Rules:
 - Set every question at the chapter difficulty. Stay within the chapter topics and skills.
+- topics_to_prepare (when it is not empty) is what the lesson page told the fellow to prepare, so the interview must keep that promise: every question is about one of these topics, each question about a different one, and it fits its round. Then a bank question that is about something else must not be used.
 - If fellow_project is given, at least one question must be about the fellow's own submitted project (name it, ask about a real decision, bug or trade-off in it). Mark it "about_project": true.
 - If weak spots, missed quick checks or reviewer feedback are given, at least one question must probe one of them. Put the weak spot in "targets_weak_spot".
 - Never repeat a question from questions_already_asked_before. You may use or adapt questions from question_bank (prefer ones not already_seen_by_fellow); then set "bank_id".

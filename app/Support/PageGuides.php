@@ -75,7 +75,7 @@ class PageGuides
             ['mic', 'Practise first', 'A practice interview uses the same room but never counts. You need a microphone.'],
             ['book', 'The real one is in your chapter', 'Start it from the interview lesson at the end of the chapter.'],
             ['talk', 'Answer out loud', 'Your words are written down, and you can correct mistakes before you send. There is no camera.'],
-            ['swap', 'Not passed?', 'You can try again after 24 hours, with new questions.'],
+            ['swap', 'The first one is a warm-up', 'It has no pass mark: every honest try counts. Later interviews have one. Not passed? You can try again after 24 hours, with new questions.'],
         ]],
         'rounds.index' => ['page' => 'Kickstart Rounds', 'title' => 'How Kickstart Rounds work', 'auto' => true, 'steps' => [
             ['flask', 'If a warm-up is open, try it first', 'It is one easy problem to learn how to download, run and upload. It is never ranked.'],

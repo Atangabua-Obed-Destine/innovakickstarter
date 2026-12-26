@@ -26,7 +26,7 @@ class InterviewHistoryService
             ->map(function ($s) {
                 $pass = (int) ($s->scorecard['pass_mark'] ?? $s->context['pass_mark'] ?? 70);
 
-                return ['score' => (int) round((float) $s->score), 'pass' => $pass, 'passed' => (float) $s->score >= $pass, 'practice' => (bool) $s->is_practice,
+                return ['score' => (int) round((float) $s->score), 'pass' => $pass, 'passed' => (float) $s->score >= $pass, 'practice' => (bool) $s->is_practice, 'warm_up' => $s->isWarmUp(),
                     'title' => (string) ($s->title ?? 'Mock interview'), 'date' => ($s->completed_at ?? $s->created_at)->format('j M'), 'url' => route('interviews.show', $s)];
             })->values()->all();
     }
@@ -48,7 +48,15 @@ class InterviewHistoryService
         return $parts->count() > 1 ? $parts->all() : [];
     }
 
-    /** The mock interview that ends the chapter the fellow is in. @return array{activity: TrackCurriculumActivity, chapter: int, state: string}|null state: done | open | later */
+    /** The number of the chapter on this fellow's own road. */
+    protected function number(User $fellow, TrackMilestone $chapter): int
+    {
+        $paths = app(\App\Services\PathwayService::class);
+
+        return $paths->chapterNumber($chapter, null, $chapter->track ? $paths->major($fellow, $chapter->track) : null);
+    }
+
+    /** The mock interview that ends the chapter the fellow is in. @return array{activity: TrackCurriculumActivity, warm_up: bool, chapter: int, state: string}|null state: done | sent | open | later */
     public function chapter(User $fellow, ?TrackMilestone $chapter): ?array
     {
         $a = $chapter ? TrackCurriculumActivity::where('milestone_id', $chapter->id)->where('is_active', true)->where('type', 'mock_interview')->orderBy('sequence_order')->first() : null;
@@ -57,8 +65,9 @@ class InterviewHistoryService
         }
         $status = FellowCurriculumProgress::where('fellow_id', $fellow->id)->where('curriculum_activity_id', $a->id)->first()?->status;
 
-        return ['activity' => $a, 'chapter' => (int) ($chapter->story['chapter'] ?? $chapter->sequence_order), 'state' => match (true) {
+        return ['activity' => $a, 'warm_up' => !empty($a->interview_config['warm_up']), 'chapter' => $this->number($fellow, $chapter), 'state' => match (true) {
             $status === CurriculumStatus::COMPLETED => 'done',
+            in_array($status, [CurriculumStatus::SUBMITTED, CurriculumStatus::PEER_REVIEW, CurriculumStatus::UNDER_REVIEW], true) => 'sent',
             $status && $status !== CurriculumStatus::LOCKED => 'open',
             default => 'later',
         }];

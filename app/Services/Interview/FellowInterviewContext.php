@@ -57,11 +57,30 @@ class FellowInterviewContext
             'practice' => $practice,
             'config' => array_intersect_key($config, array_flip(['type', 'mode', 'difficulty', 'min_score', 'count', 'topics'])),
             'chapter' => $chapter,
+            'announced' => $this->announced($activity),
             'pass_mark' => $passMark,
+            // The first interview of a track: every honest try counts, whatever the score (see InterviewSession::reached).
+            'warm_up' => !$practice && !empty($config['warm_up']),
             'level' => $this->level($fellow, $track, $milestone, $chapterNumber),
             'project' => $milestone ? $this->project($fellow, $milestone) : null,
             'seen_questions' => $this->seenQuestions($fellow, $track),
         ];
+    }
+
+    /**
+     * The topics the lesson page told the fellow to prepare: from the lesson's settings, else the
+     * numbered "Focus areas" of its description. The questions keep this promise.
+     *
+     * @return string[]
+     */
+    public function announced(?TrackCurriculumActivity $activity): array
+    {
+        $topics = array_values(array_filter((array) ($activity?->interview_config['topics'] ?? []), 'is_string'));
+        if (!$topics && preg_match('/focus areas\W*(.+)$/is', (string) $activity?->description, $m)) {
+            $topics = array_slice(preg_split('/(?:^|\s)\d{1,2}\.\s+/', ' ' . $m[1]), 1);
+        }
+
+        return array_slice(array_values(array_filter(array_map(fn ($t) => mb_substr(trim(preg_replace('/\s+/', ' ', $t)), 0, 220), $topics))), 0, 10);
     }
 
     /**

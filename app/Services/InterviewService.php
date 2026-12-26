@@ -45,9 +45,10 @@ class InterviewService
         $this->safely('notification', fn () => Notification::send(
             $fellow,
             Notification::TYPE_INTERVIEW_COMPLETED,
-            $interview->is_practice ? 'Practice interview scored' : 'Interview scored',
+            $interview->is_practice ? 'Practice interview scored' : ($interview->isWarmUp() ? 'Your warm-up interview is scored' : 'Interview scored'),
             ($interview->title ?: 'Your mock interview') . ': ' . rtrim(rtrim(number_format($score, 1), '0'), '.') . '/100'
-                . ($interview->hire_signal ? ' (' . BlueprintService::signalLabel($interview->hire_signal) . ')' : '') . '.',
+                . ($interview->isWarmUp() ? ($interview->honestTry() ? '. It counts, whatever the score.' : '. You answered too few questions for it to count. Take it again when you like.')
+                    : ($interview->hire_signal ? ' (' . BlueprintService::signalLabel($interview->hire_signal) . ')' : '') . '.'),
             [
                 'action_url' => route('interviews.show', $interview),
                 'action_label' => 'See your scorecard',
@@ -119,6 +120,7 @@ class InterviewService
             $score = round(array_sum(array_map(fn ($k) => (int) $data[$k], $parts)) / 4 * 10, 1);
             $bp = app(BlueprintService::class)->forTrack($locked->track);
             $signal = app(BlueprintService::class)->hireSignal($bp, $score);
+            $warmUp = $locked->isWarmUp();
             $pass = (int) ($locked->curriculumActivity
                 ? app(CurriculumService::class)->interviewPassMark($locked->curriculumActivity)
                 : 70);
@@ -142,7 +144,7 @@ class InterviewService
                 'scoring_status' => 'done',
                 'scorecard' => [
                     'version' => 1, 'by' => 'mentor', 'mentor' => $mentor->name, 'overall' => $score, 'hire_signal' => $signal,
-                    'pass_mark' => $pass, 'passed' => $score >= $pass,
+                    'pass_mark' => $pass, 'warm_up' => $warmUp, 'passed' => $warmUp || $score >= $pass,
                     'dimensions' => collect(['technical_score' => 'Technical', 'communication_score' => 'Communication', 'problem_solving_score' => 'Problem solving', 'overall_score' => 'Overall impression'])
                         ->map(fn ($label, $key) => ['key' => $key, 'label' => $label, 'score' => (int) $data[$key] * 10, 'out_of_10' => (int) $data[$key], 'evidence' => [], 'comment' => ''])->values()->all(),
                     'summary' => $data['feedback'],

@@ -566,6 +566,9 @@ class FellowCurriculumProgress extends Model
         if (!$rubricScores && $curriculumActivity->requiresInterviewSession()) {
             $totalScore = (int) $this->score_awarded; // the interview gave the score already: approving it must not make it 0
         }
+        if (!empty($this->evidence['interview']['warm_up'])) {
+            $totalScore = null; // a warm-up counts whatever the score, so it has none
+        }
 
         $this->update([
             'status' => CurriculumStatus::COMPLETED,
@@ -615,7 +618,7 @@ class FellowCurriculumProgress extends Model
             'reviewed_at' => null,
             'completed_at' => null,
             'rubric_scores' => null,
-            'score_awarded' => (int) round((float) ($this->evidence['interview']['score'] ?? 0)), // what an interview gave stays
+            'score_awarded' => !empty($this->evidence['interview']['warm_up']) ? null : (int) round((float) ($this->evidence['interview']['score'] ?? 0)), // what an interview gave stays
             'points_awarded' => 0,
             'attempt_number' => $newAttempt,
         ]);

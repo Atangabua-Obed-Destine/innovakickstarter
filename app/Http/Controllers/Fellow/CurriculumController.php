@@ -115,7 +115,8 @@ class CurriculumController extends Controller
             $nextStep['why'] = $market->whyItMatters($track, $nextStep['activity']);
         }
 
-        $currentId = $currentIndex === null ? null : (!empty($nextStep['activity']) ? $nextStep['activity']->milestone_id : $milestones->values()[$currentIndex]->id);
+        // An optional lesson of an earlier chapter can be the next step: it does not move "You are here" back.
+        $currentId = $currentIndex === null ? null : (!empty($nextStep['activity']) && $nextStep['activity']->is_required ? $nextStep['activity']->milestone_id : $milestones->values()[$currentIndex]->id);
 
         return view('fellow.curriculum.index', [
             'milestones' => $milestones,
@@ -161,6 +162,13 @@ class CurriculumController extends Controller
             $linkedInterviews = $this->curriculumService->getLinkedInterviews($fellow, $activity)
                 ->each(fn ($s) => $engine->isExpired($s) && $engine->expire($s));
             $interviewStanding = $this->curriculumService->interviewStanding($fellow, $activity);
+            // One of them counts, but nothing sent it to a reviewer (the rule changed, or handing in failed once): do it now.
+            if ($interviewStanding['passed'] && $progress && in_array($progress->status, [\App\Enums\CurriculumStatus::IN_PROGRESS, \App\Enums\CurriculumStatus::REJECTED, \App\Enums\CurriculumStatus::OVERDUE], true)
+                && rescue(fn () => $this->curriculumService->handInReached($progress), false)) {
+                $progress->refresh();
+                $linkedInterviews = $this->curriculumService->getLinkedInterviews($fellow, $activity);
+                $interviewStanding = $this->curriculumService->interviewStanding($fellow, $activity);
+            }
         }
 
         // Collaborative activities: find (or show) the fellow's review partner.

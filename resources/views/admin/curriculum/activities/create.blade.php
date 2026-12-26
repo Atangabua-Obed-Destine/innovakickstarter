@@ -222,6 +222,11 @@
                 </div>
             </div>
 
+            <label class="flex items-start gap-3 text-sm text-dark-300">
+                <input type="checkbox" name="interview_config[warm_up]" value="1" class="mt-1 rounded border-dark-600 bg-dark-800" {{ !empty($interviewConfig['warm_up']) ? 'checked' : '' }}>
+                <span>Warm-up: no pass mark. It counts when the fellow answers at least half of the questions, whatever the score. Meant for the first interview of a track.</span>
+            </label>
+
             <div class="p-4 bg-purple-500/5 border border-purple-500/20 rounded-lg">
                 <p class="text-purple-400 text-sm font-medium mb-1">How Interview Activities Work</p>
                 <ul class="text-dark-400 text-sm space-y-1 list-disc list-inside">

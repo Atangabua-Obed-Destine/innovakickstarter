@@ -346,7 +346,8 @@ class OrientationService
     /** The sealed letter opens when every required activity of the track is complete. */
     public function letterCanOpen(User $fellow, Track $track): bool
     {
-        $required = TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)->where('is_required', true)->pluck('id');
+        $required = TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)->where('is_required', true)
+            ->whereNotIn('id', app(PathwayService::class)->catchUpIds($fellow))->pluck('id');
         if ($required->isEmpty()) {
             return false;
         }

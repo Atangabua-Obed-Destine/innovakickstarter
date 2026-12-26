@@ -154,7 +154,7 @@ class LessonDeskService
         $lesson = $step['activity'] ?? null;
 
         return ['title' => $step['title'], 'url' => $step['url'], 'kind' => $lesson ? LessonShape::kind($lesson) : ['kind' => 'path', 'icon' => 'route', 'name' => 'Your road'],
-            'note' => $step['kind'] === 'fix' ? 'It came back with advice. Fix it first.' : ($lesson ? 'You work ' . LessonShape::where($lesson) . '.' : (string) ($step['note'] ?? '')),
+            'note' => $step['kind'] === 'fix' ? 'It came back with advice. Fix it first.' : ($lesson ? (!empty($step['note']) ? $step['note'] . ' ' : '') . 'You work ' . LessonShape::where($lesson) . '.' : (string) ($step['note'] ?? '')),
             'cta' => ['fix' => 'Read the advice', 'continue' => 'Continue', 'start' => 'Open it'][$step['kind']] ?? 'Open it'];
     }
 }

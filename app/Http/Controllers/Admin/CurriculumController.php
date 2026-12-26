@@ -254,6 +254,7 @@ class CurriculumController extends Controller
             'interview_config.min_score' => 'nullable|integer|min:0|max:100',
             'interview_config.count' => 'nullable|integer|min:1|max:10',
             'interview_config.difficulty' => 'nullable|string|in:beginner,intermediate,advanced',
+            'interview_config.warm_up' => 'nullable|boolean',
         ]);
 
         // Only include interview_config for mock_interview type
@@ -369,12 +370,13 @@ class CurriculumController extends Controller
             'interview_config.min_score' => 'nullable|integer|min:0|max:100',
             'interview_config.count' => 'nullable|integer|min:1|max:10',
             'interview_config.difficulty' => 'nullable|string|in:beginner,intermediate,advanced',
+            'interview_config.warm_up' => 'nullable|boolean',
         ]);
 
-        // Only include interview_config for mock_interview type
-        if (($validated['type'] ?? '') !== 'mock_interview') {
-            $validated['interview_config'] = null;
-        }
+        // Only include interview_config for mock_interview type. What the form does not show (the topics) stays as it was.
+        $validated['interview_config'] = ($validated['type'] ?? '') === 'mock_interview'
+            ? array_filter(['warm_up' => $request->boolean('interview_config.warm_up')] + ($validated['interview_config'] ?? []) + (array) $activity->interview_config, fn ($v) => $v !== null && $v !== false)
+            : null;
 
         if (isset($validated['evaluation_rubric']) && is_array($validated['evaluation_rubric'])) {
             $validated['evaluation_rubric'] = array_values($validated['evaluation_rubric']);

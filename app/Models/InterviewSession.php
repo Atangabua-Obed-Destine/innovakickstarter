@@ -413,6 +413,13 @@ class InterviewSession extends Model
         return $query->where('status', InterviewStatus::COMPLETED);
     }
 
+    /** Interviews whose score measures something: no practice, and no warm-up (it has no pass mark). For averages. */
+    public function scopeMeasured($query)
+    {
+        return $query->whereNotNull('score')->where(fn ($q) => $q->where('is_practice', false)->orWhereNull('is_practice'))
+            ->where(fn ($q) => $q->whereNull('context->warm_up')->orWhere('context->warm_up', false));
+    }
+
     /**
      * Scope to scheduled interviews.
      */
@@ -460,6 +467,80 @@ class InterviewSession extends Model
     // ==========================================
     // HELPER METHODS
     // ==========================================
+
+    /** The first interview of a track, to get used to it: every honest try counts, whatever the score. */
+    public function isWarmUp(): bool
+    {
+        return !$this->is_practice && !empty($this->context['warm_up']);
+    }
+
+    /** The rule of its lesson changed after this interview was opened: the briefing, the scorecard and the reviewer's report follow. */
+    public function followRule(bool $warmUp, int $passMark): void
+    {
+        if ($this->is_practice) {
+            return;
+        }
+        $rule = ['warm_up' => $warmUp, 'pass_mark' => $passMark];
+        $this->context = array_replace((array) $this->context, $rule);
+        if ($this->score !== null && $this->scorecard) {
+            $this->scorecard = array_replace((array) $this->scorecard, $rule, ['passed' => $this->reached($passMark, $warmUp)]);
+        }
+        $this->save();
+    }
+
+    /** The reviewer looked at this one and asks for a new one. $sentBack: CurriculumService::interviewsSentBack(). */
+    public function isBehind(\Illuminate\Support\Collection $sentBack): bool
+    {
+        $at = $this->is_practice ? null : $sentBack->get($this->curriculum_activity_id);
+
+        return $at !== null && $this->score !== null && (bool) $this->completed_at?->lte($at);
+    }
+
+    /** How many of the main questions got an answer, and how many there were. @return array{0: int, 1: int} */
+    public function answeredCount(): array
+    {
+        $answered = collect((array) $this->responses)
+            ->filter(fn ($r) => is_array($r) && isset($r['item']) && empty($r['skipped']) && (trim((string) ($r['answer'] ?? '')) !== '' || trim((string) ($r['code'] ?? '')) !== ''))
+            ->pluck('item')->unique()->count();
+
+        return [$answered, count((array) ($this->plan['items'] ?? []))];
+    }
+
+    /** An honest try: at least half of the questions answered (an interview with a person has no list of questions). */
+    public function honestTry(): bool
+    {
+        [$answered, $of] = $this->answeredCount();
+
+        return $of === 0 || ($answered > 0 && $answered * 2 >= $of);
+    }
+
+    /** Finished, but the score is still to come: 'queued' (now), 'later' (tried again by itself) or 'person' (the team scores it). */
+    public function waitsForScore(): ?string
+    {
+        if ($this->status !== InterviewStatus::COMPLETED || $this->score !== null || !$this->engine_version) {
+            return null;
+        }
+
+        return match ($this->scoring_status) {
+            'queued' => 'queued',
+            'failed' => (int) ($this->scorecard['tries'] ?? 99) <= count(\App\Services\Interview\InterviewScorer::TRY_AGAIN_AFTER) ? 'later' : ($this->is_practice ? null : 'person'),
+            default => null,
+        };
+    }
+
+    /**
+     * Did this interview reach what is asked? A warm-up needs an honest try, every other interview
+     * its pass mark. False while there is no score.
+     */
+    public function reached(?int $passMark = null, ?bool $warmUp = null): bool
+    {
+        if ($this->score === null) {
+            return false;
+        }
+
+        return ($warmUp ?? $this->isWarmUp()) ? $this->honestTry()
+            : (float) $this->score >= ($passMark ?? (int) ($this->scorecard['pass_mark'] ?? $this->context['pass_mark'] ?? 70));
+    }
 
     /**
      * Check if interview is completed.

@@ -85,7 +85,8 @@ class StandingService
         if (!$joined || Carbon::parse($joined)->gte($weekStart)) {
             return false; // the week they joined (or later) is free
         }
-        $required = TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)->where('is_required', true)->pluck('id');
+        $required = TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)->where('is_required', true)
+            ->whereNotIn('id', app(PathwayService::class)->catchUpIds($fellow))->pluck('id');
         if ($required->isEmpty()) {
             return false;
         }

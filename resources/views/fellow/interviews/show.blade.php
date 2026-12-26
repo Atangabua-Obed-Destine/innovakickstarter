@@ -10,6 +10,7 @@
     $ai = $interview->mode === \App\Enums\InterviewMode::AI;
     [$cls, $label] = match (true) {
         $status === 'completed' && $interview->scoring_status === 'queued' => ['s-wait', 'Being scored'],
+        $status === 'completed' && $interview->waitsForScore() => ['s-wait', 'The scorecard comes later'],
         $status === 'completed' && $interview->score === null => ['s-lock', 'Not scored'],
         $status === 'completed' => ['s-done', 'Finished'],
         $status === 'cancelled' => ['s-lock', $interview->cancellation_reason === 'abandoned' ? 'Not finished, does not count' : 'Cancelled'],
@@ -29,7 +30,7 @@
     <header>
         <a class="les__up" href="{{ $lesson ? route('curriculum.activity.show', $lesson) : route('interviews.index') }}">@include('portal.i', ['i' => 'left']){{ $lesson ? 'Back to the lesson' : 'Mock interviews' }}</a>
         <div class="ph"><div><h1>{{ $name }}</h1>
-            <p class="bench__facts"><span class="state {{ $cls }}">{{ $label }}</span><span>{{ $ai ? 'AI interviewer' : 'With a mentor' }}</span>@if($interview->is_practice)<span>Practice, does not count</span>@endif @if($interview->completed_at)<span>{{ $interview->completed_at->format('j F Y, H:i') }}</span>@endif @if($interview->duration_minutes)<span>{{ $interview->duration_minutes }} minutes</span>@endif</p></div>
+            <p class="bench__facts"><span class="state {{ $cls }}">{{ $label }}</span><span>{{ $ai ? 'AI interviewer' : 'With a mentor' }}</span>@if($interview->is_practice)<span>Practice, does not count</span>@elseif($interview->isWarmUp())<span>Your warm-up</span>@endif @if($interview->completed_at)<span>{{ $interview->completed_at->format('j F Y, H:i') }}</span>@endif @if($interview->duration_minutes)<span>{{ $interview->duration_minutes }} {{ Str::plural('minute', $interview->duration_minutes) }}</span>@endif</p></div>
             @if($canCancel)<form class="ph__go" method="POST" action="{{ route('interviews.cancel', $interview) }}" onsubmit="return confirm('Cancel this interview? You can start a new one later.')">@csrf<button type="submit" class="b">Cancel it</button></form>@endif
         </div>
     </header>

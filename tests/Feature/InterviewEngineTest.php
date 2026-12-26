@@ -369,7 +369,8 @@ class InterviewEngineTest extends TestCase
         $this->assertSame(CurriculumStatus::IN_PROGRESS, $progress->fresh()->status);
         $this->assertCount(0, app(\App\Services\CurriculumService::class)->countedInterviews($this->fellow->id, $interview->curriculum_activity_id));
         $this->getJson(route('interviews.score-status', $interview))->assertJsonPath('ready', true);
-        $this->get(route('interviews.show', $interview))->assertOk()->assertSee('Not scored');
+        $this->get(route('interviews.show', $interview))->assertOk()->assertSee('Your scorecard comes later');
+        $this->get(route('curriculum.activity.show', $interview->curriculum_activity_id))->assertOk()->assertSee('tried again by itself')->assertSee('See the interview');
 
         // The reviewer scores it by hand: then it counts like any other.
         $this->actingAs($this->admin)->get(route('admin.interviews.show', $interview))->assertOk()->assertSee('Score this interview');

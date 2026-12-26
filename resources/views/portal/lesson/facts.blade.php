@@ -22,7 +22,7 @@
             @if($quickChecks->isNotEmpty())<span class="block">{{ $quickChecks->count() }} quick {{ Str::plural('check', $quickChecks->count()) }} inside the steps</span>@endif
         </dd></div>
     @endif
-    <div><dt>@include('portal.i', ['i' => 'eye'])Who checks it</dt><dd>{{ $isInterviewActivity ? 'You pass with ' . $minScore . ' out of 100' : ($activity->requires_peer_review ? 'A classmate, then the I-NNOVA team' : 'A reviewer from the I-NNOVA team') }}</dd></div>
+    <div><dt>@include('portal.i', ['i' => 'eye'])Who checks it</dt><dd>{{ $isInterviewActivity ? (!empty($interviewConfig['warm_up']) ? 'Every honest try counts, whatever the score' : 'You pass with ' . $minScore . ' out of 100') : ($activity->requires_peer_review ? 'A classmate, then the I-NNOVA team' : 'A reviewer from the I-NNOVA team') }}</dd></div>
     @if($due && $working)
         <div class="{{ $left < 0 ? 'is-bad' : ($left <= 1 ? 'is-warn' : '') }}"><dt>@include('portal.i', ['i' => 'calendar'])Due</dt><dd>{{ $due->format('l j F, H:i') }}@if($late)<small>{{ $left < 0 ? "Late now: {$late}% of the points are lost" : "Later it loses {$late}% of its points" }}</small>@endif</dd></div>
     @elseif($activity->deadline_days && in_array($state, ['open', 'locked'], true))

@@ -169,7 +169,8 @@ class CoachService
             return null;
         }
         $core = TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)->where('is_required', true)
-            ->whereIn('milestone_id', TrackMilestone::where('track_id', $track->id)->where('is_active', true)->where('sequence_order', '<', $first->sequence_order)->pluck('id'))->pluck('id');
+            ->whereIn('milestone_id', TrackMilestone::where('track_id', $track->id)->where('is_active', true)->where('sequence_order', '<', $first->sequence_order)->pluck('id'))
+            ->whereNotIn('id', $paths->catchUpIds($fellow))->pluck('id');
         $left = $core->diff($progress->where('status', CurriculumStatus::COMPLETED)->pluck('curriculum_activity_id'))->count();
         if ($core->isEmpty() || $left === 0 || $left > 6) {
             return null; // at 0 the choice itself is the next step

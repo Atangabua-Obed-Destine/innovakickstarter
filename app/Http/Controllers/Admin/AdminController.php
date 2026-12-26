@@ -1440,7 +1440,7 @@ class AdminController extends Controller
                 ->where('status', InterviewStatus::SCHEDULED)
                 ->count(),
             'avg_score' => InterviewSession::where('status', InterviewStatus::COMPLETED)
-                ->whereNotNull('score')
+                ->measured()
                 ->avg('score'),
             'today' => InterviewSession::whereDate('scheduled_at', today())->count(),
         ];
@@ -1541,7 +1541,7 @@ class AdminController extends Controller
         $blueprints = app(\App\Services\Interview\BlueprintService::class);
         $score = round((float) $validated['score'], 1);
         $signal = $blueprints->hireSignal($blueprints->forTrack($interview->track), $score);
-        $scorecard = array_filter((array) $interview->scorecard, fn ($v, $k) => !in_array($k, ['failed', 'error'], true), ARRAY_FILTER_USE_BOTH);
+        $scorecard = array_filter((array) $interview->scorecard, fn ($v, $k) => !in_array($k, ['failed', 'error', 'failed_at', 'tries'], true), ARRAY_FILTER_USE_BOTH);
         $interview->forceFill([
             'score' => $score,
             'overall_score' => (int) round($score),
@@ -1550,7 +1550,8 @@ class AdminController extends Controller
             'feedback' => $validated['feedback'],
             'scorecard' => $scorecard + [
                 'version' => 1, 'by' => 'reviewer', 'reviewer' => auth()->user()->name, 'overall' => $score, 'hire_signal' => $signal,
-                'pass_mark' => (int) ($interview->context['pass_mark'] ?? 70), 'passed' => $score >= (int) ($interview->context['pass_mark'] ?? 70),
+                'pass_mark' => (int) ($interview->context['pass_mark'] ?? 70), 'warm_up' => $interview->isWarmUp(),
+                'passed' => $interview->isWarmUp() ? $interview->honestTry() : $score >= (int) ($interview->context['pass_mark'] ?? 70),
                 'summary' => $validated['feedback'], 'dimensions' => [], 'strengths' => [], 'improvements' => [], 'questions' => [], 'next_steps' => [],
                 'scored_at' => now()->toIso8601String(),
             ],
@@ -1660,6 +1661,11 @@ class AdminController extends Controller
         $dateFrom = $request->input('date_from', now()->subDays(30)->format('Y-m-d'));
         $dateTo = $request->input('date_to', now()->format('Y-m-d'));
 
+        // Averages leave practice and warm-up interviews out; the numbers of interviews count them all.
+        $averages = fn (string $by) => InterviewSession::whereBetween('created_at', [$dateFrom, $dateTo])
+            ->where('status', InterviewStatus::COMPLETED)->measured()->whereNotNull($by)
+            ->selectRaw("{$by} as label, avg(score) as average")->groupBy($by)->toBase()->pluck('average', 'label');
+
         // Overall stats
         $overallStats = [
             'total_interviews' => InterviewSession::whereBetween('created_at', [$dateFrom, $dateTo])->count(),
@@ -1667,7 +1673,7 @@ class AdminController extends Controller
                 ->where('status', InterviewStatus::COMPLETED)->count(),
             'avg_score' => InterviewSession::whereBetween('created_at', [$dateFrom, $dateTo])
                 ->where('status', InterviewStatus::COMPLETED)
-                ->whereNotNull('score')
+                ->measured()
                 ->avg('score'),
             'completion_rate' => 0,
         ];
@@ -1677,32 +1683,34 @@ class AdminController extends Controller
         }
 
         // Interviews by type
+        $average = $averages('type');
         $byType = InterviewSession::whereBetween('created_at', [$dateFrom, $dateTo])
-            ->select('type', DB::raw('count(*) as count'), DB::raw('avg(score) as avg_score'))
+            ->select('type', DB::raw('count(*) as count'))
             ->where('status', InterviewStatus::COMPLETED)
             ->groupBy('type')
             ->get()
-            ->map(function ($item) {
+            ->map(function ($item) use ($average) {
                 return [
                     'type' => $item->type->label(),
                     'type_value' => $item->type->value,
                     'count' => $item->count,
-                    'avg_score' => round($item->avg_score ?? 0, 1),
+                    'avg_score' => isset($average[$item->type->value]) ? round((float) $average[$item->type->value], 1) : null,
                 ];
             });
 
         // Interviews by mode (AI vs Human)
+        $average = $averages('mode');
         $byMode = InterviewSession::whereBetween('created_at', [$dateFrom, $dateTo])
-            ->select('mode', DB::raw('count(*) as count'), DB::raw('avg(score) as avg_score'))
+            ->select('mode', DB::raw('count(*) as count'))
             ->where('status', InterviewStatus::COMPLETED)
             ->groupBy('mode')
             ->get()
-            ->map(function ($item) {
+            ->map(function ($item) use ($average) {
                 return [
                     'mode' => $item->mode->label(),
                     'mode_value' => $item->mode->value,
                     'count' => $item->count,
-                    'avg_score' => round($item->avg_score ?? 0, 1),
+                    'avg_score' => isset($average[$item->mode->value]) ? round((float) $average[$item->mode->value], 1) : null,
                 ];
             });
 
@@ -1716,23 +1724,23 @@ class AdminController extends Controller
         // Score distribution
         $scoreRanges = [
             '0-50' => InterviewSession::whereBetween('created_at', [$dateFrom, $dateTo])
-                ->where('status', InterviewStatus::COMPLETED)
+                ->where('status', InterviewStatus::COMPLETED)->measured()
                 ->whereBetween('score', [0, 50])->count(),
             '51-70' => InterviewSession::whereBetween('created_at', [$dateFrom, $dateTo])
-                ->where('status', InterviewStatus::COMPLETED)
+                ->where('status', InterviewStatus::COMPLETED)->measured()
                 ->whereBetween('score', [51, 70])->count(),
             '71-85' => InterviewSession::whereBetween('created_at', [$dateFrom, $dateTo])
-                ->where('status', InterviewStatus::COMPLETED)
+                ->where('status', InterviewStatus::COMPLETED)->measured()
                 ->whereBetween('score', [71, 85])->count(),
             '86-100' => InterviewSession::whereBetween('created_at', [$dateFrom, $dateTo])
-                ->where('status', InterviewStatus::COMPLETED)
+                ->where('status', InterviewStatus::COMPLETED)->measured()
                 ->whereBetween('score', [86, 100])->count(),
         ];
 
         // Top performers
         $topPerformers = InterviewSession::whereBetween('created_at', [$dateFrom, $dateTo])
             ->where('status', InterviewStatus::COMPLETED)
-            ->whereNotNull('score')
+            ->measured()
             ->with('fellow')
             ->select('fellow_id', DB::raw('avg(score) as avg_score'), DB::raw('count(*) as interview_count'))
             ->groupBy('fellow_id')
@@ -1754,18 +1762,19 @@ class AdminController extends Controller
             ->get();
 
         // Interviews by track
+        $average = $averages('track_id');
         $byTrack = InterviewSession::whereBetween('created_at', [$dateFrom, $dateTo])
             ->with('track')
-            ->select('track_id', DB::raw('count(*) as count'), DB::raw('avg(score) as avg_score'))
+            ->select('track_id', DB::raw('count(*) as count'))
             ->where('status', InterviewStatus::COMPLETED)
             ->whereNotNull('track_id')
             ->groupBy('track_id')
             ->get()
-            ->map(function ($item) {
+            ->map(function ($item) use ($average) {
                 return [
                     'track' => $item->track?->name ?? 'Unknown',
                     'count' => $item->count,
-                    'avg_score' => round($item->avg_score ?? 0, 1),
+                    'avg_score' => isset($average[$item->track_id]) ? round((float) $average[$item->track_id], 1) : null,
                 ];
             });
 

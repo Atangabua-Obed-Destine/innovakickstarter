@@ -168,10 +168,26 @@ class PathwayService
             $acts->each->setRelation('track', $milestone->track);
         }
         $acts = $acts->filter(fn ($a) => $this->activityApplies($fellow, $a));
-        $catchUp = FellowCurriculumProgress::where('fellow_id', $fellow->id)->whereIn('curriculum_activity_id', $acts->pluck('id'))
-            ->where('catch_up', true)->where('status', '!=', CurriculumStatus::COMPLETED->value)->pluck('curriculum_activity_id')->flip();
 
-        return $acts->pluck('id')->reject(fn ($id) => isset($catchUp[$id]))->values();
+        return $acts->pluck('id')->diff($this->catchUpIds($fellow, $acts->pluck('id')))->values();
+    }
+
+    /**
+     * Lessons that were added to a chapter after this fellow had finished it, and that they have not done: recommended,
+     * never required of them. Every count of "what this fellow must do" leaves them out.
+     */
+    public function catchUpIds(User $fellow, ?Collection $among = null): Collection
+    {
+        return FellowCurriculumProgress::where('fellow_id', $fellow->id)->when($among, fn ($q) => $q->whereIn('curriculum_activity_id', $among))
+            ->where('catch_up', true)->where('status', '!=', CurriculumStatus::COMPLETED->value)->pluck('curriculum_activity_id');
+    }
+
+    /** The lessons without those of catchUpIds() (as keys), unless nothing would be left. */
+    public static function withoutAdded(Collection $lessons, Collection $added): Collection
+    {
+        $rest = $lessons->reject(fn ($a) => $added->has($a->id));
+
+        return $rest->isEmpty() ? $lessons : $rest;
     }
 
     /** The chapters that count for this fellow, in order, each with its role. */
@@ -186,7 +202,8 @@ class PathwayService
     public function requiredActivityIds(User $fellow, Track $track): Collection
     {
         if (!$this->hasPathways($track)) {
-            return TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)->where('is_required', true)->pluck('id');
+            return TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)->where('is_required', true)->pluck('id')
+                ->diff($this->catchUpIds($fellow))->values();
         }
 
         return $this->milestones($fellow, $track)->whereIn('pathway_role', ['core', 'major'])

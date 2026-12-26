@@ -60,23 +60,30 @@ class CurriculumPageService
         if ($fix = $with('rejected')->first()) {
             return $this->card('fix', $fix, 'Fix and resubmit', 'The team sent this back with feedback. Read it, improve your work and resubmit.');
         }
-        $working = $with('in_progress')->merge($with('overdue'))->sortBy(fn ($i) => $i['progress']->deadline_at?->timestamp ?? PHP_INT_MAX);
+        $later = fn ($i) => (bool) $i['progress']?->catch_up; // came into a chapter they had finished: optional for them
+        [$begun, $working] = $with('in_progress')->merge($with('overdue'))->sortBy(fn ($i) => $i['progress']->deadline_at?->timestamp ?? PHP_INT_MAX)->partition($later);
         if ($go = $working->first()) {
             return $this->card('continue', $go, 'Continue', null);
         }
-        if ($start = $with('available')->first()) {
+        [$added, $open] = $with('available')->partition($later);
+        if ($start = $open->first()) {
             return $this->card('start', $start, 'Start', null);
         }
         if ($pathwayInfo && !$pathwayInfo['major'] && $pathwayInfo['core_complete']) {
             return ['kind' => 'pathway', 'title' => 'Choose your pathway', 'url' => route('curriculum.pathway'), 'cta' => 'Choose',
                 'note' => 'You finished the shared chapters. Your next chapter opens as soon as you choose.'];
         }
+        $finished = $items->isNotEmpty() && $items->every(fn ($i) => $this->status($i['progress']) === 'completed' || !$i['activity']->is_required);
+        // An optional one of those is an offer while nothing else is open, never in front of their road.
+        if (!$finished && ($extra = $begun->first() ?? $added->first())) {
+            return $begun->isNotEmpty() ? $this->card('continue', $extra, 'Continue', 'Added later, optional for you.') : $this->card('start', $extra, 'Start', 'Added later, optional for you.');
+        }
         $waiting = $items->filter(fn ($i) => in_array($this->status($i['progress']), self::WAITING, true))->count();
         if ($waiting) {
             return ['kind' => 'waiting', 'title' => $waiting . ' ' . ($waiting === 1 ? 'activity is' : 'activities are') . ' with the reviewers', 'url' => null, 'cta' => null,
                 'note' => 'Nothing new is open yet. Use the time for your daily review, the Practice Lab or this week\'s case.'];
         }
-        if ($items->isNotEmpty() && $items->every(fn ($i) => $this->status($i['progress']) === 'completed' || !$i['activity']->is_required)) {
+        if ($finished) {
             return ['kind' => 'done', 'title' => 'You finished the track!', 'url' => null, 'cta' => null,
                 'note' => 'Present your capstone at the next Presentation Day and share your portfolio with employers.'];
         }
@@ -87,7 +94,7 @@ class CurriculumPageService
     protected function card(string $kind, array $item, string $cta, ?string $note): array
     {
         $p = $item['progress'];
-        $deadline = $p?->deadline_at;
+        $deadline = $p?->catch_up ? null : $p?->deadline_at;
         $left = null;
         if ($deadline && $kind !== 'fix') {
             $left = self::dueIn($deadline) ?? 'Past the deadline: submit as soon as you can (late penalty applies)';
@@ -104,14 +111,14 @@ class CurriculumPageService
         ];
     }
 
-    /** The current chapter of the fellow (index into $milestones), i.e. the first with unfinished required work. */
-    public function currentChapterIndex(Collection $milestones, Collection $completedIds): ?int
+    /** The current chapter of the fellow (index into $milestones), i.e. the first with unfinished required work. $required: ids as keys, when the chapters carry another fellow's marks. */
+    public function currentChapterIndex(Collection $milestones, Collection $completedIds, ?Collection $required = null): ?int
     {
         foreach ($milestones->values() as $i => $m) {
             if (($m->pathway_role ?? null) === 'minor') {
                 continue; // an extra beside the route, never "where you are"
             }
-            $ids = ($m->curriculumActivities ?? collect())->where('is_required', true)->pluck('id');
+            $ids = ($m->curriculumActivities ?? collect())->filter(fn ($a) => $required ? $required->has($a->id) : $a->is_required)->pluck('id');
             if ($ids->isEmpty() || $ids->contains(fn ($id) => !$completedIds->has($id))) {
                 return $i;
             }
@@ -137,6 +144,12 @@ class CurriculumPageService
         $done = FellowCurriculumProgress::whereIn('fellow_id', $people->keys())->whereIn('curriculum_activity_id', $activityIds)
             ->where('status', CurriculumStatus::COMPLETED->value)->get(['fellow_id', 'curriculum_activity_id', 'completed_at', 'reviewed_at']);
 
+        // What is required of everybody: the chapters passed in carry what is optional for the viewer only.
+        $required = \App\Models\TrackCurriculumActivity::whereIn('id', $activityIds)->where('is_required', true)->pluck('id')->flip();
+        // Lessons that came into a chapter after a classmate had finished it do not put them back there.
+        $added = FellowCurriculumProgress::whereIn('fellow_id', $people->keys())->whereIn('curriculum_activity_id', $activityIds)
+            ->where('catch_up', true)->where('status', '!=', CurriculumStatus::COMPLETED->value)->get(['fellow_id', 'curriculum_activity_id'])->groupBy('fellow_id');
+
         $chapters = [];
         $finished = [];
         foreach ($done->groupBy('fellow_id')->union($people->keys()->mapWithKeys(fn ($id) => [$id => collect()])) as $id => $rows) {
@@ -144,7 +157,7 @@ class CurriculumPageService
                 continue;
             }
             $person = $this->person($people[$id]);
-            $index = $this->currentChapterIndex($milestones, collect($rows)->pluck('curriculum_activity_id')->flip());
+            $index = $this->currentChapterIndex($milestones, collect($rows)->concat($added[$id] ?? [])->pluck('curriculum_activity_id')->flip(), $required);
             if ($index === null) {
                 $finished[] = $person;
             } else {

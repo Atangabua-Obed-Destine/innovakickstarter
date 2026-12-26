@@ -23,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'subscription.active' => \App\Http\Middleware\EnsureActiveSubscription::class,
             'active.track' => \App\Http\Middleware\ResolveActiveTrack::class,
             'internship.approved' => \App\Http\Middleware\EnsureInternshipApproved::class,
+            'throttle' => \App\Http\Middleware\ThrottlePerPage::class, // each address counts for itself
         ]);
         // Fapshi posts its webhook without a session; it is checked by its secret instead.
         $middleware->validateCsrfTokens(except: ['payments/fapshi/webhook']);

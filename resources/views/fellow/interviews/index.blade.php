@@ -6,10 +6,12 @@
 @php
     $perDay = \App\Services\Interview\InterviewEngine::PRACTICE_PER_DAY;
     $S = \App\Enums\InterviewStatus::class;
-    $says = function ($s) use ($S) {
+    $says = function ($s) use ($S, $sentBack) {
+        if ($s->isBehind($sentBack)) return 'Your reviewer asks for a new one';
         if ($s->status === $S::CANCELLED) return $s->cancellation_reason === 'abandoned' ? 'Not finished, does not count' : 'Cancelled';
         if ($s->status === $S::NO_SHOW) return 'You were not there';
-        if ($s->score === null) return $s->scoring_status === 'queued' ? 'Being scored now' : 'Not scored';
+        if ($s->score === null) return ['queued' => 'Being scored now', 'later' => 'The scorecard comes later', 'person' => 'The team is scoring it'][$s->waitsForScore()] ?? 'Not scored';
+        if ($s->isWarmUp()) return $s->reached() ? 'Your warm-up, it counts' : 'Your warm-up, too few answers to count';
         return $s->hire_signal ? \App\Services\Interview\BlueprintService::signalLabel($s->hire_signal) : 'Scored';
     };
     $who = $persona['name'] ?? null;
@@ -57,7 +59,7 @@
                 @if($past->isNotEmpty())
                     <ul class="box rows">
                         @foreach($past as $s)
-                            @php $pass = (int) ($s->scorecard['pass_mark'] ?? $s->context['pass_mark'] ?? 70); $ok = $s->score !== null && (float) $s->score >= $pass; @endphp
+                            @php $ok = $s->reached() && !$s->isBehind($sentBack); @endphp
                             <li><a class="rows__r" href="{{ route('interviews.show', $s) }}"><span class="rows__i {{ $ok ? 'is-done' : '' }}">@include('portal.i', ['i' => $ok ? 'check' : ($s->mode === \App\Enums\InterviewMode::AI ? 'mic' : 'users')])</span>
                                 <span class="rows__t"><b>{{ $s->title ?? 'Mock interview' }}</b><small>{{ ($s->completed_at ?? $s->created_at)?->format('j F Y') }}{{ $s->is_practice ? ', practice' : '' }}. {{ $says($s) }}</small></span>
                                 @if($s->score !== null)<span class="rows__e"><b>{{ round((float) $s->score) }}</b>of 100</span>@endif</a></li>
@@ -73,15 +75,15 @@
             @if($chapter)
                 <section class="box side"><div class="box__head"><h2>In your chapter</h2></div><div class="box__in">
                     <p><b class="ink">{{ $chapter['activity']->title }}</b></p>
-                    <p class="muted small-t">{{ ['done' => 'You passed it. Well done.', 'open' => 'It is open. This one counts for Chapter ' . $chapter['chapter'] . '.', 'later' => 'It comes at the end of Chapter ' . $chapter['chapter'] . '. This one counts.'][$chapter['state']] }}</p>
+                    <p class="muted small-t">{{ ['done' => $chapter['warm_up'] ? 'You did it. Well done.' : 'You passed it. Well done.', 'sent' => 'You did it. A person looks at it now.', 'open' => 'It is open. This one counts for Chapter ' . $chapter['chapter'] . '.', 'later' => 'It comes at the end of Chapter ' . $chapter['chapter'] . '. This one counts.'][$chapter['state']] }}@if($chapter['warm_up'] && in_array($chapter['state'], ['open', 'later'], true)) It is your warm-up: no pass mark, every honest try counts.@endif</p>
                     @if($chapter['state'] !== 'done')<p class="small-t"><a class="text-link" href="{{ route('curriculum.activity.show', $chapter['activity']) }}">Open the lesson</a></p>@endif
                 </div></section>
             @endif
             @if(count($trend) > 1)
-                @php $line = $trend[count($trend) - 1]['pass']; $up = $trend[count($trend) - 1]['score'] - $trend[0]['score']; @endphp
+                @php $line = collect($trend)->where('warm_up', false)->last()['pass'] ?? null; $up = $trend[count($trend) - 1]['score'] - $trend[0]['score']; @endphp
                 <section class="box side"><div class="box__head"><h2>How your scores move</h2></div><div class="box__in">
-                    <div class="speed speed--s"><span class="speed__t" style="bottom: {{ $line }}%"><i>{{ $line }}</i></span>@foreach($trend as $t)<a href="{{ $t['url'] }}" class="{{ $t['passed'] ? 'is-over' : '' }}" style="height: {{ max(4, $t['score']) }}%" data-tip="{{ $t['score'] }} of 100, {{ $t['date'] }}{{ $t['practice'] ? ', practice' : '' }}" aria-label="{{ $t['title'] }}: {{ $t['score'] }} of 100"></a>@endforeach</div>
-                    <p class="muted small-t">{{ $up >= 5 ? "{$up} points more than your first one here." : ($up <= -5 ? 'The last one was harder. That happens: the questions grow with your chapters.' : 'Steady. The next step up usually comes from one part, see below.') }} The line is the pass mark.</p>
+                    <div class="speed speed--s">@if($line)<span class="speed__t" style="bottom: {{ $line }}%"><i>{{ $line }}</i></span>@endif @foreach($trend as $t)<a href="{{ $t['url'] }}" class="{{ $t['passed'] ? 'is-over' : '' }}" style="height: {{ max(4, $t['score']) }}%" data-tip="{{ $t['score'] }} of 100, {{ $t['date'] }}{{ $t['practice'] ? ', practice' : ($t['warm_up'] ? ', your warm-up' : '') }}" aria-label="{{ $t['title'] }}: {{ $t['score'] }} of 100"></a>@endforeach</div>
+                    <p class="muted small-t">{{ $up >= 5 ? "{$up} points more than your first one here." : ($up <= -5 ? 'The last one was harder. That happens: the questions grow with your chapters.' : 'Steady. The next step up usually comes from one part, see below.') }}{{ $line ? ' The line is the pass mark.' : '' }}</p>
                 </div></section>
             @endif
             @if($weak)
@@ -96,7 +98,7 @@
                 <li>You speak, your words appear, and you can fix what was heard wrong.</li>
                 <li>Code and SQL have an editor, and you can run them.</li>
                 <li>No camera. Leaving full screen and pasting are noted for your reviewer.</li>
-                <li>Not passed? You can try again after 24 hours, with new questions.</li>
+                <li>Your first one is a warm-up: no pass mark and no waiting. Later: not passed? You can try again after 24 hours, with new questions.</li>
             </ul></div></section>
         </aside>
     </div>

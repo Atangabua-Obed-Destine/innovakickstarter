@@ -23,7 +23,7 @@
     $first = fn (?string $name) => preg_match('/^(Mr|Mrs|Ms|Dr)\.?\s+(\S+)/', (string) $name, $m) ? $m[1] . '. ' . $m[2] : explode(' ', (string) $name)[0];
 
     // What was sent, and later versions of approved work.
-    $hasSubmission = $progress && is_array($progress->evidence) && $progress->evidence !== [] && !in_array($state, ['locked', 'open', 'going'], true);
+    $hasSubmission = $progress && is_array($progress->evidence) && $progress->evidence !== [] && empty($progress->evidence['interview']) /* an interview sent itself, with a note for the reviewer */ && !in_array($state, ['locked', 'open', 'going'], true);
     $updates = $progress ? $progress->submissionUpdates()->with('reviewer:id,name')->get() : collect();
     $pendingUpdate = $updates->firstWhere('status', 'pending');
     $lastReviewedUpdate = $updates->first(fn ($u) => $u->status !== 'pending');

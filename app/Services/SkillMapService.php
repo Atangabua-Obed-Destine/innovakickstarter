@@ -39,10 +39,12 @@ class SkillMapService
 
         // Pathway tracks: the target is the fellow's own route (before choosing: the route with the most of this skill).
         $routes = app(PathwayService::class)->routes($fellow, $track);
+        $added = app(PathwayService::class)->catchUpIds($fellow)->flip();
 
-        $map = array_map(function (array $skill) use ($activities, $done, $routes) {
+        $map = array_map(function (array $skill) use ($activities, $done, $routes, $added) {
             $tagged = $activities->filter(fn ($a) => in_array($skill['key'], (array) $a->skills, true));
-            $required = $tagged->where('is_required', true);
+            // A lesson that is optional for this fellow does not hold a skill back, unless it is the only one that teaches it.
+            $required = PathwayService::withoutAdded($tagged->where('is_required', true), $added);
             if ($routes->isNotEmpty()) {
                 $required = $routes->map(fn ($ids) => $required->filter(fn ($a) => $ids->has($a->id)))->sortByDesc(fn ($set) => $set->sum('points'))->first();
             }
@@ -98,6 +100,7 @@ class SkillMapService
         $progress = FellowCurriculumProgress::where('fellow_id', $fellow->id)->whereIn('curriculum_activity_id', $activities->pluck('id'))->get(['curriculum_activity_id', 'status', 'completed_at'])
             ->keyBy('curriculum_activity_id');
         $routes = app(PathwayService::class)->routes($fellow, $track);
+        $added = app(PathwayService::class)->catchUpIds($fellow)->flip();
         $onRoute = fn ($a) => $routes->isEmpty() || $routes->contains(fn ($ids) => $ids->has($a->id));
         $unlocked = [];
         $isOpen = function ($a) use ($fellow, $progress, &$unlocked) {
@@ -117,7 +120,7 @@ class SkillMapService
         $out = [];
         foreach ($keys as $key) {
             $tagged = $activities->filter(fn ($a) => in_array($key, (array) $a->skills, true) && $onRoute($a));
-            $next = $tagged->first(fn ($a) => $a->is_required && !$done($a));
+            $next = PathwayService::withoutAdded($tagged->where('is_required', true), $added)->first(fn ($a) => !$done($a));
             $chapter = fn ($a) => (string) ($a->milestone?->story['chapter'] ?? $a->milestone?->title ?? '');
             $challenges = $practice[$key] ?? collect();
 

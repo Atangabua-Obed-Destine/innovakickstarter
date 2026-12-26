@@ -37,7 +37,7 @@
             <p class="text-amber-400 font-semibold">Not scored</p>
             <p class="text-dark-400 text-sm mt-1">
                 @if($interview->scoring_status === 'failed')
-                    The automatic scoring did not work. A reviewer will score this interview; it does not count until then.
+                    The automatic scoring did not work. {{ $interview->waitsForScore() === 'later' ? 'It is tried again by itself; you can also give the score yourself.' : 'Read the answers and give the score: it does not count until then.' }}
                 @else
                     This interview has no score and does not count.
                 @endif
@@ -48,15 +48,17 @@
                     <p class="text-dark-400 text-sm">Overall</p>
                     <p class="text-3xl font-bold text-white">{{ rtrim(rtrim(number_format($score, 1), '0'), '.') }}<span class="text-dark-400 text-lg">/100</span></p>
                 </div>
-                @if($signal)
+                @if($signal && !$interview->isWarmUp())
                 <div>
                     <p class="text-dark-400 text-sm">Hire signal</p>
                     <span style="{{ $badge }}background: {{ $signalColors[$signal] ?? '#94a3b8' }}22; color: {{ $signalColors[$signal] ?? '#94a3b8' }}; font-size: 15px;">{{ \App\Services\Interview\BlueprintService::signalLabel($signal) }}</span>
                 </div>
                 @endif
                 <div>
-                    <p class="text-dark-400 text-sm">{{ $interview->is_practice ? 'Practice (pass mark ' . $passMark . ')' : 'Pass mark ' . $passMark }}</p>
-                    @if($score >= $passMark)
+                    <p class="text-dark-400 text-sm">{{ $interview->is_practice ? 'Practice (pass mark ' . $passMark . ')' : ($interview->isWarmUp() ? 'Warm-up, no pass mark: any honest try counts (' . implode(' of ', $interview->answeredCount()) . ' questions answered)' : 'Pass mark ' . $passMark) }}</p>
+                    @if($interview->isWarmUp())
+                        <span style="{{ $badge }}{{ $interview->reached() ? 'background:#22c55e22;color:#4ade80' : 'background:#f8717122;color:#f87171' }};font-size:15px;">{{ $interview->reached() ? 'It counts' : 'Too few answers' }}</span>
+                    @elseif($score >= $passMark)
                         <span style="{{ $badge }}background:#22c55e22;color:#4ade80;font-size:15px;">Passed</span>
                     @else
                         <span style="{{ $badge }}background:#f8717122;color:#f87171;font-size:15px;">Not passed</span>

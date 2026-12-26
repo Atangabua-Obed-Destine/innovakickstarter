@@ -116,6 +116,7 @@ class JobMarketService
         }
         $progress = FellowCurriculumProgress::where('fellow_id', $fellow->id)->whereIn('curriculum_activity_id', $activities->pluck('id'))->get()->keyBy('curriculum_activity_id');
         $completed = $progress->filter(fn ($p) => $p->status === CurriculumStatus::COMPLETED)->keys()->flip();
+        $added = $progress->filter(fn ($p) => $p->catch_up && $p->status !== CurriculumStatus::COMPLETED)->keys()->flip(); // optional for this fellow
         $certs = SkillCertificate::where('fellow_id', $fellow->id)->where('track_id', $track->id)->whereNull('revoked_at')->pluck('skill_key')->flip();
         $out = [];
 
@@ -130,7 +131,7 @@ class JobMarketService
                     'evidence' => "{$github} approved " . ($github === 1 ? 'submission' : 'submissions') . ' on GitHub (3 make it proven)', 'next' => []];
                 continue;
             }
-            $teach = $this->activitiesFor($map, $activities)->sortBy(fn ($a) => [$a->milestone?->sequence_order, $a->sequence_order]);
+            $teach = PathwayService::withoutAdded($this->activitiesFor($map, $activities), $added)->sortBy(fn ($a) => [$a->milestone?->sequence_order, $a->sequence_order]);
             $done = $teach->filter(fn ($a) => $completed->has($a->id));
             $hasCert = collect($map['skills'] ?? [])->contains(fn ($k) => $certs->has($k));
             if ($routeChosen && $teach->isEmpty() && !$hasCert) {
@@ -219,11 +220,12 @@ class JobMarketService
         $done = $progress->filter(fn ($p) => $p->status === CurriculumStatus::COMPLETED);
         // "technical" = every chapter mock interview except purely behavioural ones, so pathways
         // whose mocks are case or design interviews (e.g. GRC) count the same as coding ones.
-        $mock = fn (string $type, $rows) => $rows->filter(fn ($p) => $p->curriculumActivity?->type?->value === 'mock_interview'
+        // A warm-up has no pass mark, so it proves nothing here.
+        $mock = fn (string $type, $rows) => $rows->filter(fn ($p) => $p->curriculumActivity?->type?->value === 'mock_interview' && empty($p->curriculumActivity->interview_config['warm_up'])
             && ($type === 'technical_coding'
                 ? (($p->curriculumActivity->interview_config['type'] ?? null) !== 'behavioral')
                 : (($p->curriculumActivity->interview_config['type'] ?? null) === $type)));
-        $sessions = InterviewSession::where('fellow_id', $fellow->id)->where('status', 'completed')->whereNotNull('score')->where(fn ($q) => $q->where('is_practice', false)->orWhereNull('is_practice'))->get(['type', 'score', 'overall_score']);
+        $sessions = InterviewSession::where('fellow_id', $fellow->id)->where('status', 'completed')->whereNotNull('score')->where(fn ($q) => $q->where('is_practice', false)->orWhereNull('is_practice'))->get(['type', 'score', 'overall_score', 'is_practice', 'context'])->reject(fn ($s) => $s->isWarmUp());
         $sessionPassed = fn (string $type) => $sessions->filter(fn ($s) => ($type === 'technical_coding'
             ? ($s->type?->value ?? $s->type) !== 'behavioral'
             : ($s->type?->value ?? $s->type) === $type) && (float) $s->score >= 70)->count();

@@ -199,7 +199,7 @@ class CareerCapitalCalculator
     public function curriculumFloor(User $fellow, Track $track): float
     {
         $required = TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)
-            ->where('is_required', true)->pluck('points', 'id')->map(fn ($p) => max(1, (int) $p));
+            ->where('is_required', true)->whereNotIn('id', app(PathwayService::class)->catchUpIds($fellow))->pluck('points', 'id')->map(fn ($p) => max(1, (int) $p));
         if ($required->isEmpty()) {
             return 0.0;
         }
@@ -265,7 +265,8 @@ class CareerCapitalCalculator
             ->where(fn ($q) => $q->where('is_practice', false)->orWhereNull('is_practice'))
             ->orderByDesc('completed_at')
             ->limit(10) // Use last 10 interviews
-            ->get(['id', 'score', 'completed_at']);
+            ->get(['id', 'score', 'completed_at', 'is_practice', 'context'])
+            ->reject(fn ($s) => $s->isWarmUp()); // a warm-up is for getting used to it: a low score must not pull anything down
 
         if ($interviews->isEmpty()) {
             return 0.0;

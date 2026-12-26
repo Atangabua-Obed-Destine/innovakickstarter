@@ -162,8 +162,7 @@ class FellowOverviewService
             ->get(['curriculum_activity_id', 'status', 'updated_at'])->keyBy('curriculum_activity_id');
 
         return $route->values()->map(function (TrackMilestone $m, $i) use ($fellow, $progress, $all, $major, $hasPathways, $current) {
-            $ids = $hasPathways ? $this->pathways->requiredIdsIn($fellow, $m)
-                : $m->curriculumActivities()->where('is_required', true)->where('is_active', true)->pluck('id');
+            $ids = $this->pathways->requiredIdsIn($fellow, $m);
             $rows = $ids->map(fn ($id) => $progress[$id] ?? null)->filter();
             $status = fn (array $s) => $rows->filter(fn ($p) => in_array($p->status, $s, true))->count();
             $done = $status([CurriculumStatus::COMPLETED]);

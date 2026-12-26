@@ -217,8 +217,10 @@ class GrowthService
      */
     public function commitmentPace(User $fellow, Track $track, ?string $goalMonth): array
     {
-        $required = TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)->where('is_required', true)->pluck('id');
-        $routes = app(PathwayService::class)->routes($fellow, $track);
+        $pathways = app(PathwayService::class);
+        $required = TrackCurriculumActivity::where('track_id', $track->id)->where('is_active', true)->where('is_required', true)
+            ->whereNotIn('id', $pathways->catchUpIds($fellow))->pluck('id');
+        $routes = $pathways->routes($fellow, $track);
         $sets = $routes->isEmpty() ? collect([$required->flip()]) : $routes->map(fn ($ids) => $ids->only($required->all()));
         $done = FellowCurriculumProgress::where('fellow_id', $fellow->id)->where('status', CurriculumStatus::COMPLETED->value)
             ->whereIn('curriculum_activity_id', $required)->pluck('completed_at', 'curriculum_activity_id');

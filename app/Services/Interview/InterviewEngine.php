@@ -203,6 +203,7 @@ class InterviewEngine
             ])->values()->all(),
             'rubric' => collect($bp['rubric'] ?? [])->map(fn ($r) => ['label' => $r['label'], 'what_it_means' => $r['what_it_means'] ?? ''])->all(),
             'pass_mark' => (int) ($context['pass_mark'] ?? 70),
+            'warm_up' => $session->isWarmUp(),
             'practice' => (bool) $session->is_practice,
             'begun' => !empty($session->plan['begun_at']),
         ];
@@ -319,6 +320,10 @@ class InterviewEngine
             if (!$skipped && $answer === '' && (!$isCode || trim($code) === '')) {
                 throw new InterviewException($isCode ? 'Write your code (or say "I don\'t know" and skip).' : 'Record or type an answer first.', 'empty', 422);
             }
+            // The code that was there from the start is not an answer yet.
+            if (!$skipped && $answer === '' && $isCode && trim($code) === trim((string) ($current['starter'] ?? ''))) {
+                throw new InterviewException('Change the code first, or say out loud how you would do it.', 'empty', 422);
+            }
 
             $now = now();
             $taken = $s->turn_started_at ? (int) $s->turn_started_at->diffInSeconds($now, true) : 0;
@@ -326,12 +331,16 @@ class InterviewEngine
             $explanationMode = $answer === '' ? 'none' : (($input['explanation_mode'] ?? 'voice') === 'typed' ? 'typed' : 'voice');
             $voice = (array) ($current['voice'] ?? []);
             $groqWords = (int) ($voice['words'] ?? 0);
-            $voiceSeconds = $explanationMode === 'voice'
-                ? (float) (($voice['seconds'] ?? 0) ?: min((float) ($input['voice_seconds'] ?? 0), max(1, $taken)))
-                : 0.0;
+            $source = $explanationMode !== 'voice' ? 'none' : (in_array($input['transcription_source'] ?? null, ['groq', 'browser'], true) ? $input['transcription_source'] : ($groqWords ? 'groq' : 'browser'));
+            // The server's own seconds; a clip that was sent twice (its answer got lost) counts once, by the browser's sum.
+            // When the browser wrote down a part itself, the server knows only the rest: then the browser's sum counts.
+            $heard = (float) ($voice['seconds'] ?? 0);
+            $said = min((float) ($input['voice_seconds'] ?? 0), max(1, $taken));
+            $voiceSeconds = $explanationMode !== 'voice' ? 0.0 : ($source === 'browser' || $heard <= 0 ? $said : ($said > 0 ? min($heard, $said) : $heard));
             $words = SpeechMetrics::words($answer);
             $stats = (array) ($input['stats'] ?? []);
-            $typedChars = ($explanationMode === 'typed' ? mb_strlen($answer) : 0) + ($isCode ? mb_strlen($code) : 0);
+            $typedChars = ($explanationMode === 'typed' ? max(0, mb_strlen($answer) - (int) ($stats['heard_chars'] ?? 0)) : 0) 
+                + ($isCode ? max(0, mb_strlen(trim($code)) - mb_strlen(trim((string) ($current['starter'] ?? '')))) : 0); // not the code that was there already
             $keystrokes = max(0, (int) ($stats['keystrokes'] ?? 0));
             $maxBurst = max(0, (int) ($stats['max_burst'] ?? 0));
 
@@ -347,7 +356,7 @@ class InterviewEngine
                 'language' => $current['language'] ?? null,
                 'answer_mode' => $current['answer_mode'],
                 'explanation_mode' => $explanationMode,
-                'transcription_source' => $explanationMode === 'voice' ? (in_array($input['transcription_source'] ?? null, ['groq', 'browser'], true) ? $input['transcription_source'] : ($groqWords ? 'groq' : 'browser')) : 'none',
+                'transcription_source' => $source,
                 'voice_seconds' => round($voiceSeconds, 1),
                 'words' => $words,
                 'wpm' => $explanationMode === 'voice' ? SpeechMetrics::wpm($words, $voiceSeconds) : null,
@@ -359,7 +368,7 @@ class InterviewEngine
                 'time_limit_seconds' => $limit,
                 'late' => $taken > $limit + self::LATE_GRACE_SECONDS,
                 'burst' => $maxBurst >= 150 || ($typedChars > 200 && $typedChars > $keystrokes * 2 + 120),
-                'voice_heavily_edited' => $explanationMode === 'voice' && $groqWords > 0 && $words > $groqWords * 1.5 + 25,
+                'voice_heavily_edited' => $source === 'groq' && $groqWords > 0 && $words > $groqWords * 1.5 + 25,
                 'at' => $now->toIso8601String(),
             ];
 

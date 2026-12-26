@@ -41,7 +41,7 @@
                     @foreach($milestone['activities'] as $activity)
                         <li class="flex justify-between gap-4 py-1.5 text-sm">
                             <span class="text-dark-200">{{ $activity['title'] }} <span class="text-dark-500 text-xs">· {{ $activity['type'] }}</span></span>
-                            <span class="text-dark-300 whitespace-nowrap">{{ $activity['score'] }}%</span>
+                            <span class="text-dark-300 whitespace-nowrap">{{ $activity['score'] !== null ? $activity['score'] . '%' : '—' }}</span>
                         </li>
                     @endforeach
                 </ul>

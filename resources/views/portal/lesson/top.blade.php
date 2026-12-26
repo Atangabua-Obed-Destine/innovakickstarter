@@ -6,7 +6,7 @@
         <div class="les__line">
             <span class="state {{ $desk['class'] }}">@include('portal.i', ['i' => $desk['icon']]){{ $desk['label'] }}</span>
             <span class="kind">@include('portal.i', ['i' => $kind['icon']]){{ $kind['name'] }}</span>
-            @unless($activity->is_required)<span class="kind">Optional</span>@endunless
+            @if($progress?->catch_up && $state !== 'done')<span class="kind">Added later, optional for you</span>@elseif(!$activity->is_required)<span class="kind">Optional</span>@endif
             <p>{{ $line }}</p>
         </div>
     </div>

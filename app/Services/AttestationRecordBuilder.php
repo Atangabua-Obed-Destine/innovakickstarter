@@ -111,6 +111,7 @@ class AttestationRecordBuilder
             ->with(['curriculumActivities' => fn ($q) => $q->where('is_active', true)->orderBy('sequence_order')])
             ->get();
 
+        $extra = app(PathwayService::class)->catchUpIds($fellow)->flip(); // added after they had finished the chapter
         $requiredTotal = 0;
         $requiredDone = 0;
         $milestoneRows = [];
@@ -119,7 +120,7 @@ class AttestationRecordBuilder
             $activities = [];
             foreach ($milestone->curriculumActivities as $activity) {
                 $progress = $completed->get($activity->id);
-                if ($activity->is_required) {
+                if ($activity->is_required && ($progress || !isset($extra[$activity->id]))) {
                     $requiredTotal++;
                     $requiredDone += $progress ? 1 : 0;
                 }
@@ -127,7 +128,7 @@ class AttestationRecordBuilder
                     $activities[] = [
                         'title' => $activity->title,
                         'type' => $activity->type?->label(),
-                        'score' => (int) $progress->score_awarded,
+                        'score' => $progress->score_awarded, // empty for a warm-up interview
                         'points' => (int) $progress->points_awarded,
                         'completed_at' => $progress->completed_at?->toDateString(),
                     ];
@@ -159,7 +160,7 @@ class AttestationRecordBuilder
                 'activities_completed' => $completed->count(),
                 'required_total' => $requiredTotal,
                 'required_completed' => $requiredDone,
-                'average_score' => $completed->isNotEmpty() ? round($completed->avg('score_awarded'), 1) : null,
+                'average_score' => ($average = $completed->avg('score_awarded')) !== null ? round($average, 1) : null,
                 'points' => (int) $completed->sum('points_awarded'),
                 'milestones' => $milestoneRows,
             ],
@@ -199,7 +200,8 @@ class AttestationRecordBuilder
             ->whereNotNull('score') // not-scored interviews do not count
             ->whereBetween('completed_at', [$start, $end])
             ->orderBy('completed_at')
-            ->get();
+            ->get()
+            ->reject(fn (InterviewSession $s) => $s->isWarmUp())->values();
 
         $scores = $sessions->map(fn (InterviewSession $s) => $s->score ?? $s->overall_score)->filter(fn ($v) => $v !== null);
 

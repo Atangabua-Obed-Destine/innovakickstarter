@@ -114,7 +114,12 @@ class CurriculumService
      */
     public function updateCurriculumActivity(string $activityId, array $data): TrackCurriculumActivity
     {
-        return $this->curriculumRepository->updateActivity($activityId, $data);
+        $activity = $this->curriculumRepository->updateActivity($activityId, $data);
+        if ($activity->requiresInterviewSession()) {
+            $this->interviewRulesChanged($activity);
+        }
+
+        return $activity;
     }
 
     /**
@@ -263,6 +268,7 @@ class CurriculumService
             'difficulty_level' => $config['difficulty'] ?? 'intermediate',
             'title' => $activity->title,
             'description' => 'Interview with a mentor for: ' . $activity->title,
+            'context' => ['warm_up' => $this->isWarmUp($activity), 'pass_mark' => $this->interviewPassMark($activity)],
             'curriculum_activity_id' => $activity->id,
             'curriculum_progress_id' => $progress->id,
         ]);
@@ -300,6 +306,12 @@ class CurriculumService
         return !empty($chapter['matched']) ? (int) ($chapter['pass_mark'] ?? 70) : 70;
     }
 
+    /** The first interview of a track, to get used to it: every honest try counts, whatever the score. */
+    public function isWarmUp(TrackCurriculumActivity $activity): bool
+    {
+        return !empty($activity->interview_config['warm_up']);
+    }
+
     /**
      * Interviews that count for an activity: completed, scored, not practice. Abandoned,
      * cancelled and not-scored (scoring failed) sessions never count.
@@ -328,19 +340,27 @@ class CurriculumService
         $progress = FellowCurriculumProgress::where('fellow_id', $fellow->id)->where('curriculum_activity_id', $activity->id)->first();
         $since = $progress?->status === CurriculumStatus::REJECTED ? $progress->reviewed_at : null;
         $counted = $this->countedInterviews($fellow->id, $activity->id, $since);
-        $passedCount = $counted->filter(fn ($i) => (float) $i->score >= $pass)->count();
-        $failed = $counted->filter(fn ($i) => (float) $i->score < $pass);
+        // Finished, but not scored yet: nothing to take again, the score is still to come.
+        $newest = InterviewSession::where('fellow_id', $fellow->id)->where('curriculum_activity_id', $activity->id)->where('is_practice', false)
+            ->where('status', \App\Enums\InterviewStatus::COMPLETED->value)->when($since, fn ($q) => $q->where('completed_at', '>', $since))->orderByDesc('completed_at')->first();
+        $warmUp = $this->isWarmUp($activity);
+        [$passed, $failed] = $counted->partition(fn ($i) => $i->reached($pass, $warmUp));
+        $passedCount = $passed->count();
         $last = $counted->first();
-        $retakeAt = $last && (float) $last->score < $pass && $last->completed_at
+        // A warm-up that was ended too early can be taken again at once: there is no result to sleep on.
+        $retakeAt = !$warmUp && $last && !$last->reached($pass, $warmUp) && $last->completed_at
             ? $last->completed_at->copy()->addHours(self::INTERVIEW_RETAKE_HOURS) : null;
 
         return [
             'pass_mark' => $pass,
+            'warm_up' => $warmUp,
             'required' => $required,
             'counted' => $counted->count(),
             'passed_count' => $passedCount,
             'best_score' => $counted->max(fn ($i) => (float) $i->score),
             'passed' => $passedCount >= $required,
+            'waiting' => $newest?->waitsForScore(),
+            'waiting_id' => $newest?->id,
             'failed_count' => $failed->count(),
             'retake_at' => $retakeAt && $retakeAt->isFuture() ? $retakeAt : null,
             'needs_mentor' => $failed->count() >= self::INTERVIEW_FAILS_BEFORE_MENTOR,
@@ -385,7 +405,11 @@ class CurriculumService
 
         $standing = $this->interviewStanding($fellow, $activity);
         if ($standing['passed']) {
-            throw new \Exception('You already passed this interview.');
+            $this->handInReached($progress); // still open here: the rule changed after the interview, so nothing sent it yet
+            throw new \Exception(($standing['warm_up'] ? 'You already did this interview, and it counts.' : 'You already passed this interview.') . ' It is with a reviewer now.');
+        }
+        if ($standing['waiting'] === 'queued') {
+            throw new \Exception('Your last interview is being scored right now. Look at the scorecard first.');
         }
         if ($standing['retake_at']) {
             throw new \Exception('You can retake this interview from ' . $standing['retake_at']->format('D j M, g:i A')
@@ -393,6 +417,52 @@ class CurriculumService
         }
 
         return $this->createLinkedInterview($fellow, $activity, $progress);
+    }
+
+    /**
+     * The rule of an interview lesson was changed (it is a warm-up now, or the pass mark is lower): interviews that
+     * are still open follow the new rule, and a try that counts now goes to a reviewer. What is approved or already
+     * with a reviewer stays as it is. Returns how many fellows' lessons were handed in.
+     */
+    public function interviewRulesChanged(TrackCurriculumActivity $activity): int
+    {
+        InterviewSession::where('curriculum_activity_id', $activity->id)->whereNull('score')->where('is_practice', false)
+            ->whereNotIn('status', [\App\Enums\InterviewStatus::CANCELLED->value, \App\Enums\InterviewStatus::NO_SHOW->value])
+            ->get()->each(fn (InterviewSession $s) => $s->followRule($this->isWarmUp($activity), $this->interviewPassMark($activity)));
+
+        return FellowCurriculumProgress::where('curriculum_activity_id', $activity->id)
+            ->whereIn('status', [CurriculumStatus::IN_PROGRESS->value, CurriculumStatus::REJECTED->value, CurriculumStatus::OVERDUE->value])
+            ->get()->filter(fn ($p) => $this->handInReached($p))->count();
+    }
+
+    /** When a reviewer sent the fellow's interview lessons back, by lesson: interviews up to then are behind them, only a new one counts. */
+    public function interviewsSentBack(User $fellow): \Illuminate\Support\Collection
+    {
+        return FellowCurriculumProgress::where('fellow_id', $fellow->id)->where('status', CurriculumStatus::REJECTED->value)->whereNotNull('reviewed_at')
+            ->whereNotNull('linked_interview_id')->pluck('reviewed_at', 'curriculum_activity_id');
+    }
+
+    /** Send an open interview lesson to a reviewer when one of its interviews counts by today's rule. */
+    public function handInReached(FellowCurriculumProgress $progress): bool
+    {
+        $activity = $progress->curriculumActivity;
+        if (!$activity || !$progress->fellow) {
+            return false;
+        }
+        $standing = $this->interviewStanding($progress->fellow, $activity);
+        $counted = $this->countedInterviews($progress->fellow_id, $activity->id, $progress->status === CurriculumStatus::REJECTED ? $progress->reviewed_at : null);
+        // The scorecard, the list of tries and the reviewer's report all speak of the same rule.
+        $counted->each(fn (InterviewSession $s) => $s->followRule($standing['warm_up'], $standing['pass_mark']));
+        if (!$standing['passed']) {
+            return false;
+        }
+        $reached = $counted->first(fn ($s) => $s->reached($standing['pass_mark'], $standing['warm_up']));
+        if (!$reached->curriculum_progress_id) {
+            $reached->forceFill(['curriculum_progress_id' => $progress->id])->save();
+        }
+        $this->handleInterviewCompletion($reached);
+
+        return $progress->fresh()->status === CurriculumStatus::SUBMITTED;
     }
 
     /**
@@ -418,10 +488,10 @@ class CurriculumService
             $standing = $this->interviewStanding($progress->fellow, $activity);
             $counted = $this->countedInterviews($progress->fellow_id, $activity->id,
                 $progress->status === CurriculumStatus::REJECTED ? $progress->reviewed_at : null);
-            $best = $counted->sortByDesc(fn ($i) => (float) $i->score)->first();
+            $best = $counted->sortByDesc(fn ($i) => [$i->reached($standing['pass_mark'], $standing['warm_up']), (float) $i->score])->first();
             $progress->update(['linked_interview_id' => $best?->id ?? $interview->id]);
 
-            $passedThis = (float) $interview->score >= $standing['pass_mark'];
+            $passedThis = $interview->reached($standing['pass_mark'], $standing['warm_up']);
             if (!$passedThis && $standing['failed_count'] === self::INTERVIEW_FAILS_BEFORE_MENTOR) {
                 $alertTeam = true;
             }
@@ -429,8 +499,10 @@ class CurriculumService
             if ($standing['passed'] && in_array($progress->status, [CurriculumStatus::IN_PROGRESS, CurriculumStatus::REJECTED, CurriculumStatus::OVERDUE], true)) {
                 $score = round((float) $best->score, 1);
                 $evidence = [
-                    'evidence_text' => "Mock interview passed: {$score}/100 (pass mark {$standing['pass_mark']}). "
-                        . 'Hire signal: ' . \App\Services\Interview\BlueprintService::signalLabel($best->hire_signal) . '. '
+                    'evidence_text' => ($standing['warm_up']
+                            ? "Warm-up interview done: {$score}/100, " . implode(' of ', $best->answeredCount()) . ' questions answered. A warm-up has no pass mark: every honest try counts. '
+                            : "Mock interview passed: {$score}/100 (pass mark {$standing['pass_mark']}). ")
+                        . ($standing['warm_up'] ? '' : 'Hire signal: ' . \App\Services\Interview\BlueprintService::signalLabel($best->hire_signal) . '. ')
                         . 'Integrity: ' . ($best->integrity_level ?? 'n/a') . '. Sessions counted: ' . $standing['counted'] . '.',
                     'evidence_url' => route('admin.interviews.show', $best),
                     'interview' => [
@@ -440,10 +512,14 @@ class CurriculumService
                         'integrity_level' => $best->integrity_level,
                         'mode' => $best->mode?->value,
                         'attempts' => $standing['counted'],
+                        'warm_up' => $standing['warm_up'],
                     ],
                 ];
-                $progress->submit($evidence, 'Submitted automatically after a passed mock interview. Review the transcript, scorecard and integrity report.');
-                $progress->update(['score_awarded' => (int) round($score)]);
+                $progress->submit($evidence, $standing['warm_up']
+                    ? 'Submitted automatically after the warm-up interview. Any honest try is enough here: approve it, and use the scorecard for a helpful comment.'
+                    : 'Submitted automatically after a passed mock interview. Review the transcript, scorecard and integrity report.');
+                // A warm-up counts whatever the score, so the score stays on the scorecard and out of every average.
+                $progress->update(['score_awarded' => $standing['warm_up'] ? null : (int) round($score)]);
 
                 Log::info('Curriculum interview passed and sent to review', [
                     'fellow_id' => $progress->fellow_id, 'activity_id' => $activity->id, 'interview_id' => $best->id, 'score' => $score,
@@ -508,14 +584,14 @@ class CurriculumService
             $standing = $this->interviewStanding($fellow, $activity);
 
             if ($standing['passed_count'] < $standing['required']) {
-                throw new \Exception(
+                throw new \Exception($standing['warm_up'] ? 'Take the warm-up interview first and answer at least half of the questions. The score does not matter.' :
                     "You need {$standing['required']} passed interview session(s) with at least {$standing['pass_mark']}/100. " .
                     "Passed so far: {$standing['passed_count']}."
                 );
             }
 
             $data['evidence_text'] = ($data['evidence_text'] ?? '') .
-                "\n\n[Auto-generated] Mock interview passed. Best score: " . round((float) $standing['best_score'], 1) . "/100. Sessions: {$standing['counted']}.";
+                "\n\n[Auto-generated] " . ($standing['warm_up'] ? 'Warm-up interview done.' : 'Mock interview passed.') . ' Best score: ' . round((float) $standing['best_score'], 1) . "/100. Sessions: {$standing['counted']}.";
         }
 
         if ($activity->requires_video && empty($data['video']['id'])) {
@@ -1056,6 +1132,12 @@ class CurriculumService
     {
         $milestones = $this->curriculumRepository->getMilestonesForTrack($track);
 
+        // Lessons added after this fellow finished the chapter are extras for them, so they never move them back.
+        // (Only on this copy: never a change to save.)
+        $extra = app(PathwayService::class)->catchUpIds($fellow)->flip();
+        $milestones->each(fn ($m) => $m->curriculumActivities->filter(fn ($a) => isset($extra[$a->id]))
+            ->each(fn ($a) => $a->setAttribute('is_required', false)->syncOriginalAttribute('is_required')));
+
         // Pathway tracks: show the core, the fellow's pathway and minors; other pathways are offered separately.
         $pathways = app(PathwayService::class);
         $pathwayInfo = null;
@@ -1151,7 +1233,8 @@ class CurriculumService
                 $required = TrackCurriculumActivity::where('milestone_id', $m->id)->where('is_active', true)->where('is_required', true)->pluck('id');
                 $base = DB::table('fellow_curriculum_progress')->whereIn('curriculum_activity_id', $required)->whereNull('deleted_at');
                 $started = (clone $base)->whereNotIn('status', [CurriculumStatus::LOCKED->value, CurriculumStatus::AVAILABLE->value])->distinct()->count('fellow_id');
-                $finished = $required->isEmpty() ? 0 : (clone $base)->where('status', CurriculumStatus::COMPLETED->value)
+                // A lesson that was added after a fellow finished the chapter does not open it again for them.
+                $finished = $required->isEmpty() ? 0 : (clone $base)->where(fn ($q) => $q->where('status', CurriculumStatus::COMPLETED->value)->orWhere('catch_up', true))
                     ->selectRaw('fellow_id')->groupBy('fellow_id')->havingRaw('COUNT(DISTINCT curriculum_activity_id) >= ?', [$required->count()])->get()->count();
 
                 return ['icon' => $m->badge_icon ?: '🏁', 'title' => $m->title, 'completed' => $finished, 'total' => $started];

@@ -32,9 +32,10 @@ class FlashReviewService
      */
     protected function route(User $fellow, Track $track, bool $withMinors = true): Collection
     {
-        $all = TrackMilestone::where('track_id', $track->id)->where('is_active', true)->orderBy('sequence_order')
-            ->with(['curriculumActivities' => fn ($q) => $q->where('is_required', true)->where('is_active', true)->select('id', 'milestone_id')])->get();
         $pathways = app(PathwayService::class);
+        $extra = $pathways->catchUpIds($fellow);
+        $all = TrackMilestone::where('track_id', $track->id)->where('is_active', true)->orderBy('sequence_order')
+            ->with(['curriculumActivities' => fn ($q) => $q->where('is_required', true)->where('is_active', true)->whereNotIn('id', $extra)->select('id', 'milestone_id')])->get();
         if (!$pathways->hasPathways($track)) {
             return $all;
         }
